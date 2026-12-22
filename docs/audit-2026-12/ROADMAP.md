@@ -212,6 +212,7 @@ An entry that changes data, breaks a check or adds a runtime scores nothing. One
 | "Whose eyes?" hides the enemy, but captions and event labels give him away (MA-13) | **Next after Release B.** Presentation only, about two instructions |
 | Uncertainty drawn by default (MA-08) | **Test it** in the blind test before spending a PR |
 | Sokolnitz Castle as a landmark | **Native Three.js, later.** The evidence is a ground plan of 1825 and one sentence of 1837, not a view of 1805 |
+| Move the checks to a current browser | **When you next move the pin.** Your checks run on Chromium 141; I ran them on 159. Three test faults need fixing first, none in the map: a console message, a style comparison and a 45 MB message ([AUDIT.md](AUDIT.md), section 9). Then 11 label-visibility limits need measuring again. About one instruction, plus your word on each limit that moves |
 | Strip comments from the shipped file, embed three.js | **Your decision D7.** Saves about 214 KB compressed, costs 149 KB, and removes the one outside dependency |
 | Real integrated-graphics laptop | **When you can borrow one.** Never measured, though decision 138 names it |
 | Paid models, generated video, ambient sound | **Cut.** None helps anyone follow the battle |

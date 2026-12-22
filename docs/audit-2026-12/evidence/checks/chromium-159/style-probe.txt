@@ -1,0 +1,22 @@
+{
+ "browser": "159.0.8154.112",
+ "blank": {
+  "shorthand": "none",
+  "longhand": "transparent",
+  "cssText": "background: none;",
+  "computed": "rgba(0, 0, 0, 0)"
+ },
+ "map": {
+  "n": 22,
+  "shorthand": {
+   "\"none\"": 22
+  },
+  "longhand": {
+   "\"transparent\"": 22
+  },
+  "computed": {
+   "\"rgba(0, 0, 0, 0)\"": 22
+  },
+  "cased": 22
+ }
+}

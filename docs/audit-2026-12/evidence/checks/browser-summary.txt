@@ -1,2 +1,5 @@
 check:contrast	exit 1	1221 s	2026-12-22T03:23:36Z
 check:selftest	exit 2	3222 s	2026-12-22T04:17:18Z
+check:visual	exit 2	9783 s	2026-12-22T07:00:21Z
+check:report	exit 1	0 s	2026-12-22T07:00:21Z
+ALLDONE

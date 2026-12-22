@@ -281,18 +281,33 @@ In a separate copy; your checkout was not used. Node 22.24, four cores, software
 | `npm test` | Pass, nine suites and the height guard | 4 min 30 s | [log](evidence/checks/npm-test.log) |
 | `npm run check:data` | Pass, 143 of 143 identical | 1 s | [log](evidence/checks/check-data.log) |
 | `npm run check:chronology` | Pass; 70 moves, 66 consistent, 4 named conflicts | 1 s | [log](evidence/checks/check-chronology.log) |
-| `npm run check:contrast` | Fail. Every measure is clean: 9,473 text elements, 0 below AA, 0 below 10.5 px, 57 of 57 states reached. It fails on one thing: this newer browser prints a graphics-driver performance note ("GPU stall due to ReadPixels"), and the check rejects any console message it does not expect. That note is the only fault listed in all 7 of the 10 start-up cases that failed. The same build passes on the pinned browser | 20 min | [log](evidence/checks/check-contrast.log) |
-| `npm run check:selftest` | Fail. 359 of the 360 in-app checks pass. One fails (the tiers' surfaces: quiet labels read as not cased, at 12:00 in the low view). The run then lost its page during the second long playback run, so its remaining playback runs and its final judgement did not happen. The same build passes the whole check on the pinned browser | 54 min | [log](evidence/checks/check-selftest.log) |
-| `npm run check:visual` | Running when this was last updated | – | – |
-| `npm run check:report` | Waits for the visual check | – | – |
+| `npm run check:contrast` | Fail. Every measure is clean: 9,473 text elements, 0 below AA, 0 below 10.5 px, 57 of 57 states reached. It fails on one thing: this newer browser prints a graphics-driver performance note ("GPU stall due to ReadPixels"), and the check rejects any console message it does not expect. That note is the only fault listed in all 7 of the 10 start-up cases that failed | 20 min | [log](evidence/checks/check-contrast.log) |
+| `npm run check:selftest` | Fail. 359 of the 360 in-app checks pass. The one that fails misreads a style (cause 2 below). The run then lost its page in the second long playback run (cause 3), so it was never judged | 54 min | [log](evidence/checks/check-selftest.log) |
+| `npm run check:visual` | Fail. All 41 views pass, and the same 359 of 360 in-app checks. It then lost its page at the same place (cause 3), so the tests after it did not run here; I ran them separately, below | 163 min | [log](evidence/checks/check-visual.log) |
+| `npm run check:report` | Fail. It judged what the visual check had saved: all 41 views pass. Its three failures say only that the rest of that report is missing | 0 s | [log](evidence/checks/check-report.log) |
 
-**Read the failures above with this.** This machine has Chromium 159; your checks and limits were set on 141. **The same build passes both contrast and the self-test on the pinned 141**, in [this pull request's own CI run](https://github.com/billybobbyboo/Austerlitz/actions/runs/50961699841). So the build meets the bar you set. But your visitors use current browsers, so the two failures should be explained, not waved away, and the checks will need work the day the pin moves.
+**No failure above comes from a fault in the map.** This machine has Chromium 159; your checks and limits were set on 141. The same build passes contrast and the self-test on the pinned 141, in [this pull request's own CI run](https://github.com/billybobbyboo/Austerlitz/actions/runs/50961699841). I traced each failure to its cause:
 
-- **The console note** in contrast is about speed, not about the map.
-- **The label check** may be misreading a style: on this same browser, contrast found 513 of these quiet labels correctly outlined. That is an inference, not yet tested.
-- **The lost page** in the self-test's second long playback run has no known cause.
+1. **The console note** is the browser commenting on speed.
+2. **The label check misreads a style.** Chromium 159 reports a transparent background as `none`, and the check accepts only the word `transparent`. It does the same on a blank page. On the map, all 22 quiet labels tested were transparent and outlined, as designed ([probe](evidence/checks/chromium-159/style-probe.txt)).
+3. **The page is lost because one test sends back 45.5 MB in a single message.** The map had finished all 3,600 frames of playback and still worked. A blank page is lost the same way at about 37 MB. Sent in pieces, everything arrives ([probe](evidence/checks/chromium-159/lost-page-probe.txt)).
 
-**Your CI.** The run on `main` [passed](https://github.com/billybobbyboo/Austerlitz/actions/runs/44281585831) but **skipped the full visual check**. The same build passed that check on [a separate run](https://github.com/billybobbyboo/Austerlitz/actions/runs/44260893369) of 2 h 54 min, after [an earlier one](https://github.com/billybobbyboo/Austerlitz/actions/runs/44233706713) had failed on the 15-second wait. So the evidence exists; it just is not on `main`.
+**The tests that never got to run.** I ran them in a disposable copy that sends results in pieces, split into three runs, with every limit unchanged. This is evidence, not an official pass ([runs, logs and patches](evidence/checks/chromium-159/README.md)).
+
+| Tests | Result on Chromium 159 |
+|---|---|
+| UI/UX steps 1 to 5 | Pass |
+| Play, keyboard, shortcuts, slider, tips, focus ring, reduced motion | Pass |
+| Narrow and phone layouts | Pass |
+| Light, fog, horizon, label tiers in 13 views | Pass |
+| Culling, 15 sequences | 0 pixels differ. Twelve ran in a first attempt that I stopped at my own two-hour limit, three in the split runs |
+| Labels in motion | **11 of the 26 runs with a visibility limit miss it**, showing up to 5% fewer formations. The totals for jumps, pops and flicker are within their limits, and the three long playback runs pass |
+| The phase's message when the layout changes | Placed correctly in all 24 reads. One timing test was inconclusive: the message had closed on its own timer before the slow machine could change the layout |
+
+- **The label misses are a difference between browsers.** Two runs here gave identical counts, and the build passes on 141. I have not found what in the browser causes them. Those limits need measuring again on the day the pin moves, and that is your decision.
+- **Software drawing is slow enough here to break tests.** One click took 47 seconds, at three to four seconds a frame, where the test allows 30. The click worked. This is the same weakness as MA-25.
+
+**Your CI.** The full visual check has not run on this pull request. The run on `main` [passed](https://github.com/billybobbyboo/Austerlitz/actions/runs/44281585831) but **skipped the full visual check**. The same build passed that check on [a separate run](https://github.com/billybobbyboo/Austerlitz/actions/runs/44260893369) of 2 h 54 min, after [an earlier one](https://github.com/billybobbyboo/Austerlitz/actions/runs/44233706713) had failed on the 15-second wait. So the evidence exists; it just is not on `main`.
 
 **Scenes walked**
 
