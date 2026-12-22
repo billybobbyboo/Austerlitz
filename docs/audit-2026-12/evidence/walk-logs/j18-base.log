@@ -1,0 +1,6 @@
+boot 47761 159.0.8154.112
+j18-base-follow570 {"clock":570,"sel":null,"cam":[-75,37.9,42],"tgt":[7,10,12],"mode":"terrain","playing":false,"focus":"play|Play"} dt 17572 
+j18-base-ponds930 {"clock":930,"sel":null,"cam":[-150,175,150],"tgt":[-45,-1,95],"mode":"terrain","playing":false,"focus":"play|Play"} dt 19965 
+j18-base-ponds930-clean {"clock":930,"sel":null,"cam":[-150,175,150],"tgt":[-45,-1,95],"mode":"terrain","playing":false,"focus":"restore|Show interface"} dt 10593 
+console []
+DONE

@@ -1,5 +1,23 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · Independent audit and the next two weeks' roadmap
+
+**Status: on `claude/intelligent-cannon-l1v94t`, a draft PR into `main`, for review, not merged.** An independent audit of the build at `92e05b8` (the merge
+of #116): `docs/audit-2026-12/AUDIT.md`, with the plan (`ROADMAP.md`), 78 measurements (`EVIDENCE.csv`), prompts to paste (`NEXT-PROMPTS.txt`) and its
+captures, logs, reviewers' reports, walk scripts and prototype patches in `docs/audit-2026-12/evidence/`. **No build, source, data, check or limit
+changes:** `austerlitz-command-map.html` is unchanged, 3,136,806 bytes, md5 `bfda6af8f046d29848d60fb72bba77fb`, and `check:baseline` stays on it. The
+scripts and patches are evidence only: none is in the suite, bundled or applied.
+
+- **What it holds:** a verdict (not yet publishable as "defensible": the opening's "about noon" is contradicted by a reading the register grades A),
+  32 findings (MA-01 to MA-32), two treatments of the assault compared on one camera, the state of UA-01 to UA-22, and five product PRs with a records PR,
+  releases at day 7 and day 14.
+- **What was verified** (in a separate copy, `evidence/checks/`): the fresh build is the committed file; `check:baseline`; `npm test`; `check:data` (143 of
+  143); `check:chronology` (0 errors, the 4 named conflicts).
+- **What was not:** `check:contrast` was still running, and `check:selftest`, `check:visual` and `check:report` had not run, when this was filed
+  (`AUDIT.md` section 9). They ran on Chromium 159, not the pinned 141. Rendering was software WebGL, so MA-10 (the 16-bit depth buffer) is
+  unconfirmed on real graphics hardware. No device, no screen reader and no visitor took part.
+- **Open, the owner's:** decisions D1 to D7 (`ROADMAP.md`); nothing is decided, and no historical wording is changed.
+
 ## 2026-11 · UI/UX roadmap step 5: the paper plate (UA-08)
 
 **Status: on `claude/paper-plate-presentation-11l8zs` (from `main` at `78ba837`, #115's merge), a draft PR into `main`, for review, not merged.**

@@ -1,0 +1,6 @@
+boot 28955 159.0.8154.112
+j23-zuran-540 {"clock":540,"sel":null,"cam":[-83,25.1,-53],"tgt":[9,6.6,-5],"mode":"terrain","playing":false,"focus":"t van-btn|Zuran"} dt 26936 
+console []
+DONE
+j23-720-study ERR page.evaluate: Target page, context or browser has been closed
+FATAL page.evaluate: Target page, context or browser has been closed

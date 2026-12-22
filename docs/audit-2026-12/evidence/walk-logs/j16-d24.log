@@ -1,0 +1,5 @@
+boot 48028 159.0.8154.112
+j16-d24 {"clock":570,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"restore|Show interface"} dt 18612 
+{"near":1,"far":1900,"depthTex":true,"err":0}
+console []
+DONE

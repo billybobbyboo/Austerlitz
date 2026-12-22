@@ -1,0 +1,11 @@
+
+> check:contrast
+> node tools/visual/contrast.js austerlitz-command-map.html
+
+text elements 9473, distinct text/background pairs 126, below AA 0, text below 10.5 px 0; cased map texts (the Landscape's tier 3 labels, read against their casing) 513
+font failures: 0 (1030 characters in 22 computed fonts, from the 9473 text elements read, asked which faces drew them; decision 141: only the embedded faces)
+states 57 (10 at 390 x 844 as a phone; 12 at 320 x 256 and in forced colours): 57 reached; console messages 4, failing 4
+  ! console warning on the 1600x900 contrast page during load: [.WebGL-0xb1400352200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  ! console warning on the 1600x900 contrast page during load: [.WebGL-0xb1400352200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  ! console warning on the 1600x900 contrast page during load: [.WebGL-0xb1400352200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  ! console warning on the 1600x900 contrast page during load: [.WebGL-0xb1400352200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)

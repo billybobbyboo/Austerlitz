@@ -1,0 +1,21 @@
+boot 13831 159.0.8154.112
+j3-01-800-first {"clock":240,"sel":null,"cam":[-38.8,792.3,96.3],"tgt":[-38.8,0.4,3],"mode":"terrain","playing":false,"focus":"fr-tour|Begin (two min)"} dt 2478 
+{"f":[16,136,784,344],"share":0.444}
+j3-02-800-study {"clock":240,"sel":null,"cam":[-38.8,792.3,96.3],"tgt":[-38.8,0.4,3],"mode":"terrain","playing":false,"focus":"play|Play"} dt 2656 
+800 study {"f":[472,136,784,344],"share":0.18}
+j3-03-800-0900 {"clock":540,"sel":"pratzen-village","cam":[-38.8,792.3,96.3],"tgt":[-38.8,0.4,3],"mode":"terrain","playing":false,"focus":"ev-mark fr on|09:00, Thiébault's brigade clears Pratzen village"} dt 4790 
+800 0900 {"f":[16,136,424,344],"share":0.236}
+j3-04-1024 {"clock":540,"sel":"pratzen-village","cam":[-38.8,792.3,96.3],"tgt":[-38.8,0.4,3],"mode":"terrain","playing":false,"focus":"ev-mark fr on|09:00, Thiébault's brigade clears Pratzen village"} dt 7217 
+1024 study {"f":[16,136,648,496],"share":0.37}
+j3-05-1024-watch {"clock":540,"sel":null,"cam":[-38.8,792.3,96.3],"tgt":[-38.8,0.4,3],"mode":"terrain","playing":false,"focus":"ev-mark fr on|09:00, Thiébault's brigade clears Pratzen village"} dt 7718 
+1024 watch {"f":[16,16,1008,496],"share":0.775}
+j3-06-800-watch {"clock":540,"sel":null,"cam":[-38.8,792.3,96.3],"tgt":[-38.8,0.4,3],"mode":"terrain","playing":false,"focus":"ev-mark fr on|09:00, Thiébault's brigade clears Pratzen village"} dt 4930 
+800 watch {"f":[16,16,784,344],"share":0.7}
+j3-07-844x390 {"clock":540,"sel":null,"cam":[-38.8,792.3,96.3],"tgt":[-38.8,0.4,3],"mode":"terrain","playing":false,"focus":"ev-mark fr on|09:00, Thiébault's brigade clears Pratzen village"} dt 5474 
+844 study {"f":[16,136,832,288],"share":0.377}
+j3-08-1280 {"clock":540,"sel":null,"cam":[-38.8,792.3,96.3],"tgt":[-38.8,0.4,3],"mode":"terrain","playing":false,"focus":"ev-mark fr on|09:00, Thiébault's brigade clears Pratzen village"} dt 14188 
+1280 study {"f":[312,112,1264,560],"share":0.463}
+j3-09-1366 {"clock":540,"sel":null,"cam":[-38.8,792.3,96.3],"tgt":[-38.8,0.4,3],"mode":"terrain","playing":false,"focus":"ev-mark fr on|09:00, Thiébault's brigade clears Pratzen village"} dt 13090 
+1366 study {"f":[312,112,1352,608],"share":0.492}
+console []
+DONE

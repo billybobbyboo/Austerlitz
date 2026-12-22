@@ -1,0 +1,2 @@
+// shared page helpers: visible map-layer items; click by accessible/visible text
+exports.items=p=>p.evaluate(()=>[...document.querySelectorAll('#maplayer .ml-item.on')].map(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return {c:e.className.replace('ml-item ','').replace(' on',''),t:e.innerText.replace(/\n/g,' ').slice(0,80),a:(e.getAttribute('aria-label')||'').slice(0,120),x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2),w:Math.round(r.width),h:Math.round(r.height),o:+c.opacity}}).filter(q=>q.o>.3&&q.w>3));

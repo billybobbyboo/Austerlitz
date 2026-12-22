@@ -1,0 +1,10 @@
+boot 28927 159.0.8154.112
+j12-844-first {"clock":240,"sel":null,"cam":[-38.8,637.6,78.6],"tgt":[-38.8,0.5,3.5],"mode":"terrain","playing":false,"focus":"fr-tour|Begin (two min)"} dt 5468 
+j12-844-240 {"clock":240,"sel":null,"cam":[-230,134.8,211],"tgt":[-28,-0.6,1],"mode":"hybrid","playing":false,"focus":"play|Play"} dt 5943 
+240 {"free":[16,136,832,288],"all":0.364,"counters":0.293,"n":14,"cls":["ml-item mlt mlt-serif on","ml-item mlc mlc-hq on","ml-item mlc on"]}
+j12-844-540 {"clock":540,"sel":null,"cam":[-136,46.1,31],"tgt":[-6,4.6,-3],"mode":"hybrid","playing":false,"focus":"play|Play"} dt 16600 
+540 {"free":[16,136,832,288],"all":0.361,"counters":0.219,"n":14,"cls":["ml-item mlt mlt-serif on","ml-item mlc mlc-hq on","ml-item mlc on","ml-item mlt mlt-small on"]}
+j12-844-960 {"clock":960,"sel":null,"cam":[-122,95.1,2],"tgt":[-18,4.2,68],"mode":"hybrid","playing":false,"focus":"play|Play"} dt 9999 
+960 {"free":[16,136,832,288],"all":0.369,"counters":0.304,"n":10,"cls":["ml-item mlt mlt-serif on","ml-item mlc mlc-hq on","ml-item mlc on"]}
+console []
+DONE

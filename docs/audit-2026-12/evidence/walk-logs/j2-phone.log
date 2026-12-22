@@ -1,0 +1,11 @@
+boot 13926 159.0.8154.112
+j2-01-first {"clock":240,"sel":null,"cam":[-38.8,863.5,104.5],"tgt":[-38.8,0.4,2.8],"mode":"terrain","playing":false,"focus":"fr-tour|Begin (two min)"} dt 3501 
+j2-02-explore {"clock":240,"sel":null,"cam":[-38.8,863.5,104.5],"tgt":[-38.8,0.4,2.8],"mode":"terrain","playing":false,"focus":"play|Play"} dt 2811 
+free {"free":[16,64,376,536],"freeShare":0.5162231133795114}
+j2-03-tap0845 {"clock":525,"sel":null,"cam":[-38.8,863.5,104.5],"tgt":[-38.8,0.4,2.8],"mode":"terrain","playing":false,"focus":"timerail|Battle clock"} dt 7751 {"x":8,"y":820,"width":374,"height":24}
+j2-04-menu {"clock":525,"sel":null,"cam":[-38.8,863.5,104.5],"tgt":[-38.8,0.4,2.8],"mode":"terrain","playing":false,"focus":"vm-btn|Study"} dt 12033 
+j2-05-layers {"clock":525,"sel":null,"cam":[-38.8,863.5,104.5],"tgt":[-38.8,0.4,2.8],"mode":"terrain","playing":false,"focus":"menubtn|Menu"} dt 11958 
+j2-06-counters0845 {"clock":525,"sel":null,"cam":[-210.1,88.2,193.1],"tgt":[-56,6.9,46],"mode":"hybrid","playing":false,"focus":"play|Play"} dt 20231 
+j2-07-dossier {"clock":525,"sel":null,"cam":[-210.1,88.2,193.1],"tgt":[-56,6.9,46],"mode":"hybrid","playing":false,"focus":"play|Play"} dt 11307 no label
+console []
+DONE

@@ -1,0 +1,126 @@
+boot 28354 159.0.8154.112
+j1c-1600-01-phase {"clock":525,"sel":null,"cam":[-136,46.1,31],"tgt":[-6,4.6,-3],"mode":"terrain","playing":false,"focus":"step|08:45 - 09:30, The Pratzen: Soult storms the heights (The Pr"} dt 33993 
+items [{"c":"mlt mlt-serif ml-q","t":"THE PRATZEN · derived: Allied ≈ 21,515","a":"The Pratzen plateau, a derived reading: Allied about 21,515","x":674,"y":449,"w":240,"h":17,"o":1},{"c":"mlt mlt-serif ml-q","t":"Pratzeberg","a":"","x":1201,"y":482,"w":70,"h":17,"o":1},{"c":"mlt mlt-serif ml-q","t":"Stare Vinohrady","a":"","x":818,"y":419,"w":100,"h":17,"o":1},{"c":"mlt mlt-serif ml-t1","t":"Saint-Hilaire and Vandamme climb the slope (hour disputed)","a":"Event, 08:45 to 09:15: Saint-Hilaire and Vandamme climb the slope (hour disputed), the hour is disputed","x":1160,"y":551,"w":351,"h":17,"o":1},{"c":"mlt mln ml-q","t":"Allied Headquarters","a":"Allied Headquarters, Allied, Russian, army, surprised, position grade A","x":879,"y":450,"w":137,"h":17,"o":1},{"c":"mlt mln ml-q","t":"Left Wing Command C","a":"Left Wing Command, Allied, Russian, corps, about 40,000, attacking, position grade C","x":1461,"y":562,"w":161,"h":17,"o":1},{"c":"mlt mln ml-q","t":"Fifth Column (cavalry) C","a":"Fifth Column (cavalry), Allied, Russian, corps, about 5,400, on the march, position grade C","x":690,"y":375,"w":173,"h":17,"o":1},{"c":"mlt mln ml-q","t":"Kollowrat's Austrians C","a":"Kollowrat's Austrians, Allied, Austrian, division, about 9,150, surprised, position grade C","x":892,"y":381,"w":163,"h":17,"o":1},{"c":"mlt mln ml-q","t":"Miloradovich's Russians","a":"Miloradovich's Russians, Allied, Russian, division, about 6,965, surprised, position grade A","x":859,"y":476,"w":157,"h":17,"o":1},{"c":"mlt mln ml-t2","t":"Vandamme C","a":"Vandamme's Division, French, division, about 6,700, attacking, position grade C","x":410,"y":585,"w":108,"h":17,"o":1},{"c":"mlt mln ml-t2","t":"Saint-Hilaire B","a":"Saint-Hilaire's Division, French, division, about 6,600, attacking, position grade B","x":607,"y":684,"w":114,"h":17,"o":1},{"c":"mlt mln ml-q","t":"Guard Infantry C","a":"Guard Infantry, Allied, Russian, division, about 4,430, in reserve, position grade C","x":832,"y":330,"w":128,"h":17,"o":1},{"c":"mlt mln ml-q","t":"Guard Cavalry B","a":"Guard Cavalry, Allied, Russian, division, about 2,900, in reserve, position grade B","x":759,"y":351,"w":126,"h":17,"o":1},{"c":"mlt mln ml-q","t":"Kellermann's Light Cavalry B","a":"Kellermann's Light Cavalry, French, division, about 1,500, holding, position grade B","x":416,"y":438,"w":196,"h":17,"o":1},{"c":"mlt mln ml-q","t":"Nansouty's Cuirassiers B","a":"Nansouty's Cuirassiers, French, division, about 1,300, in reserve, position grade B","x":405,"y":464,"w":171,"h":17,"o":1},{"c":"mlt mln ml-q","t":"d'Hautpoul's Cuirassiers B","a":"d'Hautpoul's Cuirassiers, French, division, about 1,100, in reserve, position grade B","x":400,"y":501,"w":180,"h":17,"o":1},{"c":"mlt mln ml-q","t":"Kamensky B","a":"Kamensky's Brigade, Allied, Russian, brigade, about 4,250, counter-marching, position grade B","x":1244,"y":578,"w":103,"h":17,"o":1},{"c":"mlt mlt-small ml-q","t":"Pratzeberg","a":"Place: Pratzeberg","x":1184,"y":448,"w":70,"h":16,"o":1},{"c":"mlt mlt-small ml-q","t":"Litava river","a":"Place: Litava river","x":997,"y":340,"w":70,"h":16,"o":1},{"c":"mlt mlt-small ml-q ml-far","t":"Austerlitz","a":"Place: Austerlitz","x":789,"y":272,"w":57,"h":15,"o":1},{"c":"mlt mlt-small ml-q","t":"Kobelnitz","a":"Place: Kobelnitz","x":992,"y":796,"w":60,"h":16,"o":1},{"c":"mlt mlt-small ml-q","t":"Pratzen village","a":"Place: Pratzen village","x":867,"y":511,"w":90,"h":16,"o":1},{"c":"mlt mlt-small ml-q","t":"Puntowitz","a":"Place: Puntowitz","x":615,"y":704,"w":64,"h":16,"o":1}]
+target {"c":"mlt mln ml-t2","t":"Saint-Hilaire B","a":"Saint-Hilaire's Division, French, division, about 6,600, attacking, position grade B","x":607,"y":684,"w":114,"h":17,"o":1}
+j1c-1600-02-select {"clock":525,"sel":"sthilaire","cam":[-136,46.1,31],"tgt":[-6,4.6,-3],"mode":"terrain","playing":false,"focus":"docked pm-study drawer-open|Study\nWatch\nClean\nAusterlitz, 2 December 1805: a command map"} dt 24237 
+card {"w":300,"sc":809,"vh":809,"top":0,"svgs":[],"hs":[["1re Div., IV Corps · France\n\nSaint-Hilai",39],["Saint-Hilaire's Division",59]],"btn":["How this is sourced","Full dossier: role, movement, sources","How this is sourced"],"n":521,"unchecked":1}
+j1c-1600-03-full {"clock":525,"sel":"sthilaire","cam":[-136,46.1,31],"tgt":[-6,4.6,-3],"mode":"terrain","playing":false,"focus":"H2|Saint-Hilaire's Division"} dt 77091 
+full {"w":300,"sc":6811,"vh":809,"top":0,"svgs":[{"cls":null,"lab":"Saint-Hilaire's Division: the plotted day, north up, scale b","y":5434,"h":169}],"hs":[["1re Div., IV Corps · France\n\nSaint-Hilai",39],["Saint-Hilaire's Division",59],["Who",242],["How many",559],["Dress",1026],["Where",4349],["Its day",5405],["What it was doing",5759],["Why it was there",6372],["Historical event",6629],["What became of it",6757]],"btn":["How this is sourced","IV Corps","Saint-Hilaire and Vandamme climb the slope (the ho","Napoleon releases Soult against the heights (the h","Centre the map here","How this is sourced"],"n":6048,"unchecked":6}
+FULLTEXT 1re Div., IV Corps · France
+
+Saint-Hilaire's Division
+
+Gen. de division Louis Vincent de Saint-Hilaire
+
+Attacking
+Position: estimated (B)
+Timing: inferred (C)
+How this is sourced
+Who
+record
+Commander
+Gen. de division Louis Vincent de Saint-Hilaire 
+Claim:
+Not yet checked
+Composition
+Brigades: Morand · Thiébault · Varé 
+Claim:
+Not yet checked
+Higher formation
+IV Corps
+Arm
+Infantry
+Echelon
+Division
+How many
+record
+Approximate strength
+≈ 6,600 men (this map's working figure)
+On the figures
+about 6,600, this map's working figure, not from a source read; Sokolov counts 8,128 present on 22 November, Varé's brigade (the 43e and 55e) within it. This map also lists that brigade with Vandamme, as attached from Saint-Hilaire 
+Claim:
+As a source tells it
+Dress
+record
+French light infantry
+2 battalions (10e légère (2 bataillons)) · 2 drawn battalions
+Coat: blue habit-veste, pointed lapels and cuffs, turnbacks piped white (B, fact; E. Fieffé, 1854, t. II, pp. 28-29, footnote) · drawn dark blue
+Legwear: blue trousers (B, fact; E. Fieffé, 1854, t. II, pp. 28-29) · drawn dark blue
+Headgear: the shako (B, fact; É.-A. Bardin, 1850, article 'Schako d'infanterie', p. 4789) · drawn shako (its shape)
+Greatcoat: may have been worn; the sources read do not settle it: disputed: aucun corps n'a encore reçu ses capotes (A, fact; P.-C. Alombert and J. Colin, 1908, p. 321 (Vandamme's division, which held the 24e légère); dated 1805-10-30) / J'ai ici des capotes plus qu'il ne m'en faut (A, fact; Napoléon Ier, 1863, no. 9506, p. 424; dated 1805-11-18) · the coat is drawn
+Colours carried: the 1804 model with the eagle (B, fact; J. Regnault, 1967, p. 21 (view f25))
+French line infantry
+4 battalions (14e de ligne (2 bataillons) ; 36e de ligne (2 bataillons)) · 4 drawn battalions
+Coat: blue coat, white lapels, turnbacks and cuff flaps, red collar and piping (B, fact; E. Fieffé, 1854, t. II, pp. 17-18, footnote) · drawn dark blue
+Legwear: not settled by the sources read · drawn generic
+Headgear: the hat (bicorne) (A, fact; Napoléon Ier, 1863, no. 9541, 30e Bulletin de la Grande Armée, Austerlitz, 12 frimaire an XIV, pp. 450-452; dated 1805-12-03) · drawn bicorne (its shape)
+Greatcoat: may have been worn; the sources read do not settle it: disputed: aucun corps n'a encore reçu ses capotes (A, fact; P.-C. Alombert and J. Colin, 1908, p. 321 (Vandamme to Soult, Mettenheim, 8 brumaire an XIV); dated 1805-10-30) / J'ai ici des capotes plus qu'il ne m'en faut (A, fact; Napoléon Ier, 1863, no. 9506, to Dejean, Znaim, p. 424; dated 1805-11-18) / faire confectionner des capotes (A, fact; Napoléon Ier, 1863, no. 9572, ordre du jour, Schönbrunn, p. 477; dated 1805-12-14) · the coat is drawn
+Facings: white lapels, turnbacks and cuff flaps; red collar and piping (B, fact; E. Fieffé, 1854, t. II, p. 17) · not drawn
+Colours carried: the 1804 model with the eagle (B, fact; J. Regnault, 1967, p. 21 (view f25))
+Standards drawn
+French light infantry: 2 (1 per battalion, as sourced), the French 1804 model, at the provisional height
+French line infantry: 4 (1 per battalion, as sourced), the French 1804 model, at the provisional height
+
+Drawn where a value graded A or B settles it (A documented for 1805; B documented for the period, probable for 1805; C reconstructed or disputed); otherwise generic: the nation's symbol colour, a plain cap, legwear in one neutral. The drawn colours are design values, not measured shades. Also: the skirmishers as French line infantry; the two mounted officers generic (no class describes them). On the composition: the 43e and 55e de ligne (Varé's brigade) followed Vandamme on the day (Thiébault) and are drawn with him, as this reconstruction's order of battle has it
+
+Where
+reconstruction
+Position at 08:45
+Puntowitz
+Next move
+2.5 km in 30 min · 5.0 km/h derived (the plotted march’s length over its time window)
+Timing
+Moves 08:45 - 09:15 (arrival derived: the march-rate ceiling; flagged: the tactical rate does not fit before the next plotted position) · grade C · app narrative, unsourced
+Dated by
+“Soult's divisions advance. The mist lifts off the heights.”; “At about 08:45 they climbed the western slope”; “Thiébault's brigade clears Pratzen village; the 10e Légère pushes on for the Pratzeberg.”
+the climb begins c. 08:45 on this map, inside the sources' range (about eight in Ségur, the aide's report at half past eight in Thiébault, about nine in Stutterheim and Schönhals), and passes Pratzen village c. 09:00; no source read dates its end, so the arrival is derived
+Its day
+derived
+3 km
+N
+Plotted positions (filled A, ring B, small ring C; a tick: an explicit time), the line between them interpolated, the dashed line its ordered route, the dot where it is at 08:45.
+
+The formation’s plotted day: plotted positions graded A/B/C as in the data; the lines between them are this reconstruction’s interpolation, not a recorded route.
+
+What it was doing
+08:00 - 08:45
+Forms in the Goldbach valley for the attack 
+Claim:
+Not yet checked
+08:45 - 09:30
+Climbs the western slope; Thiébault clears Pratzen village, the 10e Légère pushes for the summit 
+Claim:
+Not yet checked
+09:30 - 10:30
+Fights off Kamensky's brigade, then Jurczek's Austrians; as Thiébault tells it, Saint-Hilaire proposed falling back before Colonel Pouzet objected and the brigades' own charge carried their part of the heights 
+Claim:
+As a source tells it
+Why it was there
+Objective
+Seize the Pratzeberg 
+Claim:
+This map's reading
+Role in the battle
+Right-hand assault division against the Pratzeberg; later the hinge of the wheel south. 
+Claim:
+Not yet checked
+Historical event
+Saint-Hilaire and Vandamme climb the slope (the hour is disputed)
+Napoleon releases Soult against the heights (the hour is disputed)
+What became of it
+
+Holds the ground between Telnitz and Augezd 
+Claim:
+Not yet checked
+
+Last recorded in “Reckoning”, after dark
+
+Sector documented; the frontage shown is an approximation. Timing inferred from the narrative (a bound, a sequence or a range), applied to this move.
+
+Centre the map here
+How this is sourced
+j1c-1600-04-sources {"clock":525,"sel":"sthilaire","cam":[-136,46.1,31],"tgt":[-6,4.6,-3],"mode":"terrain","playing":false,"focus":"modal-close|Close (Esc)"} dt 68156 
+modal {"sc":900,"vh":900,"links":0,"txt":"×\nOn accuracy and uncertainty\nTagged in this dossier\nSaint-Hilaire's Division (France), its commander: Not yet checked\nSaint-Hilaire's Division (France), its composition: Not yet checked\nSaint-Hilaire's Division (France), its figures: As a source tells it (О. В. Соколов, t. II, pp. 186-187)\nThe working figure is this map's, not from a source read.\nSaint-Hilaire's Division (France), 08:00 - 08:45: Not yet checked\nSaint-Hilaire's Division (France), 08:45 - 09:30: Not yet checked\nSaint-Hilaire's Division (France), 09:30 - 10:30: As a source tells it (P. Thiébault (ed. F. Calmettes), t. III, pp. 475-476)\nThat Jurczek's Austrians followed Kamensky's brigade is this map's sequence, not checked here.\nSaint-Hilaire's Division (France), 08:45 - 09:30, its objective: This map's reading (by its kind)\nSaint-Hilaire's Division (France), its role: Not yet checked\nSaint-Hilaire's Division (France), After dark: Not yet checked\n\nPositions here are reconstructed from standard accounts of the battle. Village-level locations and the sequence of attacks follow the accounts; the hours are partly dated in the sources read, partly disputed between them, and mostly this map's own, as each move's timing grade, and each event's timing and dispute, say. Exact frontages, the spacing between formations and the precise placement of cavalry reserves are not — a Napoleonic corps occupied a shifting area of ground, not a point.\n\nEvery formation marker therefore carries a confidence grade. A means the position is documented; B means the sector is documented but the frontage shown is an approximation; C means the position is reconstructed from the narrative and should be treated as indicative only.\n\nStrengths are the hardest figures of all. The Allied column organisation split and intermingled regiments, and reputable orders of battle disagree substantially: the IV Column is about 16,100 in Schönhals's table and Sokolov's, but 23,900 in Duffy's. Where sources conflict, the dossier shows a working figure and the range.\n\nTerrain relief is exaggerated about 4 times: one map unit is 32 m on the ground, and heights follow a separate vertical scale fitted to twelve surveyed elevations (the summits and several villages), which it meets within their tolerances, and between them to today's elevation data (the Copernicus GLO-90 surface model) over the battle's centre. Against that data on a 300 m grid there, half the drawn ground lies within about 10 m and none departs by more than about 50 m, chiefly where the plateau falls east to the Litava, at the Santon's foot and west of the Goldbach; over the southern Pratzen plateau the drawn ground's mean is within a metre of it and no point there is more than about 22 m off, and St Anthony's knoll and Slapanice are within about 5 m. That data is today's ground, not the ground of 1805, so read heights as approximate. At true scale the Pratzen plateau reads as a gentle rise, about 115 m from the Goldbach to the Pratzeberg over some 2.5 km. The relief setting cannot be changed while the battle plays, because redrawing the ground can take longer than a frame; the ground switch (Landscape, Paper map, Landscape with counters) can, and a slow frame while it redraws advances the battle clock by at most 1.2 minutes at 1× (4.8 at four times speed).\n\nVillages are placed from the Czech municipality register; Turas, which it does not list, at the Czech address register's point for Tuřany, its name in Wolny's topography of 1836; Krug at the Czech geographic names register's point for the Kruh tract beside Holubice, where the military survey of 1836-52 names 'Kruch' (that this was the village of 1805 is an inference); Bellowitz, which no register read places, is not; summits from terrain-model data. Of the streams only the Goldbach's reach through Sokolnitz is traced from a period map (the cadastral sketch of 1825, on today's channel); the rest are schematic, on no map read here: the Goldbach above and below that reach (between Girzikowitz and Kobelnitz today's channel runs west of both villages, the drawn one east of them), the Litava, the brooks from the plateau and the Rakovec north of Krzenowitz, and the brooks at Bosenitz and through Schlapanitz are not drawn. The map keeps its historical frame, which lies about 17 degrees off true north. The compass rose shows true north for the current view. Raigern, Rausnitz and Kowalowitz lie beyond the frame and are shown as markers at its edge.\n\nOpen questions, left unresolved rather than guessed: the pattern of Russian infantry flags; whether Grenz infantry wore brown in 1805; whether vines stood at Telnitz and at Stare Vinohrady in 1805; the upper bound of the Russian Guard's attack; Bagration's exact line at dawn; whether the Posoritz post house stood in 1805 where the maps of 1826-52 show the post; Krug's position in 1805, and Bellowitz's, which no source read fixes; how wet the Goldbach's bottom was in December 1805 (the map draws marsh beside the lower brook from the land a"}
+j1c-1600-05-back {"clock":525,"sel":"sthilaire","cam":[-136,46.1,31],"tgt":[-6,4.6,-3],"mode":"terrain","playing":false,"focus":"t|How this is sourced"} dt 34485 
+console []
+DONE

@@ -1,0 +1,7 @@
+boot 110294 159.0.8154.112
+j21-cast-assault {"clock":535,"sel":null,"cam":[-136,46.1,31],"tgt":[-6,4.6,-3],"mode":"terrain","playing":false,"focus":"play|Play"} dt 70801 
+{"labels":["Saint-Hilaire and Vandamme climb the slope (hour disputed)","Thiébault's brigade clears Pratzen village","Vandamme C","Saint-Hilaire B"],"cap":"THE PRATZEN STRIKE\n·\nSoult storms the heights\n·\nhour disputed\nSaint-Hilaire and Vandamme climb the slope","cam":[-136,46.1,31]}
+j21-cast-play {"clock":535,"sel":null,"cam":[-168.1,156.6,78.3],"tgt":[-50.5,-1,41.8],"mode":"terrain","playing":false,"focus":"play|Play"} dt 76916 
+{"labels":["Friant's leading brigade reaches the Goldbach (interval)","Saint-Hilaire and Vandamme climb the slope (hour disputed)","Thiébault's brigade clears Pratzen village","Vandamme C","Saint-Hilaire B","Friant B"],"cap":"THE PRATZEN STRIKE\n·\nSoult storms the heights\n·\nhour disputed\nSaint-Hilaire and Vandamme climb the slope","cam":[-168.1,156.6,78.3]}
+console []
+DONE
