@@ -1,0 +1,33 @@
+--- a/tools/visual/motion.js
++++ b/tools/visual/motion.js
+@@ -289,6 +289,12 @@
+    the audit's morning (08:30 to 11:30), ChatGPT's 3,600 frames in one piece from 09:00, and a phone's morning (CL-MAP-07) */
+ const LONG=[["hybrid-long","hybrid",510,690,null], ["hybrid-3600","hybrid",540,null,3600], ["phone-long","phone",540,720,null]];
+ function runKey(r){ return r.id+(r.real?"+real":"")+(r.point?"+point":"")+(r.select?"+sel":"")+(r.reading?"+"+r.reading:"")+(r.touch?"+touch":""); }
++/* DISPOSABLE (the audit's copy only): the same run, its frames returned 300 at a time instead of in one message */
++async function runPull(mp,A){
++  const h=await mp.evaluate(new Function("a","var r=("+RUN.toString()+")(a); window.__pullF=r.F; r.F=null; return {rest:r,n:window.__pullF.length};"),A), r=h.rest; r.F=[];
++  for(let i=0;i<h.n;i+=300) r.F.push(...await mp.evaluate(i=>window.__pullF.slice(i,i+300),i));
++  await mp.evaluate(()=>{ window.__pullF=null; }); if(r.F.length!==h.n) throw new Error("frames lost in the pull"); return r;
++}
+ async function runBlock(mp,settle,o){
+   o=o||{}; const MV={runs:[]}, log=o.log||function(){};
+   let vp=null;
+@@ -307,7 +313,7 @@
+     await mp.evaluate(s=>window.__aus.apply(s),V); await mp.evaluate(()=>AUSTERLITZ_DEBUG.settle(90,true));
+     await mp.evaluate(inPage);
+     const A={kind:kind,n:n,amt:amt,gl:false,room:false,select:R.sel||null,rest:30,pre:8,reading:X.reading||null,touch:!!X.touch,point:!!R.point};
+-    const r=R.real?await runReal(mp,A):await mp.evaluate(new Function("a","return ("+RUN.toString()+")(a);"),A);
++    const r=R.real?await runReal(mp,A):await runPull(mp,A);
+     const M=measure(r.F,{restFrom:r.restFrom});
+     const ms=r.ms.slice().sort((a,b)=>a-b), q=p=>ms.length?+ms[Math.min(ms.length-1,Math.floor(ms.length*p))].toFixed(2):null;
+     const TA=M.track.all;
+@@ -330,7 +336,7 @@
+     await mp.evaluate(s=>window.__aus.apply(s),V); await mp.evaluate(()=>AUSTERLITZ_DEBUG.settle(90,true));
+     await mp.evaluate(inPage);
+     const A={kind:"play",n:frames||20000,amt:0.5,from:from,to:to,gl:false,room:false,select:null,rest:30,pre:8,reading:null,touch:false,point:false};
+-    const r=await mp.evaluate(new Function("a","return ("+RUN.toString()+")(a);"),A);
++    const r=await runPull(mp,A);
+     const M=measure(r.F,{restFrom:r.restFrom,track:ids}), F=r.F, pf=F.filter(x=>x.playing);
+     const forms=Object.keys(M.track.by).map(k=>{ const R=M.track.by[k]; return {id:k, playInView:R.playInView, playShare:R.playShare, longestMin:R.longestMin, longestMs:R.longestMs}; }).filter(x=>x.playInView>0);
+     /* the formations a live event names (EVENTS[].forms), over the frames Play ran with the event's label drawn: in view (drawn, behind the ground,

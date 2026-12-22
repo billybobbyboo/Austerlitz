@@ -1,0 +1,45 @@
+--- austerlitz-command-map.html
++++ relief2.html
+@@ -6159,7 +6159,7 @@
+     vs:[[[0.86,0.88,0.70],[0.20,0.17,0.03]],[[0.60,0.64,0.70],[0.14,0.15,0.17]],[[0.40,0.42,0.52],[0.035,0.055,0.10]]],
+     /* the elevation tint, base + slope x e (the point's relative elevation), on the paper map and on the landscape (the review of b588b37:
+        until then vec3 expressions in the shader's source, which the palette rule did not read) */
+-    elev:{paper:[[0.90,0.92,0.98],[0.16,0.10,-0.20]], land:[[0.90,0.90,0.92],[0.14,0.14,0.12]]}}
++    elev:{paper:[[0.90,0.92,0.98],[0.16,0.10,-0.20]], land:[[0.42,0.52,0.64],[1.55,1.25,0.72]]}}
+ };
+ /* a GLSL vec3 from three numbers, each written as a float */
+ function glslV3(a){ return "vec3("+a.map(function(v){ var t=String(v); return /[.e]/.test(t)?t:t+".0"; }).join(",")+")"; }
+@@ -6544,7 +6544,7 @@
+   "  float ao=clamp(1.0-curv*0.40,0.62,1.10), e=vGnd.x, paper=step(1.5,uMode);",
+   "  vec3 bc=gPalOf(gCls);",
+   "  bc*=paper>0.5?("+glslV3(LAND_COL.glsl.elev.paper[0])+"+"+glslV3(LAND_COL.glsl.elev.paper[1])+"*e):("+glslV3(LAND_COL.glsl.elev.land[0])+"+"+glslV3(LAND_COL.glsl.elev.land[1])+"*e);",
+-  "  if(gCls!=3.0&&gCls!=4.0){ bc*=t;",
++  "  if(gCls!=3.0&&gCls!=4.0){ bc*=mix(1.0,t,0.12);",
+   "    if(gCls==0.0) bc*=gCrop==1.0?"+glslV3(LAND_COL.glsl.crop[0])+":gCrop==2.0?"+glslV3(LAND_COL.glsl.crop[1])+":gCrop==3.0?"+glslV3(LAND_COL.glsl.crop[2])+":vec3(1.0); }",
+   "  float hollow=max(0.0,0.94-ao)*2.4, sh=vColor.r;",
+   "  if(paper<0.5&&gCls!=3.0){ float frost=min(0.30,vColor.g*0.26+hollow*0.22+(gCls==1.0?0.08:0.0)+(gCls==2.0?0.06:0.0));",
+@@ -6553,6 +6553,7 @@
+   "  bc*=(paper>0.5?(0.66+0.46*shL):(0.70+0.42*shL))*ao;",
+   "  if(paper<0.5){ float wc=(shL-0.55)*0.07; bc.r*=1.0+wc; bc.b*=1.0-wc; }",
+   "  gCol=clamp(gLin(bc),0.0,1.0);",
++  "  if(paper<0.5){ vec2 q=abs(vWxz)/vec2(180.0,155.0); float ed=smoothstep(0.84,0.99,max(q.x,q.y)); gCol=mix(gCol,gLin(uPal[0])*0.934*(0.88+0.24*e),ed); }",
+   "  if(uVSOn>0.5){ vec2 q=floor((vWxz-uVSG.xy)/uVSG.zw+0.5); float vis=0.0;",   /* sampleVS: the nearest node of the analysis grid */
+   "    if(q.x>=0.0&&q.y>=0.0&&q.x<uVSN.x&&q.y<uVSN.y) vis=texture2D(uVS,(q+0.5)/uVSN).x;",
+   "    gCol=vis>0.75?gCol*"+glslV3(LAND_COL.glsl.vs[0][0])+"+"+glslV3(LAND_COL.glsl.vs[0][1])+":vis>0.25?gCol*"+glslV3(LAND_COL.glsl.vs[1][0])+"+"+glslV3(LAND_COL.glsl.vs[1][1])+":gCol*"+glslV3(LAND_COL.glsl.vs[2][0])+"+"+glslV3(LAND_COL.glsl.vs[2][1])+"; }",   /* Stage 5E: in sight, in sight under the fog, out of sight */
+@@ -7769,7 +7770,7 @@
+     normalScale:new THREE.Vector2(0.45,0.45),roughness:0.94,metalness:0.0}));
+   mat.userData.grain=mat.map; mat.userData.U.uMode.value=0;
+   var m=new THREE.Mesh(apronGeometry(),mat);
+-  m.position.y=-0.35;            /* tucked just under the field's own edge */
++  mat.polygonOffset=true; mat.polygonOffsetFactor=4; mat.polygonOffsetUnits=8; m.position.y=-0.35;            /* tucked just under the field's own edge */
+   m.receiveShadow=true;
+   scene.add(m);
+   return m;
+@@ -11824,6 +11825,7 @@
+   var o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,
+          format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false};
+   if(half) o.type=THREE.HalfFloatType;
++  o.depthTexture=new THREE.DepthTexture(Math.max(2,w|0),Math.max(2,h|0),THREE.UnsignedIntType);
+   var rt=new THREE.WebGLRenderTarget(Math.max(2,w|0),Math.max(2,h|0),o);
+   rt.texture.generateMipmaps=false;
+   FX.rts=(FX.rts||0)+1;   /* roadmap step 3 (SW-7): the render targets made, counted for the self-test */

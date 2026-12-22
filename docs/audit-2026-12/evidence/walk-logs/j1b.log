@@ -1,0 +1,10 @@
+boot 30064 159.0.8154.112
+j1b-01-phase {"clock":525,"sel":null,"cam":[-136,46.1,31],"tgt":[-6,4.6,-3],"mode":"terrain","playing":false,"focus":"step|08:45 - 09:30, The Pratzen: Soult storms the heights (The Pr"} dt 48548 
+visible labels []
+j1b-02-select ERR Cannot read properties of undefined (reading 'x')
+card {"h":32,"sc":809,"vh":809,"top":0,"head":"","dt":null,"n":0,"tags":0}
+j1b-03-full ERR locator.click: Timeout 120000ms exceeded.
+full {"h":32,"sc":809,"vh":809,"top":0,"head":"","dt":null,"n":0,"tags":0}
+FULLTEXT 
+console []
+DONE

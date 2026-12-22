@@ -1,0 +1,152 @@
+first-run-laptop      cam clr   511.18  fig max       0 (5769)  std 0  overlaps {}  black 0.0052 solid 0  lum 55.6  smoke/dust edge 0 / 0  mist -   | layer placed 23 dropped 8 leaders 4 occluded 0 0.9 ms 60 nodes min 11.5 px, contrast min 8.64 | free 0.6875 / 0.6678
+   census (calls/triangles): culled 738/2070439 [depth 2/147088 shadow 262/794862 world 463/1128474 post 7/7 labels 4/8], not culled 738/2070439 (the depth drawn); still eye 1923351 / 1923351; reconciled true; the frame with and without culling: 0 pixels differ (0 between two renders of it), 0 of 516 mesh tests culled
+slider by real key presses: ArrowRight 610, Shift+ArrowRight 670, ArrowLeft 660, PageUp 630, PageUp 570, PageDown 630, Home 240, End 1080, event marker Enter: 07:00, Kienmayer attacks Telnitz (the hour is disputed) → clock 420, e:telnitz
+timeline tips by real input: {"focus":{"tip":"07:00 - 08:00: The Allied columns begin to leave the plateau (the hour is disputed)","focusTip":"07:00 - 08:00: The Allied columns begin to leave the plateau (the hour is disputed)","drawer":false,"sel":null},"enter":{"tip":null,"focusTip":"07:00 - 08:00: The Allied columns begin to leave the plateau (the hour is disputed)","drawer":true,"sel":"e:columns-move"},"esc":{"tip":null,"focusTip":"07:00 - 08:00: The Allied columns begin to leave the plateau (the hour is disputed)","drawer":false,"sel":null},"refocus":{"tip":"08:00: Langeron and Przybyszewski attack Sokolnitz (the hour is disputed)","focusTip":"08:00: Langeron and Przybyszewski attack Sokolnitz (the hour is disputed)","drawer":false,"sel":null},"escTip":{"tip":null,"focusTip":"08:00: Langeron and Przybyszewski attack Sokolnitz (the hour is disputed)","drawer":false,"sel":null},"hover":{"want":"08:45 - 09:30: Soult storms the heights (The Pratzen Strike)","tip":"08:45 - 09:30: Soult storms the heights (The Pratzen Strike)","focusTip":null,"drawer":false,"sel":null},"click":{"tip":null,"focusTip":"08:45 - 09:30: Soult storms the heights (The Pratzen Strike)","drawer":false,"sel":null},"away":{"tip":null,"focusTip":"08:45 - 09:30: Soult storms the heights (The Pratzen Strike)","drawer":false,"sel":null},"back":{"want":"08:45 - 09:30: Soult storms the heights (The Pratzen Strike)","tip":"08:45 - 09:30: Soult storms the heights (The Pratzen Strike)","focusTip":"08:45 - 09:30: Soult storms the heights (The Pratzen Strike)","drawer":false,"sel":null},"mixFocus":{"tip":"04:15 - 08:00: Liechtenstein counter-marches across the 4th Column (the hour is disputed)","focusTip":"04:15 - 08:00: Liechtenstein counter-marches across the 4th Column (the hour is disputed)","drawer":false,"sel":null},"mixHover":{"want":"08:00: Langeron and Przybyszewski attack Sokolnitz (the hour is disputed)","tip":"08:00: Langeron and Przybyszewski attack Sokolnitz (the hour is disputed)","focusTip":"04:15 - 08:00: Liechtenstein counter-marches across the 4th Column (the hour is disputed)","drawer":false,"sel":null},"mixLeave":{"tip":"04:15 - 08:00: Liechtenstein counter-marches across the 4th Column (the hour is disputed)","focusTip":"04:15 - 08:00: Liechtenstein counter-marches across the 4th Column (the hour is disputed)","drawer":false,"sel":null},"mixEnter":{"tip":null,"focusTip":"04:15 - 08:00: Liechtenstein counter-marches across the 4th Column (the hour is disputed)","drawer":true,"sel":"e:counter-march"},"tap1":{"tip":null,"focusTip":"10:30: Langeron's reinforcements arrive as the crest is lost","drawer":true,"sel":"e:kursk"},"tap3":{"tip":null,"focusTip":"10:30: Langeron's reinforcements arrive as the crest is lost","drawer":true,"sel":"e:kursk"}}
+  key 1600x900 click: shown and focused in 12 ms (legend); after Esc focus lg-rows
+  key 1600x900 keyboard: shown and focused in 11 ms (legend); after Esc focus lg-rows
+  key 1366x768 click: shown and focused in 9 ms (legend); after Esc focus lg-rows
+  key 1366x768 keyboard: shown and focused in 7 ms (legend); after Esc focus lg-rows
+  key 1080x800 click: shown and focused in 7 ms (legend); after Esc focus lg-rows
+  key 1080x800 keyboard: shown and focused in 9 ms (legend); after Esc focus lg-rows
+  key 1079x800 click: shown and focused in 19 ms (help); after Esc focus play
+  key 1079x800 keyboard: shown and focused in 13 ms (help); after Esc focus play
+  key 800x450 click: shown and focused in 14 ms (help); after Esc focus play
+  key 800x450 keyboard: shown and focused in 13 ms (help); after Esc focus play
+  key 721x800 click: shown and focused in 16 ms (help); after Esc focus play
+  key 721x800 keyboard: shown and focused in 15 ms (help); after Esc focus play
+  key 720x800 click: shown and focused in 14 ms (help); after Esc focus play
+  key 720x800 keyboard: shown and focused in 15 ms (help); after Esc focus play
+  key 1280x431 click: shown and focused in 7 ms (legend); after Esc focus lg-rows
+  key 1280x431 keyboard: shown and focused in 6 ms (legend); after Esc focus lg-rows
+  key 1280x430 click: shown and focused in 19 ms (help); after Esc focus play
+  key 1280x430 keyboard: shown and focused in 17 ms (help); after Esc focus play
+  key 390x844 click: shown and focused in 13 ms (help); after Esc focus play
+  key 390x844 keyboard: shown and focused in 12 ms (help); after Esc focus play
+  marker drags: 2 px 361.87 (want 361.87); 8 px 361.87 (want 361.87); 16 px 361.87 (want 361.87); 33 px 361.87 (want 361.87)
+  coincident markers (mouse): telnitz pointer direct, keys; columns-move pointer direct, keys; davout pointer direct, keys; soult pointer direct, keys; pratzeberg pointer direct, keys; guard-attack pointer direct, keys; blasowitz pointer direct, keys; guard-broken pointer direct, keys
+  phase row at 1024 px: 0 overlapping label pairs, 0 act names cut, over 35 clocks
+  phase row at 1280 px: 0 overlapping label pairs, 0 act names cut, over 35 clocks
+  phase row at 1440 px: 0 overlapping label pairs, 0 act names cut, over 35 clocks
+  key 1600x900 tap: shown and focused in 14 ms (legend); after Esc focus lg-rows
+  key 1366x768 tap: shown and focused in 11 ms (legend); after Esc focus lg-rows
+  key 1080x800 tap: shown and focused in 9 ms (legend); after Esc focus lg-rows
+  key 1079x800 tap: shown and focused in 15 ms (help); after Esc focus play
+  key 800x450 tap: shown and focused in 18 ms (help); after Esc focus play
+  key 721x800 tap: shown and focused in 16 ms (help); after Esc focus play
+  key 720x800 tap: shown and focused in 14 ms (help); after Esc focus play
+  key 1280x431 tap: shown and focused in 6 ms (legend); after Esc focus lg-rows
+  key 1280x430 tap: shown and focused in 14 ms (help); after Esc focus play
+  rail taps in the lower 16 px: 96, wrong 0; marker taps: 25 of 25 opened their event
+  a touch drag cancelled: {"draggedTo":296.62,"afterCancel":{"clock":304.85,"sel":null},"laterTouch":{"sel":null},"tapAfter":{"want":"pratzen-village","sel":"e:pratzen-village","clock":540,"hit":"ev-mark fr","at":[305,365],"ev":"pointerdown:ev-mark fr touchstart:ev-mark fr pointerup:ev-mark fr touchend:ev-mark fr click:ev-mark fr"}}
+  key 390x844 (phone) tap: shown and focused in 17 ms (help); after Esc focus play
+  key 390x844 (phone) keyboard: shown and focused in 11 ms (help); after Esc focus play
+  rail taps in the lower 16 px: 59, wrong 0; marker taps: 25 of 25 opened their event
+  coincident markers (touch): telnitz pointer chooser, keys; columns-move pointer chooser, keys; davout pointer chooser, keys; soult pointer chooser, keys; pratzeberg pointer chooser, keys; guard-attack pointer chooser, keys; blasowitz pointer chooser, keys; guard-broken pointer chooser, keys
+ux2 still, 09:00: 21 labels drawn, by tier 2/2/17, on a fill 4; tier 3 as rendered 7.94:1 at least over 17 texts
+ux2 still, 08:44, the valley fog: 42 labels drawn, by tier 2/3/37, on a fill 5; tier 3 as rendered 6.87:1 at least over 37 texts
+ux2 the paper map: 23 labels drawn, with a tier 0, with a tier's class 0
+ux2 the Landscape with counters: 19 labels drawn, with a tier 0, with a tier's class 0
+ux2 Clean: 0 labels drawn, with a tier 0, with a tier's class 0
+ux2 Play in Study, 270 frames to 545.0: filled plates over the formations' box 5.5% at most; the formations a live event names drawn 1073 of 1073; the label pass 1.4 ms (median)
+ux2 Play in Watch, 270 frames: 8 labels drawn at most, tier 3 drawn in 0 frames; the formations a live event names drawn 1475 of 1475
+ux2 Watch while it plays, n:ahq: playing calm, focused on (focus), blurred calm, hovered on, selected on, paused on (focus), study on (focus), playing again on (focus), sought on (focus)
+ux2 forced colours: 21 labels; tier 3 on no fill 0; tier 1 outlines solid 2px
+ux2 reduced motion, Play in Watch: 120 frames, 7 labels drawn at most, tier 3 drawn in 0 frames
+ux2 a phone (390 x 844): a live event at 12.5 px; Play, 270 frames: filled plates over the formations' box 26.1% at most, 17.4% (median); the formations a live event names drawn 155 of 155
+ux3 pause: {"playing":true,"stopped":true,"clickMoved":0,"heldMoved":0,"playFlowMax":149.9,"playTargetMax":69.8,"below":0,"clock":530}
+ux3 resume: {"playing":true,"flowMax":75.8,"targetMax":65,"below":0,"from":530,"to":545}
+ux3 end: {"stopped":true,"clock":1080,"heldMoved":0,"flowMax":120.3,"below":0}
+ux3 scrub-same: {"from":575,"to":620,"ph0":4,"ph1":4,"moved":0,"toPhaseView":0,"sel":null,"fc":false,"playing":false,"flowMax":0,"below":0,"info":{"a":{"x":577.1190476190477,"y":890},"b":{"x":652.7619047619048,"y":888}}}
+ux3 scrub-cross: {"from":600,"to":650,"ph0":4,"ph1":5,"moved":0,"toPhaseView":197.8712,"sel":null,"fc":false,"playing":false,"flowMax":0,"below":0,"info":{"a":{"x":619.1428571428571,"y":888},"b":{"x":703.1904761904761,"y":888}}}
+ux3 marker: {"from":600,"to":630,"ph0":4,"ph1":5,"moved":0,"toPhaseView":197.8712,"sel":"e:kursk","fc":false,"playing":false,"flowMax":0,"below":0,"info":{"event":"kursk","t":630}}
+ux3 step: {"from":625,"to":635,"ph0":4,"ph1":5,"moved":0,"toPhaseView":197.8712,"sel":null,"fc":false,"playing":false,"flowMax":0,"below":0,"info":null}
+ux3 key: {"from":625,"to":635,"ph0":4,"ph1":5,"moved":0,"toPhaseView":197.8712,"sel":null,"fc":false,"playing":false,"flowMax":0,"below":0,"info":null}
+ux3 rail-key: {"from":600,"to":630,"ph0":4,"ph1":5,"moved":0,"toPhaseView":197.8712,"sel":null,"fc":false,"playing":false,"flowMax":0,"below":0,"info":null}
+ux3 anchor: {"from":600,"to":675,"ph0":4,"ph1":6,"moved":0,"toPhaseView":47.0725,"sel":"f:sthilaire","fc":false,"playing":false,"flowMax":0,"below":0,"info":{"t":675}}
+ux3 phase-button: {"from":4,"to":6,"toPhaseView":0,"clock":675,"fc":false,"below":0}
+ux3 act-button: {"act":"deception","from":4,"to":0,"toPhaseView":0,"clock":240,"below":0}
+ux3 vantage: {"toView":0,"vantage":"plateau","below":0}
+ux3 centre: {"clock":630,"eventClock":630,"targetToEvent":0,"fc":true}
+ux3 follow-off: {"fc":true,"scrubMoved":0,"playMoved":0,"clock":660}
+ux3 hybrid-scrub: {"from":600,"to":650,"ph0":4,"ph1":5,"moved":0,"toPhaseView":197.8712,"sel":null,"fc":false,"playing":false,"flowMax":0,"below":0,"info":{"a":{"x":619.1428571428571,"y":888},"b":{"x":703.1904761904761,"y":888}}}
+ux3 paper: {"mode":"staff","scrubMoved":0,"playMoved":0}
+ux3 reduced motion, Play: {"rm":true,"frames":240,"moved":1,"movedAtStart":1,"movedElse":[],"from":510,"to":539.69,"below":0,"heldMoved":0}
+ux3 reduced motion, a cross-phase drag: {"moved":0,"ph0":4,"ph1":5}
+ux3 a phone, the chooser: {"opened":true,"set":["pratzeberg","guard-attack","blasowitz","guard-broken"],"chose":"pratzeberg","from":600,"to":660,"ph0":4,"ph1":5,"sel":"e:pratzeberg","moved":0,"toPhaseView":359.5982,"below":0}
+  ux4 first 1600x900: focus fr-tour, Tab fr-close>fr-grades>fr-tour>fr-grades, Esc {"card":false,"focus":"play","moved":0}, stay {"card":false,"focus":"play","moved":0}, free 0.7294, battle median 52.6
+  ux4 first 1366x768: focus fr-tour, Tab fr-close>fr-grades>fr-tour>fr-grades, Esc {"card":false,"focus":"play","moved":0}, stay {"card":false,"focus":"play","moved":0}, free 0.6875, battle median 52.5
+  ux4 first 390x844: focus fr-tour, Tab fr-close>fr-grades>fr-tour>fr-grades, Esc {"card":false,"focus":"play","moved":0}, stay {"card":false,"focus":"play","moved":0}, free 0.5403
+  ux4 grades 1600x900 (legend): A, B, C
+  ux4 grades 1366x768 (legend): A, B, C
+  ux4 grades 1280x720 (legend): A, B, C
+  ux4 grades 1080x800 (legend): A, B, C
+  ux4 grades 1024x768 (help): A, B, C
+  ux4 grades 800x450 (help): A, B, C
+  ux4 grades 1280x430 (help): A, B, C
+  ux4 grades 390x844 tap (help): A, B, C
+  ux4 grades 844x390 tap (help): A, B, C
+  ux5 entered 1600x900: north 0, neatline [305,57,1263,799], counters 14 (0 outside), twelve 8, cartouche yes, free 0.7045
+  ux5 entered 1366x768: north 0, neatline [305,57,1023,671], counters 14 (0 outside), twelve 5, cartouche yes, free 0.654
+  ux5 down and back: {"down":{"neatline":null,"cartouche":null,"framed":false,"itemsOutside":0},"back":{"neatline":[305,57,1023,671],"cartouche":[1033,112,1315.8,184.1],"framed":true,"countersOutside":[],"twelveDrawn":5}}
+  ux5 entered 1280x720: north 0, neatline [305,57,943,623], counters 14 (0 outside), twelve 7, cartouche yes, free 0.6301
+  ux5 phone 390x844: north 0, neatline null, counters 10 (4 outside), twelve 0, cartouche no, free 0.6529, surround true
+motion hybrid-pan                               jumps 5 pops 61 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 1429 of 2189 in view, longest hidden 3033 ms, layer 1.5/3 ms (35.8 s)
+motion hybrid-zoom                              jumps 16 pops 110 lod 24 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 70 of 91 frames, ends idle, formations drawn 1223 of 2203 in view, longest hidden 1533 ms, layer 1/3.2 ms (23.5 s)
+motion hybrid-orbit                             jumps 8 pops 133 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 1576 of 2548 in view, longest hidden 1133 ms, layer 1.6/2.3 ms (24.8 s)
+motion hybrid-glide                             jumps 12 pops 77 lod 12 flicker 1 overlap 0 keep hidden 0 remnants out of rule 0 moving 47 of 76 frames, ends idle, formations drawn 1212 of 1786 in view, longest hidden 1667 ms, layer 1.2/2.9 ms (22 s)
+motion hybrid-play                              jumps 12 pops 101 lod 2 flicker 2 overlap 0 keep hidden 0 remnants out of rule 0 moving 90 of 121 frames, ends idle, formations drawn 2200 of 3388 in view, longest hidden 4033 ms, layer 1.3/2.2 ms (22 s)
+motion paper-pan                                jumps 0 pops 5 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 1260 of 1274 in view, longest hidden 467 ms, layer 1.4/2.2 ms (10.4 s)
+motion paper-zoom                               jumps 10 pops 95 lod 0 flicker 4 overlap 0 keep hidden 0 remnants out of rule 0 moving 70 of 91 frames, ends idle, formations drawn 815 of 1238 in view, longest hidden 667 ms, layer 1.1/2.6 ms (8.4 s)
+motion paper-glide                              jumps 9 pops 39 lod 27 flicker 1 overlap 0 keep hidden 0 remnants out of rule 0 moving 44 of 76 frames, ends idle, formations drawn 564 of 823 in view, longest hidden 633 ms, layer 1.2/2.3 ms (7.6 s)
+motion paper-play                               jumps 5 pops 27 lod 2 flicker 1 overlap 0 keep hidden 0 remnants out of rule 0 moving 90 of 121 frames, ends idle, formations drawn 1533 of 1694 in view, longest hidden 667 ms, layer 1.1/1.9 ms (8.1 s)
+motion land-pan                                 jumps 12 pops 37 lod 2 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 1837 of 2038 in view, longest hidden 667 ms, layer 1/1.5 ms (46.7 s)
+motion land-zoom                                jumps 32 pops 48 lod 30 flicker 1 overlap 0 keep hidden 0 remnants out of rule 0 moving 70 of 91 frames, ends idle, formations drawn 1761 of 2207 in view, longest hidden 667 ms, layer 0.7/2 ms (22.7 s)
+motion land-orbit                               jumps 34 pops 90 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 1800 of 2366 in view, longest hidden 667 ms, layer 0.9/1.5 ms (22.4 s)
+motion land-play                                jumps 42 pops 62 lod 5 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 90 of 121 frames, ends idle, formations drawn 2919 of 3236 in view, longest hidden 667 ms, layer 0.9/1.5 ms (20.3 s)
+motion low-pan                                  jumps 7 pops 9 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 806 of 861 in view, longest hidden 533 ms, layer 0.6/1.1 ms (58.6 s)
+motion low-orbit                                jumps 16 pops 30 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 647 of 859 in view, longest hidden 667 ms, layer 0.7/1.4 ms (21.3 s)
+motion low-zoom                                 jumps 30 pops 24 lod 4 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 70 of 91 frames, ends idle, formations drawn 441 of 590 in view, longest hidden 667 ms, layer 0.7/1.4 ms (21.1 s)
+motion hybrid-pan (its pointer) hovering nothing jumps 5 pops 61 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 1429 of 2189 in view, longest hidden 3033 ms, layer 1/1.6 ms (68.7 s)
+motion hybrid-pan (real input) hovering nothing jumps 5 pops 61 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 1429 of 2189 in view, longest hidden 3033 ms, layer 1.1/2.3 ms (13.2 s)
+motion hybrid-orbit (its pointer) hovering nothing jumps 8 pops 133 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 1576 of 2548 in view, longest hidden 1133 ms, layer 1/1.6 ms (27.6 s)
+motion hybrid-orbit (real input) hovering nothing jumps 8 pops 133 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 1576 of 2548 in view, longest hidden 1133 ms, layer 1.3/2.5 ms (13.5 s)
+motion hybrid-zoom (its pointer) hovering nothing jumps 16 pops 110 lod 24 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 70 of 91 frames, ends idle, formations drawn 1223 of 2203 in view, longest hidden 1533 ms, layer 0.9/2.7 ms (29.1 s)
+motion hybrid-zoom (real input) hovering nothing jumps 16 pops 110 lod 24 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 70 of 91 frames, ends idle, formations drawn 1223 of 2203 in view, longest hidden 1533 ms, layer 1/3.9 ms (13.3 s)
+motion paper-zoom (its pointer) hovering lich   jumps 28 pops 92 lod 0 flicker 3 overlap 0 keep hidden 0 remnants out of rule 0 moving 70 of 91 frames, ends idle, formations drawn 809 of 1238 in view, longest hidden 667 ms, layer 1.1/2.4 ms (14.9 s)
+motion paper-zoom (real input) hovering lich    jumps 28 pops 95 lod 0 flicker 6 overlap 0 keep hidden 0 remnants out of rule 0 moving 70 of 91 frames, ends idle, formations drawn 806 of 1238 in view, longest hidden 667 ms, layer 1.3/3.1 ms (5.2 s)
+motion hybrid-orbit (sthilaire selected)        jumps 18 pops 121 lod 0 flicker 1 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 1535 of 2548 in view, longest hidden 2100 ms, layer 0.9/1.4 ms (25.1 s)
+motion paper-zoom (sthilaire selected)          jumps 25 pops 90 lod 0 flicker 3 overlap 0 keep hidden 0 remnants out of rule 0 moving 70 of 91 frames, ends idle, formations drawn 837 of 1238 in view, longest hidden 667 ms, layer 1/2.9 ms (9.8 s)
+motion hybrid-pan (the fr reading)              jumps 6 pops 56 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 1378 of 2112 in view, longest hidden 3033 ms, layer 1.1/2.1 ms (41 s)
+motion hybrid-pan (the al reading)              jumps 9 pops 41 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 1016 of 1321 in view, longest hidden 1467 ms, layer 1/1.6 ms (72.1 s)
+motion paper-play (the al reading)              jumps 5 pops 27 lod 2 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 90 of 121 frames, ends idle, formations drawn 1180 of 1331 in view, longest hidden 667 ms, layer 1/1.9 ms (40.9 s)
+motion phone-pan (a finger, 390 px)             jumps 1 pops 57 lod 0 flicker 0 overlap 0 keep hidden 0 remnants out of rule 0 moving 73 of 91 frames, ends idle, formations drawn 275 of 696 in view, longest hidden 1367 ms, layer 1/2.3 ms (12.4 s)
+long Play hybrid-long    1560 frames, 510.16666666666686 to 689.9999999994662; longest hidden kellermann 18.33 min (50%), walther 18.33 min (44%), milo 18.17 min (68%); the event-named drawn 4801 of 6291; never-dropped hidden 0 (55.8 s)
+long Play hybrid-3600    3600 frames, 540.1666666666663 to 999.9999999986262; longest hidden bag 21.67 min (66%), kellermann 18.33 min (55%), nansouty 18.33 min (47%); the event-named drawn 12936 of 15889; never-dropped hidden 0 (61.5 s)
+long Play phone-long     1508 frames, 540.1666666666663 to 720; longest hidden c_gren 18.33 min (38%), lich 18.33 min (21%), c_iii 18.17 min (70%); the event-named drawn 551 of 1023; never-dropped hidden 0 (33.2 s)
+console messages: 4; console warning on the 1366x768 first-run-laptop page during first-run-laptop: [.WebGL-0x150400346200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels || console warning on the 1366x768 first-run-laptop page during first-run-laptop: [.WebGL-0x150400346200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels || console warning on the 1366x768 first-run-laptop page during first-run-laptop: [.WebGL-0x150400346200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels || console warning on the 1366x768 first-run-laptop page during first-run-laptop: [.WebGL-0x150400346200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+FAIL live block not run: the phase's message clear of the presentation switch and the controls at every harness size (Stage 8, 8H) (T-4, T-5)
+FAIL live block not run: the phase's message placed again under a layout's change, both directions, and its own lifetime (Stage 8, 8I) (T-4, T-5)
+FAIL live block not run: the Landscape's label tiers as rendered in the low views, the fog, the light, selected, focused, a reading, a phone, with counters (UI/UX roadmap step 2) (T-4, T-5)
+FAIL live block not run: the focus ring on a control reached by real Tab presses, read on a screenshot (Stage 8, 8H, A-6) (T-4, T-5)
+FAIL live block not run: Play by a real key press (Stage 4D) (T-4, T-5)
+FAIL live block not run: Space, Enter, the arrows, Ctrl+C and the "?" overlay by real key presses (Stage 3E) (T-4, T-5)
+FAIL live block not run: the phone layout at 390 x 844 by real clicks and keys (roadmap step 6 item 3, decisions 223-225) (T-4, T-5)
+FAIL live block not run: the window narrowed below 1080 px, then 2 and Esc by real key presses (roadmap step 3, SW-2, SW-3) (T-4, T-5)
+FAIL live block not run: the reduced-motion preference turned on and off while the page is open (roadmap step 3, S-6) (T-4, T-5)
+FAIL live block not run: the single-key shortcuts switch by real key presses (roadmap step 3, decision 134) (T-4, T-5)
+FAIL the map layer in motion (decision 240 (a)): hybrid-pan: formations drawn in 1429 of 2189 formation-frames, the baseline 1436 of 2189 (fewer drawn); hybrid-zoom: formations drawn in 1223 of 2203 formation-frames, the baseline 1242 of 2203 (fewer drawn); paper-pan: formations drawn in 1260 of 1274 formation-frames, the baseline 1274 of 1274 (fewer drawn); paper-pan: a formation hidden by the layout for 467 ms, the baseline's longest 0 ms; paper-zoom: formation-frames in view 1238, the baseline's 1232 (the denominator must not change); paper-zoom: formations drawn in 815 of 1238 formation-frames, the baseline 852 of 1232 (fewer drawn); paper-glide: formation-frames in view 823, the baseline's 822 (the denominator must not change); low-orbit: formations drawn in 647 of 859 formation-frames, the baseline 649 of 859 (fewer drawn); hybrid-pan+point: formations drawn in 1429 of 2189 formation-frames, the baseline 1436 of 2189 (fewer drawn); hybrid-zoom+point: formations drawn in 1223 of 2203 formation-frames, the baseline 1242 of 2203 (fewer drawn); paper-zoom+point: formation-frames in view 1238, the baseline's 1232 (the denominator must not change); paper-zoom+point: formations drawn in 809 of 1238 formation-frames, the baseline 852 of 1232 (fewer drawn); paper-zoom+sel: formation-frames in view 1238, the baseline's 1232 (the denominator must not change); hybrid-pan+fr: formations drawn in 1378 of 2112 formation-frames, the baseline 1387 of 2112 (fewer drawn) {"jumps":250,"pops":948,"flicker":10,"lod":108}
+FAIL live block not run: culling in motion: the sequences compared with and without it (Stage 8, implementation PR 8D, decision 249 (a)) (T-4, T-5)
+FAIL live block not run: the Watch view held in a dwell (Stage 4D) (T-4, T-5)
+FAIL live block not run: the day's light (Stage 4B) (T-4, T-5)
+FAIL live block not run: the valley fog's hours (Stage 4C) (T-4, T-5)
+FAIL live block not run: the horizon in the low views (Stage 4E) (T-4, T-5)
+FAIL the in-app self-test did not run or returned nothing (T-4)
+FAIL console warning on the 1366x768 first-run-laptop page during first-run-laptop: [.WebGL-0x150400346200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+FAIL console warning on the 1366x768 first-run-laptop page during first-run-laptop: [.WebGL-0x150400346200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+FAIL console warning on the 1366x768 first-run-laptop page during first-run-laptop: [.WebGL-0x150400346200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+FAIL console warning on the 1366x768 first-run-laptop page during first-run-laptop: [.WebGL-0x150400346200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+FAIL console warning on the 1600x900 first-run page during first-run: [.WebGL-0x31bc01a84c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+FAIL console warning on the 1600x900 first-run page during first-run: [.WebGL-0x31bc01a84c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+FAIL console warning on the 1600x900 first-run page during first-run: [.WebGL-0x31bc01a84c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+FAIL console warning on the 1600x900 first-run page during first-run: [.WebGL-0x31bc01a84c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+STAGE0 FAILURES: 25

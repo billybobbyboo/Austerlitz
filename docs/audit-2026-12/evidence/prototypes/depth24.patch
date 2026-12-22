@@ -1,0 +1,16 @@
+--- austerlitz-command-map.html
++++ depth24.html
+@@ -11820,10 +11820,13 @@
+   g.setAttribute("uv",new THREE.Float32BufferAttribute([0,0, 2,0, 0,2],2));
+   return new THREE.Mesh(g,mat);
+ }
++var depth24Want=true;
+ function makeRT(w,h,half){
+   var o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,
+          format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false};
+   if(half) o.type=THREE.HalfFloatType;
++  if(!half||true){ if(!FX._d24){ FX._d24=1; } }
++  if(depth24Want){ var dt=new THREE.DepthTexture(Math.max(2,w|0),Math.max(2,h|0),THREE.UnsignedIntType); o.depthTexture=dt; }
+   var rt=new THREE.WebGLRenderTarget(Math.max(2,w|0),Math.max(2,h|0),o);
+   rt.texture.generateMipmaps=false;
+   FX.rts=(FX.rts||0)+1;   /* roadmap step 3 (SW-7): the render targets made, counted for the self-test */

@@ -1,0 +1,380 @@
+AUSTERLITZ COMMAND MAP: PROMPTS TO PASTE
+Written 22 December 2026 against main at 92e05b844b0b2e656807b81814dd97997fe6eb9a
+(build md5 bfda6af8f046d29848d60fb72bba77fb, 3,136,806 bytes).
+
+  1  First implementation PR: evidence first            use now
+  2  Second PR: clean ground, right headline            use after 1, or beside it
+  3  Third PR: the source trail                         use after 2 has merged
+  4  Independent technical review (another vendor)      use on the small-window PR
+  5  Independent history and product review (2nd model) use before Release A
+  6  Shared visual experiment brief                     optional, after Release B
+  7  Final release audit                                use before each release
+
+Copy from one row of equals signs to the next. Prompts 1, 2, 3 and 7 use AUDIT.md,
+ROADMAP.md and EVIDENCE.csv. They are in docs/audit-2026-12/ once that pull request
+is merged; until then, attach them. Do not give them to 4, 5 or 6: those readers
+should form their own view, and their prompts tell them not to open that folder.
+
+
+================================================================================
+PROMPT 1. EVIDENCE FIRST
+================================================================================
+Repository: billybobbyboo/Austerlitz. Work on a new branch from main and open a
+draft pull request. Do not merge it.
+
+I approve the wording changes listed below as historical data changes. They are
+the only data changes in this task.
+
+START
+1. Check main's current commit. This brief was written at 92e05b8. If main has
+   moved, read what changed, and stop and tell me if any passage below no longer
+   reads as quoted.
+2. Read CLAUDE.md, the top of CHANGELOG.md, docs/step4-evidence/readings.md
+   entries C1.5, C1.24, C1.27 and S7.29, and findings MA-01, MA-02, MA-04, MA-06
+   and MA-26 in AUDIT.md (docs/audit-2026-12/, or attached).
+3. Open the page images those four register entries link to. If a page does not
+   say what the register says, stop and tell me. Do not write around it.
+
+CHANGE A: THE WORDS
+Use these texts. If a source reading makes one wrong, propose a correction and
+explain it in the pull request instead of silently changing it.
+
+TOUR[6].x, last sentence becomes two:
+  "Buxhowden's columns are still attacking westward. His own report has the news
+  that the others were beaten reach him between one and two in the afternoon."
+
+ANALYSIS, id "cut", the sentence "Buxhowden did not learn that the centre had
+gone until about noon." becomes:
+  "Buxhowden's own report has the news reach him between one and two in the
+  afternoon; Mikhailovsky-Danilevsky has him fight on with the order to retire
+  already in hand, not knowing for certain that the centre was lost."
+
+EVENTS, id "buxhowden-blind", why becomes:
+  "Buxhowden's report has the news reach him between one and two;
+  Mikhailovsky-Danilevsky has him fight on after an order to retire. The interval
+  shown is this map's. Three columns go on attacking westward while the army
+  behind them is being taken apart."
+
+EVENTS, id "columns-move", dispute: before "The map moves the three columns",
+insert:
+  "Stutterheim has the III Column only just off the height by Pratzen at about
+  nine."
+
+SOURCE_NOTE.body[5], in the list of hours for the columns leaving the plateau,
+and FORMATIONS.prz track 1's timing note: add Stutterheim's "about nine" for the
+III Column, with its page.
+
+TOUR[3].x, end of the last sentence: after "by 07:25" insert
+  ", on this map's timing"
+and in its claim note replace "by up to an hour" with "by up to two hours",
+naming Stutterheim.
+
+ACTS, id "strike", line becomes:
+  "Soult climbs out of the fog onto a plateau three Allied columns have left and
+  a fourth is still crossing, and holds it against everything sent back."
+
+ACTS, id "advance", line: "Four columns go down" becomes
+  "Kienmayer's advance guard and three columns go down".
+The map itself keeps the IV Column on the plateau.
+
+CHANGE B: THE CLAIMS
+Give each changed text a claim in narrative.js that names its readings. Then give
+a claim to the four opening texts (TOUR[0], [5], [6], [7]) and the ten phase
+ledes. Where nothing you have read supports a text, mark it "uncertain" with the
+search you made, or propose new words. Never mark one "fact" to finish the list.
+
+CHANGE C: THE GUARD
+tools/visual/data-invariance.js keeps the first declaration of a name, so a later
+"var CONF_TEXT=..." replaces protected data and still passes. Make check:data
+fail when any guarded name is declared twice, or is assigned to, anywhere in the
+bundle. Prove it with two mutations run on a throwaway copy: a duplicate
+declaration and a plain assignment. If existing code already assigns to a guarded
+name legitimately, list it and ask me. Two unguarded
+names, FACE and _sfR, are also declared twice today: rename the later of each.
+
+CHANGE D: THE TIMEOUT
+tools/visual/ux2.js line 170-171 allows 15 seconds for a page that takes longer
+on a slow runner. ux3.js line 74 hides the same failure. Give both 120 seconds,
+as boot-check.js line 214 does, and make ux3.js report it. Change no threshold.
+
+MUST NOT CHANGE
+Any position, time, strength, grade, track or event interval. The interface. Any
+limit or baseline. Leave Kamensky's early turn (MA-07) alone.
+
+VERIFY
+npm run build; npm test; npm run check:data against the old reference, showing
+exactly the declarations you meant to change; archive the new build and move the
+reference; check:data again; check:chronology; check:contrast; check:selftest;
+check:visual. Run nothing beside check:visual. Report each result with its time.
+If a caption or the opening bar is now cut at any tested size, shorten the text
+and show me; do not move a limit.
+
+DONE WHEN
+- No text says "about noon" for Buxhowden's news without a named source.
+- Stutterheim's "about nine" is in all four places that date the III Column.
+- 0 of 4 opening texts and 0 of 10 ledes are unchecked.
+- Both mutations fail check:data, and the real build passes.
+- CHANGELOG.md lists every changed text: before, after, source, page.
+
+STOP AND ASK if a source page contradicts this brief, if any position or time
+would have to move, or if a check needs a looser limit. End with the pull request
+link, the before-and-after table, and anything you could not verify.
+
+
+================================================================================
+PROMPT 2. CLEAN GROUND, RIGHT HEADLINE
+================================================================================
+Use when Prompt 1's pull request is merged, or on a second branch beside it. If
+beside it, merge main and re-run every check before asking me to merge.
+
+Repository: billybobbyboo/Austerlitz. New branch from main, draft pull request,
+do not merge. Presentation only: check:data must show all guarded declarations
+identical.
+
+START
+Check main's current commit against 92e05b8 and confirm the line numbers below.
+Read CLAUDE.md and findings MA-03, MA-10, MA-11, MA-14, MA-18 and MA-23 in
+AUDIT.md.
+Reproduce MA-10 first: open the map, press Overview, then press F to switch
+visual effects off and on. With effects on, the ponds' edges are broken and an inner
+rectangle crosses the field; with them off, both go. The larger, fainter outer
+rectangle is the true edge of the modelled ground: leave it.
+
+DO, one commit each so any can be reverted alone
+1. app.js makeRT (3676): the scene target's depth buffer is 16-bit. Make it
+   24-bit (three r128: stencilBuffer:true, or a DepthTexture of UnsignedIntType).
+   Check a lost and restored context, resizing, and low tier. Look at GDEPTH.rt
+   (3048), which has the same fault, and say whether it needs it. If the roads now
+   look too bright, darken them in LAND_COL and show me both.
+2. The headline. Around 08:45-08:59 the caption and the Now tab lead with
+   Friant's march, not Soult's assault. Add a presentation table, one row a phase,
+   listing the events that may lead, in order. Use it in paintSituation (8122)
+   and goToEventAt (8499). Do not touch EVENTS or liveEvents: both are guarded.
+   Under "Whose eyes?" lead only with an event whose side that headquarters
+   commands; for the others show the phase.
+3. The rail. toClock (8352) returns fractions, so a press on 08:45 can read 08:44
+   in the wrong phase. Round to the whole minute.
+4. The plateau figure (8139). Round it to the nearest thousand everywhere it is
+   shown. After 08:45 show, as visible text and not a tooltip, "standing there at
+   starting strength; losses are not counted".
+5. The Now tab (shell.html 65-74). Put the phase's time, title and lede first,
+   the live readings after them. Keep #situation inside .dispatch.
+6. The opening's text. From 1080 px wide the rail beside it is empty while the
+   card covers the division it describes. Show the opening's words, Back, Next and
+   Skip in the rail. Below 1080 px leave it. Keep ids tour-next and tour-exit, the
+   focus order, and every word.
+7. The keyboard. The page's body is a Tab stop between the last place name and
+   "Study". Find what makes it one and remove it.
+8. The opening's cast, last and droppable. In the opening's four steps only,
+   label just the formations in the action, attackers and attacked, plus the live
+   events. The table from step 2 lists them. Name both sides: at 08:45 that means
+   Saint-Hilaire, Vandamme, Miloradovich, Kollowrat and Kamensky.
+9. The device route (tools/step6/perf-route.js and perf-run.html): add
+   ?order=reverse, which runs the same views last to first. Its fixed order mixes
+   the view up with how long the phone has been running.
+
+MUST NOT CHANGE
+Data, movement, event times, label tiers outside the opening, any limit or
+baseline.
+
+VERIFY
+npm run build; npm test; check:data; check:chronology; check:contrast;
+check:selftest; check:visual, alone on the machine. New assertions: the scene
+target has at least 24 depth bits; the lead at every fifth minute; whole minutes
+from the rail; no opening step's card over a formation it names. Test each new
+assertion by breaking the thing it guards.
+
+DONE WHEN
+- Matched captures at 1600 x 900, before and after: Overview 14:00, the ponds at
+  15:30, and wherever Play has the camera at 09:30. No teeth, no inner rectangle.
+- "Saint-Hilaire and Vandamme climb the slope" leads 08:45 to 08:59, and an event
+  from the phase's own row leads whenever one is live.
+- The phase title starts within 150 px of the tab bar at 1280 x 720 at every
+  phase. Today it is 173 to 423 px down.
+
+STOP AND ASK if a limit needs loosening, or if the 24-bit target costs more than
+1 ms a frame in the device route. I will then run that route on my desktop and
+iPhone, once forwards and once in reverse order: give me both addresses.
+
+
+================================================================================
+PROMPT 3. THE SOURCE TRAIL
+================================================================================
+Use only after Prompt 2's pull request has merged.
+
+Repository: billybobbyboo/Austerlitz. New branch from main, draft pull request,
+do not merge. Presentation only: guarded declarations stay identical.
+
+START
+Check main's current commit, and what has changed since 92e05b8. Read CLAUDE.md,
+MA-05, MA-08 and MA-17 in AUDIT.md, and UA-10 and UA-11 in
+docs/UX_ART_AUDIT.md. Then walk it yourself at 1280 x 720: play 08:45 to 09:30
+with Saint-Hilaire selected, pause, open the full dossier, find the day-track,
+press an anchor, try to get back to 09:30, open the sources. Write down each place
+you get lost. That list is your test.
+
+DO
+1. Order the full dossier: name and "How this is sourced"; the day-track; then
+   four sections, Now, Its day, Strength and dress, Sources, with a small index
+   that stays in view.
+2. Put wide values under their labels, so no text column is narrower than 200 px
+   in the 300 px panel.
+3. Make the day-track's anchors at least 24 x 24 px to press. After one is
+   pressed, offer "Back to 09:30", which restores the clock and leaves camera and
+   selection alone.
+4. Link each cited work to its page. The register files under docs/ already record
+   the image addresses. Generate the link table from them at build time; type no
+   address by hand. Mark links that leave the page. A dead link must not break the
+   dossier.
+5. On every plotted position show its basis: the reading, if the register names
+   that anchor and settles the place; otherwise "No source is named for this
+   position; it is this map's plot." The register mentions about half the anchors,
+   but a mention is not a proof of place. When unsure, use the second sentence.
+
+MUST NOT CHANGE
+Any claim, grade or position. "How this is sourced" stays visible without
+scrolling (the self-test checks it), so the day-track goes below it. Focus still
+returns to whatever opened a panel. No new clutter on the map.
+
+VERIFY
+As in Prompt 2, plus: every generated link resolves, checked once, listed in the
+pull request, and not part of the suite. Repeat your walk and show the difference.
+
+DONE WHEN
+- The day-track is in the first screen of the full dossier at 1280 x 720. Today it
+  is 4,717 px down.
+- From a formation to a linked source in three presses, and back with the same
+  clock, camera and selection.
+- Every plotted position shows one of the two basis lines.
+
+STOP AND ASK if a position's basis is a judgement call you cannot settle from the
+register. List them for me; do not decide them.
+
+
+================================================================================
+PROMPT 4. INDEPENDENT TECHNICAL REVIEW (for another vendor's model)
+================================================================================
+Review one pull request in billybobbyboo/Austerlitz: number [PASTE]. You did not
+write it. Read only: no commits, no comments on GitHub, no CI runs. Do not open
+docs/audit-2026-12/ until your report is written: it is an earlier AI audit.
+
+It is a single HTML page: Three.js r128, built by build.py. The pull request
+changes the layout for small windows and phones.
+
+First record the pull request's head commit and main's commit. Read the diff, then
+CLAUDE.md's rules, then the code around the diff. Read the author's description
+last. Build it in a separate copy and use it at 800 x 450, 1024 x 600, 390 x 844
+and 844 x 390, by keyboard, by touch, at 400% zoom, and turned while it plays.
+
+Look for
+- anything that worked before and does not now;
+- a test changed so that it passes, or one that would pass with the feature broken
+  (break it and see);
+- a panel covering a control, the selected formation or the live event;
+- focus lost or trapped when a panel opens, closes or the window is resized;
+- extra work on each frame;
+- a limit or baseline moved without the owner's word in the changelog.
+
+Report at most ten findings, worst first: file and line, how to reproduce, what
+happens, what should happen, and how sure you are. Say what you did not test. Do
+not suggest rewrites, frameworks or features. If it is sound, say so in a sentence.
+
+
+================================================================================
+PROMPT 5. INDEPENDENT HISTORY AND PRODUCT REVIEW (for a second model)
+================================================================================
+You are reviewing an interactive map of the battle of Austerlitz, 2 December 1805,
+before it is published. You did not build it, and an earlier AI audit exists, in
+docs/audit-2026-12/. Do not open it: I want your own reading.
+
+Repository: billybobbyboo/Austerlitz, commit [PASTE]. Read only. Confirm the
+commit before you start.
+
+PART 1. HISTORY, starting from the sources and not from the map
+Read these first, on the page: Stutterheim's account of 1806; Buxhowden's report
+to Kutuzov; Przybyszewski's report; Thiébault on the assault; Kutuzov's report;
+Mikhailovsky-Danilevsky on the left wing. The files under docs/*-evidence/ link to
+page images. Write your own half-page on when the plateau emptied, who was still
+there at the assault, and when Buxhowden knew. Only then open the map.
+
+Compare it with these texts: the four steps of the opening, the ten phase
+paragraphs, and every event between 07:00 and 14:00. For each, say supported,
+disputed and shown as disputed, disputed and not shown, or unsupported. Give the
+page for each objection. If two sources depend on each other, say so. Do not count
+a modern summary as a second witness.
+
+PART 2. THE VISITOR
+Go through once as a newcomer with five minutes, and once as someone who knows the
+battle and wants to check one claim. For each, write down where you hesitated, what
+you believed that the map did not mean, and whether you could say afterwards why the
+battle turned.
+
+REPORT, two pages at most
+The five things most worth changing before publication, in order, each with its
+evidence. Then what should not be touched. Mark what you could not open. Propose
+wording for any text you object to. Change nothing.
+
+
+================================================================================
+PROMPT 6. THE SHARED VISUAL EXPERIMENT
+================================================================================
+Give this, unchanged, to two models from different vendors. Fill the brackets first.
+
+One scene, one direction, two hours. Base: commit [PASTE] of
+billybobbyboo/Austerlitz. Confirm it before you start. Work on your own branch,
+experiment/[A or B]. No pull request. Another entrant has the same brief; do not
+look for their work, and do not open docs/audit-2026-12/.
+
+THE SCENE
+The assault on the Pratzen, 08:45 to 09:00: Saint-Hilaire and Vandamme climb out of
+the fog towards Miloradovich, Kollowrat and Kamensky. Two cameras: the phase's own
+view, and wherever Follow puts it at 08:55. Study, 1600 x 900 and 390 x 844.
+
+THE AIM
+Someone who has never heard of Austerlitz should be able to say, within ten
+seconds, who is attacking whom and that they are coming uphill out of fog. It should
+look like it belongs in a museum.
+
+YOU MAY change light, fog, ground colour, label choice, arrow treatment and camera
+framing for this scene.
+
+YOU MAY NOT change data, positions, times, strengths, grades or the words of any
+claim; hide that something is derived or disputed; add a library, a runtime, a
+download or a generated picture; change Three.js r128; or loosen a check.
+
+LIMITS
+At most 2.8 million triangles and 900 draw calls a frame on the desktop size, 1.62
+million on the phone. npm test, check:data and check:selftest pass.
+
+HAND IN, from both cameras and both sizes: matched captures of the base and yours
+at 08:45, 08:55 and 09:00; a 60-second recording at half speed; the diff; triangles
+and draw calls; and one paragraph on what you removed and why. Put no name or model
+on the captures. Stop at two hours even if unfinished, and say what is missing.
+
+
+================================================================================
+PROMPT 7. FINAL RELEASE AUDIT
+================================================================================
+Audit main of billybobbyboo/Austerlitz for release [A or B]. Read only: no commits,
+pull requests or CI runs. You may build and test in a separate copy. Use a fresh
+session that wrote none of the changes.
+
+1. Record main's commit. Confirm that the committed HTML, a fresh build and the
+   published page are byte-identical. List every pull request merged since 92e05b8.
+2. Run everything, in this order, with nothing beside check:visual: build,
+   check:baseline, npm test, check:data, check:chronology, check:contrast,
+   check:selftest, check:visual, check:report. A skipped check is not a pass. CI
+   skips the full visual check on most runs: say whether it ran on this exact build.
+3. Take each "done when" line of the merged pull requests and test it yourself.
+4. Walk three journeys at 1600 x 900 and 390 x 844: a newcomer's five minutes; one
+   formation from 08:45 to 09:30 and to its source and back; the keyboard only.
+5. Read the four opening texts and ten phase paragraphs against their cited pages.
+6. List every limit or baseline moved since 92e05b8 and the owner's words allowing
+   it. One without them blocks release.
+7. Check that CHANGELOG.md, README.md and the page's own notes agree with the build.
+8. Read the desktop and iPhone reports I attach. If I attach none for this build,
+   say performance is unverified.
+
+Answer in one page: release, release with named exceptions, or do not release.
+Then the evidence. Then what remains unknown. Do not fix anything.
+================================================================================

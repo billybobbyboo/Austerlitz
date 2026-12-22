@@ -1,0 +1,58 @@
+--- harness.js
++++ harness-C.js
+@@ -510,7 +510,7 @@
+        pressed; and the Watch view of the low Pratzen case held in a dwell at the phase-3 event start 09:00 keeps every threshold
+        of its view (the darkness limit, map text at AA as rendered, drops within its limit), its event lit and named */
+     AT="pacing"; if(ASKIP.has("rest")){ report.live=LIVE; } else {
+-    if(await has(first,"DWELL","Play by a real key press and the Watch view in a dwell")){
++    if(false&&await has(first,"DWELL","Play by a real key press and the Watch view in a dwell")){
+       const pr=[];
+       await first.evaluate(()=>{ setPresentation("study"); stopPlay(); setClock(730,{instant:true,force:true,camera:false}); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); });
+       await first.keyboard.press(" "); await first.waitForFunction(()=>clock>730,null,{timeout:20000}).catch(()=>{});   /* a frame or two (software WebGL) */
+@@ -534,7 +534,7 @@
+     /* Stage 3E (docs/STAGE3_SPEC.md section H): by real key presses, Space and Enter on a focused button press it and do not
+        toggle play; a key with Ctrl does nothing; "?" opens the overlay, Tab stays in it, Esc closes it and focus returns */
+     AT="keys 3E";
+-    if(await has(first,"KEYS","Space, Enter, the arrows, Ctrl+C and the \"?\" overlay by real key presses")){
++    if(false&&await has(first,"KEYS","Space, Enter, the arrows, Ctrl+C and the \"?\" overlay by real key presses")){
+       const kr=[], K={};
+       await first.evaluate(()=>{ setPresentation("study"); stopPlay(); setSpeed(1); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); });
+       await first.focus('.spd-btn[data-s="2"]'); await first.keyboard.press(" ");
+@@ -653,7 +653,7 @@
+          disclosure, focus into it, Esc closing it with focus back on its button, a tool's press closing it); the dispatch sheet's grip and its
+          phase list (a phase by a click); the speed button through the four speeds; a dossier sheet above the timeline with the card given
+          way; the rail sheet above the timeline, closed by its own button; each sheet within its height; then the page given back its size */
+-      if(await first.evaluate(()=>typeof setMenu==="function")){
++      if(false){
+         AT="phone"; const PH={};
+         await size(390,844); await first.evaluate(()=>{ closeFirst(null); setPresentation("study"); select(null,null); setPanels(false); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); });
+         const st=()=>first.evaluate(()=>{ const q=s=>document.querySelector(s), r=s=>{ const e=q(s); if(!e) return null; const b=e.getBoundingClientRect(), cs=getComputedStyle(e);
+@@ -691,7 +691,7 @@
+          390 x 844, 360 x 800, 430 x 932, 402 x 714 and 844 x 390; the layout is the width's and the height's, so this page is narrowed to each), in
+          Study and in Watch: 08:45's message brought by a real PageDown on the time rail from 08:40, its box against the switch's (where it is shown)
+          and every shown control's but the map layer's own (a button, a link, an input, a tab, a slider), measured, then hidden again */
+-      if(await first.evaluate(()=>typeof flash==="function"&&!!document.getElementById("timerail"))){
++      if(false){
+         AT="toast"; const TS=[];
+         for(const sz of [[1600,900],[1366,768],[1280,720],[1024,768],[390,844],[360,800],[430,932],[402,714],[844,390]]) for(const pres of ["study","watch"]){
+           await size(sz[0],sz[1]);
+@@ -723,7 +723,8 @@
+          08:45's, 0 px over the presentation switch and over every shown control, and placed again since the change (TOAST.placed). The message is held
+          for these reads as the block above holds it; its own lifetime, unheld, is read after them */
+       if(await first.evaluate(()=>typeof flash==="function"&&typeof toastRelayout==="function"&&!!document.getElementById("timerail"))){
+-        AT="toast layout";
++        AT="toast layout"; first.setDefaultTimeout(240000);
++        await first.evaluate(()=>{ window.__gap=[]; let p=performance.now(); (function f(){ const n=performance.now(); if(n-p>500) window.__gap.push([Math.round(p),Math.round(n-p)]); p=n; requestAnimationFrame(f); })(); });
+         const READ=()=>{ const t=document.getElementById("toast"), v=document.getElementById("viewmode"), a=t.getBoundingClientRect();
+           const shown=e=>{ if(!e) return false; const q=e.getBoundingClientRect(); if(!(q.width>0&&q.height>0)) return false; for(let n=e;n&&n.nodeType===1;n=n.parentElement){ const s=getComputedStyle(n); if(s.display==="none"||s.visibility==="hidden"||+s.opacity===0) return false; } return true; };
+           const ov=(p,q)=>Math.round(Math.max(0,Math.min(p.right,q.right)-Math.max(p.left,q.left))*Math.max(0,Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top)));
+@@ -742,7 +743,8 @@
+         const TL=[];
+         const run=async(name,w,h,pres,staff,steps)=>{ const c={name:name, reads:[]}; c.reads.push(Object.assign({step:"shown"},await begin(w,h,pres,staff)));
+           for(const [label,act] of steps){ await act(); c.reads.push(Object.assign({step:label},await after())); } TL.push(c); };
+-        const click=sel=>async()=>{ await first.click(sel); };
++        const click=sel=>async()=>{ const t0=Date.now(), a=await first.evaluate(()=>{ window.__gap.length=0; return performance.now(); }); await first.click(sel);
++          const q=await first.evaluate(()=>({now:performance.now(),gaps:window.__gap.slice(),pres:presentation,mode:mode})); console.log("CLICK "+sel+" took "+(Date.now()-t0)+" ms; gaps between frames over 500 ms: "+JSON.stringify(q.gaps.map(g=>[Math.round(g[0]-a),g[1]]))+" "+q.pres+" "+q.mode); };
+         await run("watch-study 1600x900",1600,900,"watch",false,[["to Study",click('.vm-btn[data-vm="study"]')],["to Watch",click('.vm-btn[data-vm="watch"]')]]);
+         await run("study-watch 1600x900",1600,900,"study",false,[["to Watch",click('.vm-btn[data-vm="watch"]')],["to Study",click('.vm-btn[data-vm="study"]')]]);
+         await run("resize 1600x900-1024x768 study",1600,900,"study",false,[["to 1024x768",()=>size(1024,768)],["to 1600x900",()=>size(1600,900)]]);

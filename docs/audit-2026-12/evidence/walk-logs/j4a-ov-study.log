@@ -1,0 +1,11 @@
+boot 25549 159.0.8154.112
+j4a-ov-study-240 {"clock":240,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"play|Play"} dt 7510 
+240 {"placed":31,"cap":"THE DECEPTION\n·\nDispositions in the dark\n·\ninterval\nFriant's division at Raigern since the night","ev":[["raigern",1]]}
+j4a-ov-study-450 {"clock":450,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"play|Play"} dt 14053 
+450 {"placed":25,"cap":"THE ALLIED ADVANCE\n·\nThe Allied left opens the battle\n·\nhour disputed\nThe Allied columns begin to leave the plateau","ev":[["columns-move",1],["counter-march",1]]}
+j4a-ov-study-525 {"clock":525,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"play|Play"} dt 16400 
+525 {"placed":26,"cap":"THE PRATZEN STRIKE\n·\nSoult storms the heights\n·\ninterval\nFriant's leading brigade reaches the Goldbach","ev":[["davout",1],["soult",1],["decision",1]]}
+j4a-ov-study-570 {"clock":570,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"play|Play"} dt 23653 
+570 {"placed":27,"cap":"THE PRATZEN STRIKE\n·\nThe crisis on the Pratzeberg\n·\nFriant retakes Telnitz, then loses it again","ev":[["telnitz-retaken",1],["face-about",0.42],["davout",0.42],["soult",0.42]]}
+console []
+DONE

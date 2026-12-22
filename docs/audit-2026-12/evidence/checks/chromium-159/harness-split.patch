@@ -1,0 +1,94 @@
+--- harness.orig.js
++++ harness.js
+@@ -176,7 +176,9 @@
+   /* an earlier run's cases of the same build are kept (--only runs add up), if it was made by this harness in the same mode */
+   if(fs.existsSync(rp)&&!SELFTEST_ONLY){ try{ const old=JSON.parse(fs.readFileSync(rp,"utf8"));
+     if(old.md5===report.md5&&old.mode&&!old.mode.selftestOnly&&!!old.mode.legacy===LEGACY){ report.cases=old.cases||{}; if(old.selfTest) report.selfTest=old.selfTest; } }catch(e){} }
+-  const LIVE={};
++  /* DISPOSABLE (the audit's copy only): blocks named in AUDIT_SKIP are left out, and every finished block is saved as it ends */
++  const ASKIP=new Set((process.env.AUDIT_SKIP||"").split(",").filter(Boolean)), ATAG=process.env.AUDIT_TAG||"x";
++  const LIVE=new Proxy({},{set(o,k,v){ o[k]=v; try{ fs.writeFileSync(path.join(out,"live-"+ATAG+".json"),JSON.stringify(o)); }catch(e){} return true; }});
+   const pages={}; let current=null, currentKey=null;
+   /* fresh cases get their own page; the rest share one page per viewport. A page that is no longer
+      needed is closed at once: the pre-Stage-0 build renders every frame, and a hidden page still
+@@ -380,7 +382,7 @@
+   const first=pages.last;
+   if(TEST&&first){
+     AT="self-test";
+-    const st=await first.evaluate(()=>window.AUSTERLITZ_DEBUG&&AUSTERLITZ_DEBUG.selfTest?AUSTERLITZ_DEBUG.selfTest():null);
++    const st=ASKIP.has("selftest")?null:await first.evaluate(()=>window.AUSTERLITZ_DEBUG&&AUSTERLITZ_DEBUG.selfTest?AUSTERLITZ_DEBUG.selfTest():null);
+     report.selfTest=st;
+     if(st) st.checks.forEach(ch=>console.log((ch.ok?"PASS ":"FAIL ")+ch.name+"  "+ch.detail));
+     /* Stage 3C (docs/STAGE3_SPEC.md section H): the slider by real key presses, from 10:00 (a build with the one timeline) */
+@@ -450,32 +452,32 @@
+        mouse, touch and keys (UA-17); the phase row and the caption at 1024, 1280 and 1440 px (UA-13); the panels' scrollbars (UA-12). Pages of its
+        own (a mouse at 1600 x 900 resized through the sizes, a touch page, an iPhone's); judged in thresholds.js checkUx1 */
+     AT="ux1";
+-    if(await has(first,"UX1","the map key and the timeline under real input (UI/UX roadmap step 1)")){
++    if(!ASKIP.has("ux1")&&await has(first,"UX1","the map key and the timeline under real input (UI/UX roadmap step 1)")){
+       const UX=require("./ux1.js");
+       LIVE.ux1=await UX.runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" ux1"+(dev?" ("+dev+")":""),dev),settle,{selftestOnly:SELFTEST_ONLY,log:s=>console.log(s)}); }
+     /* UI/UX roadmap step 2 (docs/UX_ART_AUDIT.md UA-01, UA-15; tools/visual/ux2.js; judged by thresholds.js checkUx2): the Landscape's label tiers
+        and Watch's set while the clock plays, on pages of the block's own (a desktop's at 1440 x 900 and a phone's) */
+     AT="ux2";
+-    if(await has(first,"MLT","the Landscape's label tiers (UI/UX roadmap step 2)")){
++    if(!ASKIP.has("ux2")&&await has(first,"MLT","the Landscape's label tiers (UI/UX roadmap step 2)")){
+       const UX2=require("./ux2.js");
+       LIVE.ux2=await UX2.runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" ux2"+(dev?" ("+dev+")":""),dev),settle,{selftestOnly:SELFTEST_ONLY,log:s=>console.log(s)}); }
+     /* UI/UX roadmap step 3 (docs/UX_ART_AUDIT.md UA-02; tools/visual/ux3.js; judged by thresholds.js checkUx3): who moves the camera, by real input,
+        on pages of the block's own (a desktop's at 1440 x 900, its reduced-motion pass, and a phone's for the coincident set's chooser) */
+     AT="ux3";
+-    if(await has(first,"UX3","who moves the camera (UI/UX roadmap step 3)")){
++    if(!ASKIP.has("ux3")&&await has(first,"UX3","who moves the camera (UI/UX roadmap step 3)")){
+       const UX3=require("./ux3.js");
+       LIVE.ux3=await UX3.runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" ux3"+(dev?" ("+dev+")":""),dev),settle,{selftestOnly:SELFTEST_ONLY,log:s=>console.log(s)}); }
+     /* UI/UX roadmap step 4 (docs/UX_ART_AUDIT.md UA-03, UA-04; tools/visual/ux4.js; judged by thresholds.js checkUx4): the first frame on fresh pages
+        (1600 x 900, 1366 x 768, a phone's), its focus and ways out by real keys and clicks, and the key's grades on screen at every layout */
+     AT="ux4";
+-    if(await has(first,"UX4","the first frame (UI/UX roadmap step 4)")){
++    if(!ASKIP.has("ux4")&&await has(first,"UX4","the first frame (UI/UX roadmap step 4)")){
+       const UX4=require("./ux4.js");
+       LIVE.ux4=await UX4.runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" ux4"+(dev?" ("+dev+")":""),dev),settle,{selftestOnly:SELFTEST_ONLY,log:s=>console.log(s)}); }
+     /* UI/UX roadmap step 5 (docs/UX_ART_AUDIT.md UA-08; tools/visual/ux5.js; judged by thresholds.js checkUx5): the paper plate entered by real clicks on
+        fresh pages (1600 x 900, 1366 x 768, 1280 x 720; check:selftest 1366 x 768 and the window to 1280 x 720), a drag and the Overview's button, and a
+        phone's paper map by taps */
+     AT="ux5";
+-    if(await has(first,"UX5","the paper plate (UI/UX roadmap step 5)")){
++    if(!ASKIP.has("ux5")&&await has(first,"UX5","the paper plate (UI/UX roadmap step 5)")){
+       const UX5=require("./ux5.js");
+       LIVE.ux5=await UX5.runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" ux5"+(dev?" ("+dev+")":""),dev),settle,{selftestOnly:SELFTEST_ONLY,log:s=>console.log(s)}); }
+     /* Stage 8, implementation PR 8C (decision 240 (a); docs/STAGE8_SPEC.md sections 3.5 and 15): the map layer in motion. On a page of its own at
+@@ -487,7 +489,7 @@
+        never-dropped items hidden, remnants out of rule, items drawn that the reading does not know, and the state it ends in. Judged in
+        thresholds.js checkLive (MOTION) */
+     AT="motion";
+-    if(await has(first,"MLS","the map layer in motion: the 16 motions and the four by real input")){
++    if(!ASKIP.has("motion")&&await has(first,"MLS","the map layer in motion: the 16 motions and the four by real input")){
+       /* the self-test's page (check:selftest, CI): two of the four by real input, the right-button drag and the wheel on the paper map (each
+          real-input motion costs a round trip a frame); check:visual drives all four. The block itself is motion.js's (runBlock; since 8D also
+          run by tools/stage8/motion-8d.js), with each run's formations' visibility (decision 257 (b)) */
+@@ -501,13 +503,13 @@
+        and every second frame compared pixel for pixel with the same state drawn without culling. Judged in thresholds.js checkLive (CULLMOTION);
+        check:visual only (a few minutes of drawn frames under software WebGL) */
+     AT="cull";
+-    if(!SELFTEST_ONLY&&await has(first,"CULL","culling in motion: the sequences compared with and without it")){
++    if(!SELFTEST_ONLY&&!ASKIP.has("cull")&&await has(first,"CULL","culling in motion: the sequences compared with and without it")){
+       const CM=require("./cullmotion.js");
+-      LIVE.cull=await CM.runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" cull"+(dev?" ("+dev+")":""),dev),settle,{log:s=>console.log(s)}); }
++      LIVE.cull=await CM.runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" cull"+(dev?" ("+dev+")":""),dev),settle,{log:s=>console.log(s),only:process.env.AUDIT_CULL?process.env.AUDIT_CULL.split("|"):null}); }
+     /* Stage 4D (docs/STAGE4_SPEC.md section D.4; decisions 74, 75): Play by a real key press runs at half speed, its button
+        pressed; and the Watch view of the low Pratzen case held in a dwell at the phase-3 event start 09:00 keeps every threshold
+        of its view (the darkness limit, map text at AA as rendered, drops within its limit), its event lit and named */
+-    AT="pacing";
++    AT="pacing"; if(ASKIP.has("rest")){ report.live=LIVE; } else {
+     if(await has(first,"DWELL","Play by a real key press and the Watch view in a dwell")){
+       const pr=[];
+       await first.evaluate(()=>{ setPresentation("study"); stopPlay(); setClock(730,{instant:true,force:true,camera:false}); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); });
+@@ -892,6 +894,7 @@
+         hv.push(tag+": "+r.columns+" columns, "+r.gaps+" with a gap under the horizon, the gap within "+r.worst+" of the sky above it");
+         LIVE.horizon.push({name:name,factor:fk,tag:tag,columns:r.columns,gaps:r.gaps,worst:r.worst}); }
+       report.horizon=hv; console.log("the horizon: "+hv.join("; ")); }
++    }
+     report.live=LIVE;
+   }
+   AT="compare";

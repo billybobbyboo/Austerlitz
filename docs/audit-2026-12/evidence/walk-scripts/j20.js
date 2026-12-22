@@ -1,0 +1,6 @@
+// start-up failure (three.js refused), forced colours, 400% zoom equivalent (320x256)
+const {chromium}=require('playwright');const L=require('./lib');const fs=require('fs');
+(async()=>{const b=await chromium.launch({args:["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]});const out=[];
+ {const p=await(await b.newContext({viewport:{width:1280,height:720}})).newPage();await p.route(/three(\.min)?\.js$/,r=>r.abort());await p.goto('file://<audit-work>/walk/app.html');await p.waitForTimeout(1500);out.push(['fail',await p.evaluate(()=>({t:document.getElementById('boot-fail').innerText.slice(0,500),f:document.activeElement.innerText}))]);await L.shot(p,'j20-bootfail');}
+ for(const [n,o] of [['forced',{viewport:{width:1280,height:720},forcedColors:'active'}],['zoom320',{viewport:{width:320,height:256},deviceScaleFactor:4}]]){const p=await L.open(b,o);p.setDefaultTimeout(120000);await L.shot(p,'j20-'+n+'-first');await p.keyboard.press('Escape');await p.waitForTimeout(1200);await L.shot(p,'j20-'+n);out.push([n,await p.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth,free:landFreeRect()}))]);await p.context().close();}
+ fs.writeFileSync('j20.log',out.map(x=>JSON.stringify(x)).join('\n')+'\nDONE\n');await b.close();})().catch(e=>{fs.writeFileSync('j20.log','ERR '+e.message)});

@@ -1,5 +1,28 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · Independent audit and the next two weeks' roadmap
+
+**Status: on `claude/intelligent-cannon-l1v94t`, a draft PR into `main`, for review, not merged.** An independent audit of the build at `92e05b8` (the merge
+of #116): `docs/audit-2026-12/AUDIT.md`, with the plan (`ROADMAP.md`), 83 measurements (`EVIDENCE.csv`), prompts to paste (`NEXT-PROMPTS.txt`) and its
+captures, logs, reviewers' reports, walk scripts and prototype patches in `docs/audit-2026-12/evidence/`. **No build, source, data, check or limit
+changes:** `austerlitz-command-map.html` is unchanged, 3,136,806 bytes, md5 `bfda6af8f046d29848d60fb72bba77fb`, and `check:baseline` stays on it. The
+scripts and patches are evidence only: none is in the suite, bundled or applied.
+
+- **What it holds:** a verdict (not yet publishable as "defensible": the opening's "about noon" is contradicted by a reading the register grades A),
+  32 findings (MA-01 to MA-32), two treatments of the assault compared on one camera, the state of UA-01 to UA-22, and five product PRs with a records PR,
+  releases at day 7 and day 14.
+- **What was verified** (in a separate copy, `evidence/checks/`): the fresh build is the committed file; `check:baseline`; `npm test`; `check:data` (143 of
+  143); `check:chronology` (0 errors, the 4 named conflicts).
+- **What was not** (`AUDIT.md` section 9, `evidence/checks/chromium-159/`): on the audit's Chromium 159, not the pinned 141, `check:contrast`,
+  `check:selftest`, `check:visual` and `check:report` exited non-zero, no cause of it a fault in the map: a graphics-driver console note `CONSOLE_ALLOW` does not
+  name; one in-app check of 360 (the tiers' surfaces) reading `style.background`, which 159 returns as "none" for "transparent"; and a 45.5 MB
+  result in one message (`tools/visual/motion.js`, `hybrid-3600`), which loses the page. All 41 views pass and every contrast measure is clean. The live
+  blocks after the lost page, run in a disposable copy with the limits unchanged, pass but for the motion block's visibility baselines (11 of 26 runs
+  missed on 159, by up to 5%; the totals within their ceilings) and one inconclusive timing case. On 141 this PR's CI passes `check:contrast` and
+  `check:selftest`; `check:visual` was not run on it (the same build passed it in run 44260893369). Rendering was software WebGL, so MA-10 (the 16-bit
+  depth buffer) is unconfirmed on real graphics hardware. No device, no screen reader and no visitor took part.
+- **Open, the owner's:** decisions D1 to D7 (`ROADMAP.md`); nothing is decided, and no historical wording is changed.
+
 ## 2026-11 · UI/UX roadmap step 5: the paper plate (UA-08)
 
 **Status: on `claude/paper-plate-presentation-11l8zs` (from `main` at `78ba837`, #115's merge), a draft PR into `main`, for review, not merged.**

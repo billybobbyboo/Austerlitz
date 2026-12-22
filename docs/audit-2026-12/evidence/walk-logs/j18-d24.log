@@ -1,0 +1,6 @@
+boot 44465 159.0.8154.112
+j18-d24-follow570 {"clock":570,"sel":null,"cam":[-75,37.9,42],"tgt":[7,10,12],"mode":"terrain","playing":false,"focus":"play|Play"} dt 20394 
+j18-d24-ponds930 {"clock":930,"sel":null,"cam":[-150,175,150],"tgt":[-45,-1,95],"mode":"terrain","playing":false,"focus":"play|Play"} dt 21108 
+j18-d24-ponds930-clean {"clock":930,"sel":null,"cam":[-150,175,150],"tgt":[-45,-1,95],"mode":"terrain","playing":false,"focus":"restore|Show interface"} dt 15517 
+console []
+DONE

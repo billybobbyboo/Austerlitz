@@ -1,0 +1,11 @@
+boot 26616 159.0.8154.112
+j4b-ov-study-780 {"clock":780,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"play|Play"} dt 14228 
+780 {"placed":26,"cap":"THE COLLAPSE\n·\nThe centre turns south\n·\ninterval\nThe French centre turns south","ev":[["wheel",1],["guard-broken",1],["guard-attack",1],["hq-forward",0.23],["buxhowden-blind",0.23]]}
+j4b-ov-study-960 {"clock":960,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"play|Play"} dt 17101 
+960 {"placed":24,"cap":"THE COLLAPSE\n·\nAugezd, the ponds and the ice","ev":[]}
+j4b-ov-study-750 {"clock":750,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"play|Play"} dt 14225 
+750 {"placed":28,"cap":"THE ARMY DIVIDED\n·\nThe Russian Guard at Stare Vinohrady\n·\nhour disputed\nDavout resumes the offensive","ev":[["davout-resumes",1],["hq-forward",1],["buxhowden-blind",1],["guard-broken",1],["guard-attack",1]]}
+j4b-ov-study-990 {"clock":990,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"play|Play"} dt 14421 
+990 {"placed":25,"cap":"THE COLLAPSE\n·\nAugezd, the ponds and the ice\n·\nhour disputed\nOrganised resistance ends","ev":[["end",1]]}
+console []
+DONE

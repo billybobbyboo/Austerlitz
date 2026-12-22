@@ -1,0 +1,9 @@
+boot 47305 159.0.8154.112
+j14-a-base {"clock":570,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"restore|Show interface"} dt 11817 
+info {"def":24,"ver":"WebGL 2.0 (OpenGL ES 3.0 Chromium)","fx":true,"field":[[458,69],[1329,70],[1362,838],[437,839]],"hole":[[504,151],[1284,152],[1307,747],[490,747]],"eye":[-39,535,67],"GW":[360,310]}
+j14-b-noapron {"clock":570,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"restore|Show interface"} dt 14520 
+j14-c-bias {"clock":570,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"restore|Show interface"} dt 17349 
+j14-d-fxoff {"clock":570,"sel":null,"cam":[-38.8,535.1,67],"tgt":[-38.8,0.5,4],"mode":"terrain","playing":false,"focus":"restore|Show interface"} dt 33870 
+info {"def":24,"ver":"WebGL 2.0 (OpenGL ES 3.0 Chromium)","fx":false,"field":[[458,69],[1329,70],[1362,838],[437,839]],"hole":[[504,151],[1284,152],[1307,747],[490,747]],"eye":[-39,535,67],"GW":[360,310]}
+console []
+DONE

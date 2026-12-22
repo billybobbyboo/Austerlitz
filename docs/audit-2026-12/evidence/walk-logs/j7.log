@@ -1,0 +1,15 @@
+boot 25574 159.0.8154.112
+j7-1 {"clock":240,"sel":null,"cam":[-230,134.8,211],"tgt":[-28,-0.6,1],"mode":"terrain","playing":false,"focus":"tour-next|Next"} dt 22475 
+{"box":[403,474,963,661],"t":"Opening, step 1 of 4\nThe battlefield\n\nTen kilometres of open Moravian farmland. The French army, marked in blue, is to the west; to the east are the Russians and the Austrians, marked in amber. Between them runs the Goldbach, a small stream in its valley, and behind it stands the Pratzen plateau, the high ground in the centre of the field.\n\nBack\nNext\nSkip"}
+j7-2 {"clock":525,"sel":null,"cam":[-136,46.1,31],"tgt":[-6,4.6,-3],"mode":"terrain","playing":false,"focus":"tour-next|Next"} dt 40303 
+{"box":[403,497,963,661],"t":"Opening, step 2 of 4\nThe French strike\n\nAt about a quarter to nine Saint-Hilaire and Vandamme climb out of the fog onto a plateau the Allies are leaving. Two divisions, the Guard held back, against a column still filing off the heights.\n\nBack\nNext\nSkip"}
+covered ["Saint-Hilaire's Division"]
+j7-3 {"clock":660,"sel":null,"cam":[-75,37.9,42],"tgt":[7,10,12],"mode":"terrain","playing":false,"focus":"tour-next|Next"} dt 72927 
+{"box":[403,497,963,661],"t":"Opening, step 3 of 4\nThe army divided\n\nWith the plateau gone the Allied army is in two halves that can no longer help one another. Buxhowden's columns are still attacking westward and will not learn what has happened behind them until about noon.\n\nBack\nNext\nSkip"}
+covered ["Saint-Hilaire's Division","Kamensky's Brigade"]
+j7-4 {"clock":870,"sel":null,"cam":[-122,95.1,2],"tgt":[-18,4.2,68],"mode":"terrain","playing":false,"focus":"tour-next|Finish"} dt 64941 
+{"box":[403,497,963,661],"t":"Opening, step 4 of 4\nThe collapse\n\nThe French centre turns ninety degrees and comes down off the heights into the rear of the Allied left. A way out for them is the neck of dry ground at Augezd, under guns on ground the Allies held at dawn.\n\nBack\nFinish\nSkip"}
+covered ["Saint-Hilaire's Division","Grenadier Division","Third Column"]
+j7-end {"clock":240,"sel":null,"cam":[-38.8,567.1,70.6],"tgt":[-38.8,0.5,3.8],"mode":"terrain","playing":false,"focus":"play|Play"} dt 48042 
+console []
+DONE

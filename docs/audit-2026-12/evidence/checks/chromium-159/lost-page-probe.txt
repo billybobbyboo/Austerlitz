@@ -1,0 +1,21 @@
+0.2s browser 159.0.8154.112 mode blank
+0.2s EVENT frame navigated about:blank...
+5.6s blank page: 500 frames, 9.1 MB as JSON: returned 500
+24.5s blank page: 1560 frames, 28.6 MB as JSON: returned 1560
+29.8s blank page: 2000 frames: LOST: page.evaluate: Execution context was destroyed, most likely because of a navigation.
+29.8s EVENT page close
+29.8s EVENT browser disconnected
+0.1s browser 159.0.8154.112 mode map
+0.3s EVENT frame navigated file:///<audit-work>/...
+15.5s EVENT console warning [.WebGL-0x197c01a10c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+18.1s EVENT console warning [.WebGL-0x197c01a10c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+18.2s EVENT console warning [.WebGL-0x197c01a10c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+20.8s EVENT console warning [.WebGL-0x197c01a10c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+39.4s ready; heap MB 98
+66.6s the 3,600 frames ran to their end in the page, nothing returned but this: {"frames":3631,"clock":999.9999999999831,"ctxLost":false,"items":49} heap MB 98
+66.8s size of the result: 45.5 MB as JSON
+97.3s returned in messages of 300 frames: 3631 of 3631
+104.5s returned in one message: LOST: page.evaluate: Execution context was destroyed, most likely because of a navigation.
+104.5s the page afterwards: {"map":true,"driver":true,"result":true,"clock":999.9999999999831}
+104.5s EVENT page close
+104.5s EVENT browser disconnected
