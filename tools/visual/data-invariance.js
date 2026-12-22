@@ -3,7 +3,8 @@
    node tools/visual/data-invariance.js <original.html> <patched.html>   (exit 1 if any DATA changed)
    The script is parsed with acorn; every top-level declaration is compared by its exact source
    text. DATA below is the historical, geographic and model foundation (the verified correction
-   work): it must be byte-identical. Everything else is rendering or interface, and is listed. */
+   work): it must be byte-identical. Everything else is rendering or interface, and is listed.
+   Since December 2026 each guarded name must also be declared once and never written to (names(), below). */
 const fs=require("fs"), path=require("path");
 let acorn; try{ acorn=require("acorn"); }catch(e){ acorn=require(path.join(__dirname,"node_modules","acorn")); }
 const [A,B]=process.argv.slice(2).map(p=>path.resolve(p));
@@ -62,6 +63,62 @@ function decls(src){
   });
   return m;
 }
+/* The names themselves (December 2026, the independent audit's MA-26): the comparison below reads each guarded name's first declaration, so a
+   second "var CONF_TEXT=..." further down, or a plain "CONF_TEXT=...", replaced the protected data on the page and still passed. Now, in the
+   patched build, every guarded name must have exactly one declaration at script level (a var or a function inside a block counts: it is the
+   script's too), and nothing anywhere may write to it: assign to the name, to a property reached from it, or to it as a property of window.
+   A local variable of the same name is another variable and is not counted (the scopes are followed). FILLS names the writes the build has
+   always had, each in a guarded function whose text is itself compared byte for byte. The owner allowed exactly these
+   (22 December 2026); any other fails. Not seen: a write through another name
+   (var f=FORMATIONS.dok; f.x=1), a method that changes its object (push, Object.assign), eval. */
+const FILLS={"regionalLevel":["_RS","_RM"],"buildCover":["covWood","covMarsh","covVill","covRoad","covWater","covVine","covWoodP"],"buildGrid":["gridH","gridCurv"],"castleGround":["CASTLE_GROUND"]};
+function names(src,guarded){
+  const ast=acorn.parse(src,{ecmaVersion:2020,sourceType:"script",locations:true}), G=new Set(guarded), decl=new Map(), writes=[], fills=[], all=new Map();
+  const isFn=n=>n.type==="FunctionDeclaration"||n.type==="FunctionExpression"||n.type==="ArrowFunctionExpression";
+  const kids=n=>Object.keys(n).filter(k=>k!=="loc").map(k=>n[k]).filter(x=>x&&typeof x==="object");
+  const ids=(p,out)=>{ if(!p) return out;   /* the names and the member expressions a pattern writes */
+    if(p.type==="Identifier"||p.type==="MemberExpression") out.push(p);
+    else if(p.type==="ObjectPattern") p.properties.forEach(q=>ids(q.type==="RestElement"?q.argument:q.value,out));
+    else if(p.type==="ArrayPattern") p.elements.forEach(q=>ids(q,out));
+    else if(p.type==="AssignmentPattern") ids(p.left,out);
+    else if(p.type==="RestElement") ids(p.argument,out);
+    return out; };
+  /* the var and function names of one function (or of the script), blocks included, inner functions not entered */
+  const hoisted=(n,f)=>{ if(Array.isArray(n)){ n.forEach(x=>hoisted(x,f)); return; }
+    if(n.type&&isFn(n)){ if(n.type==="FunctionDeclaration") f(n.id); return; }
+    if(n.type==="VariableDeclaration"&&n.kind==="var") n.declarations.forEach(d=>ids(d.id,[]).forEach(f));
+    kids(n).forEach(x=>hoisted(x,f)); };
+  /* let, const and class names a block declares itself */
+  const lexical=(list,f)=>list.forEach(n=>{ if(n.type==="VariableDeclaration"&&n.kind!=="var") n.declarations.forEach(d=>ids(d.id,[]).forEach(f)); else if(n.type==="ClassDeclaration") f(n.id); });
+  const top=id=>{ const l=all.get(id.name)||[]; l.push(id.loc.start.line); all.set(id.name,l); };
+  hoisted(ast.body,top); lexical(ast.body,top);
+  all.forEach((l,k)=>{ if(G.has(k)) decl.set(k,l); });
+  const glob=(n,sc)=>n.type==="ThisExpression"?sc.length===0:n.type==="Identifier"&&/^(window|self|globalThis|top|parent|frames)$/.test(n.name)&&!sc.some(s=>s.has(n.name));
+  const prop=m=>!m.computed?m.property.name:m.property.type==="Literal"?String(m.property.value):null;
+  (function walk(n,sc,where){
+    if(Array.isArray(n)){ n.forEach(x=>walk(x,sc,where)); return; }
+    let s=null; const add=id=>{ (s=s||new Set()).add(id.name); };
+    if(n.type&&isFn(n)){ n.params.forEach(p=>ids(p,[]).forEach(add)); if(n.type==="FunctionExpression"&&n.id) add(n.id); hoisted(n.body,add); }
+    else if(n.type==="BlockStatement") lexical(n.body,add);
+    else if(n.type==="SwitchStatement") n.cases.forEach(c=>lexical(c.consequent,add));
+    else if(n.type==="ForStatement"&&n.init) lexical([n.init],add);
+    else if(n.type==="ForInStatement"||n.type==="ForOfStatement") lexical([n.left],add);
+    else if(n.type==="CatchClause"&&n.param) ids(n.param,[]).forEach(add);
+    const inner=s?sc.concat(s):sc;
+    const hit=t=>{ let r=t, path=[]; while(r.type==="MemberExpression"){ path.unshift(r); r=r.object; }
+      let name=null; if(r.type==="Identifier"&&G.has(r.name)&&!inner.some(x=>x.has(r.name))) name=r.name;
+      else if(path.length&&glob(r,inner)&&G.has(prop(path[0]))) name=prop(path[0]);
+      if(!name) return; const w={name,line:n.loc.start.line,where,text:src.slice(n.start,Math.min(n.end,n.start+70)).replace(/\s+/g," ")};
+      ((FILLS[where]||[]).includes(name)?fills:writes).push(w); };
+    if(n.type==="AssignmentExpression") ids(n.left,[]).forEach(hit);
+    else if(n.type==="UpdateExpression") hit(n.argument);
+    else if(n.type==="UnaryExpression"&&n.operator==="delete") hit(n.argument);
+    else if((n.type==="ForInStatement"||n.type==="ForOfStatement")&&n.left.type!=="VariableDeclaration") ids(n.left,[]).forEach(hit);
+    Object.keys(n).filter(k=>k!=="loc").forEach(k=>{ const x=n[k]; if(!x||typeof x!=="object") return;
+      if(Array.isArray(x)) x.forEach(y=>{ if(y) walk(y,inner,n.type==="Program"&&y.type==="FunctionDeclaration"?y.id.name:where); }); else walk(x,inner,where); });
+  })(ast,[],"the script");
+  return {decl,writes,fills,twice:[...all].filter(([k,l])=>l.length>1&&!G.has(k))};
+}
 const a=split(A), b=split(B), da=decls(a.script), db=decls(b.script);
 const changed=[], added=[], removed=[];
 for(const [k,v] of da){ if(!db.has(k)) removed.push(k); else if(db.get(k)!==v) changed.push(k); }
@@ -84,5 +141,13 @@ console.log("Removed ("+removed.length+"): "+(removed.join(", ")||"none"));
 const cssA=a.head.slice(a.head.indexOf("<style>"),a.head.indexOf("</style>")), cssB=b.head.slice(b.head.indexOf("<style>"),b.head.indexOf("</style>"));
 console.log("\nOutside the script: CSS "+(cssA===cssB?"identical":"changed (+"+(cssB.length-cssA.length)+" bytes; the original rules are "+(cssB.startsWith(cssA.slice(0,-1))?"kept verbatim, additions appended":"edited")+")")+
   "; markup "+(a.head.slice(a.head.indexOf("</style>"))===b.head.slice(b.head.indexOf("</style>"))?"identical":"changed")+"; closing "+(a.tail===b.tail?"identical":"changed"));
+/* the names: one declaration each, and no write but the fills named above */
+const single=[].concat(...[...dataSet].map(k=>k.split(","))), N=names(b.script,single);
+const twice=single.filter(k=>(N.decl.get(k)||[]).length>1), gone=single.filter(k=>!N.decl.has(k));
+console.log("\nNAMES ("+single.length+" guarded): "+(twice.length?"DECLARED MORE THAN ONCE: "+twice.map(k=>k+" (script lines "+N.decl.get(k).join(", ")+")").join(", "):"each declared once")+
+  (gone.length?"; NOT DECLARED: "+gone.join(", "):"")+"; "+(N.writes.length?"WRITTEN TO: "+N.writes.map(w=>w.name+" in "+w.where+", script line "+w.line+": "+w.text).join("; "):"none written to")+
+  " but the "+N.fills.length+" fills in "+[...new Set(N.fills.map(w=>w.where))].join(", ")+
+  "\n  unguarded names declared twice (reported only): "+(N.twice.map(([k,l])=>k+" (script lines "+l.join(", ")+")").join(", ")||"none"));
+bad+=twice.length+gone.length+N.writes.length;
 console.log(bad?"\nDATA CHANGED: "+bad:"\nAll "+dataSet.size+" DATA declarations are byte-identical to the original build.");
 process.exit(bad?1:0);

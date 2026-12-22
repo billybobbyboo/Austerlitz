@@ -24,13 +24,13 @@
   "tour": 9
  },
  "byClaim": {
-  "interpretation (by class)": 76,
-  "unchecked": 463,
-  "attributed": 88,
-  "disputed": 80,
-  "uncertain": 6,
-  "derived": 2,
-  "interpretation": 11
+  "interpretation (by class)": 74,
+  "interpretation": 21,
+  "unchecked": 447,
+  "attributed": 92,
+  "disputed": 82,
+  "uncertain": 7,
+  "derived": 3
  },
  "rows": [
   {
@@ -49,9 +49,47 @@
    "file": "data.js",
    "line": 53,
    "label": null,
-   "text": "Napoleon has deliberately given up the Pratzen plateau and left his right, along the lower Goldbach, looking thin enough to invite attack. Weyrother's Allied orders, read out at Krzenowitz after midnight to commanders who largely did not understand them, send four of five columns south-west across the French front. Fog fills the Goldbach valley. Soult's two assault divisions are standing in it, invisible from the heights.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Napoleon has deliberately given up the Pratzen plateau and left his right, along the lower Goldbach, looking thin enough to invite attack. Weyrother's Allied orders, read out at Krzenowitz after midnight to commanders many of whom understood them poorly, send four of five columns south-west across the French front. Fog fills the Goldbach valley. Soult's two assault divisions are standing in it, invisible from the heights.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9533, p. 441",
+     "rd": "corr11.p441.proclamation"
+    },
+    {
+     "src": "marbot1891",
+     "at": "t. I, p. 259",
+     "rd": "marbot.p259.trap"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 107",
+     "rd": "materialien1806.p107.dictated-eight",
+     "side": "dictated at Krzenowitz the evening before, then put to Kutuzov"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "pp. 232-234",
+     "rd": "mikhailovsky1846.p232-234.dispositions-night",
+     "side": "explained to the column chiefs at Kutuzov's in the middle of the night"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 36",
+     "rd": "sokolov2006.p36.allies-and-orders"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    },
+    {
+     "src": "marbot1891",
+     "at": "t. I, p. 260",
+     "rd": "marbot1891.p260.centre-ravine"
+    }
+   ]
   },
   {
    "ref": "PHASES[#0].events[0]",
@@ -137,8 +175,34 @@
    "line": 61,
    "label": null,
    "text": "Kienmayer's Austrian advance guard attacks Telnitz, the southernmost village on the Goldbach. Legrand's thin line holds the buildings and the vineyard bank above them, and the village changes hands repeatedly. Behind Kienmayer, Dokhturov's I Column is coming down off the southern end of the plateau.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 50-51",
+     "rd": "stutterheim1806de.p50-51.zwey-mahl"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 49-52",
+     "rd": "stut1806de.p49-52.telnitz"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 177-178",
+     "rd": "mikhailovsky1844.p177-178.eighth-hour-telnitz"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 123, pp. 192-193",
+     "rd": "davout1885.no123.p192-193.plus-belle-resistance"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 41-42",
+     "rd": "stutterheim1806de.p41-42.soult-line"
+    }
+   ]
   },
   {
    "ref": "PHASES[#1].events[0]",
@@ -205,9 +269,42 @@
    "file": "data.js",
    "line": 68,
    "label": null,
-   "text": "Langeron and Przybyszewski attack Sokolnitz village, its castle and the pheasantry beyond. On the plateau the 4th Column, which was meant to replace the troops leaving the heights, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Langeron and Przybyszewski attack Sokolnitz village, its castle and the pheasantry beyond. On the plateau the 4th Column, ordered to follow the others down, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 160",
+     "rd": "schoenhals1873.p160.sokolnitz-jaeger"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 180",
+     "rd": "mikhailovsky1844.p180.castle-wimpffen-reserve"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 37",
+     "rd": "sokolov2006.p37.sokolnitz-26e-leger"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 181",
+     "rd": "md1844.p181.ninth-hour",
+     "side": "the cavalry's crossing holds up the 4th Column"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 60-61",
+     "rd": "stut1806de.p60-61.ninehours",
+     "side": "the 4th Column ordered off only later, to give the others time"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    }
+   ]
   },
   {
    "ref": "PHASES[#2].events[0]",
@@ -277,8 +374,46 @@
    "line": 75,
    "label": null,
    "text": "Saint-Hilaire and Vandamme climb out of the fog into sunlight onto a plateau the 4th Column is still crossing. Saint-Hilaire makes for the Pratzeberg south of Pratzen village, Vandamme for Stare Vinohrady, the 'old vineyards', north-east of the village. Kutuzov, riding with the 4th Column, sees the danger and begins pulling troops back. The Allied centre is being broken, but the plateau will not be firmly French until about 11:00.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 60-61",
+     "rd": "stut1806de.p60-61.ninehours"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 161",
+     "rd": "schoenhals1873.p161.iv-column-march"
+    },
+    {
+     "src": "marbot1891",
+     "at": "t. I, p. 260",
+     "rd": "marbot1891.p260.centre-ravine"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 462-463",
+     "rd": "thiebault3_1894.p462-463.augezd-sokolnitz"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 161-162",
+     "rd": "schoenhals1873.p161-162.vandamme-miloradovich"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 66",
+     "rd": "stut.p66.two-hours",
+     "side": "about two hours' fighting on the heights"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 469",
+     "rd": "thieb.p469.trois-heures",
+     "side": "three full hours"
+    }
+   ]
   },
   {
    "ref": "PHASES[#3].events[0]",
@@ -439,8 +574,48 @@
    "line": 85,
    "label": null,
    "text": "Kamensky's brigade, marching for Sokolnitz at the tail of Langeron's column, sees the French on the height behind it, turns about and attacks. Jurczek's Austrians join in and Saint-Hilaire is pushed back toward the crest. In the same hour, and independently, Lannes begins his advance astride the Olmütz highway in the north.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 186-187",
+     "rd": "md1844.p186-187.kamensky~C1.10",
+     "side": "Kamensky turned his brigade on his own"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 161",
+     "rd": "schoenhals1873.p161.kamensky-langeron",
+     "side": "Langeron sent the brigade"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 255-258",
+     "rd": "kutuzov1951.p255-258.relation",
+     "side": "Kutuzov ordered it (his official report)"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 63-64",
+     "rd": "stut.p63-64.jurczeck"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 162-163",
+     "rd": "schoenhals1873.p162-163.jurschek"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 475-476",
+     "rd": "thiebault3_1894.p475-476.pouzet"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 195-197",
+     "rd": "mikhailovsky1844.p195-197.lannes-krug-holubitz",
+     "side": "Napoleon orders Lannes forward only once the centre is won"
+    }
+   ]
   },
   {
    "ref": "PHASES[#4].events[0]",
@@ -553,8 +728,52 @@
    "line": 94,
    "label": null,
    "text": "Liechtenstein's and Uvarov's horse charge the French cavalry screen and Murat answers with Nansouty's and d'Hautpoul's cuirassiers. The Santon and its eighteen guns hold the flank, Blasowitz falls; in Thiers, Lannes then carries Holubitz and Krug and parts Bagration's infantry from Liechtenstein's cavalry, while in Schönhals Bagration's line is broken later, by Caffarelli's, Suchet's and d'Hautpoul's attacks. On the plateau, Saint-Hilaire's brigades carry their part of the Pratzen heights with their own charge, as Thiébault tells it, and Schönhals has Soult send Levasseur's brigade to support their right.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 317-318",
+     "rd": "thiers1845.p317-318.blaziowitz-levered",
+     "side": "Lannes parts Bagration's infantry from Liechtenstein's cavalry after Blasowitz falls"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 165-166",
+     "rd": "schoenhals1873.p165-166.bagration",
+     "side": "Bagration's line is broken later, after the plateau is lost"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 166",
+     "rd": "schoenhals1873.p166.posthaus-suchet",
+     "side": "Bagration's line is broken later, after the plateau is lost"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 57-58",
+     "rd": "stutterheim1806de.p57-58.kellermann-caffarelli-line"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 58-61",
+     "rd": "sokolov2006.p58-61.north-afternoon"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-184",
+     "rd": "sokolov2006.p183-184.v-corps-17e"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 475-476",
+     "rd": "thiebault3_1894.p475-476.pouzet"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 161",
+     "rd": "schoenhals1873.p161.levasseur"
+    }
+   ]
   },
   {
    "ref": "PHASES[#5].events[0]",
@@ -790,8 +1009,46 @@
    "line": 112,
    "label": null,
    "text": "With the plateau secure and the Allied right pushed back beyond Blasowitz, Napoleon turns his centre ninety degrees. Saint-Hilaire and Vandamme come down off the heights onto the back of Buxhowden's three columns, supported by the Guard and the grenadier division, while Davout resumes the offensive from the west. Przybyszewski's column, caught between them in Sokolnitz, is surrounded.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 195-197",
+     "rd": "mikhailovsky1844.p195-197.lannes-krug-holubitz",
+     "side": "part of Soult's corps, the Guard and the grenadiers sent at the rear of the three columns"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 199",
+     "rd": "mikhailovsky1844.p199.guard-augezd"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 169",
+     "rd": "schoenhals1873.p169.guard-infantry-not-engaged",
+     "side": "neither the Guard infantry nor the grenadiers in action"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 479",
+     "rd": "thiebault3_1894.p479.coteau-sokolnitz"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 462-463",
+     "rd": "thiebault3_1894.p462-463.augezd-sokolnitz"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 269-270",
+     "rd": "kutuzov1951.p269-270.przybyszewski"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 72-73",
+     "rd": "stutterheim1806de.p72-73.sokolnitz-franceschi"
+    }
+   ]
   },
   {
    "ref": "PHASES[#7].events[0]",
@@ -4259,9 +4516,15 @@
    "file": "data.js",
    "line": 469,
    "label": null,
-   "text": "Commands the whole southern attack. Remained unaware of the collapse on the plateau until around noon; Langeron, a hostile witness, alleged that he was drunk.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Commands the whole southern attack. His own report has the news of the defeat behind him reach him between one and two in the afternoon; Langeron, a hostile witness, alleged that he was drunk.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 241-242",
+     "rd": "kutuzov1951.p241-242.buxhowden"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.buxhowden.track[\"2\"].obj",
@@ -5106,9 +5369,34 @@
    "file": "data.js",
    "line": 553,
    "label": null,
-   "text": "the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Przybyszewski's report gives it (Kutuzov, documents, 1951, pp. 269-270); Schönhals has the II and III Columns leave at half past seven (1873, p. 160): grade B; the arrival is derived.",
-   "claim": "unchecked",
-   "by": []
+   "text": "the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Przybyszewski's report gives it (Kutuzov, documents, 1951, pp. 269-270); Schönhals has the II and III Columns leave at half past seven (1873, p. 160), and Stutterheim has the III Column only just off the height by Pratzen at about nine (1806, p. 60): grade B; the arrival is derived.",
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 101-106",
+     "rd": "mat1806.p101-106.disposition",
+     "side": "the march at seven, as ordered"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 269-270",
+     "rd": "kutuzov1951.p269-270.przybyszewski",
+     "side": "the III Column off at seven (its commander's report)"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 160",
+     "rd": "schoenhals1873.p160.half-past-seven",
+     "side": "the II and III Columns off at half past seven"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 60-61",
+     "rd": "stut1806de.p60-61.ninehours",
+     "side": "the III Column only just off the height by Pratzen at about nine"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.prz.track[\"2\"].obj",
@@ -7720,9 +8008,50 @@
    "file": "data.js",
    "line": 826,
    "label": null,
-   "text": "Open questions, left unresolved rather than guessed: the pattern of Russian infantry flags; whether Grenz infantry wore brown in 1805; whether vines stood at Telnitz and at Stare Vinohrady in 1805; the upper bound of the Russian Guard's attack; Bagration's exact line at dawn; whether the Posoritz post house stood in 1805 where the maps of 1826-52 show the post; Krug's position in 1805, and Bellowitz's, which no source read fixes; how wet the Goldbach's bottom was in December 1805 (the map draws marsh beside the lower brook from the land as recorded, not from an account of the day, which had the meres frozen); whether the Sokolnitz castle's grounds were walled and the pheasantry enclosed (neither is drawn); which of the two channels the cadastral sketch of 1825 draws north of the Sokolnitz castle carried the Goldbach in 1805 (the map draws today's, beside the avenue; the other lies about 110-150 m from it); whether the highway east of the Santon ran in 1805 where the cadastral sketches of 1826 and the survey of 1836-52 draw it, as the map draws it; Kologrivov's command of the Guard cavalry on 2 December, which Sokolov's order of battle gives, Schönhals's table only over the whole Guard and Duffy's heading only among the reserve's generals (Mikhailovsky-Danilevsky and the Chevalier Guard's history have him command the Guard cavalry at Olmütz and on the march, and the Chevalier Guard came up in Maliutin's separate column); when Blasowitz fell; when Napoleon took post on the Zuran; when Bernadotte's corps, Drouet's division with it, crossed the Goldbach; how many guns stood by the chapel of St Anthony, and whose; how many men drowned in the meres; how Suchet's and Caffarelli's divisions were numbered on the day (Suchet's the 3rd of V Corps in both October returns read, Gazan's the 2nd on 26 October; Caffarelli's, under Bisson on 28 October, the 1st of III Corps); the brigade of Gladkov, which Duffy's order of battle names and no other source read does; whether Uvarov's regiments were with Liechtenstein's column or had gone to Bagration the evening before; the numbers of Rivaud's and Drouet's divisions in I Corps, which the October returns give differently; and the hours on which the accounts read disagree with each other or with this map's timing: when the columns left the plateau (at 07:00 as the disposition ordered, the I Column at seven in Buxhowden's and Kutuzov's reports and so on the map, half past six for the left wing in Schönhals, between seven and eight in Mikhailovsky-Danilevsky; the II and III Columns at 07:30 in Schönhals, the III at 07:00 in Przybyszewski's report and the II coming down at 08:00 in Buxhowden's; all three from 07:00 on the map), when Kamensky turned his brigade about (no account read gives the hour; at 09:45 in the event, in the 08:45 phase in his brigade's record), when Rapp's counter-charge went in (by about noon in Schönhals, before one by the order of the Bulletin's narrative, about 13:00 in Rapp's and Ségur's memoirs; from 11:15 on the map), when Friant's division left Raigern (at 05:00, or between 05:30 and 06:00, in Davout's two reports, about 06:00 in Sokolov; at 05:00 on the map, with its leading brigade at the Goldbach about 09:00, as in Stutterheim and the Moniteur's remarks of 1806, and Telnitz in French hands at 09:30, then lost again, as in Davout's report), and when Bagration's corps fell back (with Blasowitz's fall on the map, 11:15; after an attack on its left toward noon in Schönhals). The map keeps its timing for Kamensky's turn, Rapp's charge and Bagration's corps. Duffy (1977) and Smith (1998), cited here for strengths, were not read. Kamensky's musketeer regiment is named here as Mikhailovsky-Danilevsky names it, Ryazhsk; the Materialien of 1806 give Ryazan, as this map earlier cited from Duffy, which is kept as the other reading. Two known limits of the terrain model are left as they are rather than reshaped to fit: its stream beds are not downhill at every point (reverse gradients of up to about 10 m within a reach), and from the chapel of St Anthony the centre of the Satschan pond is only just in sight (from a 3 m eye, by about 0.4 m), although Lejeune has Napoleon at the end on a knoll above Augezd facing the lakes, which this map takes to be the chapel's height.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Open questions, left unresolved rather than guessed: the pattern of Russian infantry flags; whether Grenz infantry wore brown in 1805; whether vines stood at Telnitz and at Stare Vinohrady in 1805; the upper bound of the Russian Guard's attack; Bagration's exact line at dawn; whether the Posoritz post house stood in 1805 where the maps of 1826-52 show the post; Krug's position in 1805, and Bellowitz's, which no source read fixes; how wet the Goldbach's bottom was in December 1805 (the map draws marsh beside the lower brook from the land as recorded, not from an account of the day, which had the meres frozen); whether the Sokolnitz castle's grounds were walled and the pheasantry enclosed (neither is drawn); which of the two channels the cadastral sketch of 1825 draws north of the Sokolnitz castle carried the Goldbach in 1805 (the map draws today's, beside the avenue; the other lies about 110-150 m from it); whether the highway east of the Santon ran in 1805 where the cadastral sketches of 1826 and the survey of 1836-52 draw it, as the map draws it; Kologrivov's command of the Guard cavalry on 2 December, which Sokolov's order of battle gives, Schönhals's table only over the whole Guard and Duffy's heading only among the reserve's generals (Mikhailovsky-Danilevsky and the Chevalier Guard's history have him command the Guard cavalry at Olmütz and on the march, and the Chevalier Guard came up in Maliutin's separate column); when Blasowitz fell; when Napoleon took post on the Zuran; when Bernadotte's corps, Drouet's division with it, crossed the Goldbach; how many guns stood by the chapel of St Anthony, and whose; how many men drowned in the meres; how Suchet's and Caffarelli's divisions were numbered on the day (Suchet's the 3rd of V Corps in both October returns read, Gazan's the 2nd on 26 October; Caffarelli's, under Bisson on 28 October, the 1st of III Corps); the brigade of Gladkov, which Duffy's order of battle names and no other source read does; whether Uvarov's regiments were with Liechtenstein's column or had gone to Bagration the evening before; the numbers of Rivaud's and Drouet's divisions in I Corps, which the October returns give differently; and the hours on which the accounts read disagree with each other or with this map's timing: when the columns left the plateau (at 07:00 as the disposition ordered, the I Column at seven in Buxhowden's and Kutuzov's reports and so on the map, half past six for the left wing in Schönhals, between seven and eight in Mikhailovsky-Danilevsky; the II and III Columns at 07:30 in Schönhals, the III at 07:00 in Przybyszewski's report and only just off the height by Pratzen at about nine in Stutterheim (1806, p. 60), and the II coming down at 08:00 in Buxhowden's; all three from 07:00 on the map), when Kamensky turned his brigade about (no account read gives the hour; at 09:45 in the event, in the 08:45 phase in his brigade's record), when Rapp's counter-charge went in (by about noon in Schönhals, before one by the order of the Bulletin's narrative, about 13:00 in Rapp's and Ségur's memoirs; from 11:15 on the map), when Friant's division left Raigern (at 05:00, or between 05:30 and 06:00, in Davout's two reports, about 06:00 in Sokolov; at 05:00 on the map, with its leading brigade at the Goldbach about 09:00, as in Stutterheim and the Moniteur's remarks of 1806, and Telnitz in French hands at 09:30, then lost again, as in Davout's report), and when Bagration's corps fell back (with Blasowitz's fall on the map, 11:15; after an attack on its left toward noon in Schönhals). The map keeps its timing for Kamensky's turn, Rapp's charge and Bagration's corps. Duffy (1977) and Smith (1998), cited here for strengths, were not read. Kamensky's musketeer regiment is named here as Mikhailovsky-Danilevsky names it, Ryazhsk; the Materialien of 1806 give Ryazan, as this map earlier cited from Duffy, which is kept as the other reading. Two known limits of the terrain model are left as they are rather than reshaped to fit: its stream beds are not downhill at every point (reverse gradients of up to about 10 m within a reach), and from the chapel of St Anthony the centre of the Satschan pond is only just in sight (from a 3 m eye, by about 0.4 m), although Lejeune has Napoleon at the end on a knoll above Augezd facing the lakes, which this map takes to be the chapel's height.",
+   "claim": "uncertain",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 101-106",
+     "rd": "mat1806.p101-106.disposition"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 241-242",
+     "rd": "kutuzov1951.p241-242.buxhowden"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 255-258",
+     "rd": "kutuzov1951.p255-258.relation"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 157-159",
+     "rd": "schoenhals1873.p157-159.departure"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 177",
+     "rd": "md1844.p177.eighth-hour"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 160",
+     "rd": "schoenhals1873.p160.half-past-seven"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 269-270",
+     "rd": "kutuzov1951.p269-270.przybyszewski"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 60-61",
+     "rd": "stut1806de.p60-61.ninehours"
+    }
+   ]
   },
   {
    "ref": "SOURCE_NOTE.body[6]",
@@ -8030,9 +8359,25 @@
    "file": "analysis.js",
    "line": 40,
    "label": null,
-   "text": "With the plateau taken, the Allied army was in two halves that could no longer support one another. Buxhowden's columns, roughly 38,000 to 40,000 men, were west and south of the heights; Bagration and the Guard were north and east of them. Buxhowden did not learn that the centre had gone until about noon. From this point the French hold the interior lines on their enemy's own battlefield.",
-   "claim": "unchecked",
-   "by": []
+   "text": "With the plateau taken, the Allied army was in two halves that could no longer support one another. Buxhowden's columns, roughly 38,000 to 40,000 men, were west and south of the heights; Bagration and the Guard were north and east of them. Buxhowden's own report has the news reach him between one and two in the afternoon; Mikhailovsky-Danilevsky has him fight on with the order to retire already in hand, not knowing for certain that the centre was lost. From this point the French hold the interior lines on their enemy's own battlefield.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 241-242",
+     "rd": "kutuzov1951.p241-242.buxhowden"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 202",
+     "rd": "mikhailovsky1844.p202.retreat-through-telnitz"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "p. 253",
+     "rd": "mikhailovsky1846.p253.order-to-retire"
+    }
+   ]
   },
   {
    "ref": "ANALYSIS[#guard].text",
@@ -8723,7 +9068,7 @@
    "file": "analysis.js",
    "line": 111,
    "label": "knew / doc",
-   "text": "From about noon, that the plateau was lost and the army was cut in two.",
+   "text": "That the plateau was lost and the army was cut in two.",
    "claim": "unchecked",
    "by": []
   },
@@ -9151,9 +9496,32 @@
    "file": "analysis.js",
    "line": 232,
    "label": null,
-   "text": "Four columns go down into the Goldbach villages. The centre of the Allied position empties behind them.",
-   "claim": "interpretation (by class)",
-   "by": []
+   "text": "Kienmayer's advance guard and three columns go down into the Goldbach villages. The centre of the Allied position empties behind them.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 101-106",
+     "rd": "mat1806.p101-106.disposition"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration",
+     "side": "the fourth column ordered down as well"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 177",
+     "rd": "md1844.p177.eighth-hour"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 60-61",
+     "rd": "stut1806de.p60-61.ninehours",
+     "side": "the 4th Column ordered off later than the others"
+    }
+   ]
   },
   {
    "ref": "ACTS[#strike].line",
@@ -9161,9 +9529,38 @@
    "file": "analysis.js",
    "line": 234,
    "label": null,
-   "text": "Soult climbs out of the fog onto ground the Allies have just left, and holds it against everything sent back.",
-   "claim": "interpretation (by class)",
-   "by": []
+   "text": "Soult climbs out of the fog onto a plateau three Allied columns have left and a fourth is still crossing, and holds it against everything sent back.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 60-61",
+     "rd": "stut1806de.p60-61.ninehours",
+     "side": "the III Column only just off the height, the 4th coming up"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 161",
+     "rd": "schoenhals1873.p161.iv-column-march",
+     "side": "the III Column's tail just leaving, the 4th arriving"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 504",
+     "rd": "thiebault3_1894.p504.half-past-eight",
+     "side": "Kamensky's brigade and the 4th Column still there in full"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 66",
+     "rd": "stut.p66.two-hours"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 66",
+     "rd": "stutterheim1806de.p66.bey-pratzen-stehen"
+    }
+   ]
   },
   {
    "ref": "ACTS[#divided].line",
@@ -9232,7 +9629,7 @@
    "file": "analysis.js",
    "line": 253,
    "label": null,
-   "text": "When the columns left the plateau: the disposition ordered all the columns to march at 07:00, and the I Column left its camp at seven (Buxhowden's and Kutuzov's reports), as did the III Column in Przybyszewski's report; Schönhals has the left wing off at half past six and the II and III Columns at 07:30, Buxhowden's report the II Column coming down at 08:00, and Mikhailovsky-Danilevsky the first three columns between seven and eight. The map moves the three columns from 07:00, the disposition's hour.",
+   "text": "When the columns left the plateau: the disposition ordered all the columns to march at 07:00, and the I Column left its camp at seven (Buxhowden's and Kutuzov's reports), as did the III Column in Przybyszewski's report; Schönhals has the left wing off at half past six and the II and III Columns at 07:30, Buxhowden's report the II Column coming down at 08:00, and Mikhailovsky-Danilevsky the first three columns between seven and eight. Stutterheim has the III Column only just off the height by Pratzen at about nine. The map moves the three columns from 07:00, the disposition's hour.",
    "claim": "disputed",
    "by": [
     {
@@ -9270,6 +9667,12 @@
      "at": "pp. 269-270",
      "rd": "kutuzov1951.p269-270.przybyszewski",
      "side": "the III Column at seven (Przybyszewski's report)"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 60",
+     "rd": "stut1806de.p60-61.ninehours",
+     "side": "the III Column only just off the height by Pratzen at about nine"
     },
     {
      "src": "kutuzov1951",
@@ -10285,9 +10688,25 @@
    "file": "analysis.js",
    "line": 333,
    "label": null,
-   "text": "Contemporaries put it about noon. Three columns go on attacking westward while the army behind them is being taken apart.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Buxhowden's report has the news reach him between one and two; Mikhailovsky-Danilevsky has him fight on after an order to retire. The interval shown is this map's. Three columns go on attacking westward while the army behind them is being taken apart.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 241-242",
+     "rd": "kutuzov1951.p241-242.buxhowden"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 202",
+     "rd": "mikhailovsky1844.p202.retreat-through-telnitz"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "p. 253",
+     "rd": "mikhailovsky1846.p253.order-to-retire"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#davout-resumes].n",
@@ -10620,8 +11039,14 @@
    "line": 376,
    "label": null,
    "text": "Ten kilometres of open Moravian farmland. The French army, marked in blue, is to the west; to the east are the Russians and the Austrians, marked in amber. Between them runs the Goldbach, a small stream in its valley, and behind it stands the Pratzen plateau, the high ground in the centre of the field.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "derived",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 39-41",
+     "rd": "stutterheim1806de.p39-41.krzenowitz-defiles"
+    }
+   ]
   },
   {
    "ref": "TOUR[1].x",
@@ -10649,7 +11074,7 @@
    "file": "analysis.js",
    "line": 382,
    "label": null,
-   "text": "From seven o'clock the Allied left goes down into the villages and stays there. Watch the figure on the plateau outline, a reading derived from the plotted positions with every man counted once: the Allied strength on the heights falls from about 41,000 at 04:00 to about 21,500 by 07:25, about half of it gone before a shot is fired at the plateau.",
+   "text": "From seven o'clock the Allied left goes down into the villages and stays there. Watch the figure on the plateau outline, a reading derived from the plotted positions with every man counted once: the Allied strength on the heights falls from about 41,000 at 04:00 to about 21,500 by 07:25, on this map's timing, about half of it gone before a shot is fired at the plateau.",
    "claim": "derived",
    "by": [
     {
@@ -10661,6 +11086,11 @@
      "src": "materialien1806",
      "at": "pp. 101-106",
      "rd": "mat1806.p101-106.disposition"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 60",
+     "rd": "stut1806de.p60-61.ninehours"
     }
    ]
   },
@@ -10681,8 +11111,48 @@
    "line": 386,
    "label": null,
    "text": "At about a quarter to nine Saint-Hilaire and Vandamme climb out of the fog onto a plateau the Allies are leaving. Two divisions, the Guard held back, against a column still filing off the heights.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 466",
+     "rd": "segur1873.p466.dix-minutes",
+     "side": "the two divisions appear at eight"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 504",
+     "rd": "thiebault3_1894.p504.half-past-eight",
+     "side": "the signal on an aide's report at half past eight"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 60-61",
+     "rd": "stut1806de.p60-61.ninehours",
+     "side": "the French columns move at about nine"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 159-161",
+     "rd": "schoenhals1873.p159-161.nine",
+     "side": "the order to attack at about nine"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 161",
+     "rd": "schoenhals1873.p161.iv-column-march"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 450",
+     "rd": "corr11_1863.p450.reserve-defined"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 169",
+     "rd": "schoenhals1873.p169.guard-infantry-not-engaged"
+    }
+   ]
   },
   {
    "ref": "TOUR[6].x",
@@ -10690,9 +11160,30 @@
    "file": "analysis.js",
    "line": 388,
    "label": null,
-   "text": "With the plateau gone the Allied army is in two halves that can no longer help one another. Buxhowden's columns are still attacking westward and will not learn what has happened behind them until about noon.",
-   "claim": "unchecked",
-   "by": []
+   "text": "With the plateau gone the Allied army is in two halves that can no longer help one another. Buxhowden's columns are still attacking westward. His own report has the news that the others were beaten reach him between one and two in the afternoon.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 241-242",
+     "rd": "kutuzov1951.p241-242.buxhowden"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 202",
+     "rd": "mikhailovsky1844.p202.retreat-through-telnitz"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "p. 243",
+     "rd": "mikhailovsky1846.p243.buxhowden-telnitz"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "p. 253",
+     "rd": "mikhailovsky1846.p253.order-to-retire"
+    }
+   ]
   },
   {
    "ref": "TOUR[7].x",
@@ -10701,8 +11192,34 @@
    "line": 390,
    "label": null,
    "text": "The French centre turns ninety degrees and comes down off the heights into the rear of the Allied left. A way out for them is the neck of dry ground at Augezd, under guns on ground the Allies held at dawn.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 195-197",
+     "rd": "mikhailovsky1844.p195-197.lannes-krug-holubitz"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 462-463",
+     "rd": "thiebault3_1894.p462-463.augezd-sokolnitz"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 74-75",
+     "rd": "stut.p74-75.kapelle-teich"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 168",
+     "rd": "schoen.p168.artillery-iv-garde"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 105",
+     "rd": "materialien1806.p105.retraite-kobelnitz"
+    }
+   ]
   },
   {
    "ref": "TOUR[8].x",

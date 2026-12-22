@@ -14,7 +14,7 @@ const SETS={
   wp10p:{block:"wp10pChecks", M:[
     {name:"none", rep:[], fails:[]},
     {name:"a drifting block faces along its drift again", fails:[F], rep:[["  if(want!==null&&mr&&mr.kmh<GAIT.KMH){ var ef=enemyFacing(id); if(ef!==null) want=ef; }\n",""]]},
-    {name:"a halted block's facing taken once in its phase again", fails:[F], rep:[["var FACE={STEP:10, TURN:Math.PI/4};","var FACE={STEP:1e9, TURN:Math.PI/4};"]]},
+    {name:"a halted block's facing taken once in its phase again", fails:[F], rep:[["var FACING={STEP:10, TURN:Math.PI/4};","var FACING={STEP:1e9, TURN:Math.PI/4};"]]},
     {name:"the camp pitched at every status again", fails:[C], rep:[["  if(u.camp){ var cv=!moving; if(u.camp[0].visible!==cv){ u.camp[0].visible=cv; u.camp[1].visible=cv; } }",""]]},
     {name:"the streams at 0.30 again", fails:[G], rep:[["var STREAM={rough:0.60,","var STREAM={rough:0.30,"]]},
     {name:"the tier decided once again (no retier on a resize)", fails:[R], rep:[["    retier();   /* the final audits' Stage 6 (CL-VIS-09)","    /* retier(); */   /* the final audits' Stage 6 (CL-VIS-09)"]]}

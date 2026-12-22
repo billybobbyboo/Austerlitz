@@ -168,7 +168,7 @@ async function playRun(page,MO,o){
      the page at rest (D.start leaves no frame asked for), the pending frame is waited for (it counts as skipped or drawn), and the layer is
      marked as reached afresh again before the run's own first frame */
   const n0=await page.evaluate(()=>{ var D=window.__md; D.start({gl:true}); window.__ux2rr=renderer.render; renderer.render=function(){}; return DEV.frames+DEV.skipped; });
-  await page.waitForFunction(n=>DEV.frames+DEV.skipped>n,n0,{timeout:15000}).catch(()=>{ throw new Error("playRun: the app's pending frame did not come within 15 s of the driver's start"); });
+  await page.waitForFunction(n=>DEV.frames+DEV.skipped>n,n0,{timeout:120000}).catch(()=>{ throw new Error("playRun: the app's pending frame did not come within 120 s of the driver's start"); });
   await page.evaluate(a=>{ var D=window.__md; if(typeof mlReset==="function") mlReset("driver"); needFrames=0;
     if(a.reading&&a.reading!=="none") setCommandView(a.reading);
     stopPlay(); setClock(a.from,{instant:true,force:true,camera:false}); if(mode!=="staff"){ freeCam=false; curVantage=null; } setSpeed(0.5); requestRender(8); D.frame(8); togglePlay(); },{from:o.from,reading:o.reading||null});

@@ -1,5 +1,80 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · Evidence first: the opening's "about noon", the III Column's "about nine", and the data guard
+
+**Status: on `claude/intelligent-cannon-l1v94t` (from `main` at `8d50d98`, #117's merge), a draft PR into `main`, for review, not merged.** PR 1 of
+`docs/audit-2026-12/ROADMAP.md`. A **data task**: nine guarded declarations change, words only. No position, time, strength, grade, track or event
+interval changes, nor the interface, a limit or a baseline measure.
+
+- **The owner's decisions** (22 December 2026, each as recommended): **D1**, the nine replacement passages; **D2**, evidence before the visible fixes;
+  **D3**, a position says plainly when no source is named for it (PR 3); **D4**, the paper map's framing, decisions 25 and 238, reopened (PR 4). D5 to D7
+  are open. Asked while this was built, and accepted as recommended the same day: texts 10 to 13 below, outside the nine passages, and the guard's named fills.
+- **Read first**: the four readings the words rest on, again on their page images: `docs/step4-evidence/readings.md` C1.5 (Stutterheim 1806, pp.
+  60-61), C1.24 (Buxhowden's report, Kutuzov documents 1951, pp. 241-242), C1.27 (Przybyszewski's, the same, pp. 269-270), S7.29
+  (Mikhailovsky-Danilevsky 1844, p. 202). Each says what the register says.
+
+**The changed texts** (each: was; is; source):
+
+1. `TOUR[6].x`, the opening's third step. Was: "Buxhowden's columns are still attacking westward and will not learn what has happened behind them until
+   about noon." Is: "Buxhowden's columns are still attacking westward. His own report has the news that the others were beaten reach him between one and
+   two in the afternoon." Kutuzov documents 1951, pp. 241-242.
+2. `ANALYSIS` `cut`, `text`. Was: "Buxhowden did not learn that the centre had gone until about noon." Is: "Buxhowden's own report has the news reach him
+   between one and two in the afternoon; Mikhailovsky-Danilevsky has him fight on with the order to retire already in hand, not knowing for certain that
+   the centre was lost." The same; Mikhailovsky-Danilevsky 1844, p. 202, 1846, p. 253.
+3. `EVENTS` `buxhowden-blind`, `why`. Was: "Contemporaries put it about noon." Is: "Buxhowden's report has the news reach him between one and two;
+   Mikhailovsky-Danilevsky has him fight on after an order to retire. The interval shown is this map's." The same. The interval, 11:40-12:40, is kept.
+4. `EVENTS` `columns-move`, `dispute`. Added: "Stutterheim has the III Column only just off the height by Pratzen at about nine." Stutterheim 1806, p. 60.
+5. `SOURCE_NOTE.body[5]`. Was: "...the III at 07:00 in Przybyszewski's report, and the II..." Is: "...the III at 07:00 in Przybyszewski's report and only
+   just off the height by Pratzen at about nine in Stutterheim (1806, p. 60), and the II..." The same page.
+6. `FORMATIONS` `prz`, track 1's timing note. Added: "and Stutterheim has the III Column only just off the height by Pratzen at about nine (1806, p. 60)". The
+   same page. The departure (07:00) and its grade (B) are kept.
+7. `TOUR[3].x`. After "about 21,500 by 07:25" added ", on this map's timing"; its claim note's "by up to an hour" is "by up to two hours", naming
+   Stutterheim. The same page.
+8. `ACTS` `strike`, `line`. Was: "Soult climbs out of the fog onto ground the Allies have just left, and holds it against everything sent back." Is: "Soult
+   climbs out of the fog onto a plateau three Allied columns have left and a fourth is still crossing, and holds it against everything sent back."
+   Stutterheim 1806, p. 60; Materialien 1806, pp. 102-103.
+9. `ACTS` `advance`, `line`. Was: "Four columns go down into the Goldbach villages." Is: "Kienmayer's advance guard and three columns go down into the
+   Goldbach villages." The disposition (Materialien 1806, pp. 101-106) orders the fourth down as well; the map keeps it on the plateau, and the claim says so.
+
+10. `FORMATIONS` `buxhowden`, `role`. Was: "Remained unaware of the collapse on the plateau until around noon;" Is: "His own report has the news of the defeat
+    behind him reach him between one and two in the afternoon;" Kutuzov documents 1951, pp. 241-242. The charge of drunkenness is kept as Langeron's; no page of
+    his was read here for it, and the claim says so.
+11. `COMMAND.al["7"][0]`, the Allied command at 12:45. Was: "From about noon, that the plateau was lost and the army was cut in two." Is: "That the plateau was lost
+    and the army was cut in two." No source read gives an hour; the statement stays unchecked.
+12. `PHASES[2].lede` (08:00). Was: "the 4th Column, which was meant to replace the troops leaving the heights, is still standing still" Is: "the 4th Column,
+    ordered to follow the others down, is still standing still" Materialien 1806, pp. 102-103.
+13. `PHASES[0].lede` (04:00). Was: "to commanders who largely did not understand them" Is: "to commanders many of whom understood them poorly" Sokolov 2006, t.
+    II, p. 36.
+
+- **The claims** (`STATEMENT_CLAIMS`): 18 statements given a claim of their own, two amended. Of the opening's four texts, one is attributed, one
+  derived, two this map's reading; of the ten phase ledes, six are this map's reading and four disputed (three of those had a claim already). None is
+  "fact": each note says which part is this map's. Unchecked: 463 to **447 of 726** (205 with a claim of their own, 74 by class).
+- **The data guard** (MA-26): `check:data` compared each guarded name's first declaration only, so a second one, or an assignment, replaced protected
+  data and passed. It now also fails unless each of the 176 guarded names is declared exactly once at script level and written to nowhere: no assignment to
+  the name, a property reached from it or `window`'s property of it. Nothing is loosened: the comparison is as before. **What the build already assigns**
+  (`FILLS`, exactly these allowed on the owner's word): nine terrain grids filled at the start (`covWood`, `covMarsh`, `covVill`, `covRoad`, `covWater`, `covVine`, `covWoodP` in
+  `buildCover`; `gridH`, `gridCurv` in `buildGrid`), two kept levels (`_RS`, `_RM` in `regionalLevel`) and `CASTLE_GROUND.w` in `castleGround`: each
+  allowed by name in that one function, whose own text is compared byte for byte. Not seen: a write through another name, a method that changes its object,
+  `eval`. Proof: `tools/post-audit/guard-mutate.js`, 11 mutations failing, among them the brief's two, and the page and two controls passing.
+- **Two names declared twice, both unguarded** (`app.js`): the later `FACE` is `FACING`, the later `_sfR` is `_spR`; nothing drawn changes. The two archived
+  scripts that find the text of the first follow it (`tools/final-stage6/mutate-wp10p.js`, `tools/closing/history-facing.js`).
+- **The 15-second wait** (MA-25): `tools/visual/ux2.js` and `ux3.js` allow 120 s for the app's pending frame, as `boot-check.js` does, and `ux3.js` stops the
+  run with its reason instead of going on. No threshold changes.
+- **The chronology's ledger** (`tools/stage2/chronology.js`): `buxhowden@7` no longer cites the four texts that have lost their "noon", nor is the
+  Allied command's line allowed by name; `prz@1` names Stutterheim; the evidence locators and the statements' hashes follow the texts.
+- **`check:data`'s reference** moved: was `archive/stage6wp09w-45d29cc5.html`; is `archive/evidence1-e527b29e.html`. Against the old one exactly these
+  change: `PHASES`, `FORMATIONS`, `SOURCE_NOTE`, `ANALYSIS`, `COMMAND`, `ACTS`, `EVENTS`, `TOUR`, `STATEMENT_CLAIMS`; 134 are identical.
+- **Build**: `austerlitz-command-map.html` 3,152,209 bytes, md5 `e527b29ec25f882d8c048e47447c3086` (was 3,136,806, `bfda6af8...`); `check:baseline`
+  moved to it.
+- **Kept, and why**: `PHASES[6].events[3]`, "c. 12:00: Buxhowden, on the Allied left, is still unaware of the collapse behind him", agrees with his report (the
+  news after one) and carries no source of its own; `kamensky`'s early turn (MA-07) is left alone, as the brief asks.
+
+- **Verified here on this build**: `npm test` (nine suites and the height guard; 4 min 29 s), `check:baseline`, `check:data` (143 of 143 against the new reference; against
+  the old one, the nine declarations above), `check:chronology` (0 errors, the 4 named conflicts), `guard-mutate.js` (14 of 14 as they must be). The tour's and the
+  opening's bar with the longer texts at twelve sizes, phones among them, against the previous build: nothing cut that was not already scrolled; at 402 x 714 the bar one
+  line taller (183 to 205 px), at 400 x 225, where it scrolled already, one line more to scroll (45 to 67 px).
+- **Browser checks**: running when this was committed; their results are in the pull request and below it when they end.
+
 ## 2026-12 · Independent audit and the next two weeks' roadmap
 
 **Status: on `claude/intelligent-cannon-l1v94t`, a draft PR into `main`, for review, not merged.** An independent audit of the build at `92e05b8` (the merge
