@@ -13,9 +13,11 @@ scripts and patches are evidence only: none is in the suite, bundled or applied.
   releases at day 7 and day 14.
 - **What was verified** (in a separate copy, `evidence/checks/`): the fresh build is the committed file; `check:baseline`; `npm test`; `check:data` (143 of
   143); `check:chronology` (0 errors, the 4 named conflicts).
-- **What was not:** `check:contrast` was still running, and `check:selftest`, `check:visual` and `check:report` had not run, when this was filed
-  (`AUDIT.md` section 9). They ran on Chromium 159, not the pinned 141. Rendering was software WebGL, so MA-10 (the 16-bit depth buffer) is
-  unconfirmed on real graphics hardware. No device, no screen reader and no visitor took part.
+- **What was not** (`AUDIT.md` section 9): on the audit's Chromium 159, not the pinned 141, `check:contrast` failed on a graphics-driver console note
+  alone, its measures clean, and `check:selftest` passed 359 of its 360 in-app checks, then lost its page in a long Play run (neither cause
+  established); both pass on the pinned browser in this PR's CI. `check:visual` and `check:report` were unfinished when this was last updated.
+  Rendering was software WebGL, so MA-10 (the 16-bit depth buffer) is unconfirmed on real graphics hardware. No device, no screen reader and no
+  visitor took part.
 - **Open, the owner's:** decisions D1 to D7 (`ROADMAP.md`); nothing is decided, and no historical wording is changed.
 
 ## 2026-11 · UI/UX roadmap step 5: the paper plate (UA-08)

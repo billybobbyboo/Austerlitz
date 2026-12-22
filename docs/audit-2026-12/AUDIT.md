@@ -281,12 +281,16 @@ In a separate copy; your checkout was not used. Node 22.24, four cores, software
 | `npm test` | Pass, nine suites and the height guard | 4 min 30 s | [log](evidence/checks/npm-test.log) |
 | `npm run check:data` | Pass, 143 of 143 identical | 1 s | [log](evidence/checks/check-data.log) |
 | `npm run check:chronology` | Pass; 70 moves, 66 consistent, 4 named conflicts | 1 s | [log](evidence/checks/check-chronology.log) |
-| `npm run check:contrast` | Still running when this was filed. Its measures are done and clean: 9,473 text elements, 0 below AA, 0 below 10.5 px, 57 of 57 states reached. It will still exit as a failure here, because this newer browser prints four graphics-driver performance notes and the check rejects every console message | – | – |
-| `npm run check:selftest` | Not run yet when this was filed | – | – |
-| `npm run check:visual` | Not run yet when this was filed | – | – |
-| `npm run check:report` | Not run yet when this was filed | – | – |
+| `npm run check:contrast` | Fail. Every measure is clean: 9,473 text elements, 0 below AA, 0 below 10.5 px, 57 of 57 states reached. It fails on one thing: this newer browser prints a graphics-driver performance note ("GPU stall due to ReadPixels"), and the check rejects any console message it does not expect. That note is the only fault listed in all 7 of the 10 start-up cases that failed. The same build passes on the pinned browser | 20 min | [log](evidence/checks/check-contrast.log) |
+| `npm run check:selftest` | Fail. 359 of the 360 in-app checks pass. One fails (the tiers' surfaces: quiet labels read as not cased, at 12:00 in the low view). The run then lost its page during the second long playback run, so its remaining playback runs and its final judgement did not happen. The same build passes the whole check on the pinned browser | 54 min | [log](evidence/checks/check-selftest.log) |
+| `npm run check:visual` | Running when this was last updated | – | – |
+| `npm run check:report` | Waits for the visual check | – | – |
 
-**What the browser runs are worth.** This machine has Chromium 159; your limits were set on 141. A pass here supports the build. A failure here at a limit would need repeating on the pinned browser before it meant anything.
+**Read the failures above with this.** This machine has Chromium 159; your checks and limits were set on 141. **The same build passes both contrast and the self-test on the pinned 141**, in [this pull request's own CI run](https://github.com/billybobbyboo/Austerlitz/actions/runs/50961699841). So the build meets the bar you set. But your visitors use current browsers, so the two failures should be explained, not waved away, and the checks will need work the day the pin moves.
+
+- **The console note** in contrast is about speed, not about the map.
+- **The label check** may be misreading a style: on this same browser, contrast found 513 of these quiet labels correctly outlined. That is an inference, not yet tested.
+- **The lost page** in the self-test's second long playback run has no known cause.
 
 **Your CI.** The run on `main` [passed](https://github.com/billybobbyboo/Austerlitz/actions/runs/44281585831) but **skipped the full visual check**. The same build passed that check on [a separate run](https://github.com/billybobbyboo/Austerlitz/actions/runs/44260893369) of 2 h 54 min, after [an earlier one](https://github.com/billybobbyboo/Austerlitz/actions/runs/44233706713) had failed on the 15-second wait. So the evidence exists; it just is not on `main`.
 
