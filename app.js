@@ -5050,6 +5050,7 @@ function setMode(m){
   world.dome.visible=!staff;
   syncLandscapeLayers();
   renderer.shadowMap.enabled=!staff;
+  roadPresentation(staff);    /* the December 2026 audit's MA-10: the landscape's roads darker, the paper map's as they were */
   waterPresentation(staff);   /* Stage 8, 8F (decision 246 (a)): the landscape's ice and streams (8F's materials), or the paper map's (8E's) */
   world.water.forEach(function(w2){ if(w2.material.opacity!==undefined) w2.material.opacity=staff?1:0.94; });
   (world.iceRims||[]).forEach(function(r2){ r2.visible=!staff; });   /* Stage 4E: the shore ice is the landscape's */
