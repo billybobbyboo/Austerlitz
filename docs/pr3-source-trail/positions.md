@@ -3,10 +3,10 @@
 180 positions are plotted, for 32 formations. Each shows one of two sentences in the full dossier, under "Where it is plotted, and on what", and beside
 "Position at ..." while the formation stands there:
 
-- **10** show "The reading for this place: ...", linked to the page (`POS_BASIS` in `app.js`).
-- **170** show "No source is named for this position; it is this map's plot."
+- **14** show "The reading for this place: ...", linked to the page (`POS_BASIS` in `app.js`).
+- **166** show "No source is named for this position; it is this map's plot."
 
-By the position's grade: A 0 of 37, B 9 of 97, C 1 of 46. No position, grade, claim or historical text was changed.
+By the position's grade, with a reading: A 1 of 37, B 12 of 97, C 1 of 46. No position, grade, claim or historical text was changed.
 
 ## The rule used
 
@@ -20,7 +20,7 @@ A reading is named only when all of these hold in the registers of readings:
 121 of the 180 positions are named by some "bears on" line. Most of those readings give an hour, an order of events or a strength, not a place.
 The step 2 register has no "bears on" lines, so none of its readings can serve. No new source was looked for.
 
-## The ten that name a reading
+## The ten the register settles
 
 | Position | Clock | Plotted | Reading | What the register says it settles |
 |---|---|---|---|---|
@@ -39,22 +39,39 @@ The step 2 register has no "bears on" lines, so none of its readings can serve. 
 on the height "in front of" it, and the register cannot say on which side. If you would rather have the second sentence there, take its line out of `POS_BASIS`. `legrand@4`: whether Davout counts
 Levasseur's brigade in it. `lang@2`, `lang@4`, `prz@7` and `sthilaire@8`: the readings give no clock, only the order of events.
 
-## For the owner to judge
+## Four more, accepted on 23 December 2026
 
-These were not decided here. Each shows the second sentence until you say otherwise. To accept one, add its line to `POS_BASIS`; `test.js` then holds it
-to the register.
+The owner answered the list below with "Your recommendations for all". I had called four groups the nearest to a yes: the night camps by Pratzen and Krzenowitz, the guns above Augezd, and
+Kienmayer before Telnitz. Taken one by one against the register, four of the nine positions hold:
+
+| Position | Clock | Plotted | Reading | Why it holds |
+|---|---|---|---|---|
+| `lang@0` | 04:00 | 0.6 km south of the Pratzeberg | S7.20, Stutterheim p. 38 | The II Column's camp of that night, "on the heights of Pratzen". Whether it still stood so at daybreak is a later hour's question |
+| `rg_cav@0` | 04:00 | 0.3 km east of Krzenowitz | S7.42, the official report, Materialien p. 114 | The Guard's night camp "on the height between Austerlitz and Krzenowitz"; it is plotted between the two |
+| `heightguns@8` | 14:30 | 0.6 km north of Augezd, on the height | C4.14, Schönhals p. 168 | IV Corps' and the Guard's guns "on the height" above Augezd. That they stood at the chapel itself is the map's |
+| `kienmayer@2` | 08:00 | 0.4 km east of Telnitz | S7.26, Stutterheim p. 50 | The fight for the height in front of Telnitz, between seven and eight and for over an hour. The grades' review of Stage 4 reads it so too |
+
+Five do not, and keep the second sentence:
+
+- `prz@0`: "to the right of" Pratzen. It is plotted 1.3 km south of the village; the register infers north.
+- `milo@0`, `kollo@0`: "behind the III Column". That names no place, and leans on the one in doubt.
+- `rg_inf@0`: plotted south-west of Krzenowitz, so not between it and Austerlitz.
+- `kienmayer@1`: at 07:00 the fight the reading describes had not begun.
+
+## Still open
+
+Each shows the second sentence. To accept one, add its line to `POS_BASIS`; `test.js` then holds it to the register.
 
 ### 1. The reading gives the ground, but not the spot, or not that it stood there at that moment
 
 | Position | Clock | Reading | What holds it back |
 |---|---|---|---|
-| `lang@0`, `milo@0`, `kollo@0` | 04:00 | S7.20, Stutterheim p. 38 | The night's camps, on or behind the heights of Pratzen. The register leaves open the distance from the village, and that they still stood so at daybreak |
-| `prz@0` | 04:00 | S7.20 | As above; also which way "to the right" of Pratzen points |
-| `rg_inf@0`, `rg_cav@0` | 04:00 | S7.42, S7.44, S7.46 | The Guard's camp on the height between Austerlitz and Krzenowitz. The infantry is plotted just south-west of Krzenowitz, not between the two. The accounts differ on which way the camp faced |
+| `milo@0`, `kollo@0` | 04:00 | S7.20, Stutterheim p. 38 | See above |
+| `prz@0` | 04:00 | S7.20 | See above |
+| `rg_inf@0` | 04:00 | S7.42, S7.44, S7.46 | See above |
 | `gqg@0` | 04:00 | C4.2 to C4.9 | The bivouac's height. That it was the Zuran is the register's inference |
-| `heightguns@8` | 14:30 | C4.14, Schönhals p. 168; C4.8 | The height above Augezd is settled. The guns are plotted at the chapel, which the register calls an inference |
 | `kamensky@4` | 09:30 | C1.28, Kutuzov 1951 p. 267 | "The height by Pratzen". That this is the Pratzeberg is the map's identification |
-| `kienmayer@1`, `kienmayer@2` | 07:00, 08:00 | S7.26, Stutterheim p. 50 | The height in front of Telnitz. Where it lay against the brook as drawn is an inference |
+| `kienmayer@1` | 07:00 | S7.26, Stutterheim p. 50 | See above |
 | `prz@4` | 09:30 | S7.60 | The same place as `prz@7`. The reading's moment is later |
 | `bourcier@3` | 08:45 | S7.71, S7.72 | By Telnitz all morning. It is plotted 1.0 km west, still coming up |
 | `caffarelli@7` | 12:45 | S7.11, S7.19 | Krug and Holubitz. It is plotted about 0.8 km south of Holubitz |
@@ -96,11 +113,20 @@ to the register.
 `bag@0`, `bag@5` (C6.10: the Posoritz post house), `suchet@0`, `sthilaire@4`. The sentence about what it was doing cites a work; no reading's "bears
 on" line names the position, so rule 1 fails. `friant@0` (Raigern) is named only for the march's length and hours (C2.35).
 
-## Two contradictions on screen, for the owner to settle
+## The A grades with no reading named
 
-- **37 positions are graded A and say that no source is named.** The dossier then shows, a few lines apart, "No source is named for this position; it is this map's plot." and
-  "Position documented in the sources." (`CONF_TEXT.A`). Saint-Hilaire at 09:30 is one. The first is true of the register. The second is the grade's guarded text, which this pull
-  request may not change. The grade may rest on accounts whose readings do not name the position. To settle it: name the readings for those positions (research), lower the grades, or reword
-  one of the two sentences.
-- **At 36 positions the sentence on what the formation was doing cites a source**, sometimes for the place itself (the Russian Guard's camp at 04:00), while the line on the position says that
-  none is named. Most are in group 1. Accepting group 1 would remove the most visible of these.
+37 positions are graded A, and the grade's guarded text says "Position documented in the sources." At 36 of them no reading is named. Until this was said, the dossier contradicted itself.
+
+On the owner's word of 23 December 2026 ("Your recommendations for all") the grades and the guarded text stay as they are, and the dossier says beside them: "No reading recorded so far settles
+this place, so its grade is still to be checked." The list of positions says it too.
+
+The 36: `gqg@6`; `sthilaire@0`, `@3`, `@4`, `@7`; `vandamme@0`, `@3`, `@6`, `@8`; `legrand@0`, `@1`; `friant@3`; `caffarelli@0`, `@5`; `santon@0`; `kellermann@5`; `nansouty@5`; `guard_cav@6`;
+`ahq@3`; `kienmayer@0`, `@1`, `@8`; `dok@0`, `@1`, `@2`, `@8`; `kamensky@3`, `@4`; `prz@0`, `@8`; `milo@2`, `@3`; `kollo@0`, `@2`; `lich@2`, `@5`.
+
+**Next, a data task of its own, not begun:** take the 36 one by one under decision 272 (a), whose rule is that an A needs a reading of its own. Name the reading, or lower the grade.
+
+- `docs/final-stage4-evidence/grades-review.md` did this for the 44 A grades that had been carried forward, and kept none at A. None of these 36 is in it.
+- That review also names readings for 34 B positions, often several for one "sector"; five of those are among the 14 above. Whether a reading settles the place of the others is the same kind
+  of judgement, and belongs to the same task.
+
+At 34 positions the sentence on what the formation was doing cites a source while the position says none is named. Mostly the source is for the deed and not the place. Where it gives a place too, as for the Guard infantry's camp, the plot is not at it.

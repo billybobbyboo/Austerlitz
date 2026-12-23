@@ -40,7 +40,9 @@ const CASES={ live:[
  ], runtime:[
   ["the positions given under a reading","app.js","if(readHidden(id)) return '<p class=\"prose\">'+esc(readUnknown())+'</p>';\n  return '<p class=\"dt-note\">'","return '<p class=\"dt-note\">'",/dossier gives its plotted positions or their basis/],
   ["a position left out","app.js","return a.p!==null; }).map(function(a){\n    return '<li><b>'","return a.p!==null&&!(id==='dok'&&a.ph===7); }).map(function(a){\n    return '<li><b>'",/dok: lists/],
-  ["a basis given on the march","app.js","if(lgp&&(!lgp.b||lgp.u<=0)) whr+=","if(lgp) whr+=",/marching from \d+, a plotted position's basis is given/]
+  ["a basis given on the march","app.js","if(lgp&&(!lgp.b||lgp.u<=0)) whr+=","if(lgp) whr+=",/marching from \d+, a plotted position's basis is given/],
+  ["an A without a reading, not said to be checked","app.js",'posUnread(id,lgp.a.ph)?" "','false?" "',/its grade not said to be checked/],
+  ["a B said to be checked","app.js",'s.cf==="A"&&!POS_BASIS','s.cf!=="C"&&!POS_BASIS',/its grade said to be checked/]
  ] }[SET];
 const run=(cmd,args,o)=>new Promise(ok=>{ const c=spawn(cmd,args,o); let s=""; c.stdout.on("data",d=>s+=d); c.stderr.on("data",d=>s+=d); c.on("close",x=>ok({status:x,out:s})); });
 async function one(c,i){
