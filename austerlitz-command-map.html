@@ -174,6 +174,7 @@ body.pm-watch .tb-rose{display:block}
 
 .dh{display:flex;gap:12px;margin-bottom:14px}
 .dh-bar{width:4px;border-radius:1px;flex:0 0 4px}
+.dh-tx{flex:1 1 auto;min-width:0}   /* PR 3 (MA-17): the head's text the panel's whole width, whatever its longest line */
 .dh-sub{font-size:var(--t-small);color:var(--text-muted);margin:2px 0 4px;letter-spacing:.03em}
 .dh h2{font-family:var(--serif);font-weight:400;font-size:var(--t-h2);line-height:1.12;margin:0 0 5px;color:var(--text-hi)}
 .dh-cmd{font-size:var(--t-ui);color:var(--text-muted);margin:0;line-height:1.45}
@@ -218,7 +219,11 @@ p.note{font-size:var(--t-prose);color:var(--text-muted);line-height:1.55;backgro
 p.hh{font-size:var(--t-ui);color:var(--text-muted);margin:6px 0 0;font-variant-numeric:tabular-nums}
 p.conf{font-size:var(--t-small);color:var(--text-muted);line-height:1.5;margin:0 0 16px}
 .dact{margin-top:6px}
-/* the December 2026 roadmap's PR 3 (docs/audit-2026-12/AUDIT.md MA-17): the full dossier's four parts and their index. The index lies between the
+/* the December 2026 roadmap's PR 3 (MA-17; docs/UX_ART_AUDIT.md UA-10): in the dossier's panel, 300 px docked, a value stands under its label and an
+   act under its hours, at the panel's whole text width, so that no column of text is under 200 px (118 and 128 px beside each other until PR 3) */
+#drawer-body .kv,#drawer-body ol.tl li{grid-template-columns:minmax(0,1fr);gap:2px}
+#drawer-body .kv dt{line-height:1.4}
+/* PR 3 (docs/audit-2026-12/AUDIT.md MA-17): the full dossier's four parts and their index. The index lies between the
    day-track and the parts and stays in view: at the panel's foot while it lies below what is shown, at its top once scrolled past; what Tab reaches is
    scrolled clear of it (WCAG 2.4.11) */
 .dindex{position:sticky;top:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:3px;margin:0 -22px 14px;padding:5px 12px;background:var(--panel);
@@ -15578,7 +15583,7 @@ var LABELS={
      statements that dossier tags; a terrain line's note (world.js TERRAIN_LINES) is not among the inventoried statements, so not yet checked */
   dossier:{sourced:"How this is sourced", here:"Tagged in this dossier",
     /* the December 2026 roadmap's PR 3 (MA-17): the full dossier's parts, in order, and the day-track's heading above them */
-    parts:{now:"Now", day:"Its day", dress:"Strength and dress", sources:"Sources"}, index:"In this dossier", track:"Its day on the map", trackAgg:"Its formations\u2019 days on the map",
+    parts:{now:"Now", day:"Its day", dress:"Strength and dress", sources:"Sources"}, index:"In this dossier", track:"Its day on the map", trackAgg:"Its formations\u2019 days",
     none:"This dossier's note is not among the narrative statements inventoried so far: not yet checked."},
   /* Stage 8, implementation PR 8A (decision 251): under a headquarters reading, what stands in place of the place of a formation the reading
      does not know (readUnknown), and an aggregate's midpoint of its known formations; interface words around the reading's own (EYES.LABEL,
