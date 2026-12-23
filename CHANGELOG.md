@@ -73,7 +73,14 @@ interval changes, nor the interface, a limit or a baseline measure.
   the old one, the nine declarations above), `check:chronology` (0 errors, the 4 named conflicts), `guard-mutate.js` (14 of 14 as they must be). The tour's and the
   opening's bar with the longer texts at twelve sizes, phones among them, against the previous build: nothing cut that was not already scrolled; at 402 x 714 the bar one
   line taller (183 to 205 px), at 400 x 225, where it scrolled already, one line more to scroll (45 to 67 px). The act names' tips whole and on screen at three.
-- **Browser checks**: running when this was committed; their results are in the pull request and below it when they end.
+- **Browser checks, on GitHub's runners with the pinned Chromium 141** (commit `ad75aaa`, this build): `npm test` and the fresh-build comparison passed (three runs,
+  5 to 8 min); `check:contrast` passed (three runs, 16 to 20 min; 57 states, 9,679 texts, none under AA or 10.5 px, no console message); `check:selftest` passed (three runs, 41 to
+  73 min; 360 of 360); `check:visual` passed (2 h 58 min; 41 cases, the live blocks, 360 of 360, no console message), and `check:report` passes on its report, read again here. No
+  limit, ceiling or baseline moved.
+- **Here, on Chromium 159**, with the faults the audit traced to that browser: `check:contrast` failed on its console rule alone (9,687 texts, none under AA; 16 min);
+  `check:selftest` was cut at the long Play by a restart of the machine, with 359 of its 360 checks passing, the one failure the audit's own (a transparent background read back as
+  `none`). `check:visual` was not run here: on this browser it loses its page at that same step.
+- **Not verified**: no second reader has read the new words against their pages; no run on the owner's own hardware.
 
 ## 2026-12 · Independent audit and the next two weeks' roadmap
 
