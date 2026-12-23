@@ -48,7 +48,7 @@ values stand under their labels there too. The sources sheet grew from 41,648 to
 
 ![The sources sheet on the phone, before and after](captures/sources-phone.jpg)
 
-![An anchor pressed, the way back pressed, and what the present position rests on](captures/way-back-and-basis.jpg)
+![An anchor pressed, the way back pressed, what the present position rests on, and the day's list with one reading named](captures/way-back-and-basis.jpg)
 
 ## 2. The order
 

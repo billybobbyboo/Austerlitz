@@ -23,7 +23,9 @@ position, limit or baseline measure changes. The evidence is in `docs/pr3-source
 - **What stays uncertain**: which readings settle a place is in part a judgement. Those are listed for the owner in `positions.md` and not decided; each shows the second sentence. **At 37 positions graded
   A the dossier says both "No source is named for this position" and, in the grade's guarded text, "Position documented in the sources."**: for the owner to settle, nothing changed. 36 positions stand under a sentence that names a source for what the formation did.
   The links' sites are not ours: 263 of 264 addresses opened on 23 December 2026, and one site (`www.turistika.cz`) answers automated requests with a browser challenge and could not be checked.
-- **Verified here on this build** (Chromium 159, software drawing): VERIFIED
+- **Verified here on this build** (Chromium 159, software drawing): `npm test` (nine suites and the height guard; 6 min 5 s), `check:data` (143 of 143; 2 s), `check:chronology` (0 errors; 2 s),
+  `check:baseline`. `check:contrast` (20 min 25 s): 0 of 11,963 texts below AA in 57 states; it exits 1 on this browser's graphics-driver note alone, which the audit's own log has
+  (`docs/audit-2026-12/evidence/checks/chromium-159/`), and passes on GitHub's pinned browser. `check:selftest` and `check:visual`: their results are in the pull request (#120).
 
 ## 2026-12 · Clean ground, right headline
 
