@@ -1244,7 +1244,10 @@ try{
     Object.keys(STATEMENT_CLAIMS).forEach(r=>{ const E=STATEMENT_CLAIMS[r];
       if(E.note){ nN++; if(ix.indexOf(esc(E.note))<0) bad.push(r+": its note is not in the index"); }
       const W=claimWorks(E);
-      W.forEach(w=>{ if(!w.sides.length) return; nS++; const s=esc(w.w)+': '+esc(w.sides.join("; "));
+      W.forEach(w=>{ if(!w.sides.length) return; nS++;
+        /* PR 3 (MA-05): the work is written with its links (workHtml); its own words still open it, and its side still follows it at once */
+        const wh=workHtml(w), s=wh+': '+esc(w.sides.join("; "));
+        if(wh.replace(/<[^>]+>/g,"").indexOf(esc(w.w))!==0) bad.push(r+": "+w.w+" is not in its own words in the list");
         if(ix.indexOf(s)<0) bad.push(r+": "+w.w+"'s side is not beside it in the index");
         if(dossierClaims([r]).indexOf(s)<0) bad.push(r+": "+w.w+"'s side is not beside it in a dossier's list"); });
       if(E.cl==="disputed"){ nD++; if(!W.some(w=>w.sides.length)) bad.push(r+": disputed, with no side shown"); } });

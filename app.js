@@ -7308,7 +7308,11 @@ var LABELS={
   dossier:{sourced:"How this is sourced", here:"Tagged in this dossier",
     /* the December 2026 roadmap's PR 3 (MA-17): the full dossier's parts, in order, and the day-track's heading above them */
     parts:{now:"Now", day:"Its day", dress:"Strength and dress", sources:"Sources"}, index:"In this dossier", back:"Back to %c", track:"Its day on the map", trackAgg:"Its formations\u2019 days",
+    works:"The works its statements rest on", noWorks:"None of its checked statements names a work read here.",
     none:"This dossier's note is not among the narrative statements inventoried so far: not yet checked."},
+  /* PR 3 (MA-05): a cited work's links (workHtml); "image" is the scan's own number for the page image */
+  links:{image:"page image %n", web:"web page", nth:"image %k", of:"of %c", tab:"opens in a new tab",
+    how:"A link marked with an arrow opens the page that was read, on another site, in a new tab."},
   /* Stage 8, implementation PR 8A (decision 251): under a headquarters reading, what stands in place of the place of a formation the reading
      does not know (readUnknown), and an aggregate's midpoint of its known formations; interface words around the reading's own (EYES.LABEL,
      the clock): %r the headquarters, %c the clock, %u the first sentence, %k and %n the formations known and on the field */
@@ -7521,9 +7525,10 @@ function sheetClosed(id){
   if(f&&focusTo([f])) return;
   var a=focusedEl(), e=document.getElementById(id); if(a&&e&&e.contains&&e.contains(a)&&a.blur) a.blur();
 }
-function sheetTab(id,back){
-  var F=SHEETS[id].tab.map(function(x){ return document.getElementById(x); }).filter(function(x){ return !!x; }), i=F.indexOf(document.activeElement);
-  if(!F.length) return; var n=F.length; F[i<0?(back?n-1:0):(i+(back?n-1:1))%n].focus({preventScroll:true});
+function sheetTab(id,back){   /* PR 3 (MA-05): a region's own links after it, so that Tab reaches them */
+  var F=[]; SHEETS[id].tab.forEach(function(x){ var e=document.getElementById(x); if(e){ F.push(e); if(e.querySelectorAll) [].push.apply(F,[].slice.call(e.querySelectorAll("a[href]"))); } });
+  var i=F.indexOf(document.activeElement);
+  if(!F.length) return; var n=F.length; var to=F[i<0?(back?n-1:0):(i+(back?n-1:1))%n]; to.focus({preventScroll:to.tagName!=="A"});
 }
 /* the inert regions, from their reasons (one writer): while a sheet is open, every child of the body but the sheet, the phase announcement,
    the toast and the graphics notice; the dossier while it is closed (roadmap step 3, SW-3: it slides off screen, and its buttons stayed tab
@@ -9171,6 +9176,7 @@ function dossierFormation(id){
     act.appendChild(btn); }
   pNow.appendChild(act);
   Array.prototype.push.apply(srcRefs,claimRefsEnd(cr0));
+  pSrc.appendChild(sect(LABELS.dossier.works,dossierWorks(srcRefs),false,null,4));   /* PR 3 (MA-05): each linked to the pages read */
   pSrc.appendChild(srcButton(srcRefs));   /* decision 203 (b) */
   [pNow,pDay,pDress,pSrc].forEach(function(q){ wrap.appendChild(q); });
 
@@ -9743,23 +9749,44 @@ function refLabel(ref){ var m;
    locator and, for a disputed claim, the side that work supports (by[].side), and the claim's note (its qualification), in the entry's own words.
    Until 8A the sheet gave each work once, without its side, and no note. claimWorks: the works, each once, with every side it supports in the
    order recorded; claimDetail: the works and the note, as the sheet shows them */
+/* The December 2026 roadmap's PR 3 (docs/audit-2026-12/AUDIT.md MA-05, MA-08): the addresses of the pages each reading was read on, by reading id;
+   build.py writes the table here from the three registers of readings (tools/reading_links.py), and no address is typed in the sources. A reading
+   without an address (Duffy's lending copy) is not in it and has no link. Presentation: no claim, grade or reading depends on it */
+var READING_LINKS=/*READING_LINKS*/{};
 function claimWorks(E){
   var out=[], at={};
   (E&&E.by||[]).forEach(function(b){ var S=APPEARANCE_SOURCES[b.src], w=(S?S.au:b.src)+(b.at?", "+b.at:"");
-    if(!at.hasOwnProperty(w)){ at[w]=out.length; out.push({w:w,sides:[]}); }
-    if(b.side&&out[at[w]].sides.indexOf(b.side)<0) out[at[w]].sides.push(b.side); });
+    if(!at.hasOwnProperty(w)){ at[w]=out.length; out.push({w:w,sides:[],urls:[]}); }
+    var x=out[at[w]];
+    if(b.side&&x.sides.indexOf(b.side)<0) x.sides.push(b.side);
+    if(b.rd&&READING_LINKS.hasOwnProperty(b.rd)) READING_LINKS[b.rd].forEach(function(u){ if(x.urls.indexOf(u)<0) x.urls.push(u); }); });
   return out;
 }
+/* a work as cited, linked to the pages read: its own words the link where there is one page, else "image 1", "image 2" after them. Each link leaves
+   the page: it opens in a new tab without a handle on this one, is marked by an arrow (style.css .srclink), and is named by the work, the place in it
+   and the scan's own number for the image, so that no two addresses share a name. A plain anchor: with no network, or its site gone, nothing here fails */
+function workHtml(x){ var L=LABELS.links, n=x.urls.length;
+  function a(u,k){ var m=/\/page\/n(\d+)|\$(\d+)\/full\//.exec(u), im=m?L.image.replace("%n",m[1]?"n"+m[1]:m[2]):L.web, t=n>1?L.nth.replace("%k",k+1):x.w;
+    return '<a class="srclink" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc((n>1?x.w+", "+t+" "+L.of.replace("%c",n):t)+", "+im+", "+L.tab)+'">'+esc(t)+'</a>'; }
+  return n===1?a(x.urls[0],0):esc(x.w)+(n?" "+x.urls.map(a).join(", "):""); }
 function claimDetail(E){
   if(!E) return "";
   var W=claimWorks(E), sided=W.some(function(x){ return x.sides.length; }), h="";
-  if(sided) h+='<ul class="bul claim-sides">'+W.map(function(x){ return '<li>'+esc(x.w)+(x.sides.length?': '+esc(x.sides.join("; ")):'')+'</li>'; }).join('')+'</ul>';
-  else if(W.length) h+=' <span class="hh">'+esc("("+W.map(function(x){ return x.w; }).join("; ")+")")+'</span>';
+  if(sided) h+='<ul class="bul claim-sides">'+W.map(function(x){ return '<li>'+workHtml(x)+(x.sides.length?': '+esc(x.sides.join("; ")):'')+'</li>'; }).join('')+'</ul>';
+  else if(W.length) h+=' <span class="hh">('+W.map(workHtml).join("; ")+')</span>';
   if(E.note) h+='<span class="hh claim-note">'+esc(E.note)+'</span>';
   return h;
 }
+/* the works a dossier's statements rest on, each once (its Sources part), in the order its statements name them */
+function dossierWorks(refs){ var out=[], at={};
+  refs.forEach(function(r){ claimWorks(Object.prototype.hasOwnProperty.call(STATEMENT_CLAIMS,r)?STATEMENT_CLAIMS[r]:null).forEach(function(x){
+    if(!at.hasOwnProperty(x.w)){ at[x.w]=out.length; out.push({w:x.w,sides:[],urls:[]}); }
+    x.urls.forEach(function(u){ if(out[at[x.w]].urls.indexOf(u)<0) out[at[x.w]].urls.push(u); }); }); });
+  return out.length?'<ul class="bul src-works">'+out.map(function(x){ return '<li>'+workHtml(x)+'</li>'; }).join("")+'</ul>'+
+      (out.some(function(x){ return x.urls.length; })?'<p class="dt-note">'+esc(LABELS.links.how)+'</p>':'')
+    :'<p class="dt-note">'+esc(LABELS.dossier.noWorks)+'</p>'; }
 function dossierClaims(refs){ var h='<h3 id="claims-here">'+esc(LABELS.dossier.here)+'</h3>';
-  return h+(refs.length?'<ul class="bul">'+refs.map(function(r){ var c=stmtClaim(r), E=STATEMENT_CLAIMS[r];
+  return h+(refs.length?'<p class="hh">'+esc(LABELS.links.how)+'</p><ul class="bul">'+refs.map(function(r){ var c=stmtClaim(r), E=STATEMENT_CLAIMS[r];
         return '<li>'+esc(refLabel(r)||r)+': <b>'+esc(CLAIM_WORDS[c.cl].w)+'</b>'+(c.cls?' '+esc("(by its kind)"):'')+claimDetail(E)+'</li>'; }).join('')+'</ul>'
       :'<p>'+esc(LABELS.dossier.none)+'</p>');
 }
@@ -9799,7 +9826,7 @@ function claimsIndex(){
   var h='<p>'+esc("Each statement of this map's narrative can carry a claim: what kind of statement it is. A claim of its own was checked against "+
     "the works read here (above), on their page images, by machine readers; none has yet been read again by a person. A framing statement's claim "+
     "is given by its kind of statement, not checked one by one. A statement with neither is not yet checked. The claims are listed below by kind, "+
-    "each statement by where it is and the works it rests on; where the sources disagree, the side each work supports; and the claim's note where it has one.")+'</p>';
+    "each statement by where it is and the works it rests on; where the sources disagree, the side each work supports; and the claim's note where it has one.")+' '+esc(LABELS.links.how)+'</p>';
   h+='<ul class="bul claims-index">';
   K.forEach(function(k){ var W=CLAIM_WORDS[k], L=(by[k]||[]).slice();
     var byCls=Object.keys(CLAIM_BY_CLASS).filter(function(c){ return CLAIM_BY_CLASS[c].cl===k; });

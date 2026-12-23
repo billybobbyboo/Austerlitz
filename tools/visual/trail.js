@@ -24,6 +24,6 @@ function anchorMeasure(){
   return {anchors:A.length,smallest:q.length?+Math.min(...q.map(r=>Math.min(r[2],r[3]))).toFixed(1):null,crossing:cross}; }
 /* the sources sheet: its length, its links and those of the dossier's own statements at its head */
 function sheetMeasure(){
-  const m=document.getElementById("modal"), s=m.querySelector(".sheet")||m, h=document.getElementById("claims-here"), ul=h?h.nextElementSibling:null, a=ul?[...ul.querySelectorAll("a[href]")]:[];
+  const m=document.getElementById("modal"), s=m.querySelector(".sheet")||m, h=document.getElementById("claims-here"), ul=h?h.parentNode.querySelector("#claims-here ~ ul"):null, a=ul?[...ul.querySelectorAll("a[href]")]:[];
   return {open:m.classList.contains("on"),length:s.scrollHeight,links:m.querySelectorAll("a[href]").length,here:ul?ul.children.length:0,hereLinks:a.length,first:a[0]?{name:a[0].getAttribute("aria-label")||a[0].textContent.trim(),href:a[0].href,top:Math.round(a[0].getBoundingClientRect().top)}:null}; }
 module.exports={dossierMeasure,anchorMeasure,sheetMeasure};

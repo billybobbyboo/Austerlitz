@@ -237,6 +237,13 @@ p.conf{font-size:var(--t-small);color:var(--text-muted);line-height:1.5;margin:0
 .dact.src-head{margin:0 0 12px}
 ul.bul.claim-sides{margin:3px 0 2px}
 ul.bul.claim-sides li{font-size:var(--t-ui);color:var(--text-muted);margin-bottom:2px}
+/* PR 3 (docs/audit-2026-12/AUDIT.md MA-05): a cited work's link to the page read. The arrow says it leaves the page: drawn (the embedded type has no
+   such glyph) as a mask in the text's own colour, the system's link colour in a forced-colours mode */
+.srclink{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.srclink:hover{color:var(--text-hi)}
+.srclink::after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:.25em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1h6v6M9 1L1 9' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1h6v6M9 1L1 9' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
 .claim-note{display:block;font-size:var(--t-ui);color:var(--text-muted);margin-top:2px}
 
 /* ---------- modal ---------- */
@@ -1105,6 +1112,7 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
   .ev-mark,.ev-bar,.mln-mark,.legend .sw,#firstrun .key-sw{forced-color-adjust:none;outline:1px solid CanvasText}
   .legend .lg-rows,.sheet,#layerpop,#firstrun{scrollbar-color:auto}   /* UI/UX step 1 (UA-12): the system's scrollbar */
   #evpick{border:1px solid CanvasText}
+  .srclink::after{forced-color-adjust:none;background:LinkText}   /* PR 3 (MA-05): the arrow of a link that leaves the page, in the system's link colour */
   /* UI/UX roadmap step 2: in a forced-colours mode the browser draws no text-shadow and no box-shadow, and leaves a transparent background
      transparent: a tier 3 label stands on the system's Canvas, as every plate does there, and the tiers are told apart by an outline (a live
      event's 2 px, a tier 2 item's 1 px; the keyboard's focus keeps its own ring, a more specific rule) */
