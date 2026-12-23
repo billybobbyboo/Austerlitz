@@ -15859,7 +15859,7 @@ function sheetClosed(id){
 function sheetTab(id,back){   /* PR 3 (MA-05): a region's own links after it, so that Tab reaches them */
   var F=[]; SHEETS[id].tab.forEach(function(x){ var e=document.getElementById(x); if(e){ F.push(e); if(e.querySelectorAll) [].push.apply(F,[].slice.call(e.querySelectorAll("a[href]"))); } });
   var i=F.indexOf(document.activeElement);
-  if(!F.length) return; var n=F.length; var to=F[i<0?(back?n-1:0):(i+(back?n-1:1))%n]; to.focus({preventScroll:to.tagName!=="A"});
+  if(!F.length) return; var n=F.length; var to=F[i<0?(back?n-1:0):(i+(back?n-1:1))%n]; to.focus({preventScroll:/-body$/.test(to.id)});   /* the text keeps its place; a link or a button comes into view */
 }
 /* the inert regions, from their reasons (one writer): while a sheet is open, every child of the body but the sheet, the phase announcement,
    the toast and the graphics notice; the dossier while it is closed (roadmap step 3, SW-3: it slides off screen, and its buttons stayed tab
@@ -18266,7 +18266,8 @@ function openSources(o){
   m.dataset.sources="1";
   m.classList.add("on");
   if(o&&o.repaint&&was) sc.scrollTop=top;   /* a repaint (another display factor) keeps its place (the sheet scrolls) and its focus */
-  else if(!was) sheetOpened("modal");     /* roadmap step 3 (SW-4): a modal dialog: focus in, the rest inert */
+  else if(!was){ sc.scrollTop=0; sheetOpened("modal"); }     /* roadmap step 3 (SW-4): a modal dialog: focus in, the rest inert; at its head first (PR 3): left at a link
+     far down, it kept its place while closed, and its close, scrolled off, took no focus */
   if(refs&&!(o&&o.repaint)) sc.scrollTop=0;   /* decision 203: the dossier's statements at the sheet's head */
 }
 
@@ -22615,7 +22616,15 @@ var AUSTERLITZ_DEBUG=(function(){
       if(aid()!=="modal-close") bad.push("focus on "+aid()+" when the sheet opened, not its close");
       inertOK("open");
       var seq=[]; key("Tab"); seq.push(aid()); key("Tab"); seq.push(aid()); key("Tab",true); seq.push(aid());
-      if(seq.join()!=="modal-body,modal-close,modal-body") bad.push("Tab, Tab, Shift+Tab went to "+seq.join(", "));
+      /* since the December 2026 roadmap's PR 3 the sheet's text holds links (MA-05), each a stop after the text: the second Tab is on the first of
+         them (with none, on the close, as before), and the round closes at both ends, Shift+Tab from the close on the last stop, Tab from there on the close */
+      var lk=document.getElementById("modal-body").querySelectorAll("a[href]"), nx=lk.length?"A":"modal-close";
+      if(seq.join()!=="modal-body,"+nx+",modal-body") bad.push("Tab, Tab, Shift+Tab went to "+seq.join(", ")+", not modal-body, "+nx+", modal-body");
+      key("Tab"); if(lk.length&&document.activeElement!==lk[0]) bad.push("Tab from the sheet's text not on its first link");
+      focusId("modal-close"); key("Tab",true); if(document.activeElement!==(lk.length?lk[lk.length-1]:document.getElementById("modal-body"))) bad.push("Shift+Tab from the close not on the sheet's last stop: "+aid());
+      key("Tab"); if(aid()!=="modal-close"||!shown(document.activeElement)) bad.push("Tab from the sheet's last stop went to "+aid()+", not its close in view");
+      focusId("modal-close"); key("Tab",true); key("Escape"); openS();   /* closed at its last stop, it opens at its head */
+      if(aid()!=="modal-close"||md.querySelector(".sheet").scrollTop!==0) bad.push("closed at its last stop and opened again: focus on "+aid()+", the sheet at "+md.querySelector(".sheet").scrollTop+" px");
       var c0=clock; key(" "); if(playing) bad.push("Space behind the sheet played the clock");
       document.getElementById("timerail").focus({preventScroll:true}); key("ArrowRight",false,document.getElementById("timerail"));
       if(clock!==c0) bad.push("the time rail's arrow behind the sheet moved the clock"); if(document.activeElement===document.getElementById("timerail")) bad.push("the time rail took the focus behind the sheet");
