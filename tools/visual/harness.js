@@ -482,6 +482,8 @@ async function interact(page,it,vp){
       LIVE.ux5=await UX5.runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" ux5"+(dev?" ("+dev+")":""),dev),settle,{selftestOnly:SELFTEST_ONLY,log:s=>console.log(s)}); }
     /* the December 2026 audit's MA-23 (tools/visual/nowtab.js, which judges it too): the Now tab's title near the tab bar at every phase, 1280 x 720 */
     AT="nowtab"; if(!LEGACY) LIVE.nowtab=await require("./nowtab.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" nowtab"),{log:s=>console.log(s)});
+    /* the December 2026 audit's MA-23 (tools/visual/tabtour.js, which judges it too): the Tab key twice round the page, by real presses */
+    AT="tabtour"; if(!LEGACY) LIVE.tabtour=await require("./tabtour.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" tabtour"),{log:s=>console.log(s)});
     /* Stage 8, implementation PR 8C (decision 240 (a); docs/STAGE8_SPEC.md sections 3.5 and 15): the map layer in motion. On a page of its own at
        1600 x 900, the 16 motions of tools/stage8/label-motion.js driven through the app's own input and its own frame on a clock of its own
        (tools/visual/motion.js: 30 frames a second, the WebGL draw skipped, nothing set that the app does not set), each after a view reached

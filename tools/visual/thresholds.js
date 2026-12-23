@@ -1031,6 +1031,8 @@ function checkLive(live,opts){
   if(req("ux2","the Landscape's label tiers and Watch's set while the clock plays (UI/UX roadmap step 2)")) checkUx2(live.ux2,so).forEach(x=>f.push(x));
   /* UI/UX roadmap step 3 (UA-02): the live block "ux3" (tools/visual/ux3.js), who moves the camera, judged by checkUx3 (below) */
   if(req("ux3","who moves the camera: Play's stops, the seeks and the deliberate moves by real input (UI/UX roadmap step 3)")) checkUx3(live.ux3,so).forEach(x=>f.push(x));
+  /* the December 2026 audit's MA-23: the live block "tabtour" (tools/visual/tabtour.js) */
+  if(req("tabtour","the Tab key twice round: the page's body never focused while the document is, every stop shown (MA-23)")) require("./tabtour.js").judge(live.tabtour).forEach(x=>f.push(x));
   /* UI/UX roadmap step 4 (UA-03, UA-04): the live block "ux4" (tools/visual/ux4.js), the first frame, judged by checkUx4 (below) */
   if(req("ux4","the first frame: the welcome, its focus and ways out, the key's grades on screen in every layout (UI/UX roadmap step 4)")) checkUx4(live.ux4,so).forEach(x=>f.push(x));
   /* the December 2026 audit's MA-18: the live block "opencard" (tools/visual/opencard.js) */
