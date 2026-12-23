@@ -8390,7 +8390,9 @@ function buildTimeline(){
     rovingGroup(evh,".ev-mark"); }
   if(!rail) return;
   var dragging=false, dragId=null;
-  function toClock(clientX){ var r=rail.getBoundingClientRect(); return T_MIN+Math.max(0,Math.min(1,(clientX-r.left)/(r.width||1)))*(T_MAX-T_MIN); }
+  /* the December 2026 audit's MA-14: the time under the pointer to the nearest whole minute. Until then a press gave a fraction, and one on 08:45 could
+     land at 08:44.6: the clock said 08:44 with the phase before it, while the slider's value, rounded, said 08:45 */
+  function toClock(clientX){ var r=rail.getBoundingClientRect(); return Math.round(T_MIN+Math.max(0,Math.min(1,(clientX-r.left)/(r.width||1)))*(T_MAX-T_MIN)); }
   /* the final audits' WP-06 (CL-UX-13): the rail seeks on the primary button (a mouse's left, a finger, a pen) only, drags while it is held, and
      the drag ends on its release, a cancel or a lost capture; until WP-06 any button sought (a right press moved the clock and stopped Play) and
      only a release on the window ended the drag */
@@ -10423,7 +10425,7 @@ function wp56Checks(){
       var r=o.el.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
       o.el.dispatchEvent(pev("pointerdown",x,y,{pt:pt})); o.el.dispatchEvent(pev("pointermove",x+3,y,{pt:pt})); o.el.dispatchEvent(pev("pointermove",x+40,y,{pt:pt})); o.el.dispatchEvent(pev("pointermove",x+80,y,{pt:pt}));
       window.dispatchEvent(pev("pointerup",x+80,y,{pt:pt,buttons:0})); o.el.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,clientX:x+80,clientY:y}));
-      n++; if(Math.abs(clock-toC(x+80))>0.05) bad.push(pt+" drag from "+o.e.id+": the clock "+fmtClock(clock)+", the pointer's "+fmtClock(toC(x+80)));
+      n++; if(clock!==Math.round(toC(x+80))) bad.push(pt+" drag from "+o.e.id+": the clock "+fmtClock(clock)+", the pointer's "+fmtClock(toC(x+80)));
       if(selection&&selection.kind==="e") bad.push(pt+" drag from "+o.e.id+": the event selected");
       select(null,null); o.el.dispatchEvent(pev("pointerdown",x,y,{pt:pt})); window.dispatchEvent(pev("pointerup",x,y,{pt:pt,buttons:0})); o.el.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,clientX:x,clientY:y}));
       if(!(selection&&selection.kind==="e"&&selection.id===o.e.id)) bad.push(pt+" tap on "+o.e.id+": not selected"); }); });
@@ -10446,6 +10448,25 @@ function wp56Checks(){
       if(Math.abs(clock-c)>1e-9) bad.push("after a "+k+" the rail went on scrubbing"); window.dispatchEvent(pev("pointerup",x3,y,{buttons:0})); });
     ck("timeline (WP-06, CL-UX-13): the rail seeks on the primary button only, a right press leaving the clock and Play; its drag ends on a move with no button held, a cancel or a lost capture",
       !bad.length, bad.length?"WRONG: "+bad.join("; "):"a right press, a missed release, a cancel and a lost capture");
+  });
+  /* the December 2026 audit's MA-14: every press and every move on the rail gives a whole minute, the nearest to the pointer; at each phase's start the
+     press opens that phase, not the one before, and the clock, the slider's value and the Now tab agree */
+  guard("whole minutes from the rail (MA-14)",function(){
+    var rail=document.getElementById("timerail"), rr=rail.getBoundingClientRect(), y=rr.top+rr.height/2, bad=[], n=0, m=0;
+    function X(t){ return rr.left+(t-T_MIN)/(T_MAX-T_MIN)*rr.width; }
+    function near(x){ return T_MIN+Math.max(0,Math.min(1,(x-rr.left)/rr.width))*(T_MAX-T_MIN); }
+    function read(w,x){ if(clock!==Math.floor(clock)||Math.abs(clock-near(x))>0.5+1e-9) bad.push(w+": the clock "+clock+" for "+near(x).toFixed(3));
+      if(rail.getAttribute("aria-valuenow")!==String(clock)||document.getElementById("clockread").textContent.indexOf(fmtClock(clock))<0) bad.push(w+": the slider "+rail.getAttribute("aria-valuenow")+", the clock shown "+document.getElementById("clockread").textContent+", the clock "+clock);
+      if(curPhase!==phaseAt(clock)) bad.push(w+": phase "+curPhase+" at "+fmtClock(clock)); }
+    PHASES.forEach(function(P,i){ [-0.4,0,0.4].forEach(function(d){ var x=X(P.t0+d);
+      if(x<rr.left) return;
+      rail.dispatchEvent(pev("pointerdown",x,y)); window.dispatchEvent(pev("pointerup",x,y,{buttons:0})); n++; read("a press at "+fmtClock(P.t0)+(d<0?" less ":" plus ")+Math.abs(d),x);
+      if(clock!==P.t0||curPhase!==i||document.getElementById("d-title").textContent.indexOf(P.title)<0) bad.push("a press on "+fmtClock(P.t0)+": "+fmtClock(clock)+" in phase "+curPhase+", “"+document.getElementById("d-title").textContent+"”"); }); });
+    var xa=X(500), xb=X(560); rail.dispatchEvent(pev("pointerdown",xa,y));
+    for(var x=xa;x<=xb;x+=2.7){ rail.dispatchEvent(pev("pointermove",x,y)); m++; read("a drag at "+x.toFixed(1)+" px",x); }
+    window.dispatchEvent(pev("pointerup",xb,y,{buttons:0}));
+    ck("timeline (MA-14): every press and move on the rail gives a whole minute, the nearest to the pointer; a press on a phase's start opens that phase; the clock, the slider's value and the phase agree",
+      !bad.length&&n>=28&&m>=20, n+" presses at the ten phases' starts and "+m+" moves"+(bad.length?"; WRONG: "+bad.slice(0,6).join("; "):""));
   });
   /* CL-UX-04: a tip shown over a control of the timebar yields to it: the pointer over the tip at the control's centre hides the tip, and the
      control is then what is under the pointer; elsewhere over the tip it stays (WCAG 1.4.13) */

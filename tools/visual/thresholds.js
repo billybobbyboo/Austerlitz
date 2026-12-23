@@ -1183,6 +1183,9 @@ function checkUx1(L,so){
   else { if(Math.abs(LC.afterMoves-LC.atLoss)>0.01) f.push("UA-06 a lost capture: the clock moved on "+LC.atLoss+" to "+LC.afterMoves); if(LC.sel) f.push("UA-06 a lost capture opened "+LC.sel); }
   if(!D.after||D.after.length<6) f.push("UA-06: "+((D.after||[]).length)+" of the 6 marker clicks after a drag run");
   (D.after||[]).forEach(a=>{ if(a.error||a.sel!==W(a.want)||Math.abs(a.clock-a.t)>0.01) f.push("UA-06 a marker click "+a.label+": "+(a.error||("selection "+a.sel+" at "+a.clock+", "+W(a.want)+" at "+a.t+" expected"))); });
+  /* the December 2026 audit's MA-14: whole minutes from the rail, by real presses and a real drag */
+  const WM=D.whole||[]; if(WM.filter(w=>w.how==="press").length<16||WM.filter(w=>w.how==="move").length<30) f.push("MA-14: "+WM.length+" readings of the rail (at least 16 presses and 30 moves)");
+  WM.forEach(w=>{ if(w.clock!==Math.floor(w.clock)||w.now!==String(w.clock)||w.ph!==w.want) f.push("MA-14 a "+w.how+" on the rail at x "+w.x+": the clock "+w.clock+", the slider "+w.now+", phase "+w.ph+" ("+w.want+" expected)"); });
   const C=L.cancel; if(!C||C.error) f.push("UA-06: the cancelled touch drag "+(C?C.error:"not run"));
   else { if(C.afterCancel.sel) f.push("UA-06 a cancelled touch drag opened "+C.afterCancel.sel); if(C.laterTouch.sel) f.push("UA-06 a touch after a cancelled drag opened "+C.laterTouch.sel);
     if(!C.tapAfter||C.tapAfter.sel!==W(C.tapAfter.want)) f.push("UA-06 a marker tap after a cancelled drag: "+JSON.stringify(C.tapAfter)); }
