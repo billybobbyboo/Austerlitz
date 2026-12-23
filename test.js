@@ -484,7 +484,50 @@ console.log("\nphases:",PHASES.length,"| chapters:",ANALYSIS.length,
   if(stale.length) cerr.push("the inventory is out of date: "+stale.join(", ")+" (node tools/step4/inventory.js)");
   cerr.forEach(e=>errs.push("claims: "+e));
   console.log("statement claims: "+S.length+" narrative statements, "+n+" with a claim of their own, "+nClass+" by class ("+(Object.entries(byKind).map(([k,v])=>k+" "+v).join(", ")||"none")+
-    "), "+(S.length-n-nClass)+" unchecked; "+REG.size+" readings in the registers; the inventory "+(stale.length?"OUT OF DATE":"current")+(cerr.length?"; "+cerr.length+" errors":"")); }
+    "), "+(S.length-n-nClass)+" unchecked; "+REG.size+" readings in the registers; the inventory "+(stale.length?"OUT OF DATE":"current")+(cerr.length?"; "+cerr.length+" errors":""));
+
+  /* The December 2026 roadmap's PR 3 (MA-05): the links and the positions' basis, read here again from the registers' text by a reader of its own, not
+     by the generator's (tools/reading_links.py), so that a fault of the generator shows.
+     The links: the product's table is the one the registers give today; no address is typed in the sources; each reading a claim or a position names
+     has its table row, or its entry and its work's Sources row give no address; each address is printed in the reading's entry, or is the page image
+     the step-2 register's stated form gives for a leaf number the entry prints and a scan the registers name for that work, or the web page its
+     Sources row prints. */
+  { const lerr=[], app=fs.readFileSync('app.js','utf8'), html=fs.readFileSync('austerlitz-command-map.html','utf8'), all=regFiles.map(f=>fs.readFileSync(f,'utf8')).join("\n");
+    const m=/\nvar READING_LINKS=(\{.*\});\n/.exec(html), LINKS=m?JSON.parse(m[1]):null, gen=require('child_process').execFileSync('python3',['-B','tools/reading_links.py','--table'],{maxBuffer:1<<26}).toString('utf8');
+    if(!m) lerr.push("the product holds no READING_LINKS table"); else if(m[1]!==gen) lerr.push("the product's READING_LINKS is not the registers' (run npm run build)");
+    if((app.match(/\/\*READING_LINKS\*\/\{\}/g)||[]).length!==1) lerr.push("app.js has not exactly one empty READING_LINKS marker");
+    ["app.js","narrative.js","build.py","shell.html"].forEach(f=>{ const t=fs.readFileSync(f,'utf8').match(/https?:\/\/(?:www\.|iiif\.)?(?:archive\.org|gallica\.bnf\.fr|napoleon-histoire\.com|books\.google\.[a-z.]+)[^\s"']*/g); if(t) lerr.push(f+" types a source's address: "+t[0]); });
+    const pb=/\nvar POS_BASIS=(\{[\s\S]*?\n\});/.exec(app), POS=pb?eval("("+pb[1]+")"):{}; if(!pb) lerr.push("app.js declares no POS_BASIS");
+    const cited=new Map(); Object.keys(STATEMENT_CLAIMS).forEach(r=>(STATEMENT_CLAIMS[r].by||[]).forEach(b=>{ if(b.rd) cited.set(b.rd,b.src); })); Object.keys(POS).forEach(k=>cited.set(POS[k].rd,POS[k].src));
+    const row=k=>(all.match(new RegExp("^\\| `?"+k.replace(/[.]/g,"\\.")+"`? \\|.*$","gm"))||[]).join("\n"), clean=u=>u.replace(/[.,]+$/,""), urls=t=>(t.match(/https?:\/\/(?:[^\s)>`;,|]|,(?=\/))+/g)||[]).map(clean);
+    const scans=src=>{ const out=new Set(); (row(src).match(/archive\.org\/details\/([^\s|)]+)/g)||[]).forEach(u=>out.add(u.split("/").pop())); REG.forEach(r=>{ if(r.src===src) urls(r.text).forEach(u=>{ const q=/archive\.org\/download\/([^/]+)\//.exec(u); if(q) out.add(q[1]); (r.text.match(/archive\.org `([^`]+)`/g)||[]).forEach(z=>out.add(z.split("`")[1])); }); }); return out; };
+    const leafed=(t,n)=>(t.match(/\bn(\d+)(?:\s*[-\u2013]\s*n?(\d+))?/g)||[]).some(z=>{ const q=z.match(/\d+/g).map(Number); return n>=q[0]&&n<=(q[1]||q[0]); });
+    /* one image of a scan, whichever way archive.org's address of it is written (page/n52.jpg, page/n52_w1600.jpg, IIIF $52); any other address, itself */
+    const imageOf=u=>{ const q=/^https:\/\/(?:archive\.org\/download\/([^/]+)\/page\/n|iiif\.archive\.org\/iiif\/([^$/]+)\$)(\d+)/.exec(u); return q?(q[1]||q[2])+" "+q[3]:u; }, printed=new Set(urls(all)), form="https://archive.org/download/<identifier>/page/n<k>.jpg";
+    if(all.indexOf(form)<0) lerr.push("no register states the form of a page image's address: "+form);
+    let nU=0; const none=[], pages=new Set();
+    cited.forEach((src,rd)=>{ const r=REG.get(rd), L=LINKS&&LINKS[rd], w="the links of "+rd; if(!r) return;
+      if(!L){ none.push(rd); if(urls(r.text).length||leafed(r.text,-1)||/\bn\d+\b/.test(r.text)&&scans(src).size||urls(row(src)).length) lerr.push(w+": none, though a register gives an address"); return; }
+      if(!Array.isArray(L)||!L.length||new Set(L).size!==L.length) lerr.push(w+": empty or doubled");
+      L.forEach(u=>{ nU++; pages.add(u); const q=/^https:\/\/archive\.org\/download\/([^/]+)\/page\/n(\d+)(_w\d+)?\.jpg$/.exec(u);
+        if(!(urls(r.text).map(imageOf).indexOf(imageOf(u))>=0||q&&scans(src).has(q[1])&&leafed(r.text,+q[2])||urls(row(src)).indexOf(u)>=0)) lerr.push(w+": "+u+" is in no register for it");
+        if((!q||q[3])&&!printed.has(u)) lerr.push(w+": "+u+" is printed in no register"); }); });
+    if(LINKS) Object.keys(LINKS).forEach(k=>{ if(!cited.has(k)) lerr.push("READING_LINKS holds "+k+", which nothing cites"); });
+    if(!nU||!none.length) lerr.push("a case never met: "+nU+" addresses, "+none.length+" readings without one");
+
+    /* the positions' basis (decision D3): each row of POS_BASIS on a plotted anchor, its reading a register's, of the work it names, at the place in it the
+       register gives; the reading's "bears on" line names that very anchor, and its "settles" line is not empty */
+    const field=(t,k)=>{ const z=new RegExp("^- \\*\\*"+k+"\\*\\*: ?(.*(?:\\n(?!- |#|\\n).*)*)","m").exec(t); return z?z[1]:""; }; let nP=0;
+    Object.keys(POS).forEach(k=>{ const b=POS[k], w="POS_BASIS["+JSON.stringify(k)+"]", q=/^(\w+)@(\d+)$/.exec(k), f=q&&own(FORMATIONS,q[1])?FORMATIONS[q[1]]:null, r=REG.get(b.rd); nP++;
+      if(Object.keys(b).sort().join()!=="at,rd,src") lerr.push(w+": not {src, at, rd}");
+      if(!f||!f.track||!f.track[q[2]]||!Array.isArray(f.track[q[2]].p)) lerr.push(w+": no plotted position"); if(!r){ lerr.push(w+": reading "+b.rd+" is in no register"); return; }
+      if(r.src!==b.src||!own(APPEARANCE_SOURCES,b.src)) lerr.push(w+": the reading is of "+r.src+", not "+b.src);
+      const bo=field(r.text,"bears on"), names=q&&(new RegExp("\\b"+q[1]+"@"+q[2]+"\\b").test(bo)||bo.indexOf("FORMATIONS."+q[1]+".track["+q[2]+"]")>=0); if(!names) lerr.push(w+": the register's \"bears on\" line does not name this anchor: "+bo);
+      if(!field(r.text,"settles")) lerr.push(w+": the register's entry settles nothing"); const pg=b.at.match(/\d+(?:-\d+)?$/); if(!pg||field(r.text,"source").indexOf(pg[0])<0) lerr.push(w+": page "+b.at+" is not on the entry's source line");
+      Object.keys(STATEMENT_CLAIMS).forEach(c=>(STATEMENT_CLAIMS[c].by||[]).forEach(z=>{ if(z.rd===b.rd&&z.at!==b.at) lerr.push(w+": "+c+" cites the same reading at "+z.at+", not "+b.at); })); });
+    if(!nP) lerr.push("POS_BASIS names no reading");
+    lerr.forEach(e=>errs.push("the source trail: "+e));
+    console.log("the source trail: "+cited.size+" readings cited, "+(cited.size-none.length)+" linked by "+nU+" links to "+pages.size+" pages, none for "+none.join(", ")+"; "+nP+" plotted positions with a reading that names them"+(lerr.length?"; "+lerr.length+" errors":"")); } }
 /* T-3 (docs/FINAL_AUDIT.md): a warning fails unless it is acknowledged here by its exact text, with the reason it stands and where that is
    recorded ({w, why, see}); an acknowledged warning that is no longer raised fails too, until its entry is removed. One since decision 213 (b). */
 const KNOWN_WARN=[

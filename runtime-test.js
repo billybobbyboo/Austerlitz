@@ -688,7 +688,7 @@ try{
           if(f.track){ const s=stateAt(id,textPhase(id,clock));
             if(s&&s.act&&refs.indexOf('FORMATIONS.'+id+'.track["'+s.actPhase+'"].act')<0) bad.push(id+" at "+fmtClock(t)+": the act now shown without its claim");
             if(s&&s.obj&&!refs.some(r=>/\.obj$/.test(r))) bad.push(id+" at "+fmtClock(t)+": the objective shown without its claim"); }
-          ["What it was doing","Why it was there"].forEach(n=>{ if(h.indexOf("<h3>"+n+" <span")>=0) bad.push(id+": \""+n+"\" still carries a section tag"); }); }); });
+          ["What it was doing","Why it was there"].forEach(n=>{ if(/<h[34]>/.test(h)&&["h3","h4"].some(q=>h.indexOf("<"+q+">"+n+" <span")>=0||h.indexOf("<div class=\"sect-h\"><"+q+">"+n+"<")>=0)) bad.push(id+": \""+n+"\" still carries a section tag"); }); }); });
     } finally { document.createElement=mk; }
     /* decision 203 (roadmap step 4b part C): the compact card, the event and the place dossiers tag their statements as the formation
        dossier does (the act now and next, the objective, the army total; an event's why and dispute; a place's facts, whys and story), and
@@ -1198,6 +1198,7 @@ try{
               if(hc.indexOf(w)<0) bad.push(at+": "+id+"'s card does not say "+readUnknown());
               if(hf.indexOf(p)<0) bad.push(at+": "+id+"'s dossier does not say "+readUnknown());
               if(btn) bad.push(at+": "+id+"'s dossier offers to centre on it");
+              if(/pos-basis|pos-list|No source is named for this position|The reading for this place/.test(hf)) bad.push(at+": "+id+"'s dossier gives its plotted positions or their basis");   /* PR 3 (MA-05) */
               if(hf.indexOf(esc(LABELS.reading.noCentre.replace("%u",readUnknown())))<0) bad.push(at+": "+id+"'s dossier does not say why it does not centre");
               const M=dayTrackModel(id);
               if(!M||M.leaves.length||M.frame||M.hidden.indexOf(id)<0) bad.push(at+": "+id+"'s day-track draws its day ("+(M?M.leaves.length+" leaves, frame "+!!M.frame:"none")+")");
@@ -1210,6 +1211,7 @@ try{
             else { nK++;
               if(hc.indexOf(w)>=0||hf.indexOf(p)>=0) bad.push(at+": "+id+" known, but its place withheld");
               if(!btn) bad.push(at+": "+id+" known, but its dossier offers no centring");
+              if(hf.indexOf("pos-list")<0) bad.push(at+": "+id+" known, but its plotted positions not listed");
               /* a formation the reading knows: its march row as before (the rule withholds only what the reading does not know) */
               const mr=marchRate(id,clock);
               const mw=mr?(mr.kmh<GAIT.KMH?LABELS.march.drift:(mr.moving?"Marching":"Next move")):null;   /* the final audits' Stage 4: a drift its own word (CL-HIS-13) */
@@ -1238,13 +1240,40 @@ try{
       nHM+" march rows neutral, "+nHI+" of them over the frozen mere), "+nK+" known at their reading's position ("+nKI+" over the frozen mere said); "+nAgg+" corps or columns ("+nPart+
       " at their known formations' mean); "+nPl+" places' nearby lists; an open dossier followed the reading OK"); }
 
+  /* the December 2026 roadmap's PR 3 (MA-05; the owner's decision D3): every plotted position of every formation, counted here from data.js's tracks, is
+     listed in its dossier once, in the day's order, with one of the two sentences: a reading's, linked, or that no source is named. The "Where" part
+     says the same of the position it stands at, and of none while it marches */
+  { const mk=document.createElement, t0=clock; let made=[]; const bad=[], NONE=esc("No source is named for this position; it is this map's plot."), strip=h=>h.replace(/<[^>]+>/g,""); let n=0, nR=0, nW=0, nM=0, nA=0, nAs=0;
+    /* the grade's own text says of an A that the sources document it: where no reading is named, that it is still to be checked is said beside it, and nowhere else */
+    const HERE=esc("No reading recorded so far settles this place, so its grade is still to be checked."), LIST=esc("A grade A with no source named is still to be checked."), openA=(id,k)=>stateAt(id,k).cf==="A"&&!POS_BASIS[id+"@"+k];
+    const LV=Object.keys(FORMATIONS).filter(id=>FORMATIONS[id].track);
+    try{ document.createElement=t=>{ const x=mk(t); made.push(x); return x; };
+    LV.forEach(id=>{ const want=Object.keys(FORMATIONS[id].track).map(Number).sort((a,b)=>a-b).filter(k=>Array.isArray(FORMATIONS[id].track[k].p)).map(k=>id+"@"+k);
+      const h=posList(id), got=[...h.matchAll(/<span class="pos-basis" data-anchor="([^"]+)">([^]*?)<\/span><\/li>/g)]; n+=got.length;
+      if(got.map(g=>g[1]).join()!==want.join()) bad.push(id+": lists "+got.map(g=>g[1]).join(" ")+", not "+want.join(" "));
+      const oa=want.filter(k=>openA(id,+k.split("@")[1])).length; nA+=oa; if((h.indexOf(LIST)>=0)!==(oa>0)) bad.push(id+": "+oa+" of its A positions name no reading, and its list "+(oa?"does not say":"says")+" that they are to be checked");
+      got.forEach(g=>{ if(g[2]===NONE) return; const b=POS_BASIS[g[1]], t=strip(g[2]); nR++;
+        if(!b||!/^The reading for this place: .+\.$/.test(t)||t.indexOf(esc(APPEARANCE_SOURCES[b.src].au+", "+b.at))<0||!/<a class="srclink" href="https:/.test(g[2])) bad.push(g[1]+": neither sentence: "+t); });
+      const a=anchorList(id).filter(q=>q.p!==null);
+      a.forEach((q,i)=>{ const w=i+1<a.length?legWindow(q,a[i+1]):null, at=t=>{ clock=t; curPhase=phaseAt(t); const L=legAt(id,t); return {L:L,h:(()=>{ made=[]; dossierFormation(id); return made.map(e=>e.innerHTML||"").join("\n"); })()}; };
+        const s=at(q.arr), row='<dt>'+esc(LABELS.basis.row)+'</dt>'; if(s.L&&s.L.a.ph===q.ph&&(!s.L.b||s.L.u<=0)&&posNow(id)){ nW++; if(s.h.indexOf(row+'<dd>'+posBasis(id,q.ph))<0) bad.push(id+"@"+q.ph+": standing there, its basis is not beside its position");
+          const o=openA(id,q.ph)&&s.h.indexOf(esc(CONF_TEXT.A))>=0; if(o) nAs++; if((s.h.indexOf(esc(CONF_TEXT.A)+" "+HERE)>=0)!==o||!o&&s.h.indexOf(HERE)>=0) bad.push(id+"@"+q.ph+": its grade "+(o?"not said":"said")+" to be checked"); }
+        if(w&&w[1]-w[0]>2){ const m=at((w[0]+w[1])/2); if(m.L&&m.L.u>0&&m.L.u<1){ nM++; if(m.h.indexOf(row)>=0) bad.push(id+": marching from "+q.ph+", a plotted position's basis is given for it"); if(m.h.indexOf(HERE)>=0) bad.push(id+": marching from "+q.ph+", its grade said to be checked"); } } }); });
+    } finally { document.createElement=mk; setClock(t0,{instant:true,force:true,camera:false}); }
+    if(n!==180||LV.length!==32||nR!==Object.keys(POS_BASIS).length) bad.push(n+" positions over "+LV.length+" formations, "+nR+" with a reading of "+Object.keys(POS_BASIS).length+", not 180 over 32");
+    if(bad.length||!nW||!nM||!nA||!nAs) throw new Error("the plotted positions' basis (PR 3): "+(bad.slice(0,6).join("; ")||"a case never met")+" ("+nW+" standing, "+nM+" marching)");
+    console.log("the plotted positions' basis (MA-05, decision D3): "+n+" positions of "+LV.length+" formations, "+nR+" with a reading, "+(n-nR)+" with none named, "+nA+" of them A and said to be checked (standing at "+nAs+"); beside the position at "+nW+" anchors, never on "+nM+" marches OK"); }
+
   /* Stage 8, implementation PR 8A (decision 251): the sources sheet gives each claim as recorded: the index and a dossier's list carry every
      claim's note and, in a dispute, the side each work supports beside that work (narrative.js's by[].side); nothing is typed */
   { const bad=[], ix=claimsIndex(); let nN=0, nS=0, nD=0;
     Object.keys(STATEMENT_CLAIMS).forEach(r=>{ const E=STATEMENT_CLAIMS[r];
       if(E.note){ nN++; if(ix.indexOf(esc(E.note))<0) bad.push(r+": its note is not in the index"); }
       const W=claimWorks(E);
-      W.forEach(w=>{ if(!w.sides.length) return; nS++; const s=esc(w.w)+': '+esc(w.sides.join("; "));
+      W.forEach(w=>{ if(!w.sides.length) return; nS++;
+        /* PR 3 (MA-05): the work is written with its links (workHtml); its own words still open it, and its side still follows it at once */
+        const wh=workHtml(w), s=wh+': '+esc(w.sides.join("; "));
+        if(wh.replace(/<[^>]+>/g,"").indexOf(esc(w.w))!==0) bad.push(r+": "+w.w+" is not in its own words in the list");
         if(ix.indexOf(s)<0) bad.push(r+": "+w.w+"'s side is not beside it in the index");
         if(dossierClaims([r]).indexOf(s)<0) bad.push(r+": "+w.w+"'s side is not beside it in a dossier's list"); });
       if(E.cl==="disputed"){ nD++; if(!W.some(w=>w.sides.length)) bad.push(r+": disputed, with no side shown"); } });

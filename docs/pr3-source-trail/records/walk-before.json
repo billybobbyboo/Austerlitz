@@ -1,0 +1,211 @@
+{
+ "build": {
+  "file": "austerlitz-command-map.html as of PR 2 (924b8a65)",
+  "bytes": 3171941,
+  "md5": "924b8a6512426d8645ea4dfbed101ce1",
+  "sha256": "e6e111809213d5abb21a422cea1b8144395b996c6d835ec4e61379fd0fcc07e1"
+ },
+ "viewport": [
+  1280,
+  720
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "name": "selected at 08:45",
+   "state": {
+    "clock": 525,
+    "cam": [
+     -136,
+     46.15,
+     31
+    ],
+    "target": [
+     -6,
+     4.56,
+     -3
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "byMap": true,
+   "sel": "sthilaire"
+  },
+  {
+   "n": 2,
+   "name": "paused at 09:30",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -167.98,
+     156.61,
+     78.79
+    ],
+    "target": [
+     -50.5,
+     -0.99,
+     41.87
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   }
+  },
+  {
+   "n": 3,
+   "name": "the full dossier",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -167.98,
+     156.61,
+     78.79
+    ],
+    "target": [
+     -50.5,
+     -0.99,
+     41.87
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "viewport": [
+    1280,
+    720
+   ],
+   "panel": 300,
+   "screen": 594,
+   "length": 6217,
+   "screens": 10.5,
+   "dayTrackTop": 4681,
+   "dayTrackBottom": 4921,
+   "mapBottom": 4852,
+   "dayTracks": 1,
+   "columns": 38,
+   "narrowest": [
+    118,
+    "dt",
+    "Commander"
+   ],
+   "under200": 30
+  },
+  {
+   "n": 4,
+   "name": "the day-track in view",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -167.98,
+     156.61,
+     78.79
+    ],
+    "target": [
+     -50.5,
+     -0.99,
+     41.87
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "anchors": 7,
+   "smallest": 14.8,
+   "crossing": 2
+  },
+  {
+   "n": 5,
+   "name": "an anchor pressed",
+   "state": {
+    "clock": 675,
+    "cam": [
+     -167.98,
+     156.61,
+     78.79
+    ],
+    "target": [
+     -50.5,
+     -0.99,
+     41.87
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "anchor": "11:15, position B (plotted)",
+   "wayBack": null
+  },
+  {
+   "n": 6,
+   "name": "why he stands there",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -167.98,
+     156.61,
+     78.79
+    ],
+    "target": [
+     -50.5,
+     -0.99,
+     41.87
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "basisLines": 0,
+   "first": null
+  },
+  {
+   "n": 7,
+   "name": "the sources sheet",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -167.98,
+     156.61,
+     78.79
+    ],
+    "target": [
+     -50.5,
+     -0.99,
+     41.87
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "open": true,
+   "length": 41648,
+   "links": 0,
+   "here": 9,
+   "hereLinks": 0,
+   "first": null
+  },
+  {
+   "n": 8,
+   "name": "back from the sources",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -167.98,
+     156.61,
+     78.79
+    ],
+    "target": [
+     -50.5,
+     -0.99,
+     41.87
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "clock": true,
+   "camera": true,
+   "selection": true,
+   "focus": "How this is sourced"
+  }
+ ],
+ "errors": [
+  "warning: [.WebGL-0x3184003ba800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x3184003ba800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x3184003ba800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x3184003ba800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "seconds": 351
+}

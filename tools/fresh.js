@@ -5,7 +5,8 @@
      "helpers" _clock.js, _derived.js, _events.js, _state.js, _ov.js from app.js (tools/mk-helpers.js).
    A generator that fails (a declaration not found) throws, with its own message on stderr, and the suite stops with a non-zero exit.
    bundleStale(): runtime-test.js reads bundle.js, which only build.py writes (with the committed austerlitz-command-map.html, so a suite
-   does not rebuild it); null when bundle.js is exactly the join of the sources build.py names, else the reason it is not. */
+   does not rebuild it); null when bundle.js is exactly the join of the sources build.py names, with the readings' addresses at app.js's marker as
+   build.py generates them (tools/reading_links.py, the December 2026 roadmap's PR 3), else the reason it is not. */
 const cp=require("child_process"), fs=require("fs"), path=require("path");
 const ROOT=path.join(__dirname,"..");
 const GEN={world:"mk-world-mod.js", helpers:"mk-helpers.js"};
@@ -23,8 +24,9 @@ function bundleStale(){
   const bundle=path.join(ROOT,"bundle.js");
   if(!fs.existsSync(bundle)) return "bundle.js is missing: run npm run build (python3 build.py)";
   /* build.py reads each source in text mode (universal newlines) and joins them with "\n" */
-  const want=files.map(f=>fs.readFileSync(path.join(ROOT,f),"utf8").replace(/\r\n?/g,"\n")).join("\n");
-  if(fs.readFileSync(bundle,"utf8")!==want) return "bundle.js is stale: it is not the join of "+files.join(", ")+" (run npm run build)";
+  const want=files.map(f=>fs.readFileSync(path.join(ROOT,f),"utf8").replace(/\r\n?/g,"\n")).join("\n")
+    .replace("/*READING_LINKS*/{}",()=>cp.execFileSync("python3",["-B",path.join(__dirname,"reading_links.py"),"--table"],{cwd:ROOT,maxBuffer:1<<26}).toString("utf8"));
+  if(fs.readFileSync(bundle,"utf8")!==want) return "bundle.js is stale: it is not the join of "+files.join(", ")+" with the readings' addresses (run npm run build)";
   return null;
 }
 module.exports={regen, bundleStale};

@@ -43,6 +43,13 @@ if '--tokens' in sys.argv:
 elif css[i:j+len(END)]!=want:
     sys.exit('style.css: the tokens block differs from tokens.js; run `python3 build.py --tokens`')
 js="\n".join(open(f,encoding='utf-8').read() for f in ['assets.js','tokens.js','geo.js','data.js','appearance.js','analysis.js','narrative.js','world.js','symbols.js','app.js'])
+# The readings' addresses (the December 2026 roadmap's PR 3, docs/audit-2026-12/AUDIT.md MA-05): generated from the registers of readings into the
+# one marker in app.js; test.js reads the registers on its own and compares.
+sys.dont_write_bytecode=True; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'tools'))
+import reading_links
+LINKS='/*READING_LINKS*/{}'
+if js.count(LINKS)!=1: sys.exit('the sources must contain the marker %s exactly once'%LINKS)
+js=js.replace(LINKS,reading_links.table())
 fonts=fonts_block(T)
 shell=open('shell.html',encoding='utf-8').read()
 for k in MARKERS:
