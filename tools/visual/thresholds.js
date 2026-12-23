@@ -1035,6 +1035,8 @@ function checkLive(live,opts){
   if(req("ux4","the first frame: the welcome, its focus and ways out, the key's grades on screen in every layout (UI/UX roadmap step 4)")) checkUx4(live.ux4,so).forEach(x=>f.push(x));
   /* UI/UX roadmap step 5 (UA-08): the live block "ux5" (tools/visual/ux5.js), the paper plate, judged by checkUx5 (below) */
   if(req("ux5","the paper plate as entered by real clicks: the neatline, the counters inside it, the twelve villages, the cartouche; down and back; the phone (UI/UX roadmap step 5)")) checkUx5(live.ux5,so).forEach(x=>f.push(x));
+  /* the December 2026 audit's MA-23: the live block "nowtab" (tools/visual/nowtab.js) */
+  if(req("nowtab","the Now tab begins with the phase: the title within 150 px of the tab bar at 1280 x 720 at every phase (MA-23)")) require("./nowtab.js").judge(live.nowtab).forEach(x=>f.push(x));
   if(req("tips","the timeline's tips by real keys, mouse and touch (Stage 8, implementation PR 8A, decision 251)")){ const T=live.tips, b=[];
     const is=(o,k)=>!!(o&&o.tip&&o.tip===o[k]), none=o=>!!(o&&o.tip===null);
     if(!is(T.focus,"focusTip")) b.push("Tab to a marker showed no tip");

@@ -8162,8 +8162,8 @@ var FLAT_NOTE="The reconstruction plots formations, not losses. A holding that d
 var HOLD_STEP=500, LOSS_NOTE="standing there at starting strength; losses are not counted", LOSS_PHASE=3;
 function holdText(n){ return (Math.round(n/HOLD_STEP)*HOLD_STEP).toLocaleString("en-GB"); }
 /* Stage 3C (docs/STAGE3_SPEC.md section D.2): the situation is split. The timeline's caption carries the act, the phase and the
-   live event, and, where no Now tab is shown (Watch, the tour, D), the two derived readings; the top of the Now tab (inside
-   the dispatch) carries the derived readings and the live event's reason. The row's dismiss went with the row. */
+   live event, and, where no Now tab is shown (Watch, the tour, D), the two derived readings; the Now tab (inside the
+   dispatch, after the phase's time, title and text since the December 2026 audit, MA-23) carries the derived readings and the live event's reason. The row's dismiss went with the row. */
 function paintSituation(){
   var host=document.getElementById("situation"), cap=document.getElementById("tb-cap");
   if(!host&&!cap) return;

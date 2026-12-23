@@ -508,8 +508,9 @@ body.pm-map #restore{display:block}
 .tb-sit .der{color:var(--text-muted);font-variant-numeric:tabular-nums}
 .tb-sit .sep{color:var(--text-muted);padding:0 9px}
 .tb-sit .cut{color:var(--text-hi);font-weight:500}
-/* Stage 3C: the situation's readings at the top of the Now tab (inside the dispatch) */
-.dispatch .tb-sit{display:block;padding:0 0 9px;margin:0 0 11px;border-bottom:1px solid var(--line)}
+/* Stage 3C: the situation's readings in the Now tab (inside the dispatch); after the phase's time, title and text since the December 2026 audit (MA-23) */
+.dispatch .tb-sit{display:block;padding:9px 0 0;margin:0 0 11px;border-top:1px solid var(--line)}
+.dispatch .tb-sit:empty{display:none}
 .dispatch .tb-sit .der,.dispatch .tb-sit .cut{display:block;margin-bottom:3px;width:max-content;max-width:100%}
 .dispatch .tb-sit .ev{display:block;margin-bottom:2px}
 
@@ -958,7 +959,7 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
   .ev-mark.dec,.ev-mark.dec[data-co]{top:1px}
   .ev-mark::after{inset:-2px}
   .playhead{top:-12px;height:36px}
-  /* the dispatch card a sheet at the foot (decision 223): its head (the readings, decision 174, whole; the clock; the title) shown, the grip
+  /* the dispatch card a sheet at the foot (decision 223): its head (the clock; the title; the readings, decision 174, whole) shown, the grip
      opening it whole (app.js setDSheet) with the lede, the events, the changes and the phases (decision 224 (a)); it scrolls inside, never cut.
      It gives way to an open dossier and to the Layers panel, as it gives way to the rail (above) */
   .dispatch,body.rail-hidden .dispatch{left:0;right:0;width:auto;bottom:var(--tb);max-height:34vh;padding:0 14px 8px;border:0;
@@ -968,6 +969,10 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
     background:rgb(var(--scrim-rgb))}
   .dgrip span{display:block;width:40px;height:4px;margin:12px auto;border-radius:2px;background:var(--text-muted)}
   .dispatch p.lede,#d-changes,.dispatch .tb-sit .why,.dispatch .der-note{display:none}   /* the derived readings' notes (CL-UX-08) as the sheet's .why: when it is opened */
+  /* the December 2026 audit's PR 2: closed, the readings stand straight under the title (the text between them hidden), without the rule and its room, which
+     pays for the plateau reading's second line (LOSS_NOTE), in the small size so that it is one line at 360 px: the closed sheet no taller than it was */
+  body:not(.dsheet-open) .dispatch .tb-sit{border-top:0;padding-top:0;margin-bottom:0}
+  .dispatch .tb-sit .loss{font-size:var(--t-small)}
   body.dsheet-open .dispatch p.lede{display:block;max-height:none;overflow:visible}
   body.dsheet-open .dispatch .tb-sit .why,body.dsheet-open .dispatch .der-note{display:block}
   body.dsheet-open .dispatch ol,body.dsheet-open #d-changes{display:block}
@@ -1541,11 +1546,12 @@ $Id$
         <!-- roadmap step 6 item 3 (decision 223): below 720 px wide the card is a sheet at the screen's foot, its head shown; the grip opens
              it whole, with the phases listed (decision 224 (a); app.js setDSheet, buildTimeline). Not shown elsewhere (style.css) -->
         <button class="dgrip" id="dgrip" type="button" aria-expanded="false"><span aria-hidden="true"></span></button>
-        <!-- Stage 3C: the situation's derived readings and the live event's reason (from the timebar's old second row) -->
-        <div class="tb-sit" id="situation"></div>
         <div class="clock" id="d-clock"></div>
         <h2 id="d-title" tabindex="-1"></h2>
         <p class="lede" id="d-lede"></p>
+        <!-- Stage 3C: the situation's derived readings and the live event's reason (from the timebar's old second row); after the phase's time, title
+             and text since the December 2026 audit (MA-23: the title had stood 173 to 423 px down, under the readings and their caveats) -->
+        <div class="tb-sit" id="situation"></div>
         <ol id="d-events"></ol>
         <div id="d-changes"></div>
         <div class="phlist" id="phlist" role="group" aria-label="Phases"></div>
@@ -16440,8 +16446,8 @@ var FLAT_NOTE="The reconstruction plots formations, not losses. A holding that d
 var HOLD_STEP=500, LOSS_NOTE="standing there at starting strength; losses are not counted", LOSS_PHASE=3;
 function holdText(n){ return (Math.round(n/HOLD_STEP)*HOLD_STEP).toLocaleString("en-GB"); }
 /* Stage 3C (docs/STAGE3_SPEC.md section D.2): the situation is split. The timeline's caption carries the act, the phase and the
-   live event, and, where no Now tab is shown (Watch, the tour, D), the two derived readings; the top of the Now tab (inside
-   the dispatch) carries the derived readings and the live event's reason. The row's dismiss went with the row. */
+   live event, and, where no Now tab is shown (Watch, the tour, D), the two derived readings; the Now tab (inside the
+   dispatch, after the phase's time, title and text since the December 2026 audit, MA-23) carries the derived readings and the live event's reason. The row's dismiss went with the row. */
 function paintSituation(){
   var host=document.getElementById("situation"), cap=document.getElementById("tb-cap");
   if(!host&&!cap) return;
