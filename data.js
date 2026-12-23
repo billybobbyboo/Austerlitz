@@ -143,7 +143,7 @@ var PHASES = [
    without a dated statement; a range is kept as a range. moveMin = the minutes a move takes ("holds, then marches").
    THE POSITION'S GRADE (owner decision 272 (a), 8K's rule for every anchor): A only where a reading of its own documents the position then; B where a reading
    places the formation then relative to a named place (a sector); C where none does and the point is this map's sequence between documented places.
-   Applied to the 44 carried A grades in the final audits' Stage 4, and on 23 December 2026 to the 36 A grades left that named no reading
+   Applied to the 44 carried A grades in the final audits' Stage 4, and on 23 December 2026 to the 37 A grades left, 36 of which named no reading
    (docs/a-grades-evidence/grades.md: each anchor's grade before and after, its reason and its readings; CHANGELOG.md). An A now names its
    reading in app.js's POS_BASIS, which test.js requires. No point, timing or text moved with the grades. */
 
@@ -520,7 +520,7 @@ lang:{ ech:"div", nation:"ru", arm:"inf", desig:"II Column",
   role:"Attacks Sokolnitz. Warned by Kamensky in Mikhailovsky-Danilevsky's account (citing Langeron's report), Langeron rode back and sent reinforcements up the slope toward him: the Kursk regiment, whose strength engaged and loss the accounts give differently; Schönhals instead has it left in reserve behind Sokolnitz.",
   children:["kamensky"],
   track:{
-    0:{p:[291,308],st:"forming",cf:"A",obj:"Take Sokolnitz",act:"Formed on the plateau behind Dokhturov"},
+    0:{p:[291,308],st:"forming",cf:"B",obj:"Take Sokolnitz",act:"Formed on the plateau behind Dokhturov"},
     1:{tm:{dep:420,gr:"B",basis:"source",ev:["the disposition ordered all the columns to march at 07:00","the II and III Columns at 07:30","the II Column coming down at 08:00"],note:"the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106); Schönhals has the II and III Columns leave at half past seven (1873, p. 160), Buxhowden's report the II Column come down at eight (Kutuzov, documents, 1951, pp. 241-242), Mikhailovsky-Danilevsky the first three columns between seven and eight (1844, p. 177): grade B, the map's choice among them; the arrival is derived."},
        p:[268,328],cf:"C",st:"advancing"},
     2:{p:[214,367],st:"attacking",cf:"B",obj:"Take Sokolnitz village",act:"Storms Sokolnitz; Kamensky's brigade marches at the rear of the column"},   /* the final audits' Stage 4 (CL-HIS-11): at the

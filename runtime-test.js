@@ -608,7 +608,7 @@ try{
     return leavesOf(id,[]).some(k=>{ const c=confAt(k,clock); return !!(c&&c.interp); }); };
   const expKey=id=>{ const f=FORMATIONS[id]; let ex=null; if(f.track) for(let i=0;i<=curPhase;i++){ const e=f.track[i]; if(e&&e.claim) ex=e.claim; }
     if(ex) return ex; const k=CLAIM_FROM_CONF[aggConf(id,curPhase)]||"est"; return k==="fact"&&interpNow(id)?"interp":k; };
-  /* since the data task on the A grades (23 December 2026, decision 272 (a)) two positions of the 180 are graded A, so the five clocks below no longer meet an interpolated
+  /* since the data task on the A grades (23 December 2026, decision 272 (a)) one position of the 180 is graded A, so the five clocks below no longer meet an interpolated
      "documented" position in the data. Every check runs on the data as they are, then again on one moving formation whose grades are A for as long as it runs, so that the
      case still has to be met */
   const GP="dok", gradedA=fn=>{ const tr=FORMATIONS[GP].track, was={}; Object.keys(tr).forEach(k=>{ if(tr[k].cf){ was[k]=tr[k].cf; tr[k].cf="A"; } }); try{ return fn(); } finally { Object.keys(was).forEach(k=>{ tr[k].cf=was[k]; }); } };

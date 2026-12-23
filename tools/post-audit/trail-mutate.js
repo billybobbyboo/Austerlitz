@@ -40,7 +40,7 @@ const CASES={ live:[
   ["the generator without its second rule","tools/reading_links.py","for m in LEAF.finditer(","for m in [] and LEAF.finditer(",/none, though a register gives an address/],
   ["an A whose reading is taken out","app.js",'  "santon@0":{src:"corr11_1863", at:"pp. 441, 449", rd:"corr11.p441-449.santon-17e"},\n',"",/santon@0: graded A, and POS_BASIS names no reading for it/],
   ["a B raised to A without a reading","data.js",'p:[309,207],cf:"B",via:','p:[309,207],cf:"A",via:',/gqg@6: graded A, and POS_BASIS names no reading for it/],
-  ["an A carried on to a position without a reading","data.js",'p:[268,328],cf:"C",','p:[268,328],',/lang@1: graded A, and POS_BASIS names no reading for it/]
+  ["an A carried on to a position without a reading","data.js",'cf:"B",act:"Artillery of IV Corps and of','cf:"A",act:"Artillery of IV Corps and of',/heightguns@9: graded A, and POS_BASIS names no reading for it/]
  ], runtime:[
   ["the positions given under a reading","app.js","if(readHidden(id)) return '<p class=\"prose\">'+esc(readUnknown())+'</p>';\n  return '<p class=\"dt-note\">'","return '<p class=\"dt-note\">'",/dossier gives its plotted positions or their basis/],
   ["a position left out","app.js","return a.p!==null; }).map(function(a){\n    return '<li><b>'","return a.p!==null&&!(id==='dok'&&a.ph===7); }).map(function(a){\n    return '<li><b>'",/dok: lists/],

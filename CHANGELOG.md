@@ -6,11 +6,13 @@
 reading. Each was taken on its own under owner decision 272 (a): an A only where a reading of its own documents the position then; B where a reading places the formation relative to a named place; C where none
 does. The evidence, anchor by anchor, is in `docs/a-grades-evidence/`.
 
-- **Changed: `FORMATIONS`, 35 grades (`cf`), nothing else in it.** No point, hour, status, objective or sentence moved, and every other guarded declaration is identical (142 of 143).
+- **Changed: `FORMATIONS`, 36 grades (`cf`), nothing else in it.** No point, hour, status, objective or sentence moved, and every other guarded declaration is identical (142 of 143).
   - **A kept, its reading named** (1): `santon@0`, the 17e légère on the Santon by the order of 1 December and the 30th Bulletin.
   - **A to B** (26): `kienmayer@0`, `dok@0`, `gqg@6`, `sthilaire@0`, `sthilaire@3`, `sthilaire@4`, `vandamme@3`, `vandamme@6`, `vandamme@8`, `legrand@0`, `legrand@1`, `friant@3`, `caffarelli@0`, `caffarelli@5`, `kellermann@5`, `guard_cav@6`, `ahq@3`, `kienmayer@1`, `dok@2`, `kamensky@3`, `kamensky@4`, `prz@8`, `milo@2`, `milo@3`, `kollo@0`, `lich@5`.
   - **A to C** (9): `sthilaire@7`, `vandamme@0`, `nansouty@5`, `kienmayer@8`, `dok@1`, `dok@8`, `prz@0`, `kollo@2`, `lich@2`.
-  - On the whole map: A 37 to 2, B 97 to 123, C 46 to 55. The other A, `lang@0`, already named its reading and was not one of the 36.
+  - **And `lang@0`, A to B**, on the owner's word of 23 December 2026 ("a go with your recommendation or ideal choice for Langeron's camp"). It was the 37th A and named its reading; the same page puts Dokhturov's
+    camp (`dok@0`) at B in the same kind of words ("on the heights of" a named village). Its reading stays named.
+  - On the whole map: A 37 to 1, B 97 to 124, C 46 to 55.
 - **Why.** For most, the readings give a sector (a village, a stretch of the stream, a height) and the point in it is this map's: B. Nine have no reading for that hour, or readings that put the
   formation elsewhere: C. Four of the nine are plotted against the readings (`vandamme@0`, `kienmayer@8`, `dok@8`, `prz@0`); their places are not corrected here.
 - **Three readings added** (`docs/step4-evidence/readings.md`, S9), read on the page images: Stutterheim pp. 37-38 (Dokhturov's camp) and p. 39 (Kienmayer's), and the order and the Bulletin for the Santon. Their
@@ -20,12 +22,16 @@ does. The evidence, anchor by anchor, is in `docs/a-grades-evidence/`.
   their reasons. No person read these pages.
 - **Two checks changed, neither loosened.** `runtime-test.js` and the self-test each looked in the data for a formation moving between two positions graded A, to see that its pill says "interpolated". There is none
   now. Both still judge every formation on the data as they are, then meet that case on one formation whose grades are A for that look alone.
-- **`check:data`'s reference** moved: was `archive/evidence1-e527b29e.html`; is `archive/agrades-6e632d85.html`.
-- **Build**: `austerlitz-command-map.html` 3,230,669 bytes, md5 `6e632d8566bac5ed8e2ba17cfb547643` (was 3,229,100, `268c5918...`); `check:baseline`'s recorded hash moved to it.
+- **`check:data`'s reference** moved: was `archive/evidence1-e527b29e.html`; is `archive/agrades-d94d273c.html`.
+- **Build**: `austerlitz-command-map.html` 3,230,677 bytes, md5 `d94d273c1bb1ed3b91a524eb37c3b680` (was 3,229,100, `268c5918...`); `check:baseline`'s recorded hash moved to it.
 - **What stays uncertain**: B against C, and "in front of" or "on the heights of" a village as A or B, are judgements on the rule's words. 109 positions graded B still say that no source is named, though the
   reviews name readings for the sector of many. What the readers noticed in the texts and the plot is listed there and not changed.
-- **What moves on screen**: a name whose grade falls takes its B or C badge and is up to 21 px wider. In the 17 views compared item by item with the last build (Chromium 159), no view drops more labels; one drops one
-  fewer (the Overview, where the Zuran's name now stands), three (that one among them) have names moved or wider, fourteen are identical.
+- **What moves on screen**: a name whose grade falls takes its B or C badge and is up to 21 px wider. In the 17 views compared item by item with the last build (Chromium 159; before `lang@0`'s letter, which shows only at
+  dawn), no view drops more labels; one drops one fewer (the Overview, where the Zuran's name now stands), three (that one among them) have names moved or wider, fourteen are identical. The motion block's 16 runs, old
+  build and new in the same browser: 13 identical count for count, and in the other three (the Landscape's pan, zoom and rotation) 2 to 16 more formation-frames are drawn. No limit, ceiling or baseline moved.
+- **Verified here on this build** (Chromium 159, software drawing): `npm test` (nine suites and the height guard; 4 min 47 s), `check:data` against the new reference (143 of 143) and against the old one (FORMATIONS alone changed),
+  `check:chronology` (0 errors), `check:baseline`; the rule's negative controls (`tools/post-audit/trail-mutate.js --set test`, 11 of 11, and the runtime one), and the self-test's changed check run alone, as built and with
+  its rule broken. `check:contrast`, `check:selftest` and `check:visual` were left to GitHub's pinned Chromium 141, the official run; their results are in the pull request (#121).
 
 ## 2026-12 · The source trail
 

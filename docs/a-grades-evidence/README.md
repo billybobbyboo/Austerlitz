@@ -3,7 +3,7 @@
 A data task after the December 2026 roadmap's PR 3. A position graded A says "Position documented in the sources." At 36 of the 37 A grades no reading was named
 ([`positions.md`](../pr3-source-trail/positions.md)). Each was taken on its own under owner decision 272 (a): **an A only where a reading of its own documents the position then**.
 
-- [`grades.md`](grades.md): the 36, one by one: grade before and after, both readers' verdicts, the reason, the readings.
+- [`grades.md`](grades.md): the 36 and `lang@0`, one by one: grade before and after, both readers' verdicts, the reason, the readings.
 - [`pages/`](pages): three page images read for it. The other two are in `docs/final-stage4-evidence/pages/`.
 - The new readings are section S9 of [`readings.md`](../step4-evidence/readings.md).
 
@@ -14,10 +14,13 @@ A data task after the December 2026 roadmap's PR 3. A position graded A says "Po
 | The 36, before | 36 | 0 | 0 |
 | The 36, now | 1 | 26 | 9 |
 | All 180 positions, before | 37 | 97 | 46 |
-| All 180 positions, now | 2 | 123 | 55 |
+| `lang@0`, the 37th, now | 0 | 1 | 0 |
+| All 180 positions, now | 1 | 124 | 55 |
 
-- **35 letters in `data.js`, all in `FORMATIONS`.** No point, hour, objective or sentence moved.
-- **The A that stays:** the 17e légère on the Santon (`santon@0`). An order and the Bulletin name the regiment, the hill and the night. The other A on the map, `lang@0`, already named its reading.
+- **36 letters in `data.js`, all in `FORMATIONS`.** No point, hour, objective or sentence moved.
+- **The A that stays:** the 17e légère on the Santon (`santon@0`). An order and the Bulletin name the regiment, the hill and the night. It is now the map's only A.
+- **`lang@0`, Langeron's camp, is B on the owner's word of 23 December 2026** ("a go with your recommendation or ideal choice for Langeron's camp"). It named its reading, so it was not one of the 36, but it is the next
+  sentence of the page that puts `dok@0` at B: "on the heights of Pratzen, to the right of the first column". Its reading stays named beside it.
 - **A standing rule:** `test.js` fails on any position graded A, declared or carried forward, that names no reading. The dossier's line "still to be checked" is gone, because nothing is.
 - Of the nine C, four are plotted where the readings speak against it: `vandamme@0`, `kienmayer@8`, `dok@8`, `prz@0`.
 
@@ -42,12 +45,10 @@ Nothing here was read by a person.
 
 ## For the owner
 
-1. **`lang@0` stays A for now.** You accepted its reading on 23 December, and it was not one of the 36. It is the next sentence of the page that puts `dok@0` at B ("on the heights of Pratzen, to the right of the
-   first column"). The two should have one grade. *Recommended: B for `lang@0`.*
-2. **Four positions are plotted against the readings.** Their grade is now honest; their place is not corrected. `kienmayer@8` stands at Augezd, French by then; the readings have it beyond Satschan. `dok@8`: by
+1. **Four positions are plotted against the readings.** Their grade is now honest; their place is not corrected. `kienmayer@8` stands at Augezd, French by then; the readings have it beyond Satschan. `dok@8`: by
    Telnitz or past the dam. `vandamme@0`: that ground was Bernadotte's. `prz@0`: by Pratzen village. Moving them changes marches, arrows and label baselines. *Recommended: a data task of its own.*
-3. **The 109 B positions with no reading named.** The two reviews now name readings for the sector of many of them, and their dossiers still say "No source is named for this position". *Recommended: name the sector's
-   readings there, in different words from a settled place, after 2.*
+2. **The 109 B positions with no reading named.** The two reviews now name readings for the sector of many of them, and their dossiers still say "No source is named for this position". *Recommended: name the sector's
+   readings there, in different words from a settled place, after 1.*
 
 ## Noticed on the way, nothing changed
 

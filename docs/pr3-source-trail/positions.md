@@ -118,10 +118,10 @@ on" line names the position, so rule 1 fails. `friant@0` (Raigern) is named only
 ## The A grades with no reading named: settled
 
 When this list was written 37 positions were graded A and 36 of them named no reading, and the dossier said that their grades were still to be checked. The data task of 23 December 2026 took
-them one by one under decision 272 (a): one keeps its A with its reading named (`santon@0`), 26 are B, 9 are C. Each anchor, its reasons and its readings:
+them one by one under decision 272 (a): one keeps its A with its reading named (`santon@0`), 26 are B, 9 are C; and the 37th, `lang@0`, is B too, on the owner's word. Each anchor, its reasons and its readings:
 [`docs/a-grades-evidence/`](../a-grades-evidence/README.md). An A without a reading now fails `test.js`, and the dossier's line is gone.
 
-Three readings were added and named: `santon@0`, `kienmayer@0`, `dok@0`. So since that task **17** positions show a reading and **163** say that none is named; by grade A 2 of 2, B 14 of 123, C 1 of 55.
+Three readings were added and named: `santon@0`, `kienmayer@0`, `dok@0`. So since that task **17** positions show a reading and **163** say that none is named; by grade A 1 of 1, B 15 of 124, C 1 of 55.
 The tables above keep the grades of the day they were written.
 
 **What is still open here.** That review, like the one of Stage 4 (`docs/final-stage4-evidence/grades-review.md`), names readings for many B positions, often several for one "sector", while their dossiers still say
