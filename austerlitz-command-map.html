@@ -226,10 +226,13 @@ p.conf{font-size:var(--t-small);color:var(--text-muted);line-height:1.5;margin:0
 /* PR 3 (docs/audit-2026-12/AUDIT.md MA-17): the full dossier's four parts and their index. The index lies between the
    day-track and the parts and stays in view: at the panel's foot while it lies below what is shown, at its top once scrolled past; what Tab reaches is
    scrolled clear of it (WCAG 2.4.11) */
-.dindex{position:sticky;top:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:3px;margin:0 -22px 14px;padding:5px 12px;background:var(--panel);
+.dindex{position:sticky;top:0;bottom:0;z-index:2;margin:0 -22px 14px;padding:5px 12px;background:var(--panel);
   border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.dindex nav{display:flex;flex-wrap:wrap;gap:3px}
 .dindex .linkb{min-height:26px;padding:3px 5px;color:var(--text);white-space:nowrap}
+.dindex .dt-back{display:block;min-height:28px;margin:1px 0 5px;padding:3px 12px;border-color:var(--accent)}   /* after an anchor of the day-track is pressed */
 #drawer-body:has(.dindex){padding-top:0;padding-bottom:0;scroll-padding:44px 0}   /* the padding moved inside: a sticky bar stops at the scroller's padding */
+#drawer-body:has(.dt-back){scroll-padding:80px 0}
 #drawer-body:has(.dindex) .dossier{padding:4px 0 28px}
 .dpart{margin:0 0 26px}
 .dpart > h3{font-family:var(--serif);font-weight:400;font-size:var(--t-h3);color:var(--text-hi);margin:0 0 10px;line-height:1.25}
@@ -1130,7 +1133,7 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
 
 /* Stage 5G (docs/STAGE5_SPEC.md section F.3): the day-track inset in the dossier */
 .daytrack{margin:6px 0 4px}
-.daytrack .dt-map{border:1px solid var(--line-2);border-radius:2px;line-height:0}
+.daytrack .dt-map{border:1px solid var(--line-2);border-radius:2px;line-height:0;margin:0 -12px}   /* PR 3 (MA-17): 279 px of the 300 px panel, so that an anchor's 24 inset px are 24 CSS px and more */
 .daytrack svg{display:block;width:100%;height:auto}
 .daytrack .dt-a{cursor:pointer;outline:none}
 .daytrack .dt-ring{visibility:hidden}
@@ -10790,8 +10793,42 @@ function routeDeviation(id){
    formation's ordered route, where a PLANS column names it, dashed (decision 15: planned; decision 95). Two consecutive anchors closer
    than DT.MERGE px are one mark listing both clocks; nothing is enlarged out of scale. An aggregate shows its leaves' days together, each
    leaf's line named on hover; no aggregate track is invented. The side's colours are its deep ones, the only ones at 3:1 against the
-   paper ground. */
-var DT={W:240, H:160, PAD:14, FOOT:14, MERGE:8, R:{A:4.2,B:3.8,C:2.6}};
+   paper ground.
+   The December 2026 roadmap's PR 3 (docs/audit-2026-12/AUDIT.md MA-17): each anchor's target is DT.HIT inset px square, at least 24 x 24 CSS px in the
+   300 px panel and more on a phone (a circle of 15 px until PR 3; WCAG 2.2, 2.5.8). Where two targets would overlap, both move aside by as
+   little as parts them, never more than DT.SHIFT, so that each still covers its own mark's centre and a press on a mark is that mark's (dtHits);
+   the marks themselves stay where the data puts them. The inset is 16 px larger each way for it (240 x 160 until PR 3), its scale the same. After
+   an anchor is pressed "Back to HH:MM" stands in the dossier's bar that stays in view (dossierIndex; on a phone what lies under the map is below the
+   sheet's edge): the clock the visitor came from (DTBACK), the camera and the selection left alone */
+var DT={W:256, H:176, PAD:22, FOOT:14, MERGE:8, HIT:24, SHIFT:10, R:{A:4.2,B:3.8,C:2.6}};
+/* the targets' centres: the pairs that overlap parted one after another, along x or y, the least push first, by a depth-first choice (up to 8 marks a
+   formation: 38 tries at most over the 32), the two of a pair sharing the push; null when no choice keeps every target within DT.SHIFT of its mark */
+function dtHits(P){
+  function settle(C){ var B=P.map(function(p){ return p.slice(); });
+    for(var it=0;it<200;it++){ var m=0;
+      C.forEach(function(c){ var k=c[0], a=c[1], b=c[2], d=DT.HIT-(B[b][k]-B[a][k]); if(d<=1e-4) return; m=Math.max(m,d);
+        B[a][k]=Math.max(P[a][k]-DT.SHIFT,B[a][k]-d/2); B[b][k]=Math.min(P[b][k]+DT.SHIFT,B[b][k]+d/2); });
+      if(m<1e-3) return B; }
+    return null; }
+  function part(C){ var B=settle(C), i, j; if(!B) return null;
+    for(i=0;i<B.length;i++) for(j=i+1;j<B.length;j++){ var dx=B[j][0]-B[i][0], dy=B[j][1]-B[i][1];
+      if(Math.abs(dx)>=DT.HIT-2e-3||Math.abs(dy)>=DT.HIT-2e-3) continue;
+      var O=[[0,i,j,-dx],[0,j,i,dx],[1,i,j,-dy],[1,j,i,dy]].sort(function(a,b){ return a[3]-b[3]; });
+      for(var q=0;q<4;q++){ var r=part(C.concat([O[q]])); if(r) return r; }
+      return null; }
+    return B; }
+  return part([]);
+}
+/* the way back: {id, t: the clock a press on this formation's day-track came from, to: the anchor's}. A second anchor pressed from the first keeps
+   the first's t; pressed from any other clock, that clock is the one it came from. Another selection forgets it (paintDrawerBody) */
+var DTBACK=null;
+function dtGo(id,t){ stopPlay();
+  if(!(DTBACK&&DTBACK.id===id&&Math.abs(clock-DTBACK.to)<1e-6)) DTBACK={id:id,t:clock}; DTBACK.to=t;
+  setClock(t,{camera:false}); }   /* UI/UX step 3: a seek, the eye kept (setClock's note) */
+function dtBackShown(id){ return !!DTBACK&&DTBACK.id===id&&Math.floor(DTBACK.t+1e-9)!==Math.floor(clock+1e-9); }
+function dtBackGo(){ var K=DTBACK; if(!K) return; stopPlay(); DTBACK=null; setClock(K.t,{camera:false});
+  /* the button gone, the focus to the anchor it came back from */
+  var A=[].slice.call(document.querySelectorAll("#drawer-body .dt-a")), a=A.filter(function(x){ return +x.dataset.t===K.to; })[0]; if(a&&focusTo([a])) A.forEach(function(x){ x.tabIndex=x===a?0:-1; }); }
 /* the inset's projection: world (x,z) to inset px, north up, one scale s (px per world unit) */
 function dtFrame(pts){
   var N=GEOREF.NORTH, nl=Math.hypot(N[0],N[1]), Nx=N[0]/nl, Nz=N[1]/nl, Ex=-Nz, Ez=Nx;
@@ -10852,14 +10889,15 @@ function dayTrackEl(id){
     L.routes.forEach(function(r){ g+='<polyline class="dt-route" points="'+pl(r.pts)+'" fill="none" stroke="'+side+'" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.9"><title>'+esc("Ordered route: "+r.col)+'</title></polyline>'; });
     L.legs.forEach(function(lg){ g+='<polyline class="dt-leg'+(lg.now?' now':'')+'" points="'+pl(lg.pts)+'" fill="none" stroke="'+(lg.now?side:ink)+'" stroke-width="'+(lg.now?2.2:1.3)+'" opacity="0.85"><title>'+nm+': '+esc(fmtClock(lg.b.w?lg.b.w[0]:lg.b.arr))+'-'+esc(fmtClock(lg.b.arr))+', interpolated</title></polyline>'; }); });
   M.leaves.forEach(function(L){
-    L.anchors.forEach(function(A){ var x=A.pt[0], y=A.pt[1], r=leaf?DT.R[A.cf]:DT.R[A.cf]*0.7;
+    var H=leaf?dtHits(L.anchors.map(function(A){ return A.pt; }))||L.anchors.map(function(A){ return A.pt; }):null;   /* never null on the data: the self-test's day-track check */
+    L.anchors.forEach(function(A,ai){ var x=A.pt[0], y=A.pt[1], r=leaf?DT.R[A.cf]:DT.R[A.cf]*0.7;
       var words=A.members.map(function(m){ return fmtClock(m.an.arr)+", position "+m.cf+(m.timed?", an explicit time":""); }).join("; then ");
       var lab=(leaf?"":FORMATIONS[L.id].name+": ")+words+" (plotted)";
       var shape=A.cf==="A"?'<circle cx="'+dtNum(x)+'" cy="'+dtNum(y)+'" r="'+r+'" fill="'+ink+'"/>':'<circle cx="'+dtNum(x)+'" cy="'+dtNum(y)+'" r="'+r+'" fill="none" stroke="'+ink+'" stroke-width="'+(A.cf==="C"?1.2:1.6)+'"/>';
       if(A.timed) shape+='<line x1="'+dtNum(x)+'" y1="'+dtNum(y-r)+'" x2="'+dtNum(x)+'" y2="'+dtNum(y-r-4)+'" stroke="'+ink+'" stroke-width="1.4"/>';
-      g+=leaf?'<g class="dt-a" tabindex="-1" role="button" aria-label="'+esc(lab)+'" data-t="'+A.members[0].an.arr+'"><title>'+esc(lab)+'</title><circle cx="'+dtNum(x)+'" cy="'+dtNum(y)+'" r="7" fill="transparent"/><circle class="dt-ring" cx="'+dtNum(x)+'" cy="'+dtNum(y)+'" r="6.5" fill="none" stroke="'+ink+'" stroke-width="1.2"/>'+shape+'</g>'
+      g+=leaf?'<g class="dt-a" tabindex="-1" role="button" aria-label="'+esc(lab)+'" data-t="'+A.members[0].an.arr+'"><title>'+esc(lab)+'</title><rect class="dt-hit" x="'+dtNum(H[ai][0]-DT.HIT/2)+'" y="'+dtNum(H[ai][1]-DT.HIT/2)+'" width="'+DT.HIT+'" height="'+DT.HIT+'" fill="transparent"/><circle class="dt-ring" cx="'+dtNum(x)+'" cy="'+dtNum(y)+'" r="6.5" fill="none" stroke="'+ink+'" stroke-width="1.2"/>'+shape+'</g>'
         :'<g><title>'+esc(lab)+'</title>'+shape+'</g>'; });
-    if(L.dot) g+='<circle class="dt-dot" cx="'+dtNum(L.dot[0])+'" cy="'+dtNum(L.dot[1])+'" r="4" fill="'+side+'" stroke="'+P.ground.field+'" stroke-width="1.2"><title>'+esc(FORMATIONS[L.id].name+" at "+fmtClock(clock))+'</title></circle>'; });
+    if(L.dot) g+='<circle class="dt-dot"'+(leaf?' pointer-events="none"':'')+' cx="'+dtNum(L.dot[0])+'" cy="'+dtNum(L.dot[1])+'" r="4" fill="'+side+'" stroke="'+P.ground.field+'" stroke-width="1.2"><title>'+esc(FORMATIONS[L.id].name+" at "+fmtClock(clock))+'</title></circle>'; });
   /* the scale bar (GEOREF: px per km of this inset) and north */
   var bx=DT.PAD, by=DT.H-7;
   g+='<g class="dt-bar"><line x1="'+bx+'" y1="'+by+'" x2="'+dtNum(bx+M.bar.px)+'" y2="'+by+'" stroke="'+ink+'" stroke-width="1.5"/><line x1="'+bx+'" y1="'+(by-3)+'" x2="'+bx+'" y2="'+(by+1)+'" stroke="'+ink+'"/><line x1="'+dtNum(bx+M.bar.px)+'" y1="'+(by-3)+'" x2="'+dtNum(bx+M.bar.px)+'" y2="'+(by+1)+'" stroke="'+ink+'"/>'+
@@ -10873,7 +10911,7 @@ function dayTrackEl(id){
       :'Its formations\u2019 plotted days together (no aggregate track is drawn: an aggregate has no positions of its own)'+(hasRoute?'; dashed, their ordered routes':'')+
         (nHid?'; '+esc(R.noDays.replace("%c",fmtClock(clock)).replace("%k",nHid).replace("%r",hr)):'')+'.')+'</figcaption>';
   fig.querySelectorAll(".dt-a").forEach(function(b,k){ if(k===0) b.tabIndex=0;
-    function go(){ stopPlay(); setClock(+b.dataset.t,{camera:false}); }   /* UI/UX step 3: a seek, the eye kept (setClock's note) */
+    function go(){ dtGo(id,+b.dataset.t); }
     b.addEventListener("click",go); b.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); });
   rovingGroup(fig.querySelector("svg"),".dt-a");
   fig._model=M;
@@ -15583,7 +15621,7 @@ var LABELS={
      statements that dossier tags; a terrain line's note (world.js TERRAIN_LINES) is not among the inventoried statements, so not yet checked */
   dossier:{sourced:"How this is sourced", here:"Tagged in this dossier",
     /* the December 2026 roadmap's PR 3 (MA-17): the full dossier's parts, in order, and the day-track's heading above them */
-    parts:{now:"Now", day:"Its day", dress:"Strength and dress", sources:"Sources"}, index:"In this dossier", track:"Its day on the map", trackAgg:"Its formations\u2019 days",
+    parts:{now:"Now", day:"Its day", dress:"Strength and dress", sources:"Sources"}, index:"In this dossier", back:"Back to %c", track:"Its day on the map", trackAgg:"Its formations\u2019 days",
     none:"This dossier's note is not among the narrative statements inventoried so far: not yet checked."},
   /* Stage 8, implementation PR 8A (decision 251): under a headquarters reading, what stands in place of the place of a formation the reading
      does not know (readUnknown), and an aggregate's midpoint of its known formations; interface words around the reading's own (EYES.LABEL,
@@ -17050,6 +17088,7 @@ var DRAWER_PLAY_MS=250, _drawerAt=-1e9;   /* WP-05 (CL-SIM-01): a design value; 
 function paintDrawer(){ _drawerKey=drawerKey(); _drawerAt=performance.now(); paintDrawerBody(); syncSelChip(); }
 var _drawerClear=0;
 function paintDrawerBody(){
+  if(DTBACK&&!(selection&&selection.kind==="f"&&selection.id===DTBACK.id)) DTBACK=null;   /* PR 3 (MA-17): the day-track's way back is this selection's */
   _claimRefs=null;   /* a dossier that threw leaves no collection open (the review of 559802d) */
   var dr=document.getElementById("drawer"), body=document.getElementById("drawer-body");
   if(!selection){ dr.classList.remove("on"); document.body.classList.remove("drawer-open"); syncInert();
@@ -17289,11 +17328,11 @@ function dossierGo(k){
   var body=document.getElementById("drawer-body"), s=document.getElementById("dpart-"+k), ix=body&&body.querySelector(".dindex"); if(!s||!ix) return;
   body.scrollTop+=s.getBoundingClientRect().top-body.getBoundingClientRect().top-ix.offsetHeight-6;
   focusTo([s.querySelector("h3")]); }
-function dossierIndex(){
-  var n=el("nav","dindex",Object.keys(LABELS.dossier.parts).map(function(k){ return '<button class="linkb" data-part="'+k+'">'+esc(LABELS.dossier.parts[k])+'</button>'; }).join(""));
-  n.setAttribute("aria-label",LABELS.dossier.index);
-  [].forEach.call(n.querySelectorAll("button"),function(b){ b.addEventListener("click",function(){ dossierGo(b.dataset.part); }); });
-  return n; }
+function dossierIndex(id){
+  var d=el("div","dindex",(dtBackShown(id)?'<button class="linkb dt-back">'+esc(LABELS.dossier.back.replace("%c",fmtClock(DTBACK.t)))+'</button>':'')+
+    '<nav aria-label="'+esc(LABELS.dossier.index)+'">'+Object.keys(LABELS.dossier.parts).map(function(k){ return '<button class="linkb" data-part="'+k+'">'+esc(LABELS.dossier.parts[k])+'</button>'; }).join("")+'</nav>');
+  [].forEach.call(d.querySelectorAll("button"),function(b){ b.addEventListener("click",function(){ if(b.dataset.part) dossierGo(b.dataset.part); else dtBackGo(); }); });
+  return d; }
 function dossierFormation(id){
   var f=FORMATIONS[id], cr0=claimRefsStart();
   var isAgg=!f.track;
@@ -17332,7 +17371,7 @@ function dossierFormation(id){
   var dtk=dayTrackEl(id);
   if(dtk){ var dsec=sect(f.track?LABELS.dossier.track:LABELS.dossier.trackAgg,"",false,"derived"); dsec.appendChild(dtk); wrap.appendChild(dsec);
     if(dtk._model.leaves.length) pDay.appendChild(el("p","dt-note","The formation\u2019s plotted day: plotted positions graded A/B/C as in the data; the lines between them are this reconstruction\u2019s interpolation, not a recorded route.")); }   /* Stage 8, 8A: none under a reading that does not know it */
-  wrap.appendChild(dossierIndex());
+  wrap.appendChild(dossierIndex(id));
 
   /* NOW (the parts are written in the order they are read, so that the sheet's list of this dossier's statements follows it): WHEN and WHAT */
   if(f.track){
