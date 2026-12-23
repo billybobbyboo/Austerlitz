@@ -30,7 +30,10 @@ position, limit or baseline measure changes. The evidence is in `docs/pr3-source
   source for what the formation did.
   The links' sites are not ours: 263 of 264 addresses opened on 23 December 2026, and one site (`www.turistika.cz`) answers automated requests with a browser challenge and could not be checked.
 - **Verified here on this build** (Chromium 159, software drawing): `npm test` (nine suites and the height guard; 4 min 51 s), `check:data` (143 of 143; 2 s), `check:chronology` (0 errors; 2 s),
-  `check:baseline`. `check:contrast`, `check:selftest` and `check:visual`: their results are in the pull request (#120).
+  `check:baseline`. `check:contrast` (17 min 34 s): 0 of 11,963 texts below AA, 57 states reached; it exits 1 on this browser's graphics-driver note alone. `check:selftest` (50 min 29 s): 362 checks pass,
+  one fails (the label tiers' casing) and the page is then lost in the motion block, the two faults of Chromium 159 the December audit recorded on the unchanged map
+  (`docs/audit-2026-12/evidence/checks/chromium-159/`). `check:visual` was not run here. On GitHub's pinned Chromium 141, the official run, `check:contrast` and `check:selftest` pass on this build;
+  `check:visual`'s result is in the pull request (#120).
 
 ## 2026-12 · Clean ground, right headline
 

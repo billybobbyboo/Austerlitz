@@ -1,9 +1,9 @@
 {
  "build": {
   "file": "austerlitz-command-map.html",
-  "bytes": 3226259,
-  "md5": "22aeacbdbcc52fa8a87ed3f2f74f9b6c",
-  "sha256": "5023fd9daf7ff198ae2cd85de275d8b4b7b15da13e28552319353d29cdf012ed"
+  "bytes": 3229100,
+  "md5": "268c5918543c44f6945a57c2a9450671",
+  "sha256": "aa99b8aaaeb592505897f274240f7d09bb95cad5f7d0d4148cafee6bf5c3dee8"
  },
  "viewport": [
   390,
@@ -74,8 +74,8 @@
    ],
    "panel": 390,
    "screen": 428,
-   "length": 4807,
-   "screens": 11.2,
+   "length": 4840,
+   "screens": 11.3,
    "dayTrackTop": 189,
    "dayTrackBottom": 497,
    "mapBottom": 444,
@@ -229,10 +229,10 @@
   }
  ],
  "errors": [
-  "warning: [.WebGL-0x194003c3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "warning: [.WebGL-0x194003c3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "warning: [.WebGL-0x194003c3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "warning: [.WebGL-0x194003c3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  "warning: [.WebGL-0x84c003c7e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x84c003c7e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x84c003c7e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x84c003c7e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
  ],
- "seconds": 43
+ "seconds": 52
 }

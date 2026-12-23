@@ -1,9 +1,9 @@
 {
  "build": {
   "file": "austerlitz-command-map.html",
-  "bytes": 3226259,
-  "md5": "22aeacbdbcc52fa8a87ed3f2f74f9b6c",
-  "sha256": "5023fd9daf7ff198ae2cd85de275d8b4b7b15da13e28552319353d29cdf012ed"
+  "bytes": 3229100,
+  "md5": "268c5918543c44f6945a57c2a9450671",
+  "sha256": "aa99b8aaaeb592505897f274240f7d09bb95cad5f7d0d4148cafee6bf5c3dee8"
  },
  "viewport": [
   1280,
@@ -37,14 +37,14 @@
    "state": {
     "clock": 570,
     "cam": [
-     -167.98,
+     -168.3,
      156.61,
-     78.79
+     77.78
     ],
     "target": [
-     -50.5,
-     -0.99,
-     41.87
+     -50.54,
+     -0.98,
+     41.81
     ],
     "sel": "sthilaire",
     "playing": false
@@ -56,14 +56,14 @@
    "state": {
     "clock": 570,
     "cam": [
-     -167.98,
+     -168.3,
      156.61,
-     78.79
+     77.78
     ],
     "target": [
-     -50.5,
-     -0.99,
-     41.87
+     -50.54,
+     -0.98,
+     41.81
     ],
     "sel": "sthilaire",
     "playing": false
@@ -74,8 +74,8 @@
    ],
    "panel": 300,
    "screen": 594,
-   "length": 5660,
-   "screens": 9.5,
+   "length": 5710,
+   "screens": 9.6,
    "dayTrackTop": 233,
    "dayTrackBottom": 495,
    "mapBottom": 425,
@@ -94,14 +94,14 @@
    "state": {
     "clock": 570,
     "cam": [
-     -167.98,
+     -168.3,
      156.61,
-     78.79
+     77.78
     ],
     "target": [
-     -50.5,
-     -0.99,
-     41.87
+     -50.54,
+     -0.98,
+     41.81
     ],
     "sel": "sthilaire",
     "playing": false
@@ -116,14 +116,14 @@
    "state": {
     "clock": 675,
     "cam": [
-     -167.98,
+     -168.3,
      156.61,
-     78.79
+     77.78
     ],
     "target": [
-     -50.5,
-     -0.99,
-     41.87
+     -50.54,
+     -0.98,
+     41.81
     ],
     "sel": "sthilaire",
     "playing": false
@@ -137,14 +137,14 @@
    "state": {
     "clock": 570,
     "cam": [
-     -167.98,
+     -168.3,
      156.61,
-     78.79
+     77.78
     ],
     "target": [
-     -50.5,
-     -0.99,
-     41.87
+     -50.54,
+     -0.98,
+     41.81
     ],
     "sel": "sthilaire",
     "playing": false
@@ -160,14 +160,14 @@
    "state": {
     "clock": 570,
     "cam": [
-     -167.98,
+     -168.3,
      156.61,
-     78.79
+     77.78
     ],
     "target": [
-     -50.5,
-     -0.99,
-     41.87
+     -50.54,
+     -0.98,
+     41.81
     ],
     "sel": "sthilaire",
     "playing": false
@@ -181,14 +181,14 @@
    "state": {
     "clock": 570,
     "cam": [
-     -167.98,
+     -168.3,
      156.61,
-     78.79
+     77.78
     ],
     "target": [
-     -50.5,
-     -0.99,
-     41.87
+     -50.54,
+     -0.98,
+     41.81
     ],
     "sel": "sthilaire",
     "playing": false
@@ -210,14 +210,14 @@
    "state": {
     "clock": 570,
     "cam": [
-     -167.98,
+     -168.3,
      156.61,
-     78.79
+     77.78
     ],
     "target": [
-     -50.5,
-     -0.99,
-     41.87
+     -50.54,
+     -0.98,
+     41.81
     ],
     "sel": "sthilaire",
     "playing": false
@@ -229,10 +229,10 @@
   }
  ],
  "errors": [
-  "warning: [.WebGL-0x2af4003c5c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "warning: [.WebGL-0x2af4003c5c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "warning: [.WebGL-0x2af4003c5c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "warning: [.WebGL-0x2af4003c5c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  "warning: [.WebGL-0x37fc00389c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x37fc00389c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x37fc00389c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x37fc00389c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
  ],
- "seconds": 377
+ "seconds": 414
 }

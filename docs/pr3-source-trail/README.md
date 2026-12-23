@@ -16,7 +16,7 @@ Chromium's emulation. GitHub's run, on the pinned browser, is the official one.
 
 ## 1. The walk
 
-The walk was made on `22aeacbd`; the last commit after it moves lines and changes no word on screen. Saint-Hilaire selected on the map at 08:45, played to 09:30, paused; the full dossier; the day-track found; an anchor pressed; back to 09:30; the sources opened and closed. By
+The walk was made on this build, `268c5918`. Saint-Hilaire selected on the map at 08:45, played to 09:30, paused; the full dossier; the day-track found; an anchor pressed; back to 09:30; the sources opened and closed. By
 real clicks, taps and keys (`tools/post-audit/trail-walk.js`, any build).
 
 **Where I got lost on the base build, and now.** This list was the test.
@@ -37,7 +37,7 @@ Coming back from the sources already kept the clock, the camera, the selection a
 
 On a phone (390 x 844): the day-track 2,834 px down before, 189 now; 14 columns under 200 px before, none now; anchors 20.1 px before, 34.5 now; "Back to 09:30" the same.
 
-**The dossier is not shorter everywhere.** On the desktop 6,217 px became 5,660. On the phone 4,105 became 4,807: the ten positions with their basis were added, and
+**The dossier is not shorter everywhere.** On the desktop 6,217 px became 5,710. On the phone 4,105 became 4,840: the ten positions with their basis were added, and
 values stand under their labels there too. The sources sheet grew from 41,648 to 44,135 px (each page of a reading is a link).
 
 ![The full dossier at 1280 x 720, before and after](captures/dossier-1280.jpg)
