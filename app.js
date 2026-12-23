@@ -4966,6 +4966,7 @@ function openingStart(){
   if(tourStep>=0&&!OPENING.on) exitTour();
   readingAside();   /* roadmap step 3 (SW-11) */
   OPENING.on=true;
+  if(docked&&presentation==="study") selectTab("now");   /* the December 2026 audit's MA-18: its words stand in the Now tab's place (syncTourDock) */
   hideDispatch=true; syncVis();
   openingBar(true);
   openingApply(0);
@@ -7779,6 +7780,7 @@ function buildUI(){
     syncTimebarHeight();
     _toolsEl=document.getElementById("tools");   /* CL-UX-18: the tools' lower edge, as they wrap or are shown and hidden */
     if(window.ResizeObserver && _toolsEl) new ResizeObserver(syncToolsEdge).observe(_toolsEl);
+    if(window.ResizeObserver && document.querySelector(".railscroll")) new ResizeObserver(syncTourDock).observe(document.querySelector(".railscroll"));   /* MA-18 */
     window.addEventListener("resize",syncToolsEdge);
     syncToolsEdge();
   })();
@@ -10239,8 +10241,16 @@ function paintNowOff(){
   var L=LABELS.nowOff; t.textContent=(OPENING.on?L.opening:tourStep>=0?L.tour:L.hidden)+(SHORTCUTS.on?" "+L.key:"");
   if(b) b.textContent=L.show;
 }
+/* the December 2026 audit's MA-18: docked in Study, the opening's bar stands in the rail, in the Now tab's empty place (style.css), not over the field and the
+   division its words describe. The bar keeps its place in the document (its ids, the focus order); the box of the tabs' content is measured here for it */
+function syncTourDock(){
+  var rs=document.querySelector(".railscroll"), st=document.documentElement&&document.documentElement.style; if(!rs||!rs.getBoundingClientRect||!st||!st.setProperty) return;
+  var q=rs.getBoundingClientRect(); if(!(q.height>0)) return;
+  st.setProperty("--now-t",q.top.toFixed(1)+"px"); st.setProperty("--now-h",q.height.toFixed(1)+"px");
+}
 function syncVis(){
   document.body.classList.toggle("no-dispatch",hideDispatch);
+  document.body.classList.toggle("opening-on",OPENING.on); syncTourDock();
   paintNowOff();
 
   syncTimebarHeight();

@@ -471,6 +471,8 @@ async function interact(page,it,vp){
     if(await has(first,"UX4","the first frame (UI/UX roadmap step 4)")){
       const UX4=require("./ux4.js");
       LIVE.ux4=await UX4.runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" ux4"+(dev?" ("+dev+")":""),dev),settle,{selftestOnly:SELFTEST_ONLY,log:s=>console.log(s)}); }
+    /* the December 2026 audit's MA-18 (tools/visual/opencard.js, which judges it too): the opening's card over no formation its step names, in the rail from 1080 px */
+    AT="opencard"; if(!LEGACY) LIVE.opencard=await require("./opencard.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" opencard"),{log:s=>console.log(s)});
     /* UI/UX roadmap step 5 (docs/UX_ART_AUDIT.md UA-08; tools/visual/ux5.js; judged by thresholds.js checkUx5): the paper plate entered by real clicks on
        fresh pages (1600 x 900, 1366 x 768, 1280 x 720; check:selftest 1366 x 768 and the window to 1280 x 720), a drag and the Overview's button, and a
        phone's paper map by taps */

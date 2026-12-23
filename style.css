@@ -570,6 +570,15 @@ body.pm-map #restore{display:block}
 .tour-act{display:flex;gap:6px}
 #tour-next{background:var(--text);color:var(--on-accent);border-color:var(--text)}
 #tour-exit{margin-left:auto}
+/* the December 2026 audit's MA-18: from 1080 px, in Study with the rail shown, the opening's words and buttons stand in the rail, in the Now tab's place (the
+   box measured by app.js syncTourDock); until then its bar lay over the field and, at 08:45, over the divisions it describes. The guided tour's bar, and the
+   opening's below 1080 px, in Watch and in Clean, stay where they were */
+body.docked.pm-study.opening-on:not(.rail-hidden) #tourbar{left:0;transform:none;top:var(--now-t,150px);bottom:auto;width:calc(var(--rail) - 1px);box-sizing:border-box;
+  max-height:var(--now-h,60vh);padding:2px 18px 6px;background:rgb(var(--scrim-rgb));border:0;box-shadow:none;backdrop-filter:none}
+body.docked.pm-study.opening-on:not(.rail-hidden) .rail{background:rgb(var(--scrim-rgb))}   /* one ground under the tabs and the words */
+body.docked.pm-study.opening-on:not(.rail-hidden) .tb-step{flex-direction:column;gap:5px;margin-bottom:8px}
+body.docked.pm-study.opening-on:not(.rail-hidden) #tour-t{font-size:var(--t-h2);line-height:1.14}
+body.docked.pm-study.opening-on:not(.rail-hidden) .now-off{display:none}   /* the hint that the words are in the opening's bar: the words are here */
 
 /* ---------- first run ---------- */
 /* the card's box and type: one rule each since roadmap step 5 (SW-13), where Stage 0's second rule (below) stood, which overrode the
