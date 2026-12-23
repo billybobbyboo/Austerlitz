@@ -1,5 +1,5 @@
-/* The closing re-verification pass: the audit's tools/audit-post8/history/facing.js, adapted only to extract enemyBearing and FACE, which WP-10
-   (CL-VIS-03) split out of enemyFacing (app.js; FACE is app.js's declaration, STEP 10 and TURN pi/4). The check itself is unchanged.
+/* The closing re-verification pass: the audit's tools/audit-post8/history/facing.js, adapted only to extract enemyBearing and FACING, which WP-10
+   (CL-VIS-03) split out of enemyFacing (app.js; FACING is app.js's declaration (FACE until December 2026), STEP 10 and TURN pi/4). The check itself is unchanged.
    The audit's header follows.
 S-5's facing (app.js faceClock, posAtT, enemyFacing, extracted from the live app.js by declaration name): a formation that is not marching
    faces the nearest enemy (HQs excluded) as placed at faceClock. Checked here: at each phase's middle, for every halted formation, the enemy
@@ -13,7 +13,7 @@ function scanEnd(src,i){ let depth=0,seen=false; for(let k=i;k<src.length;k++){ 
   if(c==='"'||c==="'"||c==='`'){ for(k++;k<src.length&&src[k]!==c;k++) if(src[k]==='\\') k++; continue; }
   if(c==='{'||c==='['||c==='('){ depth++; if(c==='{') seen=true; } else if(c==='}'||c===']'||c===')'){ depth--; if(seen&&depth===0) return k+1; } } }
 function extract(name){ const i=app.indexOf('\nfunction '+name+'('); if(i<0) throw new Error(name); return app.slice(i+1,scanEnd(app,i+1)); }
-(0,eval)('var faceCache={}, _efT={}, _efV={}, FACE={STEP:10, TURN:Math.PI/4};\n'+['faceClock','posAtT','enemyBearing','enemyFacing'].map(extract).join('\n'));
+(0,eval)('var faceCache={}, _efT={}, _efV={}, FACING={STEP:10, TURN:Math.PI/4};\n'+['faceClock','posAtT','enemyBearing','enemyFacing'].map(extract).join('\n'));
 const chron=fs.readFileSync(path.join(ISO,'tools','stage2','chronology.js'),'utf8');
 const NAMES=(0,eval)('('+chron.slice(chron.indexOf('const NAMES=')+12, chron.indexOf('];',chron.indexOf('const NAMES='))+1)+')');
 function namesIn(text){ const s=new Set(); NAMES.forEach(([k,ids])=>{ if(new RegExp('(^|[^A-Za-z])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^A-Za-z])').test(text)) ids.forEach(i=>s.add(i)); }); return s; }

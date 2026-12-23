@@ -2058,12 +2058,12 @@ function softWindow(x,n){
   x.globalCompositeOperation="source-over";
 }
 /* the highest drawn ground under a camera-facing sprite, across its width */
-var _sfR=new THREE.Vector3();
+var _spR=new THREE.Vector3();
 function spriteFloor(x,z,half){
-  _sfR.setFromMatrixColumn(camera.matrixWorld,0); _sfR.y=0;
-  var L=_sfR.length()||1; _sfR.multiplyScalar(1/L);
+  _spR.setFromMatrixColumn(camera.matrixWorld,0); _spR.y=0;
+  var L=_spR.length()||1; _spR.multiplyScalar(1/L);
   var m=groundY(x,z);
-  for(var k=-2;k<=2;k++){ if(k) m=Math.max(m,groundY(x+_sfR.x*half*k/2,z+_sfR.z*half*k/2)); }
+  for(var k=-2;k<=2;k++){ if(k) m=Math.max(m,groundY(x+_spR.x*half*k/2,z+_spR.z*half*k/2)); }
   return m;
 }
 function smokeTexture(){
@@ -6350,11 +6350,11 @@ function posAtT(id,t){
   return n?[sx/n,sy/n]:null;
 }
 /* the final audits' Stage 6, WP-10 (CL-VIS-03): a halted block's facing was taken once, at its phase's start or its arrival (faceClock), so a block
-   kept facing an enemy that had since moved on, and some stood with their backs to an adjacent one. Now it is taken again every FACE.STEP clock
-   minutes after that, and turned when the nearest enemy's bearing has moved more than FACE.TURN from the facing held (a material change, not
+   kept facing an enemy that had since moved on, and some stood with their backs to an adjacent one. Now it is taken again every FACING.STEP clock
+   minutes after that, and turned when the nearest enemy's bearing has moved more than FACING.TURN from the facing held (a material change, not
    every drift): a function of the clock alone (S-5), walked from faceClock in its steps, so a clock shows one facing however it was reached.
    Design values */
-var FACE={STEP:10, TURN:Math.PI/4};
+var FACING={STEP:10, TURN:Math.PI/4};
 function enemyBearing(id,tc){
   var key=tc+"|"+id;
   if(faceCache[key]!==undefined) return faceCache[key];
@@ -6388,10 +6388,10 @@ function faceWant(id,mr){
 function enemyFacing(id){
   if(_efT[id]===clock) return _efV[id];
   var t0=faceClock(id,clock), r=enemyBearing(id,t0);
-  for(var t=t0+FACE.STEP;t<=clock;t+=FACE.STEP){ var b=enemyBearing(id,t); if(b===null) continue;
+  for(var t=t0+FACING.STEP;t<=clock;t+=FACING.STEP){ var b=enemyBearing(id,t); if(b===null) continue;
     if(r===null){ r=b; continue; }
     var d=b-r; while(d>Math.PI) d-=Math.PI*2; while(d<-Math.PI) d+=Math.PI*2;
-    if(Math.abs(d)>FACE.TURN) r=b; }
+    if(Math.abs(d)>FACING.TURN) r=b; }
   _efT[id]=clock; _efV[id]=r; return r;
 }
 /* Different arms carry different mass, so they wheel at different rates. */
@@ -10855,7 +10855,7 @@ function wp10pChecks(){
   if(mode!=="terrain") setMode("terrain"); if(presentation!=="study") setPresentation("study");
   /* CL-VIS-03: every 10 minutes 05:00-17:00, every drawn block (its yaw as posed at a seek) halted or on a leg under the gait's floor (1 km/h) with an
      enemy within 1.5 km: none faces more than 90 degrees away from the nearest one (until Stage 6: 129 drifting blocks did, the audit's flag B);
-     and of the halted, at least 98% within 45 degrees of it (main 95.2%, 236 of 248; the facing re-taken in its phase, FACE) */
+     and of the halted, at least 98% within 45 degrees of it (main 95.2%, 236 of 248; the facing re-taken in its phase, FACING) */
   guard("the facings (WP-10, CL-VIS-03)",function(){
     var nH=0, h45=0, away=[], nD=0;
     for(var t=300;t<=1020;t+=10){ setClock(t,{instant:true,force:true,camera:false}); updateVisibility();

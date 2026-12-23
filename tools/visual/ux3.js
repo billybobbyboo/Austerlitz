@@ -71,7 +71,7 @@ async function runBlock(open,settle,o){
   const ev=(p,f,a)=>p.evaluate(f,a);
   const start=async p=>{ await p.evaluate(MO.inPage); await p.evaluate(inPage);
     const n0=await p.evaluate(()=>{ window.__md.start({gl:false}); return DEV.frames+DEV.skipped; });
-    await p.waitForFunction(n=>DEV.frames+DEV.skipped>n,n0,{timeout:15000}).catch(()=>{}); };
+    await p.waitForFunction(n=>DEV.frames+DEV.skipped>n,n0,{timeout:120000}).catch(()=>{ throw new Error("ux3: the app's pending frame did not come within 120 s of the driver's start"); }); };
   const stop=p=>p.evaluate(()=>{ if(playing) stopPlay(); window.__md.stop(); });
   const F=(p,n,x)=>ev(p,([n,x])=>window.__u3.frames(n,x),[n,x||{}]);
   const place=(p,t,x)=>ev(p,([t,x])=>window.__u3.place(t,x),[t,x||{}]);
