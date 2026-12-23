@@ -34,7 +34,7 @@ position, limit or baseline measure changes. The evidence is in `docs/pr3-source
 
 ## 2026-12 · Clean ground, right headline
 
-**Status: on `claude/affectionate-hopper-6p5bpw`, a draft PR into `main`, for review, not merged.** PR 2 of `docs/audit-2026-12/ROADMAP.md`. It was made from PR 1's branch
+**Status: merged into `main` by the owner (#119, `2475a2f`).** PR 2 of `docs/audit-2026-12/ROADMAP.md`. It was made from PR 1's branch
 (#118, merged since, `dd7e4eb`; `main` is merged in here and the build is unchanged). **Presentation only**: every guarded declaration is identical, `check:data`'s
 reference stays `archive/evidence1-e527b29e.html`. No historical wording, position, time, movement, label tier outside the opening, limit or baseline measure changes. The evidence, the
 matched captures and the device protocol are in `docs/pr2-clean-ground/README.md`. One commit a part, so that any can be reverted alone.
