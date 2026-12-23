@@ -4,7 +4,7 @@
    node tools/post-audit/blocks.js [build.html] [--only nowtab,opencard,tabtour] [--json out.json] */
 "use strict";
 const fs=require("fs"), path=require("path"), L=require("../ux-step3/lib.js");
-const argv=process.argv.slice(2), opt=f=>{ const i=argv.indexOf(f); return i>=0?argv[i+1]:null; }, OUT=opt("--json"), ONLY=(opt("--only")||"nowtab,opencard,tabtour").split(",");
+const argv=process.argv.slice(2), opt=f=>{ const i=argv.indexOf(f); return i>=0?argv[i+1]:null; }, OUT=opt("--json"), ONLY=(opt("--only")||"nowtab,opencard,tabtour,trail").split(",");
 const html=path.resolve(argv.find((a,i)=>a.endsWith(".html")&&argv[i-1]!=="--json")||path.join(L.ROOT,"austerlitz-command-map.html"));
 (async()=>{
   const b=await L.launch(), pages=[], live={}; let f=[];
