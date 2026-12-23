@@ -3045,6 +3045,10 @@ function gdepthPass(w,h){
     GDEPTH.scene=new THREE.Scene(); GDEPTH.scene.autoUpdate=false;
     GDEPTH.field=new THREE.Mesh(groundMesh.geometry,mk(groundMesh)); GDEPTH.apron=new THREE.Mesh(apronMesh.geometry,mk(apronMesh));
     [GDEPTH.field,GDEPTH.apron].forEach(function(m){ m.matrixAutoUpdate=false; m.frustumCulled=false; GDEPTH.scene.add(m); });
+    /* the December 2026 audit's MA-10: this target's own depth buffer has 16 bits too, but it only picks which ground surface writes its depth
+       as colour, and that colour is what the overlays are tested against. Tried with 24 bits in six views (docs/pr2-clean-ground/README.md): up to 14%
+       of its texels change, and no pixel of the frame (the overlays lie on the surface that wins, and groundDepthHook's tolerance takes the rest):
+       left at 16 */
     GDEPTH.rt=new THREE.WebGLRenderTarget(2,2,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});
     GDEPTH.rt.texture.generateMipmaps=false;
     U.tGroundDepth.value=GDEPTH.rt.texture;
@@ -3673,9 +3677,15 @@ function fsQuad(mat){
   g.setAttribute("uv",new THREE.Float32BufferAttribute([0,0, 2,0, 0,2],2));
   return new THREE.Mesh(g,mat);
 }
-function makeRT(w,h,half){
+/* the December 2026 audit's MA-10: three r128 gives a target with a depth buffer and no stencil 16 bits of depth (DEPTH_COMPONENT16). With
+   the near plane at 1 unit that is a step of about 4 units of ground at the Overview's height, so the field and the ground round it, the
+   ponds' ice and its shore, and the roads and theirs, were sorted by chance: an inner rectangle, teeth and rungs, only with the visual effects
+   on (the screen's own buffer has 24 bits). d24 asks for a stencil beside the depth, which r128 allocates as one 24 + 8 bit buffer
+   (DEPTH_STENCIL) in WebGL 1 and 2 alike; nothing uses the stencil. The scene's target alone takes it: every other target here draws one quad with
+   no depth test */
+function makeRT(w,h,half,d24){
   var o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,
-         format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false};
+         format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:!!d24};
   if(half) o.type=THREE.HalfFloatType;
   var rt=new THREE.WebGLRenderTarget(Math.max(2,w|0),Math.max(2,h|0),o);
   rt.texture.generateMipmaps=false;
@@ -3692,7 +3702,7 @@ function initFX(){
       FX.scale = lowTier?1.0:1.3;
       var s=new THREE.Vector2(); renderer.getDrawingBufferSize(s);
       var w=s.x*FX.scale, h=s.y*FX.scale;
-      FX.rtScene=makeRT(w,h,half);
+      FX.rtScene=makeRT(w,h,half,true);
       FX.rtA=makeRT(w/2,h/2,half); FX.rtB=makeRT(w/2,h/2,half);
       FX.rtC=makeRT(w/4,h/4,half); FX.rtD=makeRT(w/4,h/4,half);
       FX.rtFinal=makeRT(s.x,s.y,false);          /* the graded frame at screen size, sRGB */
@@ -14718,6 +14728,17 @@ var AUSTERLITZ_DEBUG=(function(){
       if(!wasOn) setFXEnabled(false);
       ck("visual effects: off and on again builds nothing: the same render targets, materials and quad (docs/FINAL_AUDIT.md SW-7)", !bad.length,
         bad.length?bad.join("; "):"three off-on cycles: built "+b0+" time(s) before and after, "+n0+" render targets made before and after, none disposed ("+tx0+" textures), the same scene target, composite material and quad");
+    })();
+
+    /* the December 2026 audit's MA-10: the target the scene is drawn into has at least 24 bits of depth, read from the bound target itself, also at another
+       size and back (setSize allocates it again); with 16 the ground, the ponds and the roads were sorted by chance at a distance */
+    (function(){
+      var bad=[], rep=[], gl=renderer.getContext(), wasOn=FX.on, keep=renderer.getRenderTarget(); if(!wasOn) setFXEnabled(true);
+      function bits(w){ renderer.setRenderTarget(FX.rtScene); var d=gl.getParameter(gl.DEPTH_BITS), st=gl.checkFramebufferStatus(gl.FRAMEBUFFER); rep.push(w+" "+FX.rtScene.width+" x "+FX.rtScene.height+": "+d);
+        if(!(d>=24)) bad.push(w+": "+d+" bits"); if(st!==gl.FRAMEBUFFER_COMPLETE) bad.push(w+": the target incomplete ("+st+")"); }
+      if(!FX.rtScene) bad.push("no scene target"); else { bits("as drawn"); FX.rtScene.setSize(640,360); bits("resized"); sizeFX(); bits("back"); }
+      renderer.setRenderTarget(keep); if(!wasOn) setFXEnabled(false); requestRender(2);
+      ck("clean ground (MA-10): the scene's target has at least 24 bits of depth, as drawn and after a resize", !bad.length, rep.join("; ")+(bad.length?"; WRONG: "+bad.join("; "):""));
     })();
 
     /* Stage 8, implementation PR 8D (decisions 249 (a), 244 (a), 250 (b); docs/STAGE8_SPEC.md section 16): the blocks culled by their own bounds,
