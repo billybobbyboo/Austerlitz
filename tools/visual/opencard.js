@@ -24,7 +24,11 @@ function read(ids){
 async function runBlock(open,o){
   const p=await open(SIZES[0]), out=[]; try{
     await p.evaluate(()=>{ window.renderFrame=function(){}; }); await p.click("#fr-close"); await p.waitForTimeout(300);
-    for(const s of SIZES){ await p.setViewportSize({width:s[0],height:s[1]}); await p.waitForTimeout(300);
+    for(const s of SIZES){ await p.setViewportSize({width:s[0],height:s[1]});
+      /* the app's own resize handler run here, as the harness's narrow block runs it, and its layout waited for: the browser sends the event at a rendering
+         step, and two of GitHub's three runs on 4a3c0b7 had sent none by the end of 1024 x 768's four steps (read in the 1280 px layout, "not reached") */
+      await p.waitForFunction(([w,h])=>window.innerWidth===w&&window.innerHeight===h,s,{timeout:120000,polling:50}); await p.evaluate(()=>window.dispatchEvent(new Event("resize")));
+      await p.waitForFunction(([w,h])=>Math.abs(landCam.aspect-w/h)<1e-9&&document.body.classList.contains("docked")===(w>=1080),s,{timeout:120000,polling:50}); await p.waitForTimeout(300);
       await p.evaluate(()=>{ document.getElementById("openingbtn").click(); endTweens(); });
       for(let k=0;k<4;k++){ if(k) await p.evaluate(()=>{ const n=document.getElementById("tour-next"); n.click(); if(OPENING.play) n.click(); endTweens(); });
         await p.waitForTimeout(120); await p.evaluate(()=>{ syncViewOffset(true); AUSTERLITZ_DEBUG.settle(6); }); out.push(await p.evaluate(read,NAMED[k])); }

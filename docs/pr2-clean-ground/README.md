@@ -141,4 +141,14 @@ before. The lists are the `cast` of `PHASE_LEAD`'s rows. At 08:45: Saint-Hilaire
 | `check:data` | passes: 143 of 143 identical | 1 s |
 | `check:chronology` | 0 errors, the same 4 named conflicts | 2 s |
 | `check:baseline` | passes on the hash moved to this build | 1 s |
-| `check:contrast`, `check:selftest`, `check:visual` | running when this was committed: their results are in the pull request | |
+| `check:contrast` | 0 of 9,709 texts below AA; exits 1 on this newer browser's graphics-driver note alone, as in the audit's log | 20 min 54 s |
+| `check:selftest` | 362 of 363; that one, and the page lost in the second long Play run, are the audit's on this browser | 54 min |
+| `check:visual` | its result is in the pull request | |
+
+GitHub's runs, on the pinned Chromium 141, are the official ones: the pull request lists them. Two of its three self-test runs on `4a3c0b7` failed in the new
+block `opencard` at 1024 x 768, which had read the page before the browser sent it the new size; the block now runs the app's resize handler and waits for the layout.
+
+**A side effect on a phone.** The sheet at the foot is 3.75 px shorter, and its height follows the headline's length, so the map above it changes a little. In the
+motion block's long phone Play the formations a live event names were drawn in 474 of 1,023 readings on GitHub's browser (554 on PR 1's build); 545 against 551 here.
+The count is sensitive to a few pixels on PR 1's build too (504 to 551 with the sheet 1 to 8 px taller). With the sheet held at 190 px on both builds, the counts are
+the same, so no label rule changed. No check limits this count.

@@ -35,8 +35,16 @@ matched captures and the device protocol are in `docs/pr2-clean-ground/README.md
   for the owner's runs (`docs/pr2-clean-ground/device/PROTOCOL.md`). In the opening's third step Buxhowden's columns, which its words name, stand outside that step's own view (the tour's data, not
   changed). `kamensky`'s early turn (MA-07) is left alone.
 - **Verified here on this build** (Chromium 159, software drawing): `npm test` (nine suites and the height guard; 6 min 14 s), `check:data` (143 of 143), `check:chronology` (0 errors, the 4 named
-  conflicts), `check:baseline`; the three live blocks alone, passing here and failing 83 times on PR 1's build. `check:contrast`, `check:selftest` and `check:visual` were running when this was
-  committed; their results are in the pull request.
+  conflicts), `check:baseline`; the three live blocks alone, passing here and failing 83 times on PR 1's build. `check:contrast` (20 min 54 s): 0 of 9,709 texts below AA; it exits non-zero on
+  the graphics-driver note of the audit's own log alone (`docs/audit-2026-12/evidence/checks/chromium-159/`). `check:selftest` (54 min): 362 of 363, the one that fails and the page lost in the
+  second long Play run both the audit's on this browser. `check:visual`: its result is in the pull request.
+- **A fault in the new test `opencard`, found on GitHub and fixed**: two of three self-test runs on `4a3c0b7` read 1024 x 768 still in the 1280 px layout ("not reached"). Headless Chromium sends
+  a resize only with a drawn frame (`harness.js`'s own note), and the block's page draws none. The block now runs the app's resize handler itself and waits for its layout. With the browser's own
+  event held back, the old block fails with GitHub's four lines and the new one passes; on PR 1's build it still fails 28 times. No assertion changed; the product's build is the same.
+- **A side effect on a phone, measured, not limited by any check**: the sheet at the foot is 3.75 px shorter (the phase first) and changes with the length of the headline, so the map above it and
+  Follow's view change a little. In the motion block's long phone Play (09:00 to 12:00) the formations a live event names are drawn in 474 of 1,023 readings on GitHub's browser (PR 1's build
+  554), 545 against 551 here; every formation in view, 53.2% against 54.1% here. That count moves with a few pixels of the sheet's height on PR 1's build too (504 to 551 for 1 to 8 px). With the
+  sheet held at 190 px both builds give the same counts (555, and 6,864 of 12,962): the labels' rules are unchanged.
 
 ## 2026-12 · Evidence first: the opening's "about noon", the III Column's "about nine", and the data guard
 
