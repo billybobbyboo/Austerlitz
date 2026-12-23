@@ -963,13 +963,13 @@ is named for it; the paper map's framing, decisions 25 and 238, reopened); D5 (t
 words only), is merged (#118, `dd7e4eb`): Buxhowden's news between one and two in his own report, no longer
 "about noon"; Stutterheim's "about nine" for the III Column wherever its march is dated; the act lines and two phase ledes as the sources have them; the opening's four
 texts and the ten ledes each with a claim, none "fact"; `check:data` guarding the names; `ux2.js` and `ux3.js` waiting 120 s for a frame. Its PR 2, "Clean ground, right
-headline" (presentation only, every guarded declaration identical; the evidence and the device protocol in `docs/pr2-clean-ground/`), is on `claude/affectionate-hopper-6p5bpw`, a draft PR into
-`main` (#119), for review, not merged: the scene's target with 24 bits of depth (the ponds' teeth, the inner rectangle and the roads' stripes gone; seen
+headline" (presentation only, every guarded declaration identical; the evidence and the device protocol in `docs/pr2-clean-ground/`), is on `claude/affectionate-hopper-6p5bpw`, merged into
+`main` (#119, `2475a2f`): the scene's target with 24 bits of depth (the ponds' teeth, the inner rectangle and the roads' stripes gone; seen
 with software drawing only, the owner's desktop and iPhone runs outstanding) and the landscape's roads darkened; the headline by a table, the assault leading from 08:45; whole minutes from the
 rail; the plateau figure to the nearest 500, with what it leaves out; the Now tab's phase first; the opening's words in the rail from 1080 px; the opening's cast, last and droppable; the device
 route in reverse. The body is no Tab stop of the page's (the browser's own hand-off).
-Its PR 3, "The source trail" (presentation only, every guarded declaration identical; the owner's decision D3; `docs/pr3-source-trail/`), is on `claude/gallant-cori-z81adr`, a draft PR into `main`, made from
-#119's branch and to be merged after it, for review, not merged: the full dossier in reading order with the day-track in its first screen (4,681 px down before, 233 now, at 1280 x 720), values under their labels, the
+Its PR 3, "The source trail" (presentation only, every guarded declaration identical; the owner's decision D3; `docs/pr3-source-trail/`), is on `claude/gallant-cori-z81adr`, a draft PR into `main`, for
+review, not merged: the full dossier in reading order with the day-track in its first screen (4,681 px down before, 233 now, at 1280 x 720), values under their labels, the
 anchors at least 24 x 24 px with "Back to 09:30" after one is pressed, 256 of the 258 readings cited linked to the pages read (264 addresses, generated from the registers), and each of the 180 plotted positions
 with its basis: 14 name a reading (four on the owner's word of 23 December 2026, "Your recommendations for all"), 166 say that no source is named, 36 of these graded A, whose dossier says the grade is still to be
 checked. Next: a data task on those 36 under decision 272 (a) (`positions.md`), then its PR 4.

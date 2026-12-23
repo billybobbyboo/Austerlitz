@@ -2,8 +2,8 @@
 
 ## 2026-12 · The source trail
 
-**Status: on `claude/gallant-cori-z81adr`, a draft PR into `main`, for review, not merged.** PR 3 of `docs/audit-2026-12/ROADMAP.md`. It was made from PR 2's branch (#119, open) and is
-to be merged after it. **Presentation only**: every guarded declaration is identical, `check:data`'s reference stays `archive/evidence1-e527b29e.html`. No data, historical wording, claim, grade,
+**Status: on `claude/gallant-cori-z81adr`, a draft PR into `main`, for review, not merged.** PR 3 of `docs/audit-2026-12/ROADMAP.md`. It was made from PR 2's branch (#119, since merged,
+`2475a2f`, with no change to this build). **Presentation only**: every guarded declaration is identical, `check:data`'s reference stays `archive/evidence1-e527b29e.html`. No data, historical wording, claim, grade,
 position, limit or baseline measure changes. The evidence is in `docs/pr3-source-trail/README.md`. One commit a part. Four can be taken out alone; the dossier's order is the frame three of them stand
   in and goes out with them (section 8 there, each tried).
 
