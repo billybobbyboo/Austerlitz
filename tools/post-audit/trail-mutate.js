@@ -23,7 +23,7 @@ const CASES={ live:[
   ["a second anchor becomes the way back",HTML,"if(!(DTBACK&&DTBACK.id===id&&Math.abs(clock-DTBACK.to)<1e-6)) DTBACK=","DTBACK=",/after a second on an anchor the way back reads/],
   ["a position without its sentence",HTML,"esc(B.none))+'</span>'; }","(k==='kollo@5'?'':esc(B.none)))+'</span>'; }",/kollo@5 shows neither basis sentence/],
   ["a position left out",HTML,"return a.p!==null; }).map(function(a){\n    return '<li><b>'","return a.p!==null&&!(id==='dok'&&a.ph===7); }).map(function(a){\n    return '<li><b>'",/the positions listed are not its plotted ones/],
-  ["a reading without its link",HTML,"claimWorks({by:[r]}).map(workHtml)","claimWorks({by:[r]}).map(function(x){ return esc(x.w); })",/shows neither basis sentence/],
+  ["a reading without its link",HTML,"return x.urls?workHtml(x):esc(x.w);","return esc(x.w);",/shows neither basis sentence/],
   ["the positions given under a reading",HTML,"if(readHidden(id)) return '<p class=\"prose\">'+esc(readUnknown())+'</p>';\n  return '<p class=\"dt-note\">'","return '<p class=\"dt-note\">'",/of its places or their basis shown/],
   ["the present position's basis under a reading",HTML,"var lgp=f.track&&!readHidden(id)&&","var lgp=f.track&&",/of its places or their basis shown/],
   ["a link with a handle on the page",HTML,'target="_blank" rel="noopener noreferrer"','target="_blank" rel="opener"',/a link out of rule/],
