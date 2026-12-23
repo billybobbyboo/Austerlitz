@@ -952,11 +952,11 @@ base's or better, no baseline moved. Measured (`docs/ux-step5-evidence/`). The l
 The independent audit of December 2026 (`docs/audit-2026-12/`: `AUDIT.md`, findings MA-01 to MA-32; `ROADMAP.md`, five product PRs; no build changed) is merged (#117,
 `8d50d98`). The owner decided D1 to D4 as recommended on 22 December 2026 (the nine passages; evidence before the visible fixes; a position says plainly when no source
 is named for it; the paper map's framing, decisions 25 and 238, reopened); D5 (this file split), D6 (a licence) and D7 are open. Its PR 1, "Evidence first" (a data task,
-words only), is on `claude/intelligent-cannon-l1v94t`, a draft PR into `main`, for review, not merged: Buxhowden's news between one and two in his own report, no longer
+words only), is merged (#118, `dd7e4eb`): Buxhowden's news between one and two in his own report, no longer
 "about noon"; Stutterheim's "about nine" for the III Column wherever its march is dated; the act lines and two phase ledes as the sources have them; the opening's four
 texts and the ten ledes each with a claim, none "fact"; `check:data` guarding the names; `ux2.js` and `ux3.js` waiting 120 s for a frame. Its PR 2, "Clean ground, right
 headline" (presentation only, every guarded declaration identical; the evidence and the device protocol in `docs/pr2-clean-ground/`), is on `claude/affectionate-hopper-6p5bpw`, a draft PR into
-`main` that contains PR 1's and is to be merged after it, for review, not merged: the scene's target with 24 bits of depth (the ponds' teeth, the inner rectangle and the roads' stripes gone; seen
+`main` (#119), for review, not merged: the scene's target with 24 bits of depth (the ponds' teeth, the inner rectangle and the roads' stripes gone; seen
 with software drawing only, the owner's desktop and iPhone runs outstanding) and the landscape's roads darkened; the headline by a table, the assault leading from 08:45; whole minutes from the
 rail; the plateau figure to the nearest 500, with what it leaves out; the Now tab's phase first; the opening's words in the rail from 1080 px; the opening's cast, last and droppable; the device
 route in reverse. The body is no Tab stop of the page's (the browser's own hand-off). Next: its PR 3.

@@ -3,7 +3,7 @@
 ## 2026-12 · Clean ground, right headline
 
 **Status: on `claude/affectionate-hopper-6p5bpw`, a draft PR into `main`, for review, not merged.** PR 2 of `docs/audit-2026-12/ROADMAP.md`. It was made from PR 1's branch
-(`claude/intelligent-cannon-l1v94t` at `ad75aaa`, #118) and contains it: merge that one first. **Presentation only**: every guarded declaration is identical, `check:data`'s
+(#118, merged since, `dd7e4eb`; `main` is merged in here and the build is unchanged). **Presentation only**: every guarded declaration is identical, `check:data`'s
 reference stays `archive/evidence1-e527b29e.html`. No historical wording, position, time, movement, label tier outside the opening, limit or baseline measure changes. The evidence, the
 matched captures and the device protocol are in `docs/pr2-clean-ground/README.md`. One commit a part, so that any can be reverted alone.
 
@@ -48,7 +48,7 @@ matched captures and the device protocol are in `docs/pr2-clean-ground/README.md
 
 ## 2026-12 · Evidence first: the opening's "about noon", the III Column's "about nine", and the data guard
 
-**Status: on `claude/intelligent-cannon-l1v94t` (from `main` at `8d50d98`, #117's merge), a draft PR into `main`, for review, not merged.** PR 1 of
+**Status: merged into `main` by the owner (#118, `dd7e4eb`).** PR 1 of
 `docs/audit-2026-12/ROADMAP.md`. A **data task**: nine guarded declarations change, words only. No position, time, strength, grade, track or event
 interval changes, nor the interface, a limit or a baseline measure.
 
