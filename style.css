@@ -378,6 +378,11 @@ body.rail-hidden .dispatch{left:16px;width:min(440px,calc(100vw - 60px))}
 
 .tb-cap .sep{padding:0 7px}
 .tb-cap .der small{font-size:var(--t-micro);letter-spacing:.07em;margin-right:4px;border:1px solid rgba(var(--line-rgb),.45);padding:0 4px;border-radius:2px}
+/* the December 2026 audit's MA-03: what the plateau's figure leaves out, under it wherever it stands, its two halves a line each, narrower than the reading (it asks
+   for no width), within the control row's height, so that neither the event beside it nor the timeline's height gives anything for it */
+.tb-cap .der .loss{display:block;width:0;min-width:100%;white-space:nowrap;padding-bottom:1px;font-style:normal;font-size:var(--t-micro);line-height:1}
+.tb-cap .der .loss span{display:block}
+.tb-cap:has(.loss){margin-top:-3px;margin-bottom:-4px}   /* its three lines are 37 px; the row's own height kept */
 /* the event's tag: its own box, which never shrinks; 7 px for the space its trailing space gave before the name had a box (roadmap step 3) */
 .tb-cap .ev small.evn{flex:none;font-size:var(--t-micro);letter-spacing:.07em;margin-right:7px;border:1px solid rgba(var(--line-rgb),.45);padding:0 4px;border-radius:2px}
 body.pm-study:not(.no-dispatch) .tb-cap .der,body.pm-study:not(.no-dispatch) .tb-cap .der-sep{display:none}
@@ -581,6 +586,7 @@ body.pm-map #restore{display:block}
   line-height:1.35;margin-top:1px}
 .oob-row.sel .oob-name em,.oob-row.kin .oob-name em{color:var(--text-muted)}
 .tb-sit .der em{font-style:normal;color:var(--text-muted)}
+.tb-sit .der .loss{display:block}
 .tb-sit .der,.tb-sit .cut{cursor:help;border-bottom:1px dotted rgba(var(--line-rgb),.28)}
 /* layer tags on dossier sections, and the derived marker on the strip */
 .ltag{display:inline-block;font-size:var(--t-micro);letter-spacing:.07em;padding:1px 6px;border-radius:2px;

@@ -5720,8 +5720,8 @@ var ML_DUP_PRI=7.95, PLAN_DIM=0.35;   /* WP-08: design values */   /* after the 
 /* the label's words and, spoken, its accessible name: both say "derived" (owner decision 126) */
 function plateauText(spoken){
   var al=overKnown(function(){ return plateauStrength("al"); }), fr=overKnown(function(){ return plateauStrength("fr"); });
-  if(spoken) return "The Pratzen plateau, a derived reading"+(commandView!=="none"?" of the formations "+EYES.LABEL[commandView]+" knows":"")+": Allied about "+al.toLocaleString("en-GB")+(fr>500?(", French about "+fr.toLocaleString("en-GB")):"");
-  return "THE PRATZEN  ·  derived: Allied ≈ "+al.toLocaleString("en-GB")+(fr>500?("   French ≈ "+fr.toLocaleString("en-GB")):"");
+  if(spoken) return "The Pratzen plateau, a derived reading"+(commandView!=="none"?" of the formations "+EYES.LABEL[commandView]+" knows":"")+": Allied about "+holdText(al)+(fr>500?(", French about "+holdText(fr)):"")+(curPhase>=LOSS_PHASE?", "+LOSS_NOTE:"");
+  return "THE PRATZEN  ·  derived: Allied ≈ "+holdText(al)+(fr>500?("   French ≈ "+holdText(fr)):"");
 }
 /* the interface panels over the map, read as rectangles once per pass */
 var ML_PANELS=[".rail",".dispatch",".legend",".drawer",".timebar",".tools","#viewmode","#tourbar","#firstrun","#selchip","#layerpop","#vsbadge","#restore","#menubtn"];
@@ -8155,6 +8155,12 @@ function plateauFlatFor(onH,t){
 }
 var SEP_NOTE="Derived from the plotted formations: a French formation stands across the line joining the Allied groups north and south of the plateau. A spatial reading, not a casualty figure.";
 var FLAT_NOTE="The reconstruction plots formations, not losses. A holding that does not change does not mean the fighting there has stopped.";
+/* the December 2026 audit's MA-03 (its presentation half): the holding is a sum of whole formations counted by their centres, so it is shown to the
+   nearest 500 wherever it is (the caption, the Now tab, the map's label and its spoken name): "21,515" claimed more than it can. Not to the
+   nearest thousand: the tour's text gives "about 21,500" for the same reading. From 08:45, when the plateau is attacked, the figure is
+   followed by what it leaves out, as text and not in a tooltip alone. The reading itself (plateauStrength, guarded) is unchanged */
+var HOLD_STEP=500, LOSS_NOTE="standing there at starting strength; losses are not counted", LOSS_PHASE=3;
+function holdText(n){ return (Math.round(n/HOLD_STEP)*HOLD_STEP).toLocaleString("en-GB"); }
 /* Stage 3C (docs/STAGE3_SPEC.md section D.2): the situation is split. The timeline's caption carries the act, the phase and the
    live event, and, where no Now tab is shown (Watch, the tour, D), the two derived readings; the top of the Now tab (inside
    the dispatch) carries the derived readings and the live event's reason. The row's dismiss went with the row. */
@@ -8173,12 +8179,12 @@ function paintSituation(){
   /* roadmap step 3 (decision 159): where the caption shows the derived readings (Watch, and Study with the dispatch hidden: the tour, D), they
      stand before the event names, so the caption's room runs out on the phase's title and the names, never on a reading */
   var derFirst=presentation!=="study"||!!hideDispatch;
-  var key=[act.id,curPhase,top?top.id:"-",Math.round(onH/1000),cut?1:0,commandView,
+  var key=[act.id,curPhase,top?top.id:"-",holdText(onH),cut?1:0,commandView,
            flatFor>=60?1:0,playing?1:0,dw?dw.map(function(e){ return e.id; }).join(","):"-",derFirst?1:0].join("|");
   if(key===_sitKey) return;
   _sitKey=key;
   var der=(curPhase<=PLATEAU_LAST&&onH>0)?'<span class="der" title="'+esc(FLAT_NOTE)+'"><small>derived</small> on the heights: Allied &asymp; '+
-      onH.toLocaleString("en-GB")+(flatFor>=60?' <em>plotted strength unchanged</em>':'')+'</span>':"";
+      holdText(onH)+(flatFor>=60?' <em class="flat">plotted strength unchanged</em>':'')+(curPhase>=LOSS_PHASE?' <em class="loss"><span>'+LOSS_NOTE.split("; ").map(esc).join(";</span> <span>")+'</span></em>':'')+'</span>':"";
   var cutH=cut?'<span class="cut der" title="'+esc(SEP_NOTE)+'"><small>derived</small> centre separation detected</span>':"";
   var c='<span class="act">'+esc(act.n.toUpperCase())+'</span><span class="sep">&middot;</span><span class="cap-ph">'+esc(PHASES[curPhase].title)+'</span>';
   /* roadmap step 2 (docs/FINAL_AUDIT.md H-15; decision 125 (a)): each event named with its note's tag before the name, where the caption's ellipsis cannot cut it;
@@ -8210,7 +8216,9 @@ function capTitle(cap){ var t=[]; if(!cap.children) return cap.textContent||"";
    (Watch; Study without the Now tab) the first reading, the event, the second reading and "plotted strength unchanged" as decision 159 gives
    them way (a prefix: once one is given way the later ones are too, but for a first reading that cannot stand whole at all, after which the event
    is still tried), then the act and the phase (whole on the track: until WP-08 they stood while both readings and the event gave way, in Watch at
-   1280 px); elsewhere the event, then the act, then the phase (each tried) */
+   1280 px); elsewhere the event, then the act, then the phase (each tried).
+   The December 2026 audit's MA-03: from 08:45 the plateau reading carries LOSS_NOTE on two small lines under it, no wider than the reading (style.css), so it
+   takes no room from the event and stands wherever the reading does */
 function fitCaption(){
   var cap=document.getElementById("tb-cap"); if(!cap||!cap.querySelectorAll||typeof cap.getBoundingClientRect!=="function") return;
   var gone=cap.querySelectorAll(".fit-off"); for(var i=0;i<gone.length;i++) gone[i].classList.remove("fit-off");
@@ -8242,11 +8250,11 @@ function fitCaption(){
      the dispatch sheet's title names it, decision 224 (a)) */
   function bad(){ return over()||cutWhole(act)||(PHONE&&cutWhole(ph))||frag(ph)||fragEv(); }
   tidy(); if(!bad()) return;
-  var D=[].filter.call(cap.querySelectorAll(".der"),function(d){ return shown(d); }), ev=cap.querySelector(".ev"), em=D.length?D[0].querySelector("em"):null;
+  var D=[].filter.call(cap.querySelectorAll(".der"),function(d){ return shown(d); }), ev=cap.querySelector(".ev"), em=D.length?D[0].querySelector("em.flat"):null, ls=D.length?D[0].querySelector("em.loss"):null;
   function set(e,on){ if(e) e.classList.toggle("fit-off",!on); }
   function tryOn(e){ if(!e) return true; set(e,true); tidy(); if(bad()){ set(e,false); tidy(); return false; } return true; }   /* an absent part gives nothing way */
-  [D[0],D[1],em,ev,act,ph].forEach(function(e){ set(e,false); }); tidy();
-  if(D.length){ if(tryOn(D[0])){ if(tryOn(ev)&&tryOn(D[1])) tryOn(em); } else tryOn(ev); }
+  [D[0],D[1],em,ls,ev,act,ph].forEach(function(e){ set(e,false); }); tidy();
+  if(D.length){ if(tryOn(D[0])){ tryOn(ls); if(tryOn(ev)&&tryOn(D[1])) tryOn(em); } else tryOn(ev); }
   else tryOn(ev);
   tryOn(act); tryOn(ph);
 }
@@ -10392,6 +10400,7 @@ function wp56Checks(){
             if(h&&on) bad.push(cv+" "+fmtClock(t)+": the label "+x.text+" laid out"); if(h) lab++; }); });
         if(curPhase<=PLATEAU_LAST){ var m=/Allied ≈ ([\d,]+)/.exec(plateauText()), want=0;
           Object.keys(units).forEach(function(id){ var f=FORMATIONS[id]; if(f.nation==="fr") return; var own=ownStrengthAt(id,clock), p=posNow(id); if(own&&p&&onPlateau(p)&&!(cv!=="none"&&readHidden(id))) want+=own; });
+          want=Math.round(want/500)*500;   /* MA-03: shown to the nearest 500; rounded here from the sum itself */
           pl++; if(!m||+m[1].replace(/,/g,"")!==want) bad.push(cv+" "+fmtClock(t)+": the plateau label's Allied "+(m?m[1]:"none")+", the known formations' "+want); } } });
     setCommandView("none");
     ck("Whose eyes? (WP-05, CL-SIM-02): under each headquarters' reading every 10 minutes an arrow bound to a formation is drawn, and its label laid out, only while the reading knows the formation; the plateau label counts the formations the reading knows; under everyone's every arrow is drawn",

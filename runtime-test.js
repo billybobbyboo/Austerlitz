@@ -543,7 +543,7 @@ try{
     [T_MIN,525,600,660,700,764,800].forEach(t=>{ setClock(t); _sitKey=""; paintSituation();
       const host=document.getElementById("situation").innerHTML, cap=document.getElementById("tb-cap").innerHTML;
       const onH=plateauStrength("al"), want=curPhase<=6&&onH>0, cut=!!centreSeparation();
-      const tag='<small>derived</small> on the heights: Allied &asymp; '+onH.toLocaleString("en-GB"), cutTag='<small>derived</small> centre separation detected';
+      const tag='<small>derived</small> on the heights: Allied &asymp; '+(Math.round(onH/500)*500).toLocaleString("en-GB"), /* MA-03: to the nearest 500 */ cutTag='<small>derived</small> centre separation detected';
       if((host.indexOf(tag)>=0&&host.indexOf(esc(FLAT_NOTE))>=0)!==want||(cap.indexOf(tag)>=0)!==want) bad.push(fmtClock(t)+": the plateau reading "+(want?"not shown":"shown"));
       if((host.indexOf(cutTag)>=0&&host.indexOf(esc(SEP_NOTE))>=0)!==cut||(cap.indexOf(cutTag)>=0)!==cut) bad.push(fmtClock(t)+": the separation "+(cut?"not shown":"shown"));
       seen[want?"heights":"noHeights"]++; seen[cut?"cut":"noCut"]++; });
@@ -591,7 +591,7 @@ try{
       if(drawn!==want) bad.push(fmtClock(t)+": the label "+(want?"not drawn":"drawn")+" in phase "+curPhase);
       if(drawn){ if(!/derived/.test(it.el.innerHTML)) bad.push(fmtClock(t)+': its words without "derived"');
         if(!/derived/.test(it.aria||"")) bad.push(fmtClock(t)+': its name without "derived"');
-        if(it.el.innerHTML.indexOf(plateauStrength("al").toLocaleString("en-GB"))<0) bad.push(fmtClock(t)+": its figure is not the reading"); }
+        if(it.el.innerHTML.indexOf("Allied ≈ "+(Math.round(plateauStrength("al")/500)*500).toLocaleString("en-GB"))<0) bad.push(fmtClock(t)+": its figure is not the reading"); }
       seen[want?"on":"off"]++; });
     if(bad.length||!seen.on||!seen.off) throw new Error("plateau label: "+bad.join("; ")+" (seen "+JSON.stringify(seen)+")");
     console.log("plateau label: drawn and marked derived, words and name, at "+seen.on+" of 7 clocks (phases 0-6); not drawn at "+seen.off+" OK"); }
@@ -876,6 +876,26 @@ try{
       if(want) shown++; else hidden++; }
     if(bad.length||!shown||!hidden) throw new Error("plateau note: "+bad.slice(0,6).join("; ")+" (shown at "+shown+", not at "+hidden+")");
     console.log("plateau note: the same after a jump either way and played, at "+(shown+hidden)+" sampled minutes; shown at the "+shown+" where the holding has not changed for an hour, at no other OK"); }
+
+  /* the December 2026 audit's MA-03: every fifth minute, for everyone and under each headquarters' reading, every figure of the holding a visitor is
+     shown (the caption, the Now tab, the map's label in its words and its spoken name, the French one too) is a multiple of 500 within 250 of the
+     model's, never "0" for a holding there is; and from 08:45 wherever the caption or the Now tab gives it, what it leaves out follows it as text,
+     before that nowhere */
+  { const bad=[], v0=commandView, c0=clock, p0=curPhase, W="standing there at starting strength; losses are not counted"; let nF=0, nL=0, nB=0;
+    const nums=s=>(s.match(/(?:&asymp;|≈|about) ([\d,]+)/g)||[]).map(x=>+x.replace(/[^\d]/g,""));
+    try{ ["none","fr","al"].forEach(cv=>{ commandView=cv; for(let t=T_MIN;t<=T_MAX;t+=5){ clock=t; curPhase=phaseAt(t);
+      const al=overKnown(()=>plateauStrength("al")), fr=overKnown(()=>plateauStrength("fr")), lab=[plateauText(),plateauText(true)]; _sitKey=""; paintSituation();
+      const cap=document.getElementById("tb-cap").innerHTML, sit=document.getElementById("situation").innerHTML, at=cv+" "+fmtClock(t)+": ";
+      const der=s=>{ const m=/<span class="der" title="[^"]*">(<small>derived<\/small> on the heights:(?:[^<]|<(?!\/?span)[^>]*>|<span>[^<]*<\/span>)*)<\/span>/.exec(s); return m?m[1].replace(/<[^>]*>/g,""):""; };
+      if(t<765){ lab.forEach(l=>{ const N=nums(l); nF+=N.length; if(!N.length||N[0]%500||Math.abs(N[0]-al)>250||(al>0&&N[0]===0)||(fr>500&&(N.length!==2||N[1]%500||Math.abs(N[1]-fr)>250||!N[1]))) bad.push(at+"the label says "+l+" for "+al+" and "+fr); });
+        [cap,sit].forEach((s,i)=>{ const d=der(s), N=nums(d); if((al>0)!==!!d){ bad.push(at+"the figure "+(d?"shown":"missing")); return; } if(!d) return; nF++;
+          if(N.length!==1||N[0]%500||Math.abs(N[0]-al)>250||!N[0]) bad.push(at+(i?"the Now tab":"the caption")+" says "+N+" for "+al);
+          if((d.indexOf(W)>=0)!==(t>=525)) bad.push(at+(i?"the Now tab":"the caption")+(t>=525?" without":" with")+" the losses line"); else if(t>=525) nL++; else nB++; });
+        if((lab[1].indexOf(W)>=0)!==(t>=525)) bad.push(at+"the label's spoken name "+(t>=525?"without":"with")+" the losses line"); }
+      else if(der(cap)||der(sit)) bad.push(at+"the figure shown after the reading ends"); } });
+    } finally { commandView=v0; clock=c0; curPhase=p0; _sitKey=""; paintSituation(); }
+    if(bad.length||!nF||!nL||!nB) throw new Error("the holding's figure: "+bad.length+" wrong: "+bad.slice(0,6).join("; "));
+    console.log("the holding's figure: "+nF+" figures shown, each a multiple of 500 within 250 of the model's; the losses line after it "+nL+" times from 08:45, at none of "+nB+" before OK"); }
 
   /* the sky must repaint through every lighting state without a NaN */
   for(let ph=0;ph<PHASES.length;ph++){
@@ -1793,7 +1813,7 @@ try{
             if(h&&e.d&&e.d.r.layers.some(l=>l.shaft.visible)) throw new Error(cv+" "+fmtClock(t)+": "+e.id+"'s marched part drawn"); });
           if(curPhase<=PLATEAU_LAST){ let want=0; Object.keys(units).forEach(id=>{ const f=FORMATIONS[id]; if(f.nation==="fr") return; const o=ownStrengthAt(id,clock), p=posNow(id); if(o&&p&&onPlateau(p)&&!readHidden(id)) want+=o; });
             const sit=document.getElementById("situation").innerHTML, m=/on the heights: Allied &asymp; ([\d,]+)/.exec(sit); pl++;
-            if(want>0&&(!m||+m[1].replace(/,/g,"")!==want)) throw new Error(cv+" "+fmtClock(t)+": the Now tab's Allied on the heights "+(m?m[1]:"none")+", the reading's "+want); } } });
+            if(want>0&&(!m||+m[1].replace(/,/g,"")!==Math.round(want/500)*500)) throw new Error(cv+" "+fmtClock(t)+": the Now tab's Allied on the heights "+(m?m[1]:"none")+", the reading's "+want); } } });
       setCommandView("none"); if(!hid) throw new Error("no arrow withheld: the check is vacuous");
       return n+" bound arrow-clocks, "+hid+" withheld by the reading; the Now tab's plateau reading the known formations' at "+pl+" clocks"; });
     /* CL-UX-07: a reading marks the page (body.reading-on), and each phone layout shows the reading's button under it */
