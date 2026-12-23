@@ -12,7 +12,7 @@ Chromium's emulation. GitHub's run, on the pinned browser, is the official one.
 
 | | Before (PR 2, #119) | This build |
 |---|---|---|
-| `austerlitz-command-map.html` | 3,171,941 bytes, md5 `924b8a6512426d8645ea4dfbed101ce1` | 3,226,301 bytes, md5 `4fc6b81825df5910b10046b6f39c3a4a` |
+| `austerlitz-command-map.html` | 3,171,941 bytes, md5 `924b8a6512426d8645ea4dfbed101ce1` | 3,229,100 bytes, md5 `268c5918543c44f6945a57c2a9450671` |
 
 ## 1. The walk
 
@@ -70,7 +70,7 @@ you are already on.
 `tools/reading_links.py` reads the three registers and `build.py` writes the table at one marker in `app.js`. No address is typed; `test.js` fails on one. The build repeats byte
 for byte.
 
-- **257 readings cited, 255 linked**, by 406 links to 264 pages.
+- **258 readings cited, 256 linked**, by 407 links to 264 pages.
 - **No link: 2**, both Duffy 1977 (`duffy1977.p179-185.oob`, `duffy1977.p184-185.guard-oob`), read on photographs of a lending copy. No address is recorded.
 - **Two citations name a work without a reading** (`by` without `rd` in `narrative.js`, guarded): Schönhals pp. 159-163 on Pratzen, Stutterheim pp. 60-66 in the fourth phase. They have no link.
 - For 17 readings the register gives the image's number, not a full address; the address follows the form the step 2 register states. I opened the first image of each of
@@ -82,8 +82,9 @@ the sites refused the dossier is whole.
 
 ## 5. The positions
 
-**10 name a reading, 170 say that no source is named.** The rule, the ten and everything that is a judgement are in [`positions.md`](positions.md). **37 of the 170 are graded A**, and there the
-dossier contradicts itself: "No source is named for this position" stands a few lines from the grade's guarded text, "Position documented in the sources." That is for the owner to settle.
+**14 name a reading, 166 say that no source is named.** The rule, the 14 and what stays open are in [`positions.md`](positions.md); four of the 14 on the owner's word of 23 December 2026.
+**36 of the 166 are graded A**, whose guarded text says "Position documented in the sources." Beside it the dossier now says that no reading settles the place yet and the grade is still to be
+checked. Checking them is a data task of its own.
 
 Under "Whose eyes?" a formation that the reading does not know shows only that reading's sentence: no list, no basis, no day. Checked for all 32 formations at every reading, every 90 minutes.
 
@@ -105,8 +106,10 @@ The results with their times, here and on GitHub, are in the pull request. Every
 | Links safe and told apart | `trail` | no `rel`; two pages under one name |
 | Every position one of two sentences | `trail`, `runtime-test.js` | a sentence taken out; a position left out; a basis given on the march |
 | Nothing given away under "Whose eyes?" | `trail`, `runtime-test.js` | the list, and the present position's line, shown under a reading |
+| An A with no reading is said to be checked, and nothing else is | `runtime-test.js`, every anchor and march | the line left out; said of a B |
+| The sources sheet with links in it: every stop in reach, the round closed at both ends, the close in view, opened at its head | the self-test's check of the sheet | six ways, `tools/post-audit/trail-sheet.js` |
 
-27 breaks, 27 caught. `test.js`'s seven also cover a reading named for a position its register does not settle.
+35 breaks, 35 caught. `test.js`'s seven also cover a reading named for a position its register does not settle.
 
 ## 8. Taking one part out
 
@@ -118,8 +121,8 @@ file, so revert with `-X ours` and rebuild:
 | Values under their labels | `git revert -n -X ours 70fba3b` |
 | The anchors and the way back | `git revert -n -X ours ed81fc1` |
 | The links | `git revert -n -X ours 025941e`, then `git rm tools/reading_links.py` |
-| The positions | `git revert -n -X ours 417ca68 9cc09c9` |
-| The order of the dossier | **not alone**: `git revert -n -X ours 417ca68 9cc09c9 025941e ed81fc1 8c9f7e9` |
+| The positions | `git revert -n -X ours 3212301 417ca68 9cc09c9`, then `git rm docs/pr3-source-trail/positions.md` |
+| The order of the dossier | **not alone**: `git revert -n -X ours 3212301 417ca68 9cc09c9 025941e ed81fc1 8c9f7e9` |
 
 The order is the frame the others are set in: the way back stands in its index and the works and the positions in its sections. Reverted by itself it draws the day-track twice. Values under their
 labels can stay without it. After any of these the tests that hold the part must go with it, and `check:baseline`'s hash moves.

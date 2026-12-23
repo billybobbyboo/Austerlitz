@@ -13,19 +13,24 @@ position, limit or baseline measure changes. The evidence is in `docs/pr3-source
 - **The day-track's anchors** at least 24 x 24 CSS px to press (26 on the desktop, 34.5 on a phone; about 15 and 20). Where two would overlap, the press areas move aside, at most 10 units of
   the inset, and each still covers its own mark; the marks stay where the data puts them. After a press, "Back to 09:30" (the clock you came from) restores the clock and leaves the
   camera and the selection.
-- **Each cited work linked to its page** (MA-05). `tools/reading_links.py` reads the three registers of readings and `build.py` writes the table; no address is typed. 257 readings are cited and
-  255 linked, by 406 links to 264 pages; the two without (Duffy, a lending copy) have no address recorded. New tab, `rel="noopener noreferrer"`, an arrow, one name an address.
+- **Each cited work linked to its page** (MA-05). `tools/reading_links.py` reads the three registers of readings and `build.py` writes the table; no address is typed. 258 readings are cited and
+  256 linked, by 407 links to 264 pages; the two without (Duffy, a lending copy) have no address recorded. New tab, `rel="noopener noreferrer"`, an arrow, one name an address.
 - **What each plotted position rests on** (MA-05; the owner's decision D3): the reading, where the register names that anchor and settles the place, else "No source is named for this position; it
-  is this map's plot." Of 180, **10 name a reading and 170 do not**; the rule is in `docs/pr3-source-trail/positions.md`. Under a reading that does not know the formation, nothing of it is shown.
-- **Tests**: the live block `trail` in `check:selftest` and `check:visual`; `test.js` reads the registers on its own; `runtime-test.js` holds the 180 lines. 27 negative controls
-  (`tools/post-audit/trail-mutate.js`), all caught. `runtime-test.js`'s check of decision 251's list reads a work through the links it now holds; it asks what it asked.
-- **Build**: `austerlitz-command-map.html` 3,226,301 bytes, md5 `4fc6b81825df5910b10046b6f39c3a4a` (was 3,171,941, `924b8a65...`); `check:baseline`'s recorded hash moved to it.
-- **What stays uncertain**: which readings settle a place is in part a judgement. Those are listed for the owner in `positions.md` and not decided; each shows the second sentence. **At 37 positions graded
-  A the dossier says both "No source is named for this position" and, in the grade's guarded text, "Position documented in the sources."**: for the owner to settle, nothing changed. 36 positions stand under a sentence that names a source for what the formation did.
+  is this map's plot." Of 180, **14 name a reading and 166 do not**; the rule is in `docs/pr3-source-trail/positions.md`. Under a reading that does not know the formation, nothing of it is shown.
+- **Tests**: the live block `trail` in `check:selftest` and `check:visual`; `test.js` reads the registers on its own; `runtime-test.js` holds the 180 lines. 35 negative controls
+  (`tools/post-audit/trail-mutate.js`, `trail-sheet.js`), all caught. `runtime-test.js`'s check of decision 251's list reads a work through the links it now holds; it asks what it asked. So does the self-test's check of the
+  sources sheet's Tab order, which knew two stops and now meets the links: it also holds both ends of the round, the close in view and the sheet opened at its head.
+- **A fault of this work's own, found by GitHub's self-test and fixed**: tabbing to a link far down the sources sheet scrolled it, it kept its place while closed, and opened again its close button took no
+  focus. The sheet now opens at its head, and Tab brings its close into view.
+- **The owner's answers of 23 December 2026** ("Your recommendations for all"), presentation only: four of the nine positions nearest to a yes accepted (`lang@0`, `rg_cav@0`, `heightguns@8`,
+  `kienmayer@2`), five not, each with its reason; and at the 36 positions graded A with no reading named, the dossier says beside the grade's guarded text that the grade is still to be checked.
+  No grade, no guarded text changed. Checking those 36 under decision 272 (a) is a data task of its own, not begun.
+- **Build**: `austerlitz-command-map.html` 3,229,100 bytes, md5 `268c5918543c44f6945a57c2a9450671` (was 3,171,941, `924b8a65...`); `check:baseline`'s recorded hash moved to it.
+- **What stays uncertain**: which readings settle a place is in part a judgement; what is open is in `positions.md`, and shows the second sentence. 34 positions stand under a sentence that names a
+  source for what the formation did.
   The links' sites are not ours: 263 of 264 addresses opened on 23 December 2026, and one site (`www.turistika.cz`) answers automated requests with a browser challenge and could not be checked.
-- **Verified here on this build** (Chromium 159, software drawing): `npm test` (nine suites and the height guard; 6 min 5 s), `check:data` (143 of 143; 2 s), `check:chronology` (0 errors; 2 s),
-  `check:baseline`. `check:contrast` (20 min 25 s): 0 of 11,963 texts below AA in 57 states; it exits 1 on this browser's graphics-driver note alone, which the audit's own log has
-  (`docs/audit-2026-12/evidence/checks/chromium-159/`), and passes on GitHub's pinned browser. `check:selftest` and `check:visual`: their results are in the pull request (#120).
+- **Verified here on this build** (Chromium 159, software drawing): `npm test` (nine suites and the height guard; 4 min 51 s), `check:data` (143 of 143; 2 s), `check:chronology` (0 errors; 2 s),
+  `check:baseline`. `check:contrast`, `check:selftest` and `check:visual`: their results are in the pull request (#120).
 
 ## 2026-12 · Clean ground, right headline
 
