@@ -7271,6 +7271,8 @@ var LABELS={
   /* decision 203 (b), roadmap step 4b part C: the drawer dossier's button to the claims index, and the head of the sheet it opens: the
      statements that dossier tags; a terrain line's note (world.js TERRAIN_LINES) is not among the inventoried statements, so not yet checked */
   dossier:{sourced:"How this is sourced", here:"Tagged in this dossier",
+    /* the December 2026 roadmap's PR 3 (MA-17): the full dossier's parts, in order, and the day-track's heading above them */
+    parts:{now:"Now", day:"Its day", dress:"Strength and dress", sources:"Sources"}, index:"In this dossier", track:"Its day on the map", trackAgg:"Its formations\u2019 days on the map",
     none:"This dossier's note is not among the narrative statements inventoried so far: not yet checked."},
   /* Stage 8, implementation PR 8A (decision 251): under a headquarters reading, what stands in place of the place of a formation the reading
      does not know (readUnknown), and an aggregate's midpoint of its known formations; interface words around the reading's own (EYES.LABEL,
@@ -8780,6 +8782,7 @@ function drawerMorph(o,n){
   for(i=0;i<nc.length;i++){ var a=oc[i], b=nc[i];
     if(a.nodeType!==1){ if(a.nodeValue!==b.nodeValue) a.nodeValue=b.nodeValue; continue; }
     if(a.outerHTML===b.outerHTML){ drawerProps(a,b); continue; }
+    if(a.className==="dpart"&&drawerMorph(a,b)) continue;   /* PR 3 (MA-17): the full dossier's parts hold its sections: the same rule one level down */
     if(fa&&a.contains(fa)){ var same=[].filter.call(a.querySelectorAll(fa.tagName),function(x){ return (x.textContent||"").trim()===(fa.textContent||"").trim(); });
       lost=[fa.tagName,(fa.textContent||"").trim(),same.indexOf(fa),b]; }
     o.replaceChild(b,a); }
@@ -8914,7 +8917,7 @@ function dressSection(id){
   h+=row("Standards drawn", A.parts.filter(function(p){ return drawn[p.dress]; }).map(function(p){ var R=kitStdRule(p.d.carry), e=sd[p.dress];
     return esc(p.d.name.split(" (")[0])+": "+(e?esc(e.n+" ("+(R.how==="lower"?"the smallest count either side gives":(R.n<1?"one per "+Math.round(1/R.n)+" ":R.n+" per ")+(R.per==="sqn"?(R.n<1?"squadrons":"squadron"):"battalion")+", as sourced")+"), "+
       (e.q.S.paint?PN[e.q.S.paint]:"a plain cloth in the nation's symbol colour")+(e.q.S.provisional?", at the provisional height":", at its sourced height")):"none ("+esc(R.why+(R.detail?": "+apText(R.detail):""))+")"); }).join("<br>")||"none");
-  var sec=sect("Dress",h,true,"record");
+  var sec=sect("Dress",h,true,"record",4);
   sec.appendChild(el("p","hh",esc("Drawn where a value graded A or B settles it ("+apGrades()+"); "+
     "otherwise generic: the nation's symbol colour, a plain cap, legwear in one neutral. The drawn colours are design values, not measured shades."+
     (extra.length?" Also: "+extra.join("; ")+".":"")+(A.note?" On the composition: "+apText(A.note):""))));
@@ -8963,6 +8966,23 @@ function marchRow(id){
     mr.km.toFixed(1)+" km in "+Math.round(mr.min)+" min &middot; "+mr.kmh.toFixed(1)+" km/h"+
     (mr.ice?' <span class="hh">over the frozen mere</span>':'')+" "+derivedTag()+' <span class="hh">(the plotted march\u2019s length over its time window)</span>');
 }
+/* ---- the full dossier's order (the December 2026 roadmap's PR 3, "The source trail"; docs/audit-2026-12/AUDIT.md MA-17) ----
+   The name and "How this is sourced"; the day-track, drawn once, inside the first screen (4,717 px down until PR 3: the sections stood in the order
+   they were built); then four parts, LABELS.dossier.parts: now (what it does, where, the event it is in), its day (why it was there, what became of
+   it), strength and dress, and the sources. Each part's sections are the ones there were, each with its heading, its tag, its rows and its
+   statements. A small index of the four stands between the day-track and the parts and stays in view: it sticks to the panel's foot while it lies
+   below what is shown and to its top once scrolled past (style.css .dindex). A press on it brings its part under it and gives its heading the
+   focus; the clock, the camera and the selection are untouched */
+function dossierPart(k){ var s=el("section","dpart",'<h3 id="dpart-'+k+'-h" tabindex="-1">'+esc(LABELS.dossier.parts[k])+'</h3>'); s.id="dpart-"+k; s.setAttribute("aria-labelledby","dpart-"+k+"-h"); return s; }
+function dossierGo(k){
+  var body=document.getElementById("drawer-body"), s=document.getElementById("dpart-"+k), ix=body&&body.querySelector(".dindex"); if(!s||!ix) return;
+  body.scrollTop+=s.getBoundingClientRect().top-body.getBoundingClientRect().top-ix.offsetHeight-6;
+  focusTo([s.querySelector("h3")]); }
+function dossierIndex(){
+  var n=el("nav","dindex",Object.keys(LABELS.dossier.parts).map(function(k){ return '<button class="linkb" data-part="'+k+'">'+esc(LABELS.dossier.parts[k])+'</button>'; }).join(""));
+  n.setAttribute("aria-label",LABELS.dossier.index);
+  [].forEach.call(n.querySelectorAll("button"),function(b){ b.addEventListener("click",function(){ dossierGo(b.dataset.part); }); });
+  return n; }
 function dossierFormation(id){
   var f=FORMATIONS[id], cr0=claimRefsStart();
   var isAgg=!f.track;
@@ -8995,24 +9015,34 @@ function dossierFormation(id){
   wrap.appendChild(el("div","pillrow",pills));
   var srcRefs=[]; wrap.appendChild(srcButton(srcRefs,true));   /* Stage 8, 8A (decision 251): the sources at the head */
 
-  /* WHO */
-  var who=row("Commander", f.commander?esc(f.commander)+claimTag("FORMATIONS."+id+".commander"):"—");
-  if(f.staff) who+=row("Composition", esc(f.staff)+claimTag("FORMATIONS."+id+".staff"));
-  if(f.parent) who+=row("Higher formation",
-    '<button class="linkb" data-goto="'+esc(f.parent)+'">'+esc(FORMATIONS[f.parent].name)+'</button>');
-  who+=row("Arm", esc({inf:"Infantry",cav:"Cavalry",art:"Artillery",mixed:"Infantry and cavalry",
-                       hq:"Headquarters",guard:f.ech==="corps"?"Guard":"Guard infantry"}[f.arm]||f.arm));
-  who+=row("Echelon", esc({army:"Army / headquarters",corps:"Corps or column",div:"Division",bde:"Brigade or detachment"}[f.ech]||f.ech));
-  wrap.appendChild(sect("Who",who,true,"record"));
+  /* PR 3 (MA-17): the day-track next, then the index and the four parts (dossierPart), each section appended to its part */
+  var pNow=dossierPart("now"), pDay=dossierPart("day"), pDress=dossierPart("dress"), pSrc=dossierPart("sources");
+  /* Stage 5G (section F.3): the formation's day as a small north-up map */
+  var dtk=dayTrackEl(id);
+  if(dtk){ var dsec=sect(f.track?LABELS.dossier.track:LABELS.dossier.trackAgg,"",false,"derived"); dsec.appendChild(dtk); wrap.appendChild(dsec);
+    if(dtk._model.leaves.length) pDay.appendChild(el("p","dt-note","The formation\u2019s plotted day: plotted positions graded A/B/C as in the data; the lines between them are this reconstruction\u2019s interpolation, not a recorded route.")); }   /* Stage 8, 8A: none under a reading that does not know it */
+  wrap.appendChild(dossierIndex());
 
-  /* HOW MANY */
-  var str=f.strength||aggStrength(id);
-  var many = str ? row("Approximate strength","&asymp; "+str.toLocaleString("en-GB")+" men"+' <span class="hh">('+esc(strengthKind(f))+')</span>') : row("Strength","Not recorded");
-  if(f.guns) many+=row("Guns", esc(String(f.guns)));
-  if(f.strengthNote) many+=row("On the figures", esc(f.strengthNote)+claimTag("FORMATIONS."+id+".strengthNote"));
-  wrap.appendChild(sect("How many",many,true,"record"));
-  /* Stage 6C: what it wore, and how the figures draw it */
-  var dsx=f.track?dressSection(id):null; if(dsx) wrap.appendChild(dsx);
+  /* NOW (the parts are written in the order they are read, so that the sheet's list of this dossier's statements follows it): WHEN and WHAT */
+  if(f.track){
+    var tp=textPhase(id,clock);
+    var prev=tp>0?stateAt(id,tp-1):null;
+    var nx=wt?{i:curPhase,act:f.track[wt.ph].act||"Moves to its next position.",from:wt.w[0],ref:f.track[wt.ph].act?trackRef(id,wt.ph,"act"):null}:nextChange(id,curPhase);
+    if(nx&&!wt&&nx.ref===undefined) nx.ref=f.track[nx.i]&&f.track[nx.i].act===nx.act?trackRef(id,nx.i,"act"):null;
+    var hidAct=readHidden(id);   /* WP-05 (CL-SIM-05): what it does now and next, as the card's rows, under a reading that does not know it */
+    var h='<ol class="tl">';
+    /* the final audits' Stage 6 (decision 312 (a)): under a reading that does not know it, its earlier act too says the reading's sentence (until Stage 6 it
+       named where the formation had been; "now" and "next" say it since WP-05, CL-SIM-05) */
+    h+='<li class="past"><b>'+(prev&&prev.act?esc(PHASES[Math.max(0,tp-1)].clock):"—")+'</b><span>'+
+        (hidAct&&prev&&prev.act?esc(readUnknown()):prev&&prev.act?esc(prev.act)+claimTag(trackRef(id,prev.actPhase,"act")):"No earlier action recorded.")+'</span></li>';
+    h+='<li class="now"><b>'+esc(PHASES[curPhase].clock)+'</b><span>'+(hidAct?esc(readUnknown()):
+        (s&&s.act?esc(s.act)+claimTag(trackRef(id,s.actPhase,"act")):"Position unchanged.")+
+        (s&&s.act&&s.actPhase<curPhase?' <i>(continuing from '+esc(PHASES[s.actPhase].clock)+')</i>':''))+'</span></li>';
+    h+='<li class="next"><b>'+(nx?(nx.from!==undefined?"From "+esc(fmtClock(nx.from)):esc(PHASES[nx.i].clock)):"—")+'</b><span>'+
+        (hidAct&&nx?esc(readUnknown()):nx?esc(nx.act)+(nx.ref?claimTag(nx.ref):""):"No further change recorded in this reconstruction.")+'</span></li>';
+    h+='</ol>';
+    pNow.appendChild(sect("What it was doing",h,false,null,4));   /* decision 187 (iv): its statements carry their claims; the section's "reconstruction" tag gone */
+  }
 
   /* WHERE, and how fast it is moving (roadmap step 2, D-6: posRow and marchRow tag the derived) */
   var whr=posRow(id,false)+marchRow(id);
@@ -9031,49 +9061,18 @@ function dossierFormation(id){
   if(f.track&&layerOn.skeleton){ var pl=anchorList(id).filter(function(an){ return an.p!==null; }).map(function(an){ var sa=stateAt(id,an.ph);
       return esc(fmtClock(an.arr))+" "+esc(sa?sa.cf:"B")+(an.tm?" (timed)":""); });
     if(pl.length) whr+=row("Plotted positions", pl.join(" &middot; ")+' <span class="hh">(the grade at each; the lines between them are interpolated)</span>'); }
-  wrap.appendChild(sect("Where",whr,true,"recon"));
-  /* Stage 5G (section F.3): the formation's day as a small north-up map */
-  var dtk=dayTrackEl(id);
-  if(dtk){ var dsec=sect(f.track?"Its day":"Its formations\u2019 days","",false,"derived"); dsec.appendChild(dtk);
-    if(dtk._model.leaves.length){ var dnote=el("p","dt-note","The formation\u2019s plotted day: plotted positions graded A/B/C as in the data; the lines between them are this reconstruction\u2019s interpolation, not a recorded route.");
-      dsec.appendChild(dnote); }   /* Stage 8, 8A: none under a reading that does not know it */
-    wrap.appendChild(dsec); }
-
-  /* WHEN and WHAT */
-  if(f.track){
-    var tp=textPhase(id,clock);
-    var prev=tp>0?stateAt(id,tp-1):null;
-    var nx=wt?{i:curPhase,act:f.track[wt.ph].act||"Moves to its next position.",from:wt.w[0],ref:f.track[wt.ph].act?trackRef(id,wt.ph,"act"):null}:nextChange(id,curPhase);
-    if(nx&&!wt&&nx.ref===undefined) nx.ref=f.track[nx.i]&&f.track[nx.i].act===nx.act?trackRef(id,nx.i,"act"):null;
-    var hidAct=readHidden(id);   /* WP-05 (CL-SIM-05): what it does now and next, as the card's rows, under a reading that does not know it */
-    var h='<ol class="tl">';
-    /* the final audits' Stage 6 (decision 312 (a)): under a reading that does not know it, its earlier act too says the reading's sentence (until Stage 6 it
-       named where the formation had been; "now" and "next" say it since WP-05, CL-SIM-05) */
-    h+='<li class="past"><b>'+(prev&&prev.act?esc(PHASES[Math.max(0,tp-1)].clock):"—")+'</b><span>'+
-        (hidAct&&prev&&prev.act?esc(readUnknown()):prev&&prev.act?esc(prev.act)+claimTag(trackRef(id,prev.actPhase,"act")):"No earlier action recorded.")+'</span></li>';
-    h+='<li class="now"><b>'+esc(PHASES[curPhase].clock)+'</b><span>'+(hidAct?esc(readUnknown()):
-        (s&&s.act?esc(s.act)+claimTag(trackRef(id,s.actPhase,"act")):"Position unchanged.")+
-        (s&&s.act&&s.actPhase<curPhase?' <i>(continuing from '+esc(PHASES[s.actPhase].clock)+')</i>':''))+'</span></li>';
-    h+='<li class="next"><b>'+(nx?(nx.from!==undefined?"From "+esc(fmtClock(nx.from)):esc(PHASES[nx.i].clock)):"—")+'</b><span>'+
-        (hidAct&&nx?esc(readUnknown()):nx?esc(nx.act)+(nx.ref?claimTag(nx.ref):""):"No further change recorded in this reconstruction.")+'</span></li>';
-    h+='</ol>';
-    wrap.appendChild(sect("What it was doing",h,false));   /* decision 187 (iv): its statements carry their claims; the section's "reconstruction" tag gone */
-  }
-
-  /* WHY */
-  var why='';
-  if(s&&s.obj) why+=row("Objective", esc(s.obj)+claimTag(trackRef(id,objPhaseOf(id,textPhase(id,clock)),"obj")));
-  if(f.role) why+=row("Role in the battle", esc(f.role)+claimTag("FORMATIONS."+id+".role"));
-  if(why) wrap.appendChild(sect("Why it was there",why,true));   /* decision 187 (iv): its statements carry their claims; the section's "record" tag gone */
+  pNow.appendChild(sect("Where",whr,true,"recon",4));
+  var pk=posClaimOf(id,cf);   /* roadmap step 4 (the review of b2fc7b5): under "Position: interpolated" the grade's "documented in the sources" is not said */
+  pNow.appendChild(el("p","conf",(cl!==CLAIM_FROM_CONF[cf]?esc(CLAIM[cl].note)+" ":"")+(pk==="interp"?"":esc(CONF_TEXT[cf]||""))+(aggInterp(id,curPhase)?(pk==="interp"?"":" ")+esc(CONF_INTERP):"")+(tmg?" "+esc(TIMING_TEXT[tmg.tm.gr]||""):"")));   /* decision 128 (a): the position's grade text; CLAIM's note only where a track entry names its own claim (heightguns@8-9, where the entry's claim "recon" differs from its grade B), which is that entry's hedge */
 
   /* the event it is part of at this moment */
   var mine=liveEvents(clock).filter(function(x){ return x.e.forms.indexOf(id)>=0; });
   if(mine.length){
     var se=el("div","sect");
-    se.innerHTML='<h3>Historical event</h3>';
+    se.innerHTML='<h4>Historical event</h4>';
     /* the final audits' Stage 6 (decision 312 (a)): under a reading that does not know it, the reading's sentence for its events' links (their names, some of
        them places, said where it was) */
-    if(hidAct){ se.appendChild(el("p","prose",esc(readUnknown()))); wrap.appendChild(se); mine=[]; }
+    if(hidAct){ se.appendChild(el("p","prose",esc(readUnknown()))); pNow.appendChild(se); mine=[]; }
     var ule=el("ul","links");
     mine.slice(0,3).forEach(function(x){
       var li=el("li");
@@ -9081,13 +9080,39 @@ function dossierFormation(id){
       b.addEventListener("click",function(){ select("e",x.e.id); });
       li.appendChild(b); ule.appendChild(li);
     });
-    se.appendChild(ule); wrap.appendChild(se);
+    se.appendChild(ule); pNow.appendChild(se);
   }
+
+  /* ITS DAY: WHY */
+  var why='';
+  if(s&&s.obj) why+=row("Objective", esc(s.obj)+claimTag(trackRef(id,objPhaseOf(id,textPhase(id,clock)),"obj")));
+  if(f.role) why+=row("Role in the battle", esc(f.role)+claimTag("FORMATIONS."+id+".role"));
+  if(why) pDay.appendChild(sect("Why it was there",why,true,null,4));   /* decision 187 (iv): its statements carry their claims; the section's "record" tag gone */
 
   /* OUTCOME */
   var oc=f.track?outcomeOf(id):null;
-  if(oc) wrap.appendChild(sect("What became of it",
-    '<p class="prose">'+esc(oc.act)+(FORMATIONS[id].track[oc.ph].act===oc.act?claimTag(trackRef(id,oc.ph,"act")):"")+'</p><p class="hh">Last recorded in \u201c'+esc(PHASES[oc.ph].label)+'\u201d, '+esc(phaseSpan(oc.ph))+'</p>',false));
+  if(oc) pDay.appendChild(sect("What became of it",
+    '<p class="prose">'+esc(oc.act)+(FORMATIONS[id].track[oc.ph].act===oc.act?claimTag(trackRef(id,oc.ph,"act")):"")+'</p><p class="hh">Last recorded in \u201c'+esc(PHASES[oc.ph].label)+'\u201d, '+esc(phaseSpan(oc.ph))+'</p>',false,null,4));
+
+  /* STRENGTH AND DRESS: WHO */
+  var who=row("Commander", f.commander?esc(f.commander)+claimTag("FORMATIONS."+id+".commander"):"—");
+  if(f.staff) who+=row("Composition", esc(f.staff)+claimTag("FORMATIONS."+id+".staff"));
+  if(f.parent) who+=row("Higher formation",
+    '<button class="linkb" data-goto="'+esc(f.parent)+'">'+esc(FORMATIONS[f.parent].name)+'</button>');
+  who+=row("Arm", esc({inf:"Infantry",cav:"Cavalry",art:"Artillery",mixed:"Infantry and cavalry",
+                       hq:"Headquarters",guard:f.ech==="corps"?"Guard":"Guard infantry"}[f.arm]||f.arm));
+  who+=row("Echelon", esc({army:"Army / headquarters",corps:"Corps or column",div:"Division",bde:"Brigade or detachment"}[f.ech]||f.ech));
+  pDress.appendChild(sect("Who",who,true,"record",4));
+
+  /* HOW MANY */
+  var str=f.strength||aggStrength(id);
+  var many = str ? row("Approximate strength","&asymp; "+str.toLocaleString("en-GB")+" men"+' <span class="hh">('+esc(strengthKind(f))+')</span>') : row("Strength","Not recorded");
+  if(f.guns) many+=row("Guns", esc(String(f.guns)));
+  if(f.strengthNote) many+=row("On the figures", esc(f.strengthNote)+claimTag("FORMATIONS."+id+".strengthNote"));
+  pDress.appendChild(sect("How many",many,true,"record",4));
+  if(f.note) pDress.appendChild(el("p","note",esc(f.note)+claimTag("FORMATIONS."+id+".note")));
+  /* Stage 6C: what it wore, and how the figures draw it */
+  var dsx=f.track?dressSection(id):null; if(dsx) pDress.appendChild(dsx);
 
   /* subordinates */
   if(f.children&&f.children.length){
@@ -9098,23 +9123,20 @@ function dossierFormation(id){
       b.addEventListener("click",function(){ select("f",k); focusOn(k); });
       li.appendChild(b); ul.appendChild(li);
     });
-    var sc=sect("Subordinate formations","",false);
+    var sc=sect("Subordinate formations","",false,null,4);
     sc.appendChild(ul);
-    wrap.appendChild(sc);
+    pDress.appendChild(sc);
   }
-
-  if(f.note) wrap.appendChild(el("p","note",esc(f.note)+claimTag("FORMATIONS."+id+".note")));
-  var pk=posClaimOf(id,cf);   /* roadmap step 4 (the review of b2fc7b5): under "Position: interpolated" the grade's "documented in the sources" is not said */
-  wrap.appendChild(el("p","conf",(cl!==CLAIM_FROM_CONF[cf]?esc(CLAIM[cl].note)+" ":"")+(pk==="interp"?"":esc(CONF_TEXT[cf]||""))+(aggInterp(id,curPhase)?(pk==="interp"?"":" ")+esc(CONF_INTERP):"")+(tmg?" "+esc(TIMING_TEXT[tmg.tm.gr]||""):"")));   /* decision 128 (a): the position's grade text; CLAIM's note only where a track entry names its own claim (heightguns@8-9, where the entry's claim "recon" differs from its grade B), which is that entry's hedge */
 
   var act=el("div","dact");
   if(readHidden(id)) act.appendChild(el("p","hh read-note",esc(LABELS.reading.noCentre.replace("%u",readUnknown()))));   /* Stage 8, 8A (decision 251): nothing to centre on */
   else { var btn=el("button","t","Centre the map here");
     btn.addEventListener("click",function(){ focusOn(id); });
     act.appendChild(btn); }
-  wrap.appendChild(act);
+  pNow.appendChild(act);
   Array.prototype.push.apply(srcRefs,claimRefsEnd(cr0));
-  wrap.appendChild(srcButton(srcRefs));   /* decision 203 (b) */
+  pSrc.appendChild(srcButton(srcRefs));   /* decision 203 (b) */
+  [pNow,pDay,pDress,pSrc].forEach(function(q){ wrap.appendChild(q); });
 
   wrap.querySelectorAll("[data-goto]").forEach(function(b){
     b.addEventListener("click",function(){ select("f",b.dataset.goto); focusOn(b.dataset.goto); });
@@ -9172,9 +9194,9 @@ function srcButton(refs,head){ var d=el("div",head?"dact src-head":"dact"), b=el
   b.addEventListener("click",function(){ stopPlay(); openSources({refs:(b._refs||refs).slice()}); }); d.appendChild(b); return d; }
 function trackRef(id,ph,field){ return 'FORMATIONS.'+id+'.track["'+ph+'"].'+field; }
 function objPhaseOf(id,ph){ var t=FORMATIONS[id].track; for(var i=ph;i>=0;i--) if(t[i]&&t[i].obj) return i; return -1; }
-function sect(title,html,isDl,layer){
-  var d=el("div","sect");
-  d.innerHTML=(layer?'<div class="sect-h"><h3>'+esc(title)+'</h3><span class="ltag '+layer+'">'+iconSVG(TOKENS.sym.layer[layer])+esc(LAYER_TAG[layer])+'</span></div>':'<h3>'+esc(title)+'</h3>')+
+function sect(title,html,isDl,layer,lv){   /* lv: the heading's level, 3 but in the full dossier's parts (4, under the part's own 3) */
+  var d=el("div","sect"), H="h"+(lv||3);
+  d.innerHTML=(layer?'<div class="sect-h"><'+H+'>'+esc(title)+'</'+H+'><span class="ltag '+layer+'">'+iconSVG(TOKENS.sym.layer[layer])+esc(LAYER_TAG[layer])+'</span></div>':'<'+H+'>'+esc(title)+'</'+H+'>')+
     (isDl?'<dl class="kvs">'+html+'</dl>':html);
   return d;
 }
@@ -13858,7 +13880,7 @@ var AUSTERLITZ_DEBUG=(function(){
           else if(tg||evs.textContent!==e.n||!evs.querySelector(".evt")) c6.push(e.id+": the caption reads '"+evs.textContent.slice(0,80)+"' (a tag without a note)"); }
         var fid=(e.forms||[]).filter(function(f){ return FORMATIONS[f]; })[0];
         if(fid){ var mine6=lv.filter(function(x){ return x.e.forms.indexOf(fid)>=0; }).slice(0,3).map(function(x){ return x.e.n+note6(x.e); }),
-            dfn=dossierFormation(fid), sec=Array.prototype.filter.call(dfn.querySelectorAll(".sect"),function(s){ var h=s.querySelector("h3"); return h&&h.textContent==="Historical event"; })[0],
+            dfn=dossierFormation(fid), sec=Array.prototype.filter.call(dfn.querySelectorAll(".sect"),function(s){ var h=s.querySelector("h3,h4"); return h&&h.textContent==="Historical event"; })[0],
             got=sec?Array.prototype.map.call(sec.querySelectorAll("button.linkb"),function(b){ return b.textContent; }):[];
           nF++; if(mine6.indexOf(want)>=0&&note6(e)) nFN++;
           if(got.join("|")!==mine6.join("|")) c6.push(e.id+": "+fid+"'s dossier links '"+got.join("; ").slice(0,90)+"', want '"+mine6.join("; ").slice(0,90)+"'"); }

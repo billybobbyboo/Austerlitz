@@ -688,7 +688,7 @@ try{
           if(f.track){ const s=stateAt(id,textPhase(id,clock));
             if(s&&s.act&&refs.indexOf('FORMATIONS.'+id+'.track["'+s.actPhase+'"].act')<0) bad.push(id+" at "+fmtClock(t)+": the act now shown without its claim");
             if(s&&s.obj&&!refs.some(r=>/\.obj$/.test(r))) bad.push(id+" at "+fmtClock(t)+": the objective shown without its claim"); }
-          ["What it was doing","Why it was there"].forEach(n=>{ if(h.indexOf("<h3>"+n+" <span")>=0) bad.push(id+": \""+n+"\" still carries a section tag"); }); }); });
+          ["What it was doing","Why it was there"].forEach(n=>{ if(/<h[34]>/.test(h)&&["h3","h4"].some(q=>h.indexOf("<"+q+">"+n+" <span")>=0||h.indexOf("<div class=\"sect-h\"><"+q+">"+n+"<")>=0)) bad.push(id+": \""+n+"\" still carries a section tag"); }); }); });
     } finally { document.createElement=mk; }
     /* decision 203 (roadmap step 4b part C): the compact card, the event and the place dossiers tag their statements as the formation
        dossier does (the act now and next, the objective, the army total; an event's why and dispute; a place's facts, whys and story), and
