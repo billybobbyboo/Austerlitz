@@ -328,7 +328,7 @@ try{
     setClock(t); updateVisibility();
     _sitKey=""; paintSituation(); sitSeen++;
     const cap=document.getElementById("tb-cap").innerHTML, host=document.getElementById("situation").innerHTML;
-    const act=actOf(curPhase), live=liveEvents(clock), top=live.length?live[0].e:null, dw=dwellEvents();
+    const act=actOf(curPhase), top=leadEvent(clock), dw=dwellEvents();   /* MA-11: the lead is PHASE_LEAD's, judged below */
     if(cap.indexOf(esc(act.n.toUpperCase()))>=0&&cap.indexOf(esc(PHASES[curPhase].title))>=0) capOk++;
     if(top){ evSeen++;
       if(dw&&dw.length?dw.every(e=>cap.indexOf(capRT(e))>=0):cap.indexOf(capRT(top))>=0) named++;
@@ -340,6 +340,40 @@ try{
       named+", the strip its reason at "+whyOk+"; of "+(sitSeen-evSeen)+" without, the strip the act's line at "+lineOk);
   console.log("event layer + situation strip over "+sitSeen+" sampled minutes: the act and phase named at each; at the "+evSeen+
     " with a live event the event named and its reason given, at the "+(sitSeen-evSeen)+" without the act's line OK");
+
+  /* the December 2026 audit's MA-11: the headline. (1) at every fifth minute of the day the event that leads, in the model, the caption and the Now
+     tab, is the one written here, from EVENTS' hours and what each phase is about, not read from PHASE_LEAD; "Saint-Hilaire and Vandamme climb the
+     slope" leads every minute from 08:45 to 08:59; (2) at every minute an event of the phase's own row leads whenever one is live, and none that has
+     yet to begin while one of the row has begun; the table a row a phase, each id an event live in its phase; (3) under each headquarters' reading
+     only an event of its own side that has begun leads, in the dwell's names too, else the caption names none and the Now tab gives the act's line */
+  { const H=[[240,"raigern"],[255,"counter-march"],[420,"telnitz"],[446,"columns-move"],[480,"sokolnitz"],[505,"decision"],[525,"soult"],[540,"pratzen-village"],[555,"face-about"],
+      [570,"telnitz-retaken"],[585,"kamensky"],[611,null],[617,"kursk"],[656,"pratzeberg"],[675,"guard-attack"],[765,"guard-broken"],[780,"wheel"],[840,"sokolnitz-falls"],
+      [866,"augezd"],[896,"ice"],[926,null],[977,"end"],[1016,null]], bad=[]; let n5=0, nOwn=0, nView=0, nNone=0;
+    const want=t=>{ let id=null; H.forEach(h=>{ if(t>=h[0]) id=h[1]; }); return id; }, idOf=e=>e?e.id:null, side={fr:"fr",al:"al"};
+    const at=t=>{ clock=t; curPhase=phaseAt(t); };   /* paintSituation reads the clock, its phase and the reading alone: no whole seek, which here takes a third of a second */
+    const shownAs=(t,e)=>{ at(t); _sitKey=""; paintSituation(); const cap=document.getElementById("tb-cap").innerHTML, host=document.getElementById("situation").innerHTML;
+      if(e?cap.indexOf(capRT(e))<0||host.indexOf(esc(e.n+noteRT(e)))<0||host.indexOf(esc(e.why))<0:/class="ev/.test(cap)||/class="ev/.test(host)||host.indexOf(esc(actOf(curPhase).line))<0)
+        bad.push(commandView+" "+fmtClock(t)+": the caption or the Now tab does not lead with "+idOf(e)); };
+    if(PHASE_LEAD.length!==PHASES.length) bad.push(PHASE_LEAD.length+" rows for "+PHASES.length+" phases");
+    PHASE_LEAD.forEach((r,i)=>r.lead.forEach(id=>{ const e=EVENTS.filter(x=>x.id===id)[0], t1=i+1<PHASES.length?PHASES[i+1].t0:T_MAX; let on=false;
+      if(e) for(let t=PHASES[i].t0;t<t1;t++) if(evWeight(e,t)>0.02) on=true; if(!on) bad.push("row "+i+": "+id+(e?" is never live in its phase":" is no event")); }));
+    for(let t=T_MIN;t<=T_MAX;t+=5){ n5++; const e=leadEvent(t,"none"); if(idOf(e)!==want(t)) bad.push(fmtClock(t)+": "+idOf(e)+" leads, not "+want(t)); shownAs(t,EVENTS.filter(x=>x.id===want(t))[0]||null); }
+    for(let t=525;t<540;t++) if(idOf(leadEvent(t,"none"))!=="soult") bad.push(fmtClock(t)+": "+idOf(leadEvent(t,"none"))+" leads the assault");
+    for(let t=T_MIN;t<=T_MAX;t++){ const row=EVENTS.filter(e=>PHASE_LEAD[phaseAt(t)].lead.indexOf(e.id)>=0&&evWeight(e,t)>0.02), e=leadEvent(t,"none");
+      if(row.length){ nOwn++; if(row.indexOf(e)<0) bad.push(fmtClock(t)+": "+idOf(e)+" leads, not one of its row ("+row.map(idOf)+")");
+        else if(evWindow(e)[0]>t&&row.some(x=>evWindow(x)[0]<=t)) bad.push(fmtClock(t)+": "+e.id+" leads before it begins"); } }
+    const v0=commandView, c0=clock, p0=curPhase;
+    try{ ["fr","al"].forEach(v=>{ commandView=v;
+      for(let t=T_MIN;t<=T_MAX;t+=5){ const e=leadEvent(t); if(e){ nView++; if(e.side!==side[v]||evWindow(e)[0]>t) bad.push(v+" "+fmtClock(t)+": leads with "+e.id); } else nNone++; shownAs(t,e); }
+      if(idOf(leadEvent(525))!==(v==="fr"?"soult":null)) bad.push(v+" at 08:45: "+idOf(leadEvent(525))); 
+      at(525); DWELL.st={E:525}; _sitKey=""; paintSituation(); const cap=document.getElementById("tb-cap").innerHTML; DWELL.st=null;
+      EVENTS.forEach(e=>{ if(e.side!==side[v]&&cap.indexOf(esc(e.n))>=0) bad.push(v+": the dwell at 08:45 names "+e.id); }); });
+    } finally { commandView=v0; }
+    at(525); DWELL.st={E:525}; _sitKey=""; paintSituation(); const cd=document.getElementById("tb-cap").innerHTML; DWELL.st=null; clock=c0; curPhase=p0; _sitKey=""; paintSituation();
+    const iS=cd.indexOf("Saint-Hilaire and Vandamme climb"), iD=cd.indexOf("Friant"); if(iS<0||iD<0||iS>iD) bad.push("the dwell at 08:45 does not name the assault first");
+    if(bad.length||!nOwn||!nView||!nNone) throw new Error("the headline: "+bad.length+" wrong: "+bad.slice(0,6).join("; "));
+    console.log("the headline: at "+n5+" clocks, every fifth minute, the lead written here in the caption and the Now tab; the assault at every minute 08:45-08:59; at "+nOwn+
+      " minutes one of the phase's own row; under a headquarters' reading its own side's at "+nView+" clocks and the phase alone at "+nNone+" OK"); }
 
   /* plan links must track the clock without leaking geometry */
   ["al","fr","both"].forEach(p=>{
@@ -465,7 +499,7 @@ try{
       camera.lookAt(orbitTarget); camera.updateMatrixWorld(true); };
     try{
       setMode("terrain");
-      S.forEach((s,k)=>{ const L=liveEvents(s); if(!L.length){ bad.push(fmtClock(s)+": no live event at its own start"); return; } const e=L[0].e;
+      S.forEach((s,k)=>{ const e=leadEvent(s); if(!e){ bad.push(fmtClock(s)+": no event leads at an event's own start"); return; }   /* MA-11: the jump centres on the lead */
         [false,true].forEach(away=>{ const how=e.id+" at "+fmtClock(s)+(away?" framed away":" framed on it");
           setClock(k?S[k-1]:T_MIN,{instant:true,force:true,camera:false}); finish(); freeCam=false; aim(e.p,away);
           if(onScreen(e.p)===away){ bad.push(how+": the set-up did not frame it "+(away?"out of":"in")+" view"); return; }

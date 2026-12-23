@@ -12342,6 +12342,34 @@ function liveEvents(t){
   out.sort(function(a,b){ return (b.w-a.w)||(evWindow(b.e)[0]-evWindow(a.e)[0]); });
   return out;
 }
+/* the December 2026 audit's MA-11 (docs/audit-2026-12/ROADMAP.md PR 2, item 2): the headline. liveEvents orders the live events by weight and, at
+   equal weight, by start, which knows nothing of what a phase is about: from 08:45 to 08:59 the caption and the Now tab led with Friant's march
+   to the Goldbach, not Soult's assault, and at noon with Napoleon's ride, not the Guard's attack. PHASE_LEAD, a presentation table (a design
+   choice, no claim about history): a row a phase (its index), the events that may lead it (EVENTS' ids) in order of precedence.
+   leadEvent: the first in the phase's row that has begun and is still live leads; where none has begun, the first that is about to (so no
+   event is announced early while the row holds one that has happened: a row takes in an event of the phase before where only it is under way);
+   where none of the row is live, the first of liveEvents, as before.
+   Under "Whose eyes?" only an event whose side that headquarters commands may lead, and only once it has begun; else none does, and the phase
+   stands alone. EVENTS and liveEvents are guarded data and unchanged: the map's labels, Follow and the dossiers read them as before */
+var PHASE_LEAD=[
+  {lead:["counter-march","raigern"]},                               /* 04:00 Dispositions in the dark */
+  {lead:["telnitz","columns-move"]},                                /* 07:00 The Allied left opens the battle */
+  {lead:["decision","sokolnitz"]},                                  /* 08:00 Sokolnitz, the castle and the pheasantry */
+  {lead:["face-about","pratzen-village","soult"]},                  /* 08:45 Soult storms the heights */
+  {lead:["kamensky","telnitz-retaken","kursk"]},                    /* 09:30 The crisis on the Pratzeberg */
+  {lead:["pratzeberg","kursk"]},                                    /* 10:30 The northern battle decided */
+  {lead:["guard-attack","guard-broken"]},                           /* 11:15 The Russian Guard at Stare Vinohrady */
+  {lead:["sokolnitz-falls","wheel","guard-broken"]},                /* 12:45 The centre turns south */
+  {lead:["end","ice","augezd"]},                                    /* 14:30 Augezd, the ponds and the ice */
+  {lead:[]}                                                         /* 17:00 The reckoning */
+];
+function leadEvent(t,view){
+  if(view===undefined) view=commandView;
+  var own=view!=="none", L=liveEvents(t).filter(function(x){ return !own||(x.e.side===view&&evWindow(x.e)[0]<=t); }), R=[];
+  PHASE_LEAD[phaseAt(t)].lead.forEach(function(id){ L.forEach(function(x){ if(x.e.id===id) R.push(x); }); });
+  var B=R.filter(function(x){ return evWindow(x.e)[0]<=t; }), x=B[0]||R[0]||L[0];
+  return x?x.e:null;
+}
 function actOf(ph){
   for(var i=0;i<ACTS.length;i++) if(ACTS[i].phases.indexOf(ph)>=0) return ACTS[i];
   return ACTS[0];
@@ -16405,13 +16433,15 @@ var FLAT_NOTE="The reconstruction plots formations, not losses. A holding that d
 function paintSituation(){
   var host=document.getElementById("situation"), cap=document.getElementById("tb-cap");
   if(!host&&!cap) return;
-  var live=liveEvents(clock), top=live.length?live[0].e:null;
+  var top=leadEvent(clock);   /* MA-11: the phase's own event (PHASE_LEAD) */
   var act=actOf(curPhase);
   var onH=overKnown(function(){ return plateauStrength("al"); }), cut=overKnown(centreSeparation);   /* WP-05 (CL-SIM-02): the reading's */
   /* D-6: from the model alone (plateauFlatFor); before 05:00 it cannot reach the hour, and it is asked only where the reading is shown. WP-05:
      not under Napoleon's headquarters' reading, whose count of the Allies is not the day's sampled holding */
   var flatFor=(curPhase<=PLATEAU_LAST&&onH>0&&clock-T_MIN>=60&&commandView!=="fr")?plateauFlatFor(onH,clock):0;
   var dw=dwellEvents();   /* Stage 4D: during a dwell the caption names the event(s) the clock stopped for */
+  /* MA-11: the lead first among them; under a headquarters' reading only its own side's */
+  if(dw) dw=dw.filter(function(e){ return commandView==="none"||e.side===commandView; }).sort(function(a,b){ return (b===top?1:0)-(a===top?1:0); });
   /* roadmap step 3 (decision 159): where the caption shows the derived readings (Watch, and Study with the dispatch hidden: the tour, D), they
      stand before the event names, so the caption's room runs out on the phase's title and the names, never on a reading */
   var derFirst=presentation!=="study"||!!hideDispatch;
@@ -16782,8 +16812,7 @@ function onScreen(mp,margin){
 function goToEventAt(t){
   /* the clock moves; the camera only follows if the moment is off screen */
   setClock(t,{camera:false});
-  var best=null,bw=0;
-  liveEvents(t).forEach(function(x){ if(x.w>bw){ bw=x.w; best=x.e; } });
+  var best=leadEvent(t);   /* MA-11: the event the caption leads with (PHASE_LEAD) */
   if(best && !onScreen(best.p)) centreOnMap(best.p,112);
 }
 function jumpEvent(dir){
@@ -22002,7 +22031,7 @@ var AUSTERLITZ_DEBUG=(function(){
           o.el.blur(); if(tt6&&!tt6.hidden) c6.push(e.id+": its tip stays shown after the focus leaves"); if(fa6&&fa6.focus) fa6.focus({preventScroll:true}); }
         setClock(evWindow(e)[0],{instant:true,force:true,camera:false}); _sitKey=""; paintSituation();
         var lv=liveEvents(clock), dw=dwellEvents();
-        if(!(dw&&dw.length)&&lv.length&&lv[0].e===e){ nC++;
+        if(!(dw&&dw.length)&&leadEvent(clock)===e){ nC++;   /* MA-11: where it leads (PHASE_LEAD) */
           var evs=capEl.querySelector(".ev"), tg=evs?evs.querySelector("small.evn"):null, tw=tag6(e), cr=capEl.getBoundingClientRect();
           if(!evs) c6.push(e.id+": the caption names no event");
           else if(tw){ nCT++;
