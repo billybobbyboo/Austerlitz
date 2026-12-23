@@ -9,7 +9,7 @@ interval changes, nor the interface, a limit or a baseline measure.
 - **The owner's decisions** (22 December 2026, each as recommended): **D1**, the nine replacement passages; **D2**, evidence before the visible fixes;
   **D3**, a position says plainly when no source is named for it (PR 3); **D4**, the paper map's framing, decisions 25 and 238, reopened (PR 4). D5 to D7
   are open. Asked while this was built, and accepted as recommended the same day: texts 10 to 13 below, outside the nine passages, and the guard's named fills.
-- **Read first**: the four readings the words rest on, again on their page images: `docs/step4-evidence/readings.md` C1.5 (Stutterheim 1806, pp.
+- **Read first**: the readings the changed words rest on, again on their page images (with, for texts 2, 12 and 13, `docs/wp15-evidence/readings.md` S8.11, S8.6 and S8.2): `docs/step4-evidence/readings.md` C1.5 (Stutterheim 1806, pp.
   60-61), C1.24 (Buxhowden's report, Kutuzov documents 1951, pp. 241-242), C1.27 (Przybyszewski's, the same, pp. 269-270), S7.29
   (Mikhailovsky-Danilevsky 1844, p. 202). Each says what the register says.
 
@@ -72,7 +72,7 @@ interval changes, nor the interface, a limit or a baseline measure.
 - **Verified here on this build**: `npm test` (nine suites and the height guard; 4 min 29 s), `check:baseline`, `check:data` (143 of 143 against the new reference; against
   the old one, the nine declarations above), `check:chronology` (0 errors, the 4 named conflicts), `guard-mutate.js` (14 of 14 as they must be). The tour's and the
   opening's bar with the longer texts at twelve sizes, phones among them, against the previous build: nothing cut that was not already scrolled; at 402 x 714 the bar one
-  line taller (183 to 205 px), at 400 x 225, where it scrolled already, one line more to scroll (45 to 67 px).
+  line taller (183 to 205 px), at 400 x 225, where it scrolled already, one line more to scroll (45 to 67 px). The act names' tips whole and on screen at three.
 - **Browser checks**: running when this was committed; their results are in the pull request and below it when they end.
 
 ## 2026-12 · Independent audit and the next two weeks' roadmap
