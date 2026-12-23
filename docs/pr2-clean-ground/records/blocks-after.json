@@ -1,0 +1,1429 @@
+{
+ "build": {
+  "file": "austerlitz-command-map.html",
+  "bytes": 3171941,
+  "md5": "924b8a6512426d8645ea4dfbed101ce1",
+  "sha256": "e6e111809213d5abb21a422cea1b8144395b996c6d835ec4e61379fd0fcc07e1"
+ },
+ "live": {
+  "nowtab": {
+   "docked": true,
+   "rows": [
+    {
+     "p": 0,
+     "at": "04:00",
+     "title": "Dispositions in the dark",
+     "want": "Dispositions in the dark",
+     "px": 38,
+     "h": 23.9375,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 0,
+     "at": "05:30",
+     "title": "Dispositions in the dark",
+     "want": "Dispositions in the dark",
+     "px": 38,
+     "h": 23.9375,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 0,
+     "at": "06:59",
+     "title": "Dispositions in the dark",
+     "want": "Dispositions in the dark",
+     "px": 38,
+     "h": 23.9375,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 1,
+     "at": "07:00",
+     "title": "The Allied left opens the battle",
+     "want": "The Allied left opens the battle",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 1,
+     "at": "07:30",
+     "title": "The Allied left opens the battle",
+     "want": "The Allied left opens the battle",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 1,
+     "at": "07:59",
+     "title": "The Allied left opens the battle",
+     "want": "The Allied left opens the battle",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 2,
+     "at": "08:00",
+     "title": "Sokolnitz, the castle and the pheasantry",
+     "want": "Sokolnitz, the castle and the pheasantry",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 2,
+     "at": "08:23",
+     "title": "Sokolnitz, the castle and the pheasantry",
+     "want": "Sokolnitz, the castle and the pheasantry",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 2,
+     "at": "08:44",
+     "title": "Sokolnitz, the castle and the pheasantry",
+     "want": "Sokolnitz, the castle and the pheasantry",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 3,
+     "at": "08:45",
+     "title": "Soult storms the heights",
+     "want": "Soult storms the heights",
+     "px": 38,
+     "h": 23.9375,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 3,
+     "at": "09:08",
+     "title": "Soult storms the heights",
+     "want": "Soult storms the heights",
+     "px": 38,
+     "h": 23.9375,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 3,
+     "at": "09:29",
+     "title": "Soult storms the heights",
+     "want": "Soult storms the heights",
+     "px": 38,
+     "h": 23.9375,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 4,
+     "at": "09:30",
+     "title": "The crisis on the Pratzeberg",
+     "want": "The crisis on the Pratzeberg",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 4,
+     "at": "10:00",
+     "title": "The crisis on the Pratzeberg",
+     "want": "The crisis on the Pratzeberg",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 4,
+     "at": "10:29",
+     "title": "The crisis on the Pratzeberg",
+     "want": "The crisis on the Pratzeberg",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 5,
+     "at": "10:30",
+     "title": "The northern battle decided",
+     "want": "The northern battle decided",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 5,
+     "at": "10:53",
+     "title": "The northern battle decided",
+     "want": "The northern battle decided",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 5,
+     "at": "11:14",
+     "title": "The northern battle decided",
+     "want": "The northern battle decided",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 6,
+     "at": "11:15",
+     "title": "The Russian Guard at Stare Vinohrady",
+     "want": "The Russian Guard at Stare Vinohrady",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 6,
+     "at": "12:00",
+     "title": "The Russian Guard at Stare Vinohrady",
+     "want": "The Russian Guard at Stare Vinohrady",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 6,
+     "at": "12:44",
+     "title": "The Russian Guard at Stare Vinohrady",
+     "want": "The Russian Guard at Stare Vinohrady",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 7,
+     "at": "12:45",
+     "title": "The centre turns south",
+     "want": "The centre turns south",
+     "px": 38,
+     "h": 23.9375,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 7,
+     "at": "13:38",
+     "title": "The centre turns south",
+     "want": "The centre turns south",
+     "px": 38,
+     "h": 23.9375,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 7,
+     "at": "14:29",
+     "title": "The centre turns south",
+     "want": "The centre turns south",
+     "px": 38,
+     "h": 23.9375,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 8,
+     "at": "14:30",
+     "title": "Augezd, the ponds and the ice",
+     "want": "Augezd, the ponds and the ice",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 8,
+     "at": "15:45",
+     "title": "Augezd, the ponds and the ice",
+     "want": "Augezd, the ponds and the ice",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 8,
+     "at": "16:59",
+     "title": "Augezd, the ponds and the ice",
+     "want": "Augezd, the ponds and the ice",
+     "px": 38,
+     "h": 47.875,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 9,
+     "at": "17:00",
+     "title": "The reckoning",
+     "want": "The reckoning",
+     "px": 38,
+     "h": 23.9375,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 9,
+     "at": "17:30",
+     "title": "The reckoning",
+     "want": "The reckoning",
+     "px": 38,
+     "h": 23.9375,
+     "inside": true,
+     "after": true
+    },
+    {
+     "p": 9,
+     "at": "17:59",
+     "title": "The reckoning",
+     "want": "The reckoning",
+     "px": 38,
+     "h": 23.9375,
+     "inside": true,
+     "after": true
+    }
+   ]
+  },
+  "opencard": [
+   {
+    "k": 0,
+    "vp": "1600x900",
+    "docked": true,
+    "bar": [
+     0,
+     136.8,
+     299,
+     412.9
+    ],
+    "rail": [
+     0,
+     0,
+     300,
+     809
+    ],
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {}
+   },
+   {
+    "k": 1,
+    "vp": "1600x900",
+    "docked": true,
+    "bar": [
+     0,
+     136.8,
+     299,
+     345.7
+    ],
+    "rail": [
+     0,
+     0,
+     300,
+     809
+    ],
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {
+     "sthilaire": {
+      "n": 344,
+      "under": 0
+     },
+     "vandamme": {
+      "n": 344,
+      "under": 0
+     },
+     "milo": {
+      "n": 330,
+      "under": 0
+     },
+     "kollo": {
+      "n": 356,
+      "under": 0
+     }
+    }
+   },
+   {
+    "k": 2,
+    "vp": "1600x900",
+    "docked": true,
+    "bar": [
+     0,
+     136.8,
+     299,
+     390.5
+    ],
+    "rail": [
+     0,
+     0,
+     300,
+     809
+    ],
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {
+     "buxhowden": {
+      "n": 0,
+      "under": 0
+     },
+     "dok": {
+      "n": 0,
+      "under": 0
+     },
+     "lang": {
+      "n": 0,
+      "under": 0
+     },
+     "prz": {
+      "n": 0,
+      "under": 0
+     },
+     "sthilaire": {
+      "n": 312,
+      "under": 0
+     }
+    }
+   },
+   {
+    "k": 3,
+    "vp": "1600x900",
+    "docked": true,
+    "bar": [
+     0,
+     136.8,
+     299,
+     368.1
+    ],
+    "rail": [
+     0,
+     0,
+     300,
+     809
+    ],
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {
+     "sthilaire": {
+      "n": 344,
+      "under": 0
+     },
+     "vandamme": {
+      "n": 344,
+      "under": 0
+     },
+     "heightguns": {
+      "n": 108,
+      "under": 0
+     },
+     "dok": {
+      "n": 378,
+      "under": 0
+     },
+     "lang": {
+      "n": 216,
+      "under": 0
+     }
+    }
+   },
+   {
+    "k": 0,
+    "vp": "1366x768",
+    "docked": true,
+    "bar": [
+     0,
+     136.8,
+     299,
+     412.9
+    ],
+    "rail": [
+     0,
+     0,
+     300,
+     677
+    ],
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {}
+   },
+   {
+    "k": 1,
+    "vp": "1366x768",
+    "docked": true,
+    "bar": [
+     0,
+     136.8,
+     299,
+     345.7
+    ],
+    "rail": [
+     0,
+     0,
+     300,
+     677
+    ],
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {
+     "sthilaire": {
+      "n": 344,
+      "under": 0
+     },
+     "vandamme": {
+      "n": 344,
+      "under": 0
+     },
+     "milo": {
+      "n": 330,
+      "under": 0
+     },
+     "kollo": {
+      "n": 356,
+      "under": 0
+     }
+    }
+   },
+   {
+    "k": 2,
+    "vp": "1366x768",
+    "docked": true,
+    "bar": [
+     0,
+     136.8,
+     299,
+     390.5
+    ],
+    "rail": [
+     0,
+     0,
+     300,
+     677
+    ],
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {
+     "buxhowden": {
+      "n": 0,
+      "under": 0
+     },
+     "dok": {
+      "n": 0,
+      "under": 0
+     },
+     "lang": {
+      "n": 0,
+      "under": 0
+     },
+     "prz": {
+      "n": 0,
+      "under": 0
+     },
+     "sthilaire": {
+      "n": 312,
+      "under": 0
+     }
+    }
+   },
+   {
+    "k": 3,
+    "vp": "1366x768",
+    "docked": true,
+    "bar": [
+     0,
+     136.8,
+     299,
+     368.1
+    ],
+    "rail": [
+     0,
+     0,
+     300,
+     677
+    ],
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {
+     "sthilaire": {
+      "n": 344,
+      "under": 0
+     },
+     "vandamme": {
+      "n": 344,
+      "under": 0
+     },
+     "heightguns": {
+      "n": 108,
+      "under": 0
+     },
+     "dok": {
+      "n": 378,
+      "under": 0
+     },
+     "lang": {
+      "n": 216,
+      "under": 0
+     }
+    }
+   },
+   {
+    "k": 0,
+    "vp": "1280x720",
+    "docked": true,
+    "bar": [
+     0,
+     136.8,
+     299,
+     412.9
+    ],
+    "rail": [
+     0,
+     0,
+     300,
+     629
+    ],
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {}
+   },
+   {
+    "k": 1,
+    "vp": "1280x720",
+    "docked": true,
+    "bar": [
+     0,
+     136.8,
+     299,
+     345.7
+    ],
+    "rail": [
+     0,
+     0,
+     300,
+     629
+    ],
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {
+     "sthilaire": {
+      "n": 344,
+      "under": 0
+     },
+     "vandamme": {
+      "n": 344,
+      "under": 0
+     },
+     "milo": {
+      "n": 330,
+      "under": 0
+     },
+     "kollo": {
+      "n": 356,
+      "under": 0
+     }
+    }
+   },
+   {
+    "k": 2,
+    "vp": "1280x720",
+    "docked": true,
+    "bar": [
+     0,
+     136.8,
+     299,
+     390.5
+    ],
+    "rail": [
+     0,
+     0,
+     300,
+     629
+    ],
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {
+     "buxhowden": {
+      "n": 0,
+      "under": 0
+     },
+     "dok": {
+      "n": 0,
+      "under": 0
+     },
+     "lang": {
+      "n": 0,
+      "under": 0
+     },
+     "prz": {
+      "n": 0,
+      "under": 0
+     },
+     "sthilaire": {
+      "n": 312,
+      "under": 0
+     }
+    }
+   },
+   {
+    "k": 3,
+    "vp": "1280x720",
+    "docked": true,
+    "bar": [
+     0,
+     136.8,
+     299,
+     368.1
+    ],
+    "rail": [
+     0,
+     0,
+     300,
+     629
+    ],
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {
+     "sthilaire": {
+      "n": 344,
+      "under": 0
+     },
+     "vandamme": {
+      "n": 344,
+      "under": 0
+     },
+     "heightguns": {
+      "n": 108,
+      "under": 0
+     },
+     "dok": {
+      "n": 378,
+      "under": 0
+     },
+     "lang": {
+      "n": 216,
+      "under": 0
+     }
+    }
+   },
+   {
+    "k": 0,
+    "vp": "1024x768",
+    "docked": false,
+    "bar": [
+     232,
+     474.4,
+     792,
+     661
+    ],
+    "rail": null,
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {}
+   },
+   {
+    "k": 1,
+    "vp": "1024x768",
+    "docked": false,
+    "bar": [
+     232,
+     496.8,
+     792,
+     661
+    ],
+    "rail": null,
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {
+     "sthilaire": {
+      "n": 344,
+      "under": 141
+     },
+     "vandamme": {
+      "n": 248,
+      "under": 0
+     },
+     "milo": {
+      "n": 330,
+      "under": 0
+     },
+     "kollo": {
+      "n": 356,
+      "under": 0
+     }
+    }
+   },
+   {
+    "k": 2,
+    "vp": "1024x768",
+    "docked": false,
+    "bar": [
+     232,
+     496.8,
+     792,
+     661
+    ],
+    "rail": null,
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {
+     "buxhowden": {
+      "n": 0,
+      "under": 0
+     },
+     "dok": {
+      "n": 0,
+      "under": 0
+     },
+     "lang": {
+      "n": 0,
+      "under": 0
+     },
+     "prz": {
+      "n": 0,
+      "under": 0
+     },
+     "sthilaire": {
+      "n": 312,
+      "under": 295
+     }
+    }
+   },
+   {
+    "k": 3,
+    "vp": "1024x768",
+    "docked": false,
+    "bar": [
+     232,
+     496.8,
+     792,
+     661
+    ],
+    "rail": null,
+    "overflow": 0,
+    "words": true,
+    "wordsIn": true,
+    "buttons": 3,
+    "focus": "tour-next",
+    "F": {
+     "sthilaire": {
+      "n": 344,
+      "under": 317
+     },
+     "vandamme": {
+      "n": 344,
+      "under": 56
+     },
+     "heightguns": {
+      "n": 108,
+      "under": 0
+     },
+     "dok": {
+      "n": 378,
+      "under": 163
+     },
+     "lang": {
+      "n": 216,
+      "under": 12
+     }
+    }
+   }
+  ],
+  "tabtour": {
+   "page": {
+    "body": {
+     "tabindex": null,
+     "editable": false,
+     "scroll": false
+    },
+    "html": {
+     "tabindex": null,
+     "editable": false,
+     "scroll": false
+    }
+   },
+   "stops": [
+    {
+     "n": "next",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "nextEv",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "follow",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "eyesbtn",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "helpbtn",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "½×",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "1×",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "2×",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "4×",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "The Deception, 04:00 to 07:00: Napoleon has given up the plateau and left his right thin. The Allies form to attack it.",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "04:00 - 07:00, Deployment: Dispositions in the dark (The Deception)",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "timerail",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "04:00 to 04:45, Friant's division at Raigern since the night (an interval, not a timestamp)",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "maplayer",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Event, 04:00 to 04:45: Friant's division at Raigern since the night (interval), an interval, not a timestamp",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Imperial Headquarters, French, army, observing, position grade B",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Allied Headquarters, Allied, Russian, army, observing, position grade B",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Left Wing Command, Allied, Russian, corps, about 40,000, forming up, position grade C",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Advance Guard of the Right, Allied, Russian, corps, about 13,700, holding, position grade B",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Fifth Column (cavalry), Allied, Russian, corps, about 5,400, forming up, position grade B",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Pratzen Heights",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Stare Vinohrady",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Pratzeberg",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: The Santon, a chapel's site marked on it, approximate, not drawn as a building: the Santon's chapel (destroyed by the French during the battle, at an hour no source read gives)",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Zuran mound",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Goldbach stream",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Litava river",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Telnitz",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Sokolnitz",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Augezd",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Satschan mere",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Austerlitz",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "BODY",
+     "page": true,
+     "has": false,
+     "shown": true
+    },
+    {
+     "n": "Study",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Watch",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Clean",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "tab-now",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "The phase text is hidden. Or p",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "srcbtn",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "openingbtn",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "tourbtn",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "layersbtn",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Field",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Zuran",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Pratzen",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Allied",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Overview",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "lg-toggle",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "prevEv",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "prev",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "play",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "next",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "nextEv",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "follow",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "eyesbtn",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "helpbtn",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "½×",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "1×",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "2×",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "4×",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "The Deception, 04:00 to 07:00: Napoleon has given up the plateau and left his right thin. The Allies form to attack it.",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "04:00 - 07:00, Deployment: Dispositions in the dark (The Deception)",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "timerail",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "04:00 to 04:45, Friant's division at Raigern since the night (an interval, not a timestamp)",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "maplayer",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Event, 04:00 to 04:45: Friant's division at Raigern since the night (interval), an interval, not a timestamp",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Imperial Headquarters, French, army, observing, position grade B",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Allied Headquarters, Allied, Russian, army, observing, position grade B",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Left Wing Command, Allied, Russian, corps, about 40,000, forming up, position grade C",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Advance Guard of the Right, Allied, Russian, corps, about 13,700, holding, position grade B",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Fifth Column (cavalry), Allied, Russian, corps, about 5,400, forming up, position grade B",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Pratzen Heights",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Stare Vinohrady",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Pratzeberg",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: The Santon, a chapel's site marked on it, approximate, not drawn as a building: the Santon's chapel (destroyed by the French during the battle, at an hour no source read gives)",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Zuran mound",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Goldbach stream",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Litava river",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Telnitz",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Sokolnitz",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Augezd",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Satschan mere",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "Place: Austerlitz",
+     "page": false,
+     "has": true,
+     "shown": true
+    },
+    {
+     "n": "BODY",
+     "page": true,
+     "has": false,
+     "shown": true
+    }
+   ],
+   "left": 2
+  }
+ },
+ "failures": [],
+ "errors": [
+  "warning: [.WebGL-0x2240205c000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x2240205c000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x2240205c000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x22400375e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ]
+}

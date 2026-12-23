@@ -1,5 +1,43 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · Clean ground, right headline
+
+**Status: on `claude/affectionate-hopper-6p5bpw`, a draft PR into `main`, for review, not merged.** PR 2 of `docs/audit-2026-12/ROADMAP.md`. It was made from PR 1's branch
+(`claude/intelligent-cannon-l1v94t` at `ad75aaa`, #118) and contains it: merge that one first. **Presentation only**: every guarded declaration is identical, `check:data`'s
+reference stays `archive/evidence1-e527b29e.html`. No historical wording, position, time, movement, label tier outside the opening, limit or baseline measure changes. The evidence, the
+matched captures and the device protocol are in `docs/pr2-clean-ground/README.md`. One commit a part, so that any can be reverted alone.
+
+- **Clean ground** (MA-10). With visual effects on, the scene was drawn into a target with 16 bits of depth, so that surfaces that nearly touch were sorted by chance: toothed ponds, striped
+  roads, an inner rectangle at the Overview. It now has 24 (`makeRT`'s `d24`: a stencil beside the depth, which three r128 allocates as one 24 + 8 bit buffer), also at the low tier, after a
+  resize and after a lost and restored context. The ground's own depth target (`GDEPTH.rt`) keeps 16: with 24, in six views, no pixel of the frame changes.
+- **The landscape's roads darkened.** Drawn whole they were the brightest lines on the field (the highway's luma 179 at the Overview, the field's 48): each road colour is 0.7 of what it was
+  there (127). The paper map keeps its own, pixel for pixel.
+- **The headline** (MA-11). `PHASE_LEAD`, a presentation table, a row a phase: the events that may lead the caption and the Now tab, in order (`leadEvent`, read by `paintSituation` and
+  `goToEventAt`). "Saint-Hilaire and Vandamme climb the slope" leads from 08:45 to 08:59, where Friant's march did; an event of the phase's own row leads whenever one is live. The lead
+  differs from the old rule's at 195 of the day's 841 minutes. Under "Whose eyes?" only an event of the side that headquarters commands leads, once it has begun; else the phase stands
+  alone. `EVENTS` and `liveEvents` are untouched.
+- **The rail** (MA-14): every press and drag gives a whole minute.
+- **The plateau figure** (MA-03): to the nearest 500 wherever it is shown, and from 08:45 "standing there at starting strength; losses are not counted" beside it as text.
+- **The Now tab** (MA-23): the time, the title and the text first, the live readings after them. At 1280 x 720 the title stands 38 px below the tab bar at every phase; it was 117 to 648.
+- **The opening's words** (MA-18): from 1080 px, in Study with the rail shown, in the rail with their Back, Next and Skip. At 1366 x 768 the card covered all 344 figures of
+  Saint-Hilaire's division in the step about it; now none in any step. The rail's hint that pointed to the card, with its button, is not shown beside the words. Below 1080 px as before.
+- **The Tab key** (MA-23): the body is no stop of the page's. It is `document.activeElement` only while the focus is in the browser's own controls, as on a blank page, and trapping
+  the focus inside would lock a keyboard user in (WCAG 2.1.2). Nothing is removed; a test holds it.
+- **The opening's cast** (MA-21), the last product commit and droppable: at its four steps the Landscape names only the formations in the action, both sides, and the live events. Who fights
+  is read from the data; for 04:00, before the fighting, the list is a design choice.
+- **The device route**, version 5: `perf-run.html?order=reverse` (`perf-local.js --reverse`) runs the ordinary route's views last to first; the report says so and `route-check.js` holds it.
+- **Tests**: the self-test 363 checks (360: the scene target's depth bits, the rail's whole minutes, the opening's cast); three live blocks, `nowtab`, `opencard` and `tabtour`, in
+  `check:selftest` and `check:visual`, alone on any build by `tools/post-audit/blocks.js`; in `runtime-test.js` the lead at every fifth minute and the plateau figure. Each was shown to
+  fail with the thing it guards broken. Three existing checks that compared the shown plateau figure with the model's exact sum now round that sum to the nearest 500 themselves; none is loosened
+  otherwise.
+- **Build**: `austerlitz-command-map.html` 3,171,941 bytes, md5 `924b8a6512426d8645ea4dfbed101ce1` (was 3,152,209, `e527b29e...`); `check:baseline`'s recorded hash moved to it.
+- **What stays uncertain**: the ground fault and its cure were seen with software drawing only; on real graphics hardware neither is confirmed, nor the 24 bits' cost a frame. The stop rule (1 ms) waits
+  for the owner's runs (`docs/pr2-clean-ground/device/PROTOCOL.md`). In the opening's third step Buxhowden's columns, which its words name, stand outside that step's own view (the tour's data, not
+  changed). `kamensky`'s early turn (MA-07) is left alone.
+- **Verified here on this build** (Chromium 159, software drawing): `npm test` (nine suites and the height guard; 6 min 14 s), `check:data` (143 of 143), `check:chronology` (0 errors, the 4 named
+  conflicts), `check:baseline`; the three live blocks alone, passing here and failing 83 times on PR 1's build. `check:contrast`, `check:selftest` and `check:visual` were running when this was
+  committed; their results are in the pull request.
+
 ## 2026-12 · Evidence first: the opening's "about noon", the III Column's "about nine", and the data guard
 
 **Status: on `claude/intelligent-cannon-l1v94t` (from `main` at `8d50d98`, #117's merge), a draft PR into `main`, for review, not merged.** PR 1 of
