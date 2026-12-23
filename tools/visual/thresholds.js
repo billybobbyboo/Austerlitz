@@ -1031,10 +1031,16 @@ function checkLive(live,opts){
   if(req("ux2","the Landscape's label tiers and Watch's set while the clock plays (UI/UX roadmap step 2)")) checkUx2(live.ux2,so).forEach(x=>f.push(x));
   /* UI/UX roadmap step 3 (UA-02): the live block "ux3" (tools/visual/ux3.js), who moves the camera, judged by checkUx3 (below) */
   if(req("ux3","who moves the camera: Play's stops, the seeks and the deliberate moves by real input (UI/UX roadmap step 3)")) checkUx3(live.ux3,so).forEach(x=>f.push(x));
+  /* the December 2026 audit's MA-23: the live block "tabtour" (tools/visual/tabtour.js) */
+  if(req("tabtour","the Tab key twice round: the page's body never focused while the document is, every stop shown (MA-23)")) require("./tabtour.js").judge(live.tabtour).forEach(x=>f.push(x));
   /* UI/UX roadmap step 4 (UA-03, UA-04): the live block "ux4" (tools/visual/ux4.js), the first frame, judged by checkUx4 (below) */
   if(req("ux4","the first frame: the welcome, its focus and ways out, the key's grades on screen in every layout (UI/UX roadmap step 4)")) checkUx4(live.ux4,so).forEach(x=>f.push(x));
+  /* the December 2026 audit's MA-18: the live block "opencard" (tools/visual/opencard.js) */
+  if(req("opencard","no opening step's card over a formation the step names, at three docked sizes; below 1080 px where it was (MA-18)")) require("./opencard.js").judge(live.opencard).forEach(x=>f.push(x));
   /* UI/UX roadmap step 5 (UA-08): the live block "ux5" (tools/visual/ux5.js), the paper plate, judged by checkUx5 (below) */
   if(req("ux5","the paper plate as entered by real clicks: the neatline, the counters inside it, the twelve villages, the cartouche; down and back; the phone (UI/UX roadmap step 5)")) checkUx5(live.ux5,so).forEach(x=>f.push(x));
+  /* the December 2026 audit's MA-23: the live block "nowtab" (tools/visual/nowtab.js) */
+  if(req("nowtab","the Now tab begins with the phase: the title within 150 px of the tab bar at 1280 x 720 at every phase (MA-23)")) require("./nowtab.js").judge(live.nowtab).forEach(x=>f.push(x));
   if(req("tips","the timeline's tips by real keys, mouse and touch (Stage 8, implementation PR 8A, decision 251)")){ const T=live.tips, b=[];
     const is=(o,k)=>!!(o&&o.tip&&o.tip===o[k]), none=o=>!!(o&&o.tip===null);
     if(!is(T.focus,"focusTip")) b.push("Tab to a marker showed no tip");
@@ -1183,6 +1189,9 @@ function checkUx1(L,so){
   else { if(Math.abs(LC.afterMoves-LC.atLoss)>0.01) f.push("UA-06 a lost capture: the clock moved on "+LC.atLoss+" to "+LC.afterMoves); if(LC.sel) f.push("UA-06 a lost capture opened "+LC.sel); }
   if(!D.after||D.after.length<6) f.push("UA-06: "+((D.after||[]).length)+" of the 6 marker clicks after a drag run");
   (D.after||[]).forEach(a=>{ if(a.error||a.sel!==W(a.want)||Math.abs(a.clock-a.t)>0.01) f.push("UA-06 a marker click "+a.label+": "+(a.error||("selection "+a.sel+" at "+a.clock+", "+W(a.want)+" at "+a.t+" expected"))); });
+  /* the December 2026 audit's MA-14: whole minutes from the rail, by real presses and a real drag */
+  const WM=D.whole||[]; if(WM.filter(w=>w.how==="press").length<16||WM.filter(w=>w.how==="move").length<30) f.push("MA-14: "+WM.length+" readings of the rail (at least 16 presses and 30 moves)");
+  WM.forEach(w=>{ if(w.clock!==Math.floor(w.clock)||w.now!==String(w.clock)||w.ph!==w.want) f.push("MA-14 a "+w.how+" on the rail at x "+w.x+": the clock "+w.clock+", the slider "+w.now+", phase "+w.ph+" ("+w.want+" expected)"); });
   const C=L.cancel; if(!C||C.error) f.push("UA-06: the cancelled touch drag "+(C?C.error:"not run"));
   else { if(C.afterCancel.sel) f.push("UA-06 a cancelled touch drag opened "+C.afterCancel.sel); if(C.laterTouch.sel) f.push("UA-06 a touch after a cancelled drag opened "+C.laterTouch.sel);
     if(!C.tapAfter||C.tapAfter.sel!==W(C.tapAfter.want)) f.push("UA-06 a marker tap after a cancelled drag: "+JSON.stringify(C.tapAfter)); }

@@ -809,7 +809,10 @@ var COVER_COL={
    LIGHT, LIGHT_RIG and SPRITE_COL */
 var LAND_COL={
   skyInit:[[0,0x18242E],[0.55,0x47575F],[0.83,0x959E9C],[1,0xC6B9A0]],
-  road:{highway:0x9C9078, post:0x857A63, track:0x736A58, edge:0x554C3E},
+  /* the December 2026 audit's MA-10: until its 24-bit depth buffer the ground cut through the roads and hid about half of each; drawn whole, the
+     highway was the brightest line on the landscape (luma 179 at the Overview against the field's 48 and the arrows' about 140). On the landscape
+     each colour is now 0.7 of what it was (sRGB; the highway's luma 127); the paper map keeps its own (roadPresentation). Design values */
+  road:{highway:0x6D6554, post:0x5D5545, track:0x514A3E, edge:0x3C352B, paper:{highway:0x9C9078, post:0x857A63, track:0x736A58, edge:0x554C3E}},
   wallTex:{plaster:0xD9D2C2, plinth:0x8E8474, window:0x2E2A26, frame:0xB9B2A2, door:0x5A4C3E, doorway:0x3A3028,
     /* the canvas's translucent strokes (roadmap step 1, docs/FINAL_AUDIT.md T-6: until step 1 literals in wallTexture, text unchanged):
        the plaster's mottle (its rgb; the alpha varies per mark), the band above the plinth, the eave's shadow (top, bottom) */
@@ -1567,11 +1570,19 @@ function waterPresentation(staff){
   var S=staff?WATER_MATS.paper:WATER_MATS.land;
   waterMeshes.forEach(function(m){ var k=waterKind(m); if(S[k]) m.material=S[k]; });
 }
+/* the roads' materials given the landscape's colours or the paper map's (MA-10): one mesh serves both; app.js setMode calls it */
+var ROAD_MATS=null;
+function roadPresentation(staff){
+  if(!ROAD_MATS) return;
+  var C=staff?LAND_COL.road.paper:LAND_COL.road;
+  for(var k in ROAD_MATS) ROAD_MATS[k].color.setHex(C[k]).convertSRGBToLinear();
+}
 function buildRoads(scene){
   var hi=matte({color:LAND_COL.road.highway,roughness:0.94,side:THREE.DoubleSide});   /* Stage 8, 8A: both faces, as the streams' (buildWater) */
   var po=matte({color:LAND_COL.road.post,roughness:0.94,side:THREE.DoubleSide});
   var tr=matte({color:LAND_COL.road.track,roughness:0.95,side:THREE.DoubleSide});
   var edge=matte({color:LAND_COL.road.edge,roughness:0.97,side:THREE.DoubleSide});
+  ROAD_MATS={highway:hi, post:po, track:tr, edge:edge};
   ROADS.forEach(function(r){
     var mat = r.cls==="highway"?hi : r.cls==="post"?po : tr;
     var pts=M2W(r.p);

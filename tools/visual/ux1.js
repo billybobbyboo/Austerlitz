@@ -153,6 +153,13 @@ async function dragCases(page,log){
     const c2=(await readSel(page)).clock; await page.mouse.up(); await sleep(200); const s=await readSel(page);
     out.lost={atLoss:+c1.toFixed(2),afterMoves:+c2.toFixed(2),sel:s.sel};
     await clickMarker("after a lost capture"); }
+  /* the December 2026 audit's MA-14: real presses at 24 places along the rail and one real drag in moves of 1 px, each read: the clock, the slider's
+     value, the phase */
+  { await reset(page,240); const g=await page.evaluate(railGeo), y=(g.rail[1]+g.rail[3])/2, rd=()=>page.evaluate(()=>({clock,now:document.getElementById("timerail").getAttribute("aria-valuenow"),ph:curPhase,want:phaseAt(clock)}));
+    out.whole=[]; const P=await page.evaluate(()=>PHASES.map(p=>p.t0)), X=P.slice(1).map(t=>Math.round(xOf(g,t))); for(let i=1;i<=15;i++) X.push(Math.round(g.rail[0]+(g.rail[2]-g.rail[0])*i/16)+0.5);
+    const free=x=>page.evaluate(([x,y0,y1])=>{ const r=document.getElementById("timerail"); for(let y=y1-2;y>y0;y-=2){ const h=document.elementFromPoint(x,y); if(h&&(h===r||r.contains(h))) return y; } return null; },[x,g.rail[1],g.rail[3]]);
+    for(const x of X){ const yy=await free(x); if(yy===null) continue; await page.mouse.move(x,yy); await page.mouse.down(); await page.mouse.up(); out.whole.push(Object.assign({how:"press",x},await rd())); }
+    const x0=Math.round(xOf(g,518)), y0=await free(x0); if(y0!==null){ await page.mouse.move(x0,y0); await page.mouse.down(); for(let i=1;i<=30;i++){ await page.mouse.move(x0+i,y0); out.whole.push(Object.assign({how:"move",x:x0+i},await rd())); } await page.mouse.up(); } }
   log&&log("  marker drags: "+out.steps.map(s=>s.step+" px "+s.clock+" (want "+s.want+")"+(s.sel?" OPENED "+s.sel:"")).join("; "));
   return out;
 }

@@ -378,6 +378,11 @@ body.rail-hidden .dispatch{left:16px;width:min(440px,calc(100vw - 60px))}
 
 .tb-cap .sep{padding:0 7px}
 .tb-cap .der small{font-size:var(--t-micro);letter-spacing:.07em;margin-right:4px;border:1px solid rgba(var(--line-rgb),.45);padding:0 4px;border-radius:2px}
+/* the December 2026 audit's MA-03: what the plateau's figure leaves out, under it wherever it stands, its two halves a line each, narrower than the reading (it asks
+   for no width), within the control row's height, so that neither the event beside it nor the timeline's height gives anything for it */
+.tb-cap .der .loss{display:block;width:0;min-width:100%;white-space:nowrap;padding-bottom:1px;font-style:normal;font-size:var(--t-micro);line-height:1}
+.tb-cap .der .loss span{display:block}
+.tb-cap:has(.loss){margin-top:-3px;margin-bottom:-4px}   /* its three lines are 37 px; the row's own height kept */
 /* the event's tag: its own box, which never shrinks; 7 px for the space its trailing space gave before the name had a box (roadmap step 3) */
 .tb-cap .ev small.evn{flex:none;font-size:var(--t-micro);letter-spacing:.07em;margin-right:7px;border:1px solid rgba(var(--line-rgb),.45);padding:0 4px;border-radius:2px}
 body.pm-study:not(.no-dispatch) .tb-cap .der,body.pm-study:not(.no-dispatch) .tb-cap .der-sep{display:none}
@@ -497,8 +502,9 @@ body.pm-map #restore{display:block}
 .tb-sit .der{color:var(--text-muted);font-variant-numeric:tabular-nums}
 .tb-sit .sep{color:var(--text-muted);padding:0 9px}
 .tb-sit .cut{color:var(--text-hi);font-weight:500}
-/* Stage 3C: the situation's readings at the top of the Now tab (inside the dispatch) */
-.dispatch .tb-sit{display:block;padding:0 0 9px;margin:0 0 11px;border-bottom:1px solid var(--line)}
+/* Stage 3C: the situation's readings in the Now tab (inside the dispatch); after the phase's time, title and text since the December 2026 audit (MA-23) */
+.dispatch .tb-sit{display:block;padding:9px 0 0;margin:0 0 11px;border-top:1px solid var(--line)}
+.dispatch .tb-sit:empty{display:none}
 .dispatch .tb-sit .der,.dispatch .tb-sit .cut{display:block;margin-bottom:3px;width:max-content;max-width:100%}
 .dispatch .tb-sit .ev{display:block;margin-bottom:2px}
 
@@ -564,6 +570,15 @@ body.pm-map #restore{display:block}
 .tour-act{display:flex;gap:6px}
 #tour-next{background:var(--text);color:var(--on-accent);border-color:var(--text)}
 #tour-exit{margin-left:auto}
+/* the December 2026 audit's MA-18: from 1080 px, in Study with the rail shown, the opening's words and buttons stand in the rail, in the Now tab's place (the
+   box measured by app.js syncTourDock); until then its bar lay over the field and, at 08:45, over the divisions it describes. The guided tour's bar, and the
+   opening's below 1080 px, in Watch and in Clean, stay where they were */
+body.docked.pm-study.opening-on:not(.rail-hidden) #tourbar{left:0;transform:none;top:var(--now-t,150px);bottom:auto;width:calc(var(--rail) - 1px);box-sizing:border-box;
+  max-height:var(--now-h,60vh);padding:2px 18px 6px;background:rgb(var(--scrim-rgb));border:0;box-shadow:none;backdrop-filter:none}
+body.docked.pm-study.opening-on:not(.rail-hidden) .rail{background:rgb(var(--scrim-rgb))}   /* one ground under the tabs and the words */
+body.docked.pm-study.opening-on:not(.rail-hidden) .tb-step{flex-direction:column;gap:5px;margin-bottom:8px}
+body.docked.pm-study.opening-on:not(.rail-hidden) #tour-t{font-size:var(--t-h2);line-height:1.14}
+body.docked.pm-study.opening-on:not(.rail-hidden) .now-off{display:none}   /* the hint that the words are in the opening's bar: the words are here */
 
 /* ---------- first run ---------- */
 /* the card's box and type: one rule each since roadmap step 5 (SW-13), where Stage 0's second rule (below) stood, which overrode the
@@ -581,6 +596,7 @@ body.pm-map #restore{display:block}
   line-height:1.35;margin-top:1px}
 .oob-row.sel .oob-name em,.oob-row.kin .oob-name em{color:var(--text-muted)}
 .tb-sit .der em{font-style:normal;color:var(--text-muted)}
+.tb-sit .der .loss{display:block}
 .tb-sit .der,.tb-sit .cut{cursor:help;border-bottom:1px dotted rgba(var(--line-rgb),.28)}
 /* layer tags on dossier sections, and the derived marker on the strip */
 .ltag{display:inline-block;font-size:var(--t-micro);letter-spacing:.07em;padding:1px 6px;border-radius:2px;
@@ -946,7 +962,7 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
   .ev-mark.dec,.ev-mark.dec[data-co]{top:1px}
   .ev-mark::after{inset:-2px}
   .playhead{top:-12px;height:36px}
-  /* the dispatch card a sheet at the foot (decision 223): its head (the readings, decision 174, whole; the clock; the title) shown, the grip
+  /* the dispatch card a sheet at the foot (decision 223): its head (the clock; the title; the readings, decision 174, whole) shown, the grip
      opening it whole (app.js setDSheet) with the lede, the events, the changes and the phases (decision 224 (a)); it scrolls inside, never cut.
      It gives way to an open dossier and to the Layers panel, as it gives way to the rail (above) */
   .dispatch,body.rail-hidden .dispatch{left:0;right:0;width:auto;bottom:var(--tb);max-height:34vh;padding:0 14px 8px;border:0;
@@ -956,6 +972,10 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
     background:rgb(var(--scrim-rgb))}
   .dgrip span{display:block;width:40px;height:4px;margin:12px auto;border-radius:2px;background:var(--text-muted)}
   .dispatch p.lede,#d-changes,.dispatch .tb-sit .why,.dispatch .der-note{display:none}   /* the derived readings' notes (CL-UX-08) as the sheet's .why: when it is opened */
+  /* the December 2026 audit's PR 2: closed, the readings stand straight under the title (the text between them hidden), without the rule and its room, which
+     pays for the plateau reading's second line (LOSS_NOTE), in the small size so that it is one line at 360 px: the closed sheet no taller than it was */
+  body:not(.dsheet-open) .dispatch .tb-sit{border-top:0;padding-top:0;margin-bottom:0}
+  .dispatch .tb-sit .loss{font-size:var(--t-small)}
   body.dsheet-open .dispatch p.lede{display:block;max-height:none;overflow:visible}
   body.dsheet-open .dispatch .tb-sit .why,body.dsheet-open .dispatch .der-note{display:block}
   body.dsheet-open .dispatch ol,body.dsheet-open #d-changes{display:block}
