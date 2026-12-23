@@ -1142,6 +1142,12 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
 .daytrack .dt-a:focus-visible .dt-ring,.daytrack .dt-a:hover .dt-ring{visibility:visible}
 .dt-key{margin:5px 0 0;color:var(--text-body);font-size:var(--t-small);line-height:1.4}
 .dt-note{margin:4px 0 14px;color:var(--text-muted);font-size:var(--t-small);line-height:1.4}
+/* PR 3 (MA-05): the plotted positions of its day, each with its basis */
+.pos-list{list-style:none;margin:0;padding:0}
+.pos-list li{padding:7px 0;border-top:1px solid var(--line);line-height:1.45}
+.pos-list li > b{display:block;font-weight:400;font-size:var(--t-ui);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.pos-list li > span{display:block;font-size:var(--t-prose)}
+.pos-list .pos-basis{color:var(--text-muted);font-size:var(--t-small)}
 
 /* the final audits' Stage 6, WP-09 (CL-UX-01): the phone layout on a desktop's narrow and short window (400 x 225, 320 x 256 at 400%): the dispatch sheet
    only when opened (by the timeline's "Phase text"), over the map to the timeline's top, scrolling inside, so that the map keeps the room the timeline

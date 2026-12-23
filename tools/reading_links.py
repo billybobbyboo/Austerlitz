@@ -1,7 +1,7 @@
 """The readings' addresses, generated (the December 2026 roadmap's PR 3; docs/audit-2026-12/AUDIT.md MA-05, MA-08).
 
-build.py puts the table reading_links() returns at app.js's /*READING_LINKS*/ marker: for each reading a claim of narrative.js names (rd), the
-addresses of the pages it was read on, taken from the registers that record the reading. No address is typed here or anywhere else in the
+build.py puts the table reading_links() returns at app.js's /*READING_LINKS*/ marker: for each reading a claim of narrative.js or a plotted
+position of app.js (POS_BASIS) names (rd), the addresses of the pages it was read on, taken from the registers that record the reading. No address is typed here or anywhere else in the
 sources: each comes from a register, by the first of three rules that gives one.
 
  1. The addresses printed on the reading's own source line. Only those of the scan the line names first: a second work or edition on the same
@@ -19,6 +19,7 @@ The result depends on the files alone (sorted, no clock, no network), so that a 
 """
 import json, os, re, sys
 
+CITING = ('narrative.js', 'app.js')                                             # a claim's reading (rd), a plotted position's (POS_BASIS)
 REGISTERS = ('docs/step2-evidence/readings.md', 'docs/step4-evidence/readings.md', 'docs/wp15-evidence/readings.md')
 ADDRESS = re.compile(r'https?://(?:[^\s)>`;,|]|,(?=/))+')          # a IIIF address holds a comma before a slash
 TEMPLATE = re.compile(r'Page images: `([^`]*<identifier>[^`]*<k>[^`]*)`')
@@ -81,7 +82,7 @@ def registers(root='.'):
 
 def reading_links(root='.'):
     R, W, tmpl = registers(root)
-    cited = sorted(set(re.findall(r'\brd:\s*"([^"]+)"', open(os.path.join(root, 'narrative.js'), encoding='utf-8').read())))
+    cited = sorted(set(rid for f in CITING for rid in re.findall(r'\brd:\s*"([^"]+)"', open(os.path.join(root, f), encoding='utf-8').read())))
     item = {}                                                                   # each work's scan, as its Sources row or its readings' addresses give it
     for k, row in W.items():
         m = re.search(r'https://archive\.org/details/([^\s|)]+)', row)
@@ -99,7 +100,7 @@ def reading_links(root='.'):
     out = {}
     for rid in cited:
         if rid not in R:
-            sys.exit('reading_links: narrative.js cites %s, which no register records' % rid)
+            sys.exit('reading_links: %s cites %s, which no register records' % (' or '.join(CITING), rid))
         r, seen, L = R[rid], set(), []
         for a in addresses(r['line']):
             s = scan(a)

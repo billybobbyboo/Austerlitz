@@ -7313,6 +7313,9 @@ var LABELS={
   /* PR 3 (MA-05): a cited work's links (workHtml); "image" is the scan's own number for the page image */
   links:{image:"page image %n", web:"web page", nth:"image %k", of:"of %c", tab:"opens in a new tab",
     how:"A link marked with an arrow opens the page that was read, on another site, in a new tab."},
+  /* PR 3 (MA-05; the owner's decision D3): what each plotted position rests on, one of two sentences (posBasis); %w the work, linked to the page */
+  basis:{none:"No source is named for this position; it is this map's plot.", read:"The reading for this place: %w.", row:"On what", title:"Where it is plotted, and on what",
+    at:"%c, position %g", note:"Each plotted position of the day. A reading gives a place by its name; the exact spot is this map\u2019s own."},
   /* Stage 8, implementation PR 8A (decision 251): under a headquarters reading, what stands in place of the place of a formation the reading
      does not know (readUnknown), and an aggregate's midpoint of its known formations; interface words around the reading's own (EYES.LABEL,
      the clock): %r the headquarters, %c the clock, %u the first sentence, %k and %n the formations known and on the field */
@@ -9086,7 +9089,10 @@ function dossierFormation(id){
   }
 
   /* WHERE, and how fast it is moving (roadmap step 2, D-6: posRow and marchRow tag the derived) */
-  var whr=posRow(id,false)+marchRow(id);
+  var whr=posRow(id,false);
+  /* PR 3 (MA-05, decision D3): while it stands at a plotted position, that position's basis beside it; on the march between two the grade's note says interpolated */
+  var lgp=f.track&&!readHidden(id)&&posNow(id)?legAt(id,clock):null; if(lgp&&(!lgp.b||lgp.u<=0)) whr+=row(LABELS.basis.row,posBasis(id,lgp.a.ph));
+  whr+=marchRow(id);
   if(tmg){
     var tw=tmg.w, tt=tmg.tm;
     whr+=row("Timing", (tw[0]<clock&&tw[1]<=clock?"Reached ":"Moves ")+esc(fmtClock(tw[0]))+" - "+esc(fmtClock(tw[1]))+
@@ -9134,6 +9140,9 @@ function dossierFormation(id){
   var oc=f.track?outcomeOf(id):null;
   if(oc) pDay.appendChild(sect("What became of it",
     '<p class="prose">'+esc(oc.act)+(FORMATIONS[id].track[oc.ph].act===oc.act?claimTag(trackRef(id,oc.ph,"act")):"")+'</p><p class="hh">Last recorded in \u201c'+esc(PHASES[oc.ph].label)+'\u201d, '+esc(phaseSpan(oc.ph))+'</p>',false,null,4));
+
+  /* every plotted position of its day, with its basis (PR 3, MA-05) */
+  if(f.track) pDay.appendChild(sect(LABELS.basis.title,posList(id),false,null,4));
 
   /* STRENGTH AND DRESS: WHO */
   var who=row("Commander", f.commander?esc(f.commander)+claimTag("FORMATIONS."+id+".commander"):"—");
@@ -9785,6 +9794,33 @@ function dossierWorks(refs){ var out=[], at={};
   return out.length?'<ul class="bul src-works">'+out.map(function(x){ return '<li>'+workHtml(x)+'</li>'; }).join("")+'</ul>'+
       (out.some(function(x){ return x.urls.length; })?'<p class="dt-note">'+esc(LABELS.links.how)+'</p>':'')
     :'<p class="dt-note">'+esc(LABELS.dossier.noWorks)+'</p>'; }
+/* The December 2026 roadmap's PR 3 (MA-05; the owner's decision D3): what a plotted position rests on. POS_BASIS names a reading for a formation's
+   anchor, "formation@phase", only where all of these hold in the registers of readings: its "bears on" line names that anchor; its "settles" line
+   puts the formation itself (its main body, not a detachment nor an unnamed body) at a named place at the anchor's moment; the anchor is plotted at
+   that place; and neither its own "does not settle" line nor another reading registered on the anchor leaves the place open. A mention is no
+   proof of a place, and a reading that settles an hour settles no place. Every other plotted position says that no source is named for it.
+   Presentation: nothing here changes a position, its grade or its claim; test.js holds each row to its reading's register entry. What was left
+   for the owner to judge is listed in docs/pr3-source-trail/positions.md */
+var POS_BASIS={
+  "gqg@8":{src:"schoenhals1873", at:"p. 167", rd:"schoen.p167.kapelle"},
+  "sthilaire@8":{src:"thiebault3_1894", at:"t. III, p. 479", rd:"thiebault3_1894.p479.levasseur-round-the-castle"},
+  "legrand@4":{src:"davout1885", at:"t. I, no. 127, pp. 204-205", rd:"davout1885.no127.p204-205.legrand-behind-sokolnitz"},
+  "friant@5":{src:"davout1885", at:"t. I, no. 126, pp. 199-200", rd:"davout1885.no126.p199-200.sokolnitz-menitz"},
+  "friant@7":{src:"davout1885", at:"t. I, no. 127, pp. 204-205", rd:"davout1885.no127.p204-205.legrand-behind-sokolnitz"},
+  "friant@8":{src:"davout1885", at:"t. I, no. 129, pp. 212-213", rd:"davout1885.no129.p212-213.half-past-two-sokolnitz"},
+  "bourcier@7":{src:"davout1885", at:"t. I, no. 126, pp. 199-201", rd:"davout1885.no126.p199-201.bourcier-friant-afternoon"},
+  "lang@2":{src:"stutterheim1806de", at:"p. 54", rd:"stutterheim1806de.p54.sokolnitz-two-battalions"},
+  "lang@4":{src:"stutterheim1806de", at:"pp. 72-73", rd:"stutterheim1806de.p72-73.sokolnitz-franceschi"},
+  "prz@7":{src:"mikhailovsky1844", at:"pp. 198-199", rd:"mikhailovsky1844.p198-199.sokolnitz-both-banks"}
+};
+function posBasis(id,ph){ var k=id+"@"+ph, B=LABELS.basis, r=POS_BASIS.hasOwnProperty(k)?POS_BASIS[k]:null;
+  return '<span class="pos-basis" data-anchor="'+esc(k)+'">'+(r?esc(B.read).split("%w").join(claimWorks({by:[r]}).map(workHtml).join("")):esc(B.none))+'</span>'; }
+/* a formation's plotted positions, each with its clock, its grade, its place and its basis; under a reading that does not know the formation the
+   reading's one sentence, as the place rows (readHidden, posRow), and nothing of how many there are */
+function posList(id){
+  if(readHidden(id)) return '<p class="prose">'+esc(readUnknown())+'</p>';
+  return '<p class="dt-note">'+esc(LABELS.basis.note)+'</p><ol class="pos-list">'+anchorList(id).filter(function(a){ return a.p!==null; }).map(function(a){
+    return '<li><b>'+esc(LABELS.basis.at.replace("%c",fmtClock(a.arr)).replace("%g",stateAt(id,a.ph).cf))+'</b><span>'+esc(nearestFeature(a.p))+'</span>'+posBasis(id,a.ph)+'</li>'; }).join("")+'</ol>'; }
 function dossierClaims(refs){ var h='<h3 id="claims-here">'+esc(LABELS.dossier.here)+'</h3>';
   return h+(refs.length?'<p class="hh">'+esc(LABELS.links.how)+'</p><ul class="bul">'+refs.map(function(r){ var c=stmtClaim(r), E=STATEMENT_CLAIMS[r];
         return '<li>'+esc(refLabel(r)||r)+': <b>'+esc(CLAIM_WORDS[c.cl].w)+'</b>'+(c.cls?' '+esc("(by its kind)"):'')+claimDetail(E)+'</li>'; }).join('')+'</ul>'
