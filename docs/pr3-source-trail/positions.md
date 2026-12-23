@@ -3,6 +3,8 @@
 180 positions are plotted, for 32 formations. Each shows one of two sentences in the full dossier, under "Where it is plotted, and on what", and beside
 "Position at ..." while the formation stands there:
 
+**Since the data task on the A grades (23 December 2026) the numbers are 17 and 163; see the last section.** As first written:
+
 - **14** show "The reading for this place: ...", linked to the page (`POS_BASIS` in `app.js`).
 - **166** show "No source is named for this position; it is this map's plot."
 
@@ -113,20 +115,16 @@ Each shows the second sentence. To accept one, add its line to `POS_BASIS`; `tes
 `bag@0`, `bag@5` (C6.10: the Posoritz post house), `suchet@0`, `sthilaire@4`. The sentence about what it was doing cites a work; no reading's "bears
 on" line names the position, so rule 1 fails. `friant@0` (Raigern) is named only for the march's length and hours (C2.35).
 
-## The A grades with no reading named
+## The A grades with no reading named: settled
 
-37 positions are graded A, and the grade's guarded text says "Position documented in the sources." At 36 of them no reading is named. Until this was said, the dossier contradicted itself.
+When this list was written 37 positions were graded A and 36 of them named no reading, and the dossier said that their grades were still to be checked. The data task of 23 December 2026 took
+them one by one under decision 272 (a): one keeps its A with its reading named (`santon@0`), 26 are B, 9 are C. Each anchor, its reasons and its readings:
+[`docs/a-grades-evidence/`](../a-grades-evidence/README.md). An A without a reading now fails `test.js`, and the dossier's line is gone.
 
-On the owner's word of 23 December 2026 ("Your recommendations for all") the grades and the guarded text stay as they are, and the dossier says beside them: "No reading recorded so far settles
-this place, so its grade is still to be checked." The list of positions says it too.
+Three readings were added and named: `santon@0`, `kienmayer@0`, `dok@0`. So since that task **17** positions show a reading and **163** say that none is named; by grade A 2 of 2, B 14 of 123, C 1 of 55.
+The tables above keep the grades of the day they were written.
 
-The 36: `gqg@6`; `sthilaire@0`, `@3`, `@4`, `@7`; `vandamme@0`, `@3`, `@6`, `@8`; `legrand@0`, `@1`; `friant@3`; `caffarelli@0`, `@5`; `santon@0`; `kellermann@5`; `nansouty@5`; `guard_cav@6`;
-`ahq@3`; `kienmayer@0`, `@1`, `@8`; `dok@0`, `@1`, `@2`, `@8`; `kamensky@3`, `@4`; `prz@0`, `@8`; `milo@2`, `@3`; `kollo@0`, `@2`; `lich@2`, `@5`.
-
-**Next, a data task of its own, not begun:** take the 36 one by one under decision 272 (a), whose rule is that an A needs a reading of its own. Name the reading, or lower the grade.
-
-- `docs/final-stage4-evidence/grades-review.md` did this for the 44 A grades that had been carried forward, and kept none at A. None of these 36 is in it.
-- That review also names readings for 34 B positions, often several for one "sector"; five of those are among the 14 above. Whether a reading settles the place of the others is the same kind
-  of judgement, and belongs to the same task.
+**What is still open here.** That review, like the one of Stage 4 (`docs/final-stage4-evidence/grades-review.md`), names readings for many B positions, often several for one "sector", while their dossiers still say
+that no source is named. Whether to name a sector's readings there is a judgement of its own, not made.
 
 At 34 positions the sentence on what the formation was doing cites a source while the position says none is named. Mostly the source is for the deed and not the place. Where it gives a place too, as for the Guard infantry's camp, the plot is not at it.

@@ -7305,8 +7305,7 @@ var LABELS={
     sameStart:"Starting at the same minute"},   /* roadmap step 3 (A-3): the events sharing a marker's place on the timeline (dossierEvent) */
   /* PR 3 (MA-05; the owner's decision D3): what each plotted position rests on, one of two sentences (posBasis); %w the work, linked to the page */
   basis:{none:"No source is named for this position; it is this map's plot.", read:"The reading for this place: %w.", row:"On what", title:"Where it is plotted, and on what",
-    at:"%c, position %g", note:"Each plotted position of the day. A reading gives a place by its name; the exact spot is this map\u2019s own.",
-    openHere:"No reading recorded so far settles this place, so its grade is still to be checked.", openA:"A grade A with no source named is still to be checked."},
+    at:"%c, position %g", note:"Each plotted position of the day. A reading gives a place by its name; the exact spot is this map\u2019s own."},
   /* decision 203 (b), roadmap step 4b part C: the drawer dossier's button to the claims index, and the head of the sheet it opens: the
      statements that dossier tags; a terrain line's note (world.js TERRAIN_LINES) is not among the inventoried statements, so not yet checked */
   dossier:{sourced:"How this is sourced", here:"Tagged in this dossier",
@@ -8845,34 +8844,36 @@ function drawerProps(a,b){
    puts the formation itself (its main body, not a detachment nor an unnamed body) at a named place at the anchor's moment; the anchor is plotted at
    that place; and neither its own "does not settle" line nor another reading registered on the anchor leaves the place open. A mention is no
    proof of a place, and a reading that settles an hour settles no place. Every other plotted position says that no source is named for it.
-   Presentation: nothing here changes a position, its grade or its claim; test.js holds each row to its reading's register entry. The
-   judgements, the owner's word of 23 December 2026 on them and what is still open are in docs/pr3-source-trail/positions.md */
+   Presentation: nothing here changes a position, its grade or its claim; test.js holds each row to its reading's register entry, and since the
+   data task on the A grades (decision 272 (a); docs/a-grades-evidence/) every position graded A to a row here: until then 36 of them named none, and
+   the dossier said beside "Position documented in the sources" that the grade was still to be checked. The judgements and what is still open are in
+   docs/pr3-source-trail/positions.md */
 var POS_BASIS={
   "gqg@8":{src:"schoenhals1873", at:"p. 167", rd:"schoen.p167.kapelle"},
   "heightguns@8":{src:"schoenhals1873", at:"p. 168", rd:"schoen.p168.artillery-iv-garde"},
   "sthilaire@8":{src:"thiebault3_1894", at:"t. III, p. 479", rd:"thiebault3_1894.p479.levasseur-round-the-castle"},
+  "santon@0":{src:"corr11_1863", at:"pp. 441, 449", rd:"corr11.p441-449.santon-17e"},
   "legrand@4":{src:"davout1885", at:"t. I, no. 127, pp. 204-205", rd:"davout1885.no127.p204-205.legrand-behind-sokolnitz"},
   "friant@5":{src:"davout1885", at:"t. I, no. 126, pp. 199-200", rd:"davout1885.no126.p199-200.sokolnitz-menitz"},
   "friant@7":{src:"davout1885", at:"t. I, no. 127, pp. 204-205", rd:"davout1885.no127.p204-205.legrand-behind-sokolnitz"},
   "friant@8":{src:"davout1885", at:"t. I, no. 129, pp. 212-213", rd:"davout1885.no129.p212-213.half-past-two-sokolnitz"},
   "bourcier@7":{src:"davout1885", at:"t. I, no. 126, pp. 199-201", rd:"davout1885.no126.p199-201.bourcier-friant-afternoon"},
+  "kienmayer@0":{src:"stutterheim1806de", at:"p. 39", rd:"stutterheim1806de.p39.kienmayer-aujest"},
   "kienmayer@2":{src:"stutterheim1806de", at:"p. 50", rd:"stutterheim1806de.p50.kienmayer-telnitz-height"},
+  "dok@0":{src:"stutterheim1806de", at:"pp. 37-38", rd:"stutterheim1806de.p37-38.first-column-1dec"},
   "lang@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
   "lang@2":{src:"stutterheim1806de", at:"p. 54", rd:"stutterheim1806de.p54.sokolnitz-two-battalions"},
   "lang@4":{src:"stutterheim1806de", at:"pp. 72-73", rd:"stutterheim1806de.p72-73.sokolnitz-franceschi"},
   "prz@7":{src:"mikhailovsky1844", at:"pp. 198-199", rd:"mikhailovsky1844.p198-199.sokolnitz-both-banks"},
   "rg_cav@0":{src:"materialien1806", at:"p. 114", rd:"materialien1806.p114.guard-camp-into-line"}
 };
-/* an A at a position no reading is named for: the grade's own text says the sources document it (CONF_TEXT, guarded), so it is said that this is still to be checked
-   (decision 272 (a): an A only where a reading of its own documents the position) */
-function posUnread(id,ph){ var s=stateAt(id,ph); return !!s&&s.cf==="A"&&!POS_BASIS.hasOwnProperty(id+"@"+ph); }
 function posBasis(id,ph){ var k=id+"@"+ph, B=LABELS.basis, r=POS_BASIS.hasOwnProperty(k)?POS_BASIS[k]:null;
   return '<span class="pos-basis" data-anchor="'+esc(k)+'">'+(r?esc(B.read).split("%w").join(claimWorks({by:[r]}).map(function(x){ return x.urls?workHtml(x):esc(x.w); }).join("")):esc(B.none))+'</span>'; }
 /* a formation's plotted positions, each with its clock, its grade, its place and its basis; under a reading that does not know the formation the
    reading's one sentence, as the place rows (readHidden, posRow), and nothing of how many there are */
 function posList(id){
   if(readHidden(id)) return '<p class="prose">'+esc(readUnknown())+'</p>';
-  return '<p class="dt-note">'+esc(LABELS.basis.note)+(anchorList(id).some(function(a){ return a.p!==null&&posUnread(id,a.ph); })?" "+esc(LABELS.basis.openA):"")+'</p><ol class="pos-list">'+anchorList(id).filter(function(a){ return a.p!==null; }).map(function(a){
+  return '<p class="dt-note">'+esc(LABELS.basis.note)+'</p><ol class="pos-list">'+anchorList(id).filter(function(a){ return a.p!==null; }).map(function(a){
     return '<li><b>'+esc(LABELS.basis.at.replace("%c",fmtClock(a.arr)).replace("%g",stateAt(id,a.ph).cf))+'</b><span>'+esc(nearestFeature(a.p))+'</span>'+posBasis(id,a.ph)+'</li>'; }).join("")+'</ol>'; }
 function row(k,v){ return '<div class="kv"><dt>'+esc(k)+'</dt><dd>'+v+'</dd></div>'; }
 
@@ -9145,7 +9146,7 @@ function dossierFormation(id){
     if(pl.length) whr+=row("Plotted positions", pl.join(" &middot; ")+' <span class="hh">(the grade at each; the lines between them are interpolated)</span>'); }
   pNow.appendChild(sect("Where",whr,true,"recon",4));
   var pk=posClaimOf(id,cf);   /* roadmap step 4 (the review of b2fc7b5): under "Position: interpolated" the grade's "documented in the sources" is not said */
-  pNow.appendChild(el("p","conf",(cl!==CLAIM_FROM_CONF[cf]?esc(CLAIM[cl].note)+" ":"")+(pk==="interp"?"":esc(CONF_TEXT[cf]||""))+(lgp&&(!lgp.b||lgp.u<=0)&&pk!=="interp"&&posUnread(id,lgp.a.ph)?" "+esc(LABELS.basis.openHere):"")+(aggInterp(id,curPhase)?(pk==="interp"?"":" ")+esc(CONF_INTERP):"")+(tmg?" "+esc(TIMING_TEXT[tmg.tm.gr]||""):"")));   /* decision 128 (a): the position's grade text; CLAIM's note only where a track entry names its own claim (heightguns@8-9, where the entry's claim "recon" differs from its grade B), which is that entry's hedge */
+  pNow.appendChild(el("p","conf",(cl!==CLAIM_FROM_CONF[cf]?esc(CLAIM[cl].note)+" ":"")+(pk==="interp"?"":esc(CONF_TEXT[cf]||""))+(aggInterp(id,curPhase)?(pk==="interp"?"":" ")+esc(CONF_INTERP):"")+(tmg?" "+esc(TIMING_TEXT[tmg.tm.gr]||""):"")));   /* decision 128 (a): the position's grade text; CLAIM's note only where a track entry names its own claim (heightguns@8-9, where the entry's claim "recon" differs from its grade B), which is that entry's hedge */
 
   /* the event it is part of at this moment */
   var mine=liveEvents(clock).filter(function(x){ return x.e.forms.indexOf(id)>=0; });
@@ -14881,11 +14882,13 @@ var AUSTERLITZ_DEBUG=(function(){
     /* 7b. roadmap step 4 (decision 128 (b); docs/FINAL_AUDIT.md H-5): the drawn dossier's position pill. Every tracked formation on the field
        at four clocks, selected in Study: its one claim pill in #drawer-body reads "Position: interpolated" exactly where the position shown
        is interpolated between anchors whose grade would read "documented" and the track names no claim of its own, else POS_CLAIM's
-       words for its grade's key (or its own claim's); the key computed here from confAt and the track, not through posClaimOf */
-    (function(){ var keepC=clock, pres=presentation, pbad=[], seen={}, n=0;
+       words for its grade's key (or its own claim's); the key computed here from confAt and the track, not through posClaimOf. Since the
+       data task on the A grades (decision 272 (a)) no formation moves between two anchors graded A, so the data hold no such position: it is
+       met on one moving formation, its grades A for that look alone and put back */
+    (function(){ var keepC=clock, pres=presentation, pbad=[], seen={}, n=0, GP="dok", gt=FORMATIONS[GP].track, gw={}, gi=null;
       setPresentation("study");
-      [480,585,690,840].forEach(function(t){ setClock(t,{instant:true,force:true,camera:false});
-        Object.keys(FORMATIONS).forEach(function(id){ var f=FORMATIONS[id]; if(!f.track||!posNow(id)) return;
+      function lookPills(ids,T){ T.forEach(function(t){ setClock(t,{instant:true,force:true,camera:false});
+        ids.forEach(function(id){ var f=FORMATIONS[id]; if(!f.track||!posNow(id)) return;
           var ex=null; for(var i=0;i<=curPhase;i++){ var e=f.track[i]; if(e&&e.claim) ex=e.claim; }
           var c=confAt(id,clock), k=ex||CLAIM_FROM_CONF[c.cf]||"est"; if(!ex&&k==="fact"&&c.interp) k="interp";
           select("f",id); var P=document.querySelectorAll("#drawer-body .pill[class*='claim-']"); n++;
@@ -14894,7 +14897,12 @@ var AUSTERLITZ_DEBUG=(function(){
           /* since the final audits' Stage 6 (decision 310): POS_CLAIM's words with the position's grade from confAt, "(B)" or "(B, interpolated)" */
           var wantT=POS_CLAIM[k]+" ("+c.cf, okT=txt===wantT+")"||txt===wantT+", interpolated)";
           if(cls!==k||!okT) pbad.push(id+" at "+fmtClock(t)+": \u201c"+txt+"\u201d ("+cls+"), want \u201c"+wantT+")\u201d ("+k+")");
-          seen[k]=(seen[k]||0)+1; }); });
+          seen[k]=(seen[k]||0)+1; }); }); }
+      lookPills(Object.keys(FORMATIONS),[480,585,690,840]);
+      try{ Object.keys(gt).forEach(function(k){ if(gt[k].cf){ gw[k]=gt[k].cf; gt[k].cf="A"; } });
+        for(var g=T_MIN;g<=T_MAX&&gi===null;g+=10){ if(confAt(GP,g).interp) gi=g; }
+        if(gi===null) pbad.push(GP+" never moves"); else lookPills([GP],[gi]);
+      } finally { Object.keys(gw).forEach(function(k){ gt[k].cf=gw[k]; }); }
       select(null,null); setClock(keepC,{instant:true,force:true,camera:false}); setPresentation(pres); finishTween();
       ck("position pill: the dossier drawn says \u201cPosition: interpolated\u201d where the position is interpolated between documented anchors, else its grade's words (roadmap step 4; decision 128 (b), H-5)",
         n>0&&!pbad.length&&!!seen.interp&&!!seen.fact, n+" dossiers at four clocks ("+Object.keys(seen).map(function(k){ return k+" "+seen[k]; }).join(", ")+")"+(pbad.length?"; WRONG: "+pbad.slice(0,5).join("; "):"")); })();

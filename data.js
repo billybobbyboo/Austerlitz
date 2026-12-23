@@ -140,7 +140,12 @@ var PHASES = [
    by default it is reached at its phase's START: the move into it is complete as the phase opens. An anchor reached later,
    or whose move is dated to begin at a stated time, carries tm = {at, dep (minutes of the day), gr (timing grade A/B/C),
    basis ("source" or "app narrative, unsourced"), ev (the dated statements it follows, quoted), note}. No tm is written
-   without a dated statement; a range is kept as a range. moveMin = the minutes a move takes ("holds, then marches"). */
+   without a dated statement; a range is kept as a range. moveMin = the minutes a move takes ("holds, then marches").
+   THE POSITION'S GRADE (owner decision 272 (a), 8K's rule for every anchor): A only where a reading of its own documents the position then; B where a reading
+   places the formation then relative to a named place (a sector); C where none does and the point is this map's sequence between documented places.
+   Applied to the 44 carried A grades in the final audits' Stage 4, and on 23 December 2026 to the 36 A grades left that named no reading
+   (docs/a-grades-evidence/grades.md: each anchor's grade before and after, its reason and its readings; CHANGELOG.md). An A now names its
+   reading in app.js's POS_BASIS, which test.js requires. No point, timing or text moved with the grades. */
 
 var FORMATIONS = {
 
@@ -156,7 +161,7 @@ gqg:{ ech:"army", nation:"fr", arm:"hq", desig:"G.Q.G.",
     0:{p:[177,134],st:"observing",cf:"B",obj:"Hold the right; break the Allied centre once it has committed",act:"On the height of his bivouac, taken here to be the Zuran: 'la butte' of the orders of 1 December, 'the barrow by Schlapanitz' in Mikhailovsky-Danilevsky. The dispositions call his marshals to his bivouac for the morning's orders"},
     3:{st:"observing",act:"Releases Soult against the heights; a memoir anecdote, as Thiébault tells it, has him wait a further quarter of an hour first"},
     6:{tm:{dep:720,gr:"B",basis:"app narrative, unsourced",ev:["Napoleon moves forward from the Zuran to Stare Vinohrady.","About noon, for Stare Vinohrady"],note:"dated c. 12:00, and the Zuran is vacated about noon: a departure. The arrival follows 40 minutes later, this map's time for a headquarters' move (a design value)"},
-       p:[309,207],cf:"A",via:[[215,154],[236,165]],moveMin:40,act:"Moves forward from the Zuran to Stare Vinohrady"},
+       p:[309,207],cf:"B",via:[[215,154],[236,165]],moveMin:40,act:"Moves forward from the Zuran to Stare Vinohrady"},
     7:{p:[307,227],cf:"B",act:"Orders the centre to wheel south onto Buxhowden's rear"},
     8:{p:[294,352],cf:"B",act:"At the chapel of St Anthony above Augezd, having come from the Pratzen with the Guard cavalry and artillery (Schönhals; a French officer's note of 1806 has him come down to the chapel with the Guard cavalry); Mikhailovsky-Danilevsky has him place the Guard artillery on the Augezd heights in person"}}},
 
@@ -187,15 +192,15 @@ sthilaire:{ ech:"div", nation:"fr", arm:"inf", desig:"1re Div., IV Corps",
   strength:6600, strengthNote:"about 6,600, this map's working figure, not from a source read; Sokolov counts 8,128 present on 22 November, Varé's brigade (the 43e and 55e) within it. This map also lists that brigade with Vandamme, as attached from Saint-Hilaire", guns:null,
   role:"Right-hand assault division against the Pratzeberg; later the hinge of the wheel south.",
   track:{
-    0:{p:[201,221],st:"concealed",cf:"A",obj:"Await the signal in the Goldbach valley",act:"Standing in fog behind Puntowitz, which hid it from the plateau"},
+    0:{p:[201,221],st:"concealed",cf:"B",obj:"Await the signal in the Goldbach valley",act:"Standing in fog behind Puntowitz, which hid it from the plateau"},
     2:{p:[206,231],cf:"B",st:"forming",act:"Forms in the Goldbach valley for the attack"},
     3:{tm:{dep:525,gr:"C",basis:"app narrative, unsourced",ev:["Soult's divisions advance. The mist lifts off the heights.","At about 08:45 they climbed the western slope","Thiébault's brigade clears Pratzen village; the 10e Légère pushes on for the Pratzeberg."],note:"the climb begins c. 08:45 on this map, inside the sources' range (about eight in Ségur, the aide's report at half past eight in Thiébault, about nine in Stutterheim and Schönhals), and passes Pratzen village c. 09:00; no source read dates its end, so the arrival is derived"},
-       p:[267,275],st:"attacking",cf:"A",via:[[218,230]],obj:"Seize the Pratzeberg",act:"Climbs the western slope; Thiébault clears Pratzen village, the 10e Légère pushes for the summit"},
-    4:{p:[283,287],st:"engaged",cf:"A",obj:"Hold the Pratzeberg",act:"Fights off Kamensky's brigade, then Jurczek's Austrians; as Thiébault tells it, Saint-Hilaire proposed falling back before Colonel Pouzet objected and the brigades' own charge carried their part of the heights"},
+       p:[267,275],st:"attacking",cf:"B",via:[[218,230]],obj:"Seize the Pratzeberg",act:"Climbs the western slope; Thiébault clears Pratzen village, the 10e Légère pushes for the summit"},
+    4:{p:[283,287],st:"engaged",cf:"B",obj:"Hold the Pratzeberg",act:"Fights off Kamensky's brigade, then Jurczek's Austrians; as Thiébault tells it, Saint-Hilaire proposed falling back before Colonel Pouzet objected and the brigades' own charge carried their part of the heights"},
     5:{p:[287,282],cf:"B",st:"holding",act:"Consolidating on the summit with Levasseur's brigade attached"},
     6:{p:[288,272],cf:"B",st:"holding",obj:"Cover the right of the plateau",act:"Faces east while Vandamme is attacked to the north"},
     7:{tm:{dep:780,at:840,gr:"B",basis:"app narrative, unsourced",ev:["Between about 13:00 and 14:00 Napoleon turned his centre ninety degrees and brought it down off the plateau","Soult and Davout launch the converging assault on the Allied left."],note:"the wheel is dated as a range, and the move is shown across all of it"},
-       p:[285,324],st:"advancing",cf:"A",obj:"Take Buxhowden's columns in the rear",act:"Wheels south off the heights toward Sokolnitz and Telnitz"},
+       p:[285,324],st:"advancing",cf:"C",obj:"Take Buxhowden's columns in the rear",act:"Wheels south off the heights toward Sokolnitz and Telnitz"},
     8:{p:[236,352],st:"attacking",cf:"B",act:"Closes on Sokolnitz from the east while Davout presses from the west"},
     9:{p:[255,390],st:"pursuing",act:"Holds the ground between Telnitz and Augezd"}}},
 
@@ -205,15 +210,15 @@ vandamme:{ ech:"div", nation:"fr", arm:"inf", desig:"2e Div., IV Corps",
   strength:6700, strengthNote:"about 6,700, this map's working figure, not from a source read; Sokolov counts 7,913 present on 22 November (its lines add to 7,895), without Varé's brigade, which this map lists here as attached from Saint-Hilaire",
   role:"Left-hand assault division against Stare Vinohrady; receives the Russian Guard counterattack.",
   track:{
-    0:{p:[217,171],st:"concealed",cf:"A",obj:"Await the signal",act:"Concealed by the fog in the valley behind Girzikowitz"},
+    0:{p:[217,171],st:"concealed",cf:"C",obj:"Await the signal",act:"Concealed by the fog in the valley behind Girzikowitz"},
     2:{p:[221,182],cf:"C",st:"forming",act:"Forms in the Goldbach valley"},
     3:{tm:{dep:525,gr:"C",basis:"app narrative, unsourced",ev:["Soult's divisions advance. The mist lifts off the heights.","At about 08:45 they climbed the western slope"],note:"the climb begins c. 08:45 on this map, inside the sources' range (about eight in Ségur, the aide's report at half past eight in Thiébault, about nine in Stutterheim and Schönhals); no source read dates its end, so the arrival is derived"},
-       p:[282,209],st:"attacking",cf:"A",via:[[232,173]],obj:"Seize Stare Vinohrady",act:"Climbs toward Stare Vinohrady, the 'old vineyards' (whether vines stood there in 1805 is not established)"},
+       p:[282,209],st:"attacking",cf:"B",via:[[232,173]],obj:"Seize Stare Vinohrady",act:"Climbs toward Stare Vinohrady, the 'old vineyards' (whether vines stood there in 1805 is not established)"},
     4:{p:[309,207],cf:"B",st:"holding",act:"Consolidates on the Old Vineyards, facing east"},
-    6:{p:[296,206],st:"engaged",cf:"A",obj:"Hold Stare Vinohrady",act:"Struck by the Russian Imperial Guard; two battalions broken, and the eagle of the 4th Line taken by the Guard cavalry"},
+    6:{p:[296,206],st:"engaged",cf:"B",obj:"Hold Stare Vinohrady",act:"Struck by the Russian Imperial Guard; two battalions broken, and the eagle of the 4th Line taken by the Guard cavalry"},
     7:{tm:{dep:780,gr:"B",basis:"app narrative, unsourced",ev:["Between about 13:00 and 14:00 Napoleon turned his centre ninety degrees and brought it down off the plateau","Soult and Davout launch the converging assault on the Allied left."],note:"the wheel begins c. 13:00. Its end, c. 14:00, cannot be the arrival here: the next plotted position, the height above Augezd c. 14:30, is 3.3 km on, 40 minutes at the ceiling; so the arrival is derived"},
        p:[289,243],cf:"B",st:"advancing",obj:"Wheel south along the plateau",act:"Turns south with Saint-Hilaire toward the Allied rear"},
-    8:{p:[270,347],st:"attacking",cf:"A",obj:"Take the height above Augezd",act:"Seizes the ground commanding the causeway between the meres"},
+    8:{p:[270,347],st:"attacking",cf:"B",obj:"Take the height above Augezd",act:"Seizes the ground commanding the causeway between the meres"},
     9:{p:[287,365],cf:"B",st:"pursuing",act:"Holds the Augezd defile"}}},
 
 legrand:{ ech:"div", nation:"fr", arm:"inf", desig:"3e Div., IV Corps",
@@ -222,8 +227,8 @@ legrand:{ ech:"div", nation:"fr", arm:"inf", desig:"3e Div., IV Corps",
   strength:7000, strengthNote:"about 7,000, this map's working figure, not from a source read; 7,361 present on 22 November (Sokolov); 5,000 to 6,000 in Stutterheim (1806)",
   role:"The bait. Two brigades in Sokolov's order of battle cover roughly five kilometres of the lower Goldbach alone.",
   track:{
-    0:{p:[208,312],st:"holding",cf:"A",obj:"Hold the lower Goldbach from Kobelnitz to Telnitz",act:"Strung out along the stream; skirmishing through the night"},
-    1:{p:[211,379],st:"engaged",cf:"A",obj:"Hold Telnitz",act:"Contests Telnitz house by house against Kienmayer"},
+    0:{p:[208,312],st:"holding",cf:"B",obj:"Hold the lower Goldbach from Kobelnitz to Telnitz",act:"Strung out along the stream; skirmishing through the night"},
+    1:{p:[211,379],st:"engaged",cf:"B",obj:"Hold Telnitz",act:"Contests Telnitz house by house against Kienmayer"},
     2:{p:[206,366],cf:"B",st:"engaged",obj:"Hold Sokolnitz",act:"Fights for Sokolnitz village and the castle wall"},
     4:{p:[192,365],st:"supporting",cf:"B",act:"Behind Sokolnitz, on the left of Davout's line (Davout's report); Levasseur's brigade marches up onto the Pratzeberg from the Kobelnitz side: Schönhals has Soult send it, held in reserve, to support Saint-Hilaire's right, and Thiébault has it hidden between Kobelnitz and his brigade"},   /* the final audits' Stage 4
        (CL-HIS-04): the division's marker behind (west of) the village, 0.5 km west of its point, where Davout has the division formed; until then
@@ -255,7 +260,7 @@ friant:{ ech:"div", nation:"fr", arm:"inf", desig:"2e Div., III Corps",
     1:{tm:{dep:300,at:540,gr:"B",basis:"source",ev:["Davout's reports send the division on from Raigern at 05:00","Friant's leading brigade comes up to the Goldbach near Telnitz: about nine in Stutterheim"],note:"the departure from Raigern at five in Davout's report of 2 December (no. 123), between half past five and six in his report of 26 December (no. 127), about six in Sokolov; the leading brigade up to the Goldbach near Telnitz about nine in Stutterheim (1806, p. 52) and the Moniteur's remarks (Materialien 1806, pp. 109-110), attacking about nine in Schönhals: the plotted position, short of the stream, is reached then."},
        p:[167,410],st:"march",act:"Marching from Raigern toward Telnitz"},
     3:{tm:{at:570,gr:"A",basis:"source",ev:["Friant's leading troops retake Telnitz, then lose it again in the fog: Davout's report has the village in French hands at 09:30."],note:"Telnitz in French hands at half past nine in Davout's report of 26 December (no. 127, p. 204), then lost again."},
-       p:[198,402],st:"counterattack",cf:"A",obj:"Retake Telnitz",act:"Heudelet's brigade retakes Telnitz, then loses it again: in Davout's report a French regiment, not recognising it in the fog, fired on it, and the Russians took the village again with fresh troops"},
+       p:[198,402],st:"counterattack",cf:"B",obj:"Retake Telnitz",act:"Heudelet's brigade retakes Telnitz, then loses it again: in Davout's report a French regiment, not recognising it in the fog, fired on it, and the Russians took the village again with fresh troops"},
     5:{p:[208,365],cf:"B",st:"engaged",obj:"Hold Sokolnitz",act:"Lochet's and Kister's brigades take and retake Sokolnitz against Langeron's and Przybyszewski's columns, Heudelet's brigade before Telnitz (Davout's reports)"},
     7:{p:[208,365],st:"attacking",cf:"B",obj:"Press east across the Goldbach",act:"Resumes the offensive at about 12:30 as the trap closes"},
     8:{p:[208,365],cf:"B",st:"attacking",act:"At Sokolnitz: the 48e holds nearly the whole village, the rest on the height before it, the Russians still in the castle and its park (Davout's notes)"},
@@ -291,9 +296,9 @@ caffarelli:{ ech:"div", nation:"fr", arm:"inf", desig:"1re Div., III Corps, with
   note:"Its number: the 1st division of III Corps in the situation of 28 October 1805, then under Bisson (Alombert and Colin, t. IV, pp. 723-724); in the same work, in its account of 2 November, Caffarelli replaces the wounded Bisson and commands the division to the end of the campaign (p. 69). Neither is a return of 2 December; this map draws the division with Lannes's V Corps, as its staff line says.",
   strength:6700, strengthNote:"about 6,700",
   track:{
-    0:{p:[240,115],st:"holding",cf:"A",obj:"Hold south of the highway; do not press",act:"Formed on the right of V Corps, linking toward Bernadotte"},
+    0:{p:[240,115],st:"holding",cf:"B",obj:"Hold south of the highway; do not press",act:"Formed on the right of V Corps, linking toward Bernadotte"},
     5:{tm:{dep:570,gr:"B",basis:"app narrative, unsourced",ev:["Lannes advances along the highway. Bagration counter-attacks."],note:"Lannes's advance is dated c. 09:30; before it the division holds"},
-       p:[296,122],st:"attacking",cf:"A",obj:"Advance on Blasowitz",act:"Advances against Bagration's left as the northern battle opens"},
+       p:[296,122],st:"attacking",cf:"B",obj:"Advance on Blasowitz",act:"Advances against Bagration's left as the northern battle opens"},
     6:{p:[321,120],cf:"B",st:"advancing"},
     7:{p:[347,114],cf:"B",st:"advancing",obj:"Attack Bagration's left at Krug and Holubitz",act:"Back with Lannes, attacks Bagration's left; the jägers holding Krug and Holubitz are driven out (Stutterheim; Mikhailovsky-Danilevsky; Schönhals)"},
     8:{p:[392,105],cf:"C",st:"pursuing",obj:"Follow Bagration toward Rausnitz",act:"Follows Bagration's withdrawal toward Rausnitz with Suchet (Schönhals; Mikhailovsky-Danilevsky); the Allied report has a French line from the Rausnitz post house southward. The route drawn, east toward Krzenowitz, is this map's: no reading gives it"},
@@ -343,7 +348,7 @@ kellermann:{ ech:"div", nation:"fr", arm:"cav", desig:"Div. Cavalerie Légère",
   strength:1500, strengthNote:"1,500, Sokolov's estimate for 2 December: 2,021 under arms on 22 November (t. II, p. 191). Until the final audits' Stage 2 this map drew 2,400, above the return",
   track:{
     0:{p:[242,135],st:"holding",cf:"B",obj:"Screen the front between Lannes and Soult",act:"Forward of the infantry on the open ground"},
-    5:{p:[284,134],st:"engaged",cf:"A",act:"First into the cavalry melee; falls back through the infantry to reform"},
+    5:{p:[284,134],st:"engaged",cf:"B",act:"First into the cavalry melee; falls back through the infantry to reform"},
     6:{p:[312,131],cf:"B",st:"advancing"},
     7:{p:[343,127],cf:"B",st:"pursuing"},
     9:{p:[383,118],cf:"C",st:"holding"}}},
@@ -353,7 +358,7 @@ nansouty:{ ech:"div", nation:"fr", arm:"cav", desig:"1re Div. Cuirassiers",
   strength:1300, strengthNote:"1,300, Sokolov's estimate for 2 December: 1,496 on 22 November, the six regiments 1,387 (derived) and 92 gunners (t. II, p. 189). Duffy's order of battle lists the six regiments without their strengths (1977, p. 181), so the sum of about 1,580 once credited to Duffy and Smith is not his. Until the final audits' Stage 2 this map drew about 1,600, above the return",
   track:{
     0:{p:[219,138],st:"reserve",cf:"B"},
-    5:{p:[277,146],st:"charging",cf:"A",obj:"Break the Allied horse",act:"Charges Liechtenstein's and Uvarov's cavalry; the collision was said to be audible across the field"},
+    5:{p:[277,146],st:"charging",cf:"C",obj:"Break the Allied horse",act:"Charges Liechtenstein's and Uvarov's cavalry; the collision was said to be audible across the field"},
     6:{p:[307,142],cf:"C",st:"advancing"},
     7:{p:[339,139],cf:"C",st:"pursuing"},
     9:{p:[376,128],cf:"C",st:"holding"}}},
@@ -430,7 +435,7 @@ guard_cav:{ ech:"div", nation:"fr", arm:"cav", desig:"Cavalerie de la Garde",
   strength:1000, strengthNote:"1,000, this map's working figure at Sokolov's return of 22 November: the horse chasseurs 376, the Mamelukes 48 and the horse grenadiers 599 under arms (1,023 by addition), with the horse artillery's 298 (t. II, p. 193): a strength that could only have fallen by 2 December. Until the final audits' Stage 2 this map drew 2,500, about 2.4 times the return",
   track:{
     0:{p:[201,154],st:"reserve",cf:"B"},
-    6:{p:[289,209],st:"charging",cf:"A",via:[[230,161],[235,188]],moveMin:45,obj:"Break the Russian Guard",act:"Rapp's counter-charge shatters the Chevalier Guard; Prince Repnin taken prisoner (the hour is disputed: about 13:00 or after in Rapp's own memoirs, before one by the order of the Bulletin's narrative; the map draws it from 11:15)"},
+    6:{p:[289,209],st:"charging",cf:"B",via:[[230,161],[235,188]],moveMin:45,obj:"Break the Russian Guard",act:"Rapp's counter-charge shatters the Chevalier Guard; Prince Repnin taken prisoner (the hour is disputed: about 13:00 or after in Rapp's own memoirs, before one by the order of the Bulletin's narrative; the map draws it from 11:15)"},
     7:{p:[303,226],cf:"B",st:"holding"},
     9:{p:[301,237],cf:"C",st:"holding"}}},
 
@@ -457,7 +462,7 @@ ahq:{ ech:"army", nation:"ru", arm:"hq", desig:"Allied H.Q.",
   note:"Allied strength is variously given as 73,000–89,000 with 278–334 guns: Schönhals's table sums to 82,575, and Duffy gives 80,000-87,000 with 278 pieces (read on his text layer); the 30th Bulletin claims 105,000, 25,000 of them Austrian. Roughly 16,000 were Austrian, by Schönhals's table (derived).",
   track:{
     0:{p:[408,198],st:"observing",obj:"Execute Weyrother's dispositions",cf:"B",act:"Kutuzov's headquarters at Krzenowitz, where the dispositions were read overnight. The emperors join the 4th Column on the plateau about 08:30-09:00"},
-    3:{p:[293,240],st:"surprised",cf:"A",act:"The Tsar has just ridden up and ordered the 4th Column forward (about 08:45; Russian Biographical Dictionary, 1903). Soult appears on the heights; in this map's reading, which no account read gives, Kutuzov orders the column to face about; part of the II Column is recalled"},
+    3:{p:[293,240],st:"surprised",cf:"B",act:"The Tsar has just ridden up and ordered the 4th Column forward (about 08:45; Russian Biographical Dictionary, 1903). Soult appears on the heights; in this map's reading, which no account read gives, Kutuzov orders the column to face about; part of the II Column is recalled"},
     4:{p:[303,235],st:"engaged",cf:"B",act:"Kutuzov wounded in the cheek"},
     6:{p:[404,220],st:"withdrawing",act:"Headquarters falls back toward Krzenowitz"},
     8:{p:[454,190],st:"withdrawing"},
@@ -481,14 +486,14 @@ kienmayer:{ ech:"div", nation:"at", arm:"mixed", desig:"Advance Guard, I Column"
   strength:6340, strengthNote:"6,340, used here, is Schönhals's table, its lines making about 3,400 foot and 2,940 horse (its total line prints 2,440 horses), with two cavalry batteries, undated; Sokolov 6,380 (3,440 foot and 2,940 horse with 12 guns; the sum derived). Duffy's order of battle heads it 6,780 with 12 light pieces, but its rows make 3,440 foot (with 340 pioneers) and 3,440 horse, 6,880 (1977, p. 182; the sum derived); his narrative calls the figure, like the others, over-optimistic and nominal (read on its text layer). Smith (1998) is cited, not read", guns:12,
   role:"Opens the battle. The Allied extreme left.",
   track:{
-    0:{p:[291,367],st:"forming",cf:"A",obj:"Take Telnitz and turn the French right",act:"Formed near Augezd before first light"},
-    1:{p:[236,398],st:"attacking",cf:"A",via:[[272,378],[247,397],[228,409]],obj:"Take Telnitz",act:"Attacks Telnitz; the village changes hands several times"},
+    0:{p:[291,367],st:"forming",cf:"B",obj:"Take Telnitz and turn the French right",act:"Formed near Augezd before first light"},
+    1:{p:[236,398],st:"attacking",cf:"B",via:[[272,378],[247,397],[228,409]],obj:"Take Telnitz",act:"Attacks Telnitz; the village changes hands several times"},
     2:{p:[222,402],cf:"B",st:"engaged"},
     7:{p:[242,400],cf:"C",st:"holding",act:"Its cavalry formed beyond the Telnitz defile, west of the Goldbach, its battalions and guns in Telnitz (Stutterheim; Schönhals), until the French came down behind the column. The point drawn, between Telnitz and the Satschan mere, is where Schönhals has Carneville's brigade face Vandamme's descent: this map's"},   /* the final audits' Stage 4 (CL-HIS-08): until then "Holding west of the Goldbach as the trap closes
        behind it" (B, since Stage 0), the act right by the readings and the point 0.9 km east of the drawn brook; the point kept (moving it west would need
        a hold, which decision 285 (a) does not cover), the act saying both, graded C */
     8:{tm:{dep:870,at:900,gr:"C",basis:"app narrative, unsourced",ev:["Vandamme takes the height above Augezd; the causeway comes under fire.","French artillery fires on the ice of the Satschan mere."],note:"falls back under fire: not before the causeway is under fire, c. 14:30, and over the neck before the ice is fired on, c. 15:00; shown across that range"},
-       p:[296,377],st:"retreating",cf:"A",via:[[247,397],[272,378]],obj:"Escape by the Augezd defile",
+       p:[296,377],st:"retreating",cf:"C",via:[[247,397],[272,378]],obj:"Escape by the Augezd defile",
        act:"Falls back over the neck of land between the meres under artillery fire"},
     9:{p:[269,436],cf:"C",st:"retreating",via:[[298,387]],ice:true,
        act:"Falls back across the frozen Satschan mere under artillery fire"}}},
@@ -498,13 +503,13 @@ dok:{ ech:"div", nation:"ru", arm:"inf", desig:"I Column",
   strength:13490, strengthNote:"13,490, this map's working figure (13,240 infantry and 250 cavalry, a transcription no source read prints), with 64 guns: Sokolov has 13,800 infantry and 200 Cossacks with 64 guns; Schönhals's table 12,730 in its recapitulation (13,730 on its own sum line); Duffy's order of battle 13,650 with 40 light and 24 heavy pieces, its rows making 13,050 infantry with 250 Cossacks and 240 pioneers (1977, pp. 182-183; the sums derived)", guns:64,
   role:"Main weight of the attack on Telnitz.",
   track:{
-    0:{p:[291,332],st:"forming",cf:"A",obj:"Follow Kienmayer through Telnitz and wheel north",act:"At the southern end of the Pratzen plateau"},
+    0:{p:[291,332],st:"forming",cf:"B",obj:"Follow Kienmayer through Telnitz and wheel north",act:"At the southern end of the Pratzen plateau"},
     1:{tm:{dep:420,gr:"A",basis:"source",ev:["Dokhturov's I Column leaves its camp as the disposition ordered"],note:"the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Buxhowden's and Kutuzov's reports give it (Kutuzov, documents, 1951, pp. 241-242, 255-258); the arrival is derived"},
-       p:[258,371],st:"advancing",cf:"A",act:"Leaves its camp at seven, as the disposition ordered, and descends toward the Goldbach (Buxhowden's and Kutuzov's reports)"},
-    2:{p:[232,397],st:"attacking",cf:"A",obj:"Force the crossing at Telnitz",act:"Pushes into Telnitz behind Kienmayer"},
+       p:[258,371],st:"advancing",cf:"C",act:"Leaves its camp at seven, as the disposition ordered, and descends toward the Goldbach (Buxhowden's and Kutuzov's reports)"},
+    2:{p:[232,397],st:"attacking",cf:"B",obj:"Force the crossing at Telnitz",act:"Pushes into Telnitz behind Kienmayer"},
     7:{p:[226,404],cf:"B",st:"engaged",act:"Attacked from the west by Friant and from the rear off the heights"},
     8:{tm:{dep:870,at:900,gr:"C",basis:"app narrative, unsourced",ev:["Vandamme takes the height above Augezd; the causeway comes under fire.","French artillery fires on the ice of the Satschan mere."],note:"as Kienmayer: the retreat under fire runs from c. 14:30 to c. 15:00"},
-       p:[268,384],st:"retreating",cf:"A",act:"Retreats south-east; part of the column crosses the frozen meres"},
+       p:[268,384],st:"retreating",cf:"C",act:"Retreats south-east; part of the column crosses the frozen meres"},
     9:{p:[265,429],cf:"C",st:"retreating",via:[[292,377]],ice:true,
        act:"Part of the column breaks south over the ice rather than queue for the defile"}}},
 
@@ -535,10 +540,10 @@ kamensky:{ ech:"bde", nation:"ru", arm:"inf", desig:"Brigade, II Column",
   role:"Allied initiative on the plateau, but whose is disputed: turned about on its own commander's judgement in Mikhailovsky-Danilevsky, citing Langeron's report; sent by Langeron in Schönhals; ordered onto the ridge by Kutuzov in his official report; no order of his named in Kutuzov's private relation of March 1806.",
   track:{
     2:{p:[259,316],st:"march",cf:"B",obj:"Follow the II Column to Sokolnitz",act:"Marching at the rear of Langeron's column"},
-    3:{p:[269,298],st:"countermarch",cf:"A",hold:true,obj:"Retake the Pratzeberg",act:"Kamensky sees the French on the height behind him, sends word to Langeron and turns his brigade about, in Mikhailovsky-Danilevsky's account citing Langeron's report (the accounts differ on who turned it, and none read gives the hour)"},   /* the final audits' Stage 4, owner decision 286 (a) (CL-HIS-07): the turn begins as phase 3 opens, on seeing the French
+    3:{p:[269,298],st:"countermarch",cf:"B",hold:true,obj:"Retake the Pratzeberg",act:"Kamensky sees the French on the height behind him, sends word to Langeron and turns his brigade about, in Mikhailovsky-Danilevsky's account citing Langeron's report (the accounts differ on who turned it, and none read gives the hour)"},   /* the final audits' Stage 4, owner decision 286 (a) (CL-HIS-07): the turn begins as phase 3 opens, on seeing the French
        climb (the act's own sequence; a declared hold, no hour read), arriving at the march ceiling; until then the default rule had the
        brigade turn as phase 2 opened, a phase before the climb, while SOURCE_NOTE, the event's dispute and the arrow said it turned in phase 3 */
-    4:{p:[279,289],st:"counterattack",cf:"A",obj:"Drive Saint-Hilaire off the crest",act:"Pushes the 10e Légère back off the summit before Thiébault stabilises the French line"},
+    4:{p:[279,289],st:"counterattack",cf:"B",obj:"Drive Saint-Hilaire off the crest",act:"Pushes the 10e Légère back off the summit before Thiébault stabilises the French line"},
     5:{p:[291,279],cf:"B",st:"engaged",act:"Fights on the crest alongside Jurczek's Austrians"},
     6:{p:[305,279],st:"broken",cf:"B",act:"Broken and ordered to retire by Kutuzov"},
     7:{p:[371,254],st:"retreating",cf:"C",act:"Ordered to retire by Kutuzov, it falls back east off the plateau behind the 4th Column. Its route after 11:15 is not documented: this track is a reconstruction"},
@@ -549,13 +554,13 @@ prz:{ ech:"div", nation:"ru", arm:"inf", desig:"III Column",
   strength:7700, strengthNote:"7,700, this map's working figure, with 30 guns: Schönhals's table gives 8,570 with 500 horse, Sokolov 8,000 infantry with 30 guns, and Duffy's order of battle 7,770 (1977, p. 183)",
   role:"Attacks the Sokolnitz castle and pheasantry; surrounded and destroyed as a formation.",
   track:{
-    0:{p:[290,282],st:"forming",cf:"A",obj:"Take the Sokolnitz castle and pheasantry"},
+    0:{p:[290,282],st:"forming",cf:"C",obj:"Take the Sokolnitz castle and pheasantry"},
     1:{tm:{dep:420,gr:"B",basis:"source",ev:["the disposition ordered all the columns to march at 07:00","as did the III Column in Przybyszewski's report","the II and III Columns at 07:30"],note:"the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Przybyszewski's report gives it (Kutuzov, documents, 1951, pp. 269-270); Schönhals has the II and III Columns leave at half past seven (1873, p. 160), and Stutterheim has the III Column only just off the height by Pratzen at about nine (1806, p. 60): grade B; the arrival is derived."},
        p:[266,296],cf:"C",st:"advancing"},
     2:{p:[215,341],st:"attacking",cf:"B",obj:"Take the castle and pheasantry",act:"Storms the castle grounds and the pheasantry"},
     4:{p:[215,341],st:"engaged"},
     7:{p:[215,341],st:"encircled",cf:"B",obj:"Break out toward Kobelnitz",act:"Cut off by Soult from the east and Davout from the west"},
-    8:{p:[227,309],st:"broken",cf:"A",moveMin:20,act:"Attempts to break out north toward Kobelnitz; the column disintegrates"}   /* timing inferred: holds at Sokolnitz until it is surrounded (~14:00, the file's own event), then breaks out */
+    8:{p:[227,309],st:"broken",cf:"B",moveMin:20,act:"Attempts to break out north toward Kobelnitz; the column disintegrates"}   /* timing inferred: holds at Sokolnitz until it is surrounded (~14:00, the file's own event), then breaks out */
     /* Stage 8, the follow-up 8J (decision 259 (a)): phases 2, 4 and 7 re-plotted at the castle and the pheasantry as corrected (LANDMARK_SITES.castle,
        WOODS[0]), where the acts put the column ("Storms the castle grounds and the pheasantry", until the final audits' WP-01 "the walled castle grounds and the pheasant enclosure"; the objective arrow's words that the
        model has the column there from phase 2 on, "Cut off by Soult from the east and Davout from the west"; Schönhals 1873, p. 160: its head "rückte
@@ -579,8 +584,8 @@ milo:{ ech:"div", nation:"ru", arm:"inf", desig:"Russian wing, IV Column",
   track:{
     0:{p:[325,230],st:"forming",cf:"B",obj:"Advance on Kobelnitz",act:"In two lines behind the III Column, which camped on the heights by Pratzen (Stutterheim; Schönhals); its distance from the village is this map's"},   /* the final audits' Stage 4 (CL-REC-06, the prior audit's G-3): until then
        A, "Formed on the plateau near Pratzen village", plotted 1.6 km from it; the readings give the sector, not the point */
-    2:{p:[299,238],st:"delayed",cf:"A",obj:"Advance on Kobelnitz",act:"Held up while Liechtenstein's cavalry crosses its front from left to right"},
-    3:{p:[290,237],st:"surprised",cf:"A",act:"Caught filing off the plateau as Soult appears on the crest"},
+    2:{p:[299,238],st:"delayed",cf:"B",obj:"Advance on Kobelnitz",act:"Held up while Liechtenstein's cavalry crosses its front from left to right"},
+    3:{p:[290,237],st:"surprised",cf:"B",act:"Caught filing off the plateau as Soult appears on the crest"},
     4:{p:[315,237],st:"counterattack",cf:"B",act:"Rallied by Kutuzov for a counterattack up the southern slope"},
     6:{p:[392,232],st:"withdrawing",hold:true},   /* the final audits' Stage 4, owner decision 285 (a): the column holds through its counterattack and withdraws as phase 6 opens (a design rule, no hour read) */
     8:{p:[461,161],cf:"C",st:"retreating",act:"Back across the brook, withdrawing on Austerlitz, where the Tsar orders Miloradovich to hold the town (his report; Mikhailovsky-Danilevsky). The point, halfway from Krzenowitz to Austerlitz, is this map's"},
@@ -593,8 +598,8 @@ kollo:{ ech:"div", nation:"at", arm:"inf", desig:"Austrian wing, IV Column",
   staff:"Brigades: Jurczek · Rottermund", parent:"col4",
   strength:9150, strengthNote:"9,150 infantry, the lines of Rottermund's and Jurczek's brigades in Schönhals's table (1873, p. 177); until the final audits' Stage 2 this map drew about 9,100",
   track:{
-    0:{p:[355,226],st:"forming",cf:"A",obj:"Follow the Russian wing toward Kobelnitz"},
-    2:{p:[325,229],st:"delayed",cf:"A",act:"Waiting for Liechtenstein's cavalry to clear its front"},
+    0:{p:[355,226],st:"forming",cf:"B",obj:"Follow the Russian wing toward Kobelnitz"},
+    2:{p:[325,229],st:"delayed",cf:"C",act:"Waiting for Liechtenstein's cavalry to clear its front"},
     3:{p:[324,233],cf:"C",st:"surprised"},
     4:{tm:{at:615,gr:"C",basis:"app narrative, unsourced",ev:["Jurczek's Austrians attack the Pratzeberg; French and Austrians briefly mistake each other's identity."],note:"the attack on the summit, c. 10:15 on this map, is the arrival at this plotted position; no source read gives the hour, and the sources tie the attack to Kamensky's"},
        p:[298,275],st:"counterattack",cf:"B",obj:"Retake the Pratzeberg",act:"Jurczek attacks the summit with Rottermund in support; the two sides briefly mistake each other's nationality"},
@@ -610,9 +615,9 @@ lich:{ ech:"corps", nation:"ru", arm:"cav", desig:"V Column", mix:{nation:"at", 
   role:"Deployed on the wrong flank overnight; its counter-march across the 4th Column's front contributed to that column's late start.",
   track:{
     0:{p:[296,243],st:"forming",cf:"B",obj:"Join the Allied right beyond Blasowitz",act:"Formed on the left by mistake; must ride north-west across the army's line of march"},
-    2:{p:[319,214],st:"countermarch",cf:"A",obj:"Reach the right wing",act:"Crossing the front of the 4th Column and holding it up"},
+    2:{p:[319,214],st:"countermarch",cf:"C",obj:"Reach the right wing",act:"Crossing the front of the 4th Column and holding it up"},
     3:{p:[317,191],cf:"C",st:"march"},
-    5:{p:[298,156],st:"charging",cf:"A",obj:"Break the French cavalry screen",act:"Charges with Uvarov's Russians against Kellermann; met by Nansouty's cuirassiers"},
+    5:{p:[298,156],st:"charging",cf:"B",obj:"Break the French cavalry screen",act:"Charges with Uvarov's Russians against Kellermann; met by Nansouty's cuirassiers"},
     6:{p:[341,152],cf:"C",st:"repulsed",hold:true},   /* decision 285 (a): holds through its charge, falls back as phase 6 opens */
     7:{p:[387,145],cf:"C",st:"withdrawing"},
     8:{p:[437,129],cf:"C",st:"retreating"},

@@ -608,11 +608,14 @@ try{
     return leavesOf(id,[]).some(k=>{ const c=confAt(k,clock); return !!(c&&c.interp); }); };
   const expKey=id=>{ const f=FORMATIONS[id]; let ex=null; if(f.track) for(let i=0;i<=curPhase;i++){ const e=f.track[i]; if(e&&e.claim) ex=e.claim; }
     if(ex) return ex; const k=CLAIM_FROM_CONF[aggConf(id,curPhase)]||"est"; return k==="fact"&&interpNow(id)?"interp":k; };
+  /* since the data task on the A grades (23 December 2026, decision 272 (a)) two positions of the 180 are graded A, so the five clocks below no longer meet an interpolated
+     "documented" position in the data. Every check runs on the data as they are, then again on one moving formation whose grades are A for as long as it runs, so that the
+     case still has to be met */
+  const GP="dok", gradedA=fn=>{ const tr=FORMATIONS[GP].track, was={}; Object.keys(tr).forEach(k=>{ if(tr[k].cf){ was[k]=tr[k].cf; tr[k].cf="A"; } }); try{ return fn(); } finally { Object.keys(was).forEach(k=>{ tr[k].cf=was[k]; }); } };
   { const mk=document.createElement, CL=Object.keys(CLAIM).map(k=>CLAIM[k].label), byCl={}; let made=[], nP=0, nV=0;
-    try{
-      document.createElement=t=>{ const x=mk(t); made.push(x); return x; };
+    const pills=ids=>{
       [T_MIN,525,600,700,880].forEach(t=>{ setClock(t);
-        Object.keys(FORMATIONS).forEach(id=>{ const want=expKey(id);
+        ids.forEach(id=>{ const want=expKey(id);
           [["card",compactCard],["dossier",dossierFormation]].forEach(([w,fn])=>{ made=[]; fn(id); nV++;
             const h=made.map(x=>x.innerHTML||"").join("\n"), P=[...h.matchAll(/<span class="pill claim-(\w+)">([\s\S]*?)<\/span>/g)];
             if(P.length!==1) throw new Error(id+" ("+w+") at "+fmtClock(t)+": "+P.length+" claim pills, want one");
@@ -624,22 +627,26 @@ try{
             if(/<span class="pill ghost">(Position|Timing) [ABC]<\/span>/.test(h)) throw new Error(id+" ("+w+") at "+fmtClock(t)+": a bare grade pill (Position or Timing and a letter)");
             const tp=h.match(/<span class="pill ghost">Timing[^<]*<\/span>/); if(tp&&!/^<span class="pill ghost">Timing: (dated|approximate|inferred) \([ABC]\)<\/span>$/.test(tp[0])) throw new Error(id+" ("+w+") at "+fmtClock(t)+": the timing pill reads "+tp[0]);
             if(CL.indexOf(txt)>=0) throw new Error(id+" ("+w+") at "+fmtClock(t)+": the pill carries CLAIM's words \""+txt+"\"");
-            nP++; byCl[cl]=(byCl[cl]||0)+1; }); }); });
+            nP++; byCl[cl]=(byCl[cl]||0)+1; }); }); }); };
+    try{
+      document.createElement=t=>{ const x=mk(t); made.push(x); return x; };
+      pills(Object.keys(FORMATIONS)); gradedA(()=>pills([GP]));
     } finally { document.createElement=mk; }
     if(!nP||["fact","est","recon","interp"].some(k=>!byCl[k])) throw new Error("position pills: "+nP+" pills read in "+nV+" views, classes "+JSON.stringify(byCl)+" (want all four: fact, est, recon, interp)");
     /* over the day's 85 ten-minute clocks: the app's key (posClaimOf) is the one computed here for every formation on the field, and the
        leaves' interpolated "documented" positions are counted (H-5 counted 825 such leaf samples on the step-3 data) */
     let nI=0, nS=0, nO=0;
-    for(let t=T_MIN;t<=T_MAX;t+=10){ setClock(t);
-      Object.keys(FORMATIONS).forEach(id=>{ if(!posNow(id)) return; nO++; const w=expKey(id), g=posClaimOf(id,aggConf(id,curPhase));
+    const day=ids=>{ for(let t=T_MIN;t<=T_MAX;t+=10){ setClock(t);
+      ids.forEach(id=>{ if(!posNow(id)) return; nO++; const w=expKey(id), g=posClaimOf(id,aggConf(id,curPhase));
         if(g!==w) throw new Error(id+" at "+fmtClock(t)+": posClaimOf gives "+g+", the pill's key is "+w);
-        if(FORMATIONS[id].track){ nS++; if(w==="interp") nI++; } }); }
+        if(FORMATIONS[id].track){ nS++; if(w==="interp") nI++; } }); } };
+    day(Object.keys(FORMATIONS)); gradedA(()=>day([GP]));
     if(!nI) throw new Error("position pills: no interpolated documented position in the day");
     /* the review of b2fc7b5: an explicit track claim wins over "interp" (no datum has both, so a temporary claim on an interpolated
        documented leaf), and under "Position: interpolated" the dossier's paragraph does not say "documented in the sources" while a
        grade-A position that is not interpolated does; an explicit claim other than its grade's brings CLAIM's own note (heightguns@8's "recon"
        until roadmap step 4; no track claim in the data differs from its grade since, so the data no longer exercise that path) */
-    { let probe=null;
+    gradedA(()=>{ let probe=null;
       for(let t=T_MIN;t<=T_MAX&&!probe;t+=10){ setClock(t); probe=Object.keys(FORMATIONS).find(id=>FORMATIONS[id].track&&posNow(id)&&expKey(id)==="interp")||null; }
       if(!probe) throw new Error("position pills: no interpolated documented leaf to probe");
       const tr=FORMATIONS[probe].track, k0=Object.keys(tr).map(Number).filter(k=>k<=curPhase).sort((a,b)=>b-a)[0], keep=tr[k0].claim;
@@ -661,10 +668,10 @@ try{
       try{ document.createElement=t=>{ const x=mk(t); made.push(x); return x; };
         if(conf(a0).indexOf(CONF_TEXT.A)<0) throw new Error(a0+": a documented position's dossier lacks CONF_TEXT.A"); }
       finally { document.createElement=mk; }
-      console.log("position pills: an explicit claim wins over \"interp\" ("+probe+"); the dossier under \"Position: interpolated\" says CONF_INTERP, not \"documented in the sources\" OK"); }
+      console.log("position pills: an explicit claim wins over \"interp\" ("+probe+"); the dossier under \"Position: interpolated\" says CONF_INTERP, not \"documented in the sources\" OK"); });
     console.log("position pills: "+nP+" claim pills in "+nV+" cards and dossiers at five clocks, each POS_CLAIM's words for its key ("+
       Object.keys(byCl).map(k=>k+" "+byCl[k]).join(", ")+"), none CLAIM's; over 85 clocks posClaimOf agrees for "+nO+" formation-samples, "+
-      nI+" of "+nS+" leaf samples interpolated between documented anchors (\"Position: interpolated\") OK"); }
+      nI+" of "+nS+" leaf samples interpolated between documented anchors (\"Position: interpolated\", met on "+GP+" with its grades A for the test) OK"); }
 
   /* decision 187 (roadmap step 4b part B): the claims on screen. In every formation's dossier at five clocks each claim tag names a live
      narrative statement (tools/step4/statements.js), its claim the statement's own (STATEMENT_CLAIMS), else its class's (CLAIM_BY_CLASS),
@@ -1243,26 +1250,23 @@ try{
   /* the December 2026 roadmap's PR 3 (MA-05; the owner's decision D3): every plotted position of every formation, counted here from data.js's tracks, is
      listed in its dossier once, in the day's order, with one of the two sentences: a reading's, linked, or that no source is named. The "Where" part
      says the same of the position it stands at, and of none while it marches */
-  { const mk=document.createElement, t0=clock; let made=[]; const bad=[], NONE=esc("No source is named for this position; it is this map's plot."), strip=h=>h.replace(/<[^>]+>/g,""); let n=0, nR=0, nW=0, nM=0, nA=0, nAs=0;
-    /* the grade's own text says of an A that the sources document it: where no reading is named, that it is still to be checked is said beside it, and nowhere else */
-    const HERE=esc("No reading recorded so far settles this place, so its grade is still to be checked."), LIST=esc("A grade A with no source named is still to be checked."), openA=(id,k)=>stateAt(id,k).cf==="A"&&!POS_BASIS[id+"@"+k];
+  { const mk=document.createElement, t0=clock; let made=[]; const bad=[], NONE=esc("No source is named for this position; it is this map's plot."), strip=h=>h.replace(/<[^>]+>/g,""); let n=0, nR=0, nW=0, nM=0, nA=0;
+    /* the grade's own text says of an A that the sources document it, so a reading is named beside every A (decision 272 (a); until the data task on the A grades 36 named none) */
     const LV=Object.keys(FORMATIONS).filter(id=>FORMATIONS[id].track);
     try{ document.createElement=t=>{ const x=mk(t); made.push(x); return x; };
     LV.forEach(id=>{ const want=Object.keys(FORMATIONS[id].track).map(Number).sort((a,b)=>a-b).filter(k=>Array.isArray(FORMATIONS[id].track[k].p)).map(k=>id+"@"+k);
       const h=posList(id), got=[...h.matchAll(/<span class="pos-basis" data-anchor="([^"]+)">([^]*?)<\/span><\/li>/g)]; n+=got.length;
       if(got.map(g=>g[1]).join()!==want.join()) bad.push(id+": lists "+got.map(g=>g[1]).join(" ")+", not "+want.join(" "));
-      const oa=want.filter(k=>openA(id,+k.split("@")[1])).length; nA+=oa; if((h.indexOf(LIST)>=0)!==(oa>0)) bad.push(id+": "+oa+" of its A positions name no reading, and its list "+(oa?"does not say":"says")+" that they are to be checked");
-      got.forEach(g=>{ if(g[2]===NONE) return; const b=POS_BASIS[g[1]], t=strip(g[2]); nR++;
+      got.forEach(g=>{ if(stateAt(id,+g[1].split("@")[1]).cf==="A"){ nA++; if(g[2]===NONE) bad.push(g[1]+": graded A, and its dossier says that no source is named for it"); } if(g[2]===NONE) return; const b=POS_BASIS[g[1]], t=strip(g[2]); nR++;
         if(!b||!/^The reading for this place: .+\.$/.test(t)||t.indexOf(esc(APPEARANCE_SOURCES[b.src].au+", "+b.at))<0||!/<a class="srclink" href="https:/.test(g[2])) bad.push(g[1]+": neither sentence: "+t); });
       const a=anchorList(id).filter(q=>q.p!==null);
       a.forEach((q,i)=>{ const w=i+1<a.length?legWindow(q,a[i+1]):null, at=t=>{ clock=t; curPhase=phaseAt(t); const L=legAt(id,t); return {L:L,h:(()=>{ made=[]; dossierFormation(id); return made.map(e=>e.innerHTML||"").join("\n"); })()}; };
-        const s=at(q.arr), row='<dt>'+esc(LABELS.basis.row)+'</dt>'; if(s.L&&s.L.a.ph===q.ph&&(!s.L.b||s.L.u<=0)&&posNow(id)){ nW++; if(s.h.indexOf(row+'<dd>'+posBasis(id,q.ph))<0) bad.push(id+"@"+q.ph+": standing there, its basis is not beside its position");
-          const o=openA(id,q.ph)&&s.h.indexOf(esc(CONF_TEXT.A))>=0; if(o) nAs++; if((s.h.indexOf(esc(CONF_TEXT.A)+" "+HERE)>=0)!==o||!o&&s.h.indexOf(HERE)>=0) bad.push(id+"@"+q.ph+": its grade "+(o?"not said":"said")+" to be checked"); }
-        if(w&&w[1]-w[0]>2){ const m=at((w[0]+w[1])/2); if(m.L&&m.L.u>0&&m.L.u<1){ nM++; if(m.h.indexOf(row)>=0) bad.push(id+": marching from "+q.ph+", a plotted position's basis is given for it"); if(m.h.indexOf(HERE)>=0) bad.push(id+": marching from "+q.ph+", its grade said to be checked"); } } }); });
+        const s=at(q.arr), row='<dt>'+esc(LABELS.basis.row)+'</dt>'; if(s.L&&s.L.a.ph===q.ph&&(!s.L.b||s.L.u<=0)&&posNow(id)){ nW++; if(s.h.indexOf(row+'<dd>'+posBasis(id,q.ph))<0) bad.push(id+"@"+q.ph+": standing there, its basis is not beside its position"); }
+        if(w&&w[1]-w[0]>2){ const m=at((w[0]+w[1])/2); if(m.L&&m.L.u>0&&m.L.u<1){ nM++; if(m.h.indexOf(row)>=0) bad.push(id+": marching from "+q.ph+", a plotted position's basis is given for it"); } } }); });
     } finally { document.createElement=mk; setClock(t0,{instant:true,force:true,camera:false}); }
     if(n!==180||LV.length!==32||nR!==Object.keys(POS_BASIS).length) bad.push(n+" positions over "+LV.length+" formations, "+nR+" with a reading of "+Object.keys(POS_BASIS).length+", not 180 over 32");
-    if(bad.length||!nW||!nM||!nA||!nAs) throw new Error("the plotted positions' basis (PR 3): "+(bad.slice(0,6).join("; ")||"a case never met")+" ("+nW+" standing, "+nM+" marching)");
-    console.log("the plotted positions' basis (MA-05, decision D3): "+n+" positions of "+LV.length+" formations, "+nR+" with a reading, "+(n-nR)+" with none named, "+nA+" of them A and said to be checked (standing at "+nAs+"); beside the position at "+nW+" anchors, never on "+nM+" marches OK"); }
+    if(bad.length||!nW||!nM||!nA) throw new Error("the plotted positions' basis (PR 3): "+(bad.slice(0,6).join("; ")||"a case never met")+" ("+nW+" standing, "+nM+" marching)");
+    console.log("the plotted positions' basis (MA-05, decision D3): "+n+" positions of "+LV.length+" formations, "+nR+" with a reading, "+(n-nR)+" with none named; each of the "+nA+" graded A names one (decision 272 (a)); beside the position at "+nW+" anchors, never on "+nM+" marches OK"); }
 
   /* Stage 8, implementation PR 8A (decision 251): the sources sheet gives each claim as recorded: the index and a dossier's list carry every
      claim's note and, in a dispute, the side each work supports beside that work (narrative.js's by[].side); nothing is typed */

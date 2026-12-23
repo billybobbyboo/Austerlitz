@@ -2,7 +2,8 @@
 /* The negative controls of the December 2026 roadmap's PR 3 ("The source trail"; MA-05, MA-17): each check it adds, run on a copy with the one thing it
    guards broken, must fail and say so; the build as it is must pass. Three sets: "live", the live block "trail" (tools/visual/trail.js) on a changed copy
    of the built page; "test", test.js's part on the links and the positions' basis, on a changed copy of the tree; "runtime", runtime-test.js's
-   (trail-rt.js: its two parts alone, about three minutes a run). The working tree is only read. Three run at a time.
+   (trail-rt.js: its two parts alone, about three minutes a run). Since the data task on the A grades (decision 272 (a)) also the rule that every
+   position graded A names its reading, by three ways of breaking it and in the dossier. The working tree is only read. Three run at a time.
    node tools/post-audit/trail-mutate.js [--set live|test|runtime] [--only word] */
 "use strict";
 const fs=require("fs"), os=require("os"), path=require("path"), {spawn}=require("child_process");
@@ -36,13 +37,15 @@ const CASES={ live:[
   ["an address typed in the sources","app.js","var READING_LINKS=/*READING_LINKS*/{};","var READING_LINKS=/*READING_LINKS*/{}; /* https://archive.org/download/x/page/n1.jpg */",/types a source's address/],
   ["an address changed in the product",HTML,"derkriegindeuts00schgoog/page/n171.jpg","derkriegindeuts00schgoog/page/n172.jpg",/the product's READING_LINKS is not the registers'/],
   ["the generator a leaf out","tools/reading_links.py","for k in range(int(m.group(1)), int(m.group(2) or m.group(1)) + 1):","for k in range(int(m.group(1)) + 1, int(m.group(2) or m.group(1)) + 2):",/is in no register for it/],
-  ["the generator without its second rule","tools/reading_links.py","for m in LEAF.finditer(","for m in [] and LEAF.finditer(",/none, though a register gives an address/]
+  ["the generator without its second rule","tools/reading_links.py","for m in LEAF.finditer(","for m in [] and LEAF.finditer(",/none, though a register gives an address/],
+  ["an A whose reading is taken out","app.js",'  "santon@0":{src:"corr11_1863", at:"pp. 441, 449", rd:"corr11.p441-449.santon-17e"},\n',"",/santon@0: graded A, and POS_BASIS names no reading for it/],
+  ["a B raised to A without a reading","data.js",'p:[309,207],cf:"B",via:','p:[309,207],cf:"A",via:',/gqg@6: graded A, and POS_BASIS names no reading for it/],
+  ["an A carried on to a position without a reading","data.js",'p:[268,328],cf:"C",','p:[268,328],',/lang@1: graded A, and POS_BASIS names no reading for it/]
  ], runtime:[
   ["the positions given under a reading","app.js","if(readHidden(id)) return '<p class=\"prose\">'+esc(readUnknown())+'</p>';\n  return '<p class=\"dt-note\">'","return '<p class=\"dt-note\">'",/dossier gives its plotted positions or their basis/],
   ["a position left out","app.js","return a.p!==null; }).map(function(a){\n    return '<li><b>'","return a.p!==null&&!(id==='dok'&&a.ph===7); }).map(function(a){\n    return '<li><b>'",/dok: lists/],
   ["a basis given on the march","app.js","if(lgp&&(!lgp.b||lgp.u<=0)) whr+=","if(lgp) whr+=",/marching from \d+, a plotted position's basis is given/],
-  ["an A without a reading, not said to be checked","app.js",'posUnread(id,lgp.a.ph)?" "','false?" "',/its grade not said to be checked/],
-  ["a B said to be checked","app.js",'s.cf==="A"&&!POS_BASIS','s.cf!=="C"&&!POS_BASIS',/its grade said to be checked/]
+  ["an A whose reading is taken out","app.js",'  "santon@0":{src:"corr11_1863", at:"pp. 441, 449", rd:"corr11.p441-449.santon-17e"},\n',"",/santon@0: graded A, and its dossier says that no source is named for it/]
  ] }[SET];
 const run=(cmd,args,o)=>new Promise(ok=>{ const c=spawn(cmd,args,o); let s=""; c.stdout.on("data",d=>s+=d); c.stderr.on("data",d=>s+=d); c.on("close",x=>ok({status:x,out:s})); });
 async function one(c,i){

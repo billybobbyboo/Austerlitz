@@ -10,6 +10,9 @@ Checked once, 2026-12-23, by `node tools/post-audit/links-open.js`; not part of 
 | www.turistika.cz | 1 | 0 |
 | ujezdubrna.cz | 1 | 1 |
 
+**Added by the data task on the A grades (23 December 2026):** three readings (`docs/step4-evidence/readings.md`, S9) and 2 new addresses, each fetched whole that day: [11344011bsb/page/n40.jpg](https://archive.org/download/11344011bsb/page/n40.jpg), [correspondancede11napouoft/page/n458.jpg](https://archive.org/download/correspondancede11napouoft/page/n458.jpg). The table below is the first
+run's; the others were not tried again.
+
 Not opened here:
 
 - https://www.turistika.cz/mista/ujezd-u-brna-kaple-sv-antonina-paduanskeho/detail: **could not be checked**. The site answers an automated request with a browser challenge (403); a person's browser is asked to pass it. Not worked around.

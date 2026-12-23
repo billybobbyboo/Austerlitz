@@ -83,6 +83,8 @@ the sites refused the dossier is whole.
 ## 5. The positions
 
 **14 name a reading, 166 say that no source is named.** The rule, the 14 and what stays open are in [`positions.md`](positions.md); four of the 14 on the owner's word of 23 December 2026.
+**Since then** the data task on the A grades has settled the 36 below: [`docs/a-grades-evidence/`](../a-grades-evidence/README.md). What follows is this pull request's own state.
+
 **36 of the 166 are graded A**, whose guarded text says "Position documented in the sources." Beside it the dossier now says that no reading settles the place yet and the grade is still to be
 checked. Checking them is a data task of its own.
 

@@ -4346,3 +4346,43 @@ Readings registered by the final audits' Stage 4 (6 November 2026), for owner de
 - Davout no. 127 p. 205 ("le 48e fut alors livré à lui-même dans Sokolnitz pendant près de trois quarts d'heure") and p. 207 (the 19e dragoons at a defile; the 25e left at Raigern): text layer only (the images were downloaded but not re-read after the first view was lost from the reader's context).
 - Czartoryski 1887, Ermolov 1865: searched on the text layer for the Guard's place (Czartoryski pp. 405-410; Ermolov pp. 30-40): nothing on the Guard's position or Blasowitz found.
 - The site of the Walkmühle (M-D's "Валькъ-Мюле", Sokolov's "Валькмюлле"), and whether it is no. 232's "Увельмюле" and Schönhals's "Waldmühle": not found in Wolny 1836 (archive.org `10011827bsb`, full-text search "Walk", "Mühle"); not established.
+
+## S9: the A grades with no reading named (23 December 2026)
+
+Read for the data task that took the 36 positions graded A with no reading named one by one (`docs/a-grades-evidence/README.md`; owner decision 272 (a): an A only where a
+reading of its own documents the position then). Three pages settle a place by name. The images are kept in `docs/a-grades-evidence/pages/`, unless an earlier stage kept them.
+The reader is a machine reader; a second machine reader read the pages of S9.1 and S9.2. Nothing here was read by a person.
+
+### S9.1 `stutterheim1806de.p37-38.first-column-1dec`
+
+- **source**: `stutterheim1806de`, pp. 37-38 (leaves n40, n41), the columns' march on 1 December, the first column's paragraph; images: https://archive.org/download/11344011bsb/page/n40.jpg (kept as `docs/a-grades-evidence/pages/stutterheim1806de-p37-n40.jpg`), https://archive.org/download/11344011bsb/page/n41_w1200.jpg (kept as `docs/final-stage4-evidence/pages/stutterheim1806de-p38-n41.jpg`).
+- **quote** (read on: page image): „1te Colonne unter dem General-Lieutenant Dochtorow, bestehend aus 24 Bataillonen Russen, marschirte links ab nach Herspitz, Wachan, Klein-Hostieradeck, und stellte sich in zwey / Linien auf den Anhöhen dieses Dorfes; ein Regiment Jäger wurde zu Aujest postirt, einem Dorfe zwischen dem Fuß des Berges und den Teichen von Menitz.“
+- **translation**: "1st column under Lt.-Gen. Dokhturov, 24 Russian battalions, marched off by the left to Herspitz, Wachan and Klein-Hostieradek and took post in two lines on the heights of that village; a regiment of jägers was posted at Aujest, a village between the foot of the hill and the ponds of Menitz."
+- **grade**: A (an officer present on the Allied side, printed 1806). **label**: fact.
+- **settles**: Stutterheim's place for the I Column on the night before the battle: in two lines on the heights of Klein-Hostieradek, the southern end of the Pratzen plateau, with a regiment of jägers down at Augezd. Schönhals (S7.21) agrees: on the height in front of Klein-Hostieradek, Augezd occupied; and S7.20 has the II Column to the right beside it.
+- **does not settle**: Any distance from the village; that the column still stood so at daybreak (it was to march at seven: the disposition, C1.1, and this author's p. 49, C6.7).
+- **bears on**: FORMATIONS.dok.track[0]; FORMATIONS.lang.track[0] (beside the I Column).
+- **status**: read on the page images by a machine reader, 23 December 2026 (p. 37 again at full size). A second machine reader read both pages without this entry before it and gave the same text and the
+  same place (p. 37 at half size). Not read by a person.
+
+### S9.2 `stutterheim1806de.p39.kienmayer-aujest`
+
+- **source**: `stutterheim1806de`, p. 39 (leaf n42), Kienmayer's paragraph (C5.5 has it with omissions, for the strengths); image: https://archive.org/download/11344011bsb/page/n42.jpg, kept as `docs/a-grades-evidence/pages/stutterheim1806de-p39-n42.jpg`.
+- **quote** (read on: page image): „Der General-Lieutenant Kienmayer marschirte in dem Augenblicke, da die Colonnen auf den Anhöhen vor Austerlitz und Krzenowitz anlangten, wo seine Truppen bisher gestanden hatten, über Pratzen vorwärts von Aujest, wo er um 9 Uhr Abends ankam; sein Corps bestand damahls aus 22 Escadronen Oesterreicher, 10 Escadronen Cosaken und 5 Bataillonen Croaten.“
+- **translation**: "Lt.-Gen. Kienmayer marched, at the moment when the columns arrived on the heights before Austerlitz and Krzenowitz where his troops had stood until then, by Pratzen to a place in front of Aujest, where he arrived at nine in the evening; his corps then consisted of 22 Austrian squadrons, 10 squadrons of Cossacks and 5 battalions of Croats."
+- **grade**: A (an officer present on the Allied side, printed 1806). **label**: fact.
+- **settles**: Kienmayer's corps in front of Aujest from nine in the evening of 1 December. The same author's p. 49 (C6.7) has it still standing there when the army marched at seven: "welches vorwärts von Aujest stand, wie wir gesehen haben".
+- **does not settle**: Any distance from the village, or on which side of the road "in front of" is; the outposts of its left wing, which stood that day at Satschan with a post by Menitz (p. 37).
+- **bears on**: FORMATIONS.kienmayer.track[0].
+- **status**: read on the page image by a machine reader, 23 December 2026, with p. 49 (leaf n52). A second machine reader read both pages and gave the same text and place. Not read by a person.
+
+### S9.3 `corr11.p441-449.santon-17e`
+
+- **source**: `corr11_1863`, p. 441, no. 9534, "Ordres", 1 December 1805, and p. 449, no. 9541, the 30th Bulletin, 3 December 1805 (leaves n450, n458; the step-2 register's §1.1 and §1.3, read again for the place alone); images: https://archive.org/download/correspondancede11napouoft/page/n450.jpg (kept as `docs/a-grades-evidence/pages/corr11_1863-p441-n450.jpg`), https://archive.org/download/correspondancede11napouoft/page/n458.jpg (kept as `docs/final-stage4-evidence/pages/corr11_1863-p449-n458.jpg`).
+- **quote** (read on: page image): (p. 441) « Ordre au 17e régiment d'infanterie légère de prendre position au Santon. » (p. 449) « La gauche du maréchal Lannes était appuyée au Santon, position superbe que l'Empereur avait fait fortifier, et où il avait fait placer dix-huit pièces de canon. Dès la veille, il avait confié la garde de cette belle position au 17e régiment d'infanterie légère; et certes elle ne pouvait être gardée par de meilleures troupes. »
+- **translation**: (p. 441) "Order to the 17th regiment of light infantry to take position at the Santon." (p. 449) "Marshal Lannes's left rested on the Santon, a superb position which the Emperor had had fortified and where he had had eighteen guns placed. From the day before he had entrusted the guard of this fine position to the 17th regiment of light infantry; and certainly it could not be guarded by better troops."
+- **grade**: A (an order of 1 December 1805 printed from the Dépôt de la guerre's text, and the Bulletin of 3 December). **label**: fact.
+- **settles**: The 17e légère and eighteen guns on the Santon from 1 December, by order and by the Bulletin two days later.
+- **does not settle**: Where on the hill the regiment and the guns stood; the regiment's number against Stutterheim, who has the 27th there (step-2 register §2.5: the 17e by the order, the Bulletin and Sokolov, S8.5).
+- **bears on**: FORMATIONS.santon.track[0].
+- **status**: read on the page images by a machine reader, 23 December 2026; both passages agree with the step-2 register's, read and second-read there. Not read by a person.

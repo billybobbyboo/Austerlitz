@@ -526,8 +526,14 @@ console.log("\nphases:",PHASES.length,"| chapters:",ANALYSIS.length,
       if(!field(r.text,"settles")) lerr.push(w+": the register's entry settles nothing"); const pg=b.at.match(/\d+(?:-\d+)?$/); if(!pg||field(r.text,"source").indexOf(pg[0])<0) lerr.push(w+": page "+b.at+" is not on the entry's source line");
       Object.keys(STATEMENT_CLAIMS).forEach(c=>(STATEMENT_CLAIMS[c].by||[]).forEach(z=>{ if(z.rd===b.rd&&z.at!==b.at) lerr.push(w+": "+c+" cites the same reading at "+z.at+", not "+b.at); })); });
     if(!nP) lerr.push("POS_BASIS names no reading");
+    /* the data task on the A grades (decision 272 (a)): an A only where a reading of its own documents the position, so every plotted position whose grade is A, declared or carried,
+       has its row; a grade raised to A, or a position added, without a reading fails here */
+    let nAg=0; ids.forEach(id=>{ const tr=FORMATIONS[id].track; if(!tr) return; let g="B";
+      Object.keys(tr).map(Number).sort((a,b)=>a-b).forEach(k=>{ if(tr[k].cf) g=tr[k].cf; if(!Array.isArray(tr[k].p)||g!=="A") return; nAg++;
+        if(!own(POS,id+"@"+k)) lerr.push(id+"@"+k+": graded A, and POS_BASIS names no reading for it (decision 272 (a): name the reading, or lower the grade)"); }); });
+    if(!nAg) lerr.push("no position is graded A: the rule has nothing to hold");
     lerr.forEach(e=>errs.push("the source trail: "+e));
-    console.log("the source trail: "+cited.size+" readings cited, "+(cited.size-none.length)+" linked by "+nU+" links to "+pages.size+" pages, none for "+none.join(", ")+"; "+nP+" plotted positions with a reading that names them"+(lerr.length?"; "+lerr.length+" errors":"")); } }
+    console.log("the source trail: "+cited.size+" readings cited, "+(cited.size-none.length)+" linked by "+nU+" links to "+pages.size+" pages, none for "+none.join(", ")+"; "+nP+" plotted positions with a reading that names them, the "+nAg+" graded A among them"+(lerr.length?"; "+lerr.length+" errors":"")); } }
 /* T-3 (docs/FINAL_AUDIT.md): a warning fails unless it is acknowledged here by its exact text, with the reason it stands and where that is
    recorded ({w, why, see}); an acknowledged warning that is no longer raised fails too, until its entry is removed. One since decision 213 (b). */
 const KNOWN_WARN=[

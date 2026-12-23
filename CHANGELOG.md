@@ -1,8 +1,35 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · The A grades that named no reading (a data task)
+
+**Status: on `claude/gallant-cori-z81adr`, a draft PR into `main`, for review, not merged.** The task PR 3 handed on: 37 positions were graded A, "Position documented in the sources.", and 36 of them named no
+reading. Each was taken on its own under owner decision 272 (a): an A only where a reading of its own documents the position then; B where a reading places the formation relative to a named place; C where none
+does. The evidence, anchor by anchor, is in `docs/a-grades-evidence/`.
+
+- **Changed: `FORMATIONS`, 35 grades (`cf`), nothing else in it.** No point, hour, status, objective or sentence moved, and every other guarded declaration is identical (142 of 143).
+  - **A kept, its reading named** (1): `santon@0`, the 17e légère on the Santon by the order of 1 December and the 30th Bulletin.
+  - **A to B** (26): `kienmayer@0`, `dok@0`, `gqg@6`, `sthilaire@0`, `sthilaire@3`, `sthilaire@4`, `vandamme@3`, `vandamme@6`, `vandamme@8`, `legrand@0`, `legrand@1`, `friant@3`, `caffarelli@0`, `caffarelli@5`, `kellermann@5`, `guard_cav@6`, `ahq@3`, `kienmayer@1`, `dok@2`, `kamensky@3`, `kamensky@4`, `prz@8`, `milo@2`, `milo@3`, `kollo@0`, `lich@5`.
+  - **A to C** (9): `sthilaire@7`, `vandamme@0`, `nansouty@5`, `kienmayer@8`, `dok@1`, `dok@8`, `prz@0`, `kollo@2`, `lich@2`.
+  - On the whole map: A 37 to 2, B 97 to 123, C 46 to 55. The other A, `lang@0`, already named its reading and was not one of the 36.
+- **Why.** For most, the readings give a sector (a village, a stretch of the stream, a height) and the point in it is this map's: B. Nine have no reading for that hour, or readings that put the
+  formation elsewhere: C. Four of the nine are plotted against the readings (`vandamme@0`, `kienmayer@8`, `dok@8`, `prz@0`); their places are not corrected here.
+- **Three readings added** (`docs/step4-evidence/readings.md`, S9), read on the page images: Stutterheim pp. 37-38 (Dokhturov's camp) and p. 39 (Kienmayer's), and the order and the Bulletin for the Santon. Their
+  positions name them in the dossier (`POS_BASIS`: 14 rows to 17).
+- **A standing rule**: `test.js` fails on a position graded A, declared or carried forward, that names no reading. The dossier's line that such a grade "is still to be checked" is removed, since none is.
+- **How it was judged**: my verdicts first, fixed in a file; then two machine readers without them. They agreed on 30 of 36; the six others and the one where both readers were overruled (`kienmayer@0`) are listed with
+  their reasons. No person read these pages.
+- **Two checks changed, neither loosened.** `runtime-test.js` and the self-test each looked in the data for a formation moving between two positions graded A, to see that its pill says "interpolated". There is none
+  now. Both still judge every formation on the data as they are, then meet that case on one formation whose grades are A for that look alone.
+- **`check:data`'s reference** moved: was `archive/evidence1-e527b29e.html`; is `archive/agrades-6e632d85.html`.
+- **Build**: `austerlitz-command-map.html` 3,230,669 bytes, md5 `6e632d8566bac5ed8e2ba17cfb547643` (was 3,229,100, `268c5918...`); `check:baseline`'s recorded hash moved to it.
+- **What stays uncertain**: B against C, and "in front of" or "on the heights of" a village as A or B, are judgements on the rule's words. 109 positions graded B still say that no source is named, though the
+  reviews name readings for the sector of many. What the readers noticed in the texts and the plot is listed there and not changed.
+- **What moves on screen**: a name whose grade falls takes its B or C badge and is up to 21 px wider. In the 17 views compared item by item with the last build (Chromium 159), no view drops more labels; one drops one
+  fewer (the Overview, where the Zuran's name now stands), three (that one among them) have names moved or wider, fourteen are identical.
+
 ## 2026-12 · The source trail
 
-**Status: on `claude/gallant-cori-z81adr`, a draft PR into `main`, for review, not merged.** PR 3 of `docs/audit-2026-12/ROADMAP.md`. It was made from PR 2's branch (#119, since merged,
+**Status: merged into `main` by the owner (#120, `d6b8002`).** PR 3 of `docs/audit-2026-12/ROADMAP.md`. It was made from PR 2's branch (#119, since merged,
 `2475a2f`, with no change to this build). **Presentation only**: every guarded declaration is identical, `check:data`'s reference stays `archive/evidence1-e527b29e.html`. No data, historical wording, claim, grade,
 position, limit or baseline measure changes. The evidence is in `docs/pr3-source-trail/README.md`. One commit a part. Four can be taken out alone; the dossier's order is the frame three of them stand
   in and goes out with them (section 8 there, each tried).
@@ -24,7 +51,7 @@ position, limit or baseline measure changes. The evidence is in `docs/pr3-source
   focus. The sheet now opens at its head, and Tab brings its close into view.
 - **The owner's answers of 23 December 2026** ("Your recommendations for all"), presentation only: four of the nine positions nearest to a yes accepted (`lang@0`, `rg_cav@0`, `heightguns@8`,
   `kienmayer@2`), five not, each with its reason; and at the 36 positions graded A with no reading named, the dossier says beside the grade's guarded text that the grade is still to be checked.
-  No grade, no guarded text changed. Checking those 36 under decision 272 (a) is a data task of its own, not begun.
+  No grade, no guarded text changed. Checking those 36 under decision 272 (a) is a data task of its own (since done, above).
 - **Build**: `austerlitz-command-map.html` 3,229,100 bytes, md5 `268c5918543c44f6945a57c2a9450671` (was 3,171,941, `924b8a65...`); `check:baseline`'s recorded hash moved to it.
 - **What stays uncertain**: which readings settle a place is in part a judgement; what is open is in `positions.md`, and shows the second sentence. 34 positions stand under a sentence that names a
   source for what the formation did.
