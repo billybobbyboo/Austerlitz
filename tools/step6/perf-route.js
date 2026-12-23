@@ -24,7 +24,7 @@
    The developer readout's "frames drawn/s" (the ` key) is not a frame rate: the app renders on demand and idles; it is not used. */
 (function(root){
   "use strict";
-  var VERSION="step6-perf-route 4";   /* 4: the final audits' Stage 7, WP-12 (CL-PERF-03, -05, -07; below) */
+  var VERSION="step6-perf-route 5";   /* 4: the final audits' Stage 7, WP-12 (CL-PERF-03, -05, -07; below); 5: the December 2026 audit's PR 2: the order (routePlan) */
   /* the route: the views of the brief, with the harness's own camera for each (tools/visual/cases.js) */
   var OV=[-27,272,41,-27,0,9], FIELD=[-195,92,156,-33,4,-2];
   var PRATZEN={map:[285,289], dir:[-1.0,0.13,0.18], r:70};
@@ -43,6 +43,18 @@
   /* the played segments: Play under Follow from 08:30. Ten clock minutes at 4x last a quarter of a second (MIN_PER_SEC 10 x 4 = 40 clock
      minutes a second), too few frames to measure; so each played segment runs for its seconds and records the clock it covered */
   var PLAYED=[{id:"play-4x", speed:4, t:510}, {id:"play-half", speed:0.5, t:510}];
+  /* the ordinary route's segments in the order they run (the December 2026 audit's PR 2, docs/audit-2026-12/ROADMAP.md): each view held, moved and,
+     for the DIAG views, moved without the figures and without the effects, then the played segments. reverse (?order=reverse in perf-run.html, or
+     run(w,{reverse:true})): the same segments last to first, Play first and the Overview last. In one fixed order a view and how long the device has
+     been running cannot be told apart; run both ways, a view that is slow in both is slow, and one slow only late is the device's. The refresh is
+     measured first and last in either. The phone's and the bracketed routes have orders of their own and take no other */
+  function routePlan(reverse){
+    var P=[];
+    VIEWS.forEach(function(v){ P.push({id:v.id,kind:"held",v:v}); P.push({id:v.id,kind:v.move,v:v});
+      if(DIAG.indexOf(v.id)>=0){ P.push({id:v.id,kind:v.move+" -figures",v:v}); P.push({id:v.id,kind:v.move+" -effects",v:v}); } });
+    PLAYED.forEach(function(p){ P.push({id:p.id,kind:"played",p:p}); });
+    return reverse?P.reverse():P;
+  }
   var SECS={idle:3, held:4, move:6, played:12, warm:0.5};
   /* decision 236's phone route (docs/STEP6_SPEC.md section 14): its version, the candidates in the order the rule reads them (the reference,
      the figures hidden, last), the warm-up and each block's seconds (design values), and the rounds */
@@ -249,6 +261,7 @@
     var BR=o.cull?BRACKETS.cull:o.fx?BRACKETS.fx:o.gait?BRACKETS.gait:null;
     var out={version:BR?BR.version:o.phone?PHONE_VERSION:VERSION, started:new Date().toISOString(), device:null, build:null, refreshMs:null, segments:[], notes:[]};
     if(o.phone) out.route="phone"; if(BR) out.route=BR.word;
+    out.order=o.reverse&&!BR&&!o.phone?"reverse":"forward"; if(o.reverse&&out.order!=="reverse") out.notes.push("order=reverse is the ordinary route's: this route ran in its own order");
     function want(id){ return !only||only.indexOf(id)>=0; }
     var seq=Promise.resolve();
     function then(f){ seq=seq.then(f); }
@@ -266,28 +279,29 @@
         out.segments.push(summarise("idle","idle",rows,{note:"the app's loop paused by this script: the display's own refresh"}));
         out.device=device(); });
     });
-    if(BR) bracketRoute(BR); else if(o.phone) phoneRoute(); else VIEWS.forEach(function(v){
-      if(!want(v.id)) return;
-      then(function(){ log(v.id); apply(v.spec); return wait(w,600).then(function(){ return sample(SECS.held*scale,null,true); })
+    if(BR) bracketRoute(BR); else if(o.phone) phoneRoute(); else routePlan(!!o.reverse).forEach(function(x){
+      if(!want(x.id)) return;
+      if(x.p) return played(x.p);
+      var v=x.v;
+      if(x.kind==="held") then(function(){ log(v.id); apply(v.spec); return wait(w,600).then(function(){ return sample(SECS.held*scale,null,true); })
         .then(function(rows){ out.segments.push(summarise(v.id,"held",rows,{note:v.note})); }); });
-      then(function(){ apply(v.spec); return wait(w,300).then(function(){ return sample(SECS.move*scale,MOVE[v.move](),true); })
+      else if(x.kind===v.move) then(function(){ log(v.id+" "+v.move); apply(v.spec); return wait(w,300).then(function(){ return sample(SECS.move*scale,MOVE[v.move](),true); })
         .then(function(rows){ out.segments.push(summarise(v.id,v.move,rows)); }); });
-      if(DIAG.indexOf(v.id)>=0){
+      else if(x.kind===v.move+" -figures")
         then(function(){ log(v.id+" no figures"); apply(v.spec); figuresHidden(true);
           return wait(w,300).then(function(){ return sample(SECS.move*scale,MOVE[v.move](),true); })
           .then(function(rows){ figuresHidden(false); out.segments.push(summarise(v.id,v.move+" -figures",rows,{note:"figures and standards hidden"})); }); });
+      else
         then(function(){ log(v.id+" effects off"); apply(v.spec); var was=G("FX.on"); w.setFXEnabled(false);
           return wait(w,300).then(function(){ return sample(SECS.move*scale,MOVE[v.move](),true); })
           .then(function(rows){ w.setFXEnabled(was); out.segments.push(summarise(v.id,v.move+" -effects",rows,{note:"Visual effects off (the F key)"})); }); });
-      }
     });
-    if(!o.phone&&!BR) PLAYED.forEach(function(p){
-      if(!want(p.id)) return;
+    function played(p){
       then(function(){ log(p.id); apply({t:p.t, presentation:"watch", mode:"terrain", cam:FIELD}); w.setFollow(true); D.settle(30);
         w.setSpeed(p.speed); var c0=G("clock"); w.togglePlay();
         return sample(SECS.played*scale).then(function(rows){ var c1=G("clock"); if(G("playing")) w.stopPlay(); w.setSpeed(0.5);
           out.segments.push(summarise(p.id,"played",rows,{note:"Play at "+p.speed+"x under Follow from 08:30, Watch", clockFrom:r1(c0), clockTo:r1(c1), follow:!G("freeCam")})); }); });
-    });
+    }
     /* ---- decision 236 (docs/STEP6_SPEC.md section 14): the phone route. The heavy view that dropped in every segment of P1 and P2 (phase 8's
        Overview, orbiting) and Play at the visitor's half speed under Follow, each drawn first as it is for PHONE.warm seconds until the phone
        slows, then in bracketed blocks, A C1 A C2 ... A, A the drawing as it is, each candidate between two As, twice: a candidate is compared
@@ -381,7 +395,7 @@
   function pad(s,n){ s=String(s==null?"-":s); while(s.length<n) s=" "+s; return s; }
   function format(r){
     var d=r.device||{}, L=[];
-    L.push("Austerlitz step 6 frame-time route ("+r.version+"), "+r.started);
+    L.push("Austerlitz step 6 frame-time route ("+r.version+"), "+r.started+(r.order==="reverse"?"; the views in reverse order, last to first":""));
     L.push("device: "+d.ua);
     L.push("GPU: "+d.glVendor+" / "+d.glRenderer+"; WebGL2 "+d.webgl2+"; cores "+d.cores+"; memory "+d.memoryGB+" GB");
     L.push("screen "+(d.screen||[]).join("x")+", viewport "+(d.viewport||[]).join("x")+", devicePixelRatio "+d.dpr+", drawn at "+d.pixelRatio+" ("+(d.buffer||[]).join("x")+
@@ -399,6 +413,7 @@
   }
   var API={run:run, format:format, VERSION:VERSION, PHONE_VERSION:PHONE_VERSION, PHONE:PHONE, CULL_VERSION:CULL_VERSION, FX_VERSION:FX_VERSION, GAIT_VERSION:GAIT_VERSION, CULLR:CULLR, BRACKETS:BRACKETS, cullVerdict:cullVerdict, bracketVerdict:bracketVerdict, VIEWS:VIEWS, DIAG:DIAG, PLAYED:PLAYED, SECS:SECS, last:null};
   API.refreshStats=refreshStats;   /* WP-12: for route-check.js --unit */
+  API.routePlan=routePlan;         /* the order, for the same */
   root.AUS_PERF=API;
   /* pasted into the console of the build's own page: run there at once */
   if(root.AUSTERLITZ_DEBUG&&root.AUSTERLITZ_DEBUG.applyCase&&!root.AUS_PERF_NO_AUTORUN){

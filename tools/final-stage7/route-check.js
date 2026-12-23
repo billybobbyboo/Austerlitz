@@ -19,7 +19,17 @@ const vm=require("vm"), path=require("path"), bad=[];
     if(JSON.stringify(Object.keys(o.hist).sort().map(k=>[k,o.hist[k]]))!==JSON.stringify(Object.keys(H).sort().map(k=>[k,H[k]]))) bad.push("refreshStats' histogram "+JSON.stringify(o.hist));
     if(o.iv.join()!=="16.7,33.4,16.6,50.1,25,17,32") bad.push("refreshStats' intervals "+o.iv.join());
     const z=RS([10,20],null); if(z.missedPct!==undefined&&z.missedPct!==null) bad.push("refreshStats without a refresh gives a share"); } }
-if(process.argv[2]==="--unit"){ if(bad.length){ bad.forEach(b=>console.log("FAIL "+b)); process.exit(1); } console.log("the route's refresh arithmetic on known intervals OK"); process.exit(0); }
+/* the route's order (the December 2026 audit's PR 2): forwards the segments every earlier version ran, in their order, written here; in reverse the same
+   ones last to first, none lost and none twice */
+{ const box={console:{log(){},error(){}}}; vm.createContext(box); vm.runInContext(fs.readFileSync(path.join(__dirname,"..","step6","perf-route.js"),"utf8"),box);
+  const RP=box.AUS_PERF&&box.AUS_PERF.routePlan, S=p=>Array.from(p).map(x=>x.id+" "+x.kind);
+  const F=["overview held","overview orbit","overview orbit -figures","overview orbit -effects","pratzen-low-4x held","pratzen-low-4x orbit","pratzen-low-4x orbit -figures","pratzen-low-4x orbit -effects",
+    "pratzen-low-1x held","pratzen-low-1x orbit","pratzen-low-10x held","pratzen-low-10x orbit","ph8-overview held","ph8-overview orbit","ph8-overview orbit -figures","ph8-overview orbit -effects",
+    "paper held","paper pan","eye held","eye look","play-4x played","play-half played"];
+  if(typeof RP!=="function") bad.push("the route exports no routePlan");
+  else { if(S(RP(false)).join("|")!==F.join("|")) bad.push("the route forwards runs "+S(RP(false)).join(", "));
+    if(S(RP(true)).join("|")!==F.slice().reverse().join("|")) bad.push("the route in reverse runs "+S(RP(true)).join(", ")); } }
+if(process.argv[2]==="--unit"){ if(bad.length){ bad.forEach(b=>console.log("FAIL "+b)); process.exit(1); } console.log("the route's refresh arithmetic on known intervals and its order, forwards and in reverse, OK"); process.exit(0); }
 const j=JSON.parse(fs.readFileSync(process.argv[2],"utf8")), r=j.report||j, R=r.refreshMs;
 if(!/route (4|[5-9])|route [2-9]$/.test(r.version||"")) bad.push("version "+r.version+": not a WP-12 route");
 if(!("refreshEndMs" in r)) bad.push("no refreshEndMs (the refresh measured again at the end)");
@@ -40,6 +50,10 @@ let n=0, played=0;
   if(s.frames>0&&!(s.clockFrom!=null&&s.clockTo!=null&&(s.frames>=2?s.clockTo>s.clockFrom:s.clockTo>=s.clockFrom))) bad.push(k+": the clock it covered "+s.clockFrom+" to "+s.clockTo+" over "+s.frames+" frames");
   if(s.kind==="played"&&!(s.clockFrom!=null&&s.clockTo!=null&&s.clockTo>s.clockFrom)) bad.push(k+": Play's block without its clock covered ("+s.clockFrom+" to "+s.clockTo+")"); });
 if(!n) bad.push("no segment with frames");
+/* the segments ran in the order the report states (version 5) */
+if(r.order){ const box={console:{log(){},error(){}}}; vm.createContext(box); vm.runInContext(fs.readFileSync(path.join(__dirname,"..","step6","perf-route.js"),"utf8"),box);
+  if(!r.route){ const P=Array.from(box.AUS_PERF.routePlan(r.order==="reverse")).map(x=>x.id+" "+x.kind), Q=(r.segments||[]).filter(s=>s.kind!=="idle").map(s=>s.id+" "+s.kind);
+    let i=-1; Q.forEach(q=>{ const k=P.indexOf(q); if(k<=i) bad.push("the segment "+q+" out of its order ("+r.order+")"); i=k; }); } }
 if(!played) bad.push("no played segment");
 if(bad.length){ bad.slice(0,12).forEach(b=>console.log("FAIL "+b)); console.log("route report: "+bad.length+" findings"); process.exit(1); }
 console.log("route report ("+r.version+"): "+n+" segments with frames, "+played+" played; every segment's intervals, histogram, refresh shares, maxima and settings as recorded OK");
