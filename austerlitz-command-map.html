@@ -1736,6 +1736,7 @@ $Id$
          clock plays (a row for every encoding drawn, WP-08) -->
     <div class="k" data-lg="tiers"><span>a light plate: an event at about this hour &middot; a plate with a light edge: a formation it names, or the selection</span></div>
     <div class="k" data-lg="calm"><span>Watch, while the clock plays: only these are named; pause for every name</span></div>
+    <div class="k" data-lg="cast"><span>the opening: only the formations in the action and the live events are named</span></div>
     <div class="k" data-lg="foot"><span>French formation, its footprint</span><span class="sw" data-key="foot-fr"></span></div>
     <div class="k" data-lg="foot"><span>Allied formation, its footprint</span><span class="sw" data-key="foot-al"></span></div>
     <!-- Stage 8, implementation PR 8B (decision 239): on the landscape every formation drawn as figures is outlined on the ground in its side's
@@ -12371,17 +12372,22 @@ function liveEvents(t){
    event is announced early while the row holds one that has happened: a row takes in an event of the phase before where only it is under way);
    where none of the row is live, the first of liveEvents, as before.
    Under "Whose eyes?" only an event whose side that headquarters commands may lead, and only once it has begun; else none does, and the phase
-   stands alone. EVENTS and liveEvents are guarded data and unchanged: the map's labels, Follow and the dossiers read them as before */
+   stands alone. EVENTS and liveEvents are guarded data and unchanged: the map's labels, Follow and the dossiers read them as before.
+   cast (the audit's MA-21, in the opening only; its treatment A with both sides named): in the row of each phase the opening stops in, the formations in the
+   action the step tells, attackers then attacked, the only ones the Landscape names while that step shows (openingCast). Who is fighting is the data's
+   (each formation's track and the row's events); 04:00, before the fighting, has both headquarters, the columns of the counter-march and IV Corps'
+   divisions opposite them; 10:30 the crest, the Guard's attack and Buxhowden's columns, which its words name (out of that step's frame); 14:30 the French centre with
+   Friant, and the Allied left */
 var PHASE_LEAD=[
-  {lead:["counter-march","raigern"]},                               /* 04:00 Dispositions in the dark */
+  {lead:["counter-march","raigern"], cast:["ahq","lich","milo","kollo","gqg","sthilaire","vandamme","legrand"]},   /* 04:00 Dispositions in the dark */
   {lead:["telnitz","columns-move"]},                                /* 07:00 The Allied left opens the battle */
   {lead:["decision","sokolnitz"]},                                  /* 08:00 Sokolnitz, the castle and the pheasantry */
-  {lead:["face-about","pratzen-village","soult"]},                  /* 08:45 Soult storms the heights */
+  {lead:["face-about","pratzen-village","soult"], cast:["sthilaire","vandamme","milo","kollo","kamensky"]},   /* 08:45 Soult storms the heights */
   {lead:["kamensky","telnitz-retaken","kursk"]},                    /* 09:30 The crisis on the Pratzeberg */
-  {lead:["pratzeberg","kursk"]},                                    /* 10:30 The northern battle decided */
+  {lead:["pratzeberg","kursk"], cast:["sthilaire","vandamme","legrand","friant","milo","kollo","kamensky","rg_inf","rg_cav","buxhowden","dok","lang","prz"]},   /* 10:30 The northern battle decided */
   {lead:["guard-attack","guard-broken"]},                           /* 11:15 The Russian Guard at Stare Vinohrady */
   {lead:["sokolnitz-falls","wheel","guard-broken"]},                /* 12:45 The centre turns south */
-  {lead:["end","ice","augezd"]},                                    /* 14:30 Augezd, the ponds and the ice */
+  {lead:["end","ice","augezd"], cast:["vandamme","sthilaire","heightguns","legrand","friant","buxhowden","kienmayer","dok","lang","prz"]},   /* 14:30 Augezd, the ponds and the ice */
   {lead:[]}                                                         /* 17:00 The reckoning */
 ];
 function leadEvent(t,view){
@@ -12390,6 +12396,12 @@ function leadEvent(t,view){
   PHASE_LEAD[phaseAt(t)].lead.forEach(function(id){ L.forEach(function(x){ if(x.e.id===id) R.push(x); }); });
   var B=R.filter(function(x){ return evWindow(x.e)[0]<=t; }), x=B[0]||R[0]||L[0];
   return x?x.e:null;
+}
+/* the formations the opening's step names, by id, or null outside a step (while the clock plays between two steps the Landscape is as everywhere else) */
+function openingCast(){
+  if(!OPENING.on||OPENING.play||OPENING.k<0) return null;
+  var c=PHASE_LEAD[curPhase].cast, o={}; if(!c) return null;
+  c.forEach(function(id){ o[id]=1; }); return o;
 }
 function actOf(ph){
   for(var i=0;i<ACTS.length;i++) if(ACTS[i].phases.indexOf(ph)>=0) return ACTS[i];
@@ -13855,10 +13867,12 @@ function mlAgeAfter(order){
      focus draws a tier 3 item on the plate (under its ring).
    Watch while the clock plays (MLT.calm; UA-15): tier 3 is not drawn (state "calm": neither placed nor dropped). The items stay in the layer:
    the keyboard reaches them and the focus draws one, a hovered or selected formation is tier 2 and drawn, and a pause brings them back.
+   The opening's four steps (the December 2026 audit's MA-21; MLT.cast, openingCast): the same set, with the formations in the action the step tells (PHASE_LEAD's cast) tier 2
+   in place of those a live event names, so that both sides of it are named and nothing else but the live events.
    What a reading does not know, the level of detail, the ground's occlusion and the layers' switches decide what is collected, as before: a tier
    only orders and draws what they allow. No tier changes a label's box, so every placement outside Play is the placement before step 2.
    MLT.LIVE is the audit's prototype's; MLT.PRI and MLT.GROW are design values; tools/visual/ux2.js holds the behaviour */
-var MLT={LIVE:0.3, PRI:1.5, GROW:2, on:false, calm:false, live:{}, ev:{}, vw:0, stats:{t1:0,grown:0}};
+var MLT={LIVE:0.3, PRI:1.5, GROW:2, on:false, calm:false, cast:null, live:{}, ev:{}, vw:0, stats:{t1:0,grown:0}};
 function mlTierPrep(){
   MLT.on=(mode==="terrain"); MLT.calm=MLT.on&&presentation==="watch"&&!!playing; MLT.live={}; MLT.ev={};
   if(!MLT.on||!eventGroup||!eventGroup.visible) return;
@@ -13866,6 +13880,8 @@ function mlTierPrep(){
     MLT.live[e.id]=1;
     (e.forms||[]).forEach(function(id){ for(var x=id,g=0;x&&FORMATIONS[x]&&g<6;x=FORMATIONS[x].parent,g++) MLT.ev[x]=1; }); }
 }
+/* the opening's step in place of the clock's: its cast tier 2, tier 3 not drawn (after mlTierPrep, which stays as it was for every other view) */
+function mlCast(){ MLT.cast=MLT.on?openingCast():null; if(MLT.cast){ MLT.calm=true; MLT.ev=MLT.cast; } }
 /* the surface a drawn item stands on, by its tier ("" as before step 2, "1" the accent plate, "2" the plate, "q" none); prot: the keyboard's
    focus or its forced place, which draws a tier 3 item on the plate. Written only when it changes; no size changes here (tier 1's size at
    t-live is mlGrow's, after the placement) */
@@ -13925,6 +13941,7 @@ function mlCollect(){
     mlContent(it,["n",id,PL,S.cf,S.know].join("|"),nameHTML(f,false,S),[PL,LB.ink]);
     it.world.set(r.block.position.x,r.block.position.y+6.4,r.block.position.z);
     var sel=isSel("f",id), inFam=!!(fam&&fam[id]), hov=(ML.hover===id), fo=(foc===id), base=7+rank(f,S.strength);
+    if(MLT.cast&&!MLT.cast[id]) inFam=false;   /* MA-21: nor does the step's theme (its family highlighted) name one that is not in the action */
     /* UI/UX step 2: a formation a live event names is tier 2; while the clock plays it is placed first (MLT.PRI, it.first: mlLayout) */
     var evn=MLT.on&&!!MLT.ev[id], npri=mlPriX(id,base), evp=evn&&!!playing;
     add(it,{cat:"name",pri:sel?0:(hov||fo)?0.5:inFam?1:(evp&&npri>MLT.PRI?MLT.PRI:npri),base:base,keep:sel||hov||fo||inFam,fid:id,pick:{kind:"f",id:id},acl:2,
@@ -14287,7 +14304,7 @@ function mlLayout(){
   if(MLT.vw!==window.innerWidth){ MLT.vw=window.innerWidth; for(var kw in ML.items) ML.items[kw].w1=0; }
   mlLegendFit(VW,VH);
   mlPriPrep();   /* WP-07 (decision 299): the order's Play terms for this pass */
-  mlTierPrep();  /* UI/UX step 2: the Landscape's tiers for this pass */
+  mlTierPrep(); mlCast();  /* the opening's cast (MA-21), then nothing else changed; UI/UX step 2: the Landscape's tiers for this pass */
   var list=mlCollect(), panels=mlPanels();
   plateSync(VW,VH,panels); panels=panels.concat(plateObstacles());   /* UI/UX step 5: the paper plate, and what it hands the layer (never MAPCAM) */
   /* calm: UI/UX step 2 (UA-15), a tier 3 item not drawn in Watch while the clock plays; t1, t2, t3: the drawn items by tier; fills: the drawn items
@@ -14505,7 +14522,7 @@ function paintLegend(){
              wherever the landscape draws names */
           figures:land&&!isTrueScale(), standards:land&&!isTrueScale(), sidemark:mode==="terrain"&&textOn(),
           /* UI/UX step 2: the Landscape's label tiers wherever its names are drawn; Watch's set while the clock plays (MLT.calm's own condition) */
-          tiers:mode==="terrain"&&textOn(), calm:mode==="terrain"&&textOn()&&presentation==="watch"&&!!playing,
+          tiers:mode==="terrain"&&textOn(), calm:mode==="terrain"&&textOn()&&presentation==="watch"&&!!playing, cast:mode==="terrain"&&textOn()&&!!openingCast(),
           gait:land&&!isTrueScale()};   /* Stage 8, 8E (decision 244 (a)): wherever figures are drawn, what their step is */
   /* the final audits' Stage 5, WP-08 (CL-MAP-08): a row for every encoding drawn: the phase's dashed axis arrows (their words their own interp),
      its objectives, each kind of event glyph drawn, the places' markers, and where counters are drawn their echelon marks, each arm's mark and
@@ -19015,6 +19032,32 @@ function ux4Checks(){
    the plate down (the layer's panels then mlPanels' alone), the Overview's frame brings it back, Clean has none. (3) The cartouche: its words the
    date, the clock, the phase's title and its act and span; clear of every panel and of the field's box as entered; a panel to the layer (no item
    drawn over it); its words following the clock across a phase. (4) The twelve villages' base lettering as the owner decided (option (b)) */
+/* the December 2026 audit's MA-21, in the opening only: at each of its four steps the Landscape draws the names of its row's cast and of no other formation, the live
+   events' labels, and nothing else; at 08:45 all five of the formations in the assault, both sides (written here, not read from the table); every
+   formation of a cast exists and both sides are in it; the names back while the clock plays between two steps and after the end */
+function castChecks(){
+  var bad=[], rep=[], K={t:clock,mode:mode,pres:presentation,cv:commandView,tab:tabNow}, FIVE=["sthilaire","vandamme","milo","kollo","kamensky"];
+  function pass(){ syncViewOffset(true); AUSTERLITZ_DEBUG.settle(6); mlReset("test"); mlLayout(); }
+  function drawn(){ var o=[]; for(var k in ML.items){ var it=ML.items[k]; if(it.eFrame===ML.frame&&it.state==="on") o.push(it); } return o; }
+  try{
+    if(presentation!=="study") setPresentation("study"); if(mode!=="terrain") setMode("terrain"); setCommandView("none");
+    openingStart(); endTweens();
+    for(var k=0;k<OPENING.stops.length;k++){ if(k){ openingApply(k); endTweens(); } pass();
+      var C=PHASE_LEAD[curPhase].cast||[], on=drawn(), names=on.filter(function(i){ return i.cat==="name"; }).map(function(i){ return i.fid; }), ev=on.filter(function(i){ return i.cat==="event"; }).length;
+      if(!C.length||C.some(function(id){ return !units[id]; })) bad.push("step "+(k+1)+": the row's cast "+C.join(","));
+      if(!C.some(function(id){ return FORMATIONS[id].nation==="fr"; })||!C.some(function(id){ return FORMATIONS[id].nation!=="fr"; })) bad.push("step "+(k+1)+": one side only in its cast");
+      names.forEach(function(id){ if(C.indexOf(id)<0) bad.push("step "+(k+1)+": "+id+" named, not in the action"); });
+      on.forEach(function(i){ if(i.cat!=="name"&&i.cat!=="event") bad.push("step "+(k+1)+": a "+i.cat+" label drawn ("+i.el.textContent.slice(0,24)+")"); });
+      if(!names.some(function(id){ return FORMATIONS[id].nation==="fr"; })||!names.some(function(id){ return FORMATIONS[id].nation!=="fr"; })) bad.push("step "+(k+1)+": only one side named: "+names.join(","));
+      if(clock===525) FIVE.forEach(function(id){ if(names.indexOf(id)<0) bad.push("08:45: "+id+" not named"); });
+      if(k===1&&(clock!==525||names.length!==FIVE.length)) bad.push("step 2: "+fmtClock(clock)+", "+names.length+" names");
+      rep.push(fmtClock(clock)+" "+names.length+" of "+C.length+" ("+names.join(" ")+"), "+ev+" events"); }
+    if(!RM){ openingApply(1); openingGo(1); if(!OPENING.play) bad.push("Next did not play"); else { mlTierPrep(); mlCast(); if(MLT.cast||MLT.calm) bad.push("the cast kept while the clock plays"); } }
+    openingEnd("skip"); endTweens(); mlTierPrep(); mlCast(); if(MLT.cast||MLT.calm) bad.push("the cast kept after the opening");
+  } finally { if(OPENING.on) openingEnd("camera"); setPresentation(K.pres); if(mode!==K.mode) setMode(K.mode); setCommandView(K.cv); setClock(K.t,{instant:true,force:true,camera:false}); endTweens(); selectTab(K.tab); mlReset("test"); }
+  return [{name:"the opening's cast (MA-21): at each of its four steps the Landscape names the formations in the action, both sides, and the live events, and nothing else; at 08:45 Saint-Hilaire, Vandamme, Miloradovich, Kollowrat and Kamensky; every name back between the steps and after",
+    ok:!bad.length, detail:rep.join("; ")+(bad.length?"; WRONG: "+bad.slice(0,8).join("; "):"")}];
+}
 function ux5Checks(){
   var out=[], K={t:clock,mode:mode,pres:presentation,cv:commandView,map:MAPCAM.state(),sel:selection?[selection.kind,selection.id]:null};
   function ck(n,ok,d){ out.push({name:n,ok:!!ok,detail:d}); }
@@ -24788,6 +24831,7 @@ var AUSTERLITZ_DEBUG=(function(){
     wp10gChecks().forEach(function(c){ out.push(c); });   /* the final audits' Stage 6, WP-10 (the crowns, the blocks among the buildings) */
     wp16Checks().forEach(function(c){ out.push(c); });   /* the final audits' Stage 7, WP-16 (the label pass's lights, the free rectangle kept) */
     ux4Checks().forEach(function(c){ out.push(c); });   /* UI/UX roadmap step 4 (UA-03, UA-04: the first frame) */
+    castChecks().forEach(function(c){ out.push(c); });   /* the December 2026 audit's MA-21: the opening's cast */
     ux5Checks().forEach(function(c){ out.push(c); });   /* UI/UX roadmap step 5 (UA-08: the paper plate) */
     if(mode!==save.mode) setMode(save.mode);
     setPresentation(save.pres);
