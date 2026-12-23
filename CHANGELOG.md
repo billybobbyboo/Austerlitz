@@ -1,5 +1,30 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · The source trail
+
+**Status: on `claude/gallant-cori-z81adr`, a draft PR into `main`, for review, not merged.** PR 3 of `docs/audit-2026-12/ROADMAP.md`. It was made from PR 2's branch (#119, open) and is
+to be merged after it. **Presentation only**: every guarded declaration is identical, `check:data`'s reference stays `archive/evidence1-e527b29e.html`. No data, historical wording, claim, grade,
+position, limit or baseline measure changes. The evidence is in `docs/pr3-source-trail/README.md`. One commit a part. Four can be taken out alone; the dossier's order is the frame three of them stand
+  in and goes out with them (section 8 there, each tried).
+
+- **The full dossier in reading order** (MA-17). The name and "How this is sourced"; the day-track, once; an index that stays in view; then Now, Its day, Strength and dress, Sources. At 1280 x 720,
+  with Saint-Hilaire at 09:30, the day-track stands 233 px down; it was 4,681 (the audit measured 4,717). Every section, statement, tag and button is kept.
+- **Values under their labels** (UA-10): no column of text in the 300 px panel under 200 px (30 of 38 were, the narrowest 118).
+- **The day-track's anchors** at least 24 x 24 CSS px to press (26 on the desktop, 34.5 on a phone; about 15 and 20). Where two would overlap, the press areas move aside, at most 10 units of
+  the inset, and each still covers its own mark; the marks stay where the data puts them. After a press, "Back to 09:30" (the clock you came from) restores the clock and leaves the
+  camera and the selection.
+- **Each cited work linked to its page** (MA-05). `tools/reading_links.py` reads the three registers of readings and `build.py` writes the table; no address is typed. 257 readings are cited and
+  255 linked, by 406 links to 264 pages; the two without (Duffy, a lending copy) have no address recorded. New tab, `rel="noopener noreferrer"`, an arrow, one name an address.
+- **What each plotted position rests on** (MA-05; the owner's decision D3): the reading, where the register names that anchor and settles the place, else "No source is named for this position; it
+  is this map's plot." Of 180, **10 name a reading and 170 do not**; the rule is in `docs/pr3-source-trail/positions.md`. Under a reading that does not know the formation, nothing of it is shown.
+- **Tests**: the live block `trail` in `check:selftest` and `check:visual`; `test.js` reads the registers on its own; `runtime-test.js` holds the 180 lines. 27 negative controls
+  (`tools/post-audit/trail-mutate.js`), all caught. `runtime-test.js`'s check of decision 251's list reads a work through the links it now holds; it asks what it asked.
+- **Build**: `austerlitz-command-map.html` 3,226,301 bytes, md5 `4fc6b81825df5910b10046b6f39c3a4a` (was 3,171,941, `924b8a65...`); `check:baseline`'s recorded hash moved to it.
+- **What stays uncertain**: which readings settle a place is in part a judgement. Those are listed for the owner in `positions.md` and not decided; each shows the second sentence. **At 37 positions graded
+  A the dossier says both "No source is named for this position" and, in the grade's guarded text, "Position documented in the sources."**: for the owner to settle, nothing changed. 36 positions stand under a sentence that names a source for what the formation did.
+  The links' sites are not ours: 263 of 264 addresses opened on 23 December 2026, and one site (`www.turistika.cz`) answers automated requests with a browser challenge and could not be checked.
+- **Verified here on this build** (Chromium 159, software drawing): VERIFIED
+
 ## 2026-12 · Clean ground, right headline
 
 **Status: on `claude/affectionate-hopper-6p5bpw`, a draft PR into `main`, for review, not merged.** PR 2 of `docs/audit-2026-12/ROADMAP.md`. It was made from PR 1's branch

@@ -1,0 +1,238 @@
+{
+ "build": {
+  "file": "austerlitz-command-map.html",
+  "bytes": 3226259,
+  "md5": "22aeacbdbcc52fa8a87ed3f2f74f9b6c",
+  "sha256": "5023fd9daf7ff198ae2cd85de275d8b4b7b15da13e28552319353d29cdf012ed"
+ },
+ "viewport": [
+  390,
+  844
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "name": "selected at 08:45",
+   "state": {
+    "clock": 525,
+    "cam": [
+     -233.72,
+     77.4,
+     56.56
+    ],
+    "target": [
+     -6,
+     4.56,
+     -3
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "byMap": true,
+   "sel": "sthilaire"
+  },
+  {
+   "n": 2,
+   "name": "paused at 09:30",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -233.72,
+     77.4,
+     56.56
+    ],
+    "target": [
+     -6,
+     4.56,
+     -3
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   }
+  },
+  {
+   "n": 3,
+   "name": "the full dossier",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -233.72,
+     77.4,
+     56.56
+    ],
+    "target": [
+     -6,
+     4.56,
+     -3
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "viewport": [
+    390,
+    844
+   ],
+   "panel": 390,
+   "screen": 428,
+   "length": 4807,
+   "screens": 11.2,
+   "dayTrackTop": 189,
+   "dayTrackBottom": 497,
+   "mapBottom": 444,
+   "dayTracks": 1,
+   "columns": 45,
+   "narrowest": [
+    330,
+    "p.dh-sub",
+    "1re Div., IV Corps · France"
+   ],
+   "under200": 0
+  },
+  {
+   "n": 4,
+   "name": "the day-track in view",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -233.72,
+     77.4,
+     56.56
+    ],
+    "target": [
+     -6,
+     4.56,
+     -3
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "anchors": 7,
+   "smallest": 34.5,
+   "crossing": 0
+  },
+  {
+   "n": 5,
+   "name": "an anchor pressed",
+   "state": {
+    "clock": 675,
+    "cam": [
+     -233.72,
+     77.4,
+     56.56
+    ],
+    "target": [
+     -6,
+     4.56,
+     -3
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "anchor": "11:15, position B (plotted)",
+   "wayBack": "Back to 09:30"
+  },
+  {
+   "n": 6,
+   "name": "the way back pressed",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -233.72,
+     77.4,
+     56.56
+    ],
+    "target": [
+     -6,
+     4.56,
+     -3
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "clock": true,
+   "camera": true,
+   "selection": true,
+   "focus": "g.dt-a"
+  },
+  {
+   "n": 7,
+   "name": "why he stands there",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -233.72,
+     77.4,
+     56.56
+    ],
+    "target": [
+     -6,
+     4.56,
+     -3
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "basisLines": 10,
+   "first": "No source is named for this position; it is this map's plot."
+  },
+  {
+   "n": 8,
+   "name": "the sources sheet",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -233.72,
+     77.4,
+     56.56
+    ],
+    "target": [
+     -6,
+     4.56,
+     -3
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "open": true,
+   "length": 80543,
+   "links": 1128,
+   "here": 9,
+   "hereLinks": 4,
+   "first": {
+    "name": "P. Thiébault (ed. F. Calmettes), t. III, pp. 475-476, image 1 of 2, page image n486, opens in a new tab",
+    "href": "https://archive.org/download/mmoires03thieuoft/page/n486_w1200.jpg",
+    "top": 350
+   }
+  },
+  {
+   "n": 9,
+   "name": "back from the sources",
+   "state": {
+    "clock": 570,
+    "cam": [
+     -233.72,
+     77.4,
+     56.56
+    ],
+    "target": [
+     -6,
+     4.56,
+     -3
+    ],
+    "sel": "sthilaire",
+    "playing": false
+   },
+   "clock": true,
+   "camera": true,
+   "selection": true,
+   "focus": "How this is sourced"
+  }
+ ],
+ "errors": [
+  "warning: [.WebGL-0x194003c3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x194003c3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x194003c3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x194003c3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "seconds": 43
+}

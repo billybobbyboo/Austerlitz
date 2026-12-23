@@ -35,6 +35,10 @@ The step 2 register has no "bears on" lines, so none of its readings can serve. 
 | `lang@4` | 10:30 | 0.2 km from Sokolnitz | S7.56, Stutterheim pp. 72-73 | the II Column in and before Sokolnitz until its surrender |
 | `prz@7` | 12:45 | the Sokolnitz castle | S7.60, Mikhailovsky-Danilevsky pp. 198-199 | the III Column on both banks at the castle when Davout turned on it |
 
+**What these ten still leave open.** They settle a place by its name, not the spot, and the dossier says so. `friant@8` is the weakest: Davout has the 48e in Sokolnitz and the rest of the division
+on the height "in front of" it, and the register cannot say on which side. If you would rather have the second sentence there, take its line out of `POS_BASIS`. `legrand@4`: whether Davout counts
+Levasseur's brigade in it. `lang@2`, `lang@4`, `prz@7` and `sthilaire@8`: the readings give no clock, only the order of events.
+
 ## For the owner to judge
 
 These were not decided here. Each shows the second sentence until you say otherwise. To accept one, add its line to `POS_BASIS`; `test.js` then holds it
@@ -92,9 +96,11 @@ to the register.
 `bag@0`, `bag@5` (C6.10: the Posoritz post house), `suchet@0`, `sthilaire@4`. The sentence about what it was doing cites a work; no reading's "bears
 on" line names the position, so rule 1 fails. `friant@0` (Raigern) is named only for the march's length and hours (C2.35).
 
-## Two things to know before you merge
+## Two contradictions on screen, for the owner to settle
 
-- **37 positions graded A ("documented") say that no source is named.** Both are true of the record: the grade was given, and the register names no reading
-  that settles that place. A reader may still find it odd.
-- **At 36 positions the act above cites a source for what the formation was doing or where it was**, for example the Russian Guard's camp at 04:00, while the
-  line on the position says that none is named. Most are in group 1. Accepting group 1 would remove the most visible of these.
+- **37 positions are graded A and say that no source is named.** The dossier then shows, a few lines apart, "No source is named for this position; it is this map's plot." and
+  "Position documented in the sources." (`CONF_TEXT.A`). Saint-Hilaire at 09:30 is one. The first is true of the register. The second is the grade's guarded text, which this pull
+  request may not change. The grade may rest on accounts whose readings do not name the position. To settle it: name the readings for those positions (research), lower the grades, or reword
+  one of the two sentences.
+- **At 36 positions the sentence on what the formation was doing cites a source**, sometimes for the place itself (the Russian Guard's camp at 04:00), while the line on the position says that
+  none is named. Most are in group 1. Accepting group 1 would remove the most visible of these.
