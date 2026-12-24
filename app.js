@@ -5413,27 +5413,36 @@ var PLATE_TWELVE=[{id:"sokolnitz"},{id:"telnitz"},{id:"augezd"},{id:"blasowitz"}
    302 (b) as it was) */
 PLATE.NAMES="counters";
 PLATE.letters={el:{}, rects:[], shown:0, on:{}, fresh:true}; PLATE.RINGS=[0,7,14];   /* px beyond the footprint's edge: three rings of eight places */
+/* a village's place on the map, its FEATURES entry's or else world.js's VILLAGES'; and the half-size of its footprint on the screen, about 0.3 world units per
+   unit of VILLAGES' size (world.js paper footprints), with 3 px more */
+function plateAt(t){ var p=null; if(t.id) FEATURES.forEach(function(f){ if(f.id===t.id) p=f.p; });
+  if(!p) VILLAGES.forEach(function(v){ if(v[0]===t.v) p=[v[1],v[2]]; }); return p; }
+function plateFoot(t){ var n=t.v||plateNameOf(t), r=6; VILLAGES.forEach(function(v){ if(v[0]===n) r=v[3]; }); return Math.max(3,r*0.3/MAPCAM.state().wpp)+3; }
+/* the names of the base lettering, in the order they are laid out */
+function plateBase(){ return PLATE_TWELVE; }
+/* where the name of t, w by h px, may stand, in the order tried (its box's left and top, px): round its footprint, eight places to a ring */
+function plateRoom(t,w,h){
+  var p=plateAt(t), g=W(p[0],p[1]), s=MAPCAM.toScreen(g[0],g[1]), rp=plateFoot(t), C=[];
+  PLATE.RINGS.forEach(function(dd){ var r=rp+dd, d=r*0.7; C.push([s[0]+r,s[1]-h/2],[s[0]-r-w,s[1]-h/2],[s[0]-w/2,s[1]-r-h],[s[0]-w/2,s[1]+r],
+    [s[0]+d,s[1]-d-h],[s[0]-d-w,s[1]-d-h],[s[0]+d,s[1]+d],[s[0]-d-w,s[1]+d]); });
+  return C;
+}
 function plateNameOf(t){ if(t.id){ var ft=FEATURES.filter(function(f){ return f.id===t.id; })[0]; return ft?ft.name:null; } return t.v; }
 function plateLettersOn(){ return mode==="staff"&&textOn()&&PLATE.NAMES!=="none"; }
 function plateFirst(){ var n=PLATE.NAMES; return n==="always"?plateLettersOn():n==="framed"?plateOn():n==="rest"?plateOn()&&!playing:false; }
 function plateLetters(VW,VH,panels,obst,taken,pre){
   var host=document.getElementById("paperletters"), L=PLATE.letters; if(!host) return;
   var on=plateLettersOn(); L.rects=[]; L.shown=0; L.on={};
-  PLATE_TWELVE.forEach(function(t){
+  plateBase().forEach(function(t){
     var nm=plateNameOf(t), e=L.el[nm]; if(!nm) return;
     if(!e){ e=L.el[nm]=document.createElement("div"); e.className="pl-name"; e.dataset.v=nm; e.textContent=nm; e.hidden=true; host.appendChild(e); e._w=0; e._c=-1; }
     if(!on){ if(!e.hidden) e.hidden=true; return; }
     var li=t.id?ML.items["t:"+t.id]:null;
     if(!pre&&li&&li.eFrame===ML.frame&&li.state==="on"){ if(!e.hidden) e.hidden=true; return; }   /* the layer draws the village's own place */
-    var mp=null, rr=6; if(t.id){ var ft=FEATURES.filter(function(f){ return f.id===t.id; })[0]; if(ft) mp=ft.p; }
-    VILLAGES.forEach(function(v){ if(v[0]===(t.v||nm)){ if(!mp) mp=[v[1],v[2]]; rr=v[3]; } });
-    if(!mp){ e.hidden=true; return; }
-    var w0=W(mp[0],mp[1]), sc=MAPCAM.toScreen(w0[0],w0[1]), wpp=MAPCAM.state().wpp, rp=Math.max(3,rr*0.3/wpp)+3;   /* the footprint's half-size, about 0.3 world units per unit of VILLAGES' size (world.js paper footprints), and 3 px */
+    if(!plateAt(t)){ e.hidden=true; return; }
     if(e.hidden) e.hidden=false;
     if(!e._w){ var b=e.getBoundingClientRect(); e._w=Math.ceil(b.width); e._h=Math.ceil(b.height); }
-    var w=e._w, h=e._h, C=[];
-    PLATE.RINGS.forEach(function(dd){ var r0=rp+dd, d=r0*0.7; C.push([sc[0]+r0,sc[1]-h/2],[sc[0]-r0-w,sc[1]-h/2],[sc[0]-w/2,sc[1]-r0-h],[sc[0]-w/2,sc[1]+r0],
-      [sc[0]+d,sc[1]-d-h],[sc[0]-d-w,sc[1]-d-h],[sc[0]+d,sc[1]+d],[sc[0]-d-w,sc[1]+d]); });
+    var w=e._w, h=e._h, C=plateRoom(t,w,h);
     var order=e._c>=0&&!L.fresh?[e._c].concat(C.map(function(c,i){ return i; }).filter(function(i){ return i!==e._c; })):C.map(function(c,i){ return i; }), got=-1;
     for(var k=0;k<order.length&&got<0;k++){ var c=C[order[k]], x0=c[0], y0=c[1], x1=x0+w, y1=y0+h;
       if(x0<ML_PAD||y0<ML_PAD||x1>VW-ML_PAD||y1>VH-ML_PAD) continue;
