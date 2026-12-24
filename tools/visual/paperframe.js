@@ -4,6 +4,7 @@
    - entered: on a fresh page at 1600 x 900, 1366 x 768 and 1280 x 720 (check:selftest: 1280 x 720), the card closed, the paper map entered by real clicks
      and the clock brought to 09:30 by the rail's keys (the live block "ux5" enters at 09:30): every formation at every quarter hour and the twelve villages against the neatline, the neatline
      against the free rectangle for that ground, the scale against the whole sheet's fit;
+   - outside: the screen outside the neatline, from the picture;
    - hours: the map framed afresh at every full hour of the day and at 08:45 and 09:30: the names as laid out, the cartouche;
    - sheet: the real wheel turned out to the zoom's limit, the whole sheet inside the free map, then the Overview's button by a real click;
    - phone: a phone's page at 390 x 844 by taps, the map in its free rectangle.
@@ -101,6 +102,16 @@ async function outsidePicture(page){
       const v=Math.max(Math.abs(a.data[i]-b.data[i]),Math.abs(a.data[i+1]-b.data[i+1]),Math.abs(a.data[i+2]-b.data[i+2])); if(v>m) m=v; if(v>TOL){ d++; X=[Math.min(X[0],x),Math.min(X[1],y),Math.max(X[2],x),Math.max(X[3],y)]; } }
     return {share:+(d/n).toFixed(5), px:d, of:n, max:m, at:d?X:null}; },[A,B,box,TOL]);
 }
+/* from the picture: at each corner of the modelled ground (screen points C), the sheet drawn 6% of the way in, against the plain surround 4% of the way out; true where */
+/* they differ by more than TOL */
+async function sheetPicture(page,C){
+  const mx=(C[0][0]+C[2][0])/2, my=(C[0][1]+C[2][1])/2, at=C.map(c=>[[c[0]+(mx-c[0])*0.06,c[1]+(my-c[1])*0.06],[c[0]-(mx-c[0])*0.04,c[1]-(my-c[1])*0.04]]);
+  await page.evaluate(h=>{ const s=document.createElement("style"); s.id="__pfhide"; s.textContent=h+" #map-main,#map-main *,#paperletters *{visibility:hidden!important}"; document.head.appendChild(s); },HIDE);
+  const A=(await page.screenshot({timeout:120000})).toString("base64"); await page.evaluate(()=>document.getElementById("__pfhide").remove());
+  return page.evaluate(async([A,at,TOL])=>{ const im=new Image(); im.src="data:image/png;base64,"+A; await im.decode(); const c=document.createElement("canvas"); c.width=im.width; c.height=im.height; const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(im,0,0);
+    const px=q=>{ const d=x.getImageData(Math.round(q[0]*im.width/innerWidth)-2,Math.round(q[1]*im.width/innerWidth)-2,5,5).data, m=[0,0,0]; for(let i=0;i<d.length;i++) if(i%4<3) m[i%4]+=d[i]/25; return m; };
+    return at.map(q=>{ const a=px(q[0]), b=px(q[1]); return Math.max(...a.map((v,i)=>Math.abs(v-b[i])))>TOL; }); },[A,at,TOL]);
+}
 /* ---- the live block ---- */
 const draws=(p,on)=>p.evaluate(v=>{ if(!window.__pfr){ window.__pfr=renderer.render; renderer.render=function(){ if(window.__pfd) return window.__pfr.apply(renderer,arguments); }; } window.__pfd=v; if(v) requestRender(4); },on);
 const HOURS=[240,300,360,420,480,525,540,570,600,660,720,780,840,900,960,1020,1080];
@@ -109,12 +120,14 @@ async function runBlock(open,o){
   for(const vp of o.selftestOnly?[[1280,720]]:[[1600,900],[1366,768],[1280,720]]){ const p=await open(vp,null), R={vp:vp.join("x")};
     try{ await draws(p,false); await stale(p,6); await X.closeCard(p,false); await X.enterPaper(p,false); await X.toClock(p,570);
       R.clock=await p.evaluate(()=>clock); R.frame=await p.evaluate(frameRead); R.cartouche=(await p.evaluate(X.plateRead,X.TWELVE)).cartouche;
+      await draws(p,true); await stale(p,6); R.outside=await outsidePicture(p); await draws(p,false);
       R.hours=await p.evaluate(hoursRead,{plate:X.plateRead.toString(),names:namesRead.toString(),twelve:X.TWELVE,at:HOURS});
       const s0=await p.evaluate(()=>MAPCAM.state()), c=await p.evaluate(()=>{ const r=MAPCAM.freeRect(); return [(r[0]+r[2])/2,(r[1]+r[3])/2]; });
       await p.mouse.move(c[0],c[1]); for(let i=0,w=0;i<60;i++){ await p.mouse.wheel(0,240); const n=await p.evaluate(()=>MAPCAM.state().wpp); if(n===w) break; w=n; }
       await p.mouse.move(2,2); await stale(p,6);
       R.sheet=await p.evaluate(()=>{ const f=MAPCAM.freeRect(), C=MAPCAM.field.map(q=>MAPCAM.toScreen(q[0],q[1])), e=document.getElementById("neatline"); mlLayout();
         return {wpp:MAPCAM.state().wpp, max:MAPCAM.limits.max, whole:C.every(q=>q[0]>=f[0]&&q[1]>=f[1]&&q[0]<=f[2]&&q[1]<=f[3]), corners:C, neatline:!!(e&&!e.hidden), framed:MAPCAM.framed()}; });
+      await draws(p,true); await stale(p,6); R.sheet.drawn=await sheetPicture(p,R.sheet.corners); await draws(p,false);
       await p.click('.van-btn[data-v="plan"]',{timeout:120000}); await p.mouse.move(2,2); await stale(p,60); await p.waitForTimeout(1000); await stale(p,10);
       const s1=await p.evaluate(()=>MAPCAM.state()), b=await p.evaluate(()=>{ mlLayout(); const e=document.getElementById("neatline"); return {neatline:!!(e&&!e.hidden), framed:MAPCAM.framed()}; });
       R.back=Object.assign(b,{same:Math.abs(s1.x-s0.x)<1e-3&&Math.abs(s1.z-s0.z)<1e-3&&Math.abs(s1.wpp-s0.wpp)<1e-6});
@@ -135,6 +148,8 @@ function judge(R,so){
   D.forEach(r=>{ const w=w0+"at "+r.vp+": ", F=r.frame||{}, H=r.hours||[], hs=(k,t)=>H.filter(k).map(x=>x.at).join(", ")+" "+t;
     if(r.clock!==570||!F.paper) f.push(w+"not on the paper map at 09:30 ("+r.clock+")");
     if(!(F.tested>1500)) f.push(w+F.tested+" places tested, not every formation's at every quarter hour");
+    if(!r.outside||r.outside.px) f.push(w+"drawn outside the neatline, from the picture: "+JSON.stringify(r.outside));
+    if(!(r.sheet&&r.sheet.drawn)||r.sheet.drawn.some(x=>!x)) f.push(w+"zoomed out, a corner of the sheet not drawn: "+JSON.stringify(r.sheet&&r.sheet.drawn));
     if((F.out||["?"]).length) f.push(w+"beyond the neatline: "+(F.out||["?"]).slice(0,6).join("; "));
     if((F.covered||["?"]).length) f.push(w+"under a panel: "+(F.covered||["?"]).slice(0,6).join(", "));
     const n=F.neatline, e=F.free; if(!n||!e||[e[0]-7,e[1]-7,e[2]+7,e[3]+7].some((v,i)=>Math.abs(v-n[i])>1)) f.push(w+"the neatline "+JSON.stringify(n)+" not 7 px round the free rectangle for the battle's ground "+JSON.stringify(e));
