@@ -1330,6 +1330,10 @@ if(cerrs) process.exitCode=1;
   if(!/if\(!plateOn\(\)\|\|!b\) return R;/.test(obs)) perr.push("the plate's obstacles are given while the plate does not stand");
   if(!/if\(i===undefined\)\{ i=curPhase; t=clock; \}/.test(words)||!/LABELS\.plate\.date\+" (?:\u00b7|\\u00b7) "\+fmtClock\(t\), t:P\.title, s:\(act\?act\.n\+" (?:\u00b7|\\u00b7) ":""\)\+phaseSpan\(i\)/.test(words)||!/var w0=plateWords\(\),/.test(fnOf("plateCartouche"))) perr.push("the cartouche's words are not the date, the clock, the phase's title, its act and span");
   const rule=sel=>{ const m=new RegExp("(^|\\})\\s*"+sel.replace(/[.#]/g,"\\$&")+"\\{([^}]*)\\}","m").exec(css); return m?m[2]:null; };
+  /* PR 4: one name for one village (MA-16): every label the layer places is held against the names given, in both ways the layer is laid out */
+  const mlay=fnOf("mlLayout"), vil=fnOf("plateVillageOf");
+  if(!/it\.cat==="place"\|\|it\.cat==="objective"/.test(vil)||!/plateBase\(\)\.forEach\(/.test(vil)) perr.push("a village's name is not looked for in the layer's places and objectives, for every name of the base lettering");
+  if(!/function plateNamed\(it\)\{ var v=mode==="staff"&&!it\.keep\?plateVillageOf\(it\):null; if\(!v\) return false;\s*return !!vnamed\[v\]\|\|!it\.vnote&&\(plPre\|\|plMid\)&&PLATE\.letters\.on\[v\]===true; \}/.test(mlay)||(mlay.match(/dupDrawn\(\w+\)\|\|plateNamed\(\w+\)/g)||[]).length!==3||(mlay.match(/plateNames\(\w+\)/g)||[]).length<4) perr.push("a label of a village already named is not withheld wherever the layer places its labels");
   const nl=rule("#neatline"), ct=rule("#cartouche"), pl=rule(".pl-name");
   if(nl===null||ct===null||pl===null) perr.push("style.css: #neatline, #cartouche or .pl-name has no base rule");
   else {

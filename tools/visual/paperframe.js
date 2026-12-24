@@ -164,6 +164,7 @@ function judge(R,so){
     if(MEAN[r.vp]&&!(mean>=MEAN[r.vp])) f.push(w+"over the four hours "+mean.toFixed(2)+" of the twelve named, under "+MEAN[r.vp]);
     if(H.some(x=>Math.abs(x.wpp-F.wpp)>1e-4)) f.push(w+"the frame changes with the hour: "+hs(x=>Math.abs(x.wpp-F.wpp)>1e-4,""));
     if(!r.cartouche||H.some(x=>!x.cartouche||!x.words)) f.push(w+"no cartouche, or not the moment's words, at "+hs(x=>!x.cartouche||!x.words,"(or as entered)"));
+    if(H.some(x=>x.twice.length)) f.push(w+"named twice: "+H.filter(x=>x.twice.length).map(x=>x.at+" "+x.twice.join(", ")).join("; "));
     if(H.some(x=>x.outside.length)) f.push(w+"items of the layer beyond the neatline: "+hs(x=>x.outside.length,""));
     const S=r.sheet||{}, B=r.back||{}; if(!S.whole||S.neatline||S.framed) f.push(w+"zoomed out by the wheel to its limit the whole sheet is not in the free map, or the plate still stands: "+JSON.stringify(S));
     if(!B.same||!B.neatline||!B.framed) f.push(w+"the Overview's button did not bring the frame back: "+JSON.stringify(B));
