@@ -7,6 +7,7 @@
    - outside: the screen outside the neatline, from the picture;
    - hours: the map framed afresh at every full hour of the day and at 08:45 and 09:30: the names as laid out, the cartouche;
    - sheet: the real wheel turned out to the zoom's limit, the whole sheet inside the free map, then the Overview's button by a real click;
+   - drag: a real drag, after which the plate stands down and the map is drawn past the neatline it had, from the picture;
    - phone: a phone's page at 390 x 844 by taps, the map in its free rectangle.
    The WebGL draw is skipped but where a picture is read (software drawing takes seconds a frame); the app's own input, camera and layout run as always. */
 "use strict";
@@ -90,8 +91,8 @@ async function leavePaper(page,phone){
    would be framed again, decision 238); a neatline that moved all the same is an error. A phone's page has no neatline and is not asked */
 const TOL=3;
 const HIDE="body>*:not(#stage):not(#map-main):not(#paperletters):not(script){visibility:hidden!important}";
-async function outsidePicture(page){
-  const box=await page.evaluate(()=>{ const e=document.getElementById("neatline"); if(e&&!e.hidden&&getComputedStyle(e).display!=="none"){ const r=e.getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]; }
+async function outsidePicture(page,held){   /* held: a box to read outside of, once no neatline stands (the drag, below) */
+  const box=held||await page.evaluate(()=>{ const e=document.getElementById("neatline"); if(e&&!e.hidden&&getComputedStyle(e).display!=="none"){ const r=e.getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]; }
     return null; });
   if(!box) return null;
   await page.evaluate(h=>{ const P=mlPanels(), s=document.createElement("style"); window.__pfpanels=mlPanels; mlPanels=function(){ return P.map(q=>q.slice()); }; s.id="__pfhide"; s.textContent=h; document.head.appendChild(s); requestRender(3); AUSTERLITZ_DEBUG.settle(3); },HIDE);
@@ -100,7 +101,7 @@ async function outsidePicture(page){
     const g=new THREE.PlaneGeometry(4000,4000); g.rotateX(-Math.PI/2); const m=window.__pfsheet=new THREE.Mesh(g,PLATE.surr.mat); m.frustumCulled=false; scene.add(m);
     document.getElementById("__pfhide").textContent+=" #maplayer,#paperletters{visibility:hidden!important} #maplayer *,#paperletters *{visibility:hidden!important}"; requestRender(3); AUSTERLITZ_DEBUG.settle(3); });
   const B=(await page.screenshot({timeout:120000})).toString("base64");
-  const box2=await page.evaluate(()=>{ const r=document.getElementById("neatline").getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]; });
+  const box2=held||await page.evaluate(()=>{ const r=document.getElementById("neatline").getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]; });
   if(box2.some((v,i)=>Math.abs(v-box[i])>0.5)) throw new Error("the neatline moved while the picture was taken: "+box+" to "+box2);
   await page.evaluate(()=>{ mlPanels=window.__pfpanels; scene.remove(window.__pfsheet); window.__pfsheet.geometry.dispose(); window.__pfkeep.forEach(q=>{ q[0].layers.mask=q[1]; }); window.__pfkeep=null; document.getElementById("__pfhide").remove(); requestRender(3); AUSTERLITZ_DEBUG.settle(3); });
   return page.evaluate(async([A,B,box,TOL])=>{ const px=async b=>{ const im=new Image(); im.src="data:image/png;base64,"+b; await im.decode(); const c=document.createElement("canvas"); c.width=im.width; c.height=im.height; const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(im,0,0); return x.getImageData(0,0,c.width,c.height); };
@@ -140,9 +141,14 @@ async function runBlock(open,o){
       await p.click('.van-btn[data-v="plan"]',{timeout:120000}); await p.mouse.move(2,2); await stale(p,60); await p.waitForTimeout(1000); await stale(p,10);
       const s1=await p.evaluate(()=>MAPCAM.state()), b=await p.evaluate(()=>{ mlLayout(); const e=document.getElementById("neatline"); return {neatline:!!(e&&!e.hidden), framed:MAPCAM.framed()}; });
       R.back=Object.assign(b,{same:Math.abs(s1.x-s0.x)<1e-3&&Math.abs(s1.z-s0.z)<1e-3&&Math.abs(s1.wpp-s0.wpp)<1e-6});
+      /* a real drag: the plate stands down and the sheet is whole again, drawn past the neatline it had */
+      const nb=await p.evaluate(()=>{ const r=document.getElementById("neatline").getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]; });
+      await p.mouse.move(c[0],c[1]); await p.mouse.down(); for(let i=1;i<=8;i++) await p.mouse.move(c[0]+15*i,c[1]+10*i); await p.mouse.up(); await p.mouse.move(2,2); await stale(p,6);
+      R.drag=await p.evaluate(()=>{ mlLayout(); const e=document.getElementById("neatline"); return {neatline:!!(e&&!e.hidden), framed:MAPCAM.framed()}; });
+      await draws(p,true); await stale(p,6); R.drag.past=await outsidePicture(p,nb); await draws(p,false);
       out.desk.push(R); const H=R.hours, m=f=>Math.min(...H.map(f))+"-"+Math.max(...H.map(f));
       log("  paperframe "+R.vp+": "+R.frame.tested+" places, "+(R.frame.out.length+R.frame.covered.length)+" beyond the frame, "+R.frame.times+" times the whole sheet's fit"+(R.outside?", drawn outside "+R.outside.px+" px":"")+
-        "; of the twelve "+m(x=>x.twelve)+" over "+H.length+" hours, a line through "+H.reduce((a,x)=>a+x.struck.length,0)+" names; the whole sheet in reach "+R.sheet.whole+", back "+R.back.same);
+        "; of the twelve "+m(x=>x.twelve)+" over "+H.length+" hours, a line through "+H.reduce((a,x)=>a+x.struck.length,0)+" names; the whole sheet in reach "+R.sheet.whole+", back "+R.back.same+"; dragged, drawn past the frame it had: "+Math.round(100*R.drag.past.share)+"% of the screen there");
     } finally { const cx=p.context(); await p.close(); await cx.close().catch(()=>{}); } }
   const q=await open([390,844],"ios");
   try{ await draws(q,false); await stale(q,6); await X.closeCard(q,true); await X.enterPaper(q,true); await X.toClock(q,570); out.phone=await q.evaluate(frameRead); out.phone.clock=await q.evaluate(()=>clock); out.phone.names=await q.evaluate(struckRead);
@@ -155,6 +161,8 @@ const SCALE=1.5;
 /* STRUCK: the share of the base lettering's names, over the hours, that a leader line of the layer may run through. A name moves clear of the lines where it finds room (app.js
    plateClear); measured over 17 hours: 5%, 11% and 25% at the three sizes, 18%, 22% and 36% without that, and 40%, 60% and 58% before PR 4 */
 const STRUCK=0.30;
+/* PAST: after a drag, at least this share of the screen outside the neatline that stood must show the map again (none of it while the map stayed cut) */
+const PAST=0.2;
 function judge(R,so){
   const f=[], D=R&&R.desk||[], w0="the paper map's frame (PR 4) "; if(D.length!==(so?1:3)) f.push(w0+D.length+" sizes measured, not "+(so?1:3));
   D.forEach(r=>{ const w=w0+"at "+r.vp+": ", F=r.frame||{}, H=r.hours||[], hs=(k,t)=>H.filter(k).map(x=>x.at).join(", ")+" "+t;
@@ -180,6 +188,7 @@ function judge(R,so){
     if(H.some(x=>!x.struck)||!(K<=STRUCK*A)) f.push(w+"a leader line runs through "+K+" of the "+A+" names over the hours, more than "+100*STRUCK+"%");
     const S=r.sheet||{}, B=r.back||{}; if(!S.whole||S.neatline||S.framed) f.push(w+"zoomed out by the wheel to its limit the whole sheet is not in the free map, or the plate still stands: "+JSON.stringify(S));
     if(!B.same||!B.neatline||!B.framed) f.push(w+"the Overview's button did not bring the frame back: "+JSON.stringify(B));
+    const D=r.drag||{}; if(D.neatline||D.framed||!(D.past&&D.past.share>=PAST)) f.push(w+"dragged by the mouse, the sheet still cut at the neatline it had, or the plate still stands: "+JSON.stringify(D));
   });
   const P=R&&R.phone; if(!P||!P.paper||P.clock!==570) f.push(w0+"on a phone: the paper map not entered by its taps");
   else { if(!(P.tested>1500)||P.out.length||P.covered.length) f.push(w0+"on a phone: beyond the free rectangle or under a panel: "+P.out.concat(P.covered).slice(0,6).join("; "));

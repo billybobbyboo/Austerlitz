@@ -103,7 +103,7 @@ async function runBlock(open,settle,opts){
       const r=await pg.evaluate(plateRead,TWELVE); r.vpName=vp.join("x"); r.how="entered"; r.frame=await pg.evaluate(PF.frameRead); out.entered.push(r); log("  ux5 entered "+r.vpName+": "+line(r));
       if(SO){ await pg.setViewportSize({width:1280,height:720});
         /* the app's own resize handler frames the field again (it runs at a rendering step): read once the window and the framing are the new ones */
-        await pg.waitForFunction(()=>{ AUSTERLITZ_DEBUG.settle(2); if(innerWidth!==1280||innerHeight!==720) return false; const F=MAPCAM.frame();
+        await pg.waitForFunction(()=>{ AUSTERLITZ_DEBUG.settle(2); if(innerWidth!==1280||innerHeight!==720||Math.abs(landCam.aspect-1280/720)>1e-9) return false; const F=MAPCAM.frame();   /* the eye's aspect: the handler has run (the old frame fits the new window too) */
           return MAPCAM.framed()&&F.rect[2]<=1280&&F.rect[3]<=720&&Math.abs(F.st.wpp-MAPCAM.state().wpp)<1e-9; },null,{timeout:120000,polling:200});
         await pg.evaluate(()=>AUSTERLITZ_DEBUG.settle(20)); await sleep(150);
         const r2=await pg.evaluate(plateRead,TWELVE); r2.vpName="1280x720"; r2.how="resized"; r2.frame=await pg.evaluate(PF.frameRead); out.entered.push(r2); log("  ux5 resized 1280x720: "+line(r2)); }
