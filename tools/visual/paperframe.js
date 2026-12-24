@@ -193,6 +193,8 @@ function judge(R,so){
     const S=r.sheet||{}, B=r.back||{}, G=r.drag||{}; if(!S.whole||S.neatline||S.framed) f.push(w+"zoomed out by the wheel to its limit the whole sheet is not in the free map, or the plate still stands: "+JSON.stringify(S));
     if(!B.same||!B.neatline||!B.framed) f.push(w+"the Overview's button did not bring the frame back: "+JSON.stringify(B));
     if(G.neatline!==false||G.framed!==false) f.push(w+"dragged by the mouse, the plate still stands: "+JSON.stringify(G));
+    /* part 4, one name for one village */
+    if(H.some(x=>x.twice.length)) f.push(w+"named twice: "+H.filter(x=>x.twice.length).map(x=>x.at+" "+x.twice.join(", ")).join("; "));
   });
   const P=R&&R.phone; if(!P||!P.paper||P.clock!==570) f.push(w0+"on a phone: the paper map not entered by its taps");
   else { if(!(P.tested>1500)||P.out.length||P.covered.length) f.push(w0+"on a phone: beyond the free rectangle or under a panel: "+P.out.concat(P.covered).slice(0,6).join("; "));

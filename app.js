@@ -5538,12 +5538,18 @@ function plateRoom(t,w,h,w2,h2){
   return C.concat(D);
 }
 function plateNameOf(t){ if(t.id){ var ft=FEATURES.filter(function(f){ return f.id===t.id; })[0]; return ft?ft.name:null; } return t.v; }
-/* the village a label of the layer names by its name on the page: its own place's (null for none) */
+/* PR 4 (MA-16): one name for one village on the paper map. At 13:00 Sokolnitz stood twice because the map layer letters a phase's objective (OVERLAYS, obj)
+   with the village's name, while what it withheld for the base lettering was the village's own place label alone. The village a label of the layer names
+   (by its name on the page; null for none): its own place's, or an objective's whose words are the name, or the name and a note after a dash (vnote) */
 function plateVillageOf(it){
-  if(it.vil!==undefined) return it.vil;
-  it.vil=null; if(it.cat==="place"&&it.pick) plateBase().forEach(function(t){ if(t.id===it.pick.id) it.vil=plateNameOf(t); });
+  if(it.vil!==undefined&&it.vilk===it.words) return it.vil;
+  it.vilk=it.words; it.vil=null; it.vnote=false;
+  if(it.words&&(it.cat==="place"||it.cat==="objective")) plateBase().forEach(function(t){ var n=plateNameOf(t);
+    if(it.cat==="place"?it.pick&&t.id===it.pick.id:it.words===n||it.words.indexOf(n+" \u2014 ")===0){ it.vil=n; it.vnote=it.words!==n; } });
   return it.vil;
 }
+/* the base name nm stands down in this pass: a label of the layer that says more names it */
+function plateDown(nm){ var L=PLATE.letters, e=L.el[nm]; if(!L.on[nm]||!e) return; e.style.visibility="hidden"; e._on=false; L.on[nm]=false; L.shown--; }
 function plateLettersOn(){ return mode==="staff"&&textOn()&&PLATE.NAMES!=="none"; }
 function plateFirst(){ var n=PLATE.NAMES; return n==="always"?plateLettersOn():n==="framed"?plateOn():n==="rest"?plateOn()&&!playing:false; }
 /* the leader lines the layer draws in this pass and its counters' feet (each its two ends, px), for a name to stand clear of */
@@ -5809,7 +5815,7 @@ function mlCollect(){
   function text(key,cat,cls,str,col,w,o){
     var it=mlItem(key,"mlt "+cls);
     mlContent(it,[str,col,PL].join("|"),esc(str),[PL,col]);
-    it.world.copy(w); o.cat=cat; return add(it,o);
+    it.world.copy(w); o.cat=cat; it.words=str; return add(it,o);
   }
   function fstate(id){ var f=FORMATIONS[id], rd=aggregates[id]&&aggregates[id].rd;   /* Stage 5E: as drawn; an aggregate as its formations' reading (S-1) */
     if(rd&&rd.p&&!rd.whole) return {st:liveStatus(id,curPhase),cf:rd.cf,know:rd.know,strength:null};
@@ -6284,14 +6290,15 @@ function mlLayout(){
   /* UI/UX step 5 (PLATE.NAMES "counters"): while the plate stands, the base lettering laid out once the counters are placed, before every other item
      of the layer, which then places round it as round a symbol: the counters keep their places, the labels make room for the villages' names */
   var plMid=false;
-  /* a village's own place label, withheld (neither placed nor dropped) while the base lettering, laid before it, names the village; and the villages
-     whose own place the layer drew in this pass (vnamed), which the base lettering laid after it does not name again */
+  /* a label of the paper map withheld (neither placed nor dropped) because its village is named already in this pass: by the base lettering, laid before it
+     (its own place's label; since PR 4 an objective's too, where it is only the name), or by another label of the layer (vnamed, PR 4). An objective's
+     label that says more than the name is laid out, and where it finds room the base name stands down for it (plateDown, after the pass) */
   var vnamed={};
   function plateNamed(it){ var v=mode==="staff"&&!it.keep?plateVillageOf(it):null; if(!v) return false;
     return !!vnamed[v]||!it.vnote&&(plPre||plMid)&&PLATE.letters.on[v]===true; }
   function plateNames(it){ var v=mode==="staff"?plateVillageOf(it):null; if(v) vnamed[v]=true; }
   function plateMidAt(it){ if(plMid||plPre||it.cat==="counter"||PLATE.NAMES!=="counters"||!plateOn()||!plateLettersOn()) return;
-    plMid=true; plateLetters(VW,VH,panels,obst,ML.taken.slice(),{}); Array.prototype.push.apply(obst,PLATE.letters.rects); }
+    plMid=true; plateLetters(VW,VH,panels,obst,ML.taken.slice(),vnamed); Array.prototype.push.apply(obst,PLATE.letters.rects); }
   function runRest(s){
     if(s==="persist"){   /* at rest after motion: every place that still fits is kept first, in priority order; then the others by the full search,
                             into the room left: nothing drawn moves to make room for another (no reshuffle) */
@@ -6303,6 +6310,7 @@ function mlLayout(){
   }
   for(var iv=0;iv<nk;iv++) if(order[iv].state==="on") plateNames(order[iv]);   /* the never-dropped, placed before the rest: a village selected */
   runRest(strat);
+  if(plPre||plMid) Object.keys(vnamed).forEach(plateDown);
   /* and once the layer stands */
   if(plMid) plateClear(elig,VW,VH,panels,obst);
   order.forEach(function(it){
@@ -11091,6 +11099,37 @@ function wp08Checks(){
    since the label pass saw no lights), and the shadow map is drawn once a frame (the label pass sees the lights now, so it must not draw it
    again). (2) CL-PERF-13: MAPCAM.freeRect returns the search's own rectangle, searches once for inputs it has seen, again for new inputs, and a
    caller's change to a returned rectangle does not reach the next call */
+/* PR 4 (MA-16): one name for one village on the paper map */
+function oneNameChecks(){
+  var out=[], K={t:clock,mode:mode,pres:presentation,cv:commandView,map:MAPCAM.state(),sel:selection?[selection.kind,selection.id]:null};
+  function ck(n,ok,d){ out.push({name:n,ok:!!ok,detail:d}); }
+  function guard(n,fn){ try{ fn(); }catch(e){ ck(n,false,"threw: "+e.message+" "+String(e.stack||"").split("\n")[1]); } }
+  function enter(){ select(null,null); if(presentation!=="study") setPresentation("study"); if(mode!=="staff") setMode("staff"); MAPCAM.frameField(true); updateVisibility(); mlLayout(); }
+  if(playing) stopPlay();
+  try{
+    if(commandView!=="none") setCommandView("none");
+    var N8="no village of the paper map named twice (December 2026 roadmap, PR 4; MA-16): at every full hour, with each of the twelve selected and after a pan, by the base lettering, its own place's label and an objective's together; a label that says more than the name in place of the base name";
+    guard(N8,function(){
+      var bad=[], n=0, more={}, sel=0, held=0;
+      function names(tag){ var L=[]; [].forEach.call(document.querySelectorAll("#paperletters .pl-name"),function(e){ if(!e.hidden&&e.style.visibility!=="hidden") L.push(["the base lettering",e.textContent]); });
+        for(var k in ML.items){ var it=ML.items[k]; if(it.eFrame===ML.frame&&it.state==="on"&&it.cat!=="counter") L.push([k,it.el.textContent.trim()]); }
+        plateBase().forEach(function(t){ var v=plateNameOf(t), S=L.filter(function(q){ return q[1]===v||q[1].indexOf(v+" \u2014")===0; }); n+=S.length; S.forEach(function(q){ if(q[1]!==v) more[q[1]]=1; });
+          if(S.length>1) bad.push(tag+": "+v+" by "+S.map(function(q){ return q[0]; }).join(" and "));
+          /* and by the rule while the plate stands (the names laid before the layer's own), whatever room there was: a label that is only the name, its village named already, is withheld, never left to find a place */
+          if(S.length&&plateOn()) for(var k2 in ML.items){ var o=ML.items[k2]; if(o.eFrame===ML.frame&&(o.cat==="place"||o.cat==="objective")&&!o.keep&&o.el.textContent.trim()===v&&k2!==S[0][0]){ held++; if(o.state!=="withheld"&&o.state!=="offscreen"&&o.state!=="panel") bad.push(tag+": "+k2+" "+o.state+", not withheld though "+v+" is named"); } } }); return L; }
+      for(var t=T_MIN;t<=T_MAX;t+=60){ setClock(t,{instant:true,force:true,camera:false}); enter(); names(fmtClock(t)); }
+      setClock(PHASES[2].t0,{instant:true,force:true,camera:false}); enter(); names(fmtClock(PHASES[2].t0));   /* the phase whose objective says more than a name */
+      setClock(780,{instant:true,force:true,camera:false}); enter(); PLATE_TWELVE.forEach(function(t){ if(!t.id) return; select("t",t.id); updateVisibility(); mlLayout(); sel++; names("13:00, "+plateNameOf(t)+" selected"); });
+      select(null,null); MAPCAM.pan(40,20); updateVisibility(); mlLayout(); names("13:00 after a pan");
+      ck(N8,!bad.length&&n>0&&(held>0||PHONE),bad.length?"WRONG: "+bad.slice(0,8).join("; "):n+" names at the full hours, with "+sel+" villages selected in turn and after a pan, none twice, "+held+" labels of the layer withheld for them"+(Object.keys(more).length?"; in place of a base name: "+Object.keys(more).join(", "):""));
+    });
+  } finally {
+    if(mode!==K.mode) setMode(K.mode); if(presentation!==K.pres) setPresentation(K.pres); if(commandView!==K.cv) setCommandView(K.cv);
+    if(K.sel) select(K.sel[0],K.sel[1]); else select(null,null);
+    setClock(K.t,{instant:true,force:true,camera:false}); if(mode==="staff") MAPCAM.restore(K.map); updateVisibility(); requestRender(3);
+  }
+  return out;
+}
 /* UI/UX roadmap step 4 (docs/UX_ART_AUDIT.md UA-03, UA-04): the first frame. The key's grade rows (one per position grade, CONF_TEXT's words, first in
    the key wherever the letters are drawn, in the "?" sheet's copy too, no timing grade among them) and the welcome's rows (three, each with its
    sample, then the two actions, then the key's button; the card a modal dialog, its primary focused) */
@@ -17045,6 +17084,7 @@ var AUSTERLITZ_DEBUG=(function(){
     wp10pChecks().forEach(function(c){ out.push(c); });   /* the final audits' Stage 6, WP-10 (the facings, the camp, the tier) */
     wp10gChecks().forEach(function(c){ out.push(c); });   /* the final audits' Stage 6, WP-10 (the crowns, the blocks among the buildings) */
     wp16Checks().forEach(function(c){ out.push(c); });   /* the final audits' Stage 7, WP-16 (the label pass's lights, the free rectangle kept) */
+    oneNameChecks().forEach(function(c){ out.push(c); });   /* the December 2026 roadmap's PR 4 (MA-16) */
     ux4Checks().forEach(function(c){ out.push(c); });   /* UI/UX roadmap step 4 (UA-03, UA-04: the first frame) */
     castChecks().forEach(function(c){ out.push(c); });   /* the December 2026 audit's MA-21: the opening's cast */
     ux5Checks().forEach(function(c){ out.push(c); });   /* UI/UX roadmap step 5 (UA-08: the paper plate) */
