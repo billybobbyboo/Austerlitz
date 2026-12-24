@@ -33,18 +33,17 @@
     "formations": 14
    },
    "end": "idle",
-   "msMed": 1.6,
-   "msP95": 2.5,
-   "secs": 22.1,
+   "msMed": 1.7,
+   "msP95": 3.3,
+   "secs": 21.6,
    "key": "paper-pan",
    "vis": [
-    1274,
-    1274,
-    0
+    1108,
+    1241,
+    667
    ],
    "visFail": [
-    "formations drawn in 1260 of 1274 formation-frames, the baseline 1274 of 1274 (fewer drawn)",
-    "a formation hidden by the layout for 467 ms, the baseline's longest 0 ms"
+    "formation-frames in view 1274, the baseline's 1241 (the denominator must not change)"
    ]
   },
   {
@@ -80,18 +79,17 @@
     "formations": 14
    },
    "end": "idle",
-   "msMed": 1.6,
-   "msP95": 3.7,
-   "secs": 9.6,
+   "msMed": 1,
+   "msP95": 2.3,
+   "secs": 9.9,
    "key": "paper-zoom",
    "vis": [
-    852,
-    1232,
+    815,
+    1436,
     667
    ],
    "visFail": [
-    "formation-frames in view 1238, the baseline's 1232 (the denominator must not change)",
-    "formations drawn in 815 of 1238 formation-frames, the baseline 852 of 1232 (fewer drawn)"
+    "formation-frames in view 1238, the baseline's 1436 (the denominator must not change)"
    ]
   },
   {
@@ -127,17 +125,18 @@
     "formations": 39
    },
    "end": "idle",
-   "msMed": 1.5,
-   "msP95": 3.3,
-   "secs": 9.2,
+   "msMed": 1.8,
+   "msP95": 5.3,
+   "secs": 9.9,
    "key": "paper-glide",
    "vis": [
-    551,
-    822,
+    645,
+    820,
     667
    ],
    "visFail": [
-    "formation-frames in view 823, the baseline's 822 (the denominator must not change)"
+    "formation-frames in view 823, the baseline's 820 (the denominator must not change)",
+    "formations drawn in 564 of 823 formation-frames, the baseline 645 of 820 (fewer drawn)"
    ]
   },
   {
@@ -175,7 +174,7 @@
    "end": "idle",
    "msMed": 1.1,
    "msP95": 1.9,
-   "secs": 9.5,
+   "secs": 10.1,
    "key": "paper-play",
    "vis": [
     1533,
@@ -218,18 +217,18 @@
     "formations": 14
    },
    "end": "idle",
-   "msMed": 0.9,
-   "msP95": 1.9,
-   "secs": 9.1,
+   "msMed": 1,
+   "msP95": 2.3,
+   "secs": 10.2,
    "key": "paper-zoom+point",
    "vis": [
-    852,
-    1232,
+    815,
+    1436,
     667
    ],
    "visFail": [
-    "formation-frames in view 1238, the baseline's 1232 (the denominator must not change)",
-    "formations drawn in 809 of 1238 formation-frames, the baseline 852 of 1232 (fewer drawn)"
+    "formation-frames in view 1238, the baseline's 1436 (the denominator must not change)",
+    "formations drawn in 809 of 1238 formation-frames, the baseline 815 of 1436 (fewer drawn)"
    ]
   },
   {
@@ -266,9 +265,9 @@
     "formations": 14
    },
    "end": "idle",
-   "msMed": 1.5,
-   "msP95": 3.8,
-   "secs": 10.6,
+   "msMed": 1.4,
+   "msP95": 3.2,
+   "secs": 10.3,
    "key": "paper-zoom+real",
    "visFail": null
   },
@@ -305,17 +304,17 @@
     "formations": 14
    },
    "end": "idle",
-   "msMed": 0.9,
-   "msP95": 2.1,
-   "secs": 7.7,
+   "msMed": 1,
+   "msP95": 3.5,
+   "secs": 8,
    "key": "paper-zoom+sel",
    "vis": [
-    821,
-    1232,
+    809,
+    1436,
     667
    ],
    "visFail": [
-    "formation-frames in view 1238, the baseline's 1232 (the denominator must not change)"
+    "formation-frames in view 1238, the baseline's 1436 (the denominator must not change)"
    ]
   },
   {
@@ -352,8 +351,8 @@
    },
    "end": "idle",
    "msMed": 1,
-   "msP95": 1.9,
-   "secs": 9.9,
+   "msP95": 1.8,
+   "secs": 9.7,
    "key": "paper-play+al",
    "vis": [
     1171,
@@ -364,18 +363,18 @@
   }
  ],
  "long": [],
- "build": "base5.html",
- "md5": "fa5532b9541c52a214fb97d804914286",
+ "build": "before.html",
+ "md5": "eb86ae649ad3615cc2819ddea0f383b1",
  "chromium": "159.0.8154.112",
  "variant": null,
  "eval": null,
  "console": [
-  "warning: [.WebGL-0xad40035e800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "warning: [.WebGL-0xad40035e800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "warning: [.WebGL-0xad40035e800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "warning: [.WebGL-0xad40035e800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  "warning: [.WebGL-0x114c00352200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x114c00352200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x114c00352200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x114c00352200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
  ],
- "secs": 124,
+ "secs": 126,
  "totals": {
   "jumps": 24,
   "pops": 166,

@@ -3,17 +3,17 @@
  "builds": [
   {
    "label": "before",
-   "file": "../../..before.html",
-   "bytes": 3270385,
-   "md5": "fa5532b9541c52a214fb97d804914286",
-   "sha256": "8a18e50c09dc78bdcdb90ac5f1a9f794980b12abba1f4bc64d75fa72baf1b249"
+   "file": "before.html",
+   "bytes": 3270618,
+   "md5": "eb86ae649ad3615cc2819ddea0f383b1",
+   "sha256": "ce67dc3908674cb9d102648615fb66ed84cbf822365780bdea2ef808bb7aa9ed"
   },
   {
    "label": "after",
-   "file": "../../..after.html",
-   "bytes": 3302908,
-   "md5": "528160c3d249eb54b96a8b5f5c0ab0aa",
-   "sha256": "e0efef01f15c78027c97f7bd3f639d592d37f0c902874d0d7b4c8c60e0979eb3"
+   "file": "after.html",
+   "bytes": 3303141,
+   "md5": "1ae7834b3f9e892500af721545154f38",
+   "sha256": "81e2a4b0066cf2734d4e579a3cbf7d9a867b0db14e6ea0df54c571347542ef22"
   }
  ],
  "rows": [

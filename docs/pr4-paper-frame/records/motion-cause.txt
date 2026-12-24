@@ -1,4 +1,4 @@
-before: before (fa5532b9541c52a214fb97d804914286); after: after (528160c3d249eb54b96a8b5f5c0ab0aa); Chromium 159.0.8154.112 and 159.0.8154.112
+before: before (eb86ae649ad3615cc2819ddea0f383b1); after: after (1ae7834b3f9e892500af721545154f38); Chromium 159.0.8154.112 and 159.0.8154.112
 the block's four of the 16 (pan, zoom, glide, play), before and after: jumps 24 -> 38, pops 166 -> 173, lod 29 -> 104, flicker 6 -> 5
 
 == paper-pan

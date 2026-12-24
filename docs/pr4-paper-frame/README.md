@@ -8,9 +8,9 @@ Evidence for the draft pull request. Presentation only: every guarded declaratio
 **Where every number here comes from:** headless Chromium 159 with **software WebGL** (SwiftShader), Linux, 4 cores; not the pinned Chromium 141. A phone is
 Chromium's emulation. GitHub's run, on the pinned browser, is the official one. "Before" is #121's build, which this pull request contains.
 
-| | Before (#121 at `409f1e7`) | This build |
+| | Before (#121 at `8656288`) | This build |
 |---|---|---|
-| `austerlitz-command-map.html` | 3,270,385 bytes, md5 `fa5532b9541c52a214fb97d804914286` | 3,302,908 bytes, md5 `528160c3d249eb54b96a8b5f5c0ab0aa` |
+| `austerlitz-command-map.html` | 3,270,618 bytes, md5 `eb86ae649ad3615cc2819ddea0f383b1` | 3,303,141 bytes, md5 `1ae7834b3f9e892500af721545154f38` |
 
 ## 1. The map as entered
 
@@ -85,7 +85,7 @@ A label that says more ("Kobelnitz — never reached") is kept, and the base nam
 
 **The owner agreed to the new numbers on 24 December 2026** ("I agree", asked with each number named). They are recorded in `tools/visual/thresholds.js` (`f6678b5`): the lines under "Now" below that do not say "holds", and two ceilings, jumps 251 to 256 and counters changing level 130 to 183. The glide's line is a floor raised.
 
-GitHub's figures, on the pinned Chromium 141, the official ones. Before: #121's self-test (run 51512936601, the same page as `409f1e7`). After: this branch's (run 51519460948, on `fba6ddf`, this very page; two earlier runs on `9fa9c99` give the same but for one formation-frame of the glide, 645 or 646).
+GitHub's figures, on the pinned Chromium 141, the official ones. Before: #121's self-test (run 51512936601, on `409f1e7`'s page). After: this branch's (run 51519460948, on `fba6ddf`; two earlier runs on `9fa9c99` give the same but for one formation-frame of the glide, 645 or 646).
 
 | Run | Jumps | Pops | Counters changing level | Flickers | Formation-frames drawn, of those in view | Longest a formation is hidden by the layout | Its line in `MOTION.VIS` was | Now |
 |---|---|---|---|---|---|---|---|---|
@@ -97,6 +97,8 @@ GitHub's figures, on the pinned Chromium 141, the official ones. Before: #121's 
 | zoom, a division selected | 24 → 22 | 91 → 75 | 0 → 75 | 1 → 2 | 821 of 1,232 (67%) → 809 of 1,436 (56%) | 667 → 633 ms | [821, 1232, 667] | [809, 1436, 667] |
 | Play, the Allied reading | 4 → 3 | 29 → 23 | 2 → 2 | 1 → 1 | 1,182 of 1,331 (89%) → 1,208 of 1,331 (91%) | 667 → 667 ms | [1171, 1331, 667] | holds |
 | **all 16 counted runs** | 238 → **256** (ceiling 251, now 256) | 947 → 954 (1,049) | 108 → **183** (130, now 183) | 7 → 9 (12) | | | | |
+
+Both were run before #121 moved Kamensky's brigade 160 m (`8656288`, from 11:15). The paper runs start at 09:30 and never reach that hour. Here every figure below is the same on both pages before and after that merge, and GitHub's run on the last commit checks them again.
 
 Here, on Chromium 159, each run on both builds (`tools/ux-step5/motion-paper.js`; the causes, formation by formation, in [`records/motion-cause.txt`](records/motion-cause.txt)):
 
@@ -136,21 +138,21 @@ New checks: the live block `paperframe` (`tools/visual/paperframe.js`), four che
 
 ## 6. The checks
 
-On this page (`528160c3…`). "Here" is Chromium 159, one browser check at a time.
+"Here" is Chromium 159, one browser check at a time. This page is `1ae7834b…`, with #121 at `8656288` merged in.
 
-| Check | Result | Time |
-|---|---|---|
-| `npm run build` | the committed file | under 1 s |
-| `npm test` | all 9 suites and the height guard pass | 7 min 38 s |
-| `npm run check:data` | all 143 guarded declarations identical; the reference has not moved | 2 s |
-| `npm run check:chronology` | 0 errors, 4 known warnings | 2 s |
-| `npm run check:baseline` | passes on the hash recorded for this page | 1 s |
-| the live block `ux5`, here | passes | 4 min 55 s |
-| `check:visual`'s six paper cases, here | inside all their limits; `phone-390-paper` drops 15 labels (limit 17) | 8 min 10 s |
-| `check:contrast`, GitHub (Chromium 141) | passes | 23 min 45 s |
-| `check:selftest`, GitHub (Chromium 141) | 367 of 367 named checks pass. The run failed on the motion block's lines of section 4 alone: it was made before they were recorded anew. Its report judged again with them (`check:report`): nothing fails | 48 min 14 s |
+| Check | On | Result | Time |
+|---|---|---|---|
+| `npm run build` | this page | the committed file | under 1 s |
+| `npm test` | this page | all 9 suites and the height guard pass | 6 min 1 s |
+| `npm run check:data` | this page | all 143 guarded declarations identical; the reference is #121's own | 1 s |
+| `npm run check:chronology` | this page | 0 errors, 4 known warnings | 2 s |
+| `npm run check:baseline` | this page | passes on the hash recorded for it | under 1 s |
+| the live block `ux5`, here | this page | every check passes | 8 min 43 s |
+| `check:visual`'s six paper cases, here | the page before that merge | inside all their limits; `phone-390-paper` drops 15 labels (limit 17) | 8 min 10 s |
+| `check:contrast`, GitHub (Chromium 141) | the page before that merge | passes | 12 to 24 min in three runs |
+| `check:selftest`, GitHub (Chromium 141) | the page before that merge, with the numbers of section 4 | passes, 367 of 367 named checks and every live block | 65 to 80 min in three runs |
 
-GitHub's figures are the job's whole time, run 51519460948. The runs on the last commit, with the new numbers, the full `check:visual` among them, are reported in pull request #122, with the local runs.
+The GitHub times are the whole job's, on `5fc79a4` (runs 51530653817, 51530653064, 51530660258). The runs on the last commit, the full `check:visual` among them, are reported in pull request #122, with the local runs.
 
 ## 7. Taking a part out
 
@@ -174,5 +176,5 @@ The commits before these five (`4c49221` to `9fa9c99`) are the same work as it g
 
 - Nothing was looked at on a real screen or phone, only on software drawing.
 - The 22 px margin is tuned to today's data (section 2).
-- On a phone neither of the two names finds room at 09:30, and one village of twelve does (none before).
+- **On a phone fewer villages are named than before at three of the four hours**: 08:45 3 → 2, 09:30 0 → 1, 13:00 2 → 1, 16:00 3 → 1. The three sizes above were the ones asked for, so this is reported, not repaired. At each of those three hours one of the names before had a label's line drawn through it (Krug, Krzenowitz, Holubitz); this build does not draw such a name on a phone. Counted without those: 2 → 2, 0 → 1, 1 → 1, 2 → 1. Neither the Pratzen Heights nor the Goldbach finds room there at these hours.
 - Leaving Watch for Study on the paper map does not frame the map again (decision 238, unchanged).
