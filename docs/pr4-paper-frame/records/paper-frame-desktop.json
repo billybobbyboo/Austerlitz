@@ -1,0 +1,1390 @@
+{
+ "chromium": "159.0.8154.112",
+ "builds": [
+  {
+   "label": "before",
+   "file": "../../..before.html",
+   "bytes": 3270385,
+   "md5": "fa5532b9541c52a214fb97d804914286",
+   "sha256": "8a18e50c09dc78bdcdb90ac5f1a9f794980b12abba1f4bc64d75fa72baf1b249"
+  },
+  {
+   "label": "after",
+   "file": "../../..after.html",
+   "bytes": 3302908,
+   "md5": "528160c3d249eb54b96a8b5f5c0ab0aa",
+   "sha256": "e0efef01f15c78027c97f7bd3f639d592d37f0c902874d0d7b4c8c60e0979eb3"
+  }
+ ],
+ "rows": [
+  {
+   "build": "after",
+   "vp": "1280x720",
+   "at": "08:45",
+   "clock": 525,
+   "pxPerKm": 37.034,
+   "wpp": 0.42717,
+   "times": 1.712,
+   "north": 0,
+   "spread": 0.00202,
+   "neatline": [
+    305,
+    105,
+    1159,
+    623
+   ],
+   "cartouche": [
+    316,
+    114,
+    565.9,
+    186.1
+   ],
+   "twelve": 5,
+   "named": [
+    "Telnitz",
+    "Puntowitz",
+    "Austerlitz",
+    "Krzenowitz",
+    "Krug"
+   ],
+   "missing": [
+    "Sokolnitz",
+    "Augezd",
+    "Blasowitz",
+    "Kobelnitz",
+    "Pratzen village",
+    "Holubitz",
+    "Girzikowitz"
+   ],
+   "heights": true,
+   "goldbach": true,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 8,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 479228,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "after",
+   "vp": "1280x720",
+   "at": "09:30",
+   "clock": 570,
+   "pxPerKm": 37.034,
+   "wpp": 0.42717,
+   "times": 1.712,
+   "north": 0,
+   "spread": 0.00202,
+   "neatline": [
+    305,
+    105,
+    1159,
+    623
+   ],
+   "cartouche": [
+    316,
+    114,
+    598.8,
+    186.1
+   ],
+   "twelve": 9,
+   "named": [
+    "Sokolnitz",
+    "Telnitz",
+    "Blasowitz",
+    "Puntowitz",
+    "Austerlitz",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "missing": [
+    "Augezd",
+    "Kobelnitz",
+    "Pratzen village"
+   ],
+   "heights": true,
+   "goldbach": true,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 7,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 479228,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "after",
+   "vp": "1280x720",
+   "at": "13:00",
+   "clock": 780,
+   "pxPerKm": 37.034,
+   "wpp": 0.42717,
+   "times": 1.712,
+   "north": 0,
+   "spread": 0.00202,
+   "neatline": [
+    305,
+    105,
+    1159,
+    623
+   ],
+   "cartouche": [
+    316,
+    114,
+    551.4,
+    186.1
+   ],
+   "twelve": 7,
+   "named": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Kobelnitz",
+    "Austerlitz",
+    "Krzenowitz",
+    "Girzikowitz"
+   ],
+   "missing": [
+    "Blasowitz",
+    "Puntowitz",
+    "Pratzen village",
+    "Holubitz",
+    "Krug"
+   ],
+   "heights": true,
+   "goldbach": true,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 5,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 479228,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "after",
+   "vp": "1280x720",
+   "at": "16:00",
+   "clock": 960,
+   "pxPerKm": 37.034,
+   "wpp": 0.42717,
+   "times": 1.712,
+   "north": 0,
+   "spread": 0.00202,
+   "neatline": [
+    305,
+    105,
+    1159,
+    623
+   ],
+   "cartouche": [
+    316,
+    114,
+    624.1,
+    186.1
+   ],
+   "twelve": 9,
+   "named": [
+    "Sokolnitz",
+    "Telnitz",
+    "Blasowitz",
+    "Kobelnitz",
+    "Puntowitz",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "missing": [
+    "Augezd",
+    "Austerlitz",
+    "Pratzen village"
+   ],
+   "heights": true,
+   "goldbach": true,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 21,
+   "dropped": 8,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 479228,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "after",
+   "vp": "1366x768",
+   "at": "08:45",
+   "clock": 525,
+   "pxPerKm": 40.898,
+   "wpp": 0.3868,
+   "times": 1.739,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    105,
+    1247,
+    671
+   ],
+   "cartouche": [
+    316,
+    114,
+    565.9,
+    186.1
+   ],
+   "twelve": 6,
+   "named": [
+    "Sokolnitz",
+    "Augezd",
+    "Puntowitz",
+    "Austerlitz",
+    "Krzenowitz",
+    "Girzikowitz"
+   ],
+   "missing": [
+    "Telnitz",
+    "Blasowitz",
+    "Kobelnitz",
+    "Pratzen village",
+    "Holubitz",
+    "Krug"
+   ],
+   "heights": true,
+   "goldbach": true,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 7,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 515916,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "after",
+   "vp": "1366x768",
+   "at": "09:30",
+   "clock": 570,
+   "pxPerKm": 40.898,
+   "wpp": 0.3868,
+   "times": 1.739,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    105,
+    1247,
+    671
+   ],
+   "cartouche": [
+    316,
+    114,
+    598.8,
+    186.1
+   ],
+   "twelve": 10,
+   "named": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Blasowitz",
+    "Puntowitz",
+    "Austerlitz",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "missing": [
+    "Kobelnitz",
+    "Pratzen village"
+   ],
+   "heights": true,
+   "goldbach": true,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 24,
+   "dropped": 5,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 515916,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "after",
+   "vp": "1366x768",
+   "at": "13:00",
+   "clock": 780,
+   "pxPerKm": 40.898,
+   "wpp": 0.3868,
+   "times": 1.739,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    105,
+    1247,
+    671
+   ],
+   "cartouche": [
+    316,
+    114,
+    551.4,
+    186.1
+   ],
+   "twelve": 8,
+   "named": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Blasowitz",
+    "Austerlitz",
+    "Krzenowitz",
+    "Holubitz",
+    "Girzikowitz"
+   ],
+   "missing": [
+    "Kobelnitz",
+    "Puntowitz",
+    "Pratzen village",
+    "Krug"
+   ],
+   "heights": true,
+   "goldbach": true,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 22,
+   "dropped": 6,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 515916,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "after",
+   "vp": "1366x768",
+   "at": "16:00",
+   "clock": 960,
+   "pxPerKm": 40.898,
+   "wpp": 0.3868,
+   "times": 1.739,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    105,
+    1247,
+    671
+   ],
+   "cartouche": [
+    316,
+    114,
+    624.1,
+    186.1
+   ],
+   "twelve": 10,
+   "named": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Blasowitz",
+    "Puntowitz",
+    "Austerlitz",
+    "Pratzen village",
+    "Krzenowitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "missing": [
+    "Kobelnitz",
+    "Holubitz"
+   ],
+   "heights": true,
+   "goldbach": true,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 22,
+   "dropped": 5,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 515916,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "after",
+   "vp": "1600x900",
+   "at": "08:45",
+   "clock": 525,
+   "pxPerKm": 50.559,
+   "wpp": 0.31289,
+   "times": 1.772,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    113,
+    1479,
+    799
+   ],
+   "cartouche": [
+    316,
+    122,
+    565.9,
+    194.1
+   ],
+   "twelve": 9,
+   "named": [
+    "Sokolnitz",
+    "Augezd",
+    "Kobelnitz",
+    "Puntowitz",
+    "Austerlitz",
+    "Pratzen village",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug"
+   ],
+   "missing": [
+    "Telnitz",
+    "Blasowitz",
+    "Girzikowitz"
+   ],
+   "heights": true,
+   "goldbach": true,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 25,
+   "dropped": 5,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 634636,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "after",
+   "vp": "1600x900",
+   "at": "09:30",
+   "clock": 570,
+   "pxPerKm": 50.559,
+   "wpp": 0.31289,
+   "times": 1.772,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    113,
+    1479,
+    799
+   ],
+   "cartouche": [
+    316,
+    122,
+    598.8,
+    194.1
+   ],
+   "twelve": 9,
+   "named": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Kobelnitz",
+    "Puntowitz",
+    "Austerlitz",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug"
+   ],
+   "missing": [
+    "Blasowitz",
+    "Pratzen village",
+    "Girzikowitz"
+   ],
+   "heights": true,
+   "goldbach": true,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 25,
+   "dropped": 4,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 634636,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "after",
+   "vp": "1600x900",
+   "at": "13:00",
+   "clock": 780,
+   "pxPerKm": 50.559,
+   "wpp": 0.31289,
+   "times": 1.772,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    113,
+    1479,
+    799
+   ],
+   "cartouche": [
+    316,
+    122,
+    551.4,
+    194.1
+   ],
+   "twelve": 8,
+   "named": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Kobelnitz",
+    "Puntowitz",
+    "Austerlitz",
+    "Krzenowitz",
+    "Krug"
+   ],
+   "missing": [
+    "Blasowitz",
+    "Pratzen village",
+    "Holubitz",
+    "Girzikowitz"
+   ],
+   "heights": true,
+   "goldbach": true,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 25,
+   "dropped": 3,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 634636,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "after",
+   "vp": "1600x900",
+   "at": "16:00",
+   "clock": 960,
+   "pxPerKm": 50.559,
+   "wpp": 0.31289,
+   "times": 1.772,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    113,
+    1479,
+    799
+   ],
+   "cartouche": [
+    316,
+    122,
+    624.1,
+    194.1
+   ],
+   "twelve": 10,
+   "named": [
+    "Telnitz",
+    "Augezd",
+    "Blasowitz",
+    "Kobelnitz",
+    "Puntowitz",
+    "Pratzen village",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "missing": [
+    "Sokolnitz",
+    "Austerlitz"
+   ],
+   "heights": true,
+   "goldbach": true,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 25,
+   "dropped": 4,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 634636,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "1280x720",
+   "at": "08:45",
+   "clock": 525,
+   "pxPerKm": 21.638,
+   "wpp": 0.7311,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    57,
+    943,
+    623
+   ],
+   "cartouche": [
+    953,
+    112,
+    1202.9,
+    184.1
+   ],
+   "twelve": 3,
+   "named": [
+    "Telnitz",
+    "Austerlitz",
+    "Krzenowitz"
+   ],
+   "missing": [
+    "Sokolnitz",
+    "Augezd",
+    "Blasowitz",
+    "Kobelnitz",
+    "Puntowitz",
+    "Pratzen village",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 10,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 560492,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "1280x720",
+   "at": "09:30",
+   "clock": 570,
+   "pxPerKm": 21.638,
+   "wpp": 0.7311,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    57,
+    943,
+    623
+   ],
+   "cartouche": [
+    953,
+    112,
+    1235.8,
+    184.1
+   ],
+   "twelve": 7,
+   "named": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Blasowitz",
+    "Kobelnitz",
+    "Puntowitz",
+    "Austerlitz"
+   ],
+   "missing": [
+    "Pratzen village",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 8,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 560492,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "1280x720",
+   "at": "13:00",
+   "clock": 780,
+   "pxPerKm": 21.638,
+   "wpp": 0.7311,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    57,
+    943,
+    623
+   ],
+   "cartouche": [
+    953,
+    112,
+    1188.4,
+    184.1
+   ],
+   "twelve": 3,
+   "named": [
+    "Telnitz",
+    "Kobelnitz",
+    "Austerlitz"
+   ],
+   "missing": [
+    "Sokolnitz",
+    "Augezd",
+    "Blasowitz",
+    "Puntowitz",
+    "Pratzen village",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 10,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 560492,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "1280x720",
+   "at": "16:00",
+   "clock": 960,
+   "pxPerKm": 21.638,
+   "wpp": 0.7311,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    57,
+    943,
+    623
+   ],
+   "cartouche": [
+    953,
+    112,
+    1261.1,
+    184.1
+   ],
+   "twelve": 0,
+   "named": [],
+   "missing": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Blasowitz",
+    "Kobelnitz",
+    "Puntowitz",
+    "Austerlitz",
+    "Pratzen village",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 21,
+   "dropped": 12,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 560492,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "1366x768",
+   "at": "08:45",
+   "clock": 525,
+   "pxPerKm": 23.519,
+   "wpp": 0.67261,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00204,
+   "neatline": [
+    305,
+    57,
+    1023,
+    671
+   ],
+   "cartouche": [
+    1033,
+    112,
+    1282.9,
+    184.1
+   ],
+   "twelve": 3,
+   "named": [
+    "Puntowitz",
+    "Krzenowitz",
+    "Holubitz"
+   ],
+   "missing": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Blasowitz",
+    "Kobelnitz",
+    "Austerlitz",
+    "Pratzen village",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 12,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 608236,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "1366x768",
+   "at": "09:30",
+   "clock": 570,
+   "pxPerKm": 23.519,
+   "wpp": 0.67261,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00204,
+   "neatline": [
+    305,
+    57,
+    1023,
+    671
+   ],
+   "cartouche": [
+    1033,
+    112,
+    1315.8,
+    184.1
+   ],
+   "twelve": 5,
+   "named": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Blasowitz",
+    "Austerlitz"
+   ],
+   "missing": [
+    "Kobelnitz",
+    "Puntowitz",
+    "Pratzen village",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 8,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 608236,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "1366x768",
+   "at": "13:00",
+   "clock": 780,
+   "pxPerKm": 23.519,
+   "wpp": 0.67261,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00204,
+   "neatline": [
+    305,
+    57,
+    1023,
+    671
+   ],
+   "cartouche": [
+    1033,
+    112,
+    1268.4,
+    184.1
+   ],
+   "twelve": 3,
+   "named": [
+    "Telnitz",
+    "Augezd",
+    "Kobelnitz"
+   ],
+   "missing": [
+    "Sokolnitz",
+    "Blasowitz",
+    "Puntowitz",
+    "Austerlitz",
+    "Pratzen village",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 10,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 608236,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "1366x768",
+   "at": "16:00",
+   "clock": 960,
+   "pxPerKm": 23.519,
+   "wpp": 0.67261,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00204,
+   "neatline": [
+    305,
+    57,
+    1023,
+    671
+   ],
+   "cartouche": [
+    1033,
+    112,
+    1341.1,
+    184.1
+   ],
+   "twelve": 2,
+   "named": [
+    "Pratzen village",
+    "Girzikowitz"
+   ],
+   "missing": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Blasowitz",
+    "Kobelnitz",
+    "Puntowitz",
+    "Austerlitz",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 21,
+   "dropped": 12,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 608236,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "1600x900",
+   "at": "08:45",
+   "clock": 525,
+   "pxPerKm": 28.537,
+   "wpp": 0.55435,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    57,
+    1263,
+    799
+   ],
+   "cartouche": [
+    1273,
+    120,
+    1522.9,
+    192.1
+   ],
+   "twelve": 5,
+   "named": [
+    "Sokolnitz",
+    "Augezd",
+    "Puntowitz",
+    "Austerlitz",
+    "Krug"
+   ],
+   "missing": [
+    "Telnitz",
+    "Blasowitz",
+    "Kobelnitz",
+    "Pratzen village",
+    "Krzenowitz",
+    "Holubitz",
+    "Girzikowitz"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 9,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 729164,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "1600x900",
+   "at": "09:30",
+   "clock": 570,
+   "pxPerKm": 28.537,
+   "wpp": 0.55435,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    57,
+    1263,
+    799
+   ],
+   "cartouche": [
+    1273,
+    120,
+    1555.8,
+    192.1
+   ],
+   "twelve": 8,
+   "named": [
+    "Sokolnitz",
+    "Telnitz",
+    "Kobelnitz",
+    "Austerlitz",
+    "Pratzen village",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug"
+   ],
+   "missing": [
+    "Augezd",
+    "Blasowitz",
+    "Puntowitz",
+    "Girzikowitz"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 9,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 729164,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "1600x900",
+   "at": "13:00",
+   "clock": 780,
+   "pxPerKm": 28.537,
+   "wpp": 0.55435,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    57,
+    1263,
+    799
+   ],
+   "cartouche": [
+    1273,
+    120,
+    1508.4,
+    192.1
+   ],
+   "twelve": 6,
+   "named": [
+    "Sokolnitz",
+    "Telnitz",
+    "Kobelnitz",
+    "Austerlitz",
+    "Pratzen village",
+    "Krzenowitz"
+   ],
+   "missing": [
+    "Augezd",
+    "Blasowitz",
+    "Puntowitz",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [
+    "Sokolnitz: base + o:Sokolnitz"
+   ],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 23,
+   "dropped": 9,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 729164,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "1600x900",
+   "at": "16:00",
+   "clock": 960,
+   "pxPerKm": 28.537,
+   "wpp": 0.55435,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00203,
+   "neatline": [
+    305,
+    57,
+    1263,
+    799
+   ],
+   "cartouche": [
+    1273,
+    120,
+    1581.1,
+    192.1
+   ],
+   "twelve": 5,
+   "named": [
+    "Blasowitz",
+    "Kobelnitz",
+    "Austerlitz",
+    "Pratzen village",
+    "Girzikowitz"
+   ],
+   "missing": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Puntowitz",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 14,
+   "countersOutside": 0,
+   "itemsOutside": [],
+   "placed": 22,
+   "dropped": 10,
+   "out": [],
+   "outside": {
+    "share": 0,
+    "px": 0,
+    "of": 729164,
+    "max": 1,
+    "at": null
+   },
+   "errors": 4
+  }
+ ]
+}

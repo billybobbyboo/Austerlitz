@@ -1,5 +1,33 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · The paper map, framed on the battle (the December 2026 roadmap's PR 4)
+
+**Status: on `claude/gallant-gauss-p56je0`, draft PR #122 into `main`, for review, not merged. It contains #121 and is merged after it.** The owner's decision D4 (22 December 2026) reopened decisions 25 and 238. Fixes MA-16 and MA-32. Presentation only:
+every guarded declaration is identical (`check:data`). The evidence is in `docs/pr4-paper-frame/README.md`.
+
+- **1. The frame.** The paper map is framed on the battle, not on the whole modelled ground: every formation's position at every minute of the day it is on the field, and the twelve villages of `PLATE_TWELVE`, read from the data and typed nowhere (`plateBattle`), one area for every hour.
+  The battle is drawn **1.77 times larger at 1600 x 900, 1.74 at 1366 x 768 and 1.71 at 1280 x 720**. 22 px are kept free on each side, not the 40 of the owner's quick measure: #121's later commits made the day's ground taller, and with 40 px it would be 1.67, 1.62 and 1.58 with fewer names.
+  North stays up, one scale both ways. A panel that opens moves nothing; the wheel still reaches the whole sheet; the Overview's button returns to the new frame. New: when a panel closes and frees a strip beside the frame, the frame takes it, also where the scale stays the same.
+- **2. The cut.** While the plate stands nothing is drawn outside the neatline: no ground, road, stream, wood, arrow, symbol or name (`plateClip`). The cartouche, its words and look unchanged, stands inside the frame's top left corner, where no formation and no named place stands all day (`plateSlot`).
+- **3. The two names.** "Pratzen Heights" and "Goldbach stream", the map's own names, are lettered after the counters and before the twelve villages: at every full hour at the three sizes. The heights' name stands inside the plateau's outline; where the counters leave no room for that, on two lines or with an edge on it.
+  A name that a label's leader line runs through moves to a clear place if there is one (`plateClear`).
+- **4. No village twice.** Sokolnitz stood twice at 13:00 because the seventh phase's objective carries the same name, and only a place's own label was withheld where the base name stood. Now any label that is only a village's name is. A label that says more is kept, and the base name stands down for it.
+- **5. The phone** uses the frame too, 1.19 times larger, with 40 px kept free: `phone-390-paper` stays inside all its limits (15 labels dropped, limit 17; 16 before). The plate there stays the surround alone. No name stands under a leader line there.
+- **Measured** by real clicks, villages of twelve at 08:45, 09:30, 13:00 and 16:00: 1600 x 900 5, 8, 6, 5 → 9, 9, 8, 10 (6.00 → 9.00); 1366 x 768 3, 5, 3, 2 → 6, 10, 8, 10 (3.25 → 8.50); 1280 x 720 3, 7, 3, 0 → 5, 9, 7, 9 (3.25 → 7.50).
+  At none of these is a village fewer. Hour by hour through the day two moments have fewer than before: 14:00 at 1366 x 768 (6, was 8) and 12:00 at 1280 x 720 (5, was 6).
+- **A check that changes its meaning.** `FRAMED` (`tools/visual/thresholds.js`), the live block `ux5` and the self-test's plate check asked for the whole modelled ground inside the free area. They now ask for every formation at every quarter hour of the day and the twelve villages, 1,780 places, inside the neatline and clear of every panel.
+  Every other limit is as it was.
+- **New checks**: the live block `paperframe` (`tools/visual/paperframe.js`), four of the self-test's (its manifest 363 to 367), rules in `css-test.js` and `runtime-test.js`. Negative controls: `tools/post-audit/frame-mutate.js`, 44 broken copies, each failing the check it should, and the page as it is passing: 7 rules of `css-test.js`, 7 of `runtime-test.js`, 13 of the self-test and 17 of the live block.
+- **Waiting for the owner: the motion block's paper runs.** The map starts closer, so they show something else: the zoom now crosses from corps to divisions and back. No number of `MOTION.VIS` and no ceiling is changed, so `check:selftest` and `check:visual` fail on those lines until the owner decides:
+  On GitHub, over the block's 16 counted runs: jumps 238 to **256** (ceiling 251), counters changing level 108 to **183** (ceiling 130), pops 947 to 954 (1,049), flickers 7 to 9 (12); and the lines of `paper-pan`, `paper-zoom` (also with its pointer and with a selection) and `paper-glide`.
+  Here, on Chromium 159, over the block's four paper runs of its 16, jumps 24 → 38, pops 166 → 173, counters changing level 29 → 104, flickers 6 → 5; some formations are drawn for fewer frames in every run (the README's section 4 names them).
+- **One commit each**, and each revertible alone: `60486b7`, `fad51df`, `c8f37f2`, `518893f`, `22611d9`; the frame carries the names and the phone, so taking it out takes parts 3 and 5 with it (`docs/pr4-paper-frame/README.md` section 7).
+- **Found and mended on the way**: the cut at the neatline asked for an extra frame of its own, which moved the label pass by the machine's speed, so the zoom run gave 802 or 815 on GitHub; it now asks for none. The live block `ux5` read the page after a resize before the app had handled it; it now waits for that.
+- **What stays uncertain**: the 22 px are tuned to today's data; at 20, 24 and 26 px the heights' name was missing at 08:45 at 1280 x 720. Nothing was looked at on a real screen or phone.
+- **Build**: `austerlitz-command-map.html` 3,302,908 bytes, md5 `528160c3d249eb54b96a8b5f5c0ab0aa` (was 3,270,385, `fa5532b9...`); `check:baseline`'s recorded hash moved to it. `check:data`'s reference does not move.
+- **Verified here** (Chromium 159; GitHub's is 141): `npm test` (9 suites and the height guard, 7 min 38 s), `check:data` (143 declarations identical), `check:chronology` and `check:baseline` pass; the live blocks `paperframe` and `ux5` pass; `check:visual`'s six paper cases are inside all their limits. On GitHub (run 51519460948, this page): `check:contrast` passes (24 min);
+  `check:selftest` fails on the motion block's lines above and on nothing else (48 min). The full `check:visual` on GitHub is reported in the pull request.
+
 ## 2026-12 · What GitHub's self-test found after the six positions (presentation and checks; no data changed)
 
 **Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The self-test on GitHub of the commit below (`a53d489`) failed on three points besides the two counts put to the owner there. Each comes from a corrected position. Those three moved no limit; the two counts then moved on the owner's word (below).

@@ -1,0 +1,120 @@
+{
+ "chromium": "159.0.8154.112",
+ "builds": [
+  {
+   "label": "before",
+   "file": "../../..before.html",
+   "bytes": 3270385,
+   "md5": "fa5532b9541c52a214fb97d804914286",
+   "sha256": "8a18e50c09dc78bdcdb90ac5f1a9f794980b12abba1f4bc64d75fa72baf1b249"
+  },
+  {
+   "label": "after",
+   "file": "../../..after.html",
+   "bytes": 3302908,
+   "md5": "528160c3d249eb54b96a8b5f5c0ab0aa",
+   "sha256": "e0efef01f15c78027c97f7bd3f639d592d37f0c902874d0d7b4c8c60e0979eb3"
+  }
+ ],
+ "rows": [
+  {
+   "build": "after",
+   "vp": "390x844",
+   "at": "09:30",
+   "clock": 570,
+   "pxPerKm": 15.503,
+   "wpp": 1.02043,
+   "times": 1.188,
+   "north": 0,
+   "spread": 0.00206,
+   "neatline": null,
+   "cartouche": null,
+   "twelve": 1,
+   "named": [
+    "Telnitz"
+   ],
+   "missing": [
+    "Sokolnitz",
+    "Augezd",
+    "Blasowitz",
+    "Kobelnitz",
+    "Puntowitz",
+    "Austerlitz",
+    "Pratzen village",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 11,
+   "countersOutside": 6,
+   "itemsOutside": [
+    "p:plateau",
+    "c:c_v",
+    "c:c_cav",
+    "c:c_i",
+    "c:c_gd",
+    "c:buxhowden",
+    "c:bag",
+    "o:Pratzeberg",
+    "o:Kamensky turns about (disputed)"
+   ],
+   "placed": 20,
+   "dropped": 15,
+   "out": [],
+   "outside": null,
+   "errors": 4
+  },
+  {
+   "build": "before",
+   "vp": "390x844",
+   "at": "09:30",
+   "clock": 570,
+   "pxPerKm": 13.053,
+   "wpp": 1.21196,
+   "times": 1,
+   "north": 0,
+   "spread": 0.00207,
+   "neatline": null,
+   "cartouche": null,
+   "twelve": 0,
+   "named": [],
+   "missing": [
+    "Sokolnitz",
+    "Telnitz",
+    "Augezd",
+    "Blasowitz",
+    "Kobelnitz",
+    "Puntowitz",
+    "Austerlitz",
+    "Pratzen village",
+    "Krzenowitz",
+    "Holubitz",
+    "Krug",
+    "Girzikowitz"
+   ],
+   "heights": false,
+   "goldbach": false,
+   "twice": [],
+   "counters": 10,
+   "countersOutside": 4,
+   "itemsOutside": [
+    "c:c_v",
+    "c:c_cav",
+    "c:c_i",
+    "c:constantine",
+    "o:French hold the crest",
+    "o:Kamensky turns about (disputed)",
+    "o:Levasseur up the Goldbach"
+   ],
+   "placed": 19,
+   "dropped": 16,
+   "out": [],
+   "outside": null,
+   "errors": 4
+  }
+ ]
+}
