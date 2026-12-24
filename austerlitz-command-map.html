@@ -13770,7 +13770,7 @@ function mapSchedule(step,ms){
      an anchor under it not drawn), never to MAPCAM. aria-hidden: the timeline's caption and the phase's announcement say the moment already.
    docs/ux-step5-evidence/README.md has the measures and the owner's decisions (18 November 2026, each as recommended): the lettering, decision 302 (b)
    reopened, option (b) (PLATE.NAMES below); the plate while framed; the phone the surround alone. */
-var PLATE={OUT:7, IN:2, GAP:10, PAD:22, PAD_PHONE:40, CLEAR:20, PHONE:false, battle:null, slot:null, box:null, frame:null, cart:null, nk:"", ck:"", pk:"", surr:{mesh:null, mat:null, key:""}, stats:{cart:null}};
+var PLATE={OUT:7, IN:2, GAP:10, PAD:22, PAD_PHONE:40, CLEAR:20, PHONE:true, battle:null, slot:null, box:null, frame:null, cart:null, nk:"", ck:"", pk:"", surr:{mesh:null, mat:null, key:""}, stats:{cart:null}};
 /* the plate stands while the field is shown as framed (MAPCAM.framed(): entered, the Overview's frame, a resize or a panel's change that frames it
    again; not once the visitor pans, zooms or glides it), on the paper map, but in Clean. Measured on the motion block's paper runs before it was
    built (docs/ux-step5-evidence/): held so, every run's counts and visibility are the base build's, a pan or a zoom standing the plate down at
@@ -14779,7 +14779,7 @@ function mlLayout(){
     fit.rect=pick; fit.state="on"; fit.lead=true; fit.forced=true; fit.el.classList.add("ml-forced");
   }
   mlGrow(elig,VW,VH,panels,obst);   /* UI/UX step 2: a live event's plate at t-live where it stands clear */
-  var nlines=null;   /* the leader lines a name stands clear of: none (a phone's in part 5) */
+  var nlines=PHONE?plateLines(elig,VW,VH):null;   /* PR 4: on a phone a name stands clear of the layer's leader lines */
   if(!plPre&&!plMid) plateLetters(VW,VH,panels,obst,ML.taken.concat(elig.filter(function(it){ return it.grow; }).map(function(it){ return [it.grow[0],it.grow[1],it.grow[0]+it.w1,it.grow[1]+it.h1]; })),vnamed,nlines);   /* UI/UX step 5: else after the layer, in the room it leaves */
   /* Stage 8, 8C: what each item held, for the next pass (a place the layout gave it, against its anchor; not the focus's forced place), and
      its fade: from its alpha toward 1 if drawn, 0 if not, by the wall-clock time since its last pass over FADE_MS; at once where fades are off
