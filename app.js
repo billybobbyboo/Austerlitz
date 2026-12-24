@@ -5396,7 +5396,7 @@ function plateClip(VW,VH){
   if(!C.mesh) return;
   if(q) C.mat.uniforms.uC.value.copy(PLATE.surr.mat.color);
   if(k===C.key) return;
-  C.key=k; C.mesh.visible=!!q; requestRender(2);
+  C.key=k; C.mesh.visible=!!q;   /* no frame asked for: the layer's pass, which calls this, stands before its frame's drawing (renderFrameNow) */
   var css=q?"inset("+q[1]+"px "+(VW-q[2])+"px "+(VH-q[3])+"px "+q[0]+"px)":"";
   [ML.root,document.getElementById("paperletters")].forEach(function(e){ if(e&&e.style) e.style.clipPath=css; });
   if(!q) return;
