@@ -52,7 +52,7 @@ const CLASS={
   "app.js:buildPlateauRing":"presentation","app.js:updateSelRing":"presentation","app.js:buildEventLayer":"presentation",
   "app.js:hasLOS":"model","app.js:knowledgeOf":"model","app.js:planRibbon > build":"presentation","app.js:planStaging":"presentation",
   "app.js:planObjective":"presentation","app.js:updatePlanLinks":"presentation","app.js:setPlan":"presentation",
-  "app.js:settleBlock":"presentation","app.js:updateVisibility > placeSprite":"presentation","app.js:updateVisibility":"presentation",
+  "app.js:settleBlock":"presentation","app.js:placeBlock":"presentation","app.js:updateVisibility > placeSprite":"presentation","app.js:updateVisibility":"presentation",
   "app.js:pickAt":"presentation","app.js:camGround":"presentation","app.js:centreOnMap":"presentation","app.js:onScreen":"presentation",
   "app.js:dossierFeature":"model","app.js:dossierAnalysis":"model",
   /* Stage 2C: the overlays draped on the drawn ground, and the self-test that measures them against it */

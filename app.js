@@ -5726,8 +5726,11 @@ function mlName(it,label){
    - the event-named: while the clock plays, every formation a live event names (EVENTS[].forms, while its label is drawn) and its collected
      parents at MLAGE.EV, after the aged and before every other formation; not protected (decision 39 unchanged).
    Design values, chosen from the measured variants (15 and 15 minutes kept every existing check of the motion block; 1.4 before 1.5 kept the
-   aged formations' bound while the event-named rise) */
-var MLAGE={MIN:15, HOLD:15, PRI:1.4, EV:1.5, st:{}, c:null, ev:{}};
+   aged formations' bound while the event-named rise).
+   - the turn (24 December 2026): a formation drawn by its rise keeps it for MLAGE.TURN battle minutes, not HOLD, while another risen formation is
+     hidden. Two that share the one free place by turns otherwise wait MIN and HOLD each, past the 30 minutes the long Play runs allow: with six
+     positions corrected that day, Kollowrat's counter waited 32.5 minutes behind Miloradovich's, about 12:30, under three live events' labels */
+var MLAGE={MIN:15, HOLD:15, TURN:7.5, PRI:1.4, EV:1.5, st:{}, c:null, ev:{}};
 function mlPriPrep(){
   if(MLS.pend||MLAGE.c===null||Math.abs(clock-MLAGE.c)>MLS.JUMP_MIN) MLAGE.st={};
   MLAGE.c=clock; MLAGE.ev={};
@@ -5738,10 +5741,11 @@ function mlPriPrep(){
 function mlPriX(id,base){ var a=MLAGE.st[id]; return a&&a.boost?MLAGE.PRI:MLAGE.ev[id]?MLAGE.EV:base; }
 /* after a pass: each formation item in view (not behind the ground) drawn or hidden by the layout; the others reset */
 function mlAgeAfter(order){
-  var seen={};
+  var seen={}, wait=order.some(function(it){ var a=it.fid&&(it.cat==="counter"||it.cat==="name")?MLAGE.st[it.fid]:null; return !!a&&a.boost&&it.state!=="on"&&it.state!=="calm"; }),
+    hold=wait?MLAGE.TURN:MLAGE.HOLD;
   order.forEach(function(it){ if(!it.fid||!(it.cat==="counter"||it.cat==="name")||it.state==="calm") return; var id=it.fid; seen[id]=1;   /* UI/UX step 2: a name Watch does not draw while the clock plays is not aging */
     var a=MLAGE.st[id]||(MLAGE.st[id]={last:clock,boost:false,on:null});
-    if(it.state==="on"){ if(!a.boost) a.last=clock; else { if(a.on===null) a.on=clock; if(clock-a.on>=MLAGE.HOLD){ a.boost=false; a.last=clock; a.on=null; } } }
+    if(it.state==="on"){ if(!a.boost) a.last=clock; else { if(a.on===null) a.on=clock; if(clock-a.on>=hold){ a.boost=false; a.last=clock; a.on=null; } } }
     else if(!a.boost&&playing&&clock-a.last>=MLAGE.MIN){ a.boost=true; a.on=null; } });
   for(var id in MLAGE.st) if(!seen[id]){ MLAGE.st[id].last=clock; if(!MLAGE.st[id].boost) MLAGE.st[id].on=null; }
 }
@@ -6830,6 +6834,12 @@ function settleBlock(rec){
   }
   if(changed||rec.stdTilt!==u.tilt){ placeStandards(b,u.sw,u.tilt); rec.stdTilt=u.tilt; }
 }
+/* a block put at a map point (updateVisibility, each frame; the self-test's check of the meres puts a headquarters on the ice by it) */
+function placeBlock(rec,p){
+  var wq=W(p[0],p[1]);
+  rec.block.position.set(wq[0],iceTop(groundY(wq[0],wq[1]),wq[0],wq[1]),wq[1]);   /* settled after pose and scale (settleBlock); on a mere, its ice (CL-VIS-01) */
+  return wq;
+}
 function poseBlock(rec,id,st){
   var u=rec.block.userData;
   if(!u||!u.body) return;
@@ -7001,10 +7011,7 @@ function updateVisibility(){
   Object.keys(units).forEach(function(id){
     var rec=units[id], f=rec.f;
     var p=posNow(id);
-    if(p){
-      var wq=W(p[0],p[1]);
-      rec.block.position.set(wq[0],iceTop(groundY(wq[0],wq[1]),wq[0],wq[1]),wq[1]);   /* settled below, after pose and scale; on a mere, its ice (CL-VIS-01) */
-    }
+    var wq=p?placeBlock(rec,p):null;
     /* a parent is only folded away by its children if those children are
        divisions; a brigade detachment does not replace its parent */
     var isParent = !!(f.children && f.children.some(function(c){
@@ -11670,6 +11677,10 @@ function wp10Checks(){
     var m=new THREE.Matrix4(), v=new THREE.Vector3(), n=0, under=0, worst=0, at="", nSl=0, slBad=0, slWorst=0, perF=[], nMesh=0;
     [4,10.33].forEach(function(F){ setDisplayFactor(F); var D=discs(), nF=0, uF=0;
       [390,720,1000].forEach(function(t){ setClock(t,{instant:true,force:true,camera:false}); updateVisibility();
+        /* a headquarters' marquee is a mesh of its own, seated with its block alone. Buxhowden's rout crossed the Satschan ice until its positions
+           were corrected (24 December 2026), and no track takes a headquarters onto a mere since: at 16:40 its block is put where it had stood
+           there, by the app's own placing and seating (placeBlock, settleBlock), and judged with the others; the next clock puts it back */
+        if(t===1000){ placeBlock(units.buxhowden,[283,421]); settleBlock(units.buxhowden); }
         Object.keys(units).forEach(function(id){ var b=units[id].block, u=b&&b.userData; if(!b||!shownUp(b)) return;
           if(!D.some(function(d){ return inside(d,b.position.x,b.position.z,1.6); })) return;
           if(u&&u.layout) u.layout(u.sw,u.sd,true);   /* the slopes taken, as the gait draws a block it animates */
@@ -15525,7 +15536,9 @@ var AUSTERLITZ_DEBUG=(function(){
             r.block.traverse(function(o){ if(o.userData&&o.userData.cull&&vis(o)&&o.count>0) mine.push(o); });
             for(var k=0;k<4&&!found;k++){ var e=p.clone().addScaledVector(shH,ext+2+2*k), c=p.clone().addScaledVector(shH,ext+2+2*k+len*0.6);
               e.y=groundY(e.x,e.z)+4+1.5*k; c.y=groundY(c.x,c.z); look(e,c);
-              var F=frEye(); if(mine.some(function(o){ return F.intersectsSphere(worldS(o)); })) continue;
+              /* out of view by its bounds as they are now: refreshed first (drawsFor), as in (a). Until 24 December 2026 they were read as the last test
+                 had left them, before the block's last turn, so a view with one mesh just inside the edge passed for one it is out of */
+              var F=frEye(); if(mine.some(function(o){ drawsFor(F,o); return F.intersectsSphere(worldS(o)); })) continue;
               var P0=passes(); if(mine.some(function(o){ return P0.S.has(o); })){ found={id:id,k:k,mine:mine}; gP=P0; } }
             return !!found; });
           if(found){ var P=gP, mine=found.mine, sOnly=0;
