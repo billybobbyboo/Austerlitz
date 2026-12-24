@@ -1288,10 +1288,8 @@ if(cerrs) process.exitCode=1;
   if(terr.length) process.exitCode=1;
 }
 /* UI/UX roadmap step 5 (docs/UX_ART_AUDIT.md UA-08, Direction B on the paper map): the paper plate. Its colours are the paper theme's variables and
-   TOKENS.theme.paper.ink, never a literal; the cartouche reads the day as the rail's head gives it; no obstacle of the plate reaches MAPCAM's framing
-   (env.panels reads mlPanels alone; the plate's obstacles are concatenated in mlLayout only); since the December 2026 roadmap's PR 4 the plan is framed on
-   the battle's ground, read from the data (plateBattle: every formation's place at every minute, the twelve villages; no coordinate typed), the
-   neatline round the rectangle it was framed in, and the zoom's limit still the whole modelled ground's; the plate stands only on the paper map, but in Clean,
+   TOKENS.theme.paper.ink, never a literal; the cartouche reads the day as the rail's head gives it; nothing of the plate reaches MAPCAM's framing
+   (env.panels reads mlPanels alone; the plate's obstacles are concatenated in mlLayout only); the plate stands only on the paper map, but in Clean,
    below 720 px and once the field is no longer shown as framed; the surround is a child of the apron, unlit and untoned, its colour the token through
    acesInv; the base lettering is cased in the paper's tone like .ml-q (24 shadows, 8 at 1 px, 16 at 2 px, no blur) and stands under the map layer */
 {
@@ -1306,35 +1304,11 @@ if(cerrs) process.exitCode=1;
   if(!/new THREE\.MeshBasicMaterial\(\{fog:false, toneMapped:false\}\)/.test(sur)||!/a\.add\(S\.mesh\)/.test(sur)||!/TOKENS\.theme\.paper\.ink/.test(fnOf("plateTone"))||!/plateTone\(fx,ex\)/.test(sur)||!/c\.r=acesInv\(c\.r\)\/ex/.test(fnOf("plateTone"))) perr.push("the surround is not an unlit, untoned child of the apron in TOKENS.theme.paper.ink through the tone curve's inverse");
   if(/rgba?\(|#[0-9A-Fa-f]{3,8}\b|0x[0-9A-Fa-f]{6}/.test(sur+sync+obs+words+fnOf("plateCartouche")+fnOf("plateLetters"))) perr.push("the plate's code types a colour");
   if(!/panels:function\(\)\{ mlLegendFit\(renderer\.domElement\.clientWidth\|\|innerWidth,viewH\(\)\); return mlPanels\(\); \}/.test(src)) perr.push("MAPCAM's panels are not mlPanels alone");
-  const bat=fnOf("plateBattle"), fra=fnOf("plateFraming");
-  if(!/,frame:plateFraming\}\);/.test(src)) perr.push("MAPCAM is not handed the battle's ground to frame (plateFraming)");
-  if(!/for\(var t=T_MIN;t<=T_MAX;t\+\+\) if\(!notYetAt\(id,t\)&&!goneAt\(id,t\)\) add\(posAtClock\(id,t\)\);/.test(bat)||!/PLATE_TWELVE\.forEach\(function\(v\)\{ add\(plateAt\(v\)\); \}\);/.test(bat)) perr.push("the battle's ground is not every formation's place at every minute of its day and the twelve villages");
-  if(/\b(?!1e9\b)\d+\.\d|\b(?!1e9\b)\d{2,}/.test(bat+fra)) perr.push("the frame's ground types a number (it is read from the data)");
-  if(!/return \{pts:B\.pts, pad:PHONE\?PLATE\.PAD_PHONE:PLATE\.PAD, rect:MAPCAM\.freeRect\(B\.ext,P\)\};/.test(fra)||!/PAD:22, PAD_PHONE:40\b/.test(src)) perr.push("the battle is not framed in the largest free rectangle for its ground, 22 px free on each side (a phone 40)");
-  if(!/function plateFrame\(\)\{ return MAPCAM\.frame\(\)\.rect; \}/.test(src)) perr.push("the neatline does not stand round the rectangle the battle was framed in");
-  if(!/lim\.max=Math\.max\(0\.8,fit\(FIELD\)\.wpp\*1\.5\);/.test(src)) perr.push("the zoom's limit is not the whole modelled ground's (1.5 times farther than its fit)");
   if(/plate/i.test(fnOf("mlPanels"))) perr.push("mlPanels reads the plate (the plate's obstacles would move MAPCAM's framing)");
-  /* PR 4: the sheet ends at the neatline (MA-32), in the picture's two passes and in the layer, only while the plate stands */
-  const clip=fnOf("plateClip"), sci=fnOf("plateScissor"), fx=fnOf("renderFX"), std=fnOf("renderStandard");
-  if(!/return plateOn\(\)&&b\?\[b\[0\]\+g,b\[1\]\+g,b\[2\]-g,b\[3\]-g\]:null;/.test(fnOf("plateClipBox"))||!/var b=PLATE\.box, g=PLATE\.IN\+2\.5;/.test(fnOf("plateClipBox"))) perr.push("the sheet is not cut at the neatline's inner line, or is cut while the plate is down");
-  if(!/depthTest:false, depthWrite:false/.test(clip)||!/renderOrder=1e6/.test(clip)||!/uC\.value\.copy\(PLATE\.surr\.mat\.color\)/.test(clip)) perr.push("the cut is not drawn last, without depth, in the surround's own colour");
-  if(!/\[ML\.root,document\.getElementById\("paperletters"\)\]\.forEach\(function\(e\)\{ if\(e&&e\.style\) e\.style\.clipPath=css; \}\);/.test(clip)) perr.push("the map layer and the base lettering are not cut at the neatline");
-  if(/requestRender\(/.test(fnOf("plateClip"))) perr.push("the cut asks for a frame of its own (it is laid before its frame is drawn; a frame more moved the label pass by the machine's speed)");
-  if((fnOf("plateSync").match(/plateClip\(VW,VH\);/g)||[]).length!==2) perr.push("plateSync does not lay the cut both as the plate stands and as it goes");
-  if(!/plateScissor\(true\);[^\n]*\n(?:(?!plateScissor)[\s\S])*?renderer\.render\(scene,camera\);\s*plateScissor\(false\);/.test(fx)||(fx.match(/plateScissor\(/g)||[]).length!==2||!/plateScissor\(false\);/.test(std)||/plateScissor\(true\)/.test(std)) perr.push("the label pass alone is not the one cut by the scissor, or a pass leaves it on");
-  if(!/if\(!q\)\{ if\(C\.sc\)\{ renderer\.setScissorTest\(false\); C\.sc=false; \} return; \}/.test(sci)) perr.push("plateScissor does not switch the scissor off again");
   if(!/plateSync\(VW,VH,panels\); panels=panels\.concat\(plateObstacles\(\)\);/.test(lay)) perr.push("mlLayout does not hand the layer the plate's obstacles after the panels it reads");
-  /* PR 4: the heights and the stream lettered after the counters and before the twelve villages, in the page's names and the kinds' own colours (MA-16) */
-  if(!/var PLATE_FIRST=\[\{id:"pratzen",area:true\},\{id:"goldbach",line:true\}\];/.test(src)||!/function plateBase\(\)\{ return PLATE_FIRST\.concat\(PLATE_TWELVE\); \}/.test(src)) perr.push("the base lettering does not begin with the heights and the stream, then the twelve villages");
-  if(!/e\.style\.color=TOKENS\.sym\.place\.paper\[f\.kind\]/.test(fnOf("plateLetters"))||/Pratzen Heights|Goldbach stream/.test(src.slice(src.indexOf("var PLATE_FIRST="),src.indexOf("function plateFrame()")))) perr.push("the two names are not read from FEATURES, or not in their kinds' own colours");
-  if(!/PLATEAU_POLY/.test(fnOf("plateSpots"))||!/GOLDBACH_M/.test(fnOf("plateSpots"))||!/return ok&&\(t\.area\|\|t\.line\|\|own<=oth\);/.test(fnOf("plateFits"))) perr.push("the heights' name off the plateau's outline, the stream's off the stream, or a village's name nearer another village than its own");
   if(!/if\(!plateOn\(\)\|\|!b\) return R;/.test(obs)) perr.push("the plate's obstacles are given while the plate does not stand");
-  if(!/if\(i===undefined\)\{ i=curPhase; t=clock; \}/.test(words)||!/LABELS\.plate\.date\+" (?:\u00b7|\\u00b7) "\+fmtClock\(t\), t:P\.title, s:\(act\?act\.n\+" (?:\u00b7|\\u00b7) ":""\)\+phaseSpan\(i\)/.test(words)||!/var w0=plateWords\(\),/.test(fnOf("plateCartouche"))) perr.push("the cartouche's words are not the date, the clock, the phase's title, its act and span");
+  if(!/LABELS\.plate\.date\+" (?:\u00b7|\\u00b7) "\+fmtClock\(clock\), t:P\.title, s:\(act\?act\.n\+" (?:\u00b7|\\u00b7) ":""\)\+phaseSpan\(curPhase\)/.test(words)) perr.push("the cartouche's words are not the date, the clock, the phase's title, its act and span");
   const rule=sel=>{ const m=new RegExp("(^|\\})\\s*"+sel.replace(/[.#]/g,"\\$&")+"\\{([^}]*)\\}","m").exec(css); return m?m[2]:null; };
-  /* PR 4: one name for one village (MA-16): every label the layer places is held against the names given, in both ways the layer is laid out */
-  const mlay=fnOf("mlLayout"), vil=fnOf("plateVillageOf");
-  if(!/it\.cat==="place"\|\|it\.cat==="objective"/.test(vil)||!/plateBase\(\)\.forEach\(/.test(vil)) perr.push("a village's name is not looked for in the layer's places and objectives, for every name of the base lettering");
-  if(!/function plateNamed\(it\)\{ var v=mode==="staff"&&!it\.keep\?plateVillageOf\(it\):null; if\(!v\) return false;\s*return !!vnamed\[v\]\|\|!it\.vnote&&\(plPre\|\|plMid\)&&PLATE\.letters\.on\[v\]===true; \}/.test(mlay)||(mlay.match(/dupDrawn\(\w+\)\|\|plateNamed\(\w+\)/g)||[]).length!==3||(mlay.match(/plateNames\(\w+\)/g)||[]).length<4) perr.push("a label of a village already named is not withheld wherever the layer places its labels");
   const nl=rule("#neatline"), ct=rule("#cartouche"), pl=rule(".pl-name");
   if(nl===null||ct===null||pl===null) perr.push("style.css: #neatline, #cartouche or .pl-name has no base rule");
   else {
@@ -1348,6 +1322,6 @@ if(cerrs) process.exitCode=1;
   const fc=(/@media \(forced-colors: active\)\{([\s\S]*?)\n\}/.exec(css)||["",""])[1];
   if(!/\.pl-name\{background-color:Canvas!important\}/.test(fc)) perr.push("style.css: in a forced-colours mode the base lettering does not stand on Canvas");
   perr.forEach(e=>console.log("  ! "+e));
-  console.log("the paper plate (UI/UX step 5): "+(perr.length?perr.length+" wrong":"the paper theme's colours, the rail head's day, no obstacle to MAPCAM's framing, the plan framed on the battle's ground as the data give it and the zoom's limit the whole sheet's, the paper map alone (not Clean, not below 720 px, while framed), the surround through the curve's inverse, the base lettering cased and under the layer"));
+  console.log("the paper plate (UI/UX step 5): "+(perr.length?perr.length+" wrong":"the paper theme's colours, the rail head's day, nothing to MAPCAM's framing, the paper map alone (not Clean, not below 720 px, while framed), the surround through the curve's inverse, the base lettering cased and under the layer"));
   if(perr.length) process.exitCode=1;
 }

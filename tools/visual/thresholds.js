@@ -163,10 +163,6 @@ const LAYER_MS=8;   /* section J's budget for one pass at 1600 x 900 on the harn
    off); the scale bar correct to 1%; no figure, roof, chimney, house or 3D tree drawn; hillshade, contours, village
    footprints, water, woods, draped arrows and counters drawn. The views that enter the paper map as a visitor does frame the
    whole modelled ground inside the unobstructed area (every sample point on screen and clear of every panel). All new. */
-/* The December 2026 roadmap's PR 4 (the owner's decision D4, 22 December 2026: decisions 25 and 238 reopened): the views that enter the paper map frame the
-   battle, not the whole modelled ground. FRAMED: every formation at every quarter hour of the day it is on the field and the twelve villages of the
-   base lettering inside the neatline (tools/visual/paperframe.js frameRead: about 1,780 places against the plate's own line and every panel; without a
-   neatline, on a phone, inside the free rectangle), in place of 1,147 samples of the modelled ground clear of every panel */
 const PAPER={north:0.5, spread:0.01, scaleBar:0.01}, FRAMED=["paper-north-up","paper-laptop","phone-390-paper"];   /* phone-390-paper: decision 238 */
 module.exports.PAPER=PAPER; module.exports.FRAMED=FRAMED;
 /* Stage 3B (docs/STAGE3_SPEC.md sections B.4 and H; owner decision 49): the paper map as entered, Study, framed at least this
@@ -684,7 +680,7 @@ module.exports.check=function(name,m,spec,opts){
     if(!(Pm.scaleBar.err<=PAPER.scaleBar)) f.push("paper map: the scale bar ("+Pm.scaleBar.label+", "+Pm.scaleBar.px+" px) is off by "+(100*Pm.scaleBar.err).toFixed(2)+"% (want "+Pm.scaleBar.want+" px)");
     if(Pm.hidden.length) f.push("paper map draws what it hides: "+Pm.hidden.slice(0,6).join(", "));
     const miss=Object.keys(Pm.drawn).filter(k=>!Pm.drawn[k]); if(miss.length) f.push("paper map does not draw: "+miss.join(", "));
-    if(FRAMED.includes(name)){ const G=Pm.battle||{}; if(!(G.tested>1500)||!G.out||G.out.length||G.covered.length) f.push("paper map: beyond the frame or under a panel: "+JSON.stringify((G.out||["not read"]).concat(G.covered||[]).slice(0,8))+" ("+G.tested+" places tested)"); }
+    if(FRAMED.includes(name)&&Pm.frameInFree<1) f.push("paper map: "+(100*(1-Pm.frameInFree)).toFixed(1)+"% of the modelled ground is off screen or under a panel (on screen "+(100*Pm.frameOnScreen).toFixed(1)+"%)");
   }
   /* roadmap step 6 item 3 Part B (decision 228 (a)): a phone case's own limits and its four zero-limits (PHONE above) */
   if(spec&&spec.device&&m.phone){ const P=m.phone, PL=LIM.PHONE;
@@ -1522,9 +1518,8 @@ function checkUx5(L,so){
     if(!(Math.abs(P.north)<=PAPER.north)) f.push(w+"north "+P.north+" degrees off up");
     if(!(P.spread<=PAPER.spread)) f.push(w+"the scale's spread "+P.spread);
     if(!(P.scaleBar&&P.scaleBar.err!==null&&P.scaleBar.err<=PAPER.scaleBar)) f.push(w+"the scale bar "+JSON.stringify(P.scaleBar));
-    /* the December 2026 roadmap's PR 4 (decision D4): until it the whole modelled ground inside the free rectangle */
-    const G=r.frame||{}; if(!(G.tested>1500)||!G.out||G.out.length||G.covered.length) f.push(w+"beyond the neatline or under a panel: "+JSON.stringify((G.out||["not read"]).concat(G.covered||[]).slice(0,6))+" ("+G.tested+" places tested)");
-    const fr=G.free||[0,0,0,0], n=UX5.NEAT, want=[fr[0]-n,fr[1]-n,fr[2]+n,fr[3]+n];
+    if(!r.fieldInFree) f.push(w+"the field's box "+JSON.stringify(r.fieldBox)+" beyond the free rectangle "+JSON.stringify(r.freeRect));
+    const fr=r.freeRect, n=UX5.NEAT, want=[fr[0]-n,fr[1]-n,fr[2]+n,fr[3]+n];
     if(!r.neatline) f.push(w+"no neatline round the free map");
     else if(want.some((v,i)=>Math.abs(v-r.neatline[i])>1)) f.push(w+"the neatline at "+JSON.stringify(r.neatline)+", not round the free rectangle ("+JSON.stringify(want)+")");
     if(r.countersOutside.length) f.push(w+r.countersOutside.length+" counters beyond the neatline: "+r.countersOutside.join(" "));
@@ -1543,7 +1538,7 @@ function checkUx5(L,so){
   if(!Ph||Ph.mode!=="staff") f.push("ux5 phone: the paper map not entered by its taps");
   else { if(Ph.surround!==true) f.push("ux5 phone: the surround not drawn");
     if(Ph.neatline||Ph.cartouche) f.push("ux5 phone: the neatline or the cartouche drawn below 720 px");
-    const G=Ph.frame||{}; if(!(G.tested>1500)||!G.out||G.out.length||G.covered.length) f.push("ux5 phone: beyond the free rectangle or under a panel: "+JSON.stringify((G.out||["not read"]).concat(G.covered||[]).slice(0,6))); }
+    if(!Ph.fieldInFree) f.push("ux5 phone: the field beyond its free rectangle"); }
   return f;
 }
 module.exports.checkUx5=checkUx5;

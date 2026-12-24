@@ -4,9 +4,7 @@
    (density 3, an iPhone's user agent) is not a physical device.
    - entered: on a fresh page at 1600 x 900, 1366 x 768 and 1280 x 720 (check:selftest: 1366 x 768, then the window to 1280 x 720), the card closed by
      its stay button, the clock to 09:30 by the rail's PageDown (the paper cases' clock), the Layers button and the Paper map button pressed, Esc: the plate as drawn (plateRead below): north's bearing, one scale and
-     the scale bar (the harness's paperMap()), every formation at every quarter hour of the day and the twelve villages inside the neatline
-     (tools/visual/paperframe.js frameRead; until the December 2026 roadmap's PR 4 the whole field's box inside the free rectangle), the neatline's box
-     round the free rectangle for that ground,
+     the scale bar (the harness's paperMap()), the field's box inside the free rectangle it is framed in, the neatline's box round that rectangle,
      every counter's drawn box against the neatline's inner side (or, on a build without one, the free rectangle), the step's twelve villages drawn
      (a map-layer place on, or a base lettering's name shown, each by the share of its box nothing else covers), the cartouche's box and words, the
      unobstructed share (the harness's measure);

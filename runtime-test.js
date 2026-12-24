@@ -1694,26 +1694,6 @@ try{
       console.log("phone layout: the Menu and the dispatch sheet only below 720 px, closed on leaving it; the portrait framing (factor "+k.toFixed(3)+" in this stub, and 1.75) keeps the target and the line of sight OK");
     } finally { PHONE=P0; document.body.classList=cl0; window.matchMedia=mm0; } }
 
-  /* the December 2026 roadmap's PR 4 (MA-16; decision D4): the ground the paper map is framed on, a dry run: every formation's place at every minute it is on
-     the field and the twelve villages inside it and touching each of its four sides (no larger than they need), the same whatever the clock; framed with
-     no panel, all of it PLATE.PAD px inside the free rectangle; the zoom's limit still past the whole modelled ground's fit */
-  { const m0=mode, c0=clock, s0=MAPCAM.state(), mp0=mlPanels, P0=PHONE, E=MAPCAM.east, N=MAPCAM.north, L=[];
-    const add=p=>{ const w=W(p[0],p[1]); L.push([w[0]*E.x+w[1]*E.z,w[0]*N.x+w[1]*N.z,w]); };
-    Object.keys(FORMATIONS).forEach(id=>{ if(FORMATIONS[id].track) for(let t=T_MIN;t<=T_MAX;t++) if(!notYetAt(id,t)&&!goneAt(id,t)) add(posAtClock(id,t)); });
-    const nf=L.length; PLATE_TWELVE.forEach(v=>{ if(!plateAt(v)) throw new Error("the paper map's frame: a village of the twelve without a place"); add(plateAt(v)); });
-    try{
-      mode="staff"; mlPanels=()=>[]; PHONE=false; PLATE.battle=null; clock=T_MAX; const b1=JSON.stringify(plateBattle().ext.concat([].concat(...plateBattle().pts)));
-      PLATE.battle=null; clock=T_MIN; const B=plateBattle(); if(JSON.stringify(B.ext.concat([].concat(...B.pts)))!==b1) throw new Error("the paper map's frame changes with the clock");
-      const a=L.map(q=>q[0]), b=L.map(q=>q[1]), mm=v=>[v.reduce((x,y)=>Math.min(x,y)),v.reduce((x,y)=>Math.max(x,y))], A=mm(a), Y=mm(b), pa=mm(B.pts.map(q=>q[0]*E.x+q[1]*E.z)), pb=mm(B.pts.map(q=>q[0]*N.x+q[1]*N.z));
-      if([A[0]-pa[0],A[1]-pa[1],Y[0]-pb[0],Y[1]-pb[1]].some(v=>Math.abs(v)>1e-6)) throw new Error("the paper map's frame is not the extent of the day's places: "+[pa,pb]+" for "+[A,Y]);
-      MAPCAM.frameField(true); const r=MAPCAM.frame().rect, d=PLATE.PAD, bad=L.filter(q=>{ const s=MAPCAM.toScreen(q[2][0],q[2][1]); return !(s[0]>=r[0]+d-0.01&&s[1]>=r[1]+d-0.01&&s[0]<=r[2]-d+0.01&&s[1]<=r[3]-d+0.01); }).length;
-      if(bad) throw new Error("the paper map's frame: "+bad+" places outside it");
-      const X=mm(MAPCAM.field.map(q=>q[0]*E.x+q[1]*E.z)), Z=mm(MAPCAM.field.map(q=>q[0]*N.x+q[1]*N.z)), whole=Math.max((X[1]-X[0])/(r[2]-r[0]),(Z[1]-Z[0])/(r[3]-r[1]));
-      if(!(MAPCAM.limits.max>whole)) throw new Error("the paper map: the zoom's limit "+MAPCAM.limits.max+" short of the whole sheet's fit "+whole);
-      PHONE=true; const ph=plateFraming([]); if(ph.pts!==(PLATE.PHONE?B.pts:MAPCAM.field)) throw new Error("the paper map's frame below 720 px is not the one PLATE.PHONE names");
-      console.log("paper map: framed on the battle, "+nf+" places of "+Object.keys(FORMATIONS).filter(id=>FORMATIONS[id].track).length+" formations and the twelve villages, the same at every clock, "+(whole/MAPCAM.state().wpp).toFixed(2)+" times the whole sheet's fit here, the whole sheet within the zoom's limit OK");
-    } finally { mode=m0; clock=c0; mlPanels=mp0; PHONE=P0; PLATE.battle=null; MAPCAM.restore(s0); } }
-
   /* roadmap step 6, decision 238 (docs/STEP6_SPEC.md section 12): the paper map's field framed again when a panel's change gives it room, a
      dry run with the panel list stubbed: framed beside a panel covering most of the screen (the Layers sheet on a phone), then the panel gone:
      drawn larger; a panel opening over it (a selection's chip, a dossier): nothing moves; panned by the visitor: nothing moves. Its behaviour
@@ -1729,9 +1709,6 @@ try{
       if(a.x!==b.x||a.z!==b.z||a.wpp!==b.wpp) throw new Error("paper map: a panel opening over the framed field moved it");
       P=[]; syncViewOffset(true); const c=MAPCAM.state();
       if(a.x!==c.x||a.z!==c.z||a.wpp!==c.wpp) throw new Error("paper map: the panel closing again moved the field, framed for that room already");
-      /* the December 2026 roadmap's PR 4: room that adds width alone (a strip at the side, the height holding the scale) is taken too */
-      P=[[1500,0,1600,900]]; MAPCAM.frameField(true); const f=MAPCAM.frame().rect.slice(), g=MAPCAM.state(); P=[]; syncViewOffset(true); const h=MAPCAM.frame().rect.slice(), k=MAPCAM.state();
-      if(!(h[2]>f[2]+50)||Math.abs(g.wpp-k.wpp)>1e-9||(g.x===k.x&&g.z===k.z)) throw new Error("paper map: a strip freed beside the field, at the same scale, not taken ("+f+" to "+h+", "+g.wpp+" to "+k.wpp+")");
       MAPCAM.pan(40,10); const d=MAPCAM.state(); P=[[0,0,1600,700]]; syncViewOffset(true); P=[]; syncViewOffset(true); const e=MAPCAM.state();
       if(MAPCAM.framed()||d.x!==e.x||d.z!==e.z||d.wpp!==e.wpp) throw new Error("paper map: a panel's change moved a field the visitor had panned");
       console.log("paper map: framed again when a panel's change gives the field room ("+w1.toFixed(3)+" to "+w2.toFixed(3)+" units a pixel), never when a panel opens over it or after a pan OK");

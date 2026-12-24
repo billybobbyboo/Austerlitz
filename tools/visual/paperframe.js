@@ -163,37 +163,23 @@ const SCALE=1.5;
 const STRUCK=0.30;
 /* PAST: after a drag, at least this share of the screen outside the neatline that stood must show the map again (none of it while the map stayed cut) */
 const PAST=0.2;
+/* the judge: each of PR 4's five parts has its own lines here, set apart so that a part taken out takes its own lines with it and no others */
 function judge(R,so){
   const f=[], D=R&&R.desk||[], w0="the paper map's frame (PR 4) "; if(D.length!==(so?1:3)) f.push(w0+D.length+" sizes measured, not "+(so?1:3));
   D.forEach(r=>{ const w=w0+"at "+r.vp+": ", F=r.frame||{}, H=r.hours||[], hs=(k,t)=>H.filter(k).map(x=>x.at).join(", ")+" "+t;
     if(r.clock!==570||!F.paper) f.push(w+"not on the paper map at 09:30 ("+r.clock+")");
     if(!(F.tested>1500)) f.push(w+F.tested+" places tested, not every formation's at every quarter hour");
-    if(!r.outside||r.outside.px) f.push(w+"drawn outside the neatline, from the picture: "+JSON.stringify(r.outside));
-    if(!(r.sheet&&r.sheet.drawn)||r.sheet.drawn.some(x=>!x)) f.push(w+"zoomed out, a corner of the sheet not drawn: "+JSON.stringify(r.sheet&&r.sheet.drawn));
-    if((F.out||["?"]).length) f.push(w+"beyond the neatline: "+(F.out||["?"]).slice(0,6).join("; "));
-    if((F.covered||["?"]).length) f.push(w+"under a panel: "+(F.covered||["?"]).slice(0,6).join(", "));
-    const n=F.neatline, e=F.free; if(!n||!e||[e[0]-7,e[1]-7,e[2]+7,e[3]+7].some((v,i)=>Math.abs(v-n[i])>1)) f.push(w+"the neatline "+JSON.stringify(n)+" not 7 px round the free rectangle for the battle's ground "+JSON.stringify(e));
-    if(!(F.times>=SCALE)) f.push(w+"the battle drawn "+F.times+" times the whole sheet's fit, under "+SCALE);
     if(H.length!==HOURS.length) f.push(w+H.length+" hours read, not "+HOURS.length);
-    if(H.some(x=>!(x.t%60)&&!x.heights)) f.push(w+"the Pratzen Heights not lettered at "+hs(x=>!(x.t%60)&&!x.heights,""));
-    if(H.some(x=>!(x.t%60)&&!x.goldbach)) f.push(w+"the Goldbach not lettered at "+hs(x=>!(x.t%60)&&!x.goldbach,""));
-    const T=TODAY[r.vp]||{}, Q=H.filter(x=>T[x.t]!==undefined), mean=Q.reduce((a,x)=>a+x.twelve,0)/Q.length;
-    if(Q.length!==4||Q.some(x=>x.twelve<T[x.t])) f.push(w+"fewer of the twelve villages named than before PR 4: "+Q.filter(x=>x.twelve<T[x.t]).map(x=>x.at+" "+x.twelve+" of "+T[x.t]).join(", "));
-    if(MEAN[r.vp]&&!(mean>=MEAN[r.vp])) f.push(w+"over the four hours "+mean.toFixed(2)+" of the twelve named, under "+MEAN[r.vp]);
+    if((F.covered||["?"]).length) f.push(w+"under a panel: "+(F.covered||["?"]).slice(0,6).join(", "));
     if(H.some(x=>Math.abs(x.wpp-F.wpp)>1e-4)) f.push(w+"the frame changes with the hour: "+hs(x=>Math.abs(x.wpp-F.wpp)>1e-4,""));
     if(!r.cartouche||H.some(x=>!x.cartouche||!x.words)) f.push(w+"no cartouche, or not the moment's words, at "+hs(x=>!x.cartouche||!x.words,"(or as entered)"));
-    if(H.some(x=>x.twice.length)) f.push(w+"named twice: "+H.filter(x=>x.twice.length).map(x=>x.at+" "+x.twice.join(", ")).join("; "));
     if(H.some(x=>x.outside.length)) f.push(w+"items of the layer beyond the neatline: "+hs(x=>x.outside.length,""));
-    const K=H.reduce((a,x)=>a+(x.struck||[]).length,0), A=H.reduce((a,x)=>a+x.twelve+(x.heights?1:0)+(x.goldbach?1:0),0);
-    if(H.some(x=>!x.struck)||!(K<=STRUCK*A)) f.push(w+"a leader line runs through "+K+" of the "+A+" names over the hours, more than "+100*STRUCK+"%");
-    const S=r.sheet||{}, B=r.back||{}; if(!S.whole||S.neatline||S.framed) f.push(w+"zoomed out by the wheel to its limit the whole sheet is not in the free map, or the plate still stands: "+JSON.stringify(S));
+    const S=r.sheet||{}, B=r.back||{}, G=r.drag||{}; if(!S.whole||S.neatline||S.framed) f.push(w+"zoomed out by the wheel to its limit the whole sheet is not in the free map, or the plate still stands: "+JSON.stringify(S));
     if(!B.same||!B.neatline||!B.framed) f.push(w+"the Overview's button did not bring the frame back: "+JSON.stringify(B));
-    const D=r.drag||{}; if(D.neatline||D.framed||!(D.past&&D.past.share>=PAST)) f.push(w+"dragged by the mouse, the sheet still cut at the neatline it had, or the plate still stands: "+JSON.stringify(D));
+    if(G.neatline!==false||G.framed!==false) f.push(w+"dragged by the mouse, the plate still stands: "+JSON.stringify(G));
   });
   const P=R&&R.phone; if(!P||!P.paper||P.clock!==570) f.push(w0+"on a phone: the paper map not entered by its taps");
   else { if(!(P.tested>1500)||P.out.length||P.covered.length) f.push(w0+"on a phone: beyond the free rectangle or under a panel: "+P.out.concat(P.covered).slice(0,6).join("; "));
-    if(!P.names||!(P.names.lines>0)||P.names.struck.length) f.push(w0+"on a phone: a name a leader line runs through: "+JSON.stringify(P.names));
-    if(!(P.times>=1.15)) f.push(w0+"on a phone: drawn "+P.times+" times the whole sheet's fit, under 1.15");
   }
   return f;
 }
