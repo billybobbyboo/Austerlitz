@@ -1,5 +1,32 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · One point off the heights, on what GitHub's full visual check found (a data task of one point)
+
+**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The full visual check on GitHub of `a53d489` failed in one place that the self-test does not read: in Watch at 14:40 (`ph8-overview-watch`) the caption said "centre separation detected", where the check expected
+no derived reading. Two things lay behind it: a slip in the six corrected positions, put right here, and an expectation the corrected positions have overtaken.
+
+- **1. `kamensky@6` stood on the outline of the heights.** Every reading that places the brigade after the fight has it leave the hill: Kutuzov's report has the two regiments "left the hill, deployed at its foot" until half past three (register C2.c3), his letter "at the foot of the hills" (C1.c2), Mikhailovsky-Danilevsky has
+  them go down "into the valley of the Littawa" (S8.11). The dossier says "the foot of the heights". The point drawn, [327,301], lay 1.4 m inside the outline by which the map counts who is on the heights (`PLATEAU_POLY`), so the derived reading "on the heights: Allied" went on counting its 4,250 men there until about half past three.
+
+  | Position | Was | Is | Why |
+  |---|---|---|---|
+  | `kamensky@6`, 11:15 on | [327,301], B, 228 m high in the model | [326,306], B, 225 m, 108 m outside the outline, 160 m from the old point; still 0.5 km from Hostieradek and 0.2 km from Kutuzov's point | the readings above; the crest is about 320 m in the model, the Litava's side 190 to 220 m. The point is this map's, as before |
+
+  What a visitor sees: the plateau reading (the caption, the Now tab, the map's label) is 4,250 men lower from 11:15 to its end at 12:50, about 7,500 at noon where it said about 11,500. From 12:30 it is again what it was before the six corrections; from 11:15 to 12:25 it is lower than it has ever been, because the brigade is off the hill from
+  11:15, where the earlier builds had it "broken" on the crest until about half past twelve. The way down but for its last 0.7 km, the hours, the texts and the grade (B) are unchanged.
+  The point was chosen among nine tried at the foot, all as good by the readings: the self-test's check of the feet on the ground has the same room to spare with it as on the last build, and at the others tried it failed or stood at its limit (the march lengthened, or the ground creased). That check is unchanged.
+- **2. The centre separation holds at 14:40, and the check now says so.** `centreSeparation` asks whether a French formation stands across the line joining the Allied groups north and south of the plateau. Kutuzov and the two regiments now stand by Hostieradek until half past three, and the French Guard goes on toward Augezd (`guard_inf@9`), so from
+  14:30 to 16:25 it does. The reading is right by its own definition, and nothing in it was changed. The check had 14:40 written down as a clock without a reading, and 14:20 as one with (`thresholds.js` `CAP_DERIVED_ABSENT`, set in Stage 8 when Bagration's corrected place ended it at 14:30). It is turned round: at 14:40 the case is judged by the rule of
+  every Watch case (a reading shown, whole) and must show exactly what the model gives; at 16:40, in the same phase and view, the model gives none and the caption must show none. Both directions are still held. **No limit, ceiling or baseline moved.** For five minutes at 14:25 no French formation is on the line, and the reading goes and comes back.
+- **The rule that was missing**: `sim-test.js` now fails if a position whose own text says "foot of the heights" (or "of the hill") stands inside the outline; it must find at least `ahq@6` and `kamensky@6`. With the old point put back it fails.
+- **Declarations changed: one, 142 identical**: `FORMATIONS` (the point and its comment). `check:data`'s reference moved: was `archive/six-f8b8015a.html`; is `archive/foot-eb86ae64.html`.
+- **Records that follow**: the inventory of statements and `chronology.js`'s line references regenerated (lines moved in `data.js`; no statement or claim changed).
+- **Build**: `austerlitz-command-map.html` 3,270,618 bytes, md5 `eb86ae649ad3615cc2819ddea0f383b1` (was 3,270,385, `fa5532b9...`); `check:baseline`'s recorded hash moved to it.
+- **Verified here** (Chromium 159; GitHub's is 141): the nine suites and the two guards, exit 0, run in three copies of the tree at once; `check:data` 143 identical to the new reference, one declared change against the last; `check:baseline`; `check:chronology` 0 errors; the self-test's check of the feet on the ground alone, passing; the three long Play
+  runs (longest wait 26.7 battle minutes in the longest, as on the last build, and under 19 in the other two; the bar is 30); the two views at 14:40 through the visual harness, every rule passing, the caption read at 14:40, at 16:40 and back.
+  Negative controls: ten ways of breaking the measured caption, each caught (`tools/stage8/mutate-8l.js`'s caption part, rewritten with the check); the old point put back fails `sim-test.js`, and so does the dossier's text no longer naming the foot.
+- **Not verified**: nothing was looked at by a person, and no device was used.
+
 ## 2026-12 · What GitHub's self-test found after the six positions (presentation and checks; no data changed)
 
 **Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The self-test on GitHub of the commit below (`a53d489`) failed on three points besides the two counts put to the owner there. Each comes from a corrected position. Those three moved no limit; the two counts then moved on the owner's word (below).
@@ -36,7 +63,7 @@
   | `ahq@8`, 14:30 | [454,190], C, beyond Krzenowitz | no position of its own: he is still at the foot of the heights | the same |
   | `ahq@9`, 17:00 | [480,148], C, before Austerlitz | [452,236], C, on the way to the road to Hungary | Mikhailovsky-Danilevsky, 1844, p. 205 (a new entry, S9.5) |
   | `buxhowden@9`, 17:00 | [280,429], C, over the ice of the Satschan mere | [372,314], B, on the left bank of the Litava, 1.0 km from Hostieradek | the same, pp. 204-205 |
-  | `kamensky@6` to `@9` | "broken", falling back east by Krzenowitz, C | [327,301], B, at the foot of the heights with Kutuzov until half past three; [446,244], C, at dusk | the readings that place Kutuzov have these two regiments with him. Disputed: Schönhals has the brigade driven back over Augezd |
+  | `kamensky@6` to `@9` | "broken", falling back east by Krzenowitz, C | [327,301] (since moved to [326,306]: the first entry above), B, at the foot of the heights with Kutuzov until half past three; [446,244], C, at dusk | the readings that place Kutuzov have these two regiments with him. Disputed: Schönhals has the brigade driven back over Augezd |
   | `lang@9`, 17:00 | [284,378], C, 0.4 km from French-held Augezd | [283,466], C, beyond the dam | what was left of the column went with Dokhturov (Schönhals p. 168); Langeron himself was with Buxhowden |
   | `c_gren@8`, 14:30 | [248,345], B | [258,325], B | follows from the first: 1.2 km further to come since one o'clock |
 

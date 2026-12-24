@@ -22,16 +22,19 @@ const out={records:{}, mutations:[]}, ok=[];
 function rec(name,fails){ out.records[name]=fails; ok.push(!fails.length); console.log((fails.length?"FAIL ":"pass ")+"as measured: "+name+(fails.length?" -> "+fails.join("; "):"")); }
 function mut(name,fails,want){ const hit=fails.some(x=>want.test(x)); out.mutations.push({name:name, caught:hit, failures:fails}); ok.push(hit);
   console.log((hit?"caught ":"MISSED ")+name+(hit?" -> "+fails.filter(x=>want.test(x))[0]:" ("+(fails.join("; ")||"no failure")+")")); }
-/* the caption at 14:40 (CAP_DERIVED_ABSENT) */
+/* the caption against the model, both ways (CAP_DERIVED_ABSENT, turned round on 24 December 2026: the reading at 14:40, none at 16:40) */
 const W=R.cases["ph8-overview-watch"], WATCH=/Watch: /;
 rec("ph8-overview-watch",caseF("ph8-overview-watch",W).filter(x=>WATCH.test(x)));
-let m=clone(W); m.timeline.capDerived=true; m.derived.shown=["separation"]; mut("a derived reading shown at 14:40",caseF("ph8-overview-watch",m),/where the model gives none/);
-m=clone(W); m.derived.separation=true; mut("the model giving the centre separation at 14:40",caseF("ph8-overview-watch",m),/the model gives a derived reading/);
+let m=clone(W); m.timeline.capDerived=null; m.derived.shown=[]; mut("the reading not shown at 14:40",caseF("ph8-overview-watch",m),/the caption's derived reading is not shown/);
+m=clone(W); m.derived.shown=[]; mut("the caption short of the model at 14:40",caseF("ph8-overview-watch",m),/the caption shows none where the model gives separation/);
+m=clone(W); m.derived.shown=["plateau","separation"]; mut("the caption beyond the model at 14:40",caseF("ph8-overview-watch",m),/the caption shows plateau, separation where the model gives separation/);
+m=clone(W); m.derived.separation=false; m.derived.shown=[]; mut("the model giving nothing at 14:40",caseF("ph8-overview-watch",m),/the case covers nothing/);
 m=clone(W); delete m.derived; mut("the model not asked at the case's clock",caseF("ph8-overview-watch",m),/not measured at the case's clock/);
-m=clone(W); delete m.derivedPositive; mut("no positive case",caseF("ph8-overview-watch",m),/not measured at 860/);
-m=clone(W); m.derivedPositive.timeline.capDerived=null; m.derivedPositive.derived.shown=[]; mut("the reading not shown at 14:20",caseF("ph8-overview-watch",m),/does not show the model's derived reading/);
-m=clone(W); m.derivedPositive.derived.separation=false; m.derivedPositive.derived.plateau=false; mut("the positive case covering nothing",caseF("ph8-overview-watch",m),/covers nothing/);
-m=clone(W); m.derivedBack.clock=860; mut("the clock not set back",caseF("ph8-overview-watch",m),/not set back/);
+m=clone(W); delete m.derivedAbsent; mut("no absent case",caseF("ph8-overview-watch",m),/not measured at 1000/);
+m=clone(W); m.derivedAbsent.derived.clock=880; mut("the absent case at another clock",caseF("ph8-overview-watch",m),/measured at 880, not 1000/);
+m=clone(W); m.derivedAbsent.timeline.capDerived=true; m.derivedAbsent.derived.shown=["separation"]; mut("a derived reading shown at 16:40",caseF("ph8-overview-watch",m),/at 1000 the caption shows a derived reading/);
+m=clone(W); m.derivedAbsent.derived.separation=true; mut("the model giving the centre separation at 16:40",caseF("ph8-overview-watch",m),/the model gives a derived reading at 1000/);
+m=clone(W); m.derivedBack.clock=1000; mut("the clock not set back",caseF("ph8-overview-watch",m),/not set back/);
 /* plans-overview's limit: 13 */
 const P=R.cases["plans-overview"], DROP=/dropped/;
 rec("plans-overview",caseF("plans-overview",P).filter(x=>DROP.test(x)));
