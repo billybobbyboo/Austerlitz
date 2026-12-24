@@ -6,17 +6,19 @@
    copy of motion.js whose run list is filtered to the paper map's runs and whose long Play runs are skipped; every run's measures and visibility are
    motion.js's own. Each run's line against thresholds.js MOTION.VIS (decision 257 (b)).
    --eval "<js>": a statement run in the page after it started (the build's own switches, e.g. "PLATE.NAMES='framed'").
-   node tools/ux-step5/motion-paper.js <build.html> [--variant name] [--eval js] [--json out.json]
+   --frames f.json: every run's items frame by frame (their state, anchor and formation), for tools/post-audit/motion-cause.js.
+   node tools/ux-step5/motion-paper.js <build.html> [--variant name] [--eval js] [--json out.json] [--frames f.json]
    Measurement only. */
 "use strict";
 const fs=require("fs"), path=require("path"), os=require("os"), crypto=require("crypto");
 const argv=process.argv.slice(2), opt=f=>{ const i=argv.indexOf(f); return i>=0?argv[i+1]:null; };
-const ROOT=path.resolve(__dirname,"..",".."), L=require(path.join(ROOT,"tools","stage8","lib.js")), TR=require(path.join(ROOT,"tools","visual","three-route.js"));
+const FRAMES=opt("--frames"), ROOT=path.resolve(__dirname,"..",".."), L=require(path.join(ROOT,"tools","stage8","lib.js")), TR=require(path.join(ROOT,"tools","visual","three-route.js"));
 const TH=require(path.join(ROOT,"tools","visual","thresholds.js"));
 const MO=(function(){ const f=path.join(ROOT,"tools","visual","motion.js"); let s=fs.readFileSync(f,"utf8");
   const rep=(a,b)=>{ if(s.split(a).length!==2) throw new Error("motion.js changed: "+a.slice(0,60)); s=s.replace(a,()=>b); };
   rep("for(const R of (o.onlyLong?[]:blockRuns(o.selftestOnly)))","for(const R of (o.onlyLong?[]:blockRuns(o.selftestOnly).filter(o.keep||(()=>true))))");
   rep("for(const [id,view,from,to,frames] of LONG)","for(const [id,view,from,to,frames] of (o.noLong?[]:LONG))");
+  if(FRAMES) rep("const M=measure(r.F,{restFrom:r.restFrom});","const M=measure(r.F,{restFrom:r.restFrom}); (MV.frames=MV.frames||{})[runKey({id:id,real:R.real,point:R.point,select:R.sel,reading:X.reading,touch:X.touch})]=r.F.map(f=>Object.fromEntries(Object.entries(f.items).map(([k,v])=>[k,[v.st,Math.round(v.sx),Math.round(v.sy),v.fid||null]])));");
   s=s.replace(/require\("(\.\/[^"]+)"\)/g,(m,q)=>"require("+JSON.stringify(path.join(path.dirname(f),q))+")");
   const tmp=path.join(fs.mkdtempSync(path.join(os.tmpdir(),"u5-motion-")),"motion.js"); fs.writeFileSync(tmp,s); return require(tmp); })();
 const VARIANTS=require("./variants.js");
@@ -39,5 +41,6 @@ const MEASURE=fs.readFileSync(path.join(ROOT,"tools","visual","measure.js"),"utf
   R.runs.forEach(r=>{ const b=TH.MOTION.VIS[r.key]; r.vis=b; r.visFail=b?TH.motionVis?TH.motionVis(r,b):null:null; });
   console.log("paper runs ("+(VAR||"build")+"): the 16's four "+JSON.stringify(R.totals)+"; console "+errs.length+" ("+R.secs+" s)");
   R.runs.forEach(r=>console.log("  "+r.key.padEnd(20)+" jumps "+r.jumps+" pops "+r.pops+" flicker "+(r.flicker||0)+" drawn "+r.track.on+" of "+r.track.inView+", longest "+r.track.longestMs+" ms; baseline "+JSON.stringify(r.vis)+(r.visFail&&r.visFail.length?"  FAILS: "+r.visFail.join("; "):"")));
+  if(FRAMES){ fs.mkdirSync(path.dirname(path.resolve(FRAMES)),{recursive:true}); fs.writeFileSync(FRAMES,JSON.stringify(R.frames)); } delete R.frames;
   if(OUT){ fs.mkdirSync(path.dirname(path.resolve(OUT)),{recursive:true}); fs.writeFileSync(OUT,JSON.stringify(R,null,1)); }
 })().catch(e=>{ console.error(e); process.exit(1); });
