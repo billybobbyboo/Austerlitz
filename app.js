@@ -5479,7 +5479,7 @@ function plateObstacles(){
 var PLATE_TWELVE=[{id:"sokolnitz"},{id:"telnitz"},{id:"augezd"},{id:"blasowitz"},{id:"kobelnitz"},{id:"puntowitz"},{id:"austerlitz"},{id:"pratzenv",v:"Pratzen"},
   {id:"krzenowitz"},{v:"Holubitz"},{v:"Krug"},{id:"girzikowitz"}];
 /* the base lettering: the twelve's names on the paper map, under the map layer (#paperletters), cased in the paper's tone (.pl-name, style.css), each
-   beside its village (three rings of eight places round its footprint, the place it had kept first). PLATE.NAMES, the owner's decision on decision 302
+   beside its village (rings of places round its footprint, the place it had kept first), and since PR 4 the heights' and the stream's before them. PLATE.NAMES, the owner's decision on decision 302
    (b), reopened by UA-08 (18 November 2026, option (b), as recommended): "counters", while the plate stands the names are laid out once the counters
    are placed and before every other item of the layer, which then places round them as round a symbol (the counters keep their places; a label
    makes room; a village's own place label withheld while its name stands), and after the layer otherwise (a name never moving a layer item, standing
@@ -5489,20 +5489,50 @@ var PLATE_TWELVE=[{id:"sokolnitz"},{id:"telnitz"},{id:"augezd"},{id:"blasowitz"}
    visibility baselines lowered and the jumps over their ceiling), "rest" and "always" (first at rest only, or always: costlier); "none" (decision
    302 (b) as it was) */
 PLATE.NAMES="counters";
-PLATE.letters={el:{}, rects:[], shown:0, on:{}, fresh:true}; PLATE.RINGS=[0,7,14];   /* px beyond the footprint's edge: three rings of eight places */
+PLATE.letters={el:{}, rects:[], shown:0, on:{}, fresh:true}; PLATE.RINGS=[0,7,14,21];   /* px beyond the footprint's edge: four rings (three until PR 4) */
 /* a village's place on the map, its FEATURES entry's or else world.js's VILLAGES'; and the half-size of its footprint on the screen, about 0.3 world units per
    unit of VILLAGES' size (world.js paper footprints), with 3 px more */
 function plateAt(t){ var p=null; if(t.id) FEATURES.forEach(function(f){ if(f.id===t.id) p=f.p; });
   if(!p) VILLAGES.forEach(function(v){ if(v[0]===t.v) p=[v[1],v[2]]; }); return p; }
 function plateFoot(t){ var n=t.v||plateNameOf(t), r=6; VILLAGES.forEach(function(v){ if(v[0]===n) r=v[3]; }); return Math.max(3,r*0.3/MAPCAM.state().wpp)+3; }
 /* the names of the base lettering, in the order they are laid out */
-function plateBase(){ return PLATE_TWELVE; }
-/* where the name of t, w by h px, may stand, in the order tried (its box's left and top, px): round its footprint, eight places to a ring */
-function plateRoom(t,w,h){
+function plateBase(){ return PLATE_FIRST.concat(PLATE_TWELVE); }
+/* PR 4 (MA-16): the two names a plan of this battle needs first, the heights and the stream it was fought for, straight after the counters and before the
+   twelve villages, in the map's own words for them (FEATURES) and its own colours for their kinds (sym.place.paper). Neither is a point: the heights' name
+   stands inside the plateau's outline (PLATEAU_POLY: its middle, else its left or its right end; else on two lines; else with an edge or a corner on it), the stream's beside the stream (GOLDBACH_M), each at the
+   free place nearest its feature's own point; the places PLATE.STEP map units apart, so that a place kept stays the same place on the ground. Clear of the
+   twelve villages and of the room their names want beside them (PLATE.KEEP px across and up), where such a place is free, else wherever one is. The two lines and the edges since the counters, laid first, can leave the plateau no strip as wide as the name */
+var PLATE_FIRST=[{id:"pratzen",area:true},{id:"goldbach",line:true}]; PLATE.STEP=4; PLATE.KEEP=[60,16];
+function plateSpots(t){
+  if(t.spots) return t.spots;
+  var o=plateAt(t), P=[], i, j;
+  if(t.area){ var X=PLATEAU_POLY.map(function(q){ return q[0]; }), Y=PLATEAU_POLY.map(function(q){ return q[1]; });
+    P.push(o); for(i=Math.min.apply(null,X);i<=Math.max.apply(null,X);i+=PLATE.STEP) for(j=Math.min.apply(null,Y);j<=Math.max.apply(null,Y);j+=PLATE.STEP) if(onPlateau([i,j])) P.push([i,j]); }
+  else for(i=1;i<GOLDBACH_M.length;i++){ var a=GOLDBACH_M[i-1], b=GOLDBACH_M[i], n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/PLATE.STEP)); for(j=0;j<n;j++) P.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]); }
+  P.sort(function(a,b){ return Math.hypot(a[0]-o[0],a[1]-o[1])-Math.hypot(b[0]-o[0],b[1]-o[1]); });
+  return t.spots=P.map(function(q){ return W(q[0],q[1]); });
+}
+/* may the name of t stand in box b in this pass? In the first pass over no other village of the twelve (S: their places and footprints on the screen), for
+   the two names not in their names' room either; a village's name never nearer another village than its own */
+function plateFits(t,b,S,pass){
+  var own=1e9, oth=1e9, k=t.area||t.line?PLATE.KEEP:[0,0], ok=true;
+  S.forEach(function(q){ var d=Math.hypot(q.x-Math.max(b[0],Math.min(q.x,b[2])),q.y-Math.max(b[1],Math.min(q.y,b[3])))-q.r;
+    if(q.t===t){ own=d; return; } oth=Math.min(oth,d);
+    if(!pass&&b[0]<q.x+q.r+k[0]&&b[2]>q.x-q.r-k[0]&&b[1]<q.y+q.r+k[1]&&b[3]>q.y-q.r-k[1]) ok=false; });
+  return ok&&(t.area||t.line||own<=oth);
+}
+/* where the name of t, w by h px (on two lines, for the heights, w2 by h2: a third value of the place), may stand, in the order tried (its box's left and top, px): round its footprint, eight places to a ring, then eight more between them (PR 4) */
+function plateRoom(t,w,h,w2,h2){
+  var D=[];
+  if(t.area||t.line){ var A=[], T=[], E=[], E2=[]; plateSpots(t).forEach(function(q){ var s=MAPCAM.toScreen(q[0],q[1]);
+    function edge(L,a,b,z){ L.push([s[0]-a/2,s[1],z],[s[0]-a/2,s[1]-b,z],[s[0],s[1],z],[s[0]-a,s[1],z],[s[0],s[1]-b,z],[s[0]-a,s[1]-b,z]); }
+    if(t.area){ A.push([s[0]-w/2,s[1]-h/2]); D.push([s[0],s[1]-h/2],[s[0]-w,s[1]-h/2]); T.push([s[0]-w2/2,s[1]-h2/2,1]); edge(E,w,h,0); edge(E2,w2,h2,1); }
+    else A.push([s[0]-6-w,s[1]-h/2],[s[0]+6,s[1]-h/2]); }); return A.concat(D,T,E,E2); }
   var p=plateAt(t), g=W(p[0],p[1]), s=MAPCAM.toScreen(g[0],g[1]), rp=plateFoot(t), C=[];
   PLATE.RINGS.forEach(function(dd){ var r=rp+dd, d=r*0.7; C.push([s[0]+r,s[1]-h/2],[s[0]-r-w,s[1]-h/2],[s[0]-w/2,s[1]-r-h],[s[0]-w/2,s[1]+r],
-    [s[0]+d,s[1]-d-h],[s[0]-d-w,s[1]-d-h],[s[0]+d,s[1]+d],[s[0]-d-w,s[1]+d]); });
-  return C;
+    [s[0]+d,s[1]-d-h],[s[0]-d-w,s[1]-d-h],[s[0]+d,s[1]+d],[s[0]-d-w,s[1]+d]);
+    D.push([s[0]+r,s[1]-h],[s[0]+r,s[1]],[s[0]-r-w,s[1]-h],[s[0]-r-w,s[1]],[s[0]-w/4,s[1]-r-h],[s[0]-3*w/4,s[1]-r-h],[s[0]-w/4,s[1]+r],[s[0]-3*w/4,s[1]+r]); });
+  return C.concat(D);
 }
 function plateNameOf(t){ if(t.id){ var ft=FEATURES.filter(function(f){ return f.id===t.id; })[0]; return ft?ft.name:null; } return t.v; }
 function plateLettersOn(){ return mode==="staff"&&textOn()&&PLATE.NAMES!=="none"; }
@@ -5510,23 +5540,28 @@ function plateFirst(){ var n=PLATE.NAMES; return n==="always"?plateLettersOn():n
 function plateLetters(VW,VH,panels,obst,taken,pre){
   var host=document.getElementById("paperletters"), L=PLATE.letters; if(!host) return;
   var on=plateLettersOn(); L.rects=[]; L.shown=0; L.on={};
+  var S=on?PLATE_TWELVE.map(function(t){ var p=plateAt(t), g=W(p[0],p[1]), s=MAPCAM.toScreen(g[0],g[1]); return {t:t,x:s[0],y:s[1],r:plateFoot(t)}; }):[];
   plateBase().forEach(function(t){
     var nm=plateNameOf(t), e=L.el[nm]; if(!nm) return;
-    if(!e){ e=L.el[nm]=document.createElement("div"); e.className="pl-name"; e.dataset.v=nm; e.textContent=nm; e.hidden=true; host.appendChild(e); e._w=0; e._c=-1; }
+    if(!e){ e=L.el[nm]=document.createElement("div"); e.className="pl-name"; e.dataset.v=nm; e.textContent=nm; e.hidden=true; host.appendChild(e); e._w=0; e._c=-1;
+      if(t.area||t.line) FEATURES.forEach(function(f){ if(f.id===t.id) e.style.color=TOKENS.sym.place.paper[f.kind]; }); }
     if(!on){ if(!e.hidden) e.hidden=true; return; }
     var li=t.id?ML.items["t:"+t.id]:null;
     if(!pre&&li&&li.eFrame===ML.frame&&li.state==="on"){ if(!e.hidden) e.hidden=true; return; }   /* the layer draws the village's own place */
     if(!plateAt(t)){ e.hidden=true; return; }
     if(e.hidden) e.hidden=false;
-    if(!e._w){ var b=e.getBoundingClientRect(); e._w=Math.ceil(b.width); e._h=Math.ceil(b.height); }
-    var w=e._w, h=e._h, C=plateRoom(t,w,h);
+    if(!e._w){ var b=e.getBoundingClientRect(); e._w=Math.ceil(b.width); e._h=Math.ceil(b.height);
+      if(t.area){ e.classList.add("pl-two"); b=e.getBoundingClientRect(); e._w2=Math.ceil(b.width); e._h2=Math.ceil(b.height); e.classList.remove("pl-two"); } }
+    var w=e._w, h=e._h, C=plateRoom(t,w,h,e._w2,e._h2);
     var order=e._c>=0&&!L.fresh?[e._c].concat(C.map(function(c,i){ return i; }).filter(function(i){ return i!==e._c; })):C.map(function(c,i){ return i; }), got=-1;
-    for(var k=0;k<order.length&&got<0;k++){ var c=C[order[k]], x0=c[0], y0=c[1], x1=x0+w, y1=y0+h;
+    for(var ps=0;ps<2&&got<0;ps++) for(var k=0;k<order.length&&got<0;k++){ var c=C[order[k]], x0=c[0], y0=c[1], x1=x0+(c[2]?e._w2:w), y1=y0+(c[2]?e._h2:h);
       if(x0<ML_PAD||y0<ML_PAD||x1>VW-ML_PAD||y1>VH-ML_PAD) continue;
       if(mlHits(x0,y0,x1,y1,panels)||mlHits(x0,y0,x1,y1,obst)||mlHits(x0,y0,x1,y1,taken)||mlHits(x0,y0,x1,y1,L.rects)) continue;
+      if(!plateFits(t,[x0,y0,x1,y1],S,ps||(k===0&&order[0]===e._c&&!L.fresh)?1:0)) continue;   /* the place it had is kept */
       got=order[k]; }
     if(got<0){ e.style.visibility="hidden"; e._on=false; return; }
     e._c=got; var q=C[got], tx=Math.round(q[0])+","+Math.round(q[1]);
+    if(q[2]){ w=e._w2; h=e._h2; } if(!!q[2]!==!!e._two){ e._two=!!q[2]; e.classList.toggle("pl-two",e._two); }
     if(e._tx!==tx){ e.style.transform="translate("+Math.round(q[0])+"px,"+Math.round(q[1])+"px)"; e._tx=tx; }
     e.style.visibility=""; e._on=true; L.shown++; L.rects.push([q[0],q[1],q[0]+w,q[1]+h]); if(t.id) L.on[t.id]=true;
   });
@@ -11156,6 +11191,23 @@ function ux5Checks(){
       if(box("neatline")||box("cartouche")) bad.push("the neatline or the cartouche drawn on the landscape");
       ck(N1,!bad.length,bad.length?"WRONG: "+bad.join("; "):"north "+brg.toFixed(3)+" degrees; edges "+GEOREF.ROT_DEG.toFixed(3)+"; neatline "+(nb||[]).map(Math.round)+"; surround "+(fx?"through the curve's inverse":"untoned"));
     });
+    var N7="the Pratzen Heights and the Goldbach lettered as entered at every full hour of the day (December 2026 roadmap, PR 4; MA-16), in the page's names for them, after the counters and before the twelve villages: the heights' name on the plateau, the stream's beside it, over no counter, panel or other name";
+    guard(N7,function(){
+      var bad=[], n=0, WANT=[["pratzen","Pratzen Heights"],["goldbach","Goldbach stream"]], ids=plateBase().map(function(t){ return t.id||t.v; }); if(PHONE){ ck(N7,true,"below 720 px: laid out after the layer, where it leaves room"); return; }
+      if(ids[0]!=="pratzen"||ids[1]!=="goldbach"||ids.length!==14) bad.push("the base lettering's order: "+ids.slice(0,3).join(", ")+" ("+ids.length+" names)");
+      WANT.forEach(function(q){ if(!FEATURES.some(function(f){ return f.id===q[0]&&f.name===q[1]; })) bad.push(q[1]+" is not the page's name for "+q[0]); });
+      for(var t=T_MIN;t<=T_MAX;t+=60){ setClock(t,{instant:true,force:true,camera:false}); enter();
+        WANT.forEach(function(q){ var e=PLATE.letters.el[q[1]], h=fmtClock(t)+": "+q[1]; if(!e||e.hidden||e.style.visibility==="hidden"||e.textContent!==q[1]){ bad.push(h+" not lettered"); return; } n++;
+          var r=e.getBoundingClientRect(), b=[r.left,r.top,r.right,r.bottom], nb=box("neatline"), near=1e9, i, s;
+          if(!nb||b[0]<nb[0]+5||b[1]<nb[1]+5||b[2]>nb[2]-5||b[3]>nb[3]-5) bad.push(h+" not inside the neatline");
+          if(q[0]==="pratzen"){ var on=false, k=GEOREF.MAP_PER_WORLD, o=GEOREF.WORLD_ORIGIN; for(var bx=0;bx<=12;bx++) for(var by=0;by<=4;by++){ var g=MAPCAM.toGround(b[0]+(b[2]-b[0])*bx/12,b[1]+(b[3]-b[1])*by/4); if(onPlateau([g[0]*k+o[0],g[1]*k+o[1]])) on=true; } if(!on) bad.push(h+" not on the plateau"); }
+          else { for(i=1;i<GOLDBACH_M.length;i++) for(var k=0;k<=20;k++){ var p=[GOLDBACH_M[i-1][0]+(GOLDBACH_M[i][0]-GOLDBACH_M[i-1][0])*k/20,GOLDBACH_M[i-1][1]+(GOLDBACH_M[i][1]-GOLDBACH_M[i-1][1])*k/20], w=W(p[0],p[1]); s=MAPCAM.toScreen(w[0],w[1]);
+              near=Math.min(near,Math.hypot(s[0]-Math.max(b[0],Math.min(s[0],b[2])),s[1]-Math.max(b[1],Math.min(s[1],b[3])))); } if(near>9) bad.push(h+" "+near.toFixed(1)+" px from the stream"); }
+          for(var id in ML.items){ var it=ML.items[id]; if(it.eFrame===ML.frame&&it.state==="on"&&it.rect&&b[0]<it.rect[2]-0.5&&b[2]>it.rect[0]+0.5&&b[1]<it.rect[3]-0.5&&b[3]>it.rect[1]+0.5) bad.push(h+" under "+id); }
+          [].forEach.call(document.querySelectorAll("#paperletters .pl-name"),function(o){ if(o===e||o.hidden||o.style.visibility==="hidden") return; var z=o.getBoundingClientRect(); if(b[0]<z.right-0.5&&b[2]>z.left+0.5&&b[1]<z.bottom-0.5&&b[3]>z.top+0.5) bad.push(h+" over "+o.dataset.v); });
+        }); }
+      ck(N7,!bad.length,bad.length?"WRONG: "+bad.slice(0,8).join("; "):n+" names at "+(Math.floor((T_MAX-T_MIN)/60)+1)+" hours");
+    });
     var N2="the layer inside the neatline while the plate stands (UI/UX step 5, UA-08): no item beyond its inner side, no counter outside it, at five clocks; a pan stands the plate down, the Overview's frame brings it back, Clean has none";
     guard(N2,function(){
       var bad=[], seen=0; if(PHONE){ ck(N2,true,"below 720 px: no plate (the surround alone)"); return; }
@@ -11217,7 +11269,7 @@ function ux5Checks(){
       function rects(){ var R={}; for(var k in ML.items){ var it=ML.items[k]; if(it.eFrame===ML.frame&&it.state==="on"&&it.rect&&it.cat==="counter") R[k]=it.rect.map(function(v){ return Math.round(v*10)/10; }).join(","); } return R; }
       function judge(tag,first){ var els=[].slice.call(host.querySelectorAll(".pl-name")), drawn=0, P=mlPanels().concat(PLATE.cart?[PLATE.cart]:[]);
         want.forEach(function(n){ var m=els.filter(function(e){ return e.dataset.v===n; }); if(m.length!==1) bad.push(tag+": "+n+" "+m.length+" times"); });
-        els.forEach(function(e){ if(e.hidden||e.style.visibility==="hidden") return; var r=e.getBoundingClientRect(), b=[r.left,r.top,r.right,r.bottom]; drawn++;
+        els.forEach(function(e){ if(want.indexOf(e.dataset.v)<0||e.hidden||e.style.visibility==="hidden") return; var r=e.getBoundingClientRect(), b=[r.left,r.top,r.right,r.bottom]; drawn++;   /* the heights and the stream: N7 */
           var t=PLATE_TWELVE.filter(function(x){ return plateNameOf(x)===e.dataset.v; })[0], li=t&&t.id?ML.items["t:"+t.id]:null;
           if(li&&li.eFrame===ML.frame&&li.state==="on") bad.push(tag+": "+e.dataset.v+" named twice (its place label drawn too)");
           for(var k in ML.items){ var it=ML.items[k]; if(it.eFrame!==ML.frame||it.state!=="on"||!it.rect) continue; var q=it.rect; if(b[0]<q[2]-0.5&&b[2]>q[0]+0.5&&b[1]<q[3]-0.5&&b[3]>q[1]+0.5){ bad.push(tag+": "+e.dataset.v+" under "+k); break; } }

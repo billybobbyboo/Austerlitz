@@ -115,6 +115,8 @@ async function sheetPicture(page,C){
 /* ---- the live block ---- */
 const draws=(p,on)=>p.evaluate(v=>{ if(!window.__pfr){ window.__pfr=renderer.render; renderer.render=function(){ if(window.__pfd) return window.__pfr.apply(renderer,arguments); }; } window.__pfd=v; if(v) requestRender(4); },on);
 const HOURS=[240,300,360,420,480,525,540,570,600,660,720,780,840,900,960,1020,1080];
+/* MEAN: the owner's bars for the villages named over 08:45, 09:30, 13:00 and 16:00; TODAY: the count at each of those hours before PR 4 (d94d273c...), under which none may fall */
+const MEAN={"1600x900":8,"1280x720":6}, TODAY={"1600x900":{525:5,570:8,780:6,960:6},"1366x768":{525:3,570:5,780:3,960:5},"1280x720":{525:3,570:7,780:3,960:2}};   /* before PR 4: the higher of two builds measured, df7e253 and a53d489 */
 async function runBlock(open,o){
   o=o||{}; const X=require("./ux5.js"), log=o.log||(()=>{}), out={desk:[], phone:null}, stale=async(p,n)=>p.evaluate(k=>AUSTERLITZ_DEBUG.settle(k),n);
   for(const vp of o.selftestOnly?[[1280,720]]:[[1600,900],[1366,768],[1280,720]]){ const p=await open(vp,null), R={vp:vp.join("x")};
@@ -155,6 +157,11 @@ function judge(R,so){
     const n=F.neatline, e=F.free; if(!n||!e||[e[0]-7,e[1]-7,e[2]+7,e[3]+7].some((v,i)=>Math.abs(v-n[i])>1)) f.push(w+"the neatline "+JSON.stringify(n)+" not 7 px round the free rectangle for the battle's ground "+JSON.stringify(e));
     if(!(F.times>=SCALE)) f.push(w+"the battle drawn "+F.times+" times the whole sheet's fit, under "+SCALE);
     if(H.length!==HOURS.length) f.push(w+H.length+" hours read, not "+HOURS.length);
+    if(H.some(x=>!(x.t%60)&&!x.heights)) f.push(w+"the Pratzen Heights not lettered at "+hs(x=>!(x.t%60)&&!x.heights,""));
+    if(H.some(x=>!(x.t%60)&&!x.goldbach)) f.push(w+"the Goldbach not lettered at "+hs(x=>!(x.t%60)&&!x.goldbach,""));
+    const T=TODAY[r.vp]||{}, Q=H.filter(x=>T[x.t]!==undefined), mean=Q.reduce((a,x)=>a+x.twelve,0)/Q.length;
+    if(Q.length!==4||Q.some(x=>x.twelve<T[x.t])) f.push(w+"fewer of the twelve villages named than before PR 4: "+Q.filter(x=>x.twelve<T[x.t]).map(x=>x.at+" "+x.twelve+" of "+T[x.t]).join(", "));
+    if(MEAN[r.vp]&&!(mean>=MEAN[r.vp])) f.push(w+"over the four hours "+mean.toFixed(2)+" of the twelve named, under "+MEAN[r.vp]);
     if(H.some(x=>Math.abs(x.wpp-F.wpp)>1e-4)) f.push(w+"the frame changes with the hour: "+hs(x=>Math.abs(x.wpp-F.wpp)>1e-4,""));
     if(!r.cartouche||H.some(x=>!x.cartouche||!x.words)) f.push(w+"no cartouche, or not the moment's words, at "+hs(x=>!x.cartouche||!x.words,"(or as entered)"));
     if(H.some(x=>x.outside.length)) f.push(w+"items of the layer beyond the neatline: "+hs(x=>x.outside.length,""));
