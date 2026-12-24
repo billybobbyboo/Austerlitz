@@ -170,6 +170,13 @@ function judge(R,so){
     if(r.clock!==570||!F.paper) f.push(w+"not on the paper map at 09:30 ("+r.clock+")");
     if(!(F.tested>1500)) f.push(w+F.tested+" places tested, not every formation's at every quarter hour");
     if(H.length!==HOURS.length) f.push(w+H.length+" hours read, not "+HOURS.length);
+    /* part 1, the frame */
+    if((F.out||["?"]).length) f.push(w+"beyond the neatline: "+(F.out||["?"]).slice(0,6).join("; "));
+    const n=F.neatline, e=F.free; if(!n||!e||[e[0]-7,e[1]-7,e[2]+7,e[3]+7].some((v,i)=>Math.abs(v-n[i])>1)) f.push(w+"the neatline "+JSON.stringify(n)+" not 7 px round the free rectangle for the battle's ground "+JSON.stringify(e));
+    if(!(F.times>=SCALE)) f.push(w+"the battle drawn "+F.times+" times the whole sheet's fit, under "+SCALE);
+    const T=TODAY[r.vp]||{}, Q=H.filter(x=>T[x.t]!==undefined), mean=Q.reduce((a,x)=>a+x.twelve,0)/Q.length;
+    if(Q.length!==4||Q.some(x=>x.twelve<T[x.t])) f.push(w+"fewer of the twelve villages named than before PR 4: "+Q.filter(x=>x.twelve<T[x.t]).map(x=>x.at+" "+x.twelve+" of "+T[x.t]).join(", "));
+    if(MEAN[r.vp]&&!(mean>=MEAN[r.vp])) f.push(w+"over the four hours "+mean.toFixed(2)+" of the twelve named, under "+MEAN[r.vp]);
     if((F.covered||["?"]).length) f.push(w+"under a panel: "+(F.covered||["?"]).slice(0,6).join(", "));
     if(H.some(x=>Math.abs(x.wpp-F.wpp)>1e-4)) f.push(w+"the frame changes with the hour: "+hs(x=>Math.abs(x.wpp-F.wpp)>1e-4,""));
     if(!r.cartouche||H.some(x=>!x.cartouche||!x.words)) f.push(w+"no cartouche, or not the moment's words, at "+hs(x=>!x.cartouche||!x.words,"(or as entered)"));

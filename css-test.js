@@ -1288,8 +1288,10 @@ if(cerrs) process.exitCode=1;
   if(terr.length) process.exitCode=1;
 }
 /* UI/UX roadmap step 5 (docs/UX_ART_AUDIT.md UA-08, Direction B on the paper map): the paper plate. Its colours are the paper theme's variables and
-   TOKENS.theme.paper.ink, never a literal; the cartouche reads the day as the rail's head gives it; nothing of the plate reaches MAPCAM's framing
-   (env.panels reads mlPanels alone; the plate's obstacles are concatenated in mlLayout only); the plate stands only on the paper map, but in Clean,
+   TOKENS.theme.paper.ink, never a literal; the cartouche reads the day as the rail's head gives it; no obstacle of the plate reaches MAPCAM's framing
+   (env.panels reads mlPanels alone; the plate's obstacles are concatenated in mlLayout only); since the December 2026 roadmap's PR 4 the plan is framed on
+   the battle's ground, read from the data (plateBattle: every formation's place at every minute, the twelve villages; no coordinate typed), the
+   neatline round the rectangle it was framed in, and the zoom's limit still the whole modelled ground's; the plate stands only on the paper map, but in Clean,
    below 720 px and once the field is no longer shown as framed; the surround is a child of the apron, unlit and untoned, its colour the token through
    acesInv; the base lettering is cased in the paper's tone like .ml-q (24 shadows, 8 at 1 px, 16 at 2 px, no blur) and stands under the map layer */
 {
@@ -1304,10 +1306,17 @@ if(cerrs) process.exitCode=1;
   if(!/new THREE\.MeshBasicMaterial\(\{fog:false, toneMapped:false\}\)/.test(sur)||!/a\.add\(S\.mesh\)/.test(sur)||!/TOKENS\.theme\.paper\.ink/.test(fnOf("plateTone"))||!/plateTone\(fx,ex\)/.test(sur)||!/c\.r=acesInv\(c\.r\)\/ex/.test(fnOf("plateTone"))) perr.push("the surround is not an unlit, untoned child of the apron in TOKENS.theme.paper.ink through the tone curve's inverse");
   if(/rgba?\(|#[0-9A-Fa-f]{3,8}\b|0x[0-9A-Fa-f]{6}/.test(sur+sync+obs+words+fnOf("plateCartouche")+fnOf("plateLetters"))) perr.push("the plate's code types a colour");
   if(!/panels:function\(\)\{ mlLegendFit\(renderer\.domElement\.clientWidth\|\|innerWidth,viewH\(\)\); return mlPanels\(\); \}/.test(src)) perr.push("MAPCAM's panels are not mlPanels alone");
+  const bat=fnOf("plateBattle"), fra=fnOf("plateFraming");
+  if(!/,frame:plateFraming\}\);/.test(src)) perr.push("MAPCAM is not handed the battle's ground to frame (plateFraming)");
+  if(!/for\(var t=T_MIN;t<=T_MAX;t\+\+\) if\(!notYetAt\(id,t\)&&!goneAt\(id,t\)\) add\(posAtClock\(id,t\)\);/.test(bat)||!/PLATE_TWELVE\.forEach\(function\(v\)\{ add\(plateAt\(v\)\); \}\);/.test(bat)) perr.push("the battle's ground is not every formation's place at every minute of its day and the twelve villages");
+  if(/\b(?!1e9\b)\d+\.\d|\b(?!1e9\b)\d{2,}/.test(bat+fra)) perr.push("the frame's ground types a number (it is read from the data)");
+  if(!/return \{pts:B\.pts, pad:PHONE\?PLATE\.PAD_PHONE:PLATE\.PAD, rect:MAPCAM\.freeRect\(B\.ext,P\)\};/.test(fra)||!/PAD:22, PAD_PHONE:40\b/.test(src)) perr.push("the battle is not framed in the largest free rectangle for its ground, 22 px free on each side (a phone 40)");
+  if(!/function plateFrame\(\)\{ return MAPCAM\.frame\(\)\.rect; \}/.test(src)) perr.push("the neatline does not stand round the rectangle the battle was framed in");
+  if(!/lim\.max=Math\.max\(0\.8,fit\(FIELD\)\.wpp\*1\.5\);/.test(src)) perr.push("the zoom's limit is not the whole modelled ground's (1.5 times farther than its fit)");
   if(/plate/i.test(fnOf("mlPanels"))) perr.push("mlPanels reads the plate (the plate's obstacles would move MAPCAM's framing)");
   if(!/plateSync\(VW,VH,panels\); panels=panels\.concat\(plateObstacles\(\)\);/.test(lay)) perr.push("mlLayout does not hand the layer the plate's obstacles after the panels it reads");
   if(!/if\(!plateOn\(\)\|\|!b\) return R;/.test(obs)) perr.push("the plate's obstacles are given while the plate does not stand");
-  if(!/LABELS\.plate\.date\+" (?:\u00b7|\\u00b7) "\+fmtClock\(clock\), t:P\.title, s:\(act\?act\.n\+" (?:\u00b7|\\u00b7) ":""\)\+phaseSpan\(curPhase\)/.test(words)) perr.push("the cartouche's words are not the date, the clock, the phase's title, its act and span");
+  if(!/if\(i===undefined\)\{ i=curPhase; t=clock; \}/.test(words)||!/LABELS\.plate\.date\+" (?:\u00b7|\\u00b7) "\+fmtClock\(t\), t:P\.title, s:\(act\?act\.n\+" (?:\u00b7|\\u00b7) ":""\)\+phaseSpan\(i\)/.test(words)||!/var w0=plateWords\(\),/.test(fnOf("plateCartouche"))) perr.push("the cartouche's words are not the date, the clock, the phase's title, its act and span");
   const rule=sel=>{ const m=new RegExp("(^|\\})\\s*"+sel.replace(/[.#]/g,"\\$&")+"\\{([^}]*)\\}","m").exec(css); return m?m[2]:null; };
   const nl=rule("#neatline"), ct=rule("#cartouche"), pl=rule(".pl-name");
   if(nl===null||ct===null||pl===null) perr.push("style.css: #neatline, #cartouche or .pl-name has no base rule");
@@ -1322,6 +1331,6 @@ if(cerrs) process.exitCode=1;
   const fc=(/@media \(forced-colors: active\)\{([\s\S]*?)\n\}/.exec(css)||["",""])[1];
   if(!/\.pl-name\{background-color:Canvas!important\}/.test(fc)) perr.push("style.css: in a forced-colours mode the base lettering does not stand on Canvas");
   perr.forEach(e=>console.log("  ! "+e));
-  console.log("the paper plate (UI/UX step 5): "+(perr.length?perr.length+" wrong":"the paper theme's colours, the rail head's day, nothing to MAPCAM's framing, the paper map alone (not Clean, not below 720 px, while framed), the surround through the curve's inverse, the base lettering cased and under the layer"));
+  console.log("the paper plate (UI/UX step 5): "+(perr.length?perr.length+" wrong":"the paper theme's colours, the rail head's day, no obstacle to MAPCAM's framing, the plan framed on the battle's ground as the data give it and the zoom's limit the whole sheet's, the paper map alone (not Clean, not below 720 px, while framed), the surround through the curve's inverse, the base lettering cased and under the layer"));
   if(perr.length) process.exitCode=1;
 }
