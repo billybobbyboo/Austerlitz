@@ -65,13 +65,13 @@ With them went what told the same story elsewhere: Girzikowitz's note, the III C
 
 ### 2. A reading for the area
 
-[`areas.md`](areas.md): the rule, and each B position with its reading, the words relied on and how the point fits. Of 128, 16 name a reading for the place, 98 for the area, 14 none.
+[`areas.md`](areas.md): the rule, and each B position with its reading, the words relied on and how the point fits. Of 128, 16 name a reading for the place, 98 for the area, 14 none (graded C since: below).
 
 ## For the owner
 
 1. **The dam between the meres.** Three accounts name it and the I Column's retreat now goes by it, but it is not drawn. *Recommended: a small data task, with the maps of 1825-52, if you want it on the map.*
-2. **The 14 B positions without a reading**, at the end of `areas.md`. Under decision 272 (a) a position no reading places is C. Six of them stand where the readings speak against it (`c_gren@6`, `guard_inf@9`, `ahq@6`, `ahq@8`,
-   `ahq@9`, `buxhowden@9`). *Recommended: lower the 14 to C, and correct the six in a later data task.*
+2. **The 14 B positions without a reading**: lowered to C on the owner's word of 24 December 2026 ("Go with your recommendations re questions"), so the map's 179 are A 1, B 114, C 64. Six of them stand where the readings speak against
+   it (`c_gren@6`, `guard_inf@9`, `ahq@6`, `ahq@8`, `ahq@9`, `buxhowden@9`): still to be corrected, in a data task of their own.
 
 ## Noticed on the way, nothing changed
 

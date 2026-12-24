@@ -9,8 +9,9 @@ and, where another account of the same standing has the formation somewhere else
 
 > Another puts it elsewhere: ...
 
-Of the 128 positions graded B, **16** name a reading for the place itself (`POS_BASIS`, `docs/pr3-source-trail/positions.md`), **98** a reading for the area
-(`POS_AREA` in `app.js`; 25 of them with one that disagrees), and **14** none. No position, grade or claim changed for this.
+Of the 128 positions then graded B, **16** name a reading for the place itself (`POS_BASIS`, `docs/pr3-source-trail/positions.md`), **98** a reading for the area
+(`POS_AREA` in `app.js`; 25 of them with one that disagrees), and **14** none. Those 14 are graded C since the same day, on the owner's word (at the end of this page), so
+**114** positions are graded B and every one names its reading.
 
 ## The rule used
 
@@ -127,10 +128,13 @@ this table and the page agree. Fragments are joined by "[...]".
 | `rg_cav@8` | 14:30, 1.6 km from Krzenowitz | `kutuzov1951.p259.guard-austerlitz-height` | "для занятия впереди его лежащей высоты" | `kavalergard1851.p61-64.walkmuehle-dusk` | "держаться на мѣстѣ до сумерекъ, и разставивъ вдоль оврага пикеты" | The height in front of Austerlitz |
 | `rg_cav@9` | 17:00, 0.8 km from Austerlitz | `kutuzov1951.p259.guard-austerlitz-height` | "для занятия впереди его лежащей высоты" | `md1844.p205-206.dusk` | "гвардія была позади Аустерлица" | The height in front of Austerlitz, until near midnight |
 
-## Without a reading
+## Without a reading: lowered to C
 
-No reading in the registers puts these in the area where they are drawn. Their dossier still says "No source is named for this position". By the rule
-of decision 272 (a) such a position would be C, not B: **that is the owner's to decide**, and no grade was changed.
+No reading in the registers puts these in the area where they are drawn, and their dossier says "No source is named for this position". By the rule
+of decision 272 (a) such a position is C, not B. The owner decided so on 24 December 2026 ("Go with your recommendations re questions"): **all 14 are graded C.** Only the grade
+changed; no point, hour or sentence moved.
+
+Six of them, marked below, stand where the readings speak against it. Their places are still to be corrected, in a data task of their own.
 
 | Position | Why no reading gives its area |
 |---|---|

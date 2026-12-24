@@ -1,5 +1,20 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · Fourteen positions that no reading places, lowered to C (a data task)
+
+**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 on the last of the B positions ("Go with your recommendations re questions").
+
+- **Changed: `FORMATIONS`, 14 grades B to C, nothing else in it.** By decision 272 (a) a position is B only where a reading places the formation relative to a named place. For these none does: `friant@3`, `dhautpoul@5`,
+  `dhautpoul@7`, `dhautpoul@9`, `guard_inf@9`, `c_gren@6`, `ahq@6`, `ahq@8`, `ahq@9`, `buxhowden@9`, `kamensky@6`, `milo@6`, `kollo@6`, `kollo@8`. Why, position by position: the end of
+  `docs/a-grades-evidence/areas.md`. No point, hour, status or sentence moved; every other guarded declaration is identical (142 of 143).
+  Two grades that later positions carried on are now declared on their own (`c_gren@7`, `kollo@9`), so that they stay B.
+- **The map's 179 positions: A 1, B 128 to 114, C 50 to 64.** Every B now names its reading, 16 for the place and 98 for the area; the 63 dossier rows that say "No source is named for this position" are all C.
+- **The rule is held**: `test.js` fails on a B that names no reading, and on one of the 14 raised again without one. Negative controls: 21 of 21 (`tools/post-audit/trail-mutate.js --set test`).
+- **Still to be corrected**: six of the 14 stand where the readings speak against it: `c_gren@6`, `guard_inf@9`, `ahq@6`, `ahq@8`, `ahq@9`, `buxhowden@9`. A data task of its own.
+- **`check:data`'s reference** moved: was `archive/positions-eb5a77ad.html`; is `archive/grades14-54369fd4.html`.
+- **Build**: `austerlitz-command-map.html` 3,253,249 bytes, md5 `54369fd49c80d74765f940d9dcfc0587` (was 3,253,160, `eb5a77ad...`); `check:baseline`'s recorded hash moved to it.
+- **On screen**: with "Position confidence" on, these 14 are drawn with C's wide soft zone, and their names carry a C. No limit, ceiling or baseline moved.
+
 ## 2026-12 · Four positions corrected, and the readings for the areas (a data task)
 
 **Status: on `claude/gallant-cori-z81adr` with the A grades below, one draft PR into `main` (#121), for review, not merged.** The two questions the A grades left, decided by the owner on 24 December 2026
@@ -29,7 +44,7 @@
 - **`check:data`'s reference** moved: was `archive/agrades-d94d273c.html`; is `archive/positions-eb5a77ad.html`.
 - **Build**: `austerlitz-command-map.html` 3,253,160 bytes, md5 `eb5a77add33e1c5004e00a1fbf7b8eb3` (was 3,230,677, `d94d273c...`); `check:baseline`'s recorded hash moved to it.
 - **What stays uncertain**: the dam between the meres, which three accounts name, is not drawn; its place would be a data task of its own. "Neuhof", where the I Column re-formed, is not identified. The spots inside each area are this
-  map's. The 14 B positions without a reading are listed in `areas.md`, six of them marked as plotted against the readings; under decision 272 (a) they would be C, which is the owner's to decide.
+  map's. The 14 B positions without a reading are listed in `areas.md`, six of them marked as plotted against the readings; under decision 272 (a) they would be C, and are since the owner's word of the same day (above).
 - **What moves on screen**: 20 views compared label by label with the last build: 13 identical; in the others names move, and two drop another number of
   them: the Overview in Study at phase 8 drops 6 (4 before; its limit is 7), the Plans view 12 (13 before; its limit is 13).
   No limit, ceiling or baseline moved.

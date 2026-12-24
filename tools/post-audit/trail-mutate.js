@@ -50,7 +50,9 @@ const CASES={ live:[
   ["the reading elsewhere taken out","app.js",', vs:{src:"stutterheim1806de", at:"p. 71", rd:"stut.p71.bagration-six"}}','}',/areas\.md has another reading put it elsewhere, POS_AREA has not/],
   ["a position graded C given an area","app.js",'  "gqg@0":{src:"mikhailovsky1844"','  "vandamme@0":{src:"mikhailovsky1844", at:"p. 177", rd:"md1844.p177.kurgan-sun"},\n  "gqg@0":{src:"mikhailovsky1844"',/POS_AREA\["vandamme@0"\]: graded C, not B/],
   ["words the reading does not have",AREAS,"на курганѣ при Шлапаницѣ","на курганѣ при Аустерлицѣ",/words that md1844\.p177\.kurgan-sun's entry does not have/],
-  ["a position without a reading not judged",AREAS,"| `kollo@6` | ","| kollo@6 | ",/kollo@6: graded B, and neither a reading's place nor its area is named for it, nor why there is none/],
+  ["a C raised to B without a reading","data.js",'9:{p:[286,249],cf:"C",st:"holding"}','9:{p:[286,249],cf:"B",st:"holding"}',/guard_inf@9: graded B, and neither a reading's place nor its area is named for it/],
+  ["a C raised to B on the list of those without","data.js",'p:[331,200],st:"withdrawing",cf:"C"','p:[331,200],st:"withdrawing",cf:"B"',/areas\.md has no reading for kollo@6, graded B, not C/],
+  ["a grade carried on over a lowered one","data.js",'p:[261,268],cf:"B",','p:[261,268],',/POS_AREA\["c_gren@7"\]: graded C, not B/],
   ["a position judged twice",AREAS,"| `kollo@6` | ","| `lich@0` | It has one. |\n| `kollo@6` | ",/areas\.md has two rows for lich@0/]
  ], runtime:[
   ["the positions given under a reading","app.js","if(readHidden(id)) return '<p class=\"prose\">'+esc(readUnknown())+'</p>';\n  return '<p class=\"dt-note\">'","return '<p class=\"dt-note\">'",/dossier gives its plotted positions or their basis/],

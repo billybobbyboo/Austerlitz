@@ -130,9 +130,9 @@ The owner asked for the readings of the areas, in words of their own. So there a
 
 - "The reading for this place: ..." (`POS_BASIS`): **18** of 179, one more than before (`prz@1`, Pratzen, which its commander's report has the column pass through).
 - "A reading gives this area, not the exact place: ..." (`POS_AREA`): **98**, all graded B. At 25 of them "Another puts it elsewhere: ..." follows.
-- "No source is named for this position; it is this map's plot.": **63**, 14 of them graded B and 49 C.
+- "No source is named for this position; it is this map's plot.": **63**, all graded C: 14 of them were B until the owner had them lowered the same day.
 
-The rule for an area, each position's reading and words, and the 14 B positions without one are in [`docs/a-grades-evidence/areas.md`](../a-grades-evidence/areas.md). The lists under "Still open" above keep the state of the day they
+The rule for an area, each position's reading and words, and the 14 positions that were B without one are in [`docs/a-grades-evidence/areas.md`](../a-grades-evidence/areas.md). The lists under "Still open" above keep the state of the day they
 were written. There are 179 positions, not 180, because Kienmayer's at nightfall was taken out.
 
 At 34 positions the sentence on what the formation was doing cites a source while the position says none is named. Mostly the source is for the deed and not the place. Where it gives a place too, as for the Guard infantry's camp, the plot is not at it.

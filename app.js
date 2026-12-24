@@ -8873,9 +8873,9 @@ var POS_BASIS={
 /* The areas (24 December 2026, the owner's word). Most readings give the ground a body stood on ("the heights right of Pratzen", "behind Puntowitz"), not a
    spot: POS_AREA names, for a position graded B that POS_BASIS does not hold, the reading that puts the formation itself (its corps or column where the
    source moves it as one) in the area the position is plotted in, at that moment or over a span that holds it; its sentence says so in other words. Where
-   another reading of the same standing puts the formation elsewhere at that moment, vs names it and the dossier says so. A B position no reading places
-   says that no source is named for it. The words relied on, how the point fits, and the positions left without: docs/a-grades-evidence/areas.md, held
-   to the registers and to this table by test.js. Nothing here changes a position, its grade or its claim */
+   another reading of the same standing puts the formation elsewhere at that moment, vs names it and the dossier says so. A position no
+   reading places is graded C and says that no source is named for it (the owner's word, the same day: 14 positions were B without one). The words relied
+   on, how the point fits, and those 14: docs/a-grades-evidence/areas.md, held to the registers and to this table by test.js */
 var POS_AREA={
   "gqg@0":{src:"mikhailovsky1844", at:"p. 177", rd:"md1844.p177.kurgan-sun"},
   "gqg@6":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte", vs:{src:"schoenhals1873", at:"p. 164", rd:"schoenhals1873.p164.guard-blasowitz"}},
