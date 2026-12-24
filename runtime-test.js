@@ -1266,7 +1266,7 @@ try{
         const s=at(q.arr), row='<dt>'+esc(LABELS.basis.row)+'</dt>'; if(s.L&&s.L.a.ph===q.ph&&(!s.L.b||s.L.u<=0)&&posNow(id)){ nW++; if(s.h.indexOf(row+'<dd>'+posBasis(id,q.ph))<0) bad.push(id+"@"+q.ph+": standing there, its basis is not beside its position"); }
         if(w&&w[1]-w[0]>2){ const m=at((w[0]+w[1])/2); if(m.L&&m.L.u>0&&m.L.u<1){ nM++; if(m.h.indexOf(row)>=0) bad.push(id+": marching from "+q.ph+", a plotted position's basis is given for it"); } } }); });
     } finally { document.createElement=mk; setClock(t0,{instant:true,force:true,camera:false}); }
-    if(n!==179||LV.length!==32||nR!==Object.keys(POS_BASIS).length||nG!==Object.keys(POS_AREA).length) bad.push(n+" positions over "+LV.length+" formations, "+nR+" with a reading of "+Object.keys(POS_BASIS).length+", "+nG+" with an area's of "+Object.keys(POS_AREA).length+", not 179 over 32");
+    if(n!==177||LV.length!==32||nR!==Object.keys(POS_BASIS).length||nG!==Object.keys(POS_AREA).length) bad.push(n+" positions over "+LV.length+" formations, "+nR+" with a reading of "+Object.keys(POS_BASIS).length+", "+nG+" with an area's of "+Object.keys(POS_AREA).length+", not 177 over 32");
     if(bad.length||!nW||!nM||!nA||!nG||!nV) throw new Error("the plotted positions' basis (PR 3): "+(bad.slice(0,6).join("; ")||"a case never met")+" ("+nW+" standing, "+nM+" marching)");
     console.log("the plotted positions' basis (MA-05, decision D3): "+n+" positions of "+LV.length+" formations, "+nR+" with a reading, "+nG+" with one for the area ("+nV+" put elsewhere by another), "+(n-nR-nG)+" with none named; each of the "+nA+" graded A names one (decision 272 (a)); beside the position at "+nW+" anchors, never on "+nM+" marches OK"); }
 

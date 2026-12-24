@@ -47,7 +47,7 @@ traced line below: red the dam, blue the road that comes down to it from the dir
 | Where | Was | Is |
 |---|---|---|
 | Roads | none between Telnitz and Satschan | "Telnitz-Satschan road over the dam", drawn as a track, on an embankment: it lies on the ice where a mere's drawn outline reaches over it |
-| `dok@9` and `kienmayer@8`, their marches | across the edges of the meres | along the road and the dam |
+| `dok@9` and `kienmayer@8`, their marches | across the edges of the meres | along the road and the dam, its bends to the nearest quarter of a map unit (at most 4.5 m from the traced line) |
 | Defiles | "Augezd defile" described as the neck between the meres | two: past Augezd between the village and the mere, and "Satschan dam" |
 | The text of the last phase, the collapse theme and the last tour stop | one way out, past Augezd | the two ways the accounts give |
 | `vandamme@8` | he "seizes the ground commanding the causeway between the meres" | he takes the height by the chapel and then the village (Stutterheim; Schönhals) |
@@ -63,6 +63,8 @@ wood are as they were.
 ## Noticed, not changed
 
 - **The meres are drawn as plain ellipses.** On the survey the Satschan pond reaches the dam along its whole length, and the basin read as the Menitz pond's bed lies about 2 km from this map's ellipse. As drawn the dam crosses open ground between the two ellipses and only the tip of the Menitz mere. The survey could give both
-  outlines. That would also move the ice, the shore and the marches near it, so it is a task of its own.
+  outlines. **Decided on 24 December 2026: they stay as they are.** The sheet north of the Satschan pond is missing from the only copy that could be read, so the survey gives its southern shore and not the rest; the Menitz pond had been drained by then, and what is
+  left is the edge of its bed, read as such by inference. New outlines for 1805 would be half drawn from a map of 1836-52 and half guessed, and would look better founded than they are. The map already tells the visitor that the
+  outlines are schematic (the key's row for the meres; the note on the dam). A survey of 1764-68 or the cadastre of 1825, if one can be opened, would be the ground for redrawing them.
 - **The road from Satschan to Augezd** runs round the pond's south-eastern end on the survey. The "Augezd causeway" of this map crosses the drawn mere.
 - **Neudorf**, where the column rallied (Schönhals; Mikhailovsky-Danilevsky), stands on the survey south-east of Satschan. Stutterheim's "Neuhof" was not identified. Neither is drawn.

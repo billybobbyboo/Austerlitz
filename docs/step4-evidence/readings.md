@@ -4397,3 +4397,14 @@ The reader is a machine reader; a second machine reader read the pages of S9.1 a
 - **does not settle**: Which hill: he names none, only the village of Twarožna, and has the 17th and the guns there; that it is the Santon is an inference from S9.3, which has both on the Santon. Any distance; an hour. His Lannes, between Bellowitz and the road, is north of it, against the order of 1 December (A), which puts both divisions "en avant à droite de la route, à la hauteur du Santon" (C4.5).
 - **bears on**: FORMATIONS.kellermann.track[0]; FORMATIONS.nansouty.track[0]; FORMATIONS.dhautpoul.track[0]; FORMATIONS.walther.track[0].
 - **status**: read on the page image by a machine reader, 24 December 2026; the scan's own text layer has the same words, but for its faults of recognition. Not read by a person.
+
+### S9.5 `mikhailovsky1844.p205.kutuzov-hungary-road`
+
+- **source**: `mikhailovsky1844`, p. 205 (IIIF n217), the sentence before S7.35's on Buxhowden and Langeron; image: https://iiif.archive.org/iiif/1805-.-bmk-brz$217/full/1100,/0/default.jpg (kept as `docs/final-stage4-evidence/pages/mikhailovsky1844-p205-n217.jpg`).
+- **quote** (read on: page image): «Начинало смеркаться. [...] Кутузовъ и Князь Волконской шли съ Фанагорійскимъ и Ряжскимъ полками на дорогу въ Венгрію; Графы Буксгевденъ и Ланжеронъ, миновавъ съ двумя батальонами Аугестъ, перешли черезъ Литаву, и лѣвымъ берегомъ ея тянулись къ Аустерлицу;»
+- **translation**: "Dusk was beginning to fall. [...] Kutuzov and Prince Volkonsky were going with the Fanagoria and Ryazhsk regiments onto the road to Hungary; Counts Buxhowden and Langeron, having passed Augezd with two battalions, crossed the Litava and moved along its left bank toward Austerlitz;"
+- **grade**: B. **label**: fact (what Mikhailovsky-Danilevsky says).
+- **settles**: At dusk Kutuzov is with Kamensky's two regiments, on the way to the road to Hungary: neither by Krzenowitz nor before Austerlitz.
+- **does not settle**: How far they had come; which road he means by the road to Hungary; an hour but "dusk".
+- **bears on**: FORMATIONS.ahq.track[9]; FORMATIONS.kamensky.track[9]; FORMATIONS.buxhowden.track[9].
+- **status**: read on the page image by a machine reader, 24 December 2026; the words on the two regiments are also in the second reading of 8 October 2026 (`md1844.second-reading`). Not read by a person.

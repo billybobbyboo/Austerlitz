@@ -9,9 +9,10 @@ and, where another account of the same standing has the formation somewhere else
 
 > Another puts it elsewhere: ...
 
-Of the 128 positions then graded B, **16** name a reading for the place itself (`POS_BASIS`, `docs/pr3-source-trail/positions.md`), **98** a reading for the area
-(`POS_AREA` in `app.js`; 25 of them with one that disagrees), and **14** none. Those 14 are graded C since the same day, on the owner's word (at the end of this page), so
-**114** positions are graded B and every one names its reading.
+Of the 128 positions then graded B, **16** name a reading for the place itself (`POS_BASIS`, `docs/pr3-source-trail/positions.md`), 98 a reading for the area
+(`POS_AREA` in `app.js`), and 14 none. Those 14 were graded C the same day, on the owner's word (at the end of this page). Six of them stood against the readings and were then
+corrected, also on the owner's word: four of the six (`guard_inf@9`, `c_gren@6`, `ahq@6`, `buxhowden@9`), and `kamensky@6` with them, now stand where a reading has them and are B again. So **119**
+positions are graded B, 16 with a reading for the place and **103** for the area (27 of these with one that disagrees), and every one names its reading.
 
 ## The rule used
 
@@ -79,17 +80,21 @@ this table and the page agree. Fragments are joined by "[...]".
 | `guard_inf@0` | 04:00, 0.6 km from Zuran mound | `thieb.p449.monticule-reread` | "pour camper autour du bivouac de l'Empereur" | `stutterheim1806de.p42.reserve-turas` | "stand bey Turas" | Camped round the Emperor's bivouac, 0.6 km from the Zuran, which this map takes for its mound |
 | `guard_inf@6` | 11:15, 0.9 km from Pratzen village | `sokolov2006.p51-52.guard-izmailovsky-krzenowitz` | "к Працен-скому плато по указанию императора уже приближались части императорской гвардии" | - | - | Coming up to the Pratzen plateau, between half past eleven and one |
 | `guard_inf@7` | 14:00, 0.6 km from Pratzen village | `thieb.p508.augezd-two` | "la garde impériale [...] se trouvaient sur les hauteurs de Pratzen" | - | - | On the Pratzen heights toward two |
+| `guard_inf@9` | 17:00, 1.2 km from Augezd | `md1844.p205-206.dusk` | "имѣя во второй линіи гвардію и гренадеровъ" | `coignet1909.p121-123.guard-followed` | "nous couchâmes sur la belle position que la garde russe occupait le matin" | In Soult's second line near Augezd at dusk, behind the divisions that hold the village and the height; Coignet, in its ranks, has it sleep forward, on the Russian Guard's morning position, and Ségur has it left on the plateau |
 | `guard_cav@0` | 04:00, 1.0 km from Zuran mound | `thieb.p449.monticule-reread` | "pour camper autour du bivouac de l'Empereur" | `savary1828.p200-201.placement` | "près du corps du maréchal Soult avec la garde à cheval" | Camped round the Emperor's bivouac, 1.0 km from the Zuran, which this map takes for its mound |
 | `guard_cav@6` | 11:15, 0.8 km from Stare Vinohrady | `segur1873.p467-468.midi-bernadotte` | "avec la cavalerie de sa Garde, venait de s'y avancer" | `stutterheim1806de.p68-69.guard-line` | "auf den Anhöhen vorwärts von Blasowitz stehen blieben" | On the plateau with the Emperor about noon |
 | `guard_cav@7` | 12:45, 0.7 km from Pratzen Heights | `segur1873.p467-468.midi-bernadotte` | "avec la cavalerie de sa Garde, venait de s'y avancer" | `stutterheim1806de.p68-69.guard-line` | "auf den Anhöhen vorwärts von Blasowitz stehen blieben" | On the plateau with the Emperor, from noon to one |
 | `c_gren@0` | 04:00, 0.7 km from Zuran mound | `thieb.p449.monticule-reread` | "pour camper autour du bivouac de l'Empereur" | `stutterheim1806de.p42.reserve-turas` | "stand bey Turas" | Camped round the Emperor's bivouac, 0.7 km from the Zuran, which this map takes for its mound; the order of 1 December puts them in front of it |
-| `c_gren@7` | 13:29, 0.9 km from Pratzen village | `thiebault3_1894.p463-464.second-reading` | "sur les hauteurs de Pratzen, où se rendirent également toute la cavalerie, la garde impériale et la réserve de grenadiers" | - | - | On the Pratzen heights as Soult's divisions left them; the point is on the western slope |
-| `c_gren@8` | 14:30, 1.4 km from Chapel of St Anthony | `mikhailovsky1844.p199.guard-augezd` | "самъ онъ съ гвардіею и гренадерами на маршѣ къ Аугесту" | - | - | On the march to Augezd; the point is 1.8 km short of the village |
+| `c_gren@6` | 12:00, 0.9 km from Puntowitz | `segur1873.p467-468.midi-bernadotte` | "sur une éminence, en arrière du ruisseau et de ce plateau" | - | - | On the rise west of the brook, across from the plateau, about noon; which rise is this map's choice. Savary's "part of the united grenadiers" behind Saint-Hilaire is a detachment (rule 1) |
+| `c_gren@7` | 14:00, 0.9 km from Pratzen village | `thiebault3_1894.p463-464.second-reading` | "sur les hauteurs de Pratzen, où se rendirent également toute la cavalerie, la garde impériale et la réserve de grenadiers" | - | - | On the Pratzen heights as Soult's divisions left them; the point is on the western slope |
+| `c_gren@8` | 14:30, 1.4 km from Chapel of St Anthony | `mikhailovsky1844.p199.guard-augezd` | "самъ онъ съ гвардіею и гренадерами на маршѣ къ Аугесту" | - | - | On the march to Augezd; the point is 1.9 km short of the village |
 | `c_gren@9` | 17:00, 1.3 km from Sokolnitz | `md1844.p205-206.dusk` | "имѣя во второй линіи гвардію и гренадеровъ" | - | - | In Soult's second line near Augezd at dusk; the point is 1.6 km from the village |
 | `ahq@0` | 04:00, 0.2 km from Krzenowitz | `stutterheim1806de.p39-41.krzenowitz-defiles` | "Das Hauptquartier war zu Krzenowitz" | - | - | At Krzenowitz for the night |
 | `ahq@3` | 08:45, 0.4 km from Pratzen Heights | `kutuzov1951.p255-258.relation` | "а я в центре при четвертой колонне" | - | - | With the IV Column in the centre, which other accounts have at Pratzen about nine |
 | `ahq@4` | 09:30, 0.4 km from Pratzen Heights | `kutuzov1951.p267.lieven-two-hours` | "на высоте при деревне Праце [...] после ретирады 4-й колонны оставался при сих двух полках" | - | - | With Kamensky's two regiments on the height by Pratzen, by his own letter; before that in the centre with the IV Column |
+| `ahq@6` | 11:15, 0.3 km from Hostieradek | `mikhailovsky1846.p253.order-to-retire` | "se retira vers Hostieraden et descendit dans la vallée de la Littau" | - | - | At the foot of the heights toward Hostieradek, with the two regiments, which Kutuzov's report has stand there until half past three |
 | `buxhowden@8` | 14:30, at Augezd | `schoenhals1873.p168.kienmayer-carneville` | "gieng nun rechts um das Dorf herum" | - | - | Going round Augezd |
+| `buxhowden@9` | 17:00, 1.0 km from Hostieradek | `mikhailovsky1844.p204-205.kienmayer-augezd-dusk` | "перешли черезъ Литаву, и лѣвымъ берегомъ ея тянулись къ Аустерлицу" | - | - | On the left bank of the Litava between Augezd and Austerlitz; how far along is this map's |
 | `kienmayer@1` | 07:00, 0.8 km from Telnitz | `schoenhals1873.p157-159.departure` | "rückte von Augezd gegen Tellnitz vor" | - | - | Between Augezd and Telnitz, 0.8 km from Telnitz |
 | `kienmayer@8` | 15:37, 1.3 km from Satschan mere | `stutterheim1806de.p75-77.kienmayer-ottnitz` | "auf die Anhöhen zwischen Satschan und Ottnitz" | - | - | The heights between Satschan and Ottnitz, to keep the dam open |
 | `dok@2` | 08:00, 0.7 km from Telnitz | `kutuzov1951.p255-258.relation` | "прошед деревню Аугест, около 8 часов утра" | - | - | Past Augezd and before Telnitz about eight |
@@ -99,6 +104,7 @@ this table and the page agree. Fragments are joined by "[...]".
 | `kamensky@3` | 08:53, 0.6 km from Pratzeberg | `stut1806de.p63.kamensky` | "seinen linken Flügel an die Kirche des Dorfs [...] auf der Anhöhe Front gemacht hatte" | - | - | On the height, against Soult's right |
 | `kamensky@4` | 09:30, 0.2 km from Pratzeberg | `kutuzov1951.p267.lieven-two-hours` | "на высоте при деревне Праце" | - | - | On the height by Pratzen, about two hours; that it is the Pratzeberg is this map's reading |
 | `kamensky@5` | 10:30, 0.4 km from Pratzeberg | `kutuzov1951.p267.lieven-two-hours` | "на высоте при деревне Праце" | - | - | On the height by Pratzen, about two hours |
+| `kamensky@6` | 11:15, 0.5 km from Hostieradek | `kutuzov1951.p266-267.ryazhsk-from-start` | "держал позицию свою у подошвы гор до самого вечера" | `schoenhals1873.p162-163.two-hours` | "die Brigade Kamenskoi über Augezd zurück" | At the foot of the Pratzen heights; on the side toward Hostieradek, as Mikhailovsky-Danilevsky has Kutuzov go with it |
 | `prz@0` | 04:00, 0.5 km from Pratzen village | `stutterheim1806de.p38.iii-iv-columns-1dec` | "stellte sich auf den Anhöhen rechts von diesem Dorfe" | - | - | Heights right of Pratzen, read here as north; 0.5 km from the village |
 | `prz@2` | 08:00, 0.8 km from Sokolnitz | `mikhailovsky1844.p180.castle-wimpffen-reserve` | "вытѣсненные изъ замка Французы" | - | - | At the Sokolnitz castle, from which it drove the French |
 | `prz@4` | 09:30, 0.8 km from Sokolnitz | `mikhailovsky1844.p198-199.sokolnitz-both-banks` | "Пржибышевскій овладѣлъ Сокольницкимъ замкомъ" | - | - | At the Sokolnitz castle, both sides of the brook |
@@ -132,9 +138,10 @@ this table and the page agree. Fragments are joined by "[...]".
 
 No reading in the registers puts these in the area where they are drawn, and their dossier says "No source is named for this position". By the rule
 of decision 272 (a) such a position is C, not B. The owner decided so on 24 December 2026 ("Go with your recommendations re questions"): **all 14 are graded C.** Only the grade
-changed; no point, hour or sentence moved.
+changed then; no point, hour or sentence moved.
 
-Six of them, marked below, stand where the readings speak against it. Their places are still to be corrected, in a data task of their own.
+Six of them stood where the readings speak against it. They were corrected later the same day, on the owner's word ("Yep go for it - implement any other questions or decisions too"):
+the last section of this page has each. Eight positions are left without a reading for the place where they are drawn:
 
 | Position | Why no reading gives its area |
 |---|---|
@@ -142,13 +149,7 @@ Six of them, marked below, stand where the readings speak against it. Their plac
 | `dhautpoul@5` | No reading places it at this hour |
 | `dhautpoul@7` | Schönhals has its attack at Krug and Holubitz; the point is 1.8 km south of Krug |
 | `dhautpoul@9` | Mikhailovsky-Danilevsky has Murat within sight of Rausnitz at dusk; the point is by neither Rausnitz nor the road to it |
-| `guard_inf@9` | **Plotted against the readings.** Mikhailovsky-Danilevsky has the Guard in Soult's second line near Augezd at dusk; the point is by Pratzen, 3.9 km north |
-| `c_gren@6` | **Plotted against a reading.** Ségur has them on a rise behind the brook and the plateau about noon; the point is across the brook, 1.3 km east of Puntowitz. Barrès has them climb the plateau with the Guard, at no hour, in a modern re-edition this map does not cite as a source |
-| `ahq@6` | **Plotted against the readings.** Kutuzov's own letter keeps him with Kamensky's regiments until nightfall; Mikhailovsky-Danilevsky has him go toward Hostieradek. None has him by Krzenowitz |
-| `ahq@8` | **Plotted against the readings**, the same two. None has him east of Krzenowitz |
-| `ahq@9` | **Plotted against the readings.** None has him before Austerlitz at nightfall |
-| `buxhowden@9` | **Plotted against the readings.** Mikhailovsky-Danilevsky has him past Augezd, over the Litava and along its left bank toward Austerlitz; the point is by the Satschan mere |
-| `kamensky@6` | The accounts divide, and the point is none of theirs: at the foot of the hills until evening (Kutuzov, 1806), back over Augezd (Schönhals), toward Hostieradek (Mikhailovsky-Danilevsky) |
+| `ahq@9` | Mikhailovsky-Danilevsky has him at dusk on the way to the road to Hungary with the two regiments (S9.5), and gives neither the road nor how far they had come. The point, on the left bank of the Litava short of Waschan, is this map's |
 | `milo@6` | Only a destination is given: Austerlitz (his own report), Waschan (Stutterheim). No reading names a place on the way |
 | `kollo@6` | Schönhals has the Allies re-form in the vineyards on the far slope, and names neither the place nor these troops; Stutterheim sends the column to Waschan |
 | `kollo@8` | The one reading that fits, between Austerlitz and Krzenowitz, is of dusk (`kollo@9`); at this hour Stutterheim has the column gone to Waschan and Hodiegitz |
@@ -157,3 +158,21 @@ How they were judged: 57 had been read before (`docs/final-stage4-evidence/grade
 register's quotations. The other 55 had never been judged: two independent readers judged them from the registers alone, without the map's own
 reasoning, and each answer was then checked against the quotation. Where they and this task's own reader differed, the page was read again or the stricter
 answer kept. One page gave more than its register entry had: Schönhals's p. 158 places Kellermann, Nansouty and d'Hautpoul at dawn (S9.4, new).
+
+## The six corrected, and what went with them
+
+24 December 2026, the owner's word. Each point below is this map's; what a reading gives is the area.
+
+| Position | Was | Is | Why |
+|---|---|---|---|
+| **c_gren@6** | [254,223], C, 11:15, across the brook, 1.3 km east of Puntowitz | [186,223], B, 12:00, on the rise west of the brook, 0.9 km from Puntowitz | Ségur led the grenadiers there on the Emperor's order and was back with him about noon (C3.10) |
+| **c_gren@8** | [248,345] | [258,325], B as before | Follows from it: the division has 1.2 km further to come since one o'clock. Still "on the march to Augezd" (S7.12) |
+| **guard_inf@9** | [286,249], C, by Pratzen | [281,336], B, on the slope 1.2 km north of Augezd | Mikhailovsky-Danilevsky has the Guard at dusk in Soult's second line near Augezd (C2.12), and on the march there with the Emperor (S7.12). **Disputed**: Coignet has it sleep on the Russian Guard's morning position (C3.13), Ségur has it left on the plateau (C3.12). Of the readings only Mikhailovsky-Danilevsky's names the place at dusk, in the sentence that places the corps round it; the dossier names Coignet beside it |
+| **ahq@6** | [404,220], C, by Krzenowitz | [333,305], B, at the foot of the heights, 0.3 km from Hostieradek | Mikhailovsky-Danilevsky, 1846, p. 253 (S8.11); Kutuzov's report (C2.c3) and letters (C1.28, C1.c2) |
+| **ahq@8** | [454,190], C, 1.2 km east of Krzenowitz | no position of its own: he stays at the foot of the heights until half past three | The same. The hour is his report's; his letters of June 1806 say evening, and the dossier says so |
+| **ahq@9** | [480,148], C, before Austerlitz | [452,236], C, on the left bank of the Litava, short of Waschan | At dusk on the way to the road to Hungary (S9.5). The way drawn is the road the I Column had come by on 1 December (S7.21): an inference |
+| **buxhowden@9** | [280,429], C, by the Satschan mere, over the ice | [372,314], B, on the left bank of the Litava, 1.0 km from Hostieradek | At dusk past Augezd with two battalions, along the left bank toward Austerlitz (S7.35) |
+| **kamensky@6**, **@7**, **@8**, **@9** | [305,279] "broken", [371,254], [397,221], east toward Krzenowitz, C | `@6` [327,301], B, at the foot of the heights until half past three; `@9` [446,244], C; `@7` and `@8` no longer positions | The readings that place Kutuzov place these two regiments with him. **Disputed**: Schönhals has the brigade back over Augezd (C1.20), named in the dossier |
+| **lang@9** | [284,378], C, 0.4 km west of Augezd | [283,466], C, 1.0 km south-east of Satschan, over the dam | The French held Augezd; what was left of the II Column went back with Dokhturov by the dam (S7.33). Langeron himself was with Buxhowden (S7.35), and the dossier says so |
+
+177 positions are plotted now (179 before): A 1, B 119, C 57.

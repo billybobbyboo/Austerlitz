@@ -120,6 +120,10 @@ const DP=DAMROAD.length===1?DAMROAD[0].p:[], DAM=TRACE.dam.map(OF), SURV=TRACE.a
 check('one road on an embankment, from Telnitz to Satschan', DP.length>1 && km(DP[0],G.GT.telnitz.map)<0.05 && km(DP[DP.length-1],G.GT.satschan.map)<0.05);
 check('the road over the dam as the survey of 1836-52 has it (each way within 25 m; from its sheet\'s edge to Satschan)', far(DP.slice(1,-1),SURV)<=25 && far(SURV,DP)<=25, far(DP.slice(1,-1),SURV).toFixed(0)+' and '+far(SURV,DP).toFixed(0)+' m');
 [['dok',9],['kienmayer',8]].forEach(([id,ph])=>{ const e=FORMATIONS[id].track[ph], L=(e.via||[]).concat([e.p]); check(id+'@'+ph+' marches over the dam (its whole length within 60 m of the way)', far(DAM,L)<=60, far(DAM,L).toFixed(0)+' m'); });
+/* the drawn lines keep their points in 32-bit numbers, and the self-test holds each leg to its bends within 1e-6 units: a point it cannot hold fails there (the dam's bends of 24 December 2026, in tenths, did) */
+{ const o=G.WORLD_ORIGIN, k=G.MAP_PER_WORLD, off=[]; Object.keys(FORMATIONS).forEach(id=>Object.keys(FORMATIONS[id].track||{}).forEach(ph=>{ const e=FORMATIONS[id].track[ph]; (e.via||[]).concat(e.p?[e.p]:[]).forEach(q=>{
+  const w=[(q[0]-o[0])/k,(q[1]-o[1])/k]; if(Math.hypot(w[0]-Math.fround(w[0]),w[1]-Math.fround(w[1]))>=1e-6) off.push(id+'@'+ph+' '+q); }); }));
+  check('every plotted point and bend is one a drawn line can hold (32 bits)', !off.length, off.slice(0,3).join('; ')||'all'); }
 
 console.log('-- terrain anchors (m) --');
 const mAt=k=>G.elevM(M.hAt(G.GT[k].map[0],G.GT[k].map[1]));

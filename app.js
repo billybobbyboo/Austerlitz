@@ -8927,17 +8927,21 @@ var POS_AREA={
   "guard_inf@0":{src:"thiebault3_1894", at:"t. III, p. 449", rd:"thieb.p449.monticule-reread", vs:{src:"stutterheim1806de", at:"p. 42", rd:"stutterheim1806de.p42.reserve-turas"}},
   "guard_inf@6":{src:"sokolov2006", at:"t. II, pp. 51-52", rd:"sokolov2006.p51-52.guard-izmailovsky-krzenowitz"},
   "guard_inf@7":{src:"thiebault3_1894", at:"t. III, p. 508", rd:"thieb.p508.augezd-two"},
+  "guard_inf@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk", vs:{src:"coignet1909", at:"pp. 121-123", rd:"coignet1909.p121-123.guard-followed"}},
   "guard_cav@0":{src:"thiebault3_1894", at:"t. III, p. 449", rd:"thieb.p449.monticule-reread", vs:{src:"savary1828", at:"t. II, pp. 200-201", rd:"savary1828.p200-201.placement"}},
   "guard_cav@6":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
   "guard_cav@7":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
   "c_gren@0":{src:"thiebault3_1894", at:"t. III, p. 449", rd:"thieb.p449.monticule-reread", vs:{src:"stutterheim1806de", at:"p. 42", rd:"stutterheim1806de.p42.reserve-turas"}},
+  "c_gren@6":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte"},
   "c_gren@7":{src:"thiebault3_1894", at:"t. III, pp. 463-464", rd:"thiebault3_1894.p463-464.second-reading"},
   "c_gren@8":{src:"mikhailovsky1844", at:"p. 199", rd:"mikhailovsky1844.p199.guard-augezd"},
   "c_gren@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
   "ahq@0":{src:"stutterheim1806de", at:"pp. 39-41", rd:"stutterheim1806de.p39-41.krzenowitz-defiles"},
   "ahq@3":{src:"kutuzov1951", at:"pp. 255-258", rd:"kutuzov1951.p255-258.relation"},
   "ahq@4":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
+  "ahq@6":{src:"mikhailovsky1846", at:"p. 253", rd:"mikhailovsky1846.p253.order-to-retire"},
   "buxhowden@8":{src:"schoenhals1873", at:"p. 168", rd:"schoenhals1873.p168.kienmayer-carneville"},
+  "buxhowden@9":{src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk"},
   "kienmayer@1":{src:"schoenhals1873", at:"pp. 157-159", rd:"schoenhals1873.p157-159.departure"},
   "kienmayer@8":{src:"stutterheim1806de", at:"pp. 75-77", rd:"stutterheim1806de.p75-77.kienmayer-ottnitz"},
   "dok@2":{src:"kutuzov1951", at:"pp. 255-258", rd:"kutuzov1951.p255-258.relation"},
@@ -8947,6 +8951,7 @@ var POS_AREA={
   "kamensky@3":{src:"stutterheim1806de", at:"p. 63", rd:"stut1806de.p63.kamensky"},
   "kamensky@4":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
   "kamensky@5":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
+  "kamensky@6":{src:"kutuzov1951", at:"pp. 266-267", rd:"kutuzov1951.p266-267.ryazhsk-from-start", vs:{src:"schoenhals1873", at:"pp. 162-163", rd:"schoenhals1873.p162-163.two-hours"}},
   "prz@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
   "prz@2":{src:"mikhailovsky1844", at:"p. 180", rd:"mikhailovsky1844.p180.castle-wimpffen-reserve"},
   "prz@4":{src:"mikhailovsky1844", at:"pp. 198-199", rd:"mikhailovsky1844.p198-199.sokolnitz-both-banks"},
@@ -15924,7 +15929,7 @@ var AUSTERLITZ_DEBUG=(function(){
            proposed bound (tools/final-stage6/gait-cases.js; docs/final-stage6-evidence/wp10/gait-cases.json); H_TOL and every bound unchanged */
         var H_CASES={"4|men|edges|fresh|rich":43, "4|men|edges|fresh|simple":22, "4|men|drawn|fresh|rich":50, "4|men|drawn|fresh|simple":26,
           "4|men|edges|motion|rich":20, "4|men|drawn|motion|rich":21,
-          "4|horses|edges|fresh|rich":36, "4|horses|edges|fresh|simple":36, "4|horses|drawn|fresh|rich":34, "4|horses|drawn|fresh|simple":33, "4|horses|drawn|motion|rich":1,
+          "4|horses|edges|fresh|rich":36, "4|horses|edges|fresh|simple":36, "4|horses|drawn|fresh|rich":34, "4|horses|drawn|fresh|simple":33, "4|horses|drawn|motion|rich":4,   /* 1 to 4 on the owner's word of 24 December 2026: below */
           "4|horses|edges|motion|rich":3,
           "10.33|men|edges|fresh|rich":37, "10.33|men|edges|fresh|simple":21, "10.33|men|drawn|fresh|rich":47, "10.33|men|drawn|fresh|simple":34, "10.33|men|drawn|motion|rich":19,
           "10.33|men|edges|motion|rich":12,
@@ -15934,6 +15939,10 @@ var AUSTERLITZ_DEBUG=(function(){
              sample is not the same from run to run (4,188 to 4,304 poses judged), and the refit lowered Drouet's ground there by 15 m and
              steepened it (3.6 to 4.8 degrees within 2 units, tools/final-stage4-wp04b/gait-ground.js); H_TOL and every bound unchanged */
           "4|men|drawn|motion|simple":1, "10.33|men|drawn|motion|simple":1,
+          /* the data task on the four positions (24 December 2026; the owner's word of that day, "Yep go for it", as decision 316): horses, the drawn soles, in
+             motion, rich, at 4x, 1 to 4, the build's own count: with Vandamme's camp corrected his division has marched another distance by 13:59, and one
+             mounted officer's phase there puts a hoof 0.0326 from the ground against 0.03, counted playing and paused, beside the headquarters' two; H_TOL and
+             every bound unchanged */
           /* the final audits' Stage 6, WP-10 (CL-VIS-03 with CL-VIS-01; the owner's word of 11 November 2026, "Re-baseline", as decision 314 (a)): with the
              meres' build merged, the facings turn halted blocks to their enemy (Napoleon's headquarters among them), their horses across other creases of the
              ground; four fresh groups at 10.33x re-baselined at the merged build's counts, every case within its group's proposed bound, H_TOL and every

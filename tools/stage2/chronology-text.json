@@ -3,10 +3,12 @@
  "texts": {
   "anchor ahq@0 act @08:30-09:00": "0d1f47e6a82d",
   "anchor ahq@3 act @08:45": "a2447ebbd245",
+  "anchor ahq@6 act @15:30": "769a485d7d7c",
+  "anchor c_gren@6 act @12:00": "9ef01d095b54",
   "anchor friant@7 act @12:30": "a63992247da9",
   "anchor guard_cav@6 act @11:15": "eab2b6543c56",
   "anchor guard_cav@6 act @13:00": "eab2b6543c56",
-  "anchor kamensky@7 act @11:15+": "847fb8c4387c",
+  "anchor kamensky@6 act @15:30": "4ac4991053ff",
   "anchor lang@7 act @12:30": "5f06e729c80a",
   "chapter commitment text @07:00": "54690c68d898",
   "chapter commitment text @09:00": "54690c68d898",

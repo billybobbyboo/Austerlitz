@@ -169,8 +169,7 @@ const MELEE=[
  {a:"dhautpoul",b:"lich",from:"11:00",to:"11:20",refs:['PHASES[#5].lede'],why:"Murat answers Liechtenstein's and Uvarov's charge with Nansouty's and d'Hautpoul's cuirassiers"},
  {a:"suchet",b:"bag",from:"11:15",to:"11:45",refs:['PHASES[#5].lede','FORMATIONS.bag.track["6"].act'],why:"Bagration falls back fighting; his line broken by Caffarelli's, Suchet's and d'Hautpoul's attacks"},
  {a:"rivaud",b:"rg_cav",from:"12:20",to:"12:45",refs:['FORMATIONS.rivaud.track["6"].act','PHASES[#6].lede'],why:"near Blasowitz the Russian Guard runs into Rivaud's skirmishers"},
- {a:"rivaud",b:"rg_inf",from:"12:30",to:"12:45",refs:['FORMATIONS.rivaud.track["6"].act','PHASES[#6].lede'],why:"near Blasowitz the Russian Guard runs into Rivaud's skirmishers"},
- {a:"vandamme",b:"lang",from:"16:40",to:"18:00",refs:['FORMATIONS.vandamme.track["8"].act','FORMATIONS.vandamme.track["9"].act','PHASES[#8].lede'],why:"the Allied left's way out over the Augezd defile, which Vandamme holds and commands"}];
+ {a:"rivaud",b:"rg_inf",from:"12:30",to:"12:45",refs:['FORMATIONS.rivaud.track["6"].act','PHASES[#6].lede'],why:"near Blasowitz the Russian Guard runs into Rivaud's skirmishers"}];   /* a tenth, Vandamme and Langeron at dusk, went on 24 December 2026 with lang@9's place beside French-held Augezd */
 const LITAVA_OK=[];
 { const OFF={attacking:1,charging:1,counterattack:1,advancing:1,pursuing:1}, BACK={repulsed:1,withdrawing:1,retreating:1,broken:1};
   const ids=Object.keys(units), stOf=(id,ph)=>stateAt(id,ph).st;

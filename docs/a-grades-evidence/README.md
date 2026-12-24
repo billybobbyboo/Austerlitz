@@ -70,33 +70,42 @@ With them went what told the same story elsewhere: Girzikowitz's note, the III C
 ## For the owner
 
 1. **The dam between the meres**: drawn since, on the owner's word of 24 December 2026 ("Go with your recommendations re questions"); its evidence is in `docs/dam-evidence/`.
-2. **The 14 B positions without a reading**: lowered to C on the owner's word of 24 December 2026 ("Go with your recommendations re questions"), so the map's 179 are A 1, B 114, C 64. Six of them stand where the readings speak against
-   it (`c_gren@6`, `guard_inf@9`, `ahq@6`, `ahq@8`, `ahq@9`, `buxhowden@9`): still to be corrected, in a data task of their own.
+2. **The 14 B positions without a reading**: lowered to C on the owner's word of 24 December 2026 ("Go with your recommendations re questions"), so the map's 179 were A 1, B 114, C 64.
+3. **The six of them that stood against the readings** (`c_gren@6`, `guard_inf@9`, `ahq@6`, `ahq@8`, `ahq@9`, `buxhowden@9`): corrected on the owner's word of 24 December 2026 ("Yep go for it - implement any other
+   questions or decisions too, so then 121 can be finalised."), with Kamensky's brigade, which the same readings place with Kutuzov, and Langeron's last place. Was, is and why: the last section of [`areas.md`](areas.md). Now
+   177 positions: **A 1, B 119, C 57**.
 
-## Noticed on the way, nothing changed
+Nothing here is left for the owner to decide.
 
-(Three of the notes first written here were settled since: on `kienmayer@8` and on `prz@0`'s camp by the correction above, on `vandamme@8` with the dam.)
+## Noticed on the way
 
-In the texts of these positions:
+The second readers noted these while judging the positions. Three were settled with the corrections above (`kienmayer@8`, `prz@0`'s camp, `vandamme@8`).
 
-- `sthilaire@0`: "Puntowitz hid it". In the readings the fog did.
-- `legrand@1`: fighting in Telnitz, "house by house", while plotted 0.5 km from Sokolnitz. No reading has the house to house fighting, and Davout has one regiment there at about eight.
-- `friant@3`: does not say that Friant's own report puts Heudelet at Sokolnitz.
-- `caffarelli@0`: "on the right of V Corps, linking toward Bernadotte" is the order for seven o'clock; Stutterheim places it otherwise.
-- `caffarelli@5`: "against Bagration's left" is the later fight.
-- `nansouty@5`: "Uvarov" rests on Sokolov alone, and "audible across the field" on nothing found.
-- `kienmayer@1`: "the village changes hands several times" at 07:00 is earlier than Stutterheim allows.
-- `kamensky@4`: "pushes the 10e légère back off the summit" has no reading in the register.
-- `lich@5`: who charges whom differs from Stutterheim and Schönhals.
-- `ahq@3`: cites the Russian Biographical Dictionary, which the roadmap lists as not read, and has the II Column recalled at 08:45; Kutuzov's order follows the break of the IV Column.
-- `milo@3`: "caught filing off the plateau". Stutterheim has the column arriving there.
-- `walther@0` (C) has a reading for its area at dawn, Schönhals p. 158 (S9.4), found while judging its neighbours.
+**Nine sentences corrected** on 24 December 2026, under the same word of the owner's: the register's own quotations settle them. Words only; no position, hour or grade moved with them.
 
-In the plot:
+| Where | Was | Is | Reading |
+|---|---|---|---|
+| `sthilaire@0` | "Standing in fog behind Puntowitz, which hid it from the plateau" | in the valley behind Puntowitz, wrapped in the fog, out of which it bursts to attack | Ségur p. 466 (C1.37); Schönhals p. 158 (S7.8) |
+| `legrand@1` | "Contests Telnitz house by house against Kienmayer" | holds both villages with strong detachments; at Telnitz the 3e de Ligne meets the attack | Stutterheim pp. 41-42 (S7.4); Davout no. 123 |
+| `caffarelli@0` | "Formed on the right of V Corps, linking toward Bernadotte" | forward, right of the road, level with the Santon, by the order of 1 December | order no. 9534 (C4.5) |
+| `caffarelli@5` | "Advances against Bagration's left as the northern battle opens" | sent toward Blasowitz to cut Bagration off from the centre | Mikhailovsky-Danilevsky p. 190 (S7.10) |
+| `nansouty@5` | "... the collision was said to be audible across the field" | the clause taken out | none has it. The sentence left is still "not yet checked" |
+| `kienmayer@1` | "Attacks Telnitz; the village changes hands several times" | attacks the height in front of Telnitz, to open the defile for the I Column | Stutterheim pp. 49-52 (C1.4, S7.26) |
+| `kamensky@4` | "Pushes the 10e Légère back off the summit before Thiébault stabilises the French line" | attacks up to the crest; in Thiébault the 10e Légère, alone, faces the whole brigade | Thiébault pp. 469-472 (C2.31) |
+| `lich@5` | "Charges with Uvarov's Russians against Kellermann; met by Nansouty's cuirassiers" | its Uhlans charge Kellermann's light horse through the infantry and are met by the cavalry behind | Stutterheim pp. 57-58 (S7.5) |
+| `milo@3` | "Caught filing off the plateau as Soult appears on the crest" | arrives where the III Column had camped as the French are seen before Pratzen | Stutterheim pp. 60-61 (C2.17) |
+
+**Left as they are**, each because nothing read here settles it:
+
+- `friant@3`: a second reader says Friant's own report puts Heudelet at Sokolnitz. That report is in no register, so nothing can be written from it.
+- `ahq@3`: cites the Russian Biographical Dictionary, which was not read, and has part of the II Column recalled at 08:45. The dossier marks the sentence "not yet checked".
+- `walther@0` stays C. Schönhals p. 158 (S9.4) puts Walther on both sides of the road toward Girzikowitz, but the point is 1.8 km from that village, by the Zuran.
+
+In the plot, also left:
 
 - `milo@2` and `kollo@2` stand 0.9 km ahead of their camp at the hour they were ordered to leave it.
 - `dok@0` to `dok@1` passes 1 km from Augezd. Every account sends the column through or by it.
 - No reading names Stare Vinohrady. `gqg@6`, `guard_cav@6`, `vandamme@3` and `@6` rest on the map's identification.
 
-These come from the second readers' reports. I have not checked each against its page.
+The three on the plot come from the second readers' reports. I have not checked each against its page.
 

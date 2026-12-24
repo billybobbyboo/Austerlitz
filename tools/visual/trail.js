@@ -30,7 +30,7 @@ function sheetMeasure(){
    On a page of its own at 1280 x 720, the size the audit walked: every formation's full dossier measured; the way back by real clicks and keys, with the
    camera moved off the phase's view first; the sources sheet and a link pressed with its site out of reach; every plotted position's basis counted, and
    under each headquarters' reading none of a formation it does not know. Each number below is the brief's (docs/audit-2026-12/ROADMAP.md PR 3) */
-const SIZE=[1280,720], MIN_COL=200, MIN_HIT=24, PLOTTED=179, LEAVES=32,   /* 179 since 24 December 2026: no place is plotted for Kienmayer after dark (180 until then) */
+const SIZE=[1280,720], MIN_COL=200, MIN_HIT=24, PLOTTED=177, LEAVES=32,   /* 177 since 24 December 2026: no place of its own for Kutuzov at 14:30, nor for Kamensky from 12:45 to dusk; 179 until then, and 180 before Kienmayer had none after dark */
   NONE="No source is named for this position; it is this map's plot.", READ=/^The reading for this place: \S.*\S\.$/,
   AREA=/^A reading gives this area, not the exact place: \S.*?\S\.( Another puts it elsewhere: \S.*\S\.)?$/;   /* since 24 December 2026 (the owner's word): one link for the area's reading, one more for the reading elsewhere */
 function readAll(src){                                                                     /* in the page */

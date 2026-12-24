@@ -128,11 +128,13 @@ The tables above keep the grades of the day they were written.
 
 The owner asked for the readings of the areas, in words of their own. So there are now three sentences, and with some a fourth:
 
-- "The reading for this place: ..." (`POS_BASIS`): **18** of 179, one more than before (`prz@1`, Pratzen, which its commander's report has the column pass through).
-- "A reading gives this area, not the exact place: ..." (`POS_AREA`): **98**, all graded B. At 25 of them "Another puts it elsewhere: ..." follows.
-- "No source is named for this position; it is this map's plot.": **63**, all graded C: 14 of them were B until the owner had them lowered the same day.
+- "The reading for this place: ..." (`POS_BASIS`): **18** of 177, one more than before (`prz@1`, Pratzen, which its commander's report has the column pass through).
+- "A reading gives this area, not the exact place: ..." (`POS_AREA`): **103**, all graded B. At 27 of them "Another puts it elsewhere: ..." follows.
+- "No source is named for this position; it is this map's plot.": **56**, all graded C.
 
-The rule for an area, each position's reading and words, and the 14 positions that were B without one are in [`docs/a-grades-evidence/areas.md`](../a-grades-evidence/areas.md). The lists under "Still open" above keep the state of the day they
-were written. There are 179 positions, not 180, because Kienmayer's at nightfall was taken out.
+Earlier the same day the counts were 98, 25 and 63 of 179. Then the six positions that stood against the readings were corrected, and with them those of Kamensky's brigade and Langeron's last.
 
-At 34 positions the sentence on what the formation was doing cites a source while the position says none is named. Mostly the source is for the deed and not the place. Where it gives a place too, as for the Guard infantry's camp, the plot is not at it.
+The rule for an area, each position's reading and words, the positions that were B without one and what was corrected are in [`docs/a-grades-evidence/areas.md`](../a-grades-evidence/areas.md). The lists under "Still open" above keep the state of the day they
+were written. There are 177 positions, not 180: Kienmayer's at nightfall was taken out, Kutuzov's at 14:30 and Kamensky's at 12:45 and 14:30 with it, and one was added for Kamensky at dusk.
+
+When this was first counted, at 34 positions the sentence on what the formation was doing cites a source while the position says none is named. Mostly the source is for the deed and not the place. Where it gives a place too, as for the Guard infantry's camp, the plot is not at it.
