@@ -1,8 +1,41 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · The paper map, framed on the battle (the December 2026 roadmap's PR 4)
+
+**Status: on `claude/gallant-gauss-p56je0`, draft PR #122 into `main`, for review, not merged; `main` with #121 (merged by the owner, `0c7c3e6`) is merged into it, no file changed by that.** The owner's decision D4 (22 December 2026) reopened decisions 25 and 238. Fixes MA-16 and MA-32. Presentation only:
+every guarded declaration is identical (`check:data`). The evidence is in `docs/pr4-paper-frame/README.md`.
+
+- **1. The frame.** The paper map is framed on the battle, not on the whole modelled ground: every formation's position at every minute of the day it is on the field, and the twelve villages of `PLATE_TWELVE`, read from the data and typed nowhere (`plateBattle`), one area for every hour.
+  The battle is drawn **1.77 times larger at 1600 x 900, 1.74 at 1366 x 768 and 1.71 at 1280 x 720**. 22 px are kept free on each side, not the 40 of the owner's quick measure: #121's later commits made the day's ground taller, and with 40 px it would be 1.67, 1.62 and 1.58 with fewer names.
+  North stays up, one scale both ways. A panel that opens moves nothing; the wheel still reaches the whole sheet; the Overview's button returns to the new frame. New: when a panel closes and frees a strip beside the frame, the frame takes it, also where the scale stays the same.
+- **2. The cut.** While the plate stands nothing is drawn outside the neatline: no ground, road, stream, wood, arrow, symbol or name (`plateClip`). The cartouche, its words and look unchanged, stands inside the frame's top left corner, where no formation and no named place stands all day (`plateSlot`).
+- **3. The two names.** "Pratzen Heights" and "Goldbach stream", the map's own names, are lettered after the counters and before the twelve villages: at every full hour at the three sizes. The heights' name stands inside the plateau's outline; where the counters leave no room for that, on two lines or with an edge on it.
+  A name that a label's leader line runs through moves to a clear place if there is one (`plateClear`).
+- **4. No village twice.** Sokolnitz stood twice at 13:00 because the seventh phase's objective carries the same name, and only a place's own label was withheld where the base name stood. Now any label that is only a village's name is. A label that says more is kept, and the base name stands down for it.
+- **5. The phone** uses the frame too, 1.19 times larger, with 40 px kept free: `phone-390-paper` stays inside all its limits (15 labels dropped, limit 17; 16 before). The plate there stays the surround alone. No name stands under a leader line there; with that, fewer villages are named than before at three of the four hours: 08:45 3 → 2, 09:30 0 → 1, 13:00 2 → 1, 16:00 3 → 1.
+- **Measured** by real clicks, villages of twelve at 08:45, 09:30, 13:00 and 16:00: 1600 x 900 5, 8, 6, 5 → 9, 9, 8, 10 (6.00 → 9.00); 1366 x 768 3, 5, 3, 2 → 6, 10, 8, 10 (3.25 → 8.50); 1280 x 720 3, 7, 3, 0 → 5, 9, 7, 9 (3.25 → 7.50).
+  At none of these is a village fewer. Hour by hour through the day two moments have fewer than before: 14:00 at 1366 x 768 (6, was 8) and 12:00 at 1280 x 720 (5, was 6).
+- **A check that changes its meaning.** `FRAMED` (`tools/visual/thresholds.js`), the live block `ux5` and the self-test's plate check asked for the whole modelled ground inside the free area. They now ask for every formation at every quarter hour of the day and the twelve villages, 1,780 places, inside the neatline and clear of every panel.
+  Every other limit is as it was, but for the motion block's (below).
+- **New checks**: the live block `paperframe` (`tools/visual/paperframe.js`), four of the self-test's (its manifest 363 to 367), rules in `css-test.js` and `runtime-test.js`. Negative controls: `tools/post-audit/frame-mutate.js`, 44 broken copies, each failing the check it should, and the page as it is passing: 7 rules of `css-test.js`, 7 of `runtime-test.js`, 13 of the self-test and 17 of the live block.
+- **The motion block's paper runs, recorded anew on the owner's word** of 24 December 2026 ("I agree", asked with every number named; `f6678b5`, `thresholds.js` alone). The map starts closer, so they show something else: the zoom now crosses from corps to divisions and back, and the pan carries the formations at the edge off the map.
+  `MOTION.VIS`, each [drawn at least, in view exactly, longest hidden in ms at most]: `paper-pan` [1274, 1274, 0] to [1108, 1241, 667]; `paper-zoom` and `paper-zoom+point` [852, 1232, 667] to [815, 1436, 667]; `paper-zoom+sel` [821, 1232, 667] to [809, 1436, 667]; `paper-glide` [551, 822, 667] to [645, 820, 667], a floor raised.
+  Ceilings: `JUMPS` 251 to 256, `LOD` 130 to 183. No other baseline, limit or ceiling moved. **What it costs**: a zoom draws 57% of the formations in view, was 69%, and a pan 89%, was all of them; Play draws 96%, was 90%.
+  On GitHub, over the block's 16 counted runs: jumps 238 to **256** (the ceiling 251, now 256), counters changing level 108 to **183** (130, now 183), pops 947 to 954 (1,049), flickers 7 to 9 (12).
+  Here, on Chromium 159, over the block's four paper runs of its 16, jumps 24 → 38, pops 166 → 173, counters changing level 29 → 104, flickers 6 → 5; some formations are drawn for fewer frames in every run (the README's section 4 names them).
+- **One commit each**, and each revertible alone: `60486b7`, `fad51df`, `c8f37f2`, `518893f`, `22611d9`; the frame carries the names and the phone, so taking it out takes parts 3 and 5 with it (`docs/pr4-paper-frame/README.md` section 7).
+- **Found and mended on the way**: the cut at the neatline asked for an extra frame of its own, which moved the label pass by the machine's speed, so the zoom run gave 802 or 815 on GitHub; it now asks for none. The live block `ux5` read the page after a resize before the app had handled it; it now waits for that.
+- **A check of the self-test mended (it was in `main` since Stage 8's 8B).** GitHub's self-test failed in two of three runs on `cb4b1d7`, on one line: "guard_inf at 17:30: B outlined round 12.80 x -0.67, the rule's 20.20 x 1.60". **The outline was right; the check read it wrongly.** An outline keeps its buffer and only grows it, and the check read the outline's last row at the end of the buffer. With room to spare there it read another point, or none at all, and "none at all" passed.
+  On a fresh page, over the check's 1,240 outlines twice, it read 8 wrongly and did not measure 2,155; all 2,480 are drawn as the rule says. Which outlines it misread hung on what the page had drawn before. It now reads the cells in use, and an outline it cannot read fails, so it is stricter than it was. Nothing a visitor sees changed.
+  `tools/post-audit/outline-frame.js` runs the check alone: it passes as it is and with room to spare in every buffer, and fails on an outline a tenth too wide or a unit off its place; the old check fails on the first two.
+- **What stays uncertain**: the 22 px are tuned to today's data; at 20, 24 and 26 px the heights' name was missing at 08:45 at 1280 x 720. Nothing was looked at on a real screen or phone.
+- **Build**: `austerlitz-command-map.html` 3,303,241 bytes, md5 `386ffcb8b33233951f0ea9edf7123b6e` (was 3,270,618, `eb86ae64...`); `check:baseline`'s recorded hash moved to it. `check:data`'s reference does not move.
+- **Verified here** (Chromium 159; GitHub's is 141): `npm test` (9 suites and the height guard, 6 min 34 s), `check:data` (143 declarations identical), `check:chronology` and `check:baseline` pass; the live block `ux5` passes; the paper map measured again on both pages after #121's last commit (`1ae7834b...`, which differs from this build in one check of the self-test alone): the same scale, villages, names and motion figures. On the page before that commit: the live block `paperframe` and `check:visual`'s six paper cases pass here; on GitHub (`5fc79a4`, three runs)
+  `check:contrast` passes and `check:selftest` passes whole, 367 named checks and the motion block with its new numbers (65 to 80 min of the job's 90). The runs on the last commit, with the full `check:visual`, are reported in the pull request.
+
 ## 2026-12 · One point off the heights, on what GitHub's full visual check found (a data task of one point)
 
-**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The full visual check on GitHub of `a53d489` failed in one place that the self-test does not read: in Watch at 14:40 (`ph8-overview-watch`) the caption said "centre separation detected", where the check expected
+**Status: merged into `main` by the owner (#121, `0c7c3e6`).** The full visual check on GitHub of `a53d489` failed in one place that the self-test does not read: in Watch at 14:40 (`ph8-overview-watch`) the caption said "centre separation detected", where the check expected
 no derived reading. Two things lay behind it: a slip in the six corrected positions, put right here, and an expectation the corrected positions have overtaken.
 
 - **1. `kamensky@6` stood on the outline of the heights.** Every reading that places the brigade after the fight has it leave the hill: Kutuzov's report has the two regiments "left the hill, deployed at its foot" until half past three (register C2.c3), his letter "at the foot of the hills" (C1.c2), Mikhailovsky-Danilevsky has
@@ -29,7 +62,7 @@ no derived reading. Two things lay behind it: a slip in the six corrected positi
 
 ## 2026-12 · What GitHub's self-test found after the six positions (presentation and checks; no data changed)
 
-**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The self-test on GitHub of the commit below (`a53d489`) failed on three points besides the two counts put to the owner there. Each comes from a corrected position. Those three moved no limit; the two counts then moved on the owner's word (below).
+**Status: merged into `main` by the owner (#121, `0c7c3e6`).** The self-test on GitHub of the commit below (`a53d489`) failed on three points besides the two counts put to the owner there. Each comes from a corrected position. Those three moved no limit; the two counts then moved on the owner's word (below).
 
 - **1. Kollowrat's counter, hidden for 32.5 battle minutes while the day plays** (Landscape with counters; the bar is 30, `MOTION.LONG`). About 12:30 three live events' labels stand over the plateau and leave room for one counter below them.
   Kollowrat's and Miloradovich's share it by turns, 15 minutes each (`MLAGE`, decision 299 (D)), and since the six corrections Kollowrat's turn comes second. **The rule has one new term**: a formation whose turn it is keeps the place for 7.5 battle minutes, not 15, while
@@ -50,7 +83,7 @@ no derived reading. Two things lay behind it: a slip in the six corrected positi
 
 ## 2026-12 · The positions that stood against their readings, corrected (a data task)
 
-**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 ("Yep go for it - implement any other questions or decisions too, so then 121 can be finalised."). It is the last of what #121 left open. The evidence is in
+**Status: merged into `main` by the owner (#121, `0c7c3e6`).** The owner's word of 24 December 2026 ("Yep go for it - implement any other questions or decisions too, so then 121 can be finalised."). It is the last of what #121 left open. The evidence is in
 `docs/a-grades-evidence/` (`areas.md`, its last section; `README.md`).
 
 - **1. Six positions, and what goes with them.** Each point is this map's; a reading gives the area.
@@ -94,7 +127,7 @@ no derived reading. Two things lay behind it: a slip in the six corrected positi
 
 ## 2026-12 · The dam between the Satschan and Menitz meres (a data task)
 
-**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 ("Go with your recommendations re questions"). The evidence is in `docs/dam-evidence/`.
+**Status: merged into `main` by the owner (#121, `0c7c3e6`).** The owner's word of 24 December 2026 ("Go with your recommendations re questions"). The evidence is in `docs/dam-evidence/`.
 
 - **The road over the dam is drawn**, from Telnitz to Satschan, on both maps. Stutterheim, Schönhals and Mikhailovsky-Danilevsky all send the I Column's retreat over a narrow dam between the two meres, two men wide in
   Stutterheim's account. None says where it ran. It is drawn on the line of the Second Military Survey (1836-52), 1.14 km long, traced point by point to WGS84 and within 17 m of a road or track of today.
@@ -113,7 +146,7 @@ no derived reading. Two things lay behind it: a slip in the six corrected positi
 
 ## 2026-12 · Fourteen positions that no reading places, lowered to C (a data task)
 
-**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 on the last of the B positions ("Go with your recommendations re questions").
+**Status: merged into `main` by the owner (#121, `0c7c3e6`).** The owner's word of 24 December 2026 on the last of the B positions ("Go with your recommendations re questions").
 
 - **Changed: `FORMATIONS`, 14 grades B to C, nothing else in it.** By decision 272 (a) a position is B only where a reading places the formation relative to a named place. For these none does: `friant@3`, `dhautpoul@5`,
   `dhautpoul@7`, `dhautpoul@9`, `guard_inf@9`, `c_gren@6`, `ahq@6`, `ahq@8`, `ahq@9`, `buxhowden@9`, `kamensky@6`, `milo@6`, `kollo@6`, `kollo@8`. Why, position by position: the end of
@@ -128,7 +161,7 @@ no derived reading. Two things lay behind it: a slip in the six corrected positi
 
 ## 2026-12 · Four positions corrected, and the readings for the areas (a data task)
 
-**Status: on `claude/gallant-cori-z81adr` with the A grades below, one draft PR into `main` (#121), for review, not merged.** The two questions the A grades left, decided by the owner on 24 December 2026
+**Status: merged into `main` by the owner (#121, `0c7c3e6`), with the A grades below.** The two questions the A grades left, decided by the owner on 24 December 2026
 ("Let's go with your recommendations for both questions"). The evidence is in `docs/a-grades-evidence/` (`README.md`, `areas.md`).
 
 - **1. Four positions plotted against the readings, and what follows from them.**
@@ -166,7 +199,7 @@ no derived reading. Two things lay behind it: a slip in the six corrected positi
 
 ## 2026-12 · The A grades that named no reading (a data task)
 
-**Status: on `claude/gallant-cori-z81adr`, a draft PR into `main`, for review, not merged.** The task PR 3 handed on: 37 positions were graded A, "Position documented in the sources.", and 36 of them named no
+**Status: merged into `main` by the owner (#121, `0c7c3e6`).** The task PR 3 handed on: 37 positions were graded A, "Position documented in the sources.", and 36 of them named no
 reading. Each was taken on its own under owner decision 272 (a): an A only where a reading of its own documents the position then; B where a reading places the formation relative to a named place; C where none
 does. The evidence, anchor by anchor, is in `docs/a-grades-evidence/`.
 

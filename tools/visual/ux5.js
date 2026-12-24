@@ -4,7 +4,9 @@
    (density 3, an iPhone's user agent) is not a physical device.
    - entered: on a fresh page at 1600 x 900, 1366 x 768 and 1280 x 720 (check:selftest: 1366 x 768, then the window to 1280 x 720), the card closed by
      its stay button, the clock to 09:30 by the rail's PageDown (the paper cases' clock), the Layers button and the Paper map button pressed, Esc: the plate as drawn (plateRead below): north's bearing, one scale and
-     the scale bar (the harness's paperMap()), the field's box inside the free rectangle it is framed in, the neatline's box round that rectangle,
+     the scale bar (the harness's paperMap()), every formation at every quarter hour of the day and the twelve villages inside the neatline
+     (tools/visual/paperframe.js frameRead; until the December 2026 roadmap's PR 4 the whole field's box inside the free rectangle), the neatline's box
+     round the free rectangle for that ground,
      every counter's drawn box against the neatline's inner side (or, on a build without one, the free rectangle), the step's twelve villages drawn
      (a map-layer place on, or a base lettering's name shown, each by the share of its box nothing else covers), the cartouche's box and words, the
      unobstructed share (the harness's measure);
@@ -12,7 +14,7 @@
    - phone: a phone's page at 390 x 844 by taps (the card closed, the clock to 09:30 by the rail's keys, the Menu, Layers, Paper map, the panel
      closed): the plate as drawn there. */
 "use strict";
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const PF=require("./paperframe.js"), sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* the twelve villages (tools/ux-step5/villages.js): the eleven the narrative (PHASES, EVENTS, TOUR, ANALYSIS) names as villages, then Girzikowitz, the
    next by the same rule over the formations' text; each by its FEATURES id where the map layer has a place for it, and its name as the page spells it */
 const TWELVE=[["sokolnitz","Sokolnitz"],["telnitz","Telnitz"],["augezd","Augezd"],["blasowitz","Blasowitz"],["kobelnitz","Kobelnitz"],["puntowitz","Puntowitz"],
@@ -26,7 +28,7 @@ function plateRead(twelve){
   if(mode!=="staff"||typeof MAPCAM==="undefined") return Object.assign(out,{paper:false});
   const N=MAPCAM.north, E=MAPCAM.east, F=MAPCAM.field; let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;
   F.forEach(q=>{ const a=q[0]*E.x+q[1]*E.z, b=q[0]*N.x+q[1]*N.z; a0=Math.min(a0,a); a1=Math.max(a1,a); b0=Math.min(b0,b); b1=Math.max(b1,b); });
-  const fr=MAPCAM.freeRect([a1-a0,b1-b0]), C=F.map(q=>MAPCAM.toScreen(q[0],q[1]));
+  const fr=typeof MAPCAM.frame==="function"&&MAPCAM.frame()?MAPCAM.frame().rect:MAPCAM.freeRect([a1-a0,b1-b0]), C=F.map(q=>MAPCAM.toScreen(q[0],q[1]));
   const fb=[Math.min(...C.map(c=>c[0])),Math.min(...C.map(c=>c[1])),Math.max(...C.map(c=>c[0])),Math.max(...C.map(c=>c[1]))];
   out.edges=C.map((c,i)=>{ const d=C[(i+1)%4], a=Math.atan2(d[1]-c[1],d[0]-c[0])*180/Math.PI, m=((a%90)+90)%90; return +(m>45?m-90:m).toFixed(3); });
   out.freeRect=fr.slice(); out.fieldBox=fb.map(Math.round); out.fieldInFree=!(fb[0]<fr[0]-1||fb[1]<fr[1]-1||fb[2]>fr[2]+1||fb[3]>fr[3]+1);
@@ -98,19 +100,19 @@ async function runBlock(open,settle,opts){
   const desk=SO?[[1366,768]]:[[1600,900],[1366,768],[1280,720]];
   for(const vp of desk){ const pg=await open(vp,null);
     try{ await settle(pg); await closeCard(pg,false); await toClock(pg,570); await enterPaper(pg,false);
-      const r=await pg.evaluate(plateRead,TWELVE); r.vpName=vp.join("x"); r.how="entered"; out.entered.push(r); log("  ux5 entered "+r.vpName+": "+line(r));
+      const r=await pg.evaluate(plateRead,TWELVE); r.vpName=vp.join("x"); r.how="entered"; r.frame=await pg.evaluate(PF.frameRead); out.entered.push(r); log("  ux5 entered "+r.vpName+": "+line(r));
       if(SO){ await pg.setViewportSize({width:1280,height:720});
         /* the app's own resize handler frames the field again (it runs at a rendering step): read once the window and the framing are the new ones */
-        await pg.waitForFunction(()=>{ AUSTERLITZ_DEBUG.settle(2); if(innerWidth!==1280||innerHeight!==720) return false; const f=MAPCAM.freeRect(MAPCAM.fieldExt()),
-          C=MAPCAM.field.map(q=>MAPCAM.toScreen(q[0],q[1])); return Math.max(...C.map(c=>c[0]))<=f[2]+1&&Math.max(...C.map(c=>c[1]))<=f[3]+1; },null,{timeout:120000,polling:200});
+        await pg.waitForFunction(()=>{ AUSTERLITZ_DEBUG.settle(2); if(innerWidth!==1280||innerHeight!==720||Math.abs(landCam.aspect-1280/720)>1e-9) return false; const F=MAPCAM.frame();   /* the eye's aspect: the handler has run (the old frame fits the new window too) */
+          return MAPCAM.framed()&&F.rect[2]<=1280&&F.rect[3]<=720&&Math.abs(F.st.wpp-MAPCAM.state().wpp)<1e-9; },null,{timeout:120000,polling:200});
         await pg.evaluate(()=>AUSTERLITZ_DEBUG.settle(20)); await sleep(150);
-        const r2=await pg.evaluate(plateRead,TWELVE); r2.vpName="1280x720"; r2.how="resized"; out.entered.push(r2); log("  ux5 resized 1280x720: "+line(r2)); }
+        const r2=await pg.evaluate(plateRead,TWELVE); r2.vpName="1280x720"; r2.how="resized"; r2.frame=await pg.evaluate(PF.frameRead); out.entered.push(r2); log("  ux5 resized 1280x720: "+line(r2)); }
       if(vp[0]===1366){ out.downBack=await downBack(pg); log("  ux5 down and back: "+JSON.stringify(out.downBack)); }
     } finally { const cx=pg.context(); await pg.close(); await cx.close().catch(()=>{}); } }
   const pp=await open([390,844],"ios");
   try{ await settle(pp); await closeCard(pp,true); await toClock(pp,570); await enterPaper(pp,true);
-    const r=await pp.evaluate(plateRead,TWELVE); r.vpName="390x844"; r.how="taps"; out.phone=r; log("  ux5 phone 390x844: "+line(r)+", surround "+r.surround);
+    const r=await pp.evaluate(plateRead,TWELVE); r.vpName="390x844"; r.how="taps"; r.frame=await pp.evaluate(PF.frameRead); out.phone=r; log("  ux5 phone 390x844: "+line(r)+", surround "+r.surround);
   } finally { const cx=pp.context(); await pp.close(); await cx.close().catch(()=>{}); }
   return out;
 }
-module.exports={runBlock, plateRead, enterPaper, toClock, TWELVE};
+module.exports={runBlock, plateRead, enterPaper, toClock, closeCard, TWELVE};

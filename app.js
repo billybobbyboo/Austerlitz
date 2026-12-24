@@ -666,7 +666,7 @@ function init(){
   camera=landCam=new THREE.PerspectiveCamera(37,window.innerWidth/window.innerHeight,1,1900);
   camera.position.set(-196,132,226);
   paperCam=new THREE.OrthographicCamera(-1,1,1,-1,1,600);
-  MAPCAM.init(paperCam,{schedule:mapSchedule,panels:function(){ mlLegendFit(renderer.domElement.clientWidth||innerWidth,viewH()); return mlPanels(); },viewport:function(){ var e=renderer.domElement; return [e.clientWidth||innerWidth,e.clientHeight||innerHeight]; }});
+  MAPCAM.init(paperCam,{schedule:mapSchedule,panels:function(){ mlLegendFit(renderer.domElement.clientWidth||innerWidth,viewH()); return mlPanels(); },viewport:function(){ var e=renderer.domElement; return [e.clientWidth||innerWidth,e.clientHeight||innerHeight]; },frame:plateFraming});
 
   hemi=new THREE.HemisphereLight(LIGHT_RIG.hemiSky,LIGHT_RIG.hemiGround,0.34); scene.add(hemi);
   /* a weak fill from opposite the sun so shaded slopes are dark, never black: since Stage 4B it turns with the light
@@ -3952,7 +3952,9 @@ function renderFX(){
   renderer.autoClear=false;
   scene.background=null;
   renderer.shadowMap.autoUpdate=false;
+  plateScissor(true);   /* PR 4 (MA-32): no marker, glyph or ring beyond the paper plate's neatline */
   renderer.render(scene,camera);
+  plateScissor(false);
   renderer.shadowMap.autoUpdate=sau;
   scene.background=bg;
   renderer.autoClear=ac;
@@ -3980,7 +3982,7 @@ function setFXEnabled(on){
   }
 }
 function renderStandard(){
-  camera.layers.enableAll();
+  camera.layers.enableAll(); plateScissor(false);   /* PR 4: one pass here, cut by the plate's own sheet; no scissor left behind by a post pass that failed */
   var s=renderer.getDrawingBufferSize(new THREE.Vector2()); gdepthPass(s.x,s.y);   /* Stage 8, 8B (decision 241) */
   OUTLINE.px.value=s.x/(renderer.domElement.clientWidth||innerWidth);
   renderer.setRenderTarget(null);
@@ -5189,7 +5191,7 @@ var MAPCAM=(function(){
   var cam=null, env=null, st={x:0,z:0,wpp:0.5}, moved=false, framed=false, gid=0, H=400, pkey="";
   var N=new THREE.Vector3(GEOREF.NORTH[0],0,GEOREF.NORTH[1]).normalize(), E=new THREE.Vector3(-N.z,0,N.x);   /* north and east on the ground */
   var FIELD=[[-GROUND_W/2,-GROUND_D/2],[GROUND_W/2,-GROUND_D/2],[GROUND_W/2,GROUND_D/2],[-GROUND_W/2,GROUND_D/2]];   /* the modelled ground */
-  var MARGIN=10, lim={min:0.015,max:0.8};
+  var MARGIN=10, lim={min:0.015,max:0.8}, shown=null;   /* shown: what the plan was last framed on (frameField): the battle's ground and the rectangle it stands in */
   function vp(){ return env.viewport(); }
   function init(c,e){ cam=c; env=e; cam.up.copy(N); }
   function apply(){
@@ -5202,7 +5204,7 @@ var MAPCAM=(function(){
   }
   function clampW(w){ return Math.max(lim.min,Math.min(lim.max,w)); }
   function toGround(sx,sy){ var v=vp(), a=(sx-v[0]/2)*st.wpp, b=(v[1]/2-sy)*st.wpp; return [st.x+E.x*a+N.x*b, st.z+E.z*a+N.z*b]; }
-  function toScreen(x,z){ var v=vp(), rx=x-st.x, rz=z-st.z; return [v[0]/2+(rx*E.x+rz*E.z)/st.wpp, v[1]/2-(rx*N.x+rz*N.z)/st.wpp]; }
+  function toScreen(x,z,s){ s=s||st; var v=vp(), rx=x-s.x, rz=z-s.z; return [v[0]/2+(rx*E.x+rz*E.z)/s.wpp, v[1]/2-(rx*N.x+rz*N.z)/s.wpp]; }   /* s: another state than the drawn (PR 4) */
   function stop(){ gid++; framed=false; }
   /* a drag of (dx, dy) screen pixels: the ground under the pointer moves with it */
   function pan(dx,dy){ stop(); moved=true; st.x+=(-E.x*dx+N.x*dy)*st.wpp; st.z+=(-E.z*dx+N.z*dy)*st.wpp; apply(); }
@@ -5253,10 +5255,13 @@ var MAPCAM=(function(){
     env.schedule(function(now){ if(my!==gid) return true;
       var k=Math.min(1,(now-t0)/dur), e=easeInOut(k); st.x=a.x+(s.x-a.x)*e; st.z=a.z+(s.z-a.z)*e; st.wpp=Math.exp(a.w+(w1-a.w)*e); apply();
       return k>=1; }, dur); }
-  /* the whole modelled ground, framed; the zoom limits follow it (from 12 times closer to 1.5 times farther) */
-  function fieldState(){ var s=fit(FIELD); lim.max=Math.max(0.8,s.wpp*1.5); return s; }
-  /* UI/UX roadmap step 5: the field's extent along east and north (ground units), the extent fit() frames: the paper plate's neatline stands round
-     the free rectangle freeRect(fieldExt()) gives, the one the field is framed in */
+  /* the plan as entered. Until the December 2026 roadmap's PR 4 the whole modelled ground (decision 25); since it (the owner's decision D4, 22 December
+     2026, reopening decisions 25 and 238; docs/audit-2026-12/AUDIT.md MA-16, MA-32) the battle's own ground, one fixed area at every hour, which env.frame
+     hands over with the rectangle of the screen it stands in and the px kept free on each of its sides (plateFraming, below). The zoom limit follows the
+     whole modelled ground as it did (1.5 times farther than its own fit), so that the visitor can still zoom out to the whole sheet */
+  function fieldState(){ lim.max=Math.max(0.8,fit(FIELD).wpp*1.5);
+    var F=env.frame(env.panels()), r=F.rect, d=F.pad, s=fit(F.pts,[r[0]+d,r[1]+d,r[2]-d,r[3]-d]); s.frame=F; return s; }
+  /* the modelled ground's extent along east and north (ground units) */
   function fieldExt(){ var a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;
     FIELD.forEach(function(p){ var a=p[0]*E.x+p[1]*E.z, b=p[0]*N.x+p[1]*N.z; a0=Math.min(a0,a); a1=Math.max(a1,a); b0=Math.min(b0,b); b1=Math.max(b1,b); });
     return [Math.max(1e-6,a1-a0),Math.max(1e-6,b1-b0)]; }
@@ -5264,19 +5269,25 @@ var MAPCAM=(function(){
   function panelsKey(){ var v=vp(), P=env.panels(), k=v[0]+"x"+v[1];
     for(var i=0;i<P.length;i++) k+=";"+Math.round(P[i][0])+","+Math.round(P[i][1])+","+Math.round(P[i][2])+","+Math.round(P[i][3]);
     return k; }
-  function showField(s,instant){ if(instant) set(s); else glide(s,900); framed=true; }
+  function showField(s,instant){ if(instant) set(s); else glide(s,900); framed=true; shown=s.frame; shown.st=s; }
   function frameField(instant){ moved=false; pkey=panelsKey(); showField(fieldState(),instant); }
   return {
     init:init, apply:apply, toGround:toGround, toScreen:toScreen, pan:pan, zoomAt:zoomAt, freeRect:freeRect, stop:stop,
     frStats:frStats, freeRectSearch:function(ext,P0){ return freeRectSearch(ext,P0||env.panels(),vp()); },   /* the final audits' Stage 7, WP-16: for the self-test */
     frameField:frameField, fieldExt:fieldExt,
     framed:function(){ return framed; },
+    /* PR 4: what the plan was framed on (the ground, the rectangle, and st, the state that shows the one in the other, which a glide reaches at its end),
+       kept as it was framed until it is framed again: a panel that opens over the map moves neither the plan nor the neatline round it (decision 238) */
+    frame:function(){ return shown; },
     /* roadmap step 6, decision 238: while the field is shown as framed (the visitor has not panned or zoomed it), a panel's change that gives
        it more room frames it again (drawn more than 1% larger), as a resize does: on a phone held upright the Paper map button is in the Layers
        sheet, and the field framed beside the open sheet kept that frame when the sheet closed (docs/STEP6_SPEC.md section 12). A panel that
-       opens over the field (a selection's chip, a dossier) moves nothing, so the map never slides from under the pointer */
+       opens over the field (a selection's chip, a dossier) moves nothing, so the map never slides from under the pointer. Since the December 2026
+       roadmap's PR 4 room that adds width or height alone counts too: the rectangle it was framed in and more round it. The battle then stands in the
+       middle of the new one, no larger where the other side holds it (at 1600 x 900 the strip the Layers panel covered as the map was entered) */
     syncPanels:function(instant){ if(!framed) return; var k=panelsKey(); if(k===pkey) return; pkey=k;
-      var s=fieldState(); if(s.wpp<st.wpp*0.99) showField(s,instant); },
+      var s=fieldState(), a=shown.rect, b=s.frame.rect, more=b[0]<=a[0]&&b[1]<=a[1]&&b[2]>=a[2]&&b[3]>=a[3]&&(b[2]-b[0]>a[2]-a[0]||b[3]-b[1]>a[3]-a[1]);
+      if(s.wpp<st.wpp*0.99||more) showField(s,instant); },
     centreOn:function(x,z,w,instant){ var s=place(x,z,clampW(w)); if(instant) set(s); else glide(s,900); },
     glideTo:function(x,z,w,ms){ glide(place(x,z,clampW(w)),ms||1200); },
     state:function(){ return {x:st.x,z:st.z,wpp:st.wpp,moved:moved}; },
@@ -5293,9 +5304,9 @@ function mapSchedule(step,ms){
 }
 /* ---------------- the paper plate (UI/UX roadmap step 5; docs/UX_ART_AUDIT.md UA-08, Direction B on the paper map only) ----------------
    The paper map is a plate: the sheet's surround in the paper's own tone, a north-aligned double neatline round the free map and a title cartouche
-   that states the moment. Nothing on the landscape changes, and nothing here moves the framing (decisions 25 and 238): the neatline stands round
-   the free rectangle MAPCAM frames the field in (freeRect over the field's own extent, the rectangle fieldState fits), and the plate's own
-   obstacles reach the map layer only (mlLayout's panels), never MAPCAM's (env.panels reads mlPanels, unchanged).
+   that states the moment. Nothing on the landscape changes. Since the December 2026 roadmap's PR 4 (the owner's decision D4) the plan is framed on the
+   battle's ground (plateBattle, plateFraming, below), not on the whole modelled ground: the neatline stands round the free rectangle it was framed in,
+   and the plate's own obstacles reach the map layer only (mlLayout's panels), never MAPCAM's (env.panels reads mlPanels, unchanged).
    - North up, as decision 25 has it (north within 0.5 degrees of up): what the audit read as the sheet "tilted about 20 degrees" is the modelled
      ground's frame, rotated GEOREF.ROT_DEG (17.42 degrees) from north, drawn where it lies (measured: north 0.000 degrees on screen, the field's edges
      17.42 degrees from the screen's axes; docs/ux-step5-evidence/). The map is not turned to square it; the neatline is north-aligned round the free map.
@@ -5310,12 +5321,12 @@ function mapSchedule(step,ms){
      sheet as the entry state removed.
    - The cartouche: #cartouche, the moment in words the page already shows (LABELS.plate.date, the rail head's date; the clock as the timeline
      reads it; the phase's title; its act and span as the dispatch gives them); no new historical text. It stands in the plate's margin beside the
-     neatline where it fits whole (to the right, then to the left), else in the free rectangle's band above or below the field (the field framed by
-     its other dimension), else it is not drawn; while drawn it is a panel to the map layer (no item placed over it, an anchor under it not drawn),
-     never to MAPCAM. aria-hidden: the timeline's caption and the phase's announcement say the moment already.
+     neatline where it fits whole (to the right, then to the left), else in the first corner inside the neatline where nothing ever stands (PR 4; until
+     it the free rectangle's band above or below the field), else it is not drawn; while drawn it is a panel to the map layer (no item placed over it,
+     an anchor under it not drawn), never to MAPCAM. aria-hidden: the timeline's caption and the phase's announcement say the moment already.
    docs/ux-step5-evidence/README.md has the measures and the owner's decisions (18 November 2026, each as recommended): the lettering, decision 302 (b)
    reopened, option (b) (PLATE.NAMES below); the plate while framed; the phone the surround alone. */
-var PLATE={OUT:7, IN:2, GAP:10, box:null, frame:null, cart:null, nk:"", ck:"", pk:"", surr:{mesh:null, mat:null, key:""}, stats:{cart:null}};
+var PLATE={OUT:7, IN:2, GAP:10, PAD:22, PAD_PHONE:40, CLEAR:20, PHONE:true, battle:null, slot:null, box:null, frame:null, cart:null, nk:"", ck:"", pk:"", surr:{mesh:null, mat:null, key:""}, stats:{cart:null}};
 /* the plate stands while the field is shown as framed (MAPCAM.framed(): entered, the Overview's frame, a resize or a panel's change that frames it
    again; not once the visitor pans, zooms or glides it), on the paper map, but in Clean. Measured on the motion block's paper runs before it was
    built (docs/ux-step5-evidence/): held so, every run's counts and visibility are the base build's, a pan or a zoom standing the plate down at
@@ -5325,8 +5336,33 @@ var PLATE={OUT:7, IN:2, GAP:10, box:null, frame:null, cart:null, nk:"", ck:"", p
    390 x 844 the neatline's rule dropped one item more than the phone case allows (18 against phone-390-paper's 17), and with the cartouche in the band
    above the field three more (20); the dispatch sheet under the map states the moment there */
 function plateOn(){ return mode==="staff"&&!cleanView&&!PHONE&&MAPCAM.framed(); }
-/* the free rectangle the field is framed in, and the neatline's box round it */
-function plateFrame(){ return MAPCAM.freeRect(MAPCAM.fieldExt()); }
+/* ---- the frame (the December 2026 roadmap's PR 4; the owner's decision D4) ----
+   The ground the plan is framed on: every formation's position at every minute of the day it is on the field (posAtClock, notYetAt, goneAt) and the
+   twelve villages of PLATE_TWELVE, their extent along east and north, read from the data once and typed nowhere; one fixed area, the same at every hour, so
+   that nothing moves as the clock runs. pts: its corners on the ground; ext: its size along east and north; all: every such place, and every place the map
+   names (FEATURES, VILLAGES), to a unit, for the cartouche's corner */
+function plateBattle(){
+  if(PLATE.battle) return PLATE.battle;
+  var E=MAPCAM.east, N=MAPCAM.north, a0=1e9,a1=-1e9,b0=1e9,b1=-1e9, all={};
+  function add(p,only){ if(!p) return; var w=W(p[0],p[1]), a=w[0]*E.x+w[1]*E.z, b=w[0]*N.x+w[1]*N.z; all[Math.round(w[0])+","+Math.round(w[1])]=[w[0],w[1]];
+    if(!only){ a0=Math.min(a0,a); a1=Math.max(a1,a); b0=Math.min(b0,b); b1=Math.max(b1,b); } }
+  Object.keys(FORMATIONS).forEach(function(id){ if(!FORMATIONS[id].track) return;
+    for(var t=T_MIN;t<=T_MAX;t++) if(!notYetAt(id,t)&&!goneAt(id,t)) add(posAtClock(id,t)); });
+  PLATE_TWELVE.forEach(function(v){ add(plateAt(v)); });
+  FEATURES.forEach(function(f){ add(f.p,true); }); VILLAGES.forEach(function(v){ add([v[1],v[2]],true); });
+  return PLATE.battle={pts:[[a0,b0],[a1,b0],[a1,b1],[a0,b1]].map(function(q){ return [q[0]*E.x+q[1]*N.x,q[0]*E.z+q[1]*N.z]; }), ext:[a1-a0,b1-b0],
+    all:Object.keys(all).map(function(k){ return all[k]; })};
+}
+/* what MAPCAM frames (its env.frame): the battle's ground in the free rectangle that draws it largest among the panels P, PLATE.PAD px free on each side.
+   22 px: with 40, the owner's first measure, the day's ground as the data has it since 24 December 2026 (the Allied left's evening south of the meres) is drawn
+   1.58 times the whole sheet's fit at 1280 x 720 and fewer names find room (docs/pr4-paper-frame/README.md).
+   Below 720 px wide (PHONE, PLATE.PHONE) PLATE.PAD_PHONE px, 40: there the labels are many for the width, and 24 dropped one more than today and 40 one fewer */
+function plateFraming(P){
+  if(PHONE&&!PLATE.PHONE) return {pts:MAPCAM.field, pad:0, rect:MAPCAM.freeRect(MAPCAM.fieldExt(),P)};
+  var B=plateBattle(); return {pts:B.pts, pad:PHONE?PLATE.PAD_PHONE:PLATE.PAD, rect:MAPCAM.freeRect(B.ext,P)};
+}
+/* the rectangle the battle was framed in: the neatline's box stands round it (PLATE.OUT) */
+function plateFrame(){ return MAPCAM.frame().rect; }
 /* the composite's tone curve (Narkowicz's ACES fit, initFX), inverted per channel: the linear colour that reaches the screen as y */
 function acesInv(y){ y=Math.min(0.995,Math.max(0,y)); var a=2.51-2.43*y, b=0.03-0.59*y, c=-0.14*y; return (-b+Math.sqrt(b*b-4*a*c))/(2*a); }
 /* the surround's colour: TOKENS.theme.paper.ink, linear, through the tone curve's inverse and the exposure where the post pass draws (fx) */
@@ -5343,46 +5379,90 @@ function plateSurround(on){
   }
   if(S.mesh.visible!==!!on){ S.mesh.visible=!!on; requestRender(2); }
 }
+/* PR 4 (MA-32): the sheet ends at the neatline. While the plate stands nothing of the map is drawn outside it: in the world pass a sheet of the surround's own
+   colour over everything beyond the neatline's inner line, drawn last and without depth, so that the bloom, the exposure, the tone curve and the
+   vignette take it as they take the surround beside it; in the label pass, which is not graded, the renderer's scissor (plateScissor, renderFX), the
+   standard path drawing both in one pass under the sheet; the map layer and the base lettering, laid out inside it already (plateObstacles), cut at it
+   too, so that a label fading where it last stood stays inside. When the plate stands down (a pan, a zoom, Clean) the sheet is whole again */
+PLATE.clip={mesh:null, mat:null, key:"", sc:false};
+function plateClipBox(){ var b=PLATE.box, g=PLATE.IN+2.5; return plateOn()&&b?[b[0]+g,b[1]+g,b[2]-g,b[3]-g]:null; }   /* the middle of the 1 px inner line */
+function plateClip(VW,VH){
+  var q=plateClipBox(), C=PLATE.clip, k=q?q.join(",")+"|"+VW+"x"+VH:"";
+  if(!C.mesh&&q){
+    C.mat=new THREE.ShaderMaterial({uniforms:{uC:{value:new THREE.Color()}}, vertexShader:"void main(){ gl_Position=vec4(position.xy,0.0,1.0); }",
+      fragmentShader:"uniform vec3 uC; void main(){ gl_FragColor=vec4(uC,1.0);\n#include <encodings_fragment>\n}", depthTest:false, depthWrite:false, transparent:true, fog:false, side:THREE.DoubleSide});
+    var g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.BufferAttribute(new Float32Array(24),3)); g.setIndex([0,1,5,0,5,4, 1,2,6,1,6,5, 2,3,7,2,7,6, 3,0,4,3,4,7]);
+    C.mesh=new THREE.Mesh(g,C.mat); C.mesh.renderOrder=1e6; C.mesh.frustumCulled=false; C.mesh.visible=false; C.mesh.name="plate-clip"; scene.add(C.mesh); }
+  if(!C.mesh) return;
+  if(q) C.mat.uniforms.uC.value.copy(PLATE.surr.mat.color);
+  if(k===C.key) return;
+  C.key=k; C.mesh.visible=!!q;   /* no frame asked for: the layer's pass, which calls this, stands before its frame's drawing (renderFrameNow) */
+  var css=q?"inset("+q[1]+"px "+(VW-q[2])+"px "+(VH-q[3])+"px "+q[0]+"px)":"";
+  [ML.root,document.getElementById("paperletters")].forEach(function(e){ if(e&&e.style) e.style.clipPath=css; });
+  if(!q) return;
+  var P=C.mesh.geometry.attributes.position, x=function(v){ return v/VW*2-1; }, y=function(v){ return 1-v/VH*2; };   /* the screen's corners, then the box's, as the frustum has them */
+  [[-1,1],[1,1],[1,-1],[-1,-1],[x(q[0]),y(q[1])],[x(q[2]),y(q[1])],[x(q[2]),y(q[3])],[x(q[0]),y(q[3])]].forEach(function(v,i){ P.setXYZ(i,v[0],v[1],0); });
+  P.needsUpdate=true;
+}
+function plateScissor(on){
+  var q=on?plateClipBox():null, C=PLATE.clip;
+  if(!q){ if(C.sc){ renderer.setScissorTest(false); C.sc=false; } return; }
+  renderer.setScissor(q[0],viewH()-q[3],q[2]-q[0],q[3]-q[1]); renderer.setScissorTest(true); C.sc=true;   /* three's y from the foot */
+}
 /* the cartouche's words: the date, the clock, the phase's title, its act and span (the act's line below 720 px left out) */
-function plateWords(){
-  var P=PHASES[curPhase], act=null; ACTS.forEach(function(x){ if(x.phases&&x.phases.indexOf(curPhase)>=0) act=x; });
-  return {k:LABELS.plate.date+" · "+fmtClock(clock), t:P.title, s:(act?act.n+" · ":"")+phaseSpan(curPhase)};
+function plateWords(i,t){
+  if(i===undefined){ i=curPhase; t=clock; }   /* the moment; plateSlot asks for each phase's */
+  var P=PHASES[i], act=null; ACTS.forEach(function(x){ if(x.phases&&x.phases.indexOf(i)>=0) act=x; });
+  return {k:LABELS.plate.date+" · "+fmtClock(t), t:P.title, s:(act?act.n+" · ":"")+phaseSpan(i)};
+}
+function plateHTML(w,wide){ return '<small>'+esc(w.k)+'</small><b>'+esc(w.t)+'</b>'+(wide?'<i>'+esc(w.s)+'</i>':''); }
+/* the cartouche's largest size over the ten phases (its words are the phase's), measured on the element itself, hidden, once for each layout of its words:
+   its place is chosen for that size, so that it stands still as the clock runs */
+function plateSlot(ct,wide){
+  if(PLATE.slot&&PLATE.slot.wide===wide) return PLATE.slot.size;
+  var w=0, h=0, keep=ct.innerHTML;
+  PHASES.forEach(function(P,i){ ct.innerHTML=plateHTML(plateWords(i,P.t0),wide); var r=ct.getBoundingClientRect(); w=Math.max(w,Math.ceil(r.width)); h=Math.max(h,Math.ceil(r.height)); });
+  ct.innerHTML=keep; PLATE.slot={wide:wide,size:[w,h]};
+  return PLATE.slot.size;
 }
 function plateCartouche(f,b,VW,VH,panels){
   var ct=document.getElementById("cartouche"); if(!ct) return null;
   var w0=plateWords(), wide=window.innerWidth>=720, ck=w0.k+"|"+w0.t+"|"+(wide?w0.s:"");
-  if(ck!==PLATE.ck){ PLATE.ck=ck; PLATE.pk="";
-    ct.innerHTML='<small>'+esc(w0.k)+'</small><b>'+esc(w0.t)+'</b>'+(wide?'<i>'+esc(w0.s)+'</i>':''); }
+  if(ck!==PLATE.ck){ PLATE.ck=ck; PLATE.pk=""; ct.innerHTML=plateHTML(w0,wide); }
   var pk=ck+"|"+b.join(",")+"|"+VW+"x"+VH+"|"+panels.map(function(q){ return q.map(Math.round).join(","); }).join(";");
   if(pk===PLATE.pk) return PLATE.cart;
   PLATE.pk=pk;
   ct.hidden=false; ct.style.visibility="hidden"; ct.style.transform="translate(0px,0px)"; ct.style.maxWidth="";
-  var r=ct.getBoundingClientRect(), w=Math.ceil(r.width), h=Math.ceil(r.height), G=PLATE.GAP;
-  function free(x0,y0){ var x1=x0+w, y1=y0+h; if(x0<G||y0<G||x1>VW-G||y1>VH-G) return false;
+  var r=ct.getBoundingClientRect(), w=Math.ceil(r.width), h=Math.ceil(r.height), z=plateSlot(ct,wide), G=PLATE.GAP;
+  function free(x0,y0){ var x1=x0+z[0], y1=y0+z[1]; if(x0<G||y0<G||x1>VW-G||y1>VH-G) return false;
     for(var i=0;i<panels.length;i++){ var q=panels[i]; if(x0<q[2]+G&&x1>q[0]-G&&y0<q[3]+G&&y1>q[1]-G) return false; } return true; }
   var C=[], y;
-  for(y=f[1];y<=f[3]-h;y+=8) C.push([b[2]+G,y,"right"]);   /* the margin to the neatline's right, from its top down */
-  for(y=f[1];y<=f[3]-h;y+=8) C.push([b[0]-G-w,y,"left"]);   /* to its left */
-  /* the free rectangle's band above or below the field's box, where the field is framed by its width */
-  var S=MAPCAM.field.map(function(p){ return MAPCAM.toScreen(p[0],p[1]); }), ft=Math.min.apply(null,S.map(function(s){ return s[1]; })), fb=Math.max.apply(null,S.map(function(s){ return s[1]; }));
-  if(ft-f[1]>=h+PLATE.IN+2) C.push([f[0]+PLATE.IN+2,f[1]+PLATE.IN,"above"]);
-  if(f[3]-fb>=h+PLATE.IN+2) C.push([f[0]+PLATE.IN+2,f[3]-h-PLATE.IN,"below"]);
+  /* each: its place for the largest size, its name, and whether its own size stands against that room's right (1) and its foot (1) */
+  for(y=f[1];y<=f[3]-z[1];y+=8) C.push([b[2]+G,y,"right",0,0]);   /* the margin to the neatline's right, from its top down */
+  for(y=f[1];y<=f[3]-z[1];y+=8) C.push([b[0]-G-z[0],y,"left",1,0]);   /* to its left */
+  /* PR 4: else the first corner inside the neatline where nothing ever stands: no formation at any minute of the day, no village, no place the map names,
+     within PLATE.CLEAR px of it (until PR 4 the empty band the whole field left above or below itself in the free rectangle) */
+  var st=MAPCAM.frame().st, S=plateBattle().all.map(function(p){ return MAPCAM.toScreen(p[0],p[1],st); }), k=PLATE.IN+2, c=PLATE.CLEAR, x0=f[0]+k, y0=f[1]+PLATE.IN, x1=f[2]-k-z[0], y1=f[3]-PLATE.IN-z[1];
+  [[x0,y0,"top left",0,0],[x1,y0,"top right",1,0],[x1,y1,"bottom right",1,1],[x0,y1,"bottom left",0,1]].forEach(function(q){
+    if(!S.some(function(s){ return s[0]>q[0]-c&&s[0]<q[0]+z[0]+c&&s[1]>q[1]-c&&s[1]<q[1]+z[1]+c; })) C.push(q); });
   var at=null; for(var i=0;i<C.length&&!at;i++) if(free(C[i][0],C[i][1])) at=C[i];
   PLATE.stats.cart=at?at[2]:"none";
   if(!at){ ct.hidden=true; ct.style.visibility=""; PLATE.cart=null; return null; }
-  ct.style.transform="translate("+Math.round(at[0])+"px,"+Math.round(at[1])+"px)"; ct.style.visibility="";
-  PLATE.cart=[Math.round(at[0]),Math.round(at[1]),Math.round(at[0])+w,Math.round(at[1])+h];
+  var X=Math.round(at[0]+at[3]*(z[0]-w)), Y=Math.round(at[1]+at[4]*(z[1]-h));
+  ct.style.transform="translate("+X+"px,"+Y+"px)"; ct.style.visibility="";
+  PLATE.cart=[X,Y,X+w,Y+h];
   return PLATE.cart;
 }
 /* each drawn frame, before the map layer's pass (mlLayout): the surround, the neatline and the cartouche of the view as it stands */
 function plateSync(VW,VH,panels){
   var on=plateOn(), nl=document.getElementById("neatline"), ct=document.getElementById("cartouche");
   plateSurround(mode==="staff");
-  if(!on){ if(nl&&!nl.hidden) nl.hidden=true; if(ct&&!ct.hidden) ct.hidden=true; PLATE.box=PLATE.frame=PLATE.cart=null; PLATE.nk=PLATE.pk=""; return; }
+  if(!on){ if(nl&&!nl.hidden) nl.hidden=true; if(ct&&!ct.hidden) ct.hidden=true; PLATE.box=PLATE.frame=PLATE.cart=null; PLATE.nk=PLATE.pk=""; plateClip(VW,VH); return; }
   var f=plateFrame(), o=PLATE.OUT, b=[f[0]-o,f[1]-o,f[2]+o,f[3]+o], nk=b.join(",");
   if(nl){ if(nk!==PLATE.nk){ nl.style.transform="translate("+b[0]+"px,"+b[1]+"px)"; nl.style.width=(b[2]-b[0])+"px"; nl.style.height=(b[3]-b[1])+"px"; } if(nl.hidden) nl.hidden=false; }
   PLATE.nk=nk; PLATE.frame=f; PLATE.box=b;
   plateCartouche(f,b,VW,VH,panels);
+  plateClip(VW,VH);
 }
 /* what the plate hands the map layer as panels (mlLayout): the cartouche while drawn, and the screen outside the neatline (its inner edge PLATE.IN px
    inside its box, the 1 px line's inner side) */
@@ -5402,7 +5482,7 @@ function plateObstacles(){
 var PLATE_TWELVE=[{id:"sokolnitz"},{id:"telnitz"},{id:"augezd"},{id:"blasowitz"},{id:"kobelnitz"},{id:"puntowitz"},{id:"austerlitz"},{id:"pratzenv",v:"Pratzen"},
   {id:"krzenowitz"},{v:"Holubitz"},{v:"Krug"},{id:"girzikowitz"}];
 /* the base lettering: the twelve's names on the paper map, under the map layer (#paperletters), cased in the paper's tone (.pl-name, style.css), each
-   beside its village (three rings of eight places round its footprint, the place it had kept first). PLATE.NAMES, the owner's decision on decision 302
+   beside its village (rings of places round its footprint, the place it had kept first), and since PR 4 the heights' and the stream's before them. PLATE.NAMES, the owner's decision on decision 302
    (b), reopened by UA-08 (18 November 2026, option (b), as recommended): "counters", while the plate stands the names are laid out once the counters
    are placed and before every other item of the layer, which then places round them as round a symbol (the counters keep their places; a label
    makes room; a village's own place label withheld while its name stands), and after the layer otherwise (a name never moving a layer item, standing
@@ -5412,37 +5492,117 @@ var PLATE_TWELVE=[{id:"sokolnitz"},{id:"telnitz"},{id:"augezd"},{id:"blasowitz"}
    visibility baselines lowered and the jumps over their ceiling), "rest" and "always" (first at rest only, or always: costlier); "none" (decision
    302 (b) as it was) */
 PLATE.NAMES="counters";
-PLATE.letters={el:{}, rects:[], shown:0, on:{}, fresh:true}; PLATE.RINGS=[0,7,14];   /* px beyond the footprint's edge: three rings of eight places */
+PLATE.letters={el:{}, rects:[], shown:0, on:{}, fresh:true}; PLATE.RINGS=[0,7,14,21];   /* px beyond the footprint's edge: four rings (three until PR 4) */
+/* a village's place on the map, its FEATURES entry's or else world.js's VILLAGES'; and the half-size of its footprint on the screen, about 0.3 world units per
+   unit of VILLAGES' size (world.js paper footprints), with 3 px more */
+function plateAt(t){ var p=null; if(t.id) FEATURES.forEach(function(f){ if(f.id===t.id) p=f.p; });
+  if(!p) VILLAGES.forEach(function(v){ if(v[0]===t.v) p=[v[1],v[2]]; }); return p; }
+function plateFoot(t){ var n=t.v||plateNameOf(t), r=6; VILLAGES.forEach(function(v){ if(v[0]===n) r=v[3]; }); return Math.max(3,r*0.3/MAPCAM.state().wpp)+3; }
+/* the names of the base lettering, in the order they are laid out */
+function plateBase(){ return PLATE_FIRST.concat(PLATE_TWELVE); }
+/* PR 4 (MA-16): the two names a plan of this battle needs first, the heights and the stream it was fought for, straight after the counters and before the
+   twelve villages, in the map's own words for them (FEATURES) and its own colours for their kinds (sym.place.paper). Neither is a point: the heights' name
+   stands inside the plateau's outline (PLATEAU_POLY: its middle, else its left or its right end; else on two lines; else with an edge or a corner on it), the stream's beside the stream (GOLDBACH_M), each at the
+   free place nearest its feature's own point; the places PLATE.STEP map units apart, so that a place kept stays the same place on the ground. Clear of the
+   twelve villages and of the room their names want beside them (PLATE.KEEP px across and up), where such a place is free, else wherever one is. The two lines and the edges since the counters, laid first, can leave the plateau no strip as wide as the name */
+var PLATE_FIRST=[{id:"pratzen",area:true},{id:"goldbach",line:true}]; PLATE.STEP=4; PLATE.KEEP=[60,16];
+function plateSpots(t){
+  if(t.spots) return t.spots;
+  var o=plateAt(t), P=[], i, j;
+  if(t.area){ var X=PLATEAU_POLY.map(function(q){ return q[0]; }), Y=PLATEAU_POLY.map(function(q){ return q[1]; });
+    P.push(o); for(i=Math.min.apply(null,X);i<=Math.max.apply(null,X);i+=PLATE.STEP) for(j=Math.min.apply(null,Y);j<=Math.max.apply(null,Y);j+=PLATE.STEP) if(onPlateau([i,j])) P.push([i,j]); }
+  else for(i=1;i<GOLDBACH_M.length;i++){ var a=GOLDBACH_M[i-1], b=GOLDBACH_M[i], n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/PLATE.STEP)); for(j=0;j<n;j++) P.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]); }
+  P.sort(function(a,b){ return Math.hypot(a[0]-o[0],a[1]-o[1])-Math.hypot(b[0]-o[0],b[1]-o[1]); });
+  return t.spots=P.map(function(q){ return W(q[0],q[1]); });
+}
+/* may the name of t stand in box b in this pass? In the first pass over no other village of the twelve (S: their places and footprints on the screen), for
+   the two names not in their names' room either; a village's name never nearer another village than its own */
+function plateFits(t,b,S,pass){
+  var own=1e9, oth=1e9, k=t.area||t.line?PLATE.KEEP:[0,0], ok=true;
+  S.forEach(function(q){ var d=Math.hypot(q.x-Math.max(b[0],Math.min(q.x,b[2])),q.y-Math.max(b[1],Math.min(q.y,b[3])))-q.r;
+    if(q.t===t){ own=d; return; } oth=Math.min(oth,d);
+    if(!pass&&b[0]<q.x+q.r+k[0]&&b[2]>q.x-q.r-k[0]&&b[1]<q.y+q.r+k[1]&&b[3]>q.y-q.r-k[1]) ok=false; });
+  return ok&&(t.area||t.line||own<=oth);
+}
+/* where the name of t, w by h px (on two lines, for the heights, w2 by h2: a third value of the place), may stand, in the order tried (its box's left and top, px): round its footprint, eight places to a ring, then eight more between them (PR 4) */
+function plateRoom(t,w,h,w2,h2){
+  var D=[];
+  if(t.area||t.line){ var A=[], T=[], E=[], E2=[]; plateSpots(t).forEach(function(q){ var s=MAPCAM.toScreen(q[0],q[1]);
+    function edge(L,a,b,z){ L.push([s[0]-a/2,s[1],z],[s[0]-a/2,s[1]-b,z],[s[0],s[1],z],[s[0]-a,s[1],z],[s[0],s[1]-b,z],[s[0]-a,s[1]-b,z]); }
+    if(t.area){ A.push([s[0]-w/2,s[1]-h/2]); D.push([s[0],s[1]-h/2],[s[0]-w,s[1]-h/2]); T.push([s[0]-w2/2,s[1]-h2/2,1]); edge(E,w,h,0); edge(E2,w2,h2,1); }
+    else A.push([s[0]-6-w,s[1]-h/2],[s[0]+6,s[1]-h/2]); }); return A.concat(D,T,E,E2); }
+  var p=plateAt(t), g=W(p[0],p[1]), s=MAPCAM.toScreen(g[0],g[1]), rp=plateFoot(t), C=[];
+  PLATE.RINGS.forEach(function(dd){ var r=rp+dd, d=r*0.7; C.push([s[0]+r,s[1]-h/2],[s[0]-r-w,s[1]-h/2],[s[0]-w/2,s[1]-r-h],[s[0]-w/2,s[1]+r],
+    [s[0]+d,s[1]-d-h],[s[0]-d-w,s[1]-d-h],[s[0]+d,s[1]+d],[s[0]-d-w,s[1]+d]);
+    D.push([s[0]+r,s[1]-h],[s[0]+r,s[1]],[s[0]-r-w,s[1]-h],[s[0]-r-w,s[1]],[s[0]-w/4,s[1]-r-h],[s[0]-3*w/4,s[1]-r-h],[s[0]-w/4,s[1]+r],[s[0]-3*w/4,s[1]+r]); });
+  return C.concat(D);
+}
 function plateNameOf(t){ if(t.id){ var ft=FEATURES.filter(function(f){ return f.id===t.id; })[0]; return ft?ft.name:null; } return t.v; }
+/* PR 4 (MA-16): one name for one village on the paper map. At 13:00 Sokolnitz stood twice because the map layer letters a phase's objective (OVERLAYS, obj)
+   with the village's name, while what it withheld for the base lettering was the village's own place label alone. The village a label of the layer names
+   (by its name on the page; null for none): its own place's, or an objective's whose words are the name, or the name and a note after a dash (vnote) */
+function plateVillageOf(it){
+  if(it.vil!==undefined&&it.vilk===it.words) return it.vil;
+  it.vilk=it.words; it.vil=null; it.vnote=false;
+  if(it.words&&(it.cat==="place"||it.cat==="objective")) plateBase().forEach(function(t){ var n=plateNameOf(t);
+    if(it.cat==="place"?it.pick&&t.id===it.pick.id:it.words===n||it.words.indexOf(n+" \u2014 ")===0){ it.vil=n; it.vnote=it.words!==n; } });
+  return it.vil;
+}
+/* the base name nm stands down in this pass: a label of the layer that says more names it */
+function plateDown(nm){ var L=PLATE.letters, e=L.el[nm]; if(!L.on[nm]||!e) return; e.style.visibility="hidden"; e._on=false; L.on[nm]=false; L.shown--; }
 function plateLettersOn(){ return mode==="staff"&&textOn()&&PLATE.NAMES!=="none"; }
 function plateFirst(){ var n=PLATE.NAMES; return n==="always"?plateLettersOn():n==="framed"?plateOn():n==="rest"?plateOn()&&!playing:false; }
-function plateLetters(VW,VH,panels,obst,taken,pre){
+/* the leader lines the layer draws in this pass and its counters' feet (each its two ends, px), for a name to stand clear of */
+function plateLines(elig,VW,VH){ var L=[];
+  elig.forEach(function(it){ if(it.state!=="on"||!it.rect||!it.lead&&it.mode!=="counter") return; var a=[it.sx,it.sy];
+    if(it.mode==="counter"){ _mlW.copy(it.ground).project(camera); a=[(_mlW.x*0.5+0.5)*VW,(-_mlW.y*0.5+0.5)*VH]; }
+    L.push([a,it.lead?mlNear(it.rect,a[0],a[1]):[it.rect[0]+it.ox,it.rect[1]+it.oy]]); });
+  return L; }
+function plateStruck(L,b){ return L.some(function(q){ var u=0, v=1, d=[q[1][0]-q[0][0],q[1][1]-q[0][1]];   /* whether a line of L crosses the box b, 2 px round it */
+  for(var k=0;k<2;k++){ var lo=b[k]-2-q[0][k], hi=b[k+2]+2-q[0][k]; if(Math.abs(d[k])<1e-9){ if(lo>0||hi<0) return false; continue; }
+    var s=lo/d[k], t=hi/d[k]; u=Math.max(u,Math.min(s,t)); v=Math.min(v,Math.max(s,t)); if(u>v) return false; }
+  return true; }); }
+/* the place of the name t (its element e) in the candidates C, in the order given: the first free of the panels, the symbols, the layer, the names laid out (but skip, its own
+   box) and the lines, that is its own (plateFits); -1 if none. held: the first of the order is the place it had, kept with the villages' room waived */
+function plateSeek(t,e,C,order,held,S,VW,VH,panels,obst,taken,lines,skip){ var R=PLATE.letters.rects;
+  if(skip){ R=R.filter(function(r){ return r!==skip; }); obst=obst.filter(function(r){ return r!==skip; }); }
+  for(var ps=0;ps<2;ps++) for(var k=0;k<order.length;k++){ var c=C[order[k]], x0=c[0], y0=c[1], x1=x0+(c[2]?e._w2:e._w), y1=y0+(c[2]?e._h2:e._h);
+    if(x0<ML_PAD||y0<ML_PAD||x1>VW-ML_PAD||y1>VH-ML_PAD) continue;
+    if(mlHits(x0,y0,x1,y1,panels)||mlHits(x0,y0,x1,y1,obst)||mlHits(x0,y0,x1,y1,taken)||mlHits(x0,y0,x1,y1,R)||lines&&plateStruck(lines,[x0,y0,x1,y1])) continue;
+    if(!plateFits(t,[x0,y0,x1,y1],S,ps||(k===0&&held)?1:0)) continue;
+    return order[k]; }
+  return -1; }
+/* the name's element drawn at its candidate C[got]; its box, px */
+function platePut(e,C,got){ e._c=got; var q=C[got], tx=Math.round(q[0])+","+Math.round(q[1]), w=q[2]?e._w2:e._w, h=q[2]?e._h2:e._h;
+  if(!!q[2]!==!!e._two){ e._two=!!q[2]; e.classList.toggle("pl-two",e._two); }
+  if(e._tx!==tx){ e.style.transform="translate("+Math.round(q[0])+"px,"+Math.round(q[1])+"px)"; e._tx=tx; }
+  return [q[0],q[1],q[0]+w,q[1]+h]; }
+function plateSites(){ return PLATE_TWELVE.map(function(t){ var p=plateAt(t), g=W(p[0],p[1]), s=MAPCAM.toScreen(g[0],g[1]); return {t:t,x:s[0],y:s[1],r:plateFoot(t)}; }); }
+/* the names laid out before the layer's labels (PLATE.NAMES "counters") cannot know the lines those labels then draw: once the layer stands, a name a line runs through moves to a
+   place clear of every line and of everything drawn, if there is one, else it stays; no label moves for it */
+function plateClear(elig,VW,VH,panels,obst){ var L=PLATE.letters, lines=plateLines(elig,VW,VH), S=plateSites();
+  plateBase().forEach(function(t){ var nm=plateNameOf(t), e=L.el[nm], r=e&&L.on[nm]===true?e._r:null; if(!r||!plateStruck(lines,r)) return;
+    var C=plateRoom(t,e._w,e._h,e._w2,e._h2), got=plateSeek(t,e,C,C.map(function(c,i){ return i; }),false,S,VW,VH,panels,obst,ML.taken,lines,r); if(got<0) return;
+    var q=platePut(e,C,got); for(var i=0;i<4;i++) r[i]=q[i]; });   /* the box itself, which the pass's symbols hold too */
+}
+function plateLetters(VW,VH,panels,obst,taken,named,lines){   /* named: the villages the layer names already in this pass; lines: plateLines */
   var host=document.getElementById("paperletters"), L=PLATE.letters; if(!host) return;
   var on=plateLettersOn(); L.rects=[]; L.shown=0; L.on={};
-  PLATE_TWELVE.forEach(function(t){
+  var S=on?plateSites():[];
+  plateBase().forEach(function(t){
     var nm=plateNameOf(t), e=L.el[nm]; if(!nm) return;
-    if(!e){ e=L.el[nm]=document.createElement("div"); e.className="pl-name"; e.dataset.v=nm; e.textContent=nm; e.hidden=true; host.appendChild(e); e._w=0; e._c=-1; }
+    if(!e){ e=L.el[nm]=document.createElement("div"); e.className="pl-name"; e.dataset.v=nm; e.textContent=nm; e.hidden=true; host.appendChild(e); e._w=0; e._c=-1;
+      if(t.area||t.line) FEATURES.forEach(function(f){ if(f.id===t.id) e.style.color=TOKENS.sym.place.paper[f.kind]; }); }
     if(!on){ if(!e.hidden) e.hidden=true; return; }
-    var li=t.id?ML.items["t:"+t.id]:null;
-    if(!pre&&li&&li.eFrame===ML.frame&&li.state==="on"){ if(!e.hidden) e.hidden=true; return; }   /* the layer draws the village's own place */
-    var mp=null, rr=6; if(t.id){ var ft=FEATURES.filter(function(f){ return f.id===t.id; })[0]; if(ft) mp=ft.p; }
-    VILLAGES.forEach(function(v){ if(v[0]===(t.v||nm)){ if(!mp) mp=[v[1],v[2]]; rr=v[3]; } });
-    if(!mp){ e.hidden=true; return; }
-    var w0=W(mp[0],mp[1]), sc=MAPCAM.toScreen(w0[0],w0[1]), wpp=MAPCAM.state().wpp, rp=Math.max(3,rr*0.3/wpp)+3;   /* the footprint's half-size, about 0.3 world units per unit of VILLAGES' size (world.js paper footprints), and 3 px */
+    if(named[nm]){ if(!e.hidden) e.hidden=true; return; }
+    if(!plateAt(t)){ e.hidden=true; return; }
     if(e.hidden) e.hidden=false;
-    if(!e._w){ var b=e.getBoundingClientRect(); e._w=Math.ceil(b.width); e._h=Math.ceil(b.height); }
-    var w=e._w, h=e._h, C=[];
-    PLATE.RINGS.forEach(function(dd){ var r0=rp+dd, d=r0*0.7; C.push([sc[0]+r0,sc[1]-h/2],[sc[0]-r0-w,sc[1]-h/2],[sc[0]-w/2,sc[1]-r0-h],[sc[0]-w/2,sc[1]+r0],
-      [sc[0]+d,sc[1]-d-h],[sc[0]-d-w,sc[1]-d-h],[sc[0]+d,sc[1]+d],[sc[0]-d-w,sc[1]+d]); });
-    var order=e._c>=0&&!L.fresh?[e._c].concat(C.map(function(c,i){ return i; }).filter(function(i){ return i!==e._c; })):C.map(function(c,i){ return i; }), got=-1;
-    for(var k=0;k<order.length&&got<0;k++){ var c=C[order[k]], x0=c[0], y0=c[1], x1=x0+w, y1=y0+h;
-      if(x0<ML_PAD||y0<ML_PAD||x1>VW-ML_PAD||y1>VH-ML_PAD) continue;
-      if(mlHits(x0,y0,x1,y1,panels)||mlHits(x0,y0,x1,y1,obst)||mlHits(x0,y0,x1,y1,taken)||mlHits(x0,y0,x1,y1,L.rects)) continue;
-      got=order[k]; }
+    if(!e._w){ var b=e.getBoundingClientRect(); e._w=Math.ceil(b.width); e._h=Math.ceil(b.height);
+      if(t.area){ e.classList.add("pl-two"); b=e.getBoundingClientRect(); e._w2=Math.ceil(b.width); e._h2=Math.ceil(b.height); e.classList.remove("pl-two"); } }
+    var C=plateRoom(t,e._w,e._h,e._w2,e._h2), had=e._c>=0&&!L.fresh, order=C.map(function(c,i){ return i; }); if(had) order=[e._c].concat(order.filter(function(i){ return i!==e._c; }));   /* the place it had is kept */
+    var got=plateSeek(t,e,C,order,had,S,VW,VH,panels,obst,taken,lines,null);
     if(got<0){ e.style.visibility="hidden"; e._on=false; return; }
-    e._c=got; var q=C[got], tx=Math.round(q[0])+","+Math.round(q[1]);
-    if(e._tx!==tx){ e.style.transform="translate("+Math.round(q[0])+"px,"+Math.round(q[1])+"px)"; e._tx=tx; }
-    e.style.visibility=""; e._on=true; L.shown++; L.rects.push([q[0],q[1],q[0]+w,q[1]+h]); if(t.id) L.on[t.id]=true;
+    e._r=platePut(e,C,got); e.style.visibility=""; e._on=true; L.shown++; L.rects.push(e._r); L.on[nm]=true;
   });
 }
 var ECH_RANK={army:0,corps:1,div:2,bde:3};
@@ -5655,7 +5815,7 @@ function mlCollect(){
   function text(key,cat,cls,str,col,w,o){
     var it=mlItem(key,"mlt "+cls);
     mlContent(it,[str,col,PL].join("|"),esc(str),[PL,col]);
-    it.world.copy(w); o.cat=cat; return add(it,o);
+    it.world.copy(w); o.cat=cat; it.words=str; return add(it,o);
   }
   function fstate(id){ var f=FORMATIONS[id], rd=aggregates[id]&&aggregates[id].rd;   /* Stage 5E: as drawn; an aggregate as its formations' reading (S-1) */
     if(rd&&rd.p&&!rd.whole) return {st:liveStatus(id,curPhase),cf:rd.cf,know:rd.know,strength:null};
@@ -6105,7 +6265,7 @@ function mlLayout(){
      motion, as the layer's own items do; laid out first, before the layer, in the modes that ask it (PLATE.NAMES "framed", "rest", "always"), the layer
      then placing round it as round a symbol */
   PLATE.letters.fresh=(strat==="build");
-  var plPre=plateFirst(); if(plPre){ plateLetters(VW,VH,panels,obst,[],true); obst=obst.concat(PLATE.letters.rects); }
+  var plPre=plateFirst(); if(plPre){ plateLetters(VW,VH,panels,obst,[],{}); obst=obst.concat(PLATE.letters.rects); }
   while(nk<order.length&&order[nk].keep) nk++;
   for(var ik=0;ik<nk;ik++){ var kt=order[ik]; kt.held=false; if(!(mlPlaceItem(kt,VW,VH,panels,obst)||mlWrapPlace(kt,VW,VH,panels,obst))) kt.state="dropped"; }
   /* WP-08 (CL-MAP-09): an arrow's label that only names its formation, withheld while the formation's own counter or name is in view in this pass
@@ -6130,20 +6290,29 @@ function mlLayout(){
   /* UI/UX step 5 (PLATE.NAMES "counters"): while the plate stands, the base lettering laid out once the counters are placed, before every other item
      of the layer, which then places round it as round a symbol: the counters keep their places, the labels make room for the villages' names */
   var plMid=false;
-  /* a village's own place label, withheld (neither placed nor dropped) while the base lettering, laid before it, names the village */
-  function plateNamed(it){ return it.cat==="place"&&(plPre||plMid)&&!!it.pick&&!it.keep&&PLATE.letters.on[it.pick.id]===true; }
+  /* a label of the paper map withheld (neither placed nor dropped) because its village is named already in this pass: by the base lettering, laid before it
+     (its own place's label; since PR 4 an objective's too, where it is only the name), or by another label of the layer (vnamed, PR 4). An objective's
+     label that says more than the name is laid out, and where it finds room the base name stands down for it (plateDown, after the pass) */
+  var vnamed={};
+  function plateNamed(it){ var v=mode==="staff"&&!it.keep?plateVillageOf(it):null; if(!v) return false;
+    return !!vnamed[v]||!it.vnote&&(plPre||plMid)&&PLATE.letters.on[v]===true; }
+  function plateNames(it){ var v=mode==="staff"?plateVillageOf(it):null; if(v) vnamed[v]=true; }
   function plateMidAt(it){ if(plMid||plPre||it.cat==="counter"||PLATE.NAMES!=="counters"||!plateOn()||!plateLettersOn()) return;
-    plMid=true; plateLetters(VW,VH,panels,obst,ML.taken.slice(),true); Array.prototype.push.apply(obst,PLATE.letters.rects); }
+    plMid=true; plateLetters(VW,VH,panels,obst,ML.taken.slice(),vnamed); Array.prototype.push.apply(obst,PLATE.letters.rects); }
   function runRest(s){
     if(s==="persist"){   /* at rest after motion: every place that still fits is kept first, in priority order; then the others by the full search,
                             into the room left: nothing drawn moves to make room for another (no reshuffle) */
       var later=[];
-      for(var i=nk;i<order.length;i++){ var it=order[i]; it.held=false; plateMidAt(it); if(calm(it)){ it.state="calm"; continue; } if(dupDrawn(it)||plateNamed(it)){ it.state="withheld"; continue; } if(it.el===foc||!mlHoldTry(it,VW,VH,panels,obst)) later.push(it); }
-      later.forEach(function(it){ if(dupDrawn(it)||plateNamed(it)){ it.state="withheld"; return; } if(!mlPlaceItem(it,VW,VH,panels,obst)) it.state="dropped"; });
+      for(var i=nk;i<order.length;i++){ var it=order[i]; it.held=false; plateMidAt(it); if(calm(it)){ it.state="calm"; continue; } if(dupDrawn(it)||plateNamed(it)){ it.state="withheld"; continue; } if(it.el===foc||!mlHoldTry(it,VW,VH,panels,obst)) later.push(it); else plateNames(it); }
+      later.forEach(function(it){ if(dupDrawn(it)||plateNamed(it)){ it.state="withheld"; return; } if(!mlPlaceItem(it,VW,VH,panels,obst)) it.state="dropped"; else plateNames(it); });
       return; }
-    for(var j=nk;j<order.length;j++){ var jt=order[j]; jt.held=false; plateMidAt(jt); if(calm(jt)){ jt.state="calm"; jt.room2=0; continue; } if(dupDrawn(jt)||plateNamed(jt)){ jt.state="withheld"; jt.room2=0; continue; } if(!placeRest(jt,s)) jt.state="dropped"; }
+    for(var j=nk;j<order.length;j++){ var jt=order[j]; jt.held=false; plateMidAt(jt); if(calm(jt)){ jt.state="calm"; jt.room2=0; continue; } if(dupDrawn(jt)||plateNamed(jt)){ jt.state="withheld"; jt.room2=0; continue; } if(!placeRest(jt,s)) jt.state="dropped"; else plateNames(jt); }
   }
+  for(var iv=0;iv<nk;iv++) if(order[iv].state==="on") plateNames(order[iv]);   /* the never-dropped, placed before the rest: a village selected */
   runRest(strat);
+  if(plPre||plMid) Object.keys(vnamed).forEach(plateDown);
+  /* and once the layer stands */
+  if(plMid) plateClear(elig,VW,VH,panels,obst);
   order.forEach(function(it){
     if(it.state==="withheld"){ st.withheld++; return; }   /* WP-08: neither placed nor dropped: its formation's name stands for it */
     if(it.state==="calm"){ st.calm++; return; }   /* UI/UX step 2: neither placed nor dropped: Watch's set while the clock plays */
@@ -6166,7 +6335,8 @@ function mlLayout(){
     fit.rect=pick; fit.state="on"; fit.lead=true; fit.forced=true; fit.el.classList.add("ml-forced");
   }
   mlGrow(elig,VW,VH,panels,obst);   /* UI/UX step 2: a live event's plate at t-live where it stands clear */
-  if(!plPre&&!plMid) plateLetters(VW,VH,panels,obst,ML.taken.concat(elig.filter(function(it){ return it.grow; }).map(function(it){ return [it.grow[0],it.grow[1],it.grow[0]+it.w1,it.grow[1]+it.h1]; })),false);   /* UI/UX step 5: else after the layer, in the room it leaves */
+  var nlines=PHONE?plateLines(elig,VW,VH):null;   /* PR 4: on a phone a name stands clear of the layer's leader lines */
+  if(!plPre&&!plMid) plateLetters(VW,VH,panels,obst,ML.taken.concat(elig.filter(function(it){ return it.grow; }).map(function(it){ return [it.grow[0],it.grow[1],it.grow[0]+it.w1,it.grow[1]+it.h1]; })),vnamed,nlines);   /* UI/UX step 5: else after the layer, in the room it leaves */
   /* Stage 8, 8C: what each item held, for the next pass (a place the layout gave it, against its anchor; not the focus's forced place), and
      its fade: from its alpha toward 1 if drawn, 0 if not, by the wall-clock time since its last pass over FADE_MS; at once where fades are off
      (a fresh view, reduced motion) or the item is new to the layer. A leaving item with alpha left is a remnant at its last drawn place.
@@ -10929,6 +11099,37 @@ function wp08Checks(){
    since the label pass saw no lights), and the shadow map is drawn once a frame (the label pass sees the lights now, so it must not draw it
    again). (2) CL-PERF-13: MAPCAM.freeRect returns the search's own rectangle, searches once for inputs it has seen, again for new inputs, and a
    caller's change to a returned rectangle does not reach the next call */
+/* PR 4 (MA-16): one name for one village on the paper map */
+function oneNameChecks(){
+  var out=[], K={t:clock,mode:mode,pres:presentation,cv:commandView,map:MAPCAM.state(),sel:selection?[selection.kind,selection.id]:null};
+  function ck(n,ok,d){ out.push({name:n,ok:!!ok,detail:d}); }
+  function guard(n,fn){ try{ fn(); }catch(e){ ck(n,false,"threw: "+e.message+" "+String(e.stack||"").split("\n")[1]); } }
+  function enter(){ select(null,null); if(presentation!=="study") setPresentation("study"); if(mode!=="staff") setMode("staff"); MAPCAM.frameField(true); updateVisibility(); mlLayout(); }
+  if(playing) stopPlay();
+  try{
+    if(commandView!=="none") setCommandView("none");
+    var N8="no village of the paper map named twice (December 2026 roadmap, PR 4; MA-16): at every full hour, with each of the twelve selected and after a pan, by the base lettering, its own place's label and an objective's together; a label that says more than the name in place of the base name";
+    guard(N8,function(){
+      var bad=[], n=0, more={}, sel=0, held=0;
+      function names(tag){ var L=[]; [].forEach.call(document.querySelectorAll("#paperletters .pl-name"),function(e){ if(!e.hidden&&e.style.visibility!=="hidden") L.push(["the base lettering",e.textContent]); });
+        for(var k in ML.items){ var it=ML.items[k]; if(it.eFrame===ML.frame&&it.state==="on"&&it.cat!=="counter") L.push([k,it.el.textContent.trim()]); }
+        plateBase().forEach(function(t){ var v=plateNameOf(t), S=L.filter(function(q){ return q[1]===v||q[1].indexOf(v+" \u2014")===0; }); n+=S.length; S.forEach(function(q){ if(q[1]!==v) more[q[1]]=1; });
+          if(S.length>1) bad.push(tag+": "+v+" by "+S.map(function(q){ return q[0]; }).join(" and "));
+          /* and by the rule while the plate stands (the names laid before the layer's own), whatever room there was: a label that is only the name, its village named already, is withheld, never left to find a place */
+          if(S.length&&plateOn()) for(var k2 in ML.items){ var o=ML.items[k2]; if(o.eFrame===ML.frame&&(o.cat==="place"||o.cat==="objective")&&!o.keep&&o.el.textContent.trim()===v&&k2!==S[0][0]){ held++; if(o.state!=="withheld"&&o.state!=="offscreen"&&o.state!=="panel") bad.push(tag+": "+k2+" "+o.state+", not withheld though "+v+" is named"); } } }); return L; }
+      for(var t=T_MIN;t<=T_MAX;t+=60){ setClock(t,{instant:true,force:true,camera:false}); enter(); names(fmtClock(t)); }
+      setClock(PHASES[2].t0,{instant:true,force:true,camera:false}); enter(); names(fmtClock(PHASES[2].t0));   /* the phase whose objective says more than a name */
+      setClock(780,{instant:true,force:true,camera:false}); enter(); PLATE_TWELVE.forEach(function(t){ if(!t.id) return; select("t",t.id); updateVisibility(); mlLayout(); sel++; names("13:00, "+plateNameOf(t)+" selected"); });
+      select(null,null); MAPCAM.pan(40,20); updateVisibility(); mlLayout(); names("13:00 after a pan");
+      ck(N8,!bad.length&&n>0&&(held>0||PHONE),bad.length?"WRONG: "+bad.slice(0,8).join("; "):n+" names at the full hours, with "+sel+" villages selected in turn and after a pan, none twice, "+held+" labels of the layer withheld for them"+(Object.keys(more).length?"; in place of a base name: "+Object.keys(more).join(", "):""));
+    });
+  } finally {
+    if(mode!==K.mode) setMode(K.mode); if(presentation!==K.pres) setPresentation(K.pres); if(commandView!==K.cv) setCommandView(K.cv);
+    if(K.sel) select(K.sel[0],K.sel[1]); else select(null,null);
+    setClock(K.t,{instant:true,force:true,camera:false}); if(mode==="staff") MAPCAM.restore(K.map); updateVisibility(); requestRender(3);
+  }
+  return out;
+}
 /* UI/UX roadmap step 4 (docs/UX_ART_AUDIT.md UA-03, UA-04): the first frame. The key's grade rows (one per position grade, CONF_TEXT's words, first in
    the key wherever the letters are drawn, in the "?" sheet's copy too, no timing grade among them) and the welcome's rows (three, each with its
    sample, then the two actions, then the key's button; the card a modal dialog, its primary focused) */
@@ -11023,9 +11224,36 @@ function ux5Checks(){
   function guard(n,fn){ try{ fn(); }catch(e){ ck(n,false,"threw: "+e.message+" "+String(e.stack||"").split("\n")[1]); } }
   function box(id){ var e=document.getElementById(id); if(!e||e.hidden||getComputedStyle(e).display==="none") return null; var r=e.getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]; }
   function enter(){ select(null,null); if(presentation!=="study") setPresentation("study"); if(mode!=="staff") setMode("staff"); MAPCAM.frameField(true); updateVisibility(); mlLayout(); }
+  /* every formation's place each `step` minutes of the day it is on the field: [who and when, map point] */
+  function dayPlaces(step){ var L=[]; Object.keys(FORMATIONS).forEach(function(id){ if(!FORMATIONS[id].track) return;
+    for(var t=T_MIN;t<=T_MAX;t+=step) if(!notYetAt(id,t)&&!goneAt(id,t)) L.push([id+" "+fmtClock(t),posAtClock(id,t)]); }); return L; }
+  function finishTween(){ var n=0; if(tween) mlReset("tween ended at once"); while(tween&&n<4){ tween(performance.now()+1e7); n++; } }
   if(playing) stopPlay();
   try{
     if(commandView!=="none") setCommandView("none");
+    var N6="the sheet ends at the neatline (December 2026 roadmap, PR 4; MA-32): while the plate stands a sheet of the surround's colour drawn last over everything beyond its inner line, the label pass cut there, the map layer and the base lettering too; whole again after a pan, in Clean and on the landscape";
+    guard(N6,function(){
+      var bad=[], C=PLATE.clip, L=document.getElementById("paperletters"), calls=[]; if(PHONE){ ck(N6,true,"below 720 px: no neatline, the sheet whole"); return; }
+      function css(e){ var m=/inset\(([^)]*)\)/.exec(e.style.clipPath||""); return m?m[1].split(/[ ,]+/).map(parseFloat):null; }
+      function stands(tag){ var nb=box("neatline"), VW=renderer.domElement.clientWidth, VH=viewH(); if(!nb||!C.mesh||!C.mesh.visible){ bad.push(tag+": the neatline or the sheet over what is beyond it not drawn"); return; }
+        var P=C.mesh.geometry.attributes.position, q=[(P.getX(4)+1)/2*VW,(1-P.getY(4))/2*VH,(P.getX(6)+1)/2*VW,(1-P.getY(6))/2*VH];   /* the hole in it, read from its own corners */
+        for(var i=0;i<4;i++){ if(Math.abs(P.getX(i))!==1||Math.abs(P.getY(i))!==1) bad.push(tag+": the sheet does not reach the screen's corner "+i);
+          var s=i<2?1:-1; if(!(s*(q[i]-nb[i])>=3.99&&s*(q[i]-nb[i])<=5.01)) bad.push(tag+": the hole's side "+i+" at "+q[i].toFixed(2)+", not on the neatline's inner line ("+nb[i]+")"); }
+        if(C.mat.depthTest||C.mat.depthWrite||!(C.mesh.renderOrder>=1e6)||C.mat.uniforms.uC.value.getHex()!==PLATE.surr.mat.color.getHex()) bad.push(tag+": the sheet not drawn last, without depth, in the surround's colour");
+        [["the map layer",ML.root],["the base lettering",L]].forEach(function(e){ var c=css(e[1]), w=[q[1],VW-q[2],VH-q[3],q[0]]; if(!c||c.length!==4||c.some(function(v,i){ return Math.abs(v-w[i])>0.5; })) bad.push(tag+": "+e[0]+" not cut at the neatline"); }); return q; }
+      function whole(tag){ if(C.mesh&&C.mesh.visible||css(ML.root)||css(L)) bad.push(tag+": the sheet still cut"); }
+      setClock(570,{instant:true,force:true,camera:false}); enter(); var q=stands("as entered");
+      if(q&&FX.on){ var ss=renderer.setScissor, st=renderer.setScissorTest, rr=renderer.render, on=false;
+        renderer.setScissor=function(x,y,w,h){ calls.push([x,y,w,h]); return ss.apply(renderer,arguments); }; renderer.setScissorTest=function(b){ on=b; return st.apply(renderer,arguments); };
+        renderer.render=function(sc,cm){ if(sc===scene) calls.push(on?"cut":"whole"); };   /* the passes counted, none drawn */
+        try{ renderFX(); } finally { renderer.setScissor=ss; renderer.setScissorTest=st; renderer.render=rr; }
+        var want=["whole",[q[0],viewH()-q[3],q[2]-q[0],q[3]-q[1]],"cut"];
+        if(calls.length!==3||calls[0]!==want[0]||calls[2]!==want[2]||want[1].some(function(v,i){ return Math.abs(v-calls[1][i])>0.5; })||on) bad.push("the passes "+JSON.stringify(calls)+(on?", the scissor left on":"")+", not "+JSON.stringify(want)); requestRender(2); }
+      MAPCAM.pan(40,0); updateVisibility(); mlLayout(); whole("after a pan");
+      enter(); stands("framed again"); setPresentation("map"); updateVisibility(); mlLayout(); whole("in Clean"); setPresentation("study");
+      enter(); setMode("terrain"); updateVisibility(); mlLayout(); whole("on the landscape");
+      ck(N6,!bad.length,bad.length?"WRONG: "+bad.slice(0,8).join("; "):"cut at "+q.map(function(v){ return +v.toFixed(1); }).join(", ")+(FX.on?"; the world pass whole, the label pass cut":"")+"; whole after a pan, in Clean and on the landscape");
+    });
     var N1="the paper plate as entered (UI/UX step 5, UA-08): north up, the field as it lies ("+GEOREF.ROT_DEG.toFixed(2)+" degrees from the screen's axes), the neatline round the free map, the surround in the paper's tone, the contours drawn";
     guard(N1,function(){
       var bad=[]; setClock(570,{instant:true,force:true,camera:false}); enter();
@@ -11037,10 +11265,10 @@ function ux5Checks(){
       var C=MAPCAM.field.map(function(q){ return MAPCAM.toScreen(q[0],q[1]); });
       C.forEach(function(c,i){ var d=C[(i+1)%4], a=Math.atan2(d[1]-c[1],d[0]-c[0])*180/Math.PI, m=((a%90)+90)%90, e=Math.min(Math.abs(m-GEOREF.ROT_DEG),Math.abs(90-m-GEOREF.ROT_DEG));
         if(e>0.05) bad.push("the field's edge "+i+" at "+m.toFixed(3)+" degrees, not "+GEOREF.ROT_DEG); });
-      var f=MAPCAM.freeRect(MAPCAM.fieldExt()), nb=box("neatline"), o=PLATE.OUT;
+      var F=MAPCAM.frame(), f=F.rect, nb=box("neatline"), o=PLATE.OUT;   /* PR 4: the rectangle the battle was framed in, and its ground on the screen (N5 has the formations) */
       if(!nb) bad.push("no neatline"); else { var want=[f[0]-o,f[1]-o,f[2]+o,f[3]+o]; if(want.some(function(v,i){ return Math.abs(v-nb[i])>0.75; })) bad.push("the neatline at "+nb.map(Math.round)+", not "+want); }
-      var fb=[Math.min.apply(null,C.map(function(c){ return c[0]; })),Math.min.apply(null,C.map(function(c){ return c[1]; })),Math.max.apply(null,C.map(function(c){ return c[0]; })),Math.max.apply(null,C.map(function(c){ return c[1]; }))];
-      if(nb&&(fb[0]<nb[0]+5-0.5||fb[1]<nb[1]+5-0.5||fb[2]>nb[2]-5+0.5||fb[3]>nb[3]-5+0.5)) bad.push("the field's box "+fb.map(Math.round)+" beyond the neatline's inner line");
+      var G=F.pts.map(function(q){ return MAPCAM.toScreen(q[0],q[1]); }), fb=[Math.min.apply(null,G.map(function(c){ return c[0]; })),Math.min.apply(null,G.map(function(c){ return c[1]; })),Math.max.apply(null,G.map(function(c){ return c[0]; })),Math.max.apply(null,G.map(function(c){ return c[1]; }))], d=F.pad;
+      if(fb[0]<f[0]+d-0.5||fb[1]<f[1]+d-0.5||fb[2]>f[2]-d+0.5||fb[3]>f[3]-d+0.5) bad.push("the framed ground's box "+fb.map(Math.round)+" not "+d+" px inside "+f.map(Math.round));
       var S=PLATE.surr, fx=!!(FX.on&&FX.matComp), ex=fx?FX.matComp.uniforms.exposure.value:1, c=plateTone(fx,ex);
       if(!(S.mesh&&S.mesh.visible&&S.mesh.parent===world.apron&&S.mesh.geometry===world.apron.geometry)) bad.push("the surround not drawn over the apron with its geometry");
       else if(Math.abs(S.mat.color.r-c.r)>1e-6||Math.abs(S.mat.color.g-c.g)>1e-6||Math.abs(S.mat.color.b-c.b)>1e-6||S.mat.toneMapped!==false||S.mat.fog!==false) bad.push("the surround's colour or its tone mapping not the paper's tone");
@@ -11049,6 +11277,23 @@ function ux5Checks(){
       if(S.mesh.visible) bad.push("the surround drawn on the landscape");
       if(box("neatline")||box("cartouche")) bad.push("the neatline or the cartouche drawn on the landscape");
       ck(N1,!bad.length,bad.length?"WRONG: "+bad.join("; "):"north "+brg.toFixed(3)+" degrees; edges "+GEOREF.ROT_DEG.toFixed(3)+"; neatline "+(nb||[]).map(Math.round)+"; surround "+(fx?"through the curve's inverse":"untoned"));
+    });
+    var N7="the Pratzen Heights and the Goldbach lettered as entered at every full hour of the day (December 2026 roadmap, PR 4; MA-16), in the page's names for them, after the counters and before the twelve villages: the heights' name on the plateau, the stream's beside it, over no counter, panel or other name";
+    guard(N7,function(){
+      var bad=[], n=0, WANT=[["pratzen","Pratzen Heights"],["goldbach","Goldbach stream"]], ids=plateBase().map(function(t){ return t.id||t.v; }); if(PHONE){ ck(N7,true,"below 720 px: laid out after the layer, where it leaves room"); return; }
+      if(ids[0]!=="pratzen"||ids[1]!=="goldbach"||ids.length!==14) bad.push("the base lettering's order: "+ids.slice(0,3).join(", ")+" ("+ids.length+" names)");
+      WANT.forEach(function(q){ if(!FEATURES.some(function(f){ return f.id===q[0]&&f.name===q[1]; })) bad.push(q[1]+" is not the page's name for "+q[0]); });
+      for(var t=T_MIN;t<=T_MAX;t+=60){ setClock(t,{instant:true,force:true,camera:false}); enter();
+        WANT.forEach(function(q){ var e=PLATE.letters.el[q[1]], h=fmtClock(t)+": "+q[1]; if(!e||e.hidden||e.style.visibility==="hidden"||e.textContent!==q[1]){ bad.push(h+" not lettered"); return; } n++;
+          var r=e.getBoundingClientRect(), b=[r.left,r.top,r.right,r.bottom], nb=box("neatline"), near=1e9, i, s;
+          if(!nb||b[0]<nb[0]+5||b[1]<nb[1]+5||b[2]>nb[2]-5||b[3]>nb[3]-5) bad.push(h+" not inside the neatline");
+          if(q[0]==="pratzen"){ var on=false, k=GEOREF.MAP_PER_WORLD, o=GEOREF.WORLD_ORIGIN; for(var bx=0;bx<=12;bx++) for(var by=0;by<=4;by++){ var g=MAPCAM.toGround(b[0]+(b[2]-b[0])*bx/12,b[1]+(b[3]-b[1])*by/4); if(onPlateau([g[0]*k+o[0],g[1]*k+o[1]])) on=true; } if(!on) bad.push(h+" not on the plateau"); }
+          else { for(i=1;i<GOLDBACH_M.length;i++) for(var k=0;k<=20;k++){ var p=[GOLDBACH_M[i-1][0]+(GOLDBACH_M[i][0]-GOLDBACH_M[i-1][0])*k/20,GOLDBACH_M[i-1][1]+(GOLDBACH_M[i][1]-GOLDBACH_M[i-1][1])*k/20], w=W(p[0],p[1]); s=MAPCAM.toScreen(w[0],w[1]);
+              near=Math.min(near,Math.hypot(s[0]-Math.max(b[0],Math.min(s[0],b[2])),s[1]-Math.max(b[1],Math.min(s[1],b[3])))); } if(near>9) bad.push(h+" "+near.toFixed(1)+" px from the stream"); }
+          for(var id in ML.items){ var it=ML.items[id]; if(it.eFrame===ML.frame&&it.state==="on"&&it.rect&&b[0]<it.rect[2]-0.5&&b[2]>it.rect[0]+0.5&&b[1]<it.rect[3]-0.5&&b[3]>it.rect[1]+0.5) bad.push(h+" under "+id); }
+          [].forEach.call(document.querySelectorAll("#paperletters .pl-name"),function(o){ if(o===e||o.hidden||o.style.visibility==="hidden") return; var z=o.getBoundingClientRect(); if(b[0]<z.right-0.5&&b[2]>z.left+0.5&&b[1]<z.bottom-0.5&&b[3]>z.top+0.5) bad.push(h+" over "+o.dataset.v); });
+        }); }
+      ck(N7,!bad.length,bad.length?"WRONG: "+bad.slice(0,8).join("; "):n+" names at "+(Math.floor((T_MAX-T_MIN)/60)+1)+" hours");
     });
     var N2="the layer inside the neatline while the plate stands (UI/UX step 5, UA-08): no item beyond its inner side, no counter outside it, at five clocks; a pan stands the plate down, the Overview's frame brings it back, Clean has none";
     guard(N2,function(){
@@ -11065,7 +11310,26 @@ function ux5Checks(){
       setPresentation("map"); updateVisibility(); mlLayout(); if(box("neatline")||box("cartouche")) bad.push("the plate drawn in Clean"); setPresentation("study");
       ck(N2,!bad.length&&seen>0,bad.length?"WRONG: "+bad.slice(0,8).join("; "):seen+" drawn items inside the neatline at 04:00, 09:00, 09:30, 12:00 and 15:00; down after a pan, back when framed, none in Clean");
     });
-    var N3="the cartouche (UI/UX step 5, UA-08): the date, the clock, the phase's title, its act and span; clear of every panel and of the field as entered; a panel to the layer; following the clock";
+    var N5="the paper map framed on the battle (December 2026 roadmap, PR 4; MA-16): every formation at every quarter hour of its day and the twelve villages inside the neatline; one area at every hour, drawn at least 1.5 times larger than the whole sheet's fit; a panel that opens moves nothing; the whole sheet in the zoom's reach, the Overview's button back";
+    guard(N5,function(){
+      var bad=[], n=0, out={}, E=MAPCAM.east, N=MAPCAM.north; if(PHONE){ ck(N5,true,"below 720 px: no neatline (the harness's phone-390-paper)"); return; }
+      setClock(570,{instant:true,force:true,camera:false}); enter(); var nb=box("neatline"), g=PLATE.IN+3, s0=MAPCAM.state();
+      if(!nb){ ck(N5,false,"WRONG: no neatline"); return; }
+      dayPlaces(15).concat(PLATE_TWELVE.map(function(t){ return [plateNameOf(t),plateAt(t)]; })).forEach(function(q){ var w=W(q[1][0],q[1][1]), s=MAPCAM.toScreen(w[0],w[1]); n++;
+        if(!(s[0]>=nb[0]+g&&s[1]>=nb[1]+g&&s[0]<=nb[2]-g&&s[1]<=nb[3]-g)) out[q[0]]=s.map(Math.round).join(","); });
+      Object.keys(out).slice(0,6).forEach(function(k){ bad.push(k+" at "+out[k]+", beyond the neatline"); });
+      function same(tag){ var s=MAPCAM.state(); if(Math.abs(s.x-s0.x)>1e-6||Math.abs(s.z-s0.z)>1e-6||Math.abs(s.wpp-s0.wpp)>1e-9) bad.push(tag+": the plan moved"); }
+      [T_MIN,720,T_MAX].forEach(function(t){ setClock(t,{instant:true,force:true,camera:false}); enter(); same(fmtClock(t)); });
+      setClock(570,{instant:true,force:true,camera:false}); enter(); select("f","sthilaire"); finishTween(); syncViewOffset(true); updateVisibility(); mlLayout(); same("a formation selected"); select(null,null);
+      var X=MAPCAM.field.map(function(q){ return q[0]*E.x+q[1]*E.z; }), Y=MAPCAM.field.map(function(q){ return q[0]*N.x+q[1]*N.z; }), xw=Math.max.apply(null,X)-Math.min.apply(null,X), yh=Math.max.apply(null,Y)-Math.min.apply(null,Y), r=MAPCAM.freeRect([xw,yh]);
+      var k=Math.max(xw/(r[2]-r[0]),yh/(r[3]-r[1]))/s0.wpp; if(!(k>=1.5)) bad.push("the battle drawn "+k.toFixed(2)+" times the whole sheet's fit, under 1.5");
+      for(var i=0;i<40;i++) MAPCAM.zoomAt((r[0]+r[2])/2,(r[1]+r[3])/2,1.2); updateVisibility(); mlLayout();
+      if(!MAPCAM.field.every(function(q){ var s=MAPCAM.toScreen(q[0],q[1]); return s[0]>=r[0]&&s[1]>=r[1]&&s[0]<=r[2]&&s[1]<=r[3]; })) bad.push("zoomed out to the limit, the whole sheet not in the free map");
+      if(box("neatline")) bad.push("the neatline still drawn after a zoom");
+      document.querySelector('.van-btn[data-v="plan"]').click(); finishTween(); updateVisibility(); mlLayout(); same("the Overview's button"); if(!box("neatline")) bad.push("no neatline after the Overview's button");
+      ck(N5,!bad.length,bad.length?"WRONG: "+bad.slice(0,8).join("; "):n+" places inside, "+k.toFixed(2)+" times the whole sheet's fit; the same at 04:00, 12:00 and the day's end, with a formation selected and after the Overview's button; the whole sheet in reach");
+    });
+    var N3="the cartouche (UI/UX step 5, UA-08): the date, the clock, the phase's title, its act and span; clear of every panel and of every place a formation or a named place stands at, all day; a panel to the layer; following the clock";
     guard(N3,function(){
       var bad=[]; if(PHONE){ ck(N3,true,"below 720 px: no cartouche (the dispatch sheet states the moment)"); return; }
       [570,840].forEach(function(t){ setClock(t,{instant:true,force:true,camera:false}); enter();
@@ -11076,13 +11340,13 @@ function ux5Checks(){
         if(!b||b.textContent!==PHASES[curPhase].title) bad.push(fmtClock(t)+": its title “"+(b&&b.textContent)+"”, the phase's “"+PHASES[curPhase].title+"”");
         if(window.innerWidth>=720&&(!i||i.textContent!==w.s)) bad.push(fmtClock(t)+": its line “"+(i&&i.textContent)+"”, not “"+w.s+"”");
         mlPanels().forEach(function(q){ if(cb[0]<q[2]&&cb[2]>q[0]&&cb[1]<q[3]&&cb[3]>q[1]) bad.push(fmtClock(t)+": over a panel at "+q.map(Math.round)); });
-        var C=MAPCAM.field.map(function(q){ return MAPCAM.toScreen(q[0],q[1]); });
-        function inside(x,y){ var s=0; for(var j=0;j<4;j++){ var a=C[j], d=C[(j+1)%4], c2=(d[0]-a[0])*(y-a[1])-(d[1]-a[1])*(x-a[0]); s+=c2>0?1:c2<0?-1:0; } return Math.abs(s)===4; }
-        for(var y=cb[1];y<=cb[3];y+=4) for(var x=cb[0];x<=cb[2];x+=4) if(inside(x,y)){ bad.push(fmtClock(t)+": over the field at "+Math.round(x)+","+Math.round(y)); y=1e9; break; }
+        /* PR 4: over a corner of the sheet it may stand, never over a place where a formation stands at a quarter hour of the day, a village or a place the map names */
+        dayPlaces(15).concat(FEATURES.map(function(f){ return [f.name,f.p]; }),VILLAGES.map(function(v){ return [v[0],[v[1],v[2]]]; })).forEach(function(q){ var w=W(q[1][0],q[1][1]), s=MAPCAM.toScreen(w[0],w[1]);
+          if(s[0]>cb[0]&&s[0]<cb[2]&&s[1]>cb[1]&&s[1]<cb[3]) bad.push(fmtClock(t)+": over "+q[0]+" at "+s.map(Math.round)); });
         if(plateObstacles().every(function(q){ return !(Math.abs(q[0]-PLATE.cart[0])<0.5&&Math.abs(q[1]-PLATE.cart[1])<0.5); })) bad.push(fmtClock(t)+": not a panel to the layer");
         for(var k in ML.items){ var it=ML.items[k]; if(it.eFrame!==ML.frame||it.state!=="on"||!it.rect) continue; var r=it.rect;
           if(r[0]<cb[2]&&r[2]>cb[0]&&r[1]<cb[3]&&r[3]>cb[1]) bad.push(fmtClock(t)+": "+k+" drawn over it"); } });
-      ck(N3,!bad.length,bad.length?"WRONG: "+bad.slice(0,8).join("; "):"09:30 and 14:00: its words as the data give them, "+PLATE.stats.cart+" of the neatline, clear of the panels and the field, nothing drawn over it");
+      ck(N3,!bad.length,bad.length?"WRONG: "+bad.slice(0,8).join("; "):"09:30 and 14:00: its words as the data give them, "+PLATE.stats.cart+" of the neatline, clear of the panels and of every formation's and named place's ground, nothing drawn over it");
     });
     var N4="the twelve villages' names (UI/UX step 5, UA-08; decision 302 (b) reopened, option (b)): each once, as the page names it; while the plate stands laid after the counters, none moving a counter; beside its village, over no drawn item, panel or the cartouche; its own place label withheld; after a pan after the layer; none in Clean or on the landscape";
     guard(N4,function(){
@@ -11092,7 +11356,7 @@ function ux5Checks(){
       function rects(){ var R={}; for(var k in ML.items){ var it=ML.items[k]; if(it.eFrame===ML.frame&&it.state==="on"&&it.rect&&it.cat==="counter") R[k]=it.rect.map(function(v){ return Math.round(v*10)/10; }).join(","); } return R; }
       function judge(tag,first){ var els=[].slice.call(host.querySelectorAll(".pl-name")), drawn=0, P=mlPanels().concat(PLATE.cart?[PLATE.cart]:[]);
         want.forEach(function(n){ var m=els.filter(function(e){ return e.dataset.v===n; }); if(m.length!==1) bad.push(tag+": "+n+" "+m.length+" times"); });
-        els.forEach(function(e){ if(e.hidden||e.style.visibility==="hidden") return; var r=e.getBoundingClientRect(), b=[r.left,r.top,r.right,r.bottom]; drawn++;
+        els.forEach(function(e){ if(want.indexOf(e.dataset.v)<0||e.hidden||e.style.visibility==="hidden") return; var r=e.getBoundingClientRect(), b=[r.left,r.top,r.right,r.bottom]; drawn++;   /* the heights and the stream: N7 */
           var t=PLATE_TWELVE.filter(function(x){ return plateNameOf(x)===e.dataset.v; })[0], li=t&&t.id?ML.items["t:"+t.id]:null;
           if(li&&li.eFrame===ML.frame&&li.state==="on") bad.push(tag+": "+e.dataset.v+" named twice (its place label drawn too)");
           for(var k in ML.items){ var it=ML.items[k]; if(it.eFrame!==ML.frame||it.state!=="on"||!it.rect) continue; var q=it.rect; if(b[0]<q[2]-0.5&&b[2]>q[0]+0.5&&b[1]<q[3]-0.5&&b[3]>q[1]+0.5){ bad.push(tag+": "+e.dataset.v+" under "+k); break; } }
@@ -12170,12 +12434,13 @@ var AUSTERLITZ_DEBUG=(function(){
     o.pxkm=kmean;
     ck("paper map: one scale across the view (four places within 1%), and the scale bar correct to 1%", spread<=0.01&&sbErr<=0.01,
       "px per true km at the Pratzeberg, Sokolnitz, the Santon, Satschan: "+K.map(function(k){ return k.toFixed(2); }).join(", ")+" (spread "+(100*spread).toFixed(3)+"%); scale bar "+lab+" = "+bw.toFixed(1)+" px against "+(km*kmean).toFixed(1)+" (error "+(100*sbErr).toFixed(2)+"%)");
-    /* the whole modelled ground inside the free part of the screen */
-    var PN=mlPanels(), n=0, bad=0;
-    for(i=0;i<=36;i++) for(var j=0;j<=31;j++){ var x=-180+i*10, z=-155+j*10; _lv3.set(x,0,z).project(camera); var sx=(_lv3.x*0.5+0.5)*VW, sy=(-_lv3.y*0.5+0.5)*VH; n++;
+    /* the battle inside the free part of the screen (until the December 2026 roadmap's PR 4 the whole modelled ground, 1,147 points of it) */
+    var PN=mlPanels(), n=0, bad=0, pts=PLATE_TWELVE.map(function(t){ return plateAt(t); });
+    Object.keys(FORMATIONS).forEach(function(id){ if(FORMATIONS[id].track) for(var tq=T_MIN;tq<=T_MAX;tq+=15) if(!notYetAt(id,tq)&&!goneAt(id,tq)) pts.push(posAtClock(id,tq)); });
+    for(i=0;i<pts.length;i++){ var gp=W(pts[i][0],pts[i][1]); _lv3.set(gp[0],0,gp[1]).project(camera); var sx=(_lv3.x*0.5+0.5)*VW, sy=(-_lv3.y*0.5+0.5)*VH; n++;
       var off=sx<0||sy<0||sx>VW||sy>VH; for(var k2=0;!off&&k2<PN.length;k2++){ var q=PN[k2]; if(sx>=q[0]&&sx<=q[2]&&sy>=q[1]&&sy<=q[3]) off=true; } if(off) bad++; }
-    ck("paper map: the whole field is framed inside the part of the screen no panel covers", bad===0,
-      (n-bad)+" of "+n+" points of the modelled ground on screen and clear of every panel; "+(1/(worldPerPx(null)*GEOREF.KM_PER_MAP*2)).toFixed(1)+" px per km in the free rectangle "+MAPCAM.freeRect().join(","));
+    ck("paper map: the battle is framed inside the part of the screen no panel covers: every formation at every quarter hour of its day and the twelve villages", bad===0&&n>1500,
+      (n-bad)+" of "+n+" places on screen and clear of every panel; "+(1/(worldPerPx(null)*GEOREF.KM_PER_MAP*2)).toFixed(1)+" px per km in the free rectangle "+MAPCAM.freeRect().join(","));
     /* drawn and hidden */
     var hidden=[];
     [["trees",world.trees],["conifers",world.conifers],["scrub",world.scrub],["houses",world.houses],["roofs",world.roofs],["spires",world.spires],["chimneys",world.chimneys],
@@ -12892,7 +13157,7 @@ var AUSTERLITZ_DEBUG=(function(){
   }
   /* Stage 5B's sizes measured, not recomputed (T-6): the drawn frame of a ground patch (groundPatch: its uv is the w x d rectangle's own
      frame, u=(dx c - dz s)/w+0.5), from its corner nodes: |grad u| = 1/w, |grad v| = 1/d, the centre where u=v=0.5 */
-  function drawnFrame(m){ var P=m.geometry.attributes.position, UV=m.geometry.attributes.uv, X1=+String((m.userData.conf||m.userData.outline).dims).split("x")[0]+1, a=0, b=X1-1, c=P.count-X1;
+  function drawnFrame(m){ var P=m.geometry.attributes.position, UV=m.geometry.attributes.uv, q=String((m.userData.conf||m.userData.outline).dims).split("x"), X1=+q[0]+1, a=0, b=X1-1, c=X1*+q[1];   /* the cells in use, by their dims: the patch keeps room beyond them (groundPatch) */
     var dx=P.getX(b)-P.getX(a), dz=P.getZ(c)-P.getZ(a), ux=(UV.getX(b)-UV.getX(a))/dx, uz=(UV.getX(c)-UV.getX(a))/dz, vx=(UV.getY(b)-UV.getY(a))/dx, vz=(UV.getY(c)-UV.getY(a))/dz;
     var du=0.5-UV.getX(a), dv=0.5-UV.getY(a), det=ux*vz-uz*vx;
     return {w:1/Math.hypot(ux,uz), d:1/Math.hypot(vx,vz), x:P.getX(a)+(du*vz-dv*uz)/det, z:P.getZ(a)+(dv*ux-du*vx)/det}; }
@@ -12935,9 +13200,9 @@ var AUSTERLITZ_DEBUG=(function(){
           var S=TOKENS.sym.side[sideOfNation(r.f.nation)], col=lin(hexNum(S.base)), edge=lin(hexNum(S.edge)), lw=cf?OUTLINE.GRADE[g]:OUTLINE.LINE;
           if(cf) by[g]++;
           if(U.g!==g) bad.push(id+" at "+fmtClock(t)+": outlined as "+U.g+", graded "+g+(cf?"":" (off: the footprint)"));
-          else if(Math.abs(dr.w-2*U.mg-sz[0])>1e-3*Math.max(1,sz[0])||Math.abs(dr.d-2*U.mg-sz[1])>1e-3*Math.max(1,sz[1])||Math.abs(u.uIn.value.x-sz[0])>1e-6||Math.abs(u.uIn.value.y-sz[1])>1e-6)
+          else if(!(Math.abs(dr.w-2*U.mg-sz[0])<=1e-3*Math.max(1,sz[0])&&Math.abs(dr.d-2*U.mg-sz[1])<=1e-3*Math.max(1,sz[1]))||Math.abs(u.uIn.value.x-sz[0])>1e-6||Math.abs(u.uIn.value.y-sz[1])>1e-6)
             bad.push(id+" at "+fmtClock(t)+": "+g+" outlined round "+(dr.w-2*U.mg).toFixed(2)+" x "+(dr.d-2*U.mg).toFixed(2)+", the rule's "+sz[0].toFixed(2)+" x "+sz[1].toFixed(2));
-          else if(Math.hypot(dr.x-wq[0],dr.z-wq[1])>1e-3) bad.push(id+" at "+fmtClock(t)+": the outline centred "+Math.hypot(dr.x-wq[0],dr.z-wq[1]).toFixed(3)+" units off its position");
+          else if(!(Math.hypot(dr.x-wq[0],dr.z-wq[1])<=1e-3)) bad.push(id+" at "+fmtClock(t)+": the outline centred "+Math.hypot(dr.x-wq[0],dr.z-wq[1]).toFixed(3)+" units off its position");
           else if((u.uDisc.value>0.5)!==(g==="C")) bad.push(id+": "+g+" outlined as "+(u.uDisc.value>0.5?"a disc":"a rectangle"));
           else if(Math.abs(u.uCol.value.r-col.r)+Math.abs(u.uCol.value.g-col.g)+Math.abs(u.uCol.value.b-col.b)>1e-4||Math.abs(u.uEdge.value.r-edge.r)+Math.abs(u.uEdge.value.g-edge.g)+Math.abs(u.uEdge.value.b-edge.b)>1e-4) bad.push(id+": not its side's colours");
           else if(Math.abs(u.uLine.value-lw)>1e-9||Math.abs(u.uCase.value-2*lw)>1e-9) bad.push(id+": a line of "+u.uLine.value+" px on "+u.uCase.value+", want "+lw+" on "+(2*lw)); }); }); }
@@ -13934,12 +14199,16 @@ var AUSTERLITZ_DEBUG=(function(){
           near(d[0],ra[0])&&near(d[2],ra[2])&&near(d[3],tb[1])&&tools0.join()===tools1.join()&&lg0.join()===lg1.join()&&drawerShown(),
           "dossier "+d.map(Math.round).join(",")+", rail "+ra.map(Math.round).join(",")+", timebar top "+Math.round(tb[1])+(tools0.join()===tools1.join()?"":"; the tools moved")+(lg0.join()===lg1.join()?"":"; the legend moved"));
         select(null,null); }
-      /* the paper map frames the field in the free rectangle where it is drawn largest, never smaller than in the largest one */
+      /* the paper map frames the battle (the whole field until the December 2026 roadmap's PR 4) in the free rectangle where it is drawn largest, never
+         smaller than in the largest one; its ground read here from the data, every formation's place each minute and the twelve villages */
       setMode("staff"); tween=null; MAPCAM.frameField(true);
-      var N0=MAPCAM.north, E0=MAPCAM.east, A=MAPCAM.field.map(function(q){ return q[0]*E0.x+q[1]*E0.z; }), B=MAPCAM.field.map(function(q){ return q[0]*N0.x+q[1]*N0.z; });
+      var N0=MAPCAM.north, E0=MAPCAM.east, BG=PLATE_TWELVE.map(plateAt), pad=2*PLATE.PAD;
+      Object.keys(FORMATIONS).forEach(function(id){ if(FORMATIONS[id].track) for(var t=T_MIN;t<=T_MAX;t++) if(!notYetAt(id,t)&&!goneAt(id,t)) BG.push(posAtClock(id,t)); });
+      BG=BG.map(function(q){ return W(q[0],q[1]); });
+      var A=BG.map(function(q){ return q[0]*E0.x+q[1]*E0.z; }), B=BG.map(function(q){ return q[0]*N0.x+q[1]*N0.z; });
       var aw=Math.max.apply(null,A)-Math.min.apply(null,A), bh=Math.max.apply(null,B)-Math.min.apply(null,B), ra2=MAPCAM.freeRect(), rf=MAPCAM.freeRect([aw,bh]);
-      var wArea=Math.max(aw/(ra2[2]-ra2[0]),bh/(ra2[3]-ra2[1])), wNow=MAPCAM.state().wpp;
-      ck("paper map: the field is framed in the free rectangle where it is drawn largest", wNow<=wArea*(1+1e-9)&&Math.abs(wNow-Math.max(aw/(rf[2]-rf[0]),bh/(rf[3]-rf[1])))<1e-9,
+      var wArea=Math.max(aw/(ra2[2]-ra2[0]-pad),bh/(ra2[3]-ra2[1]-pad)), wNow=MAPCAM.state().wpp;
+      ck("paper map: the battle is framed in the free rectangle where it is drawn largest", wNow<=wArea*(1+1e-9)&&Math.abs(wNow-Math.max(aw/(rf[2]-rf[0]-pad),bh/(rf[3]-rf[1]-pad)))<1e-9,
         (GEOREF.UNITS_PER_KM/wNow).toFixed(1)+" px per km in "+(rf[2]-rf[0])+" x "+(rf[3]-rf[1])+" px; the largest free rectangle, "+(ra2[2]-ra2[0])+" x "+(ra2[3]-ra2[1])+" px, gives "+(GEOREF.UNITS_PER_KM/wArea).toFixed(1));
       setMode("terrain");
       document.body.classList.remove("st-still");
@@ -16815,6 +17084,7 @@ var AUSTERLITZ_DEBUG=(function(){
     wp10pChecks().forEach(function(c){ out.push(c); });   /* the final audits' Stage 6, WP-10 (the facings, the camp, the tier) */
     wp10gChecks().forEach(function(c){ out.push(c); });   /* the final audits' Stage 6, WP-10 (the crowns, the blocks among the buildings) */
     wp16Checks().forEach(function(c){ out.push(c); });   /* the final audits' Stage 7, WP-16 (the label pass's lights, the free rectangle kept) */
+    oneNameChecks().forEach(function(c){ out.push(c); });   /* the December 2026 roadmap's PR 4 (MA-16) */
     ux4Checks().forEach(function(c){ out.push(c); });   /* UI/UX roadmap step 4 (UA-03, UA-04: the first frame) */
     castChecks().forEach(function(c){ out.push(c); });   /* the December 2026 audit's MA-21: the opening's cast */
     ux5Checks().forEach(function(c){ out.push(c); });   /* UI/UX roadmap step 5 (UA-08: the paper plate) */

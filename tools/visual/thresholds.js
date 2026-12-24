@@ -163,6 +163,10 @@ const LAYER_MS=8;   /* section J's budget for one pass at 1600 x 900 on the harn
    off); the scale bar correct to 1%; no figure, roof, chimney, house or 3D tree drawn; hillshade, contours, village
    footprints, water, woods, draped arrows and counters drawn. The views that enter the paper map as a visitor does frame the
    whole modelled ground inside the unobstructed area (every sample point on screen and clear of every panel). All new. */
+/* The December 2026 roadmap's PR 4 (the owner's decision D4, 22 December 2026: decisions 25 and 238 reopened): the views that enter the paper map frame the
+   battle, not the whole modelled ground. FRAMED: every formation at every quarter hour of the day it is on the field and the twelve villages of the
+   base lettering inside the neatline (tools/visual/paperframe.js frameRead: about 1,780 places against the plate's own line and every panel; without a
+   neatline, on a phone, inside the free rectangle), in place of 1,147 samples of the modelled ground clear of every panel */
 const PAPER={north:0.5, spread:0.01, scaleBar:0.01}, FRAMED=["paper-north-up","paper-laptop","phone-390-paper"];   /* phone-390-paper: decision 238 */
 module.exports.PAPER=PAPER; module.exports.FRAMED=FRAMED;
 /* Stage 3B (docs/STAGE3_SPEC.md sections B.4 and H; owner decision 49): the paper map as entered, Study, framed at least this
@@ -361,7 +365,7 @@ const CONF_SHARE={land:0.07, paper:0.16}; module.exports.CONF_SHARE=CONF_SHARE;
    formation names get the room sooner and the layer's rotation in the Landscape (CL-MAP-17, accepted) blinks three of them once more (the Russian Guard
    cavalry in "land-zoom", Rivaud and Liechtenstein in "land-play"): flickers 9 to 12, jumps 249 to 227, pops 1,043 to 959, every run's visibility at
    or above its baseline (formation-frames drawn 33,008 against the baselines' 32,534). Every other ceiling unchanged */
-const MOTION={JUMPS:251, POPS:1049, FLICKER:12, LOD:130, REAL_TOL:{abs:6, rel:0.25}, VIS_REAL_FRAMES:2, FRAME_MS:1000/30,
+const MOTION={JUMPS:256, POPS:1049, FLICKER:12, LOD:183, REAL_TOL:{abs:6, rel:0.25}, VIS_REAL_FRAMES:2, FRAME_MS:1000/30,
   /* VIS[run key] = [drawn, in view, longest hidden ms]: the prerequisite's build (the 8C build with the protected items' fade fixed, section
      16.1), Chromium 141, check:selftest's block; a key is the motion's id, "+sel" with Saint-Hilaire's division selected, "+fr"/"+al" under a
      headquarters' reading, "+touch" for the finger's pan at 390 px (tools/visual/motion.js runKey) */
@@ -419,13 +423,21 @@ const MOTION={JUMPS:251, POPS:1049, FLICKER:12, LOD:130, REAL_TOL:{abs:6, rel:0.
      motions of the low Pratzen view hold another number of formation-frames: "low-orbit" [649,859,667] to [700,888,667], "low-zoom" [441,590,667] to
      [438,578,667] (the share drawn 75.6% to 78.8% and 74.7% to 75.8%). GitHub's counts on a53d489 (Chromium 141), the same in its three runs of the
      self-test. Every other baseline and the 16's ceilings unchanged */
+  /* the December 2026 roadmap's PR 4, the paper map framed on the battle (the owner's decision D4; docs/pr4-paper-frame/README.md section 4): five
+     lines and two ceilings moved, on the owner's word of 24 December 2026 ("I agree", asked with every number named). The paper map starts 1.77 times
+     closer at 1600 x 900, so its runs show something else: the zoom crosses from corps to divisions and back (level-of-detail switches 0 to 75), and the
+     pan carries the formations at the edge off the map. "paper-pan" [1274,1274,0] to [1108,1241,667]; "paper-zoom" and its twin "paper-zoom+point"
+     [852,1232,667] to [815,1436,667]; "paper-zoom+sel" [821,1232,667] to [809,1436,667]; "paper-glide" [551,822,667] to [645,820,667], a floor raised.
+     Over the 16: jumps 238 to 256, JUMPS 251 to 256; switches 108 to 183, LOD 130 to 183. GitHub's counts on 9fa9c99 and fba6ddf (Chromium 141), the
+     same in three runs of the self-test but for the glide's drawn, 645, 645 and 646. "paper-play" and "paper-play+al" hold (drawn 1,624 and 1,208);
+     POPS 1,049 and FLICKER 12 hold (954 and 9); every other baseline unchanged */
   VIS:{"hybrid-pan":[1436,2189,3033], "hybrid-zoom":[1242,2203,2133], "hybrid-orbit":[1520,2548,1833], "hybrid-glide":[1153,1786,1700],
-    "hybrid-play":[2073,3388,4033], "paper-pan":[1274,1274,0], "paper-zoom":[852,1232,667], "paper-glide":[551,822,667],
+    "hybrid-play":[2073,3388,4033], "paper-pan":[1108,1241,667], "paper-zoom":[815,1436,667], "paper-glide":[645,820,667],
     "paper-play":[1533,1694,667], "land-pan":[1783,2038,667], "land-zoom":[1649,2207,667], "land-orbit":[1749,2366,1167],
     "land-play":[2918,3236,667], "low-pan":[806,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
-    "paper-zoom+sel":[821,1232,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1171,1331,667],
+    "paper-zoom+sel":[809,1436,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1171,1331,667],
     "phone-pan+touch":[257,696,1367],
-    "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,1833], "hybrid-zoom+point":[1242,2203,2133], "paper-zoom+point":[852,1232,667]}};
+    "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,1833], "hybrid-zoom+point":[1242,2203,2133], "paper-zoom+point":[815,1436,667]}};
 /* the final audits' Stage 5, WP-07 (CL-TEST-02, CL-TEST-14; owner decision 299 (D), 8 November 2026): the long Play runs (tools/visual/motion.js
    LONG, runBlock's MV.long), judged by an absolute bar, not the build's own counts: in each run every formation in view for at least MIN_FRAMES of
    Play (2 s) hidden by the layout for at most GAP_MIN battle minutes (the measured worst under the rule 26.7, ChatGPT's 3,600 frames); in the runs
@@ -686,7 +698,7 @@ module.exports.check=function(name,m,spec,opts){
     if(!(Pm.scaleBar.err<=PAPER.scaleBar)) f.push("paper map: the scale bar ("+Pm.scaleBar.label+", "+Pm.scaleBar.px+" px) is off by "+(100*Pm.scaleBar.err).toFixed(2)+"% (want "+Pm.scaleBar.want+" px)");
     if(Pm.hidden.length) f.push("paper map draws what it hides: "+Pm.hidden.slice(0,6).join(", "));
     const miss=Object.keys(Pm.drawn).filter(k=>!Pm.drawn[k]); if(miss.length) f.push("paper map does not draw: "+miss.join(", "));
-    if(FRAMED.includes(name)&&Pm.frameInFree<1) f.push("paper map: "+(100*(1-Pm.frameInFree)).toFixed(1)+"% of the modelled ground is off screen or under a panel (on screen "+(100*Pm.frameOnScreen).toFixed(1)+"%)");
+    if(FRAMED.includes(name)){ const G=Pm.battle||{}; if(!(G.tested>1500)||!G.out||G.out.length||G.covered.length) f.push("paper map: beyond the frame or under a panel: "+JSON.stringify((G.out||["not read"]).concat(G.covered||[]).slice(0,8))+" ("+G.tested+" places tested)"); }
   }
   /* roadmap step 6 item 3 Part B (decision 228 (a)): a phone case's own limits and its four zero-limits (PHONE above) */
   if(spec&&spec.device&&m.phone){ const P=m.phone, PL=LIM.PHONE;
@@ -1044,6 +1056,8 @@ function checkLive(live,opts){
   if(req("opencard","no opening step's card over a formation the step names, at three docked sizes; below 1080 px where it was (MA-18)")) require("./opencard.js").judge(live.opencard).forEach(x=>f.push(x));
   /* UI/UX roadmap step 5 (UA-08): the live block "ux5" (tools/visual/ux5.js), the paper plate, judged by checkUx5 (below) */
   if(req("ux5","the paper plate as entered by real clicks: the neatline, the counters inside it, the twelve villages, the cartouche; down and back; the phone (UI/UX roadmap step 5)")) checkUx5(live.ux5,so).forEach(x=>f.push(x));
+  /* the December 2026 roadmap's PR 4 (MA-16, MA-32): the live block "paperframe" (tools/visual/paperframe.js) */
+  if(req("paperframe","the paper map framed on the battle, at three sizes, by real input: its places, its scale, its names hour by hour, the way back to the whole sheet; the phone (MA-16, MA-32)")) require("./paperframe.js").judge(live.paperframe,so).forEach(x=>f.push(x));
   /* the December 2026 audit's MA-05 and MA-17: the live block "trail" (tools/visual/trail.js) */
   if(req("trail","from a formation to its source and back: the day-track in the first screen, its anchors, the way back, the links, every plotted position's basis (MA-05, MA-17)")) require("./trail.js").judge(live.trail).forEach(x=>f.push(x));
   /* the December 2026 audit's MA-23: the live block "nowtab" (tools/visual/nowtab.js) */
@@ -1521,8 +1535,9 @@ function checkUx5(L,so){
     if(!(Math.abs(P.north)<=PAPER.north)) f.push(w+"north "+P.north+" degrees off up");
     if(!(P.spread<=PAPER.spread)) f.push(w+"the scale's spread "+P.spread);
     if(!(P.scaleBar&&P.scaleBar.err!==null&&P.scaleBar.err<=PAPER.scaleBar)) f.push(w+"the scale bar "+JSON.stringify(P.scaleBar));
-    if(!r.fieldInFree) f.push(w+"the field's box "+JSON.stringify(r.fieldBox)+" beyond the free rectangle "+JSON.stringify(r.freeRect));
-    const fr=r.freeRect, n=UX5.NEAT, want=[fr[0]-n,fr[1]-n,fr[2]+n,fr[3]+n];
+    /* the December 2026 roadmap's PR 4 (decision D4): until it the whole modelled ground inside the free rectangle */
+    const G=r.frame||{}; if(!(G.tested>1500)||!G.out||G.out.length||G.covered.length) f.push(w+"beyond the neatline or under a panel: "+JSON.stringify((G.out||["not read"]).concat(G.covered||[]).slice(0,6))+" ("+G.tested+" places tested)");
+    const fr=G.free||[0,0,0,0], n=UX5.NEAT, want=[fr[0]-n,fr[1]-n,fr[2]+n,fr[3]+n];
     if(!r.neatline) f.push(w+"no neatline round the free map");
     else if(want.some((v,i)=>Math.abs(v-r.neatline[i])>1)) f.push(w+"the neatline at "+JSON.stringify(r.neatline)+", not round the free rectangle ("+JSON.stringify(want)+")");
     if(r.countersOutside.length) f.push(w+r.countersOutside.length+" counters beyond the neatline: "+r.countersOutside.join(" "));
@@ -1541,7 +1556,7 @@ function checkUx5(L,so){
   if(!Ph||Ph.mode!=="staff") f.push("ux5 phone: the paper map not entered by its taps");
   else { if(Ph.surround!==true) f.push("ux5 phone: the surround not drawn");
     if(Ph.neatline||Ph.cartouche) f.push("ux5 phone: the neatline or the cartouche drawn below 720 px");
-    if(!Ph.fieldInFree) f.push("ux5 phone: the field beyond its free rectangle"); }
+    const G=Ph.frame||{}; if(!(G.tested>1500)||!G.out||G.out.length||G.covered.length) f.push("ux5 phone: beyond the free rectangle or under a panel: "+JSON.stringify((G.out||["not read"]).concat(G.covered||[]).slice(0,6))); }
   return f;
 }
 module.exports.checkUx5=checkUx5;
