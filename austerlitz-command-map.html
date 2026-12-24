@@ -13996,20 +13996,43 @@ function plateVillageOf(it){
 function plateDown(nm){ var L=PLATE.letters, e=L.el[nm]; if(!L.on[nm]||!e) return; e.style.visibility="hidden"; e._on=false; L.on[nm]=false; L.shown--; }
 function plateLettersOn(){ return mode==="staff"&&textOn()&&PLATE.NAMES!=="none"; }
 function plateFirst(){ var n=PLATE.NAMES; return n==="always"?plateLettersOn():n==="framed"?plateOn():n==="rest"?plateOn()&&!playing:false; }
-/* below 720 px wide the names are laid out after the layer, among its leader lines: the lines drawn in this pass (each its two ends, px), for a name to stand clear of */
-function plateLines(elig,VW,VH){ var L=[]; if(!PHONE) return L;
-  elig.forEach(function(it){ if(it.state!=="on"||!it.lead||!it.rect) return; var a=[it.sx,it.sy];
+/* the leader lines the layer draws in this pass and its counters' feet (each its two ends, px), for a name to stand clear of */
+function plateLines(elig,VW,VH){ var L=[];
+  elig.forEach(function(it){ if(it.state!=="on"||!it.rect||!it.lead&&it.mode!=="counter") return; var a=[it.sx,it.sy];
     if(it.mode==="counter"){ _mlW.copy(it.ground).project(camera); a=[(_mlW.x*0.5+0.5)*VW,(-_mlW.y*0.5+0.5)*VH]; }
-    L.push([a,mlNear(it.rect,a[0],a[1])]); });
+    L.push([a,it.lead?mlNear(it.rect,a[0],a[1]):[it.rect[0]+it.ox,it.rect[1]+it.oy]]); });
   return L; }
 function plateStruck(L,b){ return L.some(function(q){ var u=0, v=1, d=[q[1][0]-q[0][0],q[1][1]-q[0][1]];   /* whether a line of L crosses the box b, 2 px round it */
   for(var k=0;k<2;k++){ var lo=b[k]-2-q[0][k], hi=b[k+2]+2-q[0][k]; if(Math.abs(d[k])<1e-9){ if(lo>0||hi<0) return false; continue; }
     var s=lo/d[k], t=hi/d[k]; u=Math.max(u,Math.min(s,t)); v=Math.min(v,Math.max(s,t)); if(u>v) return false; }
   return true; }); }
+/* the place of the name t (its element e) in the candidates C, in the order given: the first free of the panels, the symbols, the layer, the names laid out (but skip, its own
+   box) and the lines, that is its own (plateFits); -1 if none. held: the first of the order is the place it had, kept with the villages' room waived */
+function plateSeek(t,e,C,order,held,S,VW,VH,panels,obst,taken,lines,skip){ var R=PLATE.letters.rects;
+  if(skip){ R=R.filter(function(r){ return r!==skip; }); obst=obst.filter(function(r){ return r!==skip; }); }
+  for(var ps=0;ps<2;ps++) for(var k=0;k<order.length;k++){ var c=C[order[k]], x0=c[0], y0=c[1], x1=x0+(c[2]?e._w2:e._w), y1=y0+(c[2]?e._h2:e._h);
+    if(x0<ML_PAD||y0<ML_PAD||x1>VW-ML_PAD||y1>VH-ML_PAD) continue;
+    if(mlHits(x0,y0,x1,y1,panels)||mlHits(x0,y0,x1,y1,obst)||mlHits(x0,y0,x1,y1,taken)||mlHits(x0,y0,x1,y1,R)||lines&&plateStruck(lines,[x0,y0,x1,y1])) continue;
+    if(!plateFits(t,[x0,y0,x1,y1],S,ps||(k===0&&held)?1:0)) continue;
+    return order[k]; }
+  return -1; }
+/* the name's element drawn at its candidate C[got]; its box, px */
+function platePut(e,C,got){ e._c=got; var q=C[got], tx=Math.round(q[0])+","+Math.round(q[1]), w=q[2]?e._w2:e._w, h=q[2]?e._h2:e._h;
+  if(!!q[2]!==!!e._two){ e._two=!!q[2]; e.classList.toggle("pl-two",e._two); }
+  if(e._tx!==tx){ e.style.transform="translate("+Math.round(q[0])+"px,"+Math.round(q[1])+"px)"; e._tx=tx; }
+  return [q[0],q[1],q[0]+w,q[1]+h]; }
+function plateSites(){ return PLATE_TWELVE.map(function(t){ var p=plateAt(t), g=W(p[0],p[1]), s=MAPCAM.toScreen(g[0],g[1]); return {t:t,x:s[0],y:s[1],r:plateFoot(t)}; }); }
+/* the names laid out before the layer's labels (PLATE.NAMES "counters") cannot know the lines those labels then draw: once the layer stands, a name a line runs through moves to a
+   place clear of every line and of everything drawn, if there is one, else it stays; no label moves for it */
+function plateClear(elig,VW,VH,panels,obst){ var L=PLATE.letters, lines=plateLines(elig,VW,VH), S=plateSites();
+  plateBase().forEach(function(t){ var nm=plateNameOf(t), e=L.el[nm], r=e&&L.on[nm]===true?e._r:null; if(!r||!plateStruck(lines,r)) return;
+    var C=plateRoom(t,e._w,e._h,e._w2,e._h2), got=plateSeek(t,e,C,C.map(function(c,i){ return i; }),false,S,VW,VH,panels,obst,ML.taken,lines,r); if(got<0) return;
+    var q=platePut(e,C,got); for(var i=0;i<4;i++) r[i]=q[i]; });   /* the box itself, which the pass's symbols hold too */
+}
 function plateLetters(VW,VH,panels,obst,taken,named,lines){   /* named: the villages the layer names already in this pass; lines: plateLines */
   var host=document.getElementById("paperletters"), L=PLATE.letters; if(!host) return;
   var on=plateLettersOn(); L.rects=[]; L.shown=0; L.on={};
-  var S=on?PLATE_TWELVE.map(function(t){ var p=plateAt(t), g=W(p[0],p[1]), s=MAPCAM.toScreen(g[0],g[1]); return {t:t,x:s[0],y:s[1],r:plateFoot(t)}; }):[];
+  var S=on?plateSites():[];
   plateBase().forEach(function(t){
     var nm=plateNameOf(t), e=L.el[nm]; if(!nm) return;
     if(!e){ e=L.el[nm]=document.createElement("div"); e.className="pl-name"; e.dataset.v=nm; e.textContent=nm; e.hidden=true; host.appendChild(e); e._w=0; e._c=-1;
@@ -14020,18 +14043,10 @@ function plateLetters(VW,VH,panels,obst,taken,named,lines){   /* named: the vill
     if(e.hidden) e.hidden=false;
     if(!e._w){ var b=e.getBoundingClientRect(); e._w=Math.ceil(b.width); e._h=Math.ceil(b.height);
       if(t.area){ e.classList.add("pl-two"); b=e.getBoundingClientRect(); e._w2=Math.ceil(b.width); e._h2=Math.ceil(b.height); e.classList.remove("pl-two"); } }
-    var w=e._w, h=e._h, C=plateRoom(t,w,h,e._w2,e._h2);
-    var order=e._c>=0&&!L.fresh?[e._c].concat(C.map(function(c,i){ return i; }).filter(function(i){ return i!==e._c; })):C.map(function(c,i){ return i; }), got=-1;
-    for(var ps=0;ps<2&&got<0;ps++) for(var k=0;k<order.length&&got<0;k++){ var c=C[order[k]], x0=c[0], y0=c[1], x1=x0+(c[2]?e._w2:w), y1=y0+(c[2]?e._h2:h);
-      if(x0<ML_PAD||y0<ML_PAD||x1>VW-ML_PAD||y1>VH-ML_PAD) continue;
-      if(mlHits(x0,y0,x1,y1,panels)||mlHits(x0,y0,x1,y1,obst)||mlHits(x0,y0,x1,y1,taken)||mlHits(x0,y0,x1,y1,L.rects)||lines&&plateStruck(lines,[x0,y0,x1,y1])) continue;
-      if(!plateFits(t,[x0,y0,x1,y1],S,ps||(k===0&&order[0]===e._c&&!L.fresh)?1:0)) continue;   /* the place it had is kept */
-      got=order[k]; }
+    var C=plateRoom(t,e._w,e._h,e._w2,e._h2), had=e._c>=0&&!L.fresh, order=C.map(function(c,i){ return i; }); if(had) order=[e._c].concat(order.filter(function(i){ return i!==e._c; }));   /* the place it had is kept */
+    var got=plateSeek(t,e,C,order,had,S,VW,VH,panels,obst,taken,lines,null);
     if(got<0){ e.style.visibility="hidden"; e._on=false; return; }
-    e._c=got; var q=C[got], tx=Math.round(q[0])+","+Math.round(q[1]);
-    if(q[2]){ w=e._w2; h=e._h2; } if(!!q[2]!==!!e._two){ e._two=!!q[2]; e.classList.toggle("pl-two",e._two); }
-    if(e._tx!==tx){ e.style.transform="translate("+Math.round(q[0])+"px,"+Math.round(q[1])+"px)"; e._tx=tx; }
-    e.style.visibility=""; e._on=true; L.shown++; L.rects.push([q[0],q[1],q[0]+w,q[1]+h]); L.on[nm]=true;
+    e._r=platePut(e,C,got); e.style.visibility=""; e._on=true; L.shown++; L.rects.push(e._r); L.on[nm]=true;
   });
 }
 var ECH_RANK={army:0,corps:1,div:2,bde:3};
@@ -14736,6 +14751,7 @@ function mlLayout(){
   for(var iv=0;iv<nk;iv++) if(order[iv].state==="on") plateNames(order[iv]);   /* the never-dropped, placed before the rest: a village selected */
   runRest(strat);
   if(plPre||plMid) Object.keys(vnamed).forEach(plateDown);
+  if(plMid) plateClear(elig,VW,VH,panels,obst);
   order.forEach(function(it){
     if(it.state==="withheld"){ st.withheld++; return; }   /* WP-08: neither placed nor dropped: its formation's name stands for it */
     if(it.state==="calm"){ st.calm++; return; }   /* UI/UX step 2: neither placed nor dropped: Watch's set while the clock plays */
@@ -14758,7 +14774,7 @@ function mlLayout(){
     fit.rect=pick; fit.state="on"; fit.lead=true; fit.forced=true; fit.el.classList.add("ml-forced");
   }
   mlGrow(elig,VW,VH,panels,obst);   /* UI/UX step 2: a live event's plate at t-live where it stands clear */
-  if(!plPre&&!plMid) plateLetters(VW,VH,panels,obst,ML.taken.concat(elig.filter(function(it){ return it.grow; }).map(function(it){ return [it.grow[0],it.grow[1],it.grow[0]+it.w1,it.grow[1]+it.h1]; })),vnamed,plateLines(elig,VW,VH));   /* UI/UX step 5: else after the layer, in the room it leaves */
+  if(!plPre&&!plMid) plateLetters(VW,VH,panels,obst,ML.taken.concat(elig.filter(function(it){ return it.grow; }).map(function(it){ return [it.grow[0],it.grow[1],it.grow[0]+it.w1,it.grow[1]+it.h1]; })),vnamed,PHONE?plateLines(elig,VW,VH):null);   /* UI/UX step 5: else after the layer, in the room it leaves */
   /* Stage 8, 8C: what each item held, for the next pass (a place the layout gave it, against its anchor; not the focus's forced place), and
      its fade: from its alpha toward 1 if drawn, 0 if not, by the wall-clock time since its last pass over FADE_MS; at once where fades are off
      (a fresh view, reduced motion) or the item is new to the layer. A leaving item with alpha left is a remnant at its last drawn place.

@@ -49,7 +49,7 @@ function namesRead(){
   var twice=TW.concat(["Pratzen Heights","Goldbach stream"]).filter(function(v){ return named(v).length>1; }).map(function(v){ return v+": "+named(v).map(function(x){ return x.by; }).join(" + "); });
   return {heights:named("Pratzen Heights").length>0, goldbach:named("Goldbach stream").length>0, twice:twice, labels:L};
 }
-/* in the page. The base lettering's names a leader line of the layer runs through, by the boxes and the lines as drawn (a phone's names stand among them) */
+/* in the page. The base lettering's names a leader line of the layer runs through, by the boxes and the lines as drawn (see STRUCK) */
 function struckRead(){
   var L=[], out=[]; document.querySelectorAll("#maplayer .ml-lines path").forEach(function(p){ var m=/^M(\S+) (\S+)L(\S+) (\S+)$/.exec(p.getAttribute("d")); if(m) L.push(m.slice(1).map(Number)); });
   document.querySelectorAll("#paperletters .pl-name").forEach(function(e){ var c=getComputedStyle(e), b=e.getBoundingClientRect(); if(e.hidden||c.display==="none"||c.visibility==="hidden") return;
@@ -58,10 +58,10 @@ function struckRead(){
 }
 /* in the page. The map framed afresh at each hour (a new layout, nothing kept from the hour before), the names and the plate as drawn: src, the readers' own text */
 function hoursRead(src){
-  var plateRead=eval("("+src.plate+")"), namesRead=eval("("+src.names+")"), keep=clock, out=[];
+  var plateRead=eval("("+src.plate+")"), namesRead=eval("("+src.names+")"), struckRead=eval("("+src.struck+")"), keep=clock, out=[];
   src.at.forEach(function(t){ setClock(t,{instant:true,force:true,camera:false}); for(var i=0;tween&&i<4;i++) tween(performance.now()+1e7);
     MAPCAM.frameField(true); updateVisibility(); mlReset("an hour of the live block"); var r=plateRead(src.twelve), n=namesRead();
-    out.push({t:t, at:fmtClock(t), twelve:r.twelveDrawn, missing:r.twelve.filter(function(x){ return !x.drawn; }).map(function(x){ return x.name; }), heights:n.heights, goldbach:n.goldbach, twice:n.twice,
+    out.push({t:t, at:fmtClock(t), twelve:r.twelveDrawn, missing:r.twelve.filter(function(x){ return !x.drawn; }).map(function(x){ return x.name; }), heights:n.heights, goldbach:n.goldbach, twice:n.twice, struck:struckRead().struck,
       counters:r.counters, outside:r.itemsOutside, dropped:r.dropped, cartouche:r.cartouche, words:JSON.stringify(r.cartWords)===JSON.stringify(r.cartWant), wpp:MAPCAM.state().wpp}); });
   setClock(keep,{instant:true,force:true,camera:false}); MAPCAM.frameField(true); updateVisibility(); mlReset("an hour of the live block"); mlLayout();
   return out;
@@ -130,7 +130,7 @@ async function runBlock(open,o){
     try{ await draws(p,false); await stale(p,6); await X.closeCard(p,false); await X.enterPaper(p,false); await X.toClock(p,570);
       R.clock=await p.evaluate(()=>clock); R.frame=await p.evaluate(frameRead); R.cartouche=(await p.evaluate(X.plateRead,X.TWELVE)).cartouche;
       await draws(p,true); await stale(p,6); R.outside=await outsidePicture(p); await draws(p,false);
-      R.hours=await p.evaluate(hoursRead,{plate:X.plateRead.toString(),names:namesRead.toString(),twelve:X.TWELVE,at:HOURS});
+      R.hours=await p.evaluate(hoursRead,{plate:X.plateRead.toString(),names:namesRead.toString(),struck:struckRead.toString(),twelve:X.TWELVE,at:HOURS});
       const s0=await p.evaluate(()=>MAPCAM.state()), c=await p.evaluate(()=>{ const r=MAPCAM.freeRect(); return [(r[0]+r[2])/2,(r[1]+r[3])/2]; });
       await p.mouse.move(c[0],c[1]); for(let i=0,w=0;i<60;i++){ await p.mouse.wheel(0,240); const n=await p.evaluate(()=>MAPCAM.state().wpp); if(n===w) break; w=n; }
       await p.mouse.move(2,2); await stale(p,6);
@@ -142,7 +142,7 @@ async function runBlock(open,o){
       R.back=Object.assign(b,{same:Math.abs(s1.x-s0.x)<1e-3&&Math.abs(s1.z-s0.z)<1e-3&&Math.abs(s1.wpp-s0.wpp)<1e-6});
       out.desk.push(R); const H=R.hours, m=f=>Math.min(...H.map(f))+"-"+Math.max(...H.map(f));
       log("  paperframe "+R.vp+": "+R.frame.tested+" places, "+(R.frame.out.length+R.frame.covered.length)+" beyond the frame, "+R.frame.times+" times the whole sheet's fit"+(R.outside?", drawn outside "+R.outside.px+" px":"")+
-        "; of the twelve "+m(x=>x.twelve)+" over "+H.length+" hours; the whole sheet in reach "+R.sheet.whole+", back "+R.back.same);
+        "; of the twelve "+m(x=>x.twelve)+" over "+H.length+" hours, a line through "+H.reduce((a,x)=>a+x.struck.length,0)+" names; the whole sheet in reach "+R.sheet.whole+", back "+R.back.same);
     } finally { const cx=p.context(); await p.close(); await cx.close().catch(()=>{}); } }
   const q=await open([390,844],"ios");
   try{ await draws(q,false); await stale(q,6); await X.closeCard(q,true); await X.enterPaper(q,true); await X.toClock(q,570); out.phone=await q.evaluate(frameRead); out.phone.clock=await q.evaluate(()=>clock); out.phone.names=await q.evaluate(struckRead);
@@ -152,6 +152,9 @@ async function runBlock(open,o){
 }
 /* SCALE: the owner's bar for the frame, the battle at least this many times larger than the whole modelled ground's fit in the same window (decision D4's roadmap entry) */
 const SCALE=1.5;
+/* STRUCK: the share of the base lettering's names, over the hours, that a leader line of the layer may run through. A name moves clear of the lines where it finds room (app.js
+   plateClear); measured over 17 hours: 5%, 11% and 25% at the three sizes, 18%, 22% and 36% without that, and 40%, 60% and 58% before PR 4 */
+const STRUCK=0.30;
 function judge(R,so){
   const f=[], D=R&&R.desk||[], w0="the paper map's frame (PR 4) "; if(D.length!==(so?1:3)) f.push(w0+D.length+" sizes measured, not "+(so?1:3));
   D.forEach(r=>{ const w=w0+"at "+r.vp+": ", F=r.frame||{}, H=r.hours||[], hs=(k,t)=>H.filter(k).map(x=>x.at).join(", ")+" "+t;
@@ -173,6 +176,8 @@ function judge(R,so){
     if(!r.cartouche||H.some(x=>!x.cartouche||!x.words)) f.push(w+"no cartouche, or not the moment's words, at "+hs(x=>!x.cartouche||!x.words,"(or as entered)"));
     if(H.some(x=>x.twice.length)) f.push(w+"named twice: "+H.filter(x=>x.twice.length).map(x=>x.at+" "+x.twice.join(", ")).join("; "));
     if(H.some(x=>x.outside.length)) f.push(w+"items of the layer beyond the neatline: "+hs(x=>x.outside.length,""));
+    const K=H.reduce((a,x)=>a+(x.struck||[]).length,0), A=H.reduce((a,x)=>a+x.twelve+(x.heights?1:0)+(x.goldbach?1:0),0);
+    if(H.some(x=>!x.struck)||!(K<=STRUCK*A)) f.push(w+"a leader line runs through "+K+" of the "+A+" names over the hours, more than "+100*STRUCK+"%");
     const S=r.sheet||{}, B=r.back||{}; if(!S.whole||S.neatline||S.framed) f.push(w+"zoomed out by the wheel to its limit the whole sheet is not in the free map, or the plate still stands: "+JSON.stringify(S));
     if(!B.same||!B.neatline||!B.framed) f.push(w+"the Overview's button did not bring the frame back: "+JSON.stringify(B));
   });
