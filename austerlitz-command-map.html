@@ -13726,9 +13726,12 @@ var MAPCAM=(function(){
     /* roadmap step 6, decision 238: while the field is shown as framed (the visitor has not panned or zoomed it), a panel's change that gives
        it more room frames it again (drawn more than 1% larger), as a resize does: on a phone held upright the Paper map button is in the Layers
        sheet, and the field framed beside the open sheet kept that frame when the sheet closed (docs/STEP6_SPEC.md section 12). A panel that
-       opens over the field (a selection's chip, a dossier) moves nothing, so the map never slides from under the pointer */
+       opens over the field (a selection's chip, a dossier) moves nothing, so the map never slides from under the pointer. Since the December 2026
+       roadmap's PR 4 room that adds width or height alone counts too: the rectangle it was framed in and more round it. The battle then stands in the
+       middle of the new one, no larger where the other side holds it (at 1600 x 900 the strip the Layers panel covered as the map was entered) */
     syncPanels:function(instant){ if(!framed) return; var k=panelsKey(); if(k===pkey) return; pkey=k;
-      var s=fieldState(); if(s.wpp<st.wpp*0.99) showField(s,instant); },
+      var s=fieldState(), a=shown.rect, b=s.frame.rect, more=b[0]<=a[0]&&b[1]<=a[1]&&b[2]>=a[2]&&b[3]>=a[3]&&(b[2]-b[0]>a[2]-a[0]||b[3]-b[1]>a[3]-a[1]);
+      if(s.wpp<st.wpp*0.99||more) showField(s,instant); },
     centreOn:function(x,z,w,instant){ var s=place(x,z,clampW(w)); if(instant) set(s); else glide(s,900); },
     glideTo:function(x,z,w,ms){ glide(place(x,z,clampW(w)),ms||1200); },
     state:function(){ return {x:st.x,z:st.z,wpp:st.wpp,moved:moved}; },

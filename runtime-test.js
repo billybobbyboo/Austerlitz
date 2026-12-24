@@ -1729,6 +1729,9 @@ try{
       if(a.x!==b.x||a.z!==b.z||a.wpp!==b.wpp) throw new Error("paper map: a panel opening over the framed field moved it");
       P=[]; syncViewOffset(true); const c=MAPCAM.state();
       if(a.x!==c.x||a.z!==c.z||a.wpp!==c.wpp) throw new Error("paper map: the panel closing again moved the field, framed for that room already");
+      /* the December 2026 roadmap's PR 4: room that adds width alone (a strip at the side, the height holding the scale) is taken too */
+      P=[[1500,0,1600,900]]; MAPCAM.frameField(true); const f=MAPCAM.frame().rect.slice(), g=MAPCAM.state(); P=[]; syncViewOffset(true); const h=MAPCAM.frame().rect.slice(), k=MAPCAM.state();
+      if(!(h[2]>f[2]+50)||Math.abs(g.wpp-k.wpp)>1e-9||(g.x===k.x&&g.z===k.z)) throw new Error("paper map: a strip freed beside the field, at the same scale, not taken ("+f+" to "+h+", "+g.wpp+" to "+k.wpp+")");
       MAPCAM.pan(40,10); const d=MAPCAM.state(); P=[[0,0,1600,700]]; syncViewOffset(true); P=[]; syncViewOffset(true); const e=MAPCAM.state();
       if(MAPCAM.framed()||d.x!==e.x||d.z!==e.z||d.wpp!==e.wpp) throw new Error("paper map: a panel's change moved a field the visitor had panned");
       console.log("paper map: framed again when a panel's change gives the field room ("+w1.toFixed(3)+" to "+w2.toFixed(3)+" units a pixel), never when a panel opens over it or after a pan OK");

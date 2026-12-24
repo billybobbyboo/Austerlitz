@@ -60,7 +60,8 @@ const CASES={ live:[
   ["the frame following the clock",["  if(PLATE.battle) return PLATE.battle;\n","",[ALLDAY[0],ALLDAY[0].replace("t=T_MIN;t<=T_MAX","t=Math.floor(clock);t<=clock+1")]],/the paper map's frame changes with the clock/,"app.js"],
   ["the frame drawn past its rectangle",["PLATE.PAD, rect:","-20, rect:"],/places outside it/,"app.js"],
   ["the zoom's limit the battle's",["lim.max=Math.max(0.8,fit(FIELD).wpp*1.5);","lim.max=0.3;"],/short of the whole sheet's fit/,"app.js"],
-  ["a panel that opens moves the map",["if(s.wpp<st.wpp*0.99) showField(s,instant); },","if(s.wpp!==st.wpp) showField(s,instant); },"],/a panel opening over the framed field moved it/,"app.js"]
+  ["a panel that opens moves the map",["if(s.wpp<st.wpp*0.99||more) showField(s,instant); },","if(s.wpp!==st.wpp) showField(s,instant); },"],/a panel opening over the framed field moved it/,"app.js"],
+  ["a strip freed beside the map not taken",["if(s.wpp<st.wpp*0.99||more) showField","if(s.wpp<st.wpp*0.99) showField"],/a strip freed beside the field, at the same scale, not taken/,"app.js"]
  ] }[SET];
 const run=(cmd,args,o)=>new Promise(ok=>{ const c=spawn(cmd,args,o); let s=""; c.stdout.on("data",d=>s+=d); c.stderr.on("data",d=>s+=d); c.on("close",x=>ok({status:x,out:s})); });
 /* the self-test's checks of the plate alone, the WebGL draw skipped (none of them reads a picture) */
