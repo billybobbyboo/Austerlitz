@@ -1,5 +1,24 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · The dam between the Satschan and Menitz meres (a data task)
+
+**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 ("Go with your recommendations re questions"). The evidence is in `docs/dam-evidence/`.
+
+- **The road over the dam is drawn**, from Telnitz to Satschan, on both maps. Stutterheim, Schönhals and Mikhailovsky-Danilevsky all send the I Column's retreat over a narrow dam between the two meres, two men wide in
+  Stutterheim's account. None says where it ran. It is drawn on the line of the Second Military Survey (1836-52), 1.14 km long, traced point by point to WGS84 and within 17 m of a road or track of today.
+  **That it ran so in 1805 is an inference, and the map says so.** The 0.8 km between Telnitz and the edge of the survey's sheet is drawn straight, without a source for its course.
+- **Two marches follow it**: Dokhturov's (`dok@9`) and Kienmayer's (`kienmayer@8`), which cut across the edges of the meres. No position, hour, grade or status moved.
+- **The texts now give the two ways out that the accounts give**, past Augezd and over the dam: the last phase's opening, the collapse theme, the last tour stop, Vandamme at 14:30 (he takes the height and then the village), the notes on Augezd,
+  on the Satschan mere and on the two defiles. Each has its claim and readings; two statements are new to the claims' table.
+- **Declarations changed: eight, 135 identical**: `PHASES`, `FORMATIONS`, `FEATURES`, `ANALYSIS`, `TOUR`, `ROADS`, `TERRAIN_LINES`, `STATEMENT_CLAIMS`.
+- **How it is drawn**: a track on an embankment. Where a mere's drawn outline reaches over it, it lies on the ice, not under it, at each relief setting (`drapeBase` in `world.js`; the meres' levels are set before the roads are laid).
+  The new road re-plans Telnitz's farm fences and one shed of Satschan; their farmsteads (12 and 5) and churches stay, and the other 18 places and every wood are as they were.
+- **Held by** `geo-test.js` (four checks) and the self-test's check of the roads. Negative controls: `tools/post-audit/dam-mutate.js`, 10 of 10.
+- **What stays uncertain**: the dam's course in 1805; the meres' outlines, which are plain ellipses (on the survey the Satschan pond reaches the dam along its whole length); the road from Satschan to Augezd, which on the survey runs round the
+  pond. Neudorf, where the column rallied, is on the survey but not drawn.
+- **`check:data`'s reference** moved: was `archive/grades14-54369fd4.html`; is `archive/dam-c4fa7471.html`.
+- **Build**: `austerlitz-command-map.html` 3,257,863 bytes, md5 `c4fa7471ce32d899b41a7fbaf979c606` (was 3,253,249, `54369fd4...`); `check:baseline`'s recorded hash moved to it.
+
 ## 2026-12 · Fourteen positions that no reading places, lowered to C (a data task)
 
 **Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 on the last of the B positions ("Go with your recommendations re questions").
@@ -43,7 +62,7 @@
 - **The rule is held**: `test.js` fails when a B position is not judged, is judged twice, names a page or a work its reading does not have, or rests on words that are not in the reading's quotation.
 - **`check:data`'s reference** moved: was `archive/agrades-d94d273c.html`; is `archive/positions-eb5a77ad.html`.
 - **Build**: `austerlitz-command-map.html` 3,253,160 bytes, md5 `eb5a77add33e1c5004e00a1fbf7b8eb3` (was 3,230,677, `d94d273c...`); `check:baseline`'s recorded hash moved to it.
-- **What stays uncertain**: the dam between the meres, which three accounts name, is not drawn; its place would be a data task of its own. "Neuhof", where the I Column re-formed, is not identified. The spots inside each area are this
+- **What stays uncertain**: the dam between the meres, which three accounts name, was not drawn in this task (it is since: above). "Neuhof", where the I Column re-formed, is not identified. The spots inside each area are this
   map's. The 14 B positions without a reading are listed in `areas.md`, six of them marked as plotted against the readings; under decision 272 (a) they would be C, and are since the owner's word of the same day (above).
 - **What moves on screen**: 20 views compared label by label with the last build: 13 identical; in the others names move, and two drop another number of
   them: the Overview in Study at phase 8 drops 6 (4 before; its limit is 7), the Plans view 12 (13 before; its limit is 13).

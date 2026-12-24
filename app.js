@@ -12325,14 +12325,15 @@ var AUSTERLITZ_DEBUG=(function(){
   /* roads and streams (Stage 2F): every vertex at its lift above the drawn ground, and no edge of theirs cutting under it
      (the midpoint of every triangle edge above groundY) */
   function roadDrape(){
-    var worst=0, where="", n=0, meshes=0, mids=0, under=0, v=new THREE.Vector3(), w=new THREE.Vector3();
+    var worst=0, where="", n=0, meshes=0, mids=0, under=0, onIce=0, v=new THREE.Vector3(), w=new THREE.Vector3();
     world.roads.concat(world.water).forEach(function(o){ var d=o.userData.drape; if(!d) return; meshes++; o.updateMatrixWorld(true);
       var P=o.geometry.attributes.position, I=o.geometry.index?o.geometry.index.array:[];
       for(var i=0;i<P.count;i++){ v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);
-        var e=Math.abs(v.y-groundY(v.x,v.z)-d.lift); n++; if(e>worst){ worst=e; where=d.kind; } }
+        var gy=groundY(v.x,v.z), by=d.bank?iceTop(gy,v.x,v.z):gy; if(by>gy) onIce++;   /* the road over the dam: on a mere's ice where that is drawn above the ground */
+        var e=Math.abs(v.y-by-d.lift); n++; if(e>worst){ worst=e; where=d.kind; } }
       for(var t=0;t<I.length;t+=3) for(var k=0;k<3;k++){ v.fromBufferAttribute(P,I[t+k]).applyMatrix4(o.matrixWorld); w.fromBufferAttribute(P,I[t+(k+1)%3]).applyMatrix4(o.matrixWorld);
         mids++; if((v.y+w.y)/2<groundY((v.x+w.x)/2,(v.z+w.z)/2)) under++; } });
-    return {worst:worst,where:where,n:n,meshes:meshes,mids:mids,under:under};
+    return {worst:worst,where:where,n:n,meshes:meshes,mids:mids,under:under,onIce:onIce};
   }
   /* Stage 8, implementation PR 8A (decision 253; docs/STAGE8_SPEC.md section 9.5): the roads, the streams and their banks as rendered, not
      only as built. roadDrape holds the ribbons' vertices on the drawn ground, which was as true of the ribbons the renderer never drew (their
@@ -13841,8 +13842,8 @@ var AUSTERLITZ_DEBUG=(function(){
       /* 13. Stage 2F: the land cover drawn per point (within 20 m of each class's edge), the roads and streams draped */
       coverBy[fct]=coverChecks(ck,false).hash;
       var rd=roadDrape();
-      ck("roads and streams: every vertex stands at its lift above the drawn ground, and no edge cuts under it", rd.n>0&&rd.worst<=0.05&&rd.mids>0&&!rd.under,
-        rd.n+" vertices in "+rd.meshes+" road and stream meshes; worst |y - groundY - lift| "+rd.worst.toExponential(1)+(rd.where?" ("+rd.where+")":"")+
+      ck("roads and streams: every vertex stands at its lift above the drawn ground, and no edge cuts under it", rd.n>0&&rd.worst<=0.05&&rd.mids>0&&!rd.under&&rd.onIce>0,
+        rd.n+" vertices in "+rd.meshes+" road and stream meshes ("+rd.onIce+" of the road over the dam, on the ice of a mere drawn above the ground); worst |y - groundY - lift| "+rd.worst.toExponential(1)+(rd.where?" ("+rd.where+")":"")+
         "; "+rd.under+" of "+rd.mids+" edge midpoints under the ground");
       var rv=ribbonVisibility(false);   /* Stage 8, implementation PR 8A (decision 253) */
       ck("roads and streams: each kind (stream, bank, road, road edge) is drawn from above where it lies, as rendered: drawn as built within 5% of the same ribbons drawn double-sided (decision 253)", rv.ok, rv.text);

@@ -116,7 +116,7 @@ var PHASES = [
   cam:[-160,112,-55,-20,0,59], mist:0.0 },
 
 { id:8, t0:870, t1:1020, clock:"14:30 - 17:00", label:"The ponds", title:"Augezd, the ponds and the ice",
-  lede:"By the afternoon a way out for the Allied left runs south over the defile at Augezd and the frozen meres beyond. This map reads it as a way left open, and the retreat the disposition ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. French guns on the heights fire down on the ice. The 30th Bulletin claimed twenty thousand Russians drowned here; Schönhals, on the Telnitz priest's word, has sixty to at most a hundred. General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained; the figures usually given, thirty-eight guns, about a hundred and thirty horses and two men, were not traced to a source in this reading. Napoleon comes to the chapel of St Anthony above Augezd (Schönhals).",
+  lede:"By the afternoon two ways out for the Allied left run south: past Augezd, and over the narrow dam between the frozen meres. This map reads them as ways left open, and the retreat the disposition ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. French guns on the heights fire down on the ice. The 30th Bulletin claimed twenty thousand Russians drowned here; Schönhals, on the Telnitz priest's word, has sixty to at most a hundred. General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained; the figures usually given, thirty-eight guns, about a hundred and thirty horses and two men, were not traced to a source in this reading. Napoleon comes to the chapel of St Anthony above Augezd (Schönhals).",
   events:[
     ["c. 14:30","Vandamme takes the height above Augezd; the causeway comes under fire."],
     ["c. 15:00","French artillery fires on the ice of the Satschan mere. The accounts differ on the hour: Schönhals has the whole left wing past the Satschan dam by half past two; Thiébault puts the drowning in the last half hour of the firing, which ended about half an hour after three."],
@@ -218,7 +218,7 @@ vandamme:{ ech:"div", nation:"fr", arm:"inf", desig:"2e Div., IV Corps",
     6:{p:[296,206],st:"engaged",cf:"B",obj:"Hold Stare Vinohrady",act:"Struck by the Russian Imperial Guard; two battalions broken, and the eagle of the 4th Line taken by the Guard cavalry"},
     7:{tm:{dep:780,gr:"B",basis:"app narrative, unsourced",ev:["Between about 13:00 and 14:00 Napoleon turned his centre ninety degrees and brought it down off the plateau","Soult and Davout launch the converging assault on the Allied left."],note:"the wheel begins c. 13:00. Its end, c. 14:00, cannot be the arrival here: the next plotted position, the height above Augezd c. 14:30, is 3.3 km on, 40 minutes at the ceiling; so the arrival is derived"},
        p:[289,243],cf:"B",st:"advancing",obj:"Wheel south along the plateau",act:"Turns south with Saint-Hilaire toward the Allied rear"},
-    8:{p:[270,347],st:"attacking",cf:"B",obj:"Take the height above Augezd",act:"Seizes the ground commanding the causeway between the meres"},
+    8:{p:[270,347],st:"attacking",cf:"B",obj:"Take the height above Augezd",act:"Takes the height by the chapel above Augezd and then the village, closing the way south past it (Stutterheim; Schönhals)"},
     9:{p:[287,365],cf:"B",st:"pursuing",act:"Holds the Augezd defile"}}},
 
 legrand:{ ech:"div", nation:"fr", arm:"inf", desig:"3e Div., IV Corps",
@@ -493,8 +493,8 @@ kienmayer:{ ech:"div", nation:"at", arm:"mixed", desig:"Advance Guard, I Column"
        behind it" (B, since Stage 0), the act right by the readings and the point 0.9 km east of the drawn brook; the point kept (moving it west would need
        a hold, which decision 285 (a) does not cover), the act saying both, graded C */
     8:{tm:{dep:870,gr:"C",basis:"app narrative, unsourced",ev:["Vandamme takes the height above Augezd; the causeway comes under fire."],note:"goes ahead once the French hold Augezd (Stutterheim; Schönhals), c. 14:30 on this map; the arrival is derived"},
-       p:[300,445],st:"withdrawing",cf:"B",via:[[225,413],[212,431],[211,437],[222,441],[262,446]],ice:true,obj:"Keep the dam between the meres open",
-       act:"Kienmayer goes ahead with the Hessen-Homburg hussars to the heights between Satschan and Ottnitz, to keep open the one way of retreat left, the narrow dam between the two meres (Stutterheim; Schönhals). Carneville's brigade comes back over the dam; his other cavalry stays to cover Dokhturov (Schönhals). The dam is not drawn: the march is shown over the meres' frozen edge. The place on the heights is this map's"},
+       p:[300,445],st:"withdrawing",cf:"B",via:[[225,413],[214,431],[216.3,444.4],[219,451.5],[220.3,458.4],[227.9,456.1],[238.1,454.5],[249.7,452.6],[254.1,449.2],[262,446]],ice:true,obj:"Keep the dam between the meres open",
+       act:"Kienmayer goes ahead with the Hessen-Homburg hussars to the heights between Satschan and Ottnitz, to keep open the one way of retreat left, the narrow dam between the two meres (Stutterheim; Schönhals). Carneville's brigade comes back over the dam; his other cavalry stays to cover Dokhturov (Schönhals). The place on the heights is this map's"},
     9:{st:"withdrawing",
        act:"The Austrian cavalry is the rearguard of the retreat, which goes on through the night over Boschowitz; the French stay on the dam (Stutterheim). No place is plotted for it after dark: it stays drawn where it last stood"}}},
     /* the data task on the A grades' second part (24 December 2026, the owner's word): until then @8 at Augezd, [296,377] (C), "Escape by the Augezd
@@ -512,8 +512,8 @@ dok:{ ech:"div", nation:"ru", arm:"inf", desig:"I Column",
     7:{p:[226,404],cf:"B",st:"engaged",act:"Attacked from the west by Friant and from the rear off the heights"},
     8:{tm:{dep:870,at:900,gr:"C",basis:"app narrative, unsourced",ev:["Vandamme takes the height above Augezd; the causeway comes under fire.","French artillery fires on the ice of the Satschan mere."],note:"turned back once the French hold Augezd, c. 14:30, and on the plain when the ice is fired on, c. 15:00; shown across that range"},
        p:[236,395],st:"retreating",cf:"B",act:"Turned back from Augezd, which the French hold, it gathers on the plain between Telnitz and the Satschan mere, covered by the Austrian cavalry (Stutterheim; Schönhals)"},
-    9:{p:[276,458],cf:"C",st:"retreating",via:[[225,413],[212,431],[211,437],[222,441],[262,446]],ice:true,
-       act:"Falls back over the height between Telnitz and Menitz and by the narrow dam between the two meres to Satschan, part of it over the ice, which gives way in places (Stutterheim; Mikhailovsky-Danilevsky). By nightfall it re-forms beyond the dam, before Neuhof, a place this map has not identified. The place drawn, by Satschan, is this map's, and the dam is not drawn"}}},
+    9:{p:[276,458],cf:"C",st:"retreating",via:[[225,413],[214,431],[216.3,444.4],[219,451.5],[220.3,458.4],[227.9,456.1],[238.1,454.5],[249.7,452.6],[254.1,449.2],[262,446]],ice:true,
+       act:"Falls back over the height between Telnitz and Menitz and by the narrow dam between the two meres to Satschan, part of it over the ice, which gives way in places (Stutterheim; Mikhailovsky-Danilevsky). By nightfall it re-forms beyond the dam, before Neuhof, a place this map has not identified. The place drawn, by Satschan, is this map's"}}},
     /* the data task on the A grades' second part (24 December 2026, the owner's word): until then @8 1.0 km west of Augezd, [268,384] (C), and @9 on the
        ice at nightfall, [265,429] (C), by way of Augezd, [292,377]: against every reading */
 
@@ -774,7 +774,7 @@ var FEATURES = [
  why:["This map reads it as the hinge of the Allied right onto the centre; in Thiers its loss is followed by Lannes parting Bagration's infantry from Liechtenstein's cavalry, while Schönhals has Bagration's line broken later, by Caffarelli's attack toward noon and d'Hautpoul's charge"], story:""},
 
 {id:"augezd", p:[297,372], kind:"village", name:"Augezd",
- sub:"Village at the head of the road over the Satschan pond embankment",
+ sub:"Village on the Littawa, just above the Satschan mere",
  facts:[["Height above it","Taken by Vandamme in the afternoon"],["Function","A way out for the Allied left; according to the disposition the left was to retire, if the attack failed, by the Turas wood, Kobelnitz and Puntowitz, and the army, in the worst case, on Niemtschan, Hodjegitz and Herspitz"]],
  why:["This map reads it as the defile over which part of the Allied left escaped, under the French guns",
       "Schönhals has the guns of IV Corps and of the Guard, brought onto the height, fire on the retreating column"],
@@ -782,7 +782,8 @@ var FEATURES = [
 
 {id:"satschan", p:[268,421], kind:"water", name:"Satschan mere",
  sub:"Large shallow fishpond, frozen on 2 December",
- facts:[["The claim","The 30th Bulletin: twenty thousand Russians drowned"],["Recovered when drained","36 guns, 138 horses and three bodies in General Suchet's report of 16 December 1805, as Sokolov quotes it; 38 guns, about 130 horses and two men as usually given, not traced to a source"]],
+ facts:[["The claim","The 30th Bulletin: twenty thousand Russians drowned"],["Recovered when drained","36 guns, 138 horses and three bodies in General Suchet's report of 16 December 1805, as Sokolov quotes it; 38 guns, about 130 horses and two men as usually given, not traced to a source"],
+        ["The dam","The road from Telnitz to Satschan crosses between this mere and the Menitz mere on a narrow dam, two men wide in Stutterheim's account, the last way of retreat left to the I Column. It is drawn where the military survey of 1836-52 has it; that it ran so in 1805 is an inference"]],
  why:["Closes the southern escape route and forms the anvil of the French envelopment"],
  story:"French gunners did fire on the ice, and some men died there. The mass drowning is the 30th Bulletin's claim, twenty thousand; Marbot's memoirs tell of thousands drowned, Thiébault's of three to four thousand and Lejeune's of more than six thousand; Stutterheim (1806) has some die in the pond, and Schönhals, on the Telnitz priest's word, sixty to at most a hundred, calling the mass drowning a French exaggeration. The count from the drained pond is far below the Bulletin's, though by inference that count is a lower bound, not the toll. This map reads the Bulletin's figure as propaganda and the catastrophe as encirclement rather than drowning: an interpretation."},
 

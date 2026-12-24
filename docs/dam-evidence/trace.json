@@ -1,0 +1,367 @@
+{
+ "survey": "Second Military Survey, 1836-52 (CENIA)",
+ "level": 9,
+ "mPerPx": 2.00025,
+ "origin": [
+  -593182.528,
+  -1171935.488
+ ],
+ "approach": [
+  {
+   "px": [
+    850,
+    380
+   ],
+   "wgs84": [
+    49.094742,
+    16.716515
+   ],
+   "map": [
+    217.1,
+    433
+   ],
+   "today": {
+    "road": "II/380",
+    "m": 93
+   }
+  },
+  {
+   "px": [
+    765,
+    540
+   ],
+   "wgs84": [
+    49.091718,
+    16.714665
+   ],
+   "map": [
+    216.3,
+    444.4
+   ],
+   "today": {
+    "road": "track",
+    "m": 0
+   }
+  },
+  {
+   "px": [
+    760,
+    660
+   ],
+   "wgs84": [
+    49.089562,
+    16.714878
+   ],
+   "map": [
+    219,
+    451.5
+   ],
+   "today": {
+    "road": "II/380",
+    "m": 15
+   }
+  }
+ ],
+ "dam": [
+  {
+   "px": [
+    735,
+    768
+   ],
+   "wgs84": [
+    49.087583,
+    16.71451
+   ],
+   "map": [
+    220.3,
+    458.4
+   ],
+   "today": {
+    "road": "II/416",
+    "m": 17
+   }
+  },
+  {
+   "px": [
+    752,
+    775
+   ],
+   "wgs84": [
+    49.08749,
+    16.714994
+   ],
+   "map": [
+    221.4,
+    458.4
+   ],
+   "today": {
+    "road": "II/416",
+    "m": 4
+   }
+  },
+  {
+   "px": [
+    800,
+    777
+   ],
+   "wgs84": [
+    49.087546,
+    16.716307
+   ],
+   "map": [
+    224.3,
+    457.3
+   ],
+   "today": {
+    "road": "II/380",
+    "m": 9
+   }
+  },
+  {
+   "px": [
+    860,
+    783
+   ],
+   "wgs84": [
+    49.087553,
+    16.717958
+   ],
+   "map": [
+    227.9,
+    456.1
+   ],
+   "today": {
+    "road": "track",
+    "m": 14
+   }
+  },
+  {
+   "px": [
+    920,
+    798
+   ],
+   "wgs84": [
+    49.087399,
+    16.719636
+   ],
+   "map": [
+    231.7,
+    455.5
+   ],
+   "today": {
+    "road": "II/416",
+    "m": 4
+   }
+  },
+  {
+   "px": [
+    980,
+    815
+   ],
+   "wgs84": [
+    49.087209,
+    16.721319
+   ],
+   "map": [
+    235.6,
+    455
+   ],
+   "today": {
+    "road": "II/416",
+    "m": 4
+   }
+  },
+  {
+   "px": [
+    1018,
+    824
+   ],
+   "wgs84": [
+    49.087121,
+    16.72238
+   ],
+   "map": [
+    238.1,
+    454.5
+   ],
+   "today": {
+    "road": "II/416",
+    "m": 1
+   }
+  },
+  {
+   "px": [
+    1060,
+    838
+   ],
+   "wgs84": [
+    49.086951,
+    16.723564
+   ],
+   "map": [
+    240.9,
+    454.3
+   ],
+   "today": {
+    "road": "II/416",
+    "m": 9
+   }
+  },
+  {
+   "px": [
+    1130,
+    857
+   ],
+   "wgs84": [
+    49.086744,
+    16.725526
+   ],
+   "map": [
+    245.4,
+    453.6
+   ],
+   "today": {
+    "road": "II/416",
+    "m": 12
+   }
+  },
+  {
+   "px": [
+    1200,
+    869
+   ],
+   "wgs84": [
+    49.086663,
+    16.727467
+   ],
+   "map": [
+    249.7,
+    452.6
+   ],
+   "today": {
+    "road": "II/416",
+    "m": 17
+   }
+  },
+  {
+   "px": [
+    1240,
+    873
+   ],
+   "wgs84": [
+    49.086668,
+    16.728568
+   ],
+   "map": [
+    252.2,
+    451.8
+   ],
+   "today": {
+    "road": "II/416",
+    "m": 6
+   }
+  },
+  {
+   "px": [
+    1285,
+    848
+   ],
+   "wgs84": [
+    49.0872,
+    16.729721
+   ],
+   "map": [
+    254.1,
+    449.2
+   ],
+   "today": {
+    "road": "II/416",
+    "m": 12
+   }
+  }
+ ],
+ "damKm": 1.14,
+ "damWorstToToday": 17,
+ "tiles": [
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/246/324.jpgpng",
+   "bytes": 86177,
+   "sha256": "e5a1d5ada3c6d838d2efdb4c4518f92a9bffe780a32c17c2e1b1aae225b218ae"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/246/325.jpgpng",
+   "bytes": 58446,
+   "sha256": "8808b2aa97457ef148e27ca3dd26c6686a78aea5837ceabd86100939eb05e0cb"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/246/326.jpgpng",
+   "bytes": 37905,
+   "sha256": "fb6413ad01bc1e6f337506b37e5dfd4726f0a115337a8ef74fed3d6fd04f737f"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/246/327.jpgpng",
+   "bytes": 17797,
+   "sha256": "c50ffa060d5db63290ba836214e323746d0deb04154af69bf9be87866d15f865"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/246/328.jpgpng",
+   "bytes": 1321,
+   "sha256": "8e767150c7056c81184e4a3c08eefed44eeae044b191237c89647b1ed1e1dae1"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/247/324.jpgpng",
+   "bytes": 211664,
+   "sha256": "6345b2c34aceda270a6ed6e43f0fc8b25c144f6f1e5967446e6cce485508dae0"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/247/325.jpgpng",
+   "bytes": 198279,
+   "sha256": "f9f047beec4d512558f4b8d5e4bdb13054b30bd5ccc791140da680ac080b8f01"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/247/326.jpgpng",
+   "bytes": 203570,
+   "sha256": "9a95a7c87b3b8954a16734a99b1e03d39224d28e5bbf3f5dabcd4b29087592a6"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/247/327.jpgpng",
+   "bytes": 206157,
+   "sha256": "60d0cdffe1880502a2998b045f29689dd7c82510d547dafba265acad9e9d1dcf"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/247/328.jpgpng",
+   "bytes": 187763,
+   "sha256": "fb06fb5b5b8a13cf2f1c088b33c7c215f75e7c7c1b15c8b0c6a29d3356920c4d"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/248/324.jpgpng",
+   "bytes": 193349,
+   "sha256": "2c25649fe52c2aaa2508d8c18dd8d58fdc6a17159272171e532282f24ae756e0"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/248/325.jpgpng",
+   "bytes": 179926,
+   "sha256": "f3694a0df512616b0b43b4598884cd295613935d29ad47f4cbbad33acbceb6e4"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/248/326.jpgpng",
+   "bytes": 178555,
+   "sha256": "ae33541f63fb60863029ea28c6cf4b00b769959067473676fd636468155cbf55"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/248/327.jpgpng",
+   "bytes": 186825,
+   "sha256": "aeafb34313506557b959ce1b82fb0c049bcaa86ad209a7d7ced2f569e6d520d5"
+  },
+  {
+   "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/9/248/328.jpgpng",
+   "bytes": 180390,
+   "sha256": "392fd5c0b820ae18c6e5dd685acfcb918f8e1fd7b73525045d94d993db343ecc"
+  }
+ ],
+ "osm": {
+  "what": "OpenStreetMap extract, 24 December 2026 (ODbL)",
+  "bytes": 4491992,
+  "sha256": "ae1029f623467fbe534878f69173d2f17269ea892aaf494205ef580da063d0c6"
+ }
+}
