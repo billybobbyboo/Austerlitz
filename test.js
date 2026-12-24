@@ -498,7 +498,8 @@ console.log("\nphases:",PHASES.length,"| chapters:",ANALYSIS.length,
     if((app.match(/\/\*READING_LINKS\*\/\{\}/g)||[]).length!==1) lerr.push("app.js has not exactly one empty READING_LINKS marker");
     ["app.js","narrative.js","build.py","shell.html"].forEach(f=>{ const t=fs.readFileSync(f,'utf8').match(/https?:\/\/(?:www\.|iiif\.)?(?:archive\.org|gallica\.bnf\.fr|napoleon-histoire\.com|books\.google\.[a-z.]+)[^\s"']*/g); if(t) lerr.push(f+" types a source's address: "+t[0]); });
     const pb=/\nvar POS_BASIS=(\{[\s\S]*?\n\});/.exec(app), POS=pb?eval("("+pb[1]+")"):{}; if(!pb) lerr.push("app.js declares no POS_BASIS");
-    const cited=new Map(); Object.keys(STATEMENT_CLAIMS).forEach(r=>(STATEMENT_CLAIMS[r].by||[]).forEach(b=>{ if(b.rd) cited.set(b.rd,b.src); })); Object.keys(POS).forEach(k=>cited.set(POS[k].rd,POS[k].src));
+    const pa=/\nvar POS_AREA=(\{[\s\S]*?\n\});/.exec(app), AREA=pa?eval("("+pa[1]+")"):{}; if(!pa) lerr.push("app.js declares no POS_AREA");
+    const cited=new Map(); Object.keys(STATEMENT_CLAIMS).forEach(r=>(STATEMENT_CLAIMS[r].by||[]).forEach(b=>{ if(b.rd) cited.set(b.rd,b.src); })); Object.keys(POS).forEach(k=>cited.set(POS[k].rd,POS[k].src)); Object.keys(AREA).forEach(k=>[AREA[k],AREA[k].vs].forEach(b=>{ if(b) cited.set(b.rd,b.src); }));
     const row=k=>(all.match(new RegExp("^\\| `?"+k.replace(/[.]/g,"\\.")+"`? \\|.*$","gm"))||[]).join("\n"), clean=u=>u.replace(/[.,]+$/,""), urls=t=>(t.match(/https?:\/\/(?:[^\s)>`;,|]|,(?=\/))+/g)||[]).map(clean);
     const scans=src=>{ const out=new Set(); (row(src).match(/archive\.org\/details\/([^\s|)]+)/g)||[]).forEach(u=>out.add(u.split("/").pop())); REG.forEach(r=>{ if(r.src===src) urls(r.text).forEach(u=>{ const q=/archive\.org\/download\/([^/]+)\//.exec(u); if(q) out.add(q[1]); (r.text.match(/archive\.org `([^`]+)`/g)||[]).forEach(z=>out.add(z.split("`")[1])); }); }); return out; };
     const leafed=(t,n)=>(t.match(/\bn(\d+)(?:\s*[-\u2013]\s*n?(\d+))?/g)||[]).some(z=>{ const q=z.match(/\d+/g).map(Number); return n>=q[0]&&n<=(q[1]||q[0]); });
@@ -526,8 +527,37 @@ console.log("\nphases:",PHASES.length,"| chapters:",ANALYSIS.length,
       if(!field(r.text,"settles")) lerr.push(w+": the register's entry settles nothing"); const pg=b.at.match(/\d+(?:-\d+)?$/); if(!pg||field(r.text,"source").indexOf(pg[0])<0) lerr.push(w+": page "+b.at+" is not on the entry's source line");
       Object.keys(STATEMENT_CLAIMS).forEach(c=>(STATEMENT_CLAIMS[c].by||[]).forEach(z=>{ if(z.rd===b.rd&&z.at!==b.at) lerr.push(w+": "+c+" cites the same reading at "+z.at+", not "+b.at); })); });
     if(!nP) lerr.push("POS_BASIS names no reading");
+    /* the data task on the A grades (decision 272 (a)): an A only where a reading of its own documents the position, so every plotted position whose grade is A, declared or carried,
+       has its row; a grade raised to A, or a position added, without a reading fails here */
+    let nAg=0; ids.forEach(id=>{ const tr=FORMATIONS[id].track; if(!tr) return; let g="B";
+      Object.keys(tr).map(Number).sort((a,b)=>a-b).forEach(k=>{ if(tr[k].cf) g=tr[k].cf; if(!Array.isArray(tr[k].p)||g!=="A") return; nAg++;
+        if(!own(POS,id+"@"+k)) lerr.push(id+"@"+k+": graded A, and POS_BASIS names no reading for it (decision 272 (a): name the reading, or lower the grade)"); }); });
+    if(!nAg) lerr.push("no position is graded A: the rule has nothing to hold");
+    /* the areas (24 December 2026, the owner's word): a reading that gives a B position's area and not its place. Each row of POS_AREA is on a plotted position graded B that POS_BASIS
+       does not hold; its reading, and the one that puts the formation elsewhere (vs), are registered, of the work and at the page named; and the evidence table
+       (docs/a-grades-evidence/areas.md) has the position's one row with those very readings, each with words that stand in that reading's own quotation in the register. Every B position is
+       in POS_BASIS or POS_AREA, never both, so a B added or raised from C without a reading fails here. The table's second list is the positions lowered to C because no reading puts them
+       where they are drawn (24 December 2026, the owner's word, decision 272 (a)), each with why; one of them raised again must first be given its reading */
+    const AF=require("path").join(__dirname,"docs","a-grades-evidence","areas.md"), at=fs.existsSync(AF)?fs.readFileSync(AF,"utf8"):""; if(!at) lerr.push("no docs/a-grades-evidence/areas.md");
+    const flat=t=>t.toLowerCase().replace(/ſ/g,"s").replace(/\s+/g," "), cells=l=>l.split(" | ").map(x=>x.replace(/^\| /,"").replace(/ \|$/,"").trim());
+    const TB={}, NO={}; at.split("\n").forEach(l=>{ const m=/^\| `(\w+@\d)` \| /.exec(l); if(!m) return; const c=cells(l), T=c.length>=6?TB:NO; if(TB[m[1]]||NO[m[1]]) lerr.push("areas.md has two rows for "+m[1]); T[m[1]]=c; });
+    const held=(w,b,rc,wc)=>{ const r=REG.get(b.rd); if(!r){ lerr.push(w+": reading "+b.rd+" is in no register"); return; } if(r.src!==b.src||!own(APPEARANCE_SOURCES,b.src)) lerr.push(w+": the reading is of "+r.src+", not "+b.src);
+      const pg=b.at.match(/\d+(?:-\d+)?$/); if(!pg||field(r.text,"source").indexOf(pg[0])<0) lerr.push(w+": page "+b.at+" is not on the entry's source line");
+      if(rc.indexOf("`"+b.rd+"`")<0) lerr.push(w+": areas.md does not name "+b.rd+" for it: "+rc);
+      const q=flat(r.text), ws=wc.replace(/^["\u00AB\u201E]|["\u00BB\u201C]$/g,"").split(" [...] "); if(!wc||ws.some(x=>x.length<8||q.indexOf(flat(x))<0)) lerr.push(w+": words that "+b.rd+"'s entry does not have: "+wc); };
+    let nB=0, nA=0, nV=0, nN=0; const seen=new Set();
+    ids.forEach(id=>{ const tr=FORMATIONS[id].track; if(!tr) return; let g="B"; Object.keys(tr).map(Number).sort((a,b)=>a-b).forEach(k=>{ if(tr[k].cf) g=tr[k].cf; if(!Array.isArray(tr[k].p)) return; const q=id+"@"+k, b=AREA[q], w="POS_AREA["+JSON.stringify(q)+"]"; seen.add(q);
+      if(own(NO,q)){ nN++; if(g!=="C") lerr.push("areas.md has no reading for "+q+", graded "+g+", not C"); if(!(NO[q][1]||"").length) lerr.push("areas.md says not why "+q+" has no reading"); }
+      if(g!=="B"){ if(b) lerr.push(w+": graded "+g+", not B"); if(TB[q]) lerr.push("areas.md judges "+q+", graded "+g); return; } nB++;
+      if((own(POS,q)?1:0)+(b?1:0)!==1) lerr.push(q+": graded B, and "+(b?"judged twice":"neither a reading's place nor its area is named for it (decision 272 (a): name the reading, or lower the grade; docs/a-grades-evidence/areas.md)"));
+      if(!b){ if(TB[q]) lerr.push("areas.md gives "+q+" an area that POS_AREA does not"); return; } nA++;
+      const ks=Object.keys(b).sort().join(); if(ks!=="at,rd,src"&&ks!=="at,rd,src,vs") lerr.push(w+": not {src, at, rd} with at most a vs"); const T=TB[q]; if(!T){ lerr.push(w+": no row in areas.md"); return; }
+      held(w,b,T[2],T[3]); if(b.vs){ nV++; if(b.vs.rd===b.rd) lerr.push(w+": disputed by itself"); held(w+" (elsewhere)",b.vs,T[4],T[5]); } else if(T[4]!=="-") lerr.push(w+": areas.md has another reading put it elsewhere, POS_AREA has not"); }); });
+    Object.keys(AREA).concat(Object.keys(TB),Object.keys(NO)).forEach(k=>{ if(!seen.has(k)) lerr.push(k+": judged, and not a plotted position"); });
+    if(!nA||!nV||!nN) lerr.push("a case of the areas never met: "+nA+", "+nV+" disputed, "+nN+" without a reading");
+    console.log("the B positions: "+nB+", "+(nB-nA)+" with a reading for the place, "+nA+" for the area ("+nV+" put elsewhere by another), none without; "+nN+" graded C because no reading places them, each with why");
     lerr.forEach(e=>errs.push("the source trail: "+e));
-    console.log("the source trail: "+cited.size+" readings cited, "+(cited.size-none.length)+" linked by "+nU+" links to "+pages.size+" pages, none for "+none.join(", ")+"; "+nP+" plotted positions with a reading that names them"+(lerr.length?"; "+lerr.length+" errors":"")); } }
+    console.log("the source trail: "+cited.size+" readings cited, "+(cited.size-none.length)+" linked by "+nU+" links to "+pages.size+" pages, none for "+none.join(", ")+"; "+nP+" plotted positions with a reading that names them, the "+nAg+" graded A among them"+(lerr.length?"; "+lerr.length+" errors":"")); } }
 /* T-3 (docs/FINAL_AUDIT.md): a warning fails unless it is acknowledged here by its exact text, with the reason it stands and where that is
    recorded ({w, why, see}); an acknowledged warning that is no longer raised fails too, until its entry is removed. One since decision 213 (b). */
 const KNOWN_WARN=[

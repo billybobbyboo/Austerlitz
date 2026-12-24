@@ -413,10 +413,16 @@ const MOTION={JUMPS:251, POPS:1049, FLICKER:12, LOD:130, REAL_TOL:{abs:6, rel:0.
      the long Play runs (MOTION.LONG) under Follow keep their baselines and bars (hybrid-play in view 3,388 on both builds, drawn 2,079 to 2,235;
      hybrid-long 76.2% to 75.2%, hybrid-3600 75.9% to 82.0%). Every other baseline and the 16's ceilings unchanged (the 16: jumps 234 to 246, pops 948 to
      961, switches 105 to 108, flickers 10 to 9; ceilings 251, 1,049, 130, 12) */
+  /* the fourth data task of 24 December 2026 (PR #121; CHANGELOG.md): two baselines moved, on the owner's word of that day (asked as "May I update
+     the recorded counts for these two label tests to match Kutuzov's corrected position?"). The Allied headquarters goes to the crest and down to
+     Hostieradek, as its readings have it, no longer back to Krzenowitz, so at 09:50 it stands elsewhere, the only formation that does, and the two
+     motions of the low Pratzen view hold another number of formation-frames: "low-orbit" [649,859,667] to [700,888,667], "low-zoom" [441,590,667] to
+     [438,578,667] (the share drawn 75.6% to 78.8% and 74.7% to 75.8%). GitHub's counts on a53d489 (Chromium 141), the same in its three runs of the
+     self-test. Every other baseline and the 16's ceilings unchanged */
   VIS:{"hybrid-pan":[1436,2189,3033], "hybrid-zoom":[1242,2203,2133], "hybrid-orbit":[1520,2548,1833], "hybrid-glide":[1153,1786,1700],
     "hybrid-play":[2073,3388,4033], "paper-pan":[1274,1274,0], "paper-zoom":[852,1232,667], "paper-glide":[551,822,667],
     "paper-play":[1533,1694,667], "land-pan":[1783,2038,667], "land-zoom":[1649,2207,667], "land-orbit":[1749,2366,1167],
-    "land-play":[2918,3236,667], "low-pan":[806,861,533], "low-orbit":[649,859,667], "low-zoom":[441,590,667], "hybrid-orbit+sel":[1524,2548,2100],
+    "land-play":[2918,3236,667], "low-pan":[806,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
     "paper-zoom+sel":[821,1232,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1171,1331,667],
     "phone-pan+touch":[257,696,1367],
     "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,1833], "hybrid-zoom+point":[1242,2203,2133], "paper-zoom+point":[852,1232,667]}};
@@ -633,22 +639,22 @@ module.exports.check=function(name,m,spec,opts){
     if(m.presentation==="watch"&&!(TL.switchInRow&&TL.switchOpacity===1)) f.push("Watch: the presentation switch is not in the timeline's control row at full opacity ("+TL.switchOpacity+")");
     /* roadmap step 1 (T-6): strict, the reading must be shown (true); before step 1 only false failed, and a caption with no derived reading
        at all (null) passed. CAP_DERIVED_NONE names a case exempt, with its reason (none) */
-    /* Stage 8, the integration pass (question 267's caption line; docs/STAGE8_SPEC.md section 22): a case named in CAP_DERIVED_ABSENT stands at a
-       clock where the model gives neither derived reading. Its expectation is the model's: the model asked at the case's clock (neither the
-       plateau reading nor the centre separation applies) and the caption showing none (absence asserted, nothing exempted); and, measured at
-       the entry's positive clock in the same view, where the model gives one, the caption showing it; the case's clock set back after */
+    /* Stage 8, the integration pass (question 267's caption line; docs/STAGE8_SPEC.md section 22), turned round on 24 December 2026 (the reason
+       beside CAP_DERIVED_ABSENT): the case named there is judged at its own clock by the rule below, as every Watch case, and against the
+       model besides (the caption shows exactly the readings the model gives); and at the entry's clock, in the same view, where the model gives
+       neither derived reading, the caption must show none (absence asserted, nothing exempted); the case's clock set back after */
     const DA=CAP_DERIVED_ABSENT[name];
-    if(m.presentation==="watch"&&DA&&strict){ const D=m.derived, P=m.derivedPositive;
+    if(m.presentation==="watch"&&DA&&strict){ const D=m.derived, P=m.derivedAbsent;
       if(!D) f.push("Watch: the model's derived readings not measured at the case's clock (CAP_DERIVED_ABSENT: "+DA.why+")");
-      else { if(D.plateau||D.separation) f.push("Watch: the model gives a derived reading at "+D.clock+" (the plateau reading "+D.plateau+", the centre separation "+D.separation+"), where CAP_DERIVED_ABSENT expects none");
-        if(TL.capDerived!==null||D.shown.length) f.push("Watch: the caption shows a derived reading ("+(D.shown.join(", ")||TL.capDerived)+") where the model gives none"); }
-      if(!P||!P.derived) f.push("Watch: the caption not measured at "+DA.positive+", where the model gives a derived reading (the positive case)");
-      else { const want=[P.derived.plateau?"plateau":null,P.derived.separation?"separation":null].filter(Boolean);
-        if(P.derived.clock!==DA.positive) f.push("Watch: the positive case measured at "+P.derived.clock+", not "+DA.positive);
-        if(!want.length) f.push("Watch: at "+DA.positive+" the model gives no derived reading either: the positive case covers nothing");
-        else if(P.timeline.capDerived!==true||want.some(k=>!P.derived.shown.includes(k))) f.push("Watch: at "+DA.positive+" the caption does not show the model's derived reading ("+want.join(", ")+"; shown: "+(P.derived.shown.join(", ")||"none")+", "+P.timeline.capDerived+")"); }
-      if(!m.derivedBack||!D||m.derivedBack.clock!==D.clock) f.push("Watch: the case's clock not set back after the positive case"); }
-    else if(m.presentation==="watch"&&(strict?(TL.capDerived!==true&&!CAP_DERIVED_NONE.includes(name)):TL.capDerived===false)) f.push("Watch: the caption's derived reading is not shown ("+TL.capDerived+")");
+      else { const want=[D.plateau?"plateau":null,D.separation?"separation":null].filter(Boolean);
+        if(!want.length) f.push("Watch: at "+D.clock+" the model gives no derived reading: the case covers nothing");
+        else if(want.some(k=>!D.shown.includes(k))||D.shown.some(k=>!want.includes(k))) f.push("Watch: at "+D.clock+" the caption shows "+(D.shown.join(", ")||"none")+" where the model gives "+want.join(", ")); }
+      if(!P||!P.derived) f.push("Watch: the caption not measured at "+DA.absent+", where the model gives no derived reading (the absent case)");
+      else { if(P.derived.clock!==DA.absent) f.push("Watch: the absent case measured at "+P.derived.clock+", not "+DA.absent);
+        if(P.derived.plateau||P.derived.separation) f.push("Watch: the model gives a derived reading at "+P.derived.clock+" (the plateau reading "+P.derived.plateau+", the centre separation "+P.derived.separation+"), where CAP_DERIVED_ABSENT expects none");
+        if(P.timeline.capDerived!==null||P.derived.shown.length) f.push("Watch: at "+DA.absent+" the caption shows a derived reading ("+(P.derived.shown.join(", ")||P.timeline.capDerived)+") where the model gives none"); }
+      if(!m.derivedBack||!D||m.derivedBack.clock!==D.clock) f.push("Watch: the case's clock not set back after the absent case"); }
+    if(m.presentation==="watch"&&(strict?(TL.capDerived!==true&&!CAP_DERIVED_NONE.includes(name)):TL.capDerived===false)) f.push("Watch: the caption's derived reading is not shown ("+TL.capDerived+")");
     if(TL.capTag===false) f.push("the caption: an event's tag drawn cut (roadmap step 3, the narrow layout's event tag)");
     if(m.phaseLabels720&&m.phaseLabels720.cut.length) f.push("at 1280 x 720 the current phase's label is cut: "+m.phaseLabels720.cut.join(", ")); }
   /* Stage 4E (docs/STAGE4_SPEC.md section E.3): the smoke covers at most a quarter of the free rectangle; new, on a build with puffs */
@@ -771,17 +777,16 @@ const CAPTION={SIZES:[[1600,900],[1280,720],[1024,768]], CLOCKS:[255,570,720,860
 module.exports.CAPTION=CAPTION;
 const CAP_DERIVED_NONE=[], ROUTES_NONE=[];
 module.exports.CAP_DERIVED_NONE=CAP_DERIVED_NONE; module.exports.ROUTES_NONE=ROUTES_NONE;
-/* Stage 8, the integration pass (the owner's brief of 31 October 2026 on question 267; docs/STAGE8_SPEC.md section 22): a Watch case whose clock
-   has no derived reading by the model, with its reason and the positive clock in the same view where the model gives one (the judge above:
-   the absence asserted against the model, the reading shown at the positive clock). Not an exemption: the case fails if the model gives a
-   reading at its clock, if the caption shows one there, or if the caption does not show the model's reading at the positive clock.
-   "ph8-overview-watch" (14:40, phase 8): the plateau reading applies through phase 6 (PLATEAU_LAST) and phase 8 is past it; the centre
-   separation (centreSeparation, a spatial heuristic: a French formation across the line joining the Allied groups north and south of the
-   Pratzeberg) holds until 14:20 on the build of decision 260 (a) and ends at 14:30: Bagration's corrected place at 14:30, on Schönhals's height
-   east of the Posoritz post house (register section A8), moves the northern group's centroid east (431.3, 162.3 at 14:30, against 424.3, 161.0
-   with 8J's places, which held it until 14:40); the caption agrees with the model at every ten minutes 04:00-17:00 on both builds
-   (tools/stage8/derived-8l.js). The positive case: 14:20 (phase 7), the last ten-minute clock with the centre separation */
-const CAP_DERIVED_ABSENT={"ph8-overview-watch":{positive:860, why:"14:40: phase 8 is past the plateau reading's last phase, and the centre separation ends at 14:30 with Bagration's corrected place (decision 260 (a))"}};
+/* Stage 8, the integration pass (the owner's brief of 31 October 2026 on question 267; docs/STAGE8_SPEC.md section 22): a Watch case at which
+   the caption's derived readings are held against the model both ways, one clock with a reading and one without (the judge above). Not an
+   exemption: the case is judged at its own clock by the rule of every Watch case.
+   "ph8-overview-watch" (14:40, phase 8): the plateau reading applies through phase 6 (PLATEAU_LAST) and phase 8 is past it, so the centre
+   separation alone can apply (centreSeparation, a spatial heuristic: a French formation across the line joining the Allied groups north and
+   south of the Pratzeberg). Until 24 December 2026 it ended at 14:30, and the entry named 14:40 as the clock without a reading and 14:20 as the
+   one with. Since that day's data task Kutuzov and Kamensky's two regiments stand at the foot of the heights by Hostieradek until half past three
+   (kamensky@6, ahq@6: their readings) and the French Guard goes on toward Augezd (guard_inf@9), so it stands across that line until 16:25: at
+   14:40 the model gives the reading, and the clock without one is 16:40, in the same phase and view */
+const CAP_DERIVED_ABSENT={"ph8-overview-watch":{absent:1000, why:"14:40: the centre separation holds, the French Guard between the Allied groups; 16:40: it has ended, and phase 8 is past the plateau reading's last phase"}};
 module.exports.CAP_DERIVED_ABSENT=CAP_DERIVED_ABSENT;
 
 /* T-6: the state a case asks for. CAM_TOL (world units; 0.63 m across the ground at 63.2 m per unit): the camera after the harness's own

@@ -75,6 +75,16 @@ var ROADS=[
  {n:"Sokolnitz-Telnitz track", cls:"track", w:1.5, p:[[208,365],[208,376],[212,408]]},
  {n:"Telnitz-Augezd track", cls:"track", w:1.5, p:[[212,408],[247,397],[297,372]]},
  {n:"Augezd causeway", cls:"track", w:1.6, p:[[297,372],[285,409],[262,444]]},
+ {n:"Telnitz-Satschan road over the dam", cls:"track", w:1.2, bank:true,
+  p:[[212,408],[217.1,433],[216.3,444.4],[219,451.5],[220.3,458.4],[224.3,457.3],[227.9,456.1],[231.7,455.5],[238.1,454.5],[245.4,453.6],[249.7,452.6],[252.2,451.8],[254.1,449.2],[262,444]]},
+  /* the dam between the two meres, the last way of retreat left to the I Column and Kienmayer's corps (Stutterheim 1806, Schönhals, Mikhailovsky-Danilevsky:
+     register S7.33 to S7.35). The data task of 24 December 2026, the owner's word. The dam, [220.3,458.4] to [254.1,449.2], and the road to it from
+     [217.1,433] traced on the Second Military Survey (1836-52), where a road closes the Satschan pond's southern side and a drained basin,
+     read as the Menitz pond's bed, reaches up to it from the south; today's
+     roads (II/416; where it meets II/380, that road and a field track) lie within 17 m of the dam so traced. B for 1836-52, for 1805 an inference (C): no earlier map was reached. North of [217.1,433] the
+     survey's sheet is missing and the road is drawn straight to Telnitz; from [254.1,449.2] it runs to the village's point. bank: a road on an embankment, laid
+     on a mere's drawn ice where that lies over the ground (drape): the Menitz mere's outline is schematic and reaches over the dam's western end.
+     docs/dam-evidence/README.md */
  {n:"Kobelnitz-Sokolnitz track", cls:"track", w:1.3, p:[[205,277],[211,312],[208,365]]},
  {n:"Puntowitz-Kobelnitz track", cls:"track", w:1.3, p:[[213,222],[215,247],[205,277]]},
  {n:"Blasowitz-Krzenowitz track", cls:"track", w:1.4, p:[[296,147],[339,139],[415,196]]},
@@ -202,7 +212,9 @@ var TERRAIN_LINES=[
  {t:"valley", n:"Litava bottom", p:[[511,138],[351,313],[297,372],[262,444]],
   note:"Frames the south-east of the field and funnels the Allied retreat toward the meres."},
  {t:"defile", n:"Augezd defile", p:[[297,372],[280,408],[262,444]],
-  note:"The neck of dry ground between the two meres. This map reads it as a way out for the Allied left in the afternoon."},
+  note:"The way south past Augezd, over the Littawa between the village and the Satschan mere. The head of the I Column got away here; the bridge gave way under the guns (Mikhailovsky-Danilevsky), and the French held the village."},
+ {t:"defile", n:"Satschan dam", p:[[220.3,458.4],[227.9,456.1],[238.1,454.5],[249.7,452.6],[254.1,449.2]],
+  note:"The narrow dam between the two meres, in Stutterheim's account two men wide: the last way of retreat left to the I Column. Drawn where a survey of 1836-52 has it; that it ran so in 1805 is an inference, and the meres' outlines are schematic."},
  /* the final audits' Stage 4, WP-04b (owner decision 289 (a)): renamed to what the refitted relief shows (tools/final-stage4-wp04b/sights.js): from the
     Pratzeberg the Goldbach's bed is out of sight from the Sokolnitz castle (y 325.8) to the meres, and in sight above it but for 0.17 km at Puntowitz;
     the line drawn along the bed's own vertices from the castle to Telnitz. Until WP-04b "Dead ground, Goldbach valley", [[221,192],[210,242],[201,281]],
@@ -734,8 +746,8 @@ function rescaleWorld(){
   SEATED.forEach(reseatInstances);
   SEATED_GEO.forEach(reseatGeometry);
   layBuildings();   /* Stage 8, 8G: each building on the drawn ground again */
-  DRAPED.forEach(drape);
   waterMeshes.concat(iceRims).forEach(function(m){ if(m.userData.mere) m.position.y=mereLevel.apply(null,m.userData.mere)+(m.userData.mereLift||0); });
+  DRAPED.forEach(drape);   /* after the meres' levels: the road over the dam lies on the ice where that is above the ground (drapeBase) */
   rebuildContours();
   TERRAIN_LINES.forEach(function(tl){ if(tl._midXZ) tl._mid=[tl._midXZ[0],displayHeight(tl._midXZ[0],tl._midXZ[1])+4.2,tl._midXZ[1]]; });
 }
@@ -1391,7 +1403,7 @@ function clearViewshed(){ vsMask=null; vsOrigin=null; applyGround(); }
 var DRAPED=[], RIBBON_STEP=0.5;
 var RIBBON_W={land:{stream:0.5, road:0.5}, paper:{stream:0.5, road:0.5}};
 function ribbonWidth(D){ return D.base*RIBBON_W[DISPLAY.flat?"paper":"land"][D.group]; }
-function ribbon(scene,pts,width,yoff,mat,store,kind,group){
+function ribbon(scene,pts,width,yoff,mat,store,kind,group,bank){
   pts=resample(pts,RIBBON_STEP);
   var wmax=width*Math.max(1,RIBBON_W.land[group],RIBBON_W.paper[group]), m=Math.max(1,Math.ceil(wmax/RIBBON_STEP)), nv=pts.length*(m+1);
   var C=new Float32Array(nv*2), N=new Float32Array(nv*2), idx=[], q=0;
@@ -1409,14 +1421,17 @@ function ribbon(scene,pts,width,yoff,mat,store,kind,group){
   g.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(nv*3),3));
   g.setIndex(idx);
   var mesh=new THREE.Mesh(g,mat); scene.add(mesh); if(store) store.push(mesh);
-  mesh.userData.drape={lift:yoff,kind:kind,group:group,base:width,c:C,n:N};
+  mesh.userData.drape={lift:yoff,kind:kind,group:group,base:width,c:C,n:N,bank:!!bank};
   drape(mesh);
   DRAPED.push(mesh);
   return mesh;
 }
+/* what a ribbon lies on: the drawn ground, and for a road on an embankment (ROADS' bank, the dam between the meres) a mere's ice where that is
+   drawn above the ground (iceTop) */
+function drapeBase(D,x,z){ var h=groundY(x,z); return D.bank?iceTop(h,x,z):h; }
 function drape(o){
   var D=o.userData.drape, P=o.geometry.attributes.position, lift=D.lift, hw=ribbonWidth(D)/2, C=D.c, N=D.n;
-  for(var i=0;i<P.count;i++){ var x=C[2*i]+N[2*i]*hw, z=C[2*i+1]+N[2*i+1]*hw; P.setXYZ(i,x,groundY(x,z)+lift,z); }
+  for(var i=0;i<P.count;i++){ var x=C[2*i]+N[2*i]*hw, z=C[2*i+1]+N[2*i+1]*hw; P.setXYZ(i,x,drapeBase(D,x,z)+lift,z); }
   P.needsUpdate=true; o.geometry.computeVertexNormals(); if(o.geometry.computeBoundingSphere) o.geometry.computeBoundingSphere();
 }
 function resample(pts,step){
@@ -1586,8 +1601,8 @@ function buildRoads(scene){
   ROADS.forEach(function(r){
     var mat = r.cls==="highway"?hi : r.cls==="post"?po : tr;
     var pts=M2W(r.p);
-    ribbon(scene, pts, r.w+1.1, 0.26, edge, roadMeshes, "road edge", "road");
-    ribbon(scene, pts, r.w, 0.34, mat, roadMeshes, "road", "road");
+    ribbon(scene, pts, r.w+1.1, 0.26, edge, roadMeshes, "road edge", "road", r.bank);
+    ribbon(scene, pts, r.w, 0.34, mat, roadMeshes, "road", "road", r.bank);
   });
 }
 var _wallTex=null, _roofTex=null;

@@ -1,8 +1,205 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · One point off the heights, on what GitHub's full visual check found (a data task of one point)
+
+**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The full visual check on GitHub of `a53d489` failed in one place that the self-test does not read: in Watch at 14:40 (`ph8-overview-watch`) the caption said "centre separation detected", where the check expected
+no derived reading. Two things lay behind it: a slip in the six corrected positions, put right here, and an expectation the corrected positions have overtaken.
+
+- **1. `kamensky@6` stood on the outline of the heights.** Every reading that places the brigade after the fight has it leave the hill: Kutuzov's report has the two regiments "left the hill, deployed at its foot" until half past three (register C2.c3), his letter "at the foot of the hills" (C1.c2), Mikhailovsky-Danilevsky has
+  them go down "into the valley of the Littawa" (S8.11). The dossier says "the foot of the heights". The point drawn, [327,301], lay 1.4 m inside the outline by which the map counts who is on the heights (`PLATEAU_POLY`), so the derived reading "on the heights: Allied" went on counting its 4,250 men there until about half past three.
+
+  | Position | Was | Is | Why |
+  |---|---|---|---|
+  | `kamensky@6`, 11:15 on | [327,301], B, 228 m high in the model | [326,306], B, 225 m, 108 m outside the outline, 160 m from the old point; still 0.5 km from Hostieradek and 0.2 km from Kutuzov's point | the readings above; the crest is about 320 m in the model, the Litava's side 190 to 220 m. The point is this map's, as before |
+
+  What a visitor sees: the plateau reading (the caption, the Now tab, the map's label) is 4,250 men lower from 11:15 to its end at 12:50, about 7,500 at noon where it said about 11,500. From 12:30 it is again what it was before the six corrections; from 11:15 to 12:25 it is lower than it has ever been, because the brigade is off the hill from
+  11:15, where the earlier builds had it "broken" on the crest until about half past twelve. The way down but for its last 0.7 km, the hours, the texts and the grade (B) are unchanged.
+  The point was chosen among nine tried at the foot, all as good by the readings: the self-test's check of the feet on the ground has the same room to spare with it as on the last build, and at the others tried it failed or stood at its limit (the march lengthened, or the ground creased). That check is unchanged.
+- **2. The centre separation holds at 14:40, and the check now says so.** `centreSeparation` asks whether a French formation stands across the line joining the Allied groups north and south of the plateau. Kutuzov and the two regiments now stand by Hostieradek until half past three, and the French Guard goes on toward Augezd (`guard_inf@9`), so from
+  14:30 to 16:25 it does. The reading is right by its own definition, and nothing in it was changed. The check had 14:40 written down as a clock without a reading, and 14:20 as one with (`thresholds.js` `CAP_DERIVED_ABSENT`, set in Stage 8 when Bagration's corrected place ended it at 14:30). It is turned round: at 14:40 the case is judged by the rule of
+  every Watch case (a reading shown, whole) and must show exactly what the model gives; at 16:40, in the same phase and view, the model gives none and the caption must show none. Both directions are still held. **No limit, ceiling or baseline moved.** For five minutes at 14:25 no French formation is on the line, and the reading goes and comes back.
+- **The rule that was missing**: `sim-test.js` now fails if a position whose own text says "foot of the heights" (or "of the hill") stands inside the outline; it must find at least `ahq@6` and `kamensky@6`. With the old point put back it fails.
+- **Declarations changed: one, 142 identical**: `FORMATIONS` (the point and its comment). `check:data`'s reference moved: was `archive/six-f8b8015a.html`; is `archive/foot-eb86ae64.html`.
+- **Records that follow**: the inventory of statements and `chronology.js`'s line references regenerated (lines moved in `data.js`; no statement or claim changed).
+- **Build**: `austerlitz-command-map.html` 3,270,618 bytes, md5 `eb86ae649ad3615cc2819ddea0f383b1` (was 3,270,385, `fa5532b9...`); `check:baseline`'s recorded hash moved to it.
+- **Verified here** (Chromium 159; GitHub's is 141): the nine suites and the two guards, exit 0, run in three copies of the tree at once; `check:data` 143 identical to the new reference, one declared change against the last; `check:baseline`; `check:chronology` 0 errors; the self-test's check of the feet on the ground alone, passing; the three long Play
+  runs (longest wait 26.7 battle minutes in the longest, as on the last build, and under 19 in the other two; the bar is 30); the two views at 14:40 through the visual harness, every rule passing, the caption read at 14:40, at 16:40 and back.
+  Negative controls: ten ways of breaking the measured caption, each caught (`tools/stage8/mutate-8l.js`'s caption part, rewritten with the check); the old point put back fails `sim-test.js`, and so does the dossier's text no longer naming the foot.
+- **Not verified**: nothing was looked at by a person, and no device was used.
+
+## 2026-12 · What GitHub's self-test found after the six positions (presentation and checks; no data changed)
+
+**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The self-test on GitHub of the commit below (`a53d489`) failed on three points besides the two counts put to the owner there. Each comes from a corrected position. Those three moved no limit; the two counts then moved on the owner's word (below).
+
+- **1. Kollowrat's counter, hidden for 32.5 battle minutes while the day plays** (Landscape with counters; the bar is 30, `MOTION.LONG`). About 12:30 three live events' labels stand over the plateau and leave room for one counter below them.
+  Kollowrat's and Miloradovich's share it by turns, 15 minutes each (`MLAGE`, decision 299 (D)), and since the six corrections Kollowrat's turn comes second. **The rule has one new term**: a formation whose turn it is keeps the place for 7.5 battle minutes, not 15, while
+  another is waiting (`MLAGE.TURN`; a design value). 15 and 15 are kept otherwise. Here the longest wait goes from 35 minutes to 26.7, with no more label jumps than before (183 to 180); the other two long runs stay under 19 minutes.
+- **2. The check that a headquarters' tent stands on a mere's ice had no tent left to judge.** Buxhowden's headquarters had crossed the Satschan ice at 16:40 until its places were corrected, and no headquarters goes onto a mere since. The check now puts that block on the ice itself, by the app's own
+  placing and seating (`placeBlock`, taken out of `updateVisibility` unchanged; `settleBlock`).
+- **3. A fault in the culling check, not in the culling.** It looks for a view a formation is just out of, and read the formation's bounds as an earlier frame had left them. In one view of Saint-Hilaire's division a mesh was already back in the picture by its bounds of that moment, was
+  drawn, rightly, and was reported. The check now brings the bounds up to date before it asks, as its first part does.
+- **Build**: `austerlitz-command-map.html` 3,270,385 bytes, md5 `fa5532b9541c52a214fb97d804914286` (was 3,268,710, `f8b8015a...`); `check:baseline`'s recorded hash moved to it. `check:data`'s reference is unchanged (`archive/six-f8b8015a.html`): 143 of 143 identical to it.
+- **Verified here** (Chromium 159; GitHub's is 141): `npm test`, nine suites and the height guard, exit 0 (the guard had asked for `placeBlock` to be classified); `check:data`; `check:chronology` 0 errors; `check:baseline`; the culling block alone, 26 of 26, the view of
+  Saint-Hilaire's division the one it judged before the six corrections; the meres' two checks; the three long Play runs, played in parts because this browser does not finish the longest in one; the motion block's four counted Play runs, count for count as before; the live block `ux2`, every check of it (its tool also reports this browser's own notices of slow pixel reads).
+  Negative controls: the culling block on two broken copies fails 9 and 3 checks (`tools/stage8/mutate-8d.js`, `half`, `camonly`); the meres' five (`tools/final-stage6/mutate.js wp10m`), each as it must be; without the shorter turn the longest wait is 35 minutes here again
+  (a mutation added to `tools/final-stage5/mutate-wp07.js`, measured apart from it, for the same reason).
+- **Two recorded counts moved, on the owner's word of 24 December 2026** ("Yes", asked as "May I update the recorded counts for these two label tests to match Kutuzov's corrected position?"). `thresholds.js`, `MOTION.VIS`, each [drawn at least, in view exactly, longest hidden in ms at most]:
+  `low-orbit` [649, 859, 667] to [700, 888, 667]; `low-zoom` [441, 590, 667] to [438, 578, 667]. They are GitHub's counts on `a53d489`, the same in its three runs. The reason: at 09:50 Kutuzov is on the way to the crest, not to Krzenowitz (the entry below). The share drawn goes up in both,
+  75.6% to 78.8% and 74.7% to 75.8%. No other baseline, limit or ceiling moved. `thresholds.js` is not in the page, so the build stays the same.
+- **Not verified**: nothing was looked at by a person, and no device was used.
+
+## 2026-12 · The positions that stood against their readings, corrected (a data task)
+
+**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 ("Yep go for it - implement any other questions or decisions too, so then 121 can be finalised."). It is the last of what #121 left open. The evidence is in
+`docs/a-grades-evidence/` (`areas.md`, its last section; `README.md`).
+
+- **1. Six positions, and what goes with them.** Each point is this map's; a reading gives the area.
+
+  | Position | Was | Is | Why |
+  |---|---|---|---|
+  | `c_gren@6`, the grenadiers | [254,223], C, across the brook at 11:15 | [186,223], B, on the rise west of the brook at noon | Ségur led them there on the Emperor's order and was back about noon (t. II, pp. 467-468) |
+  | `guard_inf@9`, the Guard, 17:00 | [286,249], C, by Pratzen | [281,336], B, 1.2 km north of Augezd | Soult's second line near Augezd (Mikhailovsky-Danilevsky, 1844, pp. 205-206). Disputed: Coignet has it back on the Russian Guard's morning position, Ségur on the plateau; the dossier says so |
+  | `ahq@6`, Kutuzov, 11:15 on | [404,220], C, by Krzenowitz | [333,305], B, at the foot of the heights by Hostieradek, until half past three | Mikhailovsky-Danilevsky, 1846, p. 253; Kutuzov's report and letters |
+  | `ahq@8`, 14:30 | [454,190], C, beyond Krzenowitz | no position of its own: he is still at the foot of the heights | the same |
+  | `ahq@9`, 17:00 | [480,148], C, before Austerlitz | [452,236], C, on the way to the road to Hungary | Mikhailovsky-Danilevsky, 1844, p. 205 (a new entry, S9.5) |
+  | `buxhowden@9`, 17:00 | [280,429], C, over the ice of the Satschan mere | [372,314], B, on the left bank of the Litava, 1.0 km from Hostieradek | the same, pp. 204-205 |
+  | `kamensky@6` to `@9` | "broken", falling back east by Krzenowitz, C | [327,301] (since moved to [326,306]: the first entry above), B, at the foot of the heights with Kutuzov until half past three; [446,244], C, at dusk | the readings that place Kutuzov have these two regiments with him. Disputed: Schönhals has the brigade driven back over Augezd |
+  | `lang@9`, 17:00 | [284,378], C, 0.4 km from French-held Augezd | [283,466], C, beyond the dam | what was left of the column went with Dokhturov (Schönhals p. 168); Langeron himself was with Buxhowden |
+  | `c_gren@8`, 14:30 | [248,345], B | [258,325], B | follows from the first: 1.2 km further to come since one o'clock |
+
+  On the whole map: 179 plotted positions to **177: A 1, B 119, C 57** (B 114, C 64 before).
+- **Two hours are dated**: the grenadiers reach the rise at noon (Ségur); Kutuzov and the two regiments leave the foot of the heights at half past three (his report; his letters of June 1806 say evening, and the dossiers say so). Both graded B.
+  Kutuzov now reaches the crest, where his letters have him with the two regiments, as they give way at 10:30, and comes down with them; in the last build he was on his way to Krzenowitz from half past nine. The clock's interpolation, no reading's hour.
+- **2. Nine sentences corrected** where the register's own quotations settle them (`docs/a-grades-evidence/README.md`, "Noticed on the way", with was, is and reading): Saint-Hilaire's fog, Legrand's Telnitz "house by house",
+  Caffarelli's two, "audible across the field", Kienmayer's village "changing hands several times" at seven, Kamensky against the 10e Légère, Liechtenstein's charge, Miloradovich "caught filing off". Words only.
+- **Declarations changed: two, 141 identical**: `FORMATIONS`, `STATEMENT_CLAIMS` (17 claims for the new texts, each with its readings).
+- **3. The gait's kept-open count, 1 to 4, on the owner's word** (`H_CASES["4|horses|drawn|motion|rich"]`; the same words, asked as "from 1 to 4"). The self-test had failed on this one check since Vandamme's camp was corrected: his division has marched
+  another distance by 13:59, and one mounted officer's hoof is then 0.0326 from the ground against 0.03. It is counted twice, playing and paused, beside the headquarters' two. The tolerance and every bound are unchanged, and this build's own count is 4.
+  **No other limit, ceiling or baseline moved in this commit; two need the owner's word.** In the low Pratzen view at 09:50 Kutuzov is now on the way to the crest, not to Krzenowitz, so the motion block's exact counts of formations in view change there
+  (`thresholds.js`, `MOTION.VIS`): `low-orbit` 859 to 888; `low-zoom` 590 to 578, with 438 drawn where at least 441 are asked (75.8% of those in view, 74.7% before). He is the only formation in another place at that hour. The owner has since agreed (the entry above): on
+  this commit `check:selftest` and `check:visual` fail on these lines. No other counted run changes: they start at 09:00 or 09:30, when every formation is where the last build has it. This entry said the long Play runs keep to their bar; GitHub's self-test showed one of them does not (the entry above).
+- **A second failure of the last build's self-test, found on GitHub and fixed**: the evidence skeleton's line did not meet the bends of the road over the dam, by millionths of a unit. The bends were written in tenths, which a drawn line's 32-bit numbers cannot hold, and the check asks for
+  1e-6. The check is unchanged; the marches' bends (`kienmayer@8`, `dok@9`, `lang@9`) are rounded to quarter units, at most 4.5 m from the traced line. `geo-test.js` now holds every plotted point to that, in seconds.
+- **A path chosen, and why.** No reading gives the way Kamensky's brigade came down. Drawn straight, it put more feet off the steep ground than the self-test allows (36 poses against at most 29 in one group). The way over the gentler ground, south of the spur, is drawn: it adds one pose in one group.
+  That choice is this map's, like the rest of the way.
+- **The fight register loses one entry** (`sim-test.js`): Vandamme and Langeron at dusk, 0.4 km apart only because `lang@9` stood beside Augezd. `redteam.js`'s acknowledged notice on the arms' mean pace reads 1.54 km/h for the infantry (was 1.47).
+- **4. Decided and left as it is: the meres' outlines.** They stay plain ellipses, which the map calls schematic. The survey of 1836-52 gives only the southern shore of one and the drained bed of the other (`docs/dam-evidence/README.md`).
+- **What stays uncertain**: how far each had come at dusk; which road Mikhailovsky-Danilevsky means by "the road to Hungary" (drawn along the I Column's road of 1 December, an inference); the rise the grenadiers stood on; the Guard's place at night.
+- **`check:data`'s reference** moved: was `archive/dam-c4fa7471.html`; is `archive/six-f8b8015a.html`.
+- **Build**: `austerlitz-command-map.html` 3,268,710 bytes, md5 `f8b8015a846cae0d4ac779ca73757401` (was 3,257,863, `c4fa7471...`); `check:baseline`'s recorded hash moved to it.
+- **Verified here** (Chromium 159; GitHub's is 141): `npm test`, nine suites and the height guard, exit 0; `check:data` 143 identical to the new reference, two declared changes against the last; `check:baseline`; `check:chronology` 0 errors, the four named conflicts;
+  the gait check alone, passing with the count at 4; the skeleton's six checks alone, passing (one failing on the last build); the 21 broken trees of `trail-mutate.js` and the 10 of `dam-mutate.js` each as they must be; the live blocks `trail` and `opencard`; 20 fixed views compared label by label
+  with the last build, none over its limit; the motion block run by run, but for its longest Play, which this machine's browser does not finish on either build. GitHub's runs are in #121.
+- **Not verified**: nothing was looked at by a person, and no device was used.
+
+## 2026-12 · The dam between the Satschan and Menitz meres (a data task)
+
+**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 ("Go with your recommendations re questions"). The evidence is in `docs/dam-evidence/`.
+
+- **The road over the dam is drawn**, from Telnitz to Satschan, on both maps. Stutterheim, Schönhals and Mikhailovsky-Danilevsky all send the I Column's retreat over a narrow dam between the two meres, two men wide in
+  Stutterheim's account. None says where it ran. It is drawn on the line of the Second Military Survey (1836-52), 1.14 km long, traced point by point to WGS84 and within 17 m of a road or track of today.
+  **That it ran so in 1805 is an inference, and the map says so.** The 0.8 km between Telnitz and the edge of the survey's sheet is drawn straight, without a source for its course.
+- **Two marches follow it**: Dokhturov's (`dok@9`) and Kienmayer's (`kienmayer@8`), which cut across the edges of the meres. No position, hour, grade or status moved.
+- **The texts now give the two ways out that the accounts give**, past Augezd and over the dam: the last phase's opening, the collapse theme, the last tour stop, Vandamme at 14:30 (he takes the height and then the village), the notes on Augezd,
+  on the Satschan mere and on the two defiles. Each has its claim and readings; two statements are new to the claims' table.
+- **Declarations changed: eight, 135 identical**: `PHASES`, `FORMATIONS`, `FEATURES`, `ANALYSIS`, `TOUR`, `ROADS`, `TERRAIN_LINES`, `STATEMENT_CLAIMS`.
+- **How it is drawn**: a track on an embankment. Where a mere's drawn outline reaches over it, it lies on the ice, not under it, at each relief setting (`drapeBase` in `world.js`; the meres' levels are set before the roads are laid).
+  The new road re-plans Telnitz's farm fences and one shed of Satschan; their farmsteads (12 and 5) and churches stay, and the other 18 places and every wood are as they were.
+- **Held by** `geo-test.js` (four checks) and the self-test's check of the roads. Negative controls: `tools/post-audit/dam-mutate.js`, 10 of 10.
+- **What stays uncertain**: the dam's course in 1805; the meres' outlines, which are plain ellipses (on the survey the Satschan pond reaches the dam along its whole length); the road from Satschan to Augezd, which on the survey runs round the
+  pond. Neudorf, where the column rallied, is on the survey but not drawn.
+- **`check:data`'s reference** moved: was `archive/grades14-54369fd4.html`; is `archive/dam-c4fa7471.html`.
+- **Build**: `austerlitz-command-map.html` 3,257,863 bytes, md5 `c4fa7471ce32d899b41a7fbaf979c606` (was 3,253,249, `54369fd4...`); `check:baseline`'s recorded hash moved to it.
+
+## 2026-12 · Fourteen positions that no reading places, lowered to C (a data task)
+
+**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 on the last of the B positions ("Go with your recommendations re questions").
+
+- **Changed: `FORMATIONS`, 14 grades B to C, nothing else in it.** By decision 272 (a) a position is B only where a reading places the formation relative to a named place. For these none does: `friant@3`, `dhautpoul@5`,
+  `dhautpoul@7`, `dhautpoul@9`, `guard_inf@9`, `c_gren@6`, `ahq@6`, `ahq@8`, `ahq@9`, `buxhowden@9`, `kamensky@6`, `milo@6`, `kollo@6`, `kollo@8`. Why, position by position: the end of
+  `docs/a-grades-evidence/areas.md`. No point, hour, status or sentence moved; every other guarded declaration is identical (142 of 143).
+  Two grades that later positions carried on are now declared on their own (`c_gren@7`, `kollo@9`), so that they stay B.
+- **The map's 179 positions: A 1, B 128 to 114, C 50 to 64.** Every B now names its reading, 16 for the place and 98 for the area; the 63 dossier rows that say "No source is named for this position" are all C.
+- **The rule is held**: `test.js` fails on a B that names no reading, and on one of the 14 raised again without one. Negative controls: 21 of 21 (`tools/post-audit/trail-mutate.js --set test`).
+- **Still to be corrected**: six of the 14 stand where the readings speak against it: `c_gren@6`, `guard_inf@9`, `ahq@6`, `ahq@8`, `ahq@9`, `buxhowden@9`. A data task of its own (done since: above).
+- **`check:data`'s reference** moved: was `archive/positions-eb5a77ad.html`; is `archive/grades14-54369fd4.html`.
+- **Build**: `austerlitz-command-map.html` 3,253,249 bytes, md5 `54369fd49c80d74765f940d9dcfc0587` (was 3,253,160, `eb5a77ad...`); `check:baseline`'s recorded hash moved to it.
+- **On screen**: with "Position confidence" on, these 14 are drawn with C's wide soft zone, and their names carry a C. No limit, ceiling or baseline moved.
+
+## 2026-12 · Four positions corrected, and the readings for the areas (a data task)
+
+**Status: on `claude/gallant-cori-z81adr` with the A grades below, one draft PR into `main` (#121), for review, not merged.** The two questions the A grades left, decided by the owner on 24 December 2026
+("Let's go with your recommendations for both questions"). The evidence is in `docs/a-grades-evidence/` (`README.md`, `areas.md`).
+
+- **1. Four positions plotted against the readings, and what follows from them.**
+
+  | Position | Was | Is | Why |
+  |---|---|---|---|
+  | `kienmayer@8`, 14:30 on | [296,377] by Augezd, C, "retreating", "Escape by the Augezd defile" | [300,445] on the heights 1.2 km east of Satschan, B, "withdrawing", "Keep the dam between the meres open" | Augezd was in French hands. He goes ahead to the heights between Satschan and Ottnitz to keep the dam open (Stutterheim; Schönhals) |
+  | `kienmayer@9`, 17:00 | [269,436], C, on the ice of the Satschan mere | no position of its own: it stays where it last stood | No reading has it on the ice at nightfall, and none names a place after dark |
+  | `dok@8`, 14:30 on | [268,384], C, 1 km west of Augezd, "Retreats south-east" | [236,395], B, on the plain between Telnitz and the mere | Turned back from Augezd, it gathers there, covered by the Austrian cavalry (Stutterheim; Schönhals) |
+  | `dok@9`, 17:00 | [265,429], C, on the ice | [276,458], C, by Satschan | By the dam between the meres, part of it over the ice, to re-form beyond it (Stutterheim; Mikhailovsky-Danilevsky) |
+  | `vandamme@0`, 04:00 | [217,171], C, "behind Girzikowitz" | [216,194], C, in the valley between Puntowitz and Girzikowitz | The ground behind Girzikowitz was Bernadotte's (Stutterheim; Schönhals). Where Vandamme stood stays disputed, and the text says so |
+  | `prz@0`, 04:00 | [290,282], C, on the Pratzeberg, 1.3 km south of Pratzen | [284,228], B, 0.5 km north-east of Pratzen | The camp was by the village, to its right (Stutterheim; the column commander's report) |
+  | `prz@1`, 07:00 | [266,296], C, a waypoint of this map's | [276,243], B, Pratzen itself | The column passes through its village (the same report) |
+
+  On the whole map: 180 plotted positions to 179; A 1, B 124 to 128, C 55 to 50.
+- **Declarations changed: five, 138 identical.** `FORMATIONS` (the rows above, with their texts, routes and, for Kienmayer, the hour's note), `FEATURES` (Girzikowitz: Bernadotte's corps behind it, not Vandamme),
+  `PLANS` (the III Column's ordered route from its camp; the staging area's name and outline; "Vandamme on his left toward Girzikowitz"), `OVERLAYS` (three arrows: the III Column's two start by Pratzen; the I Column's
+  retreat follows its own march, where it pointed at the Augezd defile) and `STATEMENT_CLAIMS` (nine claims for the new texts, each with its readings).
+- **2. A third sentence for the B positions.** A position graded B lies in an area a source gives, and its dossier said "No source is named for this position". Where a reading gives the area it now says "A reading gives this
+  area, not the exact place: ...", linked to the page, and where another account of the same standing has the formation elsewhere, "Another puts it elsewhere: ...". Of the 128: **16** name a reading for the place,
+  **98** for the area (25 of them with one that disagrees), **14** none. No grade or position changed for this (`POS_AREA` in `app.js`; `docs/a-grades-evidence/areas.md`, with the words relied on).
+- **One reading added** (S9.4): Schönhals p. 158 places Kellermann, Nansouty and d'Hautpoul before the battle. The page had been read for the sentence after it.
+- **The rule is held**: `test.js` fails when a B position is not judged, is judged twice, names a page or a work its reading does not have, or rests on words that are not in the reading's quotation.
+- **`check:data`'s reference** moved: was `archive/agrades-d94d273c.html`; is `archive/positions-eb5a77ad.html`.
+- **Build**: `austerlitz-command-map.html` 3,253,160 bytes, md5 `eb5a77add33e1c5004e00a1fbf7b8eb3` (was 3,230,677, `d94d273c...`); `check:baseline`'s recorded hash moved to it.
+- **What stays uncertain**: the dam between the meres, which three accounts name, was not drawn in this task (it is since: above). "Neuhof", where the I Column re-formed, is not identified. The spots inside each area are this
+  map's. The 14 B positions without a reading are listed in `areas.md`, six of them marked as plotted against the readings; under decision 272 (a) they would be C, and are since the owner's word of the same day (above).
+- **What moves on screen**: 20 views compared label by label with the last build: 13 identical; in the others names move, and two drop another number of
+  them: the Overview in Study at phase 8 drops 6 (4 before; its limit is 7), the Plans view 12 (13 before; its limit is 13).
+  No limit, ceiling or baseline moved.
+- **One march now near its ceiling, named**: the III Column passes Pratzen at 07:11 and is at the castle by 08:00 as before, 3.6 km at 4.5 km/h (`NEAR_CEILING` in `check:chronology`). Its commander's report has both hours.
+- **Verified here on this build** (Chromium 159, software drawing): `npm test` (nine suites and the height guard; 5 min), `check:data` against the new reference (143 of 143) and against the last one (the five above), `check:chronology` (0 errors, the 4 named conflicts), `check:baseline`;
+  the new rule's negative controls (`tools/post-audit/trail-mutate.js --set test`, 19 of 19). `check:contrast`, `check:selftest` and `check:visual` were left to GitHub's pinned Chromium 141, the official
+  run; their results are in the pull request (#121).
+
+## 2026-12 · The A grades that named no reading (a data task)
+
+**Status: on `claude/gallant-cori-z81adr`, a draft PR into `main`, for review, not merged.** The task PR 3 handed on: 37 positions were graded A, "Position documented in the sources.", and 36 of them named no
+reading. Each was taken on its own under owner decision 272 (a): an A only where a reading of its own documents the position then; B where a reading places the formation relative to a named place; C where none
+does. The evidence, anchor by anchor, is in `docs/a-grades-evidence/`.
+
+- **Changed: `FORMATIONS`, 36 grades (`cf`), nothing else in it.** No point, hour, status, objective or sentence moved, and every other guarded declaration is identical (142 of 143).
+  - **A kept, its reading named** (1): `santon@0`, the 17e légère on the Santon by the order of 1 December and the 30th Bulletin.
+  - **A to B** (26): `kienmayer@0`, `dok@0`, `gqg@6`, `sthilaire@0`, `sthilaire@3`, `sthilaire@4`, `vandamme@3`, `vandamme@6`, `vandamme@8`, `legrand@0`, `legrand@1`, `friant@3`, `caffarelli@0`, `caffarelli@5`, `kellermann@5`, `guard_cav@6`, `ahq@3`, `kienmayer@1`, `dok@2`, `kamensky@3`, `kamensky@4`, `prz@8`, `milo@2`, `milo@3`, `kollo@0`, `lich@5`.
+  - **A to C** (9): `sthilaire@7`, `vandamme@0`, `nansouty@5`, `kienmayer@8`, `dok@1`, `dok@8`, `prz@0`, `kollo@2`, `lich@2`.
+  - **And `lang@0`, A to B**, on the owner's word of 23 December 2026 ("a go with your recommendation or ideal choice for Langeron's camp"). It was the 37th A and named its reading; the same page puts Dokhturov's
+    camp (`dok@0`) at B in the same kind of words ("on the heights of" a named village). Its reading stays named.
+  - On the whole map: A 37 to 1, B 97 to 124, C 46 to 55.
+- **Why.** For most, the readings give a sector (a village, a stretch of the stream, a height) and the point in it is this map's: B. Nine have no reading for that hour, or readings that put the
+  formation elsewhere: C. Four of the nine were plotted against the readings (`vandamme@0`, `kienmayer@8`, `dok@8`, `prz@0`); their places were corrected the next day (above).
+- **Three readings added** (`docs/step4-evidence/readings.md`, S9), read on the page images: Stutterheim pp. 37-38 (Dokhturov's camp) and p. 39 (Kienmayer's), and the order and the Bulletin for the Santon. Their
+  positions name them in the dossier (`POS_BASIS`: 14 rows to 17).
+- **A standing rule**: `test.js` fails on a position graded A, declared or carried forward, that names no reading. The dossier's line that such a grade "is still to be checked" is removed, since none is.
+- **How it was judged**: my verdicts first, fixed in a file; then two machine readers without them. They agreed on 30 of 36; the six others and the one where both readers were overruled (`kienmayer@0`) are listed with
+  their reasons. No person read these pages.
+- **Two checks changed, neither loosened.** `runtime-test.js` and the self-test each looked in the data for a formation moving between two positions graded A, to see that its pill says "interpolated". There is none
+  now. Both still judge every formation on the data as they are, then meet that case on one formation whose grades are A for that look alone.
+- **`check:data`'s reference** moved: was `archive/evidence1-e527b29e.html`; is `archive/agrades-d94d273c.html`.
+- **Build**: `austerlitz-command-map.html` 3,230,677 bytes, md5 `d94d273c1bb1ed3b91a524eb37c3b680` (was 3,229,100, `268c5918...`); `check:baseline`'s recorded hash moved to it.
+- **What stays uncertain**: B against C, and "in front of" or "on the heights of" a village as A or B, are judgements on the rule's words. 109 positions graded B then still said that no source is
+  named; the readings for their areas came the next day (above). What the readers noticed in the texts and the plot is listed there.
+- **What moves on screen**: a name whose grade falls takes its B or C badge and is up to 21 px wider. In the 17 views compared item by item with the last build (Chromium 159; before `lang@0`'s letter, which shows only at
+  dawn), no view drops more labels; one drops one fewer (the Overview, where the Zuran's name now stands), three (that one among them) have names moved or wider, fourteen are identical. The motion block's 16 runs, old
+  build and new in the same browser: 13 identical count for count, and in the other three (the Landscape's pan, zoom and rotation) 2 to 16 more formation-frames are drawn. No limit, ceiling or baseline moved.
+- **Verified here on this build** (Chromium 159, software drawing): `npm test` (nine suites and the height guard; 4 min 47 s), `check:data` against the new reference (143 of 143) and against the old one (FORMATIONS alone changed),
+  `check:chronology` (0 errors), `check:baseline`; the rule's negative controls (`tools/post-audit/trail-mutate.js --set test`, 11 of 11, and the runtime one), and the self-test's changed check run alone, as built and with
+  its rule broken. `check:contrast`, `check:selftest` and `check:visual` were left to GitHub's pinned Chromium 141, the official run; their results are in the pull request (#121).
+
 ## 2026-12 · The source trail
 
-**Status: on `claude/gallant-cori-z81adr`, a draft PR into `main`, for review, not merged.** PR 3 of `docs/audit-2026-12/ROADMAP.md`. It was made from PR 2's branch (#119, since merged,
+**Status: merged into `main` by the owner (#120, `d6b8002`).** PR 3 of `docs/audit-2026-12/ROADMAP.md`. It was made from PR 2's branch (#119, since merged,
 `2475a2f`, with no change to this build). **Presentation only**: every guarded declaration is identical, `check:data`'s reference stays `archive/evidence1-e527b29e.html`. No data, historical wording, claim, grade,
 position, limit or baseline measure changes. The evidence is in `docs/pr3-source-trail/README.md`. One commit a part. Four can be taken out alone; the dossier's order is the frame three of them stand
   in and goes out with them (section 8 there, each tried).
@@ -24,7 +221,7 @@ position, limit or baseline measure changes. The evidence is in `docs/pr3-source
   focus. The sheet now opens at its head, and Tab brings its close into view.
 - **The owner's answers of 23 December 2026** ("Your recommendations for all"), presentation only: four of the nine positions nearest to a yes accepted (`lang@0`, `rg_cav@0`, `heightguns@8`,
   `kienmayer@2`), five not, each with its reason; and at the 36 positions graded A with no reading named, the dossier says beside the grade's guarded text that the grade is still to be checked.
-  No grade, no guarded text changed. Checking those 36 under decision 272 (a) is a data task of its own, not begun.
+  No grade, no guarded text changed. Checking those 36 under decision 272 (a) is a data task of its own (since done, above).
 - **Build**: `austerlitz-command-map.html` 3,229,100 bytes, md5 `268c5918543c44f6945a57c2a9450671` (was 3,171,941, `924b8a65...`); `check:baseline`'s recorded hash moved to it.
 - **What stays uncertain**: which readings settle a place is in part a judgement; what is open is in `positions.md`, and shows the second sentence. 34 positions stand under a sentence that names a
   source for what the formation did.

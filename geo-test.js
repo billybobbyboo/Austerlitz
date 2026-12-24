@@ -112,6 +112,19 @@ check('no "Vienna post road" inside the frame', !M.ROADS.some(r=>/Vienna/.test(r
 const RT=M.ROADS.find(r=>/Raigern-Telnitz/.test(r.n));
 check('the Raigern-Telnitz road runs from the frame edge to Telnitz', !!RT && onEdge(RT.p[0]) && km(RT.p[RT.p.length-1],G.GT.telnitz.map)<0.05);
 
+/* the dam between the Satschan and Menitz meres (a data task, 24 December 2026; docs/dam-evidence/): the road over it on the line traced on the survey of
+   1836-52, whose WGS84 points trace.json holds; the two marches whose readings name the dam (Stutterheim; Schonhals, S7.33, S7.34) go along it, and no
+   other road joins Telnitz to Satschan */
+const DAMROAD=M.ROADS.filter(r=>r.bank), TRACE=JSON.parse(fs.readFileSync('docs/dam-evidence/trace.json','utf8')), OF=q=>G.toMap(q.wgs84[0],q.wgs84[1]);
+const DP=DAMROAD.length===1?DAMROAD[0].p:[], DAM=TRACE.dam.map(OF), SURV=TRACE.approach.map(OF).concat(DAM), far=(P,L)=>L.length>1?1000*Math.max(...P.map(q=>segDistKm(q,L))):Infinity;
+check('one road on an embankment, from Telnitz to Satschan', DP.length>1 && km(DP[0],G.GT.telnitz.map)<0.05 && km(DP[DP.length-1],G.GT.satschan.map)<0.05);
+check('the road over the dam as the survey of 1836-52 has it (each way within 25 m; from its sheet\'s edge to Satschan)', far(DP.slice(1,-1),SURV)<=25 && far(SURV,DP)<=25, far(DP.slice(1,-1),SURV).toFixed(0)+' and '+far(SURV,DP).toFixed(0)+' m');
+[['dok',9],['kienmayer',8]].forEach(([id,ph])=>{ const e=FORMATIONS[id].track[ph], L=(e.via||[]).concat([e.p]); check(id+'@'+ph+' marches over the dam (its whole length within 60 m of the way)', far(DAM,L)<=60, far(DAM,L).toFixed(0)+' m'); });
+/* the drawn lines keep their points in 32-bit numbers, and the self-test holds each leg to its bends within 1e-6 units: a point it cannot hold fails there (the dam's bends of 24 December 2026, in tenths, did) */
+{ const o=G.WORLD_ORIGIN, k=G.MAP_PER_WORLD, off=[]; Object.keys(FORMATIONS).forEach(id=>Object.keys(FORMATIONS[id].track||{}).forEach(ph=>{ const e=FORMATIONS[id].track[ph]; (e.via||[]).concat(e.p?[e.p]:[]).forEach(q=>{
+  const w=[(q[0]-o[0])/k,(q[1]-o[1])/k]; if(Math.hypot(w[0]-Math.fround(w[0]),w[1]-Math.fround(w[1]))>=1e-6) off.push(id+'@'+ph+' '+q); }); }));
+  check('every plotted point and bend is one a drawn line can hold (32 bits)', !off.length, off.slice(0,3).join('; ')||'all'); }
+
 console.log('-- terrain anchors (m) --');
 const mAt=k=>G.elevM(M.hAt(G.GT[k].map[0],G.GT[k].map[1]));
 [['pratzeberg',324,5],['vinohrady',294,6],['santon',296,6],['zuran',290,6],['bosenitz',257,8],['kobelnitz',211,6],['sokolnitz',207,6],['telnitz',195,8],['augezd',195,8],['krzenowitz',210,8]]

@@ -29,7 +29,7 @@ var OVERLAYS = {
     arrows:[
      {pts:[[291,332],[272,362],[234,395]],kind:"axis",side:"al",label:"I Column → Telnitz",interp:"route: an ordered route in the Allied disposition, not a movement made"},
      {pts:[[291,308],[268,328],[237,348]],kind:"axis",side:"al",label:"II Column → Sokolnitz",interp:"route: an ordered route in the Allied disposition, not a movement made"},
-     {pts:[[290,282],[264,303],[240,330]],kind:"axis",side:"al",label:"III Column → the castle",interp:"route: an ordered route in the Allied disposition, not a movement made"},
+     {pts:[[284,228],[276,243],[242,314]],kind:"axis",side:"al",label:"III Column → the castle",interp:"route: an ordered route in the Allied disposition, not a movement made"},
      {pts:[[331,230],[285,251],[217,277]],kind:"axis",side:"al",label:"IV Column → Kobelnitz",interp:"route: an ordered route in the Allied disposition, not a movement made"},
      {leg:["lich",0,2],kind:"move",side:"al",label:"V Column counter-marches north"}],
     obj:[[212,408,"Telnitz"],[208,365,"Sokolnitz"],[205,277,"Kobelnitz"]]},
@@ -45,7 +45,7 @@ var OVERLAYS = {
     arrows:[
      {pts:[[268,328],[249,338],[229,356]],kind:"attack",side:"al",label:"II Column → Sokolnitz",
       interp:"objective: the attack on Sokolnitz village; the model has the column at the village from 08:00"},
-     {pts:[[266,296],[243,320],[219,338]],kind:"attack",side:"al",label:"III Column → castle",   /* 8J: to the column's place at the castle and pheasantry as corrected ([254,316],[236,336] until 8J) */
+     {pts:[[250,285],[234,311],[219,334]],kind:"attack",side:"al",label:"III Column → castle",   /* from Pratzen (its commander's report) since 24 December 2026; [266,296],[243,320] until then */   /* 8J: to the column's place at the castle and pheasantry as corrected ([254,316],[236,336] until 8J) */
       interp:"objective: the attack on the castle and pheasantry; the model has the column there from 08:00"},
      {leg:["lich",2,3],kind:"move",side:"al",label:"Liechtenstein crosses the front"},
      {pts:[[325,230],[301,237]],kind:"halt",side:"al",label:"IV Column halted",of:"col4",
@@ -91,8 +91,7 @@ var OVERLAYS = {
     obj:[[208,365,"Sokolnitz"]]},
 
 8:{ arrows:[
-     {pts:[[226,404],[260,385],[295,375]],kind:"retreat",side:"al",label:"I Column to the defile",
-      interp:"objective: points at the Augezd defile, the way out; the model has the column's centre stop about 900 m short, part of it crossing the ice"},
+     {leg:["dok",8,9],kind:"retreat",side:"al",label:"I Column by the dam"},   /* its own march since 24 December 2026; until then an arrow to the Augezd defile, which the French held */
      {pts:[[297,374],[282,412],[261,436]],kind:"retreat",side:"al",label:"Over the Satschan mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
      {pts:[[243,396],[226,422],[203,444]],kind:"retreat",side:"al",label:"Across the Menitz mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
      {leg:["vandamme",8,9],kind:"attack",side:"fr",label:"Vandamme takes the height"},
@@ -5567,8 +5566,11 @@ function mlName(it,label){
    - the event-named: while the clock plays, every formation a live event names (EVENTS[].forms, while its label is drawn) and its collected
      parents at MLAGE.EV, after the aged and before every other formation; not protected (decision 39 unchanged).
    Design values, chosen from the measured variants (15 and 15 minutes kept every existing check of the motion block; 1.4 before 1.5 kept the
-   aged formations' bound while the event-named rise) */
-var MLAGE={MIN:15, HOLD:15, PRI:1.4, EV:1.5, st:{}, c:null, ev:{}};
+   aged formations' bound while the event-named rise).
+   - the turn (24 December 2026): a formation drawn by its rise keeps it for MLAGE.TURN battle minutes, not HOLD, while another risen formation is
+     hidden. Two that share the one free place by turns otherwise wait MIN and HOLD each, past the 30 minutes the long Play runs allow: with six
+     positions corrected that day, Kollowrat's counter waited 32.5 minutes behind Miloradovich's, about 12:30, under three live events' labels */
+var MLAGE={MIN:15, HOLD:15, TURN:7.5, PRI:1.4, EV:1.5, st:{}, c:null, ev:{}};
 function mlPriPrep(){
   if(MLS.pend||MLAGE.c===null||Math.abs(clock-MLAGE.c)>MLS.JUMP_MIN) MLAGE.st={};
   MLAGE.c=clock; MLAGE.ev={};
@@ -5579,10 +5581,11 @@ function mlPriPrep(){
 function mlPriX(id,base){ var a=MLAGE.st[id]; return a&&a.boost?MLAGE.PRI:MLAGE.ev[id]?MLAGE.EV:base; }
 /* after a pass: each formation item in view (not behind the ground) drawn or hidden by the layout; the others reset */
 function mlAgeAfter(order){
-  var seen={};
+  var seen={}, wait=order.some(function(it){ var a=it.fid&&(it.cat==="counter"||it.cat==="name")?MLAGE.st[it.fid]:null; return !!a&&a.boost&&it.state!=="on"&&it.state!=="calm"; }),
+    hold=wait?MLAGE.TURN:MLAGE.HOLD;
   order.forEach(function(it){ if(!it.fid||!(it.cat==="counter"||it.cat==="name")||it.state==="calm") return; var id=it.fid; seen[id]=1;   /* UI/UX step 2: a name Watch does not draw while the clock plays is not aging */
     var a=MLAGE.st[id]||(MLAGE.st[id]={last:clock,boost:false,on:null});
-    if(it.state==="on"){ if(!a.boost) a.last=clock; else { if(a.on===null) a.on=clock; if(clock-a.on>=MLAGE.HOLD){ a.boost=false; a.last=clock; a.on=null; } } }
+    if(it.state==="on"){ if(!a.boost) a.last=clock; else { if(a.on===null) a.on=clock; if(clock-a.on>=hold){ a.boost=false; a.last=clock; a.on=null; } } }
     else if(!a.boost&&playing&&clock-a.last>=MLAGE.MIN){ a.boost=true; a.on=null; } });
   for(var id in MLAGE.st) if(!seen[id]){ MLAGE.st[id].last=clock; if(!MLAGE.st[id].boost) MLAGE.st[id].on=null; }
 }
@@ -6663,6 +6666,12 @@ function settleBlock(rec){
   }
   if(changed||rec.stdTilt!==u.tilt){ placeStandards(b,u.sw,u.tilt); rec.stdTilt=u.tilt; }
 }
+/* a block put at a map point (updateVisibility, each frame; the self-test's check of the meres puts a headquarters on the ice by it) */
+function placeBlock(rec,p){
+  var wq=W(p[0],p[1]);
+  rec.block.position.set(wq[0],iceTop(groundY(wq[0],wq[1]),wq[0],wq[1]),wq[1]);   /* settled after pose and scale (settleBlock); on a mere, its ice (CL-VIS-01) */
+  return wq;
+}
 function poseBlock(rec,id,st){
   var u=rec.block.userData;
   if(!u||!u.body) return;
@@ -6834,10 +6843,7 @@ function updateVisibility(){
   Object.keys(units).forEach(function(id){
     var rec=units[id], f=rec.f;
     var p=posNow(id);
-    if(p){
-      var wq=W(p[0],p[1]);
-      rec.block.position.set(wq[0],iceTop(groundY(wq[0],wq[1]),wq[0],wq[1]),wq[1]);   /* settled below, after pose and scale; on a mere, its ice (CL-VIS-01) */
-    }
+    var wq=p?placeBlock(rec,p):null;
     /* a parent is only folded away by its children if those children are
        divisions; a brigade detachment does not replace its parent */
     var isParent = !!(f.children && f.children.some(function(c){
@@ -7303,10 +7309,12 @@ var LABELS={
   event:{disputed:"the hour is disputed", interval:"an interval, not a timestamp", recon:"a reconstruction", tag:{disputed:"hour disputed", interval:"interval", recon:"reconstruction"},
     map:{disputed:"hour disputed", interval:"interval", recon:"reconstruction"},   /* roadmap step 3: the drawn map label's note (evMapText); "hour disputed", as the caption's tag: the disputed class disputes an hour, not the event (the ce64ed0 review) */
     sameStart:"Starting at the same minute"},   /* roadmap step 3 (A-3): the events sharing a marker's place on the timeline (dossierEvent) */
-  /* PR 3 (MA-05; the owner's decision D3): what each plotted position rests on, one of two sentences (posBasis); %w the work, linked to the page */
-  basis:{none:"No source is named for this position; it is this map's plot.", read:"The reading for this place: %w.", row:"On what", title:"Where it is plotted, and on what",
-    at:"%c, position %g", note:"Each plotted position of the day. A reading gives a place by its name; the exact spot is this map\u2019s own.",
-    openHere:"No reading recorded so far settles this place, so its grade is still to be checked.", openA:"A grade A with no source named is still to be checked."},
+  /* PR 3 (MA-05; the owner's decision D3): what each plotted position rests on (posBasis); %w the work, linked to the page. Three sentences since 24 December
+     2026 (the owner's word): a reading that settles the place (POS_BASIS), one that gives only the area it lies in (POS_AREA), none; and after the second, where
+     another reading puts the formation elsewhere, that one */
+  basis:{none:"No source is named for this position; it is this map's plot.", read:"The reading for this place: %w.",
+    area:"A reading gives this area, not the exact place: %w.", vs:"Another puts it elsewhere: %w.", row:"On what", title:"Where it is plotted, and on what",
+    at:"%c, position %g", note:"Each plotted position of the day. A reading gives a place by its name; the exact spot is this map\u2019s own."},
   /* decision 203 (b), roadmap step 4b part C: the drawer dossier's button to the claims index, and the head of the sheet it opens: the
      statements that dossier tags; a terrain line's note (world.js TERRAIN_LINES) is not among the inventoried statements, so not yet checked */
   dossier:{sourced:"How this is sourced", here:"Tagged in this dossier",
@@ -8845,34 +8853,149 @@ function drawerProps(a,b){
    puts the formation itself (its main body, not a detachment nor an unnamed body) at a named place at the anchor's moment; the anchor is plotted at
    that place; and neither its own "does not settle" line nor another reading registered on the anchor leaves the place open. A mention is no
    proof of a place, and a reading that settles an hour settles no place. Every other plotted position says that no source is named for it.
-   Presentation: nothing here changes a position, its grade or its claim; test.js holds each row to its reading's register entry. The
-   judgements, the owner's word of 23 December 2026 on them and what is still open are in docs/pr3-source-trail/positions.md */
+   Presentation: nothing here changes a position, its grade or its claim; test.js holds each row to its reading's register entry, and since the
+   data task on the A grades (decision 272 (a); docs/a-grades-evidence/) every position graded A to a row here: until then 36 of them named none, and
+   the dossier said beside "Position documented in the sources" that the grade was still to be checked. The judgements and what is still open are in
+   docs/pr3-source-trail/positions.md */
 var POS_BASIS={
   "gqg@8":{src:"schoenhals1873", at:"p. 167", rd:"schoen.p167.kapelle"},
   "heightguns@8":{src:"schoenhals1873", at:"p. 168", rd:"schoen.p168.artillery-iv-garde"},
   "sthilaire@8":{src:"thiebault3_1894", at:"t. III, p. 479", rd:"thiebault3_1894.p479.levasseur-round-the-castle"},
+  "santon@0":{src:"corr11_1863", at:"pp. 441, 449", rd:"corr11.p441-449.santon-17e"},
   "legrand@4":{src:"davout1885", at:"t. I, no. 127, pp. 204-205", rd:"davout1885.no127.p204-205.legrand-behind-sokolnitz"},
   "friant@5":{src:"davout1885", at:"t. I, no. 126, pp. 199-200", rd:"davout1885.no126.p199-200.sokolnitz-menitz"},
   "friant@7":{src:"davout1885", at:"t. I, no. 127, pp. 204-205", rd:"davout1885.no127.p204-205.legrand-behind-sokolnitz"},
   "friant@8":{src:"davout1885", at:"t. I, no. 129, pp. 212-213", rd:"davout1885.no129.p212-213.half-past-two-sokolnitz"},
   "bourcier@7":{src:"davout1885", at:"t. I, no. 126, pp. 199-201", rd:"davout1885.no126.p199-201.bourcier-friant-afternoon"},
+  "kienmayer@0":{src:"stutterheim1806de", at:"p. 39", rd:"stutterheim1806de.p39.kienmayer-aujest"},
   "kienmayer@2":{src:"stutterheim1806de", at:"p. 50", rd:"stutterheim1806de.p50.kienmayer-telnitz-height"},
+  "dok@0":{src:"stutterheim1806de", at:"pp. 37-38", rd:"stutterheim1806de.p37-38.first-column-1dec"},
   "lang@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
   "lang@2":{src:"stutterheim1806de", at:"p. 54", rd:"stutterheim1806de.p54.sokolnitz-two-battalions"},
   "lang@4":{src:"stutterheim1806de", at:"pp. 72-73", rd:"stutterheim1806de.p72-73.sokolnitz-franceschi"},
+  "prz@1":{src:"kutuzov1951", at:"pp. 269-270", rd:"kutuzov1951.p269-270.przybyszewski"},
   "prz@7":{src:"mikhailovsky1844", at:"pp. 198-199", rd:"mikhailovsky1844.p198-199.sokolnitz-both-banks"},
   "rg_cav@0":{src:"materialien1806", at:"p. 114", rd:"materialien1806.p114.guard-camp-into-line"}
 };
-/* an A at a position no reading is named for: the grade's own text says the sources document it (CONF_TEXT, guarded), so it is said that this is still to be checked
-   (decision 272 (a): an A only where a reading of its own documents the position) */
-function posUnread(id,ph){ var s=stateAt(id,ph); return !!s&&s.cf==="A"&&!POS_BASIS.hasOwnProperty(id+"@"+ph); }
-function posBasis(id,ph){ var k=id+"@"+ph, B=LABELS.basis, r=POS_BASIS.hasOwnProperty(k)?POS_BASIS[k]:null;
-  return '<span class="pos-basis" data-anchor="'+esc(k)+'">'+(r?esc(B.read).split("%w").join(claimWorks({by:[r]}).map(function(x){ return x.urls?workHtml(x):esc(x.w); }).join("")):esc(B.none))+'</span>'; }
+/* The areas (24 December 2026, the owner's word). Most readings give the ground a body stood on ("the heights right of Pratzen", "behind Puntowitz"), not a
+   spot: POS_AREA names, for a position graded B that POS_BASIS does not hold, the reading that puts the formation itself (its corps or column where the
+   source moves it as one) in the area the position is plotted in, at that moment or over a span that holds it; its sentence says so in other words. Where
+   another reading of the same standing puts the formation elsewhere at that moment, vs names it and the dossier says so. A position no
+   reading places is graded C and says that no source is named for it (the owner's word, the same day: 14 positions were B without one). The words relied
+   on, how the point fits, and those 14: docs/a-grades-evidence/areas.md, held to the registers and to this table by test.js */
+var POS_AREA={
+  "gqg@0":{src:"mikhailovsky1844", at:"p. 177", rd:"md1844.p177.kurgan-sun"},
+  "gqg@6":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte", vs:{src:"schoenhals1873", at:"p. 164", rd:"schoenhals1873.p164.guard-blasowitz"}},
+  "gqg@7":{src:"segur1877", at:"t. II, pp. 467-469", rd:"segur1873.p467-469.une-heure", vs:{src:"schoenhals1873", at:"p. 164", rd:"schoenhals1873.p164.guard-blasowitz"}},
+  "heightguns@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "sthilaire@0":{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.soult-puntowitz", vs:{src:"stutterheim1806de", at:"pp. 55-56", rd:"stut.p55-56.crossing"}},
+  "sthilaire@2":{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.soult-puntowitz", vs:{src:"stutterheim1806de", at:"pp. 55-56", rd:"stut.p55-56.crossing"}},
+  "sthilaire@3":{src:"stutterheim1806de", at:"pp. 60-61", rd:"stut.p60-61.nine-pratzen"},
+  "sthilaire@4":{src:"savary1828", at:"t. II, p. 205", rd:"savary1828.p205.two-hours"},
+  "sthilaire@5":{src:"thiebault3_1894", at:"t. III, pp. 462-463", rd:"thiebault3_1894.p462-463.augezd-sokolnitz"},
+  "sthilaire@6":{src:"thiebault3_1894", at:"t. III, pp. 462-463", rd:"thiebault3_1894.p462-463.augezd-sokolnitz"},
+  "sthilaire@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "vandamme@3":{src:"stutterheim1806de", at:"pp. 60-61", rd:"stut.p60-61.nine-pratzen"},
+  "vandamme@4":{src:"schoenhals1873", at:"pp. 161-162", rd:"schoenhals1873.p161-162.vandamme-miloradovich"},
+  "vandamme@6":{src:"schoenhals1873", at:"p. 162", rd:"schoenhals1873.p162.drouet-replaces-vandamme", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
+  "vandamme@7":{src:"schoenhals1873", at:"p. 162", rd:"schoenhals1873.p162.drouet-replaces-vandamme"},
+  "vandamme@8":{src:"stutterheim1806de", at:"pp. 74-75", rd:"stut.p74-75.kapelle-teich"},
+  "vandamme@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "legrand@0":{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.soult-puntowitz", vs:{src:"stutterheim1806de", at:"pp. 41-42", rd:"stutterheim1806de.p41-42.soult-line"}},
+  "legrand@1":{src:"stutterheim1806de", at:"pp. 41-42", rd:"stutterheim1806de.p41-42.soult-line"},
+  "legrand@2":{src:"stutterheim1806de", at:"pp. 41-42", rd:"stutterheim1806de.p41-42.soult-line"},
+  "legrand@7":{src:"davout1885", at:"t. I, no. 127, pp. 204-205", rd:"davout1885.no127.p204-205.legrand-behind-sokolnitz"},
+  "friant@0":{src:"davout1885", at:"t. I, no. 123, pp. 192-193", rd:"davout1885.no123.p192-193"},
+  "friant@1":{src:"davout1885", at:"t. I, no. 130, pp. 214-215", rd:"davout1885.no130.p214-215.friant-heudelet-sokolnitz"},
+  "friant@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk", vs:{src:"davout1885", at:"t. I, no. 127, pp. 204, 206", rd:"davout1885.no127.p204-206.sokolnitz-menitz-neuhof"}},
+  "bourcier@8":{src:"davout1885", at:"t. I, no. 126, pp. 199-201", rd:"davout1885.no126.p199-201.bourcier-friant-afternoon"},
+  "caffarelli@0":{src:"corr11_1863", at:"no. 9534, p. 441", rd:"corr11.p441.butte-reread"},
+  "caffarelli@5":{src:"mikhailovsky1844", at:"p. 190", rd:"mikhailovsky1844.p190.caffarelli-kellermann-blasowitz"},
+  "caffarelli@6":{src:"mikhailovsky1844", at:"p. 190", rd:"mikhailovsky1844.p190.caffarelli-kellermann-blasowitz"},
+  "caffarelli@7":{src:"mikhailovsky1844", at:"pp. 195-197", rd:"mikhailovsky1844.p195-197.lannes-krug-holubitz"},
+  "suchet@0":{src:"corr11_1863", at:"no. 9534, p. 441", rd:"corr11.p441.butte-reread"},
+  "suchet@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "kellermann@0":{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.lannes-murat-line"},
+  "kellermann@5":{src:"stutterheim1806de", at:"p. 56", rd:"stutterheim1806de.p56.reserve-blasowitz"},
+  "kellermann@6":{src:"stutterheim1806de", at:"p. 56", rd:"stutterheim1806de.p56.reserve-blasowitz"},
+  "kellermann@7":{src:"mikhailovsky1844", at:"pp. 195-197", rd:"mikhailovsky1844.p195-197.lannes-krug-holubitz"},
+  "nansouty@0":{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.lannes-murat-line"},
+  "dhautpoul@0":{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.lannes-murat-line"},
+  "rivaud@0":{src:"stutterheim1806de", at:"p. 41", rd:"stut.p41.centre", vs:{src:"mikhailovsky1844", at:"p. 172", rd:"mikhailovsky1844.p172.night-move"}},
+  "rivaud@3":{src:"stutterheim1806de", at:"pp. 55-56", rd:"stut.p55-56.crossing"},
+  "rivaud@6":{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line", vs:{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte"}},
+  "rivaud@7":{src:"segur1877", at:"t. II, pp. 470-472", rd:"segur1873.p470-472.guard-bernadotte"},
+  "rivaud@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "drouet@0":{src:"stutterheim1806de", at:"p. 41", rd:"stut.p41.centre", vs:{src:"mikhailovsky1844", at:"p. 172", rd:"mikhailovsky1844.p172.night-move"}},
+  "drouet@3":{src:"stutterheim1806de", at:"pp. 55-56", rd:"stut.p55-56.crossing"},
+  "drouet@6":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
+  "drouet@7":{src:"schoenhals1873", at:"p. 162", rd:"schoenhals1873.p162.drouet-replaces-vandamme"},
+  "drouet@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "guard_inf@0":{src:"thiebault3_1894", at:"t. III, p. 449", rd:"thieb.p449.monticule-reread", vs:{src:"stutterheim1806de", at:"p. 42", rd:"stutterheim1806de.p42.reserve-turas"}},
+  "guard_inf@6":{src:"sokolov2006", at:"t. II, pp. 51-52", rd:"sokolov2006.p51-52.guard-izmailovsky-krzenowitz"},
+  "guard_inf@7":{src:"thiebault3_1894", at:"t. III, p. 508", rd:"thieb.p508.augezd-two"},
+  "guard_inf@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk", vs:{src:"coignet1909", at:"pp. 121-123", rd:"coignet1909.p121-123.guard-followed"}},
+  "guard_cav@0":{src:"thiebault3_1894", at:"t. III, p. 449", rd:"thieb.p449.monticule-reread", vs:{src:"savary1828", at:"t. II, pp. 200-201", rd:"savary1828.p200-201.placement"}},
+  "guard_cav@6":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
+  "guard_cav@7":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
+  "c_gren@0":{src:"thiebault3_1894", at:"t. III, p. 449", rd:"thieb.p449.monticule-reread", vs:{src:"stutterheim1806de", at:"p. 42", rd:"stutterheim1806de.p42.reserve-turas"}},
+  "c_gren@6":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte"},
+  "c_gren@7":{src:"thiebault3_1894", at:"t. III, pp. 463-464", rd:"thiebault3_1894.p463-464.second-reading"},
+  "c_gren@8":{src:"mikhailovsky1844", at:"p. 199", rd:"mikhailovsky1844.p199.guard-augezd"},
+  "c_gren@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "ahq@0":{src:"stutterheim1806de", at:"pp. 39-41", rd:"stutterheim1806de.p39-41.krzenowitz-defiles"},
+  "ahq@3":{src:"kutuzov1951", at:"pp. 255-258", rd:"kutuzov1951.p255-258.relation"},
+  "ahq@4":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
+  "ahq@6":{src:"mikhailovsky1846", at:"p. 253", rd:"mikhailovsky1846.p253.order-to-retire"},
+  "buxhowden@8":{src:"schoenhals1873", at:"p. 168", rd:"schoenhals1873.p168.kienmayer-carneville"},
+  "buxhowden@9":{src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk"},
+  "kienmayer@1":{src:"schoenhals1873", at:"pp. 157-159", rd:"schoenhals1873.p157-159.departure"},
+  "kienmayer@8":{src:"stutterheim1806de", at:"pp. 75-77", rd:"stutterheim1806de.p75-77.kienmayer-ottnitz"},
+  "dok@2":{src:"kutuzov1951", at:"pp. 255-258", rd:"kutuzov1951.p255-258.relation"},
+  "dok@7":{src:"mikhailovsky1844", at:"p. 202", rd:"mikhailovsky1844.p202.retreat-through-telnitz"},
+  "dok@8":{src:"stutterheim1806de", at:"pp. 75-77", rd:"stutterheim1806de.p75-77.kienmayer-ottnitz"},
+  "kamensky@2":{src:"mikhailovsky1844", at:"pp. 186-187", rd:"md1844.p186-187.kamensky~C1.10", vs:{src:"stutterheim1806de", at:"p. 64", rd:"stutterheim1806de.p64.kamensky-order"}},
+  "kamensky@3":{src:"stutterheim1806de", at:"p. 63", rd:"stut1806de.p63.kamensky"},
+  "kamensky@4":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
+  "kamensky@5":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
+  "kamensky@6":{src:"kutuzov1951", at:"pp. 266-267", rd:"kutuzov1951.p266-267.ryazhsk-from-start", vs:{src:"schoenhals1873", at:"pp. 162-163", rd:"schoenhals1873.p162-163.two-hours"}},
+  "prz@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
+  "prz@2":{src:"mikhailovsky1844", at:"p. 180", rd:"mikhailovsky1844.p180.castle-wimpffen-reserve"},
+  "prz@4":{src:"mikhailovsky1844", at:"pp. 198-199", rd:"mikhailovsky1844.p198-199.sokolnitz-both-banks"},
+  "prz@8":{src:"schoenhals1873", at:"p. 167", rd:"schoen.p167.kobelnitz-ice"},
+  "milo@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
+  "milo@2":{src:"schoenhals1873", at:"p. 161", rd:"schoenhals1873.p161.iv-column-march"},
+  "milo@3":{src:"stutterheim1806de", at:"pp. 60-61", rd:"stut.p60-61.nine-pratzen"},
+  "milo@4":{src:"stutterheim1806de", at:"p. 66", rd:"stut.p66.two-hours"},
+  "milo@9":{src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk"},
+  "kollo@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
+  "kollo@4":{src:"stutterheim1806de", at:"p. 66", rd:"stut.p66.two-hours"},
+  "kollo@5":{src:"stutterheim1806de", at:"p. 66", rd:"stut.p66.two-hours"},
+  "kollo@9":{src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk", vs:{src:"stutterheim1806de", at:"p. 66", rd:"stutterheim1806de.p66.iv-column-hodiegitz"}},
+  "lich@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
+  "lich@5":{src:"stutterheim1806de", at:"pp. 56-57", rd:"stut.p56-57.blasowitz-guard"},
+  "lich@9":{src:"stutterheim1806de", at:"p. 71", rd:"stut.p71.bagration-six"},
+  "bag@0":{src:"stutterheim1806de", at:"pp. 58, 70", rd:"stutterheim1806de.p58.p70.posthaus"},
+  "bag@5":{src:"stutterheim1806de", at:"pp. 58, 70", rd:"stutterheim1806de.p58.p70.posthaus"},
+  "bag@8":{src:"schoenhals1873", at:"pp. 165-166", rd:"schoenhals1873.p165-166.bagration", vs:{src:"stutterheim1806de", at:"p. 71", rd:"stut.p71.bagration-six"}},
+  "rg_inf@0":{src:"stutterheim1806de", at:"p. 39", rd:"stutterheim1806de.p39.guard-camp-1dec"},
+  "rg_inf@6":{src:"segur1877", at:"t. II, pp. 467-469", rd:"segur1873.p467-469.une-heure", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
+  "rg_inf@7":{src:"stutterheim1806de", at:"p. 69", rd:"stutterheim1806de.p69.guard-rally-krzenowitz"},
+  "rg_inf@8":{src:"kutuzov1951", at:"p. 259", rd:"kutuzov1951.p259.guard-austerlitz-height", vs:{src:"kavalergard1851", at:"pp. 61, 63, 64", rd:"kavalergard1851.p61-64.walkmuehle-dusk"}},
+  "rg_inf@9":{src:"kutuzov1951", at:"p. 259", rd:"kutuzov1951.p259.guard-austerlitz-height", vs:{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"}},
+  "rg_cav@6":{src:"segur1877", at:"t. II, pp. 467-469", rd:"segur1873.p467-469.une-heure", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
+  "rg_cav@7":{src:"stutterheim1806de", at:"p. 69", rd:"stutterheim1806de.p69.guard-rally-krzenowitz"},
+  "rg_cav@8":{src:"kutuzov1951", at:"p. 259", rd:"kutuzov1951.p259.guard-austerlitz-height", vs:{src:"kavalergard1851", at:"pp. 61, 63, 64", rd:"kavalergard1851.p61-64.walkmuehle-dusk"}},
+  "rg_cav@9":{src:"kutuzov1951", at:"p. 259", rd:"kutuzov1951.p259.guard-austerlitz-height", vs:{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"}}
+};
+function posBasis(id,ph){ var k=id+"@"+ph, B=LABELS.basis, r=POS_BASIS.hasOwnProperty(k)?POS_BASIS[k]:null, a=!r&&POS_AREA.hasOwnProperty(k)?POS_AREA[k]:null;
+  function say(t,b){ return esc(t).split("%w").join(claimWorks({by:[b]}).map(function(x){ return x.urls?workHtml(x):esc(x.w); }).join("")); }
+  return '<span class="pos-basis" data-anchor="'+esc(k)+'">'+(r?say(B.read,r):a?say(B.area,a)+(a.vs?" "+say(B.vs,a.vs):""):esc(B.none))+'</span>'; }
 /* a formation's plotted positions, each with its clock, its grade, its place and its basis; under a reading that does not know the formation the
    reading's one sentence, as the place rows (readHidden, posRow), and nothing of how many there are */
 function posList(id){
   if(readHidden(id)) return '<p class="prose">'+esc(readUnknown())+'</p>';
-  return '<p class="dt-note">'+esc(LABELS.basis.note)+(anchorList(id).some(function(a){ return a.p!==null&&posUnread(id,a.ph); })?" "+esc(LABELS.basis.openA):"")+'</p><ol class="pos-list">'+anchorList(id).filter(function(a){ return a.p!==null; }).map(function(a){
+  return '<p class="dt-note">'+esc(LABELS.basis.note)+'</p><ol class="pos-list">'+anchorList(id).filter(function(a){ return a.p!==null; }).map(function(a){
     return '<li><b>'+esc(LABELS.basis.at.replace("%c",fmtClock(a.arr)).replace("%g",stateAt(id,a.ph).cf))+'</b><span>'+esc(nearestFeature(a.p))+'</span>'+posBasis(id,a.ph)+'</li>'; }).join("")+'</ol>'; }
 function row(k,v){ return '<div class="kv"><dt>'+esc(k)+'</dt><dd>'+v+'</dd></div>'; }
 
@@ -9145,7 +9268,7 @@ function dossierFormation(id){
     if(pl.length) whr+=row("Plotted positions", pl.join(" &middot; ")+' <span class="hh">(the grade at each; the lines between them are interpolated)</span>'); }
   pNow.appendChild(sect("Where",whr,true,"recon",4));
   var pk=posClaimOf(id,cf);   /* roadmap step 4 (the review of b2fc7b5): under "Position: interpolated" the grade's "documented in the sources" is not said */
-  pNow.appendChild(el("p","conf",(cl!==CLAIM_FROM_CONF[cf]?esc(CLAIM[cl].note)+" ":"")+(pk==="interp"?"":esc(CONF_TEXT[cf]||""))+(lgp&&(!lgp.b||lgp.u<=0)&&pk!=="interp"&&posUnread(id,lgp.a.ph)?" "+esc(LABELS.basis.openHere):"")+(aggInterp(id,curPhase)?(pk==="interp"?"":" ")+esc(CONF_INTERP):"")+(tmg?" "+esc(TIMING_TEXT[tmg.tm.gr]||""):"")));   /* decision 128 (a): the position's grade text; CLAIM's note only where a track entry names its own claim (heightguns@8-9, where the entry's claim "recon" differs from its grade B), which is that entry's hedge */
+  pNow.appendChild(el("p","conf",(cl!==CLAIM_FROM_CONF[cf]?esc(CLAIM[cl].note)+" ":"")+(pk==="interp"?"":esc(CONF_TEXT[cf]||""))+(aggInterp(id,curPhase)?(pk==="interp"?"":" ")+esc(CONF_INTERP):"")+(tmg?" "+esc(TIMING_TEXT[tmg.tm.gr]||""):"")));   /* decision 128 (a): the position's grade text; CLAIM's note only where a track entry names its own claim (heightguns@8-9, where the entry's claim "recon" differs from its grade B), which is that entry's hedge */
 
   /* the event it is part of at this moment */
   var mine=liveEvents(clock).filter(function(x){ return x.e.forms.indexOf(id)>=0; });
@@ -11292,6 +11415,10 @@ function wp10Checks(){
     var m=new THREE.Matrix4(), v=new THREE.Vector3(), n=0, under=0, worst=0, at="", nSl=0, slBad=0, slWorst=0, perF=[], nMesh=0;
     [4,10.33].forEach(function(F){ setDisplayFactor(F); var D=discs(), nF=0, uF=0;
       [390,720,1000].forEach(function(t){ setClock(t,{instant:true,force:true,camera:false}); updateVisibility();
+        /* a headquarters' marquee is a mesh of its own, seated with its block alone. Buxhowden's rout crossed the Satschan ice until its positions
+           were corrected (24 December 2026), and no track takes a headquarters onto a mere since: at 16:40 its block is put where it had stood
+           there, by the app's own placing and seating (placeBlock, settleBlock), and judged with the others; the next clock puts it back */
+        if(t===1000){ placeBlock(units.buxhowden,[283,421]); settleBlock(units.buxhowden); }
         Object.keys(units).forEach(function(id){ var b=units[id].block, u=b&&b.userData; if(!b||!shownUp(b)) return;
           if(!D.some(function(d){ return inside(d,b.position.x,b.position.z,1.6); })) return;
           if(u&&u.layout) u.layout(u.sw,u.sd,true);   /* the slopes taken, as the gait draws a block it animates */
@@ -12214,14 +12341,15 @@ var AUSTERLITZ_DEBUG=(function(){
   /* roads and streams (Stage 2F): every vertex at its lift above the drawn ground, and no edge of theirs cutting under it
      (the midpoint of every triangle edge above groundY) */
   function roadDrape(){
-    var worst=0, where="", n=0, meshes=0, mids=0, under=0, v=new THREE.Vector3(), w=new THREE.Vector3();
+    var worst=0, where="", n=0, meshes=0, mids=0, under=0, onIce=0, v=new THREE.Vector3(), w=new THREE.Vector3();
     world.roads.concat(world.water).forEach(function(o){ var d=o.userData.drape; if(!d) return; meshes++; o.updateMatrixWorld(true);
       var P=o.geometry.attributes.position, I=o.geometry.index?o.geometry.index.array:[];
       for(var i=0;i<P.count;i++){ v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);
-        var e=Math.abs(v.y-groundY(v.x,v.z)-d.lift); n++; if(e>worst){ worst=e; where=d.kind; } }
+        var gy=groundY(v.x,v.z), by=d.bank?iceTop(gy,v.x,v.z):gy; if(by>gy) onIce++;   /* the road over the dam: on a mere's ice where that is drawn above the ground */
+        var e=Math.abs(v.y-by-d.lift); n++; if(e>worst){ worst=e; where=d.kind; } }
       for(var t=0;t<I.length;t+=3) for(var k=0;k<3;k++){ v.fromBufferAttribute(P,I[t+k]).applyMatrix4(o.matrixWorld); w.fromBufferAttribute(P,I[t+(k+1)%3]).applyMatrix4(o.matrixWorld);
         mids++; if((v.y+w.y)/2<groundY((v.x+w.x)/2,(v.z+w.z)/2)) under++; } });
-    return {worst:worst,where:where,n:n,meshes:meshes,mids:mids,under:under};
+    return {worst:worst,where:where,n:n,meshes:meshes,mids:mids,under:under,onIce:onIce};
   }
   /* Stage 8, implementation PR 8A (decision 253; docs/STAGE8_SPEC.md section 9.5): the roads, the streams and their banks as rendered, not
      only as built. roadDrape holds the ribbons' vertices on the drawn ground, which was as true of the ribbons the renderer never drew (their
@@ -13730,8 +13858,8 @@ var AUSTERLITZ_DEBUG=(function(){
       /* 13. Stage 2F: the land cover drawn per point (within 20 m of each class's edge), the roads and streams draped */
       coverBy[fct]=coverChecks(ck,false).hash;
       var rd=roadDrape();
-      ck("roads and streams: every vertex stands at its lift above the drawn ground, and no edge cuts under it", rd.n>0&&rd.worst<=0.05&&rd.mids>0&&!rd.under,
-        rd.n+" vertices in "+rd.meshes+" road and stream meshes; worst |y - groundY - lift| "+rd.worst.toExponential(1)+(rd.where?" ("+rd.where+")":"")+
+      ck("roads and streams: every vertex stands at its lift above the drawn ground, and no edge cuts under it", rd.n>0&&rd.worst<=0.05&&rd.mids>0&&!rd.under&&rd.onIce>0,
+        rd.n+" vertices in "+rd.meshes+" road and stream meshes ("+rd.onIce+" of the road over the dam, on the ice of a mere drawn above the ground); worst |y - groundY - lift| "+rd.worst.toExponential(1)+(rd.where?" ("+rd.where+")":"")+
         "; "+rd.under+" of "+rd.mids+" edge midpoints under the ground");
       var rv=ribbonVisibility(false);   /* Stage 8, implementation PR 8A (decision 253) */
       ck("roads and streams: each kind (stream, bank, road, road edge) is drawn from above where it lies, as rendered: drawn as built within 5% of the same ribbons drawn double-sided (decision 253)", rv.ok, rv.text);
@@ -14881,11 +15009,13 @@ var AUSTERLITZ_DEBUG=(function(){
     /* 7b. roadmap step 4 (decision 128 (b); docs/FINAL_AUDIT.md H-5): the drawn dossier's position pill. Every tracked formation on the field
        at four clocks, selected in Study: its one claim pill in #drawer-body reads "Position: interpolated" exactly where the position shown
        is interpolated between anchors whose grade would read "documented" and the track names no claim of its own, else POS_CLAIM's
-       words for its grade's key (or its own claim's); the key computed here from confAt and the track, not through posClaimOf */
-    (function(){ var keepC=clock, pres=presentation, pbad=[], seen={}, n=0;
+       words for its grade's key (or its own claim's); the key computed here from confAt and the track, not through posClaimOf. Since the
+       data task on the A grades (decision 272 (a)) no formation moves between two anchors graded A, so the data hold no such position: it is
+       met on one moving formation, its grades A for that look alone and put back */
+    (function(){ var keepC=clock, pres=presentation, pbad=[], seen={}, n=0, GP="dok", gt=FORMATIONS[GP].track, gw={}, gi=null;
       setPresentation("study");
-      [480,585,690,840].forEach(function(t){ setClock(t,{instant:true,force:true,camera:false});
-        Object.keys(FORMATIONS).forEach(function(id){ var f=FORMATIONS[id]; if(!f.track||!posNow(id)) return;
+      function lookPills(ids,T){ T.forEach(function(t){ setClock(t,{instant:true,force:true,camera:false});
+        ids.forEach(function(id){ var f=FORMATIONS[id]; if(!f.track||!posNow(id)) return;
           var ex=null; for(var i=0;i<=curPhase;i++){ var e=f.track[i]; if(e&&e.claim) ex=e.claim; }
           var c=confAt(id,clock), k=ex||CLAIM_FROM_CONF[c.cf]||"est"; if(!ex&&k==="fact"&&c.interp) k="interp";
           select("f",id); var P=document.querySelectorAll("#drawer-body .pill[class*='claim-']"); n++;
@@ -14894,7 +15024,12 @@ var AUSTERLITZ_DEBUG=(function(){
           /* since the final audits' Stage 6 (decision 310): POS_CLAIM's words with the position's grade from confAt, "(B)" or "(B, interpolated)" */
           var wantT=POS_CLAIM[k]+" ("+c.cf, okT=txt===wantT+")"||txt===wantT+", interpolated)";
           if(cls!==k||!okT) pbad.push(id+" at "+fmtClock(t)+": \u201c"+txt+"\u201d ("+cls+"), want \u201c"+wantT+")\u201d ("+k+")");
-          seen[k]=(seen[k]||0)+1; }); });
+          seen[k]=(seen[k]||0)+1; }); }); }
+      lookPills(Object.keys(FORMATIONS),[480,585,690,840]);
+      try{ Object.keys(gt).forEach(function(k){ if(gt[k].cf){ gw[k]=gt[k].cf; gt[k].cf="A"; } });
+        for(var g=T_MIN;g<=T_MAX&&gi===null;g+=10){ if(confAt(GP,g).interp) gi=g; }
+        if(gi===null) pbad.push(GP+" never moves"); else lookPills([GP],[gi]);
+      } finally { Object.keys(gw).forEach(function(k){ gt[k].cf=gw[k]; }); }
       select(null,null); setClock(keepC,{instant:true,force:true,camera:false}); setPresentation(pres); finishTween();
       ck("position pill: the dossier drawn says \u201cPosition: interpolated\u201d where the position is interpolated between documented anchors, else its grade's words (roadmap step 4; decision 128 (b), H-5)",
         n>0&&!pbad.length&&!!seen.interp&&!!seen.fact, n+" dossiers at four clocks ("+Object.keys(seen).map(function(k){ return k+" "+seen[k]; }).join(", ")+")"+(pbad.length?"; WRONG: "+pbad.slice(0,5).join("; "):"")); })();
@@ -15134,7 +15269,9 @@ var AUSTERLITZ_DEBUG=(function(){
             r.block.traverse(function(o){ if(o.userData&&o.userData.cull&&vis(o)&&o.count>0) mine.push(o); });
             for(var k=0;k<4&&!found;k++){ var e=p.clone().addScaledVector(shH,ext+2+2*k), c=p.clone().addScaledVector(shH,ext+2+2*k+len*0.6);
               e.y=groundY(e.x,e.z)+4+1.5*k; c.y=groundY(c.x,c.z); look(e,c);
-              var F=frEye(); if(mine.some(function(o){ return F.intersectsSphere(worldS(o)); })) continue;
+              /* out of view by its bounds as they are now: refreshed first (drawsFor), as in (a). Until 24 December 2026 they were read as the last test
+                 had left them, before the block's last turn, so a view with one mesh just inside the edge passed for one it is out of */
+              var F=frEye(); if(mine.some(function(o){ drawsFor(F,o); return F.intersectsSphere(worldS(o)); })) continue;
               var P0=passes(); if(mine.some(function(o){ return P0.S.has(o); })){ found={id:id,k:k,mine:mine}; gP=P0; } }
             return !!found; });
           if(found){ var P=gP, mine=found.mine, sOnly=0;
@@ -15805,7 +15942,7 @@ var AUSTERLITZ_DEBUG=(function(){
            proposed bound (tools/final-stage6/gait-cases.js; docs/final-stage6-evidence/wp10/gait-cases.json); H_TOL and every bound unchanged */
         var H_CASES={"4|men|edges|fresh|rich":43, "4|men|edges|fresh|simple":22, "4|men|drawn|fresh|rich":50, "4|men|drawn|fresh|simple":26,
           "4|men|edges|motion|rich":20, "4|men|drawn|motion|rich":21,
-          "4|horses|edges|fresh|rich":36, "4|horses|edges|fresh|simple":36, "4|horses|drawn|fresh|rich":34, "4|horses|drawn|fresh|simple":33, "4|horses|drawn|motion|rich":1,
+          "4|horses|edges|fresh|rich":36, "4|horses|edges|fresh|simple":36, "4|horses|drawn|fresh|rich":34, "4|horses|drawn|fresh|simple":33, "4|horses|drawn|motion|rich":4,   /* 1 to 4 on the owner's word of 24 December 2026: below */
           "4|horses|edges|motion|rich":3,
           "10.33|men|edges|fresh|rich":37, "10.33|men|edges|fresh|simple":21, "10.33|men|drawn|fresh|rich":47, "10.33|men|drawn|fresh|simple":34, "10.33|men|drawn|motion|rich":19,
           "10.33|men|edges|motion|rich":12,
@@ -15815,6 +15952,10 @@ var AUSTERLITZ_DEBUG=(function(){
              sample is not the same from run to run (4,188 to 4,304 poses judged), and the refit lowered Drouet's ground there by 15 m and
              steepened it (3.6 to 4.8 degrees within 2 units, tools/final-stage4-wp04b/gait-ground.js); H_TOL and every bound unchanged */
           "4|men|drawn|motion|simple":1, "10.33|men|drawn|motion|simple":1,
+          /* the data task on the four positions (24 December 2026; the owner's word of that day, "Yep go for it", as decision 316): horses, the drawn soles, in
+             motion, rich, at 4x, 1 to 4, the build's own count: with Vandamme's camp corrected his division has marched another distance by 13:59, and one
+             mounted officer's phase there puts a hoof 0.0326 from the ground against 0.03, counted playing and paused, beside the headquarters' two; H_TOL and
+             every bound unchanged */
           /* the final audits' Stage 6, WP-10 (CL-VIS-03 with CL-VIS-01; the owner's word of 11 November 2026, "Re-baseline", as decision 314 (a)): with the
              meres' build merged, the facings turn halted blocks to their enemy (Napoleon's headquarters among them), their horses across other creases of the
              ground; four fresh groups at 10.33x re-baselined at the merged build's counts, every case within its group's proposed bound, H_TOL and every

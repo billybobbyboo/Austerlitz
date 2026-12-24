@@ -10,6 +10,11 @@ Checked once, 2026-12-23, by `node tools/post-audit/links-open.js`; not part of 
 | www.turistika.cz | 1 | 0 |
 | ujezdubrna.cz | 1 | 1 |
 
+**Added by the data task on the A grades (23 December 2026):** three readings (`docs/step4-evidence/readings.md`, S9) and 2 new addresses, each fetched whole that day: [11344011bsb/page/n40.jpg](https://archive.org/download/11344011bsb/page/n40.jpg), [correspondancede11napouoft/page/n458.jpg](https://archive.org/download/correspondancede11napouoft/page/n458.jpg). The table below is the first
+run's; the others were not tried again.
+
+**Added on 24 December 2026, with the readings for the areas:** 279 readings are now linked, to 273 addresses, 8 of them new. Each was fetched whole that day and opened: [istorijakavalergardovikavalergardskogoee45/page/n71.jpg](https://archive.org/download/istorijakavalergardovikavalergardskogoee45/page/n71.jpg) (`kavalergard1851.p61-64.walkmuehle-dusk`); [20250102_20250102_1833/page/n287.jpg](https://archive.org/download/20250102_20250102_1833/page/n287.jpg) (`kutuzov1951.p259.guard-austerlitz-height`); [20250102_20250102_1833/page/n295.jpg](https://archive.org/download/20250102_20250102_1833/page/n295.jpg) (`kutuzov1951.p267.lieven-two-hours`); [1799-1805-.-ii$50/full/1400,/0/default.jpg](https://iiif.archive.org/iiif/1799-1805-.-ii$50/full/1400,/0/default.jpg) (`sokolov2006.p51-52.guard-izmailovsky-krzenowitz`); [1799-1805-.-ii$51/full/1400,/0/default.jpg](https://iiif.archive.org/iiif/1799-1805-.-ii$51/full/1400,/0/default.jpg) (`sokolov2006.p51-52.guard-izmailovsky-krzenowitz`); [11344011bsb/page/n79.jpg](https://archive.org/download/11344011bsb/page/n79.jpg) (`stutterheim1806de.p75-77.kienmayer-ottnitz`); [mmoires03thieuoft/page/n460.jpg](https://archive.org/download/mmoires03thieuoft/page/n460.jpg) (`thieb.p449.monticule-reread`); [mmoires03thieuoft/page/n475_w1600.jpg](https://archive.org/download/mmoires03thieuoft/page/n475_w1600.jpg) (`thiebault3_1894.p463-464.second-reading`). The others were not tried again.
+
 Not opened here:
 
 - https://www.turistika.cz/mista/ujezd-u-brna-kaple-sv-antonina-paduanskeho/detail: **could not be checked**. The site answers an automated request with a browser challenge (403); a person's browser is asked to pass it. Not worked around.

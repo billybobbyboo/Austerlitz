@@ -52,7 +52,7 @@ const CLASS={
   "app.js:buildPlateauRing":"presentation","app.js:updateSelRing":"presentation","app.js:buildEventLayer":"presentation",
   "app.js:hasLOS":"model","app.js:knowledgeOf":"model","app.js:planRibbon > build":"presentation","app.js:planStaging":"presentation",
   "app.js:planObjective":"presentation","app.js:updatePlanLinks":"presentation","app.js:setPlan":"presentation",
-  "app.js:settleBlock":"presentation","app.js:updateVisibility > placeSprite":"presentation","app.js:updateVisibility":"presentation",
+  "app.js:settleBlock":"presentation","app.js:placeBlock":"presentation","app.js:updateVisibility > placeSprite":"presentation","app.js:updateVisibility":"presentation",
   "app.js:pickAt":"presentation","app.js:camGround":"presentation","app.js:centreOnMap":"presentation","app.js:onScreen":"presentation",
   "app.js:dossierFeature":"model","app.js:dossierAnalysis":"model",
   /* Stage 2C: the overlays draped on the drawn ground, and the self-test that measures them against it */
@@ -72,7 +72,7 @@ const CLASS={
   /* Stage 2F: the local relief the cover classes are read on (COVER_ML, sampled from localHeight: the model's classes, drawn
      per point); roads and streams draped on the drawn ground; the self-test's cover truth (the model's class at a point),
      its road and stream draping, and its check of the woods' trees against the model's class */
-  "world.js:buildCoverMl > exact":"model","world.js:drape":"presentation",
+  "world.js:buildCoverMl > exact":"model","world.js:drapeBase":"presentation",
   "app.js:coverTruth":"test","app.js:roadDrape":"test","app.js:woodPlacement":"test",
   /* Stage 3D: the landscape camera (LANDCAM) and the Overview's fit read the drawn ground: the grabbed point's plane, the
      cursor's point a zoom scales about, the target anchored on its view ray, the double-click's focus, the field's edge */

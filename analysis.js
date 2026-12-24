@@ -57,7 +57,7 @@ var ANALYSIS = [
 { id:"collapse", n:"The destruction of the Allied left", at:"ev:augezd", moments:["ev:augezd","ev:ice","ev:end"],
   forms:["dok","kienmayer","lang","buxhowden","vandamme","sthilaire","heightguns"],
   feats:["augezd","satschan","menitz","telnitz"],
-  text:"This map reads a way left to the Allied left as the neck of dry ground at Augezd between the two meres, with French guns on the height above it, and the retreat the disposition had ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. Some formations broke south across the frozen water. The 30th Bulletin claimed twenty thousand drowned; General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained, and the figures usually given, thirty-eight guns, about a hundred and thirty horses and two men, were not traced to a source in this reading. The catastrophe was real; this map reads it as encirclement rather than drowning, an interpretation."}
+  text:"This map reads two ways left to the Allied left: south past Augezd, until the French took the village, and the narrow dam between the two meres to Satschan, both under French guns; and the retreat the disposition had ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. Some formations broke south across the frozen water. The 30th Bulletin claimed twenty thousand drowned; General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained, and the figures usually given, thirty-eight guns, about a hundred and thirty horses and two men, were not traced to a source in this reading. The catastrophe was real; this map reads it as encirclement rather than drowning, an interpretation."}
 ];
 
 /* ---- what each headquarters knew, saw, ordered and expected ---- */
@@ -161,7 +161,7 @@ al:{
    "That five columns could cross one another's lines of march in darkness and arrive in order."],
   cost:"All three assumptions were wrong. Execution compounded them: the 4th Column, ordered off only toward eight in Stutterheim and leaving half an hour after the first three in Schönhals, was held up by the cavalry column's counter-march and then by Kutuzov standing still (Mikhailovsky-Danilevsky), and was still on the plateau when Soult arrived.",
   staging:[
-   {n:"Columns I-III on the southern plateau", c:[288,308], rx:62, ry:70},
+   {n:"Columns I-III on the plateau", c:[288,298], rx:62, ry:80},   /* the III Column's camp by Pratzen inside it since 24 December 2026; "southern plateau", c [288,308], ry 70 until then */
    {n:"IV Column at Pratzen", c:[327,231], rx:52, ry:44},
    {n:"Guard camp before Austerlitz", c:[417,198], rx:46, ry:38},   /* the final audits' Stage 4 (CL-HIS-03): "Reserve behind Krzenowitz" until then; the readings put the Guard's camp on the height between Austerlitz and Krzenowitz (S7.42, S7.44, S7.46) */
    {n:"Bagration on the highway", c:[352,64], rx:70, ry:30}],
@@ -176,7 +176,7 @@ al:{
    {n:"2nd Column - Langeron", forms:["lang"], obj:[190,354], ord:"Take Sokolnitz, cross the stream, conform on Dokhturov's right.",
     route:[[291,308],[265,325],[227,356],[190,354]]},
    {n:"3rd Column - Przybyszewski", forms:["prz"], obj:[196,332], ord:"Take the Sokolnitz castle and the pheasantry, cross, and link the attack to the centre.",
-    route:[[290,282],[264,301],[234,332],[196,332]]},
+    route:[[284,228],[276,243],[234,332],[196,332]]},   /* from the camp by Pratzen, through the village (its commander's report), since 24 December 2026; [290,282],[264,301] until then */
    {n:"4th Column - Kollowrat and Miloradovich", forms:["milo", "kollo"], obj:[205,277], ord:"Move from Pratzen to Kobelnitz and hold the hinge between the attack and the right.",
     route:[[335,229],[293,245],[256,265],[207,277]]},
    {n:"5th Column - Liechtenstein", forms:["lich"], obj:[288,145], ord:"Cavalry. Cover the right of the attacking columns between Blasowitz and the plateau.",
@@ -207,7 +207,7 @@ fr:{
   cols:[
    {n:"The bait - Legrand, then Davout", forms:["legrand", "friant"], obj:[212,410], ord:"Hold the villages on the lower Goldbach and give ground slowly. Do nothing that might discourage the attack.",
     route:[[208,312],[207,371],[214,390],[212,410]]},
-   {n:"The concealed centre - Soult", forms:["sthilaire"], obj:[285,289], ord:"Saint-Hilaire behind Puntowitz, Vandamme behind Girzikowitz, out of sight in the valley. On the signal, take the Pratzeberg and Stare Vinohrady.",
+   {n:"The concealed centre - Soult", forms:["sthilaire"], obj:[285,289], ord:"Saint-Hilaire behind Puntowitz, Vandamme on his left toward Girzikowitz, out of sight in the valley. On the signal, take the Pratzeberg and Stare Vinohrady.",
     route:[[204,218],[228,236],[254,260],[271,274],[285,287]]},
    {n:"The second axis - Vandamme", forms:["vandamme"], obj:[309,207], ord:"Climb the northern shoulder of the plateau and take the Old Vineyards, linking the assault to Lannes.",
     route:[[221,179],[236,191],[267,200],[309,207]]},
@@ -387,7 +387,7 @@ var TOUR = [
 {n:"The army divided", at:"ev:pratzeberg", chapter:"cut",
  x:"With the plateau gone the Allied army is in two halves that can no longer help one another. Buxhowden's columns are still attacking westward. His own report has the news that the others were beaten reach him between one and two in the afternoon."},
 {n:"The collapse", at:"ev:augezd", chapter:"collapse",
- x:"The French centre turns ninety degrees and comes down off the heights into the rear of the Allied left. A way out for them is the neck of dry ground at Augezd, under guns on ground the Allies held at dawn."},
+ x:"The French centre turns ninety degrees and comes down off the heights into the rear of the Allied left. The ways out for them, past Augezd and over the dam between the meres, lie under guns on ground the Allies held at dawn."},
 {n:"What it cost", at:"ph:9", chapter:null,
  x:"The accounts put the Allied losses anywhere from about eleven thousand to more than twenty-five thousand killed, wounded and taken; the French reports count near nine thousand. Everything you have watched today is a reconstruction: positions are graded A, B or C, strengths carry their ranges, and two figures on the situation line are computed rather than recorded. The sources panel says which is which."}
 ];
