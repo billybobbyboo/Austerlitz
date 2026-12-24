@@ -163,8 +163,12 @@ const LAYER_MS=8;   /* section J's budget for one pass at 1600 x 900 on the harn
    off); the scale bar correct to 1%; no figure, roof, chimney, house or 3D tree drawn; hillshade, contours, village
    footprints, water, woods, draped arrows and counters drawn. The views that enter the paper map as a visitor does frame the
    whole modelled ground inside the unobstructed area (every sample point on screen and clear of every panel). All new. */
-const PAPER={north:0.5, spread:0.01, scaleBar:0.01}, FRAMED=["paper-north-up","paper-laptop","phone-390-paper"];   /* phone-390-paper: decision 238 */
-module.exports.PAPER=PAPER; module.exports.FRAMED=FRAMED;
+/* The December 2026 roadmap's PR 4 (the owner's decision D4, 22 December 2026: decisions 25 and 238 reopened): the views that enter the paper map frame the
+   battle, not the whole modelled ground. FRAMED: every formation at every quarter hour of the day it is on the field and the twelve villages of the
+   base lettering inside the neatline (tools/visual/paperframe.js frameRead: about 1,780 places against the plate's own line and every panel; without a
+   neatline, on a phone, inside the free rectangle), in place of 1,147 samples of the modelled ground clear of every panel. FRAMED_SHEET: the old rule, a phone's */
+const PAPER={north:0.5, spread:0.01, scaleBar:0.01}, FRAMED=["paper-north-up","paper-laptop"], FRAMED_SHEET=["phone-390-paper"];   /* phone-390-paper: decision 238 */
+module.exports.PAPER=PAPER; module.exports.FRAMED=FRAMED; module.exports.FRAMED_SHEET=FRAMED_SHEET;
 /* Stage 3B (docs/STAGE3_SPEC.md sections B.4 and H; owner decision 49): the paper map as entered, Study, framed at least this
    many screen px per true km (east-west, at the Pratzeberg). Before 3B: 17.1 at 1600 x 900 and 5.5 at 1280 x 720. New.
    Stage 3C (section H): raised from 25 and 19 to 28 and 21 (the 3C build: 28.5 and 21.6, with the one timeline). */
@@ -680,7 +684,8 @@ module.exports.check=function(name,m,spec,opts){
     if(!(Pm.scaleBar.err<=PAPER.scaleBar)) f.push("paper map: the scale bar ("+Pm.scaleBar.label+", "+Pm.scaleBar.px+" px) is off by "+(100*Pm.scaleBar.err).toFixed(2)+"% (want "+Pm.scaleBar.want+" px)");
     if(Pm.hidden.length) f.push("paper map draws what it hides: "+Pm.hidden.slice(0,6).join(", "));
     const miss=Object.keys(Pm.drawn).filter(k=>!Pm.drawn[k]); if(miss.length) f.push("paper map does not draw: "+miss.join(", "));
-    if(FRAMED.includes(name)&&Pm.frameInFree<1) f.push("paper map: "+(100*(1-Pm.frameInFree)).toFixed(1)+"% of the modelled ground is off screen or under a panel (on screen "+(100*Pm.frameOnScreen).toFixed(1)+"%)");
+    if(FRAMED.includes(name)){ const G=Pm.battle||{}; if(!(G.tested>1500)||!G.out||G.out.length||G.covered.length) f.push("paper map: beyond the frame or under a panel: "+JSON.stringify((G.out||["not read"]).concat(G.covered||[]).slice(0,8))+" ("+G.tested+" places tested)"); }
+    if(FRAMED_SHEET.includes(name)&&Pm.frameInFree<1) f.push("paper map: "+(100*(1-Pm.frameInFree)).toFixed(1)+"% of the modelled ground is off screen or under a panel (on screen "+(100*Pm.frameOnScreen).toFixed(1)+"%)");
   }
   /* roadmap step 6 item 3 Part B (decision 228 (a)): a phone case's own limits and its four zero-limits (PHONE above) */
   if(spec&&spec.device&&m.phone){ const P=m.phone, PL=LIM.PHONE;
@@ -1039,6 +1044,8 @@ function checkLive(live,opts){
   if(req("opencard","no opening step's card over a formation the step names, at three docked sizes; below 1080 px where it was (MA-18)")) require("./opencard.js").judge(live.opencard).forEach(x=>f.push(x));
   /* UI/UX roadmap step 5 (UA-08): the live block "ux5" (tools/visual/ux5.js), the paper plate, judged by checkUx5 (below) */
   if(req("ux5","the paper plate as entered by real clicks: the neatline, the counters inside it, the twelve villages, the cartouche; down and back; the phone (UI/UX roadmap step 5)")) checkUx5(live.ux5,so).forEach(x=>f.push(x));
+  /* the December 2026 roadmap's PR 4 (MA-16, MA-32): the live block "paperframe" (tools/visual/paperframe.js) */
+  if(req("paperframe","the paper map framed on the battle, at three sizes, by real input: its places, its scale, its names hour by hour, the way back to the whole sheet; the phone (MA-16, MA-32)")) require("./paperframe.js").judge(live.paperframe,so).forEach(x=>f.push(x));
   /* the December 2026 audit's MA-05 and MA-17: the live block "trail" (tools/visual/trail.js) */
   if(req("trail","from a formation to its source and back: the day-track in the first screen, its anchors, the way back, the links, every plotted position's basis (MA-05, MA-17)")) require("./trail.js").judge(live.trail).forEach(x=>f.push(x));
   /* the December 2026 audit's MA-23: the live block "nowtab" (tools/visual/nowtab.js) */
@@ -1516,8 +1523,9 @@ function checkUx5(L,so){
     if(!(Math.abs(P.north)<=PAPER.north)) f.push(w+"north "+P.north+" degrees off up");
     if(!(P.spread<=PAPER.spread)) f.push(w+"the scale's spread "+P.spread);
     if(!(P.scaleBar&&P.scaleBar.err!==null&&P.scaleBar.err<=PAPER.scaleBar)) f.push(w+"the scale bar "+JSON.stringify(P.scaleBar));
-    if(!r.fieldInFree) f.push(w+"the field's box "+JSON.stringify(r.fieldBox)+" beyond the free rectangle "+JSON.stringify(r.freeRect));
-    const fr=r.freeRect, n=UX5.NEAT, want=[fr[0]-n,fr[1]-n,fr[2]+n,fr[3]+n];
+    /* the December 2026 roadmap's PR 4 (decision D4): until it the whole modelled ground inside the free rectangle */
+    const G=r.frame||{}; if(!(G.tested>1500)||!G.out||G.out.length||G.covered.length) f.push(w+"beyond the neatline or under a panel: "+JSON.stringify((G.out||["not read"]).concat(G.covered||[]).slice(0,6))+" ("+G.tested+" places tested)");
+    const fr=G.free||[0,0,0,0], n=UX5.NEAT, want=[fr[0]-n,fr[1]-n,fr[2]+n,fr[3]+n];
     if(!r.neatline) f.push(w+"no neatline round the free map");
     else if(want.some((v,i)=>Math.abs(v-r.neatline[i])>1)) f.push(w+"the neatline at "+JSON.stringify(r.neatline)+", not round the free rectangle ("+JSON.stringify(want)+")");
     if(r.countersOutside.length) f.push(w+r.countersOutside.length+" counters beyond the neatline: "+r.countersOutside.join(" "));

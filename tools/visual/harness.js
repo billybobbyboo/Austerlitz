@@ -222,6 +222,7 @@ async function interact(page,it,vp){
     const buf=await page.screenshot({timeout:180000,scale:"css"});
     fs.writeFileSync(path.join(out,c.name+".png"),buf);
     const m=await page.evaluate(()=>window.__aus.metrics());
+    if(m.paper) m.paper.battle=await page.evaluate(require("./paperframe.js").frameRead);   /* the December 2026 roadmap's PR 4: thresholds.js FRAMED */
     m.state=st0; m.run=RUN;
     if(m0opening) m.opening=Object.assign({want:c.opening},m0opening);
     /* Stage 5E: an eye-level case, the eye's height above the drawn ground and its place at the headquarters */
@@ -482,6 +483,8 @@ async function interact(page,it,vp){
       LIVE.ux5=await UX5.runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" ux5"+(dev?" ("+dev+")":""),dev),settle,{selftestOnly:SELFTEST_ONLY,log:s=>console.log(s)}); }
     /* the December 2026 audit's MA-23 (tools/visual/nowtab.js, which judges it too): the Now tab's title near the tab bar at every phase, 1280 x 720 */
     AT="nowtab"; if(!LEGACY) LIVE.nowtab=await require("./nowtab.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" nowtab"),{log:s=>console.log(s)});
+    /* the December 2026 roadmap's PR 4 (MA-16, MA-32; tools/visual/paperframe.js, which judges it too): the paper map framed on the battle */
+    AT="paperframe"; if(!LEGACY) LIVE.paperframe=await require("./paperframe.js").runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" paperframe"+(dev?" ("+dev+")":""),dev),{selftestOnly:SELFTEST_ONLY,log:s=>console.log(s)});
     /* the December 2026 audit's MA-05 and MA-17 (tools/visual/trail.js, which judges it too): from a formation to its source and back, 1280 x 720: every
        full dossier measured, the way back, the links, each plotted position's basis, and nothing of it under a reading that does not know the formation */
     AT="trail"; if(!LEGACY) LIVE.trail=await require("./trail.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" trail"),{log:s=>console.log(s)});
