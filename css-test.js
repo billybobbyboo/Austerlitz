@@ -1310,7 +1310,7 @@ if(cerrs) process.exitCode=1;
   if(!/,frame:plateFraming\}\);/.test(src)) perr.push("MAPCAM is not handed the battle's ground to frame (plateFraming)");
   if(!/for\(var t=T_MIN;t<=T_MAX;t\+\+\) if\(!notYetAt\(id,t\)&&!goneAt\(id,t\)\) add\(posAtClock\(id,t\)\);/.test(bat)||!/PLATE_TWELVE\.forEach\(function\(v\)\{ add\(plateAt\(v\)\); \}\);/.test(bat)) perr.push("the battle's ground is not every formation's place at every minute of its day and the twelve villages");
   if(/\b(?!1e9\b)\d+\.\d|\b(?!1e9\b)\d{2,}/.test(bat+fra)) perr.push("the frame's ground types a number (it is read from the data)");
-  if(!/return \{pts:B\.pts, pad:PLATE\.PAD, rect:MAPCAM\.freeRect\(B\.ext,P\)\};/.test(fra)||!/PAD:22\b/.test(src)) perr.push("the battle is not framed in the largest free rectangle for its ground, 22 px free on each side");
+  if(!/return \{pts:B\.pts, pad:PHONE\?PLATE\.PAD_PHONE:PLATE\.PAD, rect:MAPCAM\.freeRect\(B\.ext,P\)\};/.test(fra)||!/PAD:22, PAD_PHONE:40\b/.test(src)) perr.push("the battle is not framed in the largest free rectangle for its ground, 22 px free on each side (a phone 40)");
   if(!/function plateFrame\(\)\{ return MAPCAM\.frame\(\)\.rect; \}/.test(src)) perr.push("the neatline does not stand round the rectangle the battle was framed in");
   if(!/lim\.max=Math\.max\(0\.8,fit\(FIELD\)\.wpp\*1\.5\);/.test(src)) perr.push("the zoom's limit is not the whole modelled ground's (1.5 times farther than its fit)");
   if(/plate/i.test(fnOf("mlPanels"))) perr.push("mlPanels reads the plate (the plate's obstacles would move MAPCAM's framing)");

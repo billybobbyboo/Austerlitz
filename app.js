@@ -5323,7 +5323,7 @@ function mapSchedule(step,ms){
      an anchor under it not drawn), never to MAPCAM. aria-hidden: the timeline's caption and the phase's announcement say the moment already.
    docs/ux-step5-evidence/README.md has the measures and the owner's decisions (18 November 2026, each as recommended): the lettering, decision 302 (b)
    reopened, option (b) (PLATE.NAMES below); the plate while framed; the phone the surround alone. */
-var PLATE={OUT:7, IN:2, GAP:10, PAD:22, CLEAR:20, PHONE:false, battle:null, slot:null, box:null, frame:null, cart:null, nk:"", ck:"", pk:"", surr:{mesh:null, mat:null, key:""}, stats:{cart:null}};
+var PLATE={OUT:7, IN:2, GAP:10, PAD:22, PAD_PHONE:40, CLEAR:20, PHONE:true, battle:null, slot:null, box:null, frame:null, cart:null, nk:"", ck:"", pk:"", surr:{mesh:null, mat:null, key:""}, stats:{cart:null}};
 /* the plate stands while the field is shown as framed (MAPCAM.framed(): entered, the Overview's frame, a resize or a panel's change that frames it
    again; not once the visitor pans, zooms or glides it), on the paper map, but in Clean. Measured on the motion block's paper runs before it was
    built (docs/ux-step5-evidence/): held so, every run's counts and visibility are the base build's, a pan or a zoom standing the plate down at
@@ -5353,10 +5353,10 @@ function plateBattle(){
 /* what MAPCAM frames (its env.frame): the battle's ground in the free rectangle that draws it largest among the panels P, PLATE.PAD px free on each side.
    22 px: with 40, the owner's first measure, the day's ground as the data has it since 24 December 2026 (the Allied left's evening south of the meres) is drawn
    1.58 times the whole sheet's fit at 1280 x 720 and fewer names find room (docs/pr4-paper-frame/README.md).
-   Below 720 px wide (PHONE) the whole modelled ground, as before PR 4, unless PLATE.PHONE */
+   Below 720 px wide (PHONE, PLATE.PHONE) PLATE.PAD_PHONE px, 40: there the labels are many for the width, and 24 dropped one more than today and 40 one fewer */
 function plateFraming(P){
   if(PHONE&&!PLATE.PHONE) return {pts:MAPCAM.field, pad:0, rect:MAPCAM.freeRect(MAPCAM.fieldExt(),P)};
-  var B=plateBattle(); return {pts:B.pts, pad:PLATE.PAD, rect:MAPCAM.freeRect(B.ext,P)};
+  var B=plateBattle(); return {pts:B.pts, pad:PHONE?PLATE.PAD_PHONE:PLATE.PAD, rect:MAPCAM.freeRect(B.ext,P)};
 }
 /* the rectangle the battle was framed in: the neatline's box stands round it (PLATE.OUT) */
 function plateFrame(){ return MAPCAM.frame().rect; }

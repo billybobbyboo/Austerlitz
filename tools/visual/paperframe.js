@@ -171,6 +171,7 @@ function judge(R,so){
   });
   const P=R&&R.phone; if(!P||!P.paper||P.clock!==570) f.push(w0+"on a phone: the paper map not entered by its taps");
   else { if(!(P.tested>1500)||P.out.length||P.covered.length) f.push(w0+"on a phone: beyond the free rectangle or under a panel: "+P.out.concat(P.covered).slice(0,6).join("; "));
+    if(!(P.times>=1.15)) f.push(w0+"on a phone: drawn "+P.times+" times the whole sheet's fit, under 1.15");
   }
   return f;
 }
