@@ -6,7 +6,7 @@ Evidence for the draft pull request. Presentation only: every guarded declaratio
 [`captures/`](captures): matched, before on the left, after on the right. [`records/`](records): the measures.
 
 **Where every number here comes from:** headless Chromium 159 with **software WebGL** (SwiftShader), Linux, 4 cores; not the pinned Chromium 141. A phone is
-Chromium's emulation. GitHub's run, on the pinned browser, is the official one. "Before" is #121's build, which this pull request contains.
+Chromium's emulation. GitHub's run, on the pinned browser, is the official one. "Before" is #121's build, which is `main`'s since #121 was merged (`0c7c3e6`).
 
 | | Before (#121 at `8656288`) | This build |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 ## 2026-12 · The paper map, framed on the battle (the December 2026 roadmap's PR 4)
 
-**Status: on `claude/gallant-gauss-p56je0`, draft PR #122 into `main`, for review, not merged. It contains #121 and is merged after it.** The owner's decision D4 (22 December 2026) reopened decisions 25 and 238. Fixes MA-16 and MA-32. Presentation only:
+**Status: on `claude/gallant-gauss-p56je0`, draft PR #122 into `main`, for review, not merged; `main` with #121 (merged by the owner, `0c7c3e6`) is merged into it, no file changed by that.** The owner's decision D4 (22 December 2026) reopened decisions 25 and 238. Fixes MA-16 and MA-32. Presentation only:
 every guarded declaration is identical (`check:data`). The evidence is in `docs/pr4-paper-frame/README.md`.
 
 - **1. The frame.** The paper map is framed on the battle, not on the whole modelled ground: every formation's position at every minute of the day it is on the field, and the twelve villages of `PLATE_TWELVE`, read from the data and typed nowhere (`plateBattle`), one area for every hour.
@@ -35,7 +35,7 @@ every guarded declaration is identical (`check:data`). The evidence is in `docs/
 
 ## 2026-12 · One point off the heights, on what GitHub's full visual check found (a data task of one point)
 
-**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The full visual check on GitHub of `a53d489` failed in one place that the self-test does not read: in Watch at 14:40 (`ph8-overview-watch`) the caption said "centre separation detected", where the check expected
+**Status: merged into `main` by the owner (#121, `0c7c3e6`).** The full visual check on GitHub of `a53d489` failed in one place that the self-test does not read: in Watch at 14:40 (`ph8-overview-watch`) the caption said "centre separation detected", where the check expected
 no derived reading. Two things lay behind it: a slip in the six corrected positions, put right here, and an expectation the corrected positions have overtaken.
 
 - **1. `kamensky@6` stood on the outline of the heights.** Every reading that places the brigade after the fight has it leave the hill: Kutuzov's report has the two regiments "left the hill, deployed at its foot" until half past three (register C2.c3), his letter "at the foot of the hills" (C1.c2), Mikhailovsky-Danilevsky has
@@ -62,7 +62,7 @@ no derived reading. Two things lay behind it: a slip in the six corrected positi
 
 ## 2026-12 · What GitHub's self-test found after the six positions (presentation and checks; no data changed)
 
-**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The self-test on GitHub of the commit below (`a53d489`) failed on three points besides the two counts put to the owner there. Each comes from a corrected position. Those three moved no limit; the two counts then moved on the owner's word (below).
+**Status: merged into `main` by the owner (#121, `0c7c3e6`).** The self-test on GitHub of the commit below (`a53d489`) failed on three points besides the two counts put to the owner there. Each comes from a corrected position. Those three moved no limit; the two counts then moved on the owner's word (below).
 
 - **1. Kollowrat's counter, hidden for 32.5 battle minutes while the day plays** (Landscape with counters; the bar is 30, `MOTION.LONG`). About 12:30 three live events' labels stand over the plateau and leave room for one counter below them.
   Kollowrat's and Miloradovich's share it by turns, 15 minutes each (`MLAGE`, decision 299 (D)), and since the six corrections Kollowrat's turn comes second. **The rule has one new term**: a formation whose turn it is keeps the place for 7.5 battle minutes, not 15, while
@@ -83,7 +83,7 @@ no derived reading. Two things lay behind it: a slip in the six corrected positi
 
 ## 2026-12 · The positions that stood against their readings, corrected (a data task)
 
-**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 ("Yep go for it - implement any other questions or decisions too, so then 121 can be finalised."). It is the last of what #121 left open. The evidence is in
+**Status: merged into `main` by the owner (#121, `0c7c3e6`).** The owner's word of 24 December 2026 ("Yep go for it - implement any other questions or decisions too, so then 121 can be finalised."). It is the last of what #121 left open. The evidence is in
 `docs/a-grades-evidence/` (`areas.md`, its last section; `README.md`).
 
 - **1. Six positions, and what goes with them.** Each point is this map's; a reading gives the area.
@@ -127,7 +127,7 @@ no derived reading. Two things lay behind it: a slip in the six corrected positi
 
 ## 2026-12 · The dam between the Satschan and Menitz meres (a data task)
 
-**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 ("Go with your recommendations re questions"). The evidence is in `docs/dam-evidence/`.
+**Status: merged into `main` by the owner (#121, `0c7c3e6`).** The owner's word of 24 December 2026 ("Go with your recommendations re questions"). The evidence is in `docs/dam-evidence/`.
 
 - **The road over the dam is drawn**, from Telnitz to Satschan, on both maps. Stutterheim, Schönhals and Mikhailovsky-Danilevsky all send the I Column's retreat over a narrow dam between the two meres, two men wide in
   Stutterheim's account. None says where it ran. It is drawn on the line of the Second Military Survey (1836-52), 1.14 km long, traced point by point to WGS84 and within 17 m of a road or track of today.
@@ -146,7 +146,7 @@ no derived reading. Two things lay behind it: a slip in the six corrected positi
 
 ## 2026-12 · Fourteen positions that no reading places, lowered to C (a data task)
 
-**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 on the last of the B positions ("Go with your recommendations re questions").
+**Status: merged into `main` by the owner (#121, `0c7c3e6`).** The owner's word of 24 December 2026 on the last of the B positions ("Go with your recommendations re questions").
 
 - **Changed: `FORMATIONS`, 14 grades B to C, nothing else in it.** By decision 272 (a) a position is B only where a reading places the formation relative to a named place. For these none does: `friant@3`, `dhautpoul@5`,
   `dhautpoul@7`, `dhautpoul@9`, `guard_inf@9`, `c_gren@6`, `ahq@6`, `ahq@8`, `ahq@9`, `buxhowden@9`, `kamensky@6`, `milo@6`, `kollo@6`, `kollo@8`. Why, position by position: the end of
@@ -161,7 +161,7 @@ no derived reading. Two things lay behind it: a slip in the six corrected positi
 
 ## 2026-12 · Four positions corrected, and the readings for the areas (a data task)
 
-**Status: on `claude/gallant-cori-z81adr` with the A grades below, one draft PR into `main` (#121), for review, not merged.** The two questions the A grades left, decided by the owner on 24 December 2026
+**Status: merged into `main` by the owner (#121, `0c7c3e6`), with the A grades below.** The two questions the A grades left, decided by the owner on 24 December 2026
 ("Let's go with your recommendations for both questions"). The evidence is in `docs/a-grades-evidence/` (`README.md`, `areas.md`).
 
 - **1. Four positions plotted against the readings, and what follows from them.**
@@ -199,7 +199,7 @@ no derived reading. Two things lay behind it: a slip in the six corrected positi
 
 ## 2026-12 · The A grades that named no reading (a data task)
 
-**Status: on `claude/gallant-cori-z81adr`, a draft PR into `main`, for review, not merged.** The task PR 3 handed on: 37 positions were graded A, "Position documented in the sources.", and 36 of them named no
+**Status: merged into `main` by the owner (#121, `0c7c3e6`).** The task PR 3 handed on: 37 positions were graded A, "Position documented in the sources.", and 36 of them named no
 reading. Each was taken on its own under owner decision 272 (a): an A only where a reading of its own documents the position then; B where a reading places the formation relative to a named place; C where none
 does. The evidence, anchor by anchor, is in `docs/a-grades-evidence/`.
 
