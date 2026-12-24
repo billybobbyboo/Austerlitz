@@ -413,10 +413,16 @@ const MOTION={JUMPS:251, POPS:1049, FLICKER:12, LOD:130, REAL_TOL:{abs:6, rel:0.
      the long Play runs (MOTION.LONG) under Follow keep their baselines and bars (hybrid-play in view 3,388 on both builds, drawn 2,079 to 2,235;
      hybrid-long 76.2% to 75.2%, hybrid-3600 75.9% to 82.0%). Every other baseline and the 16's ceilings unchanged (the 16: jumps 234 to 246, pops 948 to
      961, switches 105 to 108, flickers 10 to 9; ceilings 251, 1,049, 130, 12) */
+  /* the fourth data task of 24 December 2026 (PR #121; CHANGELOG.md): two baselines moved, on the owner's word of that day (asked as "May I update
+     the recorded counts for these two label tests to match Kutuzov's corrected position?"). The Allied headquarters goes to the crest and down to
+     Hostieradek, as its readings have it, no longer back to Krzenowitz, so at 09:50 it stands elsewhere, the only formation that does, and the two
+     motions of the low Pratzen view hold another number of formation-frames: "low-orbit" [649,859,667] to [700,888,667], "low-zoom" [441,590,667] to
+     [438,578,667] (the share drawn 75.6% to 78.8% and 74.7% to 75.8%). GitHub's counts on a53d489 (Chromium 141), the same in its three runs of the
+     self-test. Every other baseline and the 16's ceilings unchanged */
   VIS:{"hybrid-pan":[1436,2189,3033], "hybrid-zoom":[1242,2203,2133], "hybrid-orbit":[1520,2548,1833], "hybrid-glide":[1153,1786,1700],
     "hybrid-play":[2073,3388,4033], "paper-pan":[1274,1274,0], "paper-zoom":[852,1232,667], "paper-glide":[551,822,667],
     "paper-play":[1533,1694,667], "land-pan":[1783,2038,667], "land-zoom":[1649,2207,667], "land-orbit":[1749,2366,1167],
-    "land-play":[2918,3236,667], "low-pan":[806,861,533], "low-orbit":[649,859,667], "low-zoom":[441,590,667], "hybrid-orbit+sel":[1524,2548,2100],
+    "land-play":[2918,3236,667], "low-pan":[806,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
     "paper-zoom+sel":[821,1232,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1171,1331,667],
     "phone-pan+touch":[257,696,1367],
     "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,1833], "hybrid-zoom+point":[1242,2203,2133], "paper-zoom+point":[852,1232,667]}};
