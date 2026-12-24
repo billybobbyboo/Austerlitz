@@ -5549,7 +5549,17 @@ function plateVillageOf(it){
 function plateDown(nm){ var L=PLATE.letters, e=L.el[nm]; if(!L.on[nm]||!e) return; e.style.visibility="hidden"; e._on=false; L.on[nm]=false; L.shown--; }
 function plateLettersOn(){ return mode==="staff"&&textOn()&&PLATE.NAMES!=="none"; }
 function plateFirst(){ var n=PLATE.NAMES; return n==="always"?plateLettersOn():n==="framed"?plateOn():n==="rest"?plateOn()&&!playing:false; }
-function plateLetters(VW,VH,panels,obst,taken,named){   /* named: the villages the layer names already in this pass */
+/* below 720 px wide the names are laid out after the layer, among its leader lines: the lines drawn in this pass (each its two ends, px), for a name to stand clear of */
+function plateLines(elig,VW,VH){ var L=[]; if(!PHONE) return L;
+  elig.forEach(function(it){ if(it.state!=="on"||!it.lead||!it.rect) return; var a=[it.sx,it.sy];
+    if(it.mode==="counter"){ _mlW.copy(it.ground).project(camera); a=[(_mlW.x*0.5+0.5)*VW,(-_mlW.y*0.5+0.5)*VH]; }
+    L.push([a,mlNear(it.rect,a[0],a[1])]); });
+  return L; }
+function plateStruck(L,b){ return L.some(function(q){ var u=0, v=1, d=[q[1][0]-q[0][0],q[1][1]-q[0][1]];   /* whether a line of L crosses the box b, 2 px round it */
+  for(var k=0;k<2;k++){ var lo=b[k]-2-q[0][k], hi=b[k+2]+2-q[0][k]; if(Math.abs(d[k])<1e-9){ if(lo>0||hi<0) return false; continue; }
+    var s=lo/d[k], t=hi/d[k]; u=Math.max(u,Math.min(s,t)); v=Math.min(v,Math.max(s,t)); if(u>v) return false; }
+  return true; }); }
+function plateLetters(VW,VH,panels,obst,taken,named,lines){   /* named: the villages the layer names already in this pass; lines: plateLines */
   var host=document.getElementById("paperletters"), L=PLATE.letters; if(!host) return;
   var on=plateLettersOn(); L.rects=[]; L.shown=0; L.on={};
   var S=on?PLATE_TWELVE.map(function(t){ var p=plateAt(t), g=W(p[0],p[1]), s=MAPCAM.toScreen(g[0],g[1]); return {t:t,x:s[0],y:s[1],r:plateFoot(t)}; }):[];
@@ -5567,7 +5577,7 @@ function plateLetters(VW,VH,panels,obst,taken,named){   /* named: the villages t
     var order=e._c>=0&&!L.fresh?[e._c].concat(C.map(function(c,i){ return i; }).filter(function(i){ return i!==e._c; })):C.map(function(c,i){ return i; }), got=-1;
     for(var ps=0;ps<2&&got<0;ps++) for(var k=0;k<order.length&&got<0;k++){ var c=C[order[k]], x0=c[0], y0=c[1], x1=x0+(c[2]?e._w2:w), y1=y0+(c[2]?e._h2:h);
       if(x0<ML_PAD||y0<ML_PAD||x1>VW-ML_PAD||y1>VH-ML_PAD) continue;
-      if(mlHits(x0,y0,x1,y1,panels)||mlHits(x0,y0,x1,y1,obst)||mlHits(x0,y0,x1,y1,taken)||mlHits(x0,y0,x1,y1,L.rects)) continue;
+      if(mlHits(x0,y0,x1,y1,panels)||mlHits(x0,y0,x1,y1,obst)||mlHits(x0,y0,x1,y1,taken)||mlHits(x0,y0,x1,y1,L.rects)||lines&&plateStruck(lines,[x0,y0,x1,y1])) continue;
       if(!plateFits(t,[x0,y0,x1,y1],S,ps||(k===0&&order[0]===e._c&&!L.fresh)?1:0)) continue;   /* the place it had is kept */
       got=order[k]; }
     if(got<0){ e.style.visibility="hidden"; e._on=false; return; }
@@ -6301,7 +6311,7 @@ function mlLayout(){
     fit.rect=pick; fit.state="on"; fit.lead=true; fit.forced=true; fit.el.classList.add("ml-forced");
   }
   mlGrow(elig,VW,VH,panels,obst);   /* UI/UX step 2: a live event's plate at t-live where it stands clear */
-  if(!plPre&&!plMid) plateLetters(VW,VH,panels,obst,ML.taken.concat(elig.filter(function(it){ return it.grow; }).map(function(it){ return [it.grow[0],it.grow[1],it.grow[0]+it.w1,it.grow[1]+it.h1]; })),vnamed);   /* UI/UX step 5: else after the layer, in the room it leaves */
+  if(!plPre&&!plMid) plateLetters(VW,VH,panels,obst,ML.taken.concat(elig.filter(function(it){ return it.grow; }).map(function(it){ return [it.grow[0],it.grow[1],it.grow[0]+it.w1,it.grow[1]+it.h1]; })),vnamed,plateLines(elig,VW,VH));   /* UI/UX step 5: else after the layer, in the room it leaves */
   /* Stage 8, 8C: what each item held, for the next pass (a place the layout gave it, against its anchor; not the focus's forced place), and
      its fade: from its alpha toward 1 if drawn, 0 if not, by the wall-clock time since its last pass over FADE_MS; at once where fades are off
      (a fresh view, reduced motion) or the item is new to the layer. A leaving item with alpha left is a remnant at its last drawn place.

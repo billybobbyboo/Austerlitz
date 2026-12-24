@@ -49,6 +49,13 @@ function namesRead(){
   var twice=TW.concat(["Pratzen Heights","Goldbach stream"]).filter(function(v){ return named(v).length>1; }).map(function(v){ return v+": "+named(v).map(function(x){ return x.by; }).join(" + "); });
   return {heights:named("Pratzen Heights").length>0, goldbach:named("Goldbach stream").length>0, twice:twice, labels:L};
 }
+/* in the page. The base lettering's names a leader line of the layer runs through, by the boxes and the lines as drawn (a phone's names stand among them) */
+function struckRead(){
+  var L=[], out=[]; document.querySelectorAll("#maplayer .ml-lines path").forEach(function(p){ var m=/^M(\S+) (\S+)L(\S+) (\S+)$/.exec(p.getAttribute("d")); if(m) L.push(m.slice(1).map(Number)); });
+  document.querySelectorAll("#paperletters .pl-name").forEach(function(e){ var c=getComputedStyle(e), b=e.getBoundingClientRect(); if(e.hidden||c.display==="none"||c.visibility==="hidden") return;
+    if(L.some(function(q){ for(var i=0;i<=200;i++){ var x=q[0]+(q[2]-q[0])*i/200, y=q[1]+(q[3]-q[1])*i/200; if(x>b.left&&x<b.right&&y>b.top&&y<b.bottom) return true; } return false; })) out.push(e.textContent.trim()); });
+  return {lines:L.length, struck:out};
+}
 /* in the page. The map framed afresh at each hour (a new layout, nothing kept from the hour before), the names and the plate as drawn: src, the readers' own text */
 function hoursRead(src){
   var plateRead=eval("("+src.plate+")"), namesRead=eval("("+src.names+")"), keep=clock, out=[];
@@ -138,8 +145,8 @@ async function runBlock(open,o){
         "; of the twelve "+m(x=>x.twelve)+" over "+H.length+" hours; the whole sheet in reach "+R.sheet.whole+", back "+R.back.same);
     } finally { const cx=p.context(); await p.close(); await cx.close().catch(()=>{}); } }
   const q=await open([390,844],"ios");
-  try{ await draws(q,false); await stale(q,6); await X.closeCard(q,true); await X.enterPaper(q,true); await X.toClock(q,570); out.phone=await q.evaluate(frameRead); out.phone.clock=await q.evaluate(()=>clock);
-    log("  paperframe phone 390x844: "+out.phone.tested+" places, "+out.phone.out.length+" beyond the free rectangle, "+out.phone.times+" times the whole sheet's fit");
+  try{ await draws(q,false); await stale(q,6); await X.closeCard(q,true); await X.enterPaper(q,true); await X.toClock(q,570); out.phone=await q.evaluate(frameRead); out.phone.clock=await q.evaluate(()=>clock); out.phone.names=await q.evaluate(struckRead);
+    log("  paperframe phone 390x844: "+out.phone.tested+" places, "+out.phone.out.length+" beyond the free rectangle, "+out.phone.times+" times the whole sheet's fit; names a leader runs through: "+(out.phone.names.struck.join(", ")||"none"));
   } finally { const cx=q.context(); await q.close(); await cx.close().catch(()=>{}); }
   return out;
 }
@@ -171,8 +178,9 @@ function judge(R,so){
   });
   const P=R&&R.phone; if(!P||!P.paper||P.clock!==570) f.push(w0+"on a phone: the paper map not entered by its taps");
   else { if(!(P.tested>1500)||P.out.length||P.covered.length) f.push(w0+"on a phone: beyond the free rectangle or under a panel: "+P.out.concat(P.covered).slice(0,6).join("; "));
+    if(!P.names||!(P.names.lines>0)||P.names.struck.length) f.push(w0+"on a phone: a name a leader line runs through: "+JSON.stringify(P.names));
     if(!(P.times>=1.15)) f.push(w0+"on a phone: drawn "+P.times+" times the whole sheet's fit, under 1.15");
   }
   return f;
 }
-module.exports={frameRead, namesRead, hoursRead, railTo, leavePaper, outsidePicture, runBlock, judge, TOL, SCALE};
+module.exports={frameRead, namesRead, struckRead, hoursRead, railTo, leavePaper, outsidePicture, runBlock, judge, TOL, SCALE};

@@ -28,6 +28,7 @@ const CASES={ live:[
   ["the stream not lettered",[",{id:\"goldbach\",line:true}];","];"],/the Goldbach not lettered at/],
   ["the names after the layer",["NAMES:\"counters\"","NAMES:\"layer\""],/not lettered at|fewer of the twelve villages|of the twelve named, under/],
   ["an objective's name beside its village's",TWICE,/named twice: /],
+  ["a phone's name under a leader line",["||lines&&plateStruck(lines,[x0,y0,x1,y1])",""],/a name a leader line runs through/],
   ["the phone's old frame",["PHONE:true","PHONE:false"],/on a phone: drawn 1 times/]
  ], self:[
   ["the build as it is",null,null],
