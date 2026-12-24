@@ -210,7 +210,7 @@ vandamme:{ ech:"div", nation:"fr", arm:"inf", desig:"2e Div., IV Corps",
   strength:6700, strengthNote:"about 6,700, this map's working figure, not from a source read; Sokolov counts 7,913 present on 22 November (its lines add to 7,895), without Varé's brigade, which this map lists here as attached from Saint-Hilaire",
   role:"Left-hand assault division against Stare Vinohrady; receives the Russian Guard counterattack.",
   track:{
-    0:{p:[217,171],st:"concealed",cf:"C",obj:"Await the signal",act:"Concealed by the fog in the valley behind Girzikowitz"},
+    0:{p:[216,194],st:"concealed",cf:"C",obj:"Await the signal",act:"In the Goldbach valley between Puntowitz and Girzikowitz, on Saint-Hilaire's left, hidden by the fog. Where it stood is disputed: Stutterheim has Soult's two divisions in the valley by Kobelnitz, Mikhailovsky-Danilevsky already across the brook. The ground behind Girzikowitz was Bernadotte's (Stutterheim; Schönhals). The place drawn is this map's"},   /* the data task on the A grades' second part (24 December 2026, the owner's word): [217,171], "behind Girzikowitz", until then: on Bernadotte's ground */
     2:{p:[221,182],cf:"C",st:"forming",act:"Forms in the Goldbach valley"},
     3:{tm:{dep:525,gr:"C",basis:"app narrative, unsourced",ev:["Soult's divisions advance. The mist lifts off the heights.","At about 08:45 they climbed the western slope"],note:"the climb begins c. 08:45 on this map, inside the sources' range (about eight in Ségur, the aide's report at half past eight in Thiébault, about nine in Stutterheim and Schönhals); no source read dates its end, so the arrival is derived"},
        p:[282,209],st:"attacking",cf:"B",via:[[232,173]],obj:"Seize Stare Vinohrady",act:"Climbs toward Stare Vinohrady, the 'old vineyards' (whether vines stood there in 1805 is not established)"},
@@ -492,11 +492,13 @@ kienmayer:{ ech:"div", nation:"at", arm:"mixed", desig:"Advance Guard, I Column"
     7:{p:[242,400],cf:"C",st:"holding",act:"Its cavalry formed beyond the Telnitz defile, west of the Goldbach, its battalions and guns in Telnitz (Stutterheim; Schönhals), until the French came down behind the column. The point drawn, between Telnitz and the Satschan mere, is where Schönhals has Carneville's brigade face Vandamme's descent: this map's"},   /* the final audits' Stage 4 (CL-HIS-08): until then "Holding west of the Goldbach as the trap closes
        behind it" (B, since Stage 0), the act right by the readings and the point 0.9 km east of the drawn brook; the point kept (moving it west would need
        a hold, which decision 285 (a) does not cover), the act saying both, graded C */
-    8:{tm:{dep:870,at:900,gr:"C",basis:"app narrative, unsourced",ev:["Vandamme takes the height above Augezd; the causeway comes under fire.","French artillery fires on the ice of the Satschan mere."],note:"falls back under fire: not before the causeway is under fire, c. 14:30, and over the neck before the ice is fired on, c. 15:00; shown across that range"},
-       p:[296,377],st:"retreating",cf:"C",via:[[247,397],[272,378]],obj:"Escape by the Augezd defile",
-       act:"Falls back over the neck of land between the meres under artillery fire"},
-    9:{p:[269,436],cf:"C",st:"retreating",via:[[298,387]],ice:true,
-       act:"Falls back across the frozen Satschan mere under artillery fire"}}},
+    8:{tm:{dep:870,gr:"C",basis:"app narrative, unsourced",ev:["Vandamme takes the height above Augezd; the causeway comes under fire."],note:"goes ahead once the French hold Augezd (Stutterheim; Schönhals), c. 14:30 on this map; the arrival is derived"},
+       p:[300,445],st:"withdrawing",cf:"B",via:[[225,413],[212,431],[211,437],[222,441],[262,446]],ice:true,obj:"Keep the dam between the meres open",
+       act:"Kienmayer goes ahead with the Hessen-Homburg hussars to the heights between Satschan and Ottnitz, to keep open the one way of retreat left, the narrow dam between the two meres (Stutterheim; Schönhals). Carneville's brigade comes back over the dam; his other cavalry stays to cover Dokhturov (Schönhals). The dam is not drawn: the march is shown over the meres' frozen edge. The place on the heights is this map's"},
+    9:{st:"withdrawing",
+       act:"The Austrian cavalry is the rearguard of the retreat, which goes on through the night over Boschowitz; the French stay on the dam (Stutterheim). No place is plotted for it after dark: it stays drawn where it last stood"}}},
+    /* the data task on the A grades' second part (24 December 2026, the owner's word): until then @8 at Augezd, [296,377] (C), "Escape by the Augezd
+       defile", which every reading has in French hands by then, and @9 on the ice of the Satschan mere, [269,436] (C), which no reading has at nightfall */
 
 dok:{ ech:"div", nation:"ru", arm:"inf", desig:"I Column",
   name:"First Column", commander:"Lt.-Gen. Dmitry Dokhturov", parent:"buxhowden",
@@ -508,10 +510,12 @@ dok:{ ech:"div", nation:"ru", arm:"inf", desig:"I Column",
        p:[258,371],st:"advancing",cf:"C",act:"Leaves its camp at seven, as the disposition ordered, and descends toward the Goldbach (Buxhowden's and Kutuzov's reports)"},
     2:{p:[232,397],st:"attacking",cf:"B",obj:"Force the crossing at Telnitz",act:"Pushes into Telnitz behind Kienmayer"},
     7:{p:[226,404],cf:"B",st:"engaged",act:"Attacked from the west by Friant and from the rear off the heights"},
-    8:{tm:{dep:870,at:900,gr:"C",basis:"app narrative, unsourced",ev:["Vandamme takes the height above Augezd; the causeway comes under fire.","French artillery fires on the ice of the Satschan mere."],note:"as Kienmayer: the retreat under fire runs from c. 14:30 to c. 15:00"},
-       p:[268,384],st:"retreating",cf:"C",act:"Retreats south-east; part of the column crosses the frozen meres"},
-    9:{p:[265,429],cf:"C",st:"retreating",via:[[292,377]],ice:true,
-       act:"Part of the column breaks south over the ice rather than queue for the defile"}}},
+    8:{tm:{dep:870,at:900,gr:"C",basis:"app narrative, unsourced",ev:["Vandamme takes the height above Augezd; the causeway comes under fire.","French artillery fires on the ice of the Satschan mere."],note:"turned back once the French hold Augezd, c. 14:30, and on the plain when the ice is fired on, c. 15:00; shown across that range"},
+       p:[236,395],st:"retreating",cf:"B",act:"Turned back from Augezd, which the French hold, it gathers on the plain between Telnitz and the Satschan mere, covered by the Austrian cavalry (Stutterheim; Schönhals)"},
+    9:{p:[276,458],cf:"C",st:"retreating",via:[[225,413],[212,431],[211,437],[222,441],[262,446]],ice:true,
+       act:"Falls back over the height between Telnitz and Menitz and by the narrow dam between the two meres to Satschan, part of it over the ice, which gives way in places (Stutterheim; Mikhailovsky-Danilevsky). By nightfall it re-forms beyond the dam, before Neuhof, a place this map has not identified. The place drawn, by Satschan, is this map's, and the dam is not drawn"}}},
+    /* the data task on the A grades' second part (24 December 2026, the owner's word): until then @8 1.0 km west of Augezd, [268,384] (C), and @9 on the
+       ice at nightfall, [265,429] (C), by way of Augezd, [292,377]: against every reading */
 
 lang:{ ech:"div", nation:"ru", arm:"inf", desig:"II Column",
   name:"Second Column", commander:"Lt.-Gen. Louis de Langeron",
@@ -554,9 +558,11 @@ prz:{ ech:"div", nation:"ru", arm:"inf", desig:"III Column",
   strength:7700, strengthNote:"7,700, this map's working figure, with 30 guns: Schönhals's table gives 8,570 with 500 horse, Sokolov 8,000 infantry with 30 guns, and Duffy's order of battle 7,770 (1977, p. 183)",
   role:"Attacks the Sokolnitz castle and pheasantry; surrounded and destroyed as a formation.",
   track:{
-    0:{p:[290,282],st:"forming",cf:"C",obj:"Take the Sokolnitz castle and pheasantry"},
+    0:{p:[284,228],st:"forming",cf:"B",obj:"Take the Sokolnitz castle and pheasantry",act:"Camped by Pratzen, on the heights to the right of the village (Stutterheim; its commander's report has the camp by the village). How far from it no account says: the place drawn, to the north-east, is this map's"},   /* the data task on the A
+       grades' second part (24 December 2026, the owner's word): until then on the Pratzeberg, [290,282] (C), 1.3 km south of the village */
     1:{tm:{dep:420,gr:"B",basis:"source",ev:["the disposition ordered all the columns to march at 07:00","as did the III Column in Przybyszewski's report","the II and III Columns at 07:30"],note:"the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Przybyszewski's report gives it (Kutuzov, documents, 1951, pp. 269-270); Schönhals has the II and III Columns leave at half past seven (1873, p. 160), and Stutterheim has the III Column only just off the height by Pratzen at about nine (1806, p. 60): grade B; the arrival is derived."},
-       p:[266,296],cf:"C",st:"advancing"},
+       p:[276,243],cf:"B",st:"advancing",act:"Leaves its camp at seven and passes through Pratzen, then goes over ploughland cut by ditches, not by the road (its commander's report)"},   /* the village it passes through; until 24 December 2026 a waypoint
+       of this map's off that route, [266,296] (C) */
     2:{p:[215,341],st:"attacking",cf:"B",obj:"Take the castle and pheasantry",act:"Storms the castle grounds and the pheasantry"},
     4:{p:[215,341],st:"engaged"},
     7:{p:[215,341],st:"encircled",cf:"B",obj:"Break out toward Kobelnitz",act:"Cut off by Soult from the east and Davout from the west"},
@@ -758,8 +764,8 @@ var FEATURES = [
  why:["One of the two crossing points from which the assault on the plateau was launched"], story:""},
 
 {id:"girzikowitz", p:[233,162], kind:"village", name:"Girzikowitz",
- sub:"Goldbach village behind which Vandamme formed",
- facts:[["Occupied by","Vandamme's division; Bernadotte's corps closing up behind"]],
+ sub:"Goldbach village behind which Bernadotte's corps stood",
+ facts:[["Occupied by","Strongly held at dawn, Bernadotte's I Corps behind it (Stutterheim; Schönhals)"]],   /* since 24 December 2026; until then "behind which Vandamme formed" and "Vandamme's division; Bernadotte's corps closing up behind" */
  why:["The northern launch point for the assault on Stare Vinohrady"], story:""},
 
 {id:"blasowitz", p:[296,147], kind:"village", name:"Blasowitz",

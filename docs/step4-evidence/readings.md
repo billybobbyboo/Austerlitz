@@ -4350,7 +4350,7 @@ Readings registered by the final audits' Stage 4 (6 November 2026), for owner de
 ## S9: the A grades with no reading named (23 December 2026)
 
 Read for the data task that took the 36 positions graded A with no reading named one by one (`docs/a-grades-evidence/README.md`; owner decision 272 (a): an A only where a
-reading of its own documents the position then). Three pages settle a place by name. The images are kept in `docs/a-grades-evidence/pages/`, unless an earlier stage kept them.
+reading of its own documents the position then). Three pages settle a place by name; a fourth (S9.4, 24 December) gives an area for the French cavalry at dawn. The images are kept in `docs/a-grades-evidence/pages/`, unless an earlier stage kept them.
 The reader is a machine reader; a second machine reader read the pages of S9.1 and S9.2. Nothing here was read by a person.
 
 ### S9.1 `stutterheim1806de.p37-38.first-column-1dec`
@@ -4386,3 +4386,14 @@ The reader is a machine reader; a second machine reader read the pages of S9.1 a
 - **does not settle**: Where on the hill the regiment and the guns stood; the regiment's number against Stutterheim, who has the 27th there (step-2 register §2.5: the 17e by the order, the Bulletin and Sokolov, S8.5).
 - **bears on**: FORMATIONS.santon.track[0].
 - **status**: read on the page images by a machine reader, 23 December 2026; both passages agree with the step-2 register's, read and second-read there. Not read by a person.
+
+### S9.4 `schoenhals1873.p158.lannes-murat-line`
+
+- **source**: `schoenhals1873`, p. 158 (leaf n162), the French line before the battle, the sentences just before those of C3.34; image: https://archive.org/download/derkriegindeuts00schgoog/page/n162_w1200.jpg (kept as `docs/final-stage4-evidence/pages/schoenhals1873-p158-n162.jpg`).
+- **quote** (read on: page image): „Der linke Flügel unter Marschall Lannes, gebildet durch die Division Suchet und Caffarelli, lehnte sich links an das Dorf Bellowitz, rechts an die grosse Strasse; vor seiner Front hatte er das Dorf Twarožna, das mit 18 Kanonen und dem 17. leichten Infanterie-Regiment unter dem Befehle des Generals Claparède besetzt war. An diesen Hügel sich lehnend, zu beiden Seiten der Strasse, in der Richtung von Girzikowitz, standen die Huszaren-, Jäger- und Dragoner-Abtheilungen, unter den Generälen Walther, Beaumont und Kellermann. Rechts rückwärts von Lannes, zu beiden Seiten der Strasse, standen unter Murats Befehl die Cürassier-Divisionen Nansouty und Hautpoult, das Defilé von Bellowitz im Rücken.“
+- **translation**: "The left wing under Marshal Lannes, formed of Suchet's and Caffarelli's divisions, rested its left on the village of Bellowitz and its right on the great road; before its front it had the village of Twarožna, which was held by 18 guns and the 17th light infantry regiment under General Claparède. Leaning on this hill, on both sides of the road, in the direction of Girzikowitz, stood the hussar, chasseur and dragoon detachments under Generals Walther, Beaumont and Kellermann. To the right rear of Lannes, on both sides of the road, stood under Murat's command the cuirassier divisions Nansouty and Hautpoult, the defile of Bellowitz behind them."
+- **grade**: B (official Austrian history from the archives). **label**: fact (what Schönhals says).
+- **settles**: Schönhals's areas for Murat's cavalry before the battle: Kellermann, Walther and Beaumont by "this hill" and the road toward Girzikowitz; Nansouty and d'Hautpoul behind Lannes's right, on both sides of the road.
+- **does not settle**: Which hill: he names none, only the village of Twarožna, and has the 17th and the guns there; that it is the Santon is an inference from S9.3, which has both on the Santon. Any distance; an hour. His Lannes, between Bellowitz and the road, is north of it, against the order of 1 December (A), which puts both divisions "en avant à droite de la route, à la hauteur du Santon" (C4.5).
+- **bears on**: FORMATIONS.kellermann.track[0]; FORMATIONS.nansouty.track[0]; FORMATIONS.dhautpoul.track[0]; FORMATIONS.walther.track[0].
+- **status**: read on the page image by a machine reader, 24 December 2026; the scan's own text layer has the same words, but for its faults of recognition. Not read by a person.

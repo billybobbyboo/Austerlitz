@@ -4,10 +4,11 @@ A data task after the December 2026 roadmap's PR 3. A position graded A says "Po
 ([`positions.md`](../pr3-source-trail/positions.md)). Each was taken on its own under owner decision 272 (a): **an A only where a reading of its own documents the position then**.
 
 - [`grades.md`](grades.md): the 36 and `lang@0`, one by one: grade before and after, both readers' verdicts, the reason, the readings.
+- [`areas.md`](areas.md): since 24 December 2026, the reading that gives each B position's area.
 - [`pages/`](pages): three page images read for it. The other two are in `docs/final-stage4-evidence/pages/`.
 - The new readings are section S9 of [`readings.md`](../step4-evidence/readings.md).
 
-## What changed
+## What changed (23 December 2026)
 
 | | A | B | C |
 |---|---:|---:|---:|
@@ -22,7 +23,7 @@ A data task after the December 2026 roadmap's PR 3. A position graded A says "Po
 - **`lang@0`, Langeron's camp, is B on the owner's word of 23 December 2026** ("a go with your recommendation or ideal choice for Langeron's camp"). It named its reading, so it was not one of the 36, but it is the next
   sentence of the page that puts `dok@0` at B: "on the heights of Pratzen, to the right of the first column". Its reading stays named beside it.
 - **A standing rule:** `test.js` fails on any position graded A, declared or carried forward, that names no reading. The dossier's line "still to be checked" is gone, because nothing is.
-- Of the nine C, four are plotted where the readings speak against it: `vandamme@0`, `kienmayer@8`, `dok@8`, `prz@0`.
+- Of the nine C, four were plotted where the readings speak against it: `vandamme@0`, `kienmayer@8`, `dok@8`, `prz@0`. They have been corrected since (below).
 
 ## How it was judged
 
@@ -43,14 +44,38 @@ without my verdicts. **They agreed on 30 of 36.** The other six:
 
 Nothing here was read by a person.
 
+## Both questions, answered
+
+I had put two questions here: four positions plotted against the readings, and the B positions whose dossiers named no source though the reviews knew readings for their sector. The owner answered on
+24 December 2026: "Let's go with your recommendations for both questions." Both are done, in the same pull request.
+
+### 1. The four positions, corrected (24 December 2026)
+
+| Position | Was | Is | Readings |
+|---|---|---|---|
+| `kienmayer@8`, from 14:30 | [296,377], C: by Augezd, French by then | [300,445], B: on the heights 1.2 km east of Satschan, gone ahead to keep the dam open | Stutterheim pp. 75-77 (S7.34); Schönhals p. 168 (S7.33) |
+| `kienmayer@9`, 17:00 | [269,436], C: on the ice | none: drawn where it last stood | Stutterheim p. 79: the rearguard all night, no place named |
+| `dok@8`, from 14:30 | [268,384], C: 1 km west of Augezd | [236,395], B: the plain between Telnitz and the mere | the same two |
+| `dok@9`, 17:00 | [265,429], C: on the ice | [276,458], C: by Satschan, over the dam between the meres | Stutterheim pp. 75-77, 79; Mikhailovsky-Danilevsky pp. 203-205 |
+| `vandamme@0`, 04:00 | [217,171], C: behind Girzikowitz | [216,194], C: in the valley between Puntowitz and Girzikowitz | Bernadotte behind Girzikowitz: Stutterheim p. 41, Schönhals p. 158 (C3.34). Vandamme on Saint-Hilaire's left: the 30th Bulletin |
+| `prz@0`, 04:00 | [290,282], C: on the Pratzeberg | [284,228], B: 0.5 km from Pratzen | Stutterheim p. 38 (S7.20); its commander's report (Kutuzov, documents, 1951, pp. 269-270) |
+| `prz@1`, 07:00 | [266,296], C: a waypoint | [276,243], B: Pratzen, which it passes through | the same report |
+
+With them went what told the same story elsewhere: Girzikowitz's note, the III Column's ordered route and staging area, Soult's order in the plan, and three arrows. All 180 positions are now 179: **A 1, B 128, C 50**.
+
+### 2. A reading for the area
+
+[`areas.md`](areas.md): the rule, and each B position with its reading, the words relied on and how the point fits. Of 128, 16 name a reading for the place, 98 for the area, 14 none.
+
 ## For the owner
 
-1. **Four positions are plotted against the readings.** Their grade is now honest; their place is not corrected. `kienmayer@8` stands at Augezd, French by then; the readings have it beyond Satschan. `dok@8`: by
-   Telnitz or past the dam. `vandamme@0`: that ground was Bernadotte's. `prz@0`: by Pratzen village. Moving them changes marches, arrows and label baselines. *Recommended: a data task of its own.*
-2. **The 109 B positions with no reading named.** The two reviews now name readings for the sector of many of them, and their dossiers still say "No source is named for this position". *Recommended: name the sector's
-   readings there, in different words from a settled place, after 1.*
+1. **The dam between the meres.** Three accounts name it and the I Column's retreat now goes by it, but it is not drawn. *Recommended: a small data task, with the maps of 1825-52, if you want it on the map.*
+2. **The 14 B positions without a reading**, at the end of `areas.md`. Under decision 272 (a) a position no reading places is C. Six of them stand where the readings speak against it (`c_gren@6`, `guard_inf@9`, `ahq@6`, `ahq@8`,
+   `ahq@9`, `buxhowden@9`). *Recommended: lower the 14 to C, and correct the six in a later data task.*
 
 ## Noticed on the way, nothing changed
+
+(Two of the notes first written here, on `kienmayer@8` and on `prz@0`'s camp, were settled by the correction above.)
 
 In the texts of these positions:
 
@@ -62,17 +87,16 @@ In the texts of these positions:
 - `caffarelli@5`: "against Bagration's left" is the later fight.
 - `nansouty@5`: "Uvarov" rests on Sokolov alone, and "audible across the field" on nothing found.
 - `kienmayer@1`: "the village changes hands several times" at 07:00 is earlier than Stutterheim allows.
-- `kienmayer@8`: "Escape by the Augezd defile". The readings have the dam by Satschan.
 - `kamensky@4`: "pushes the 10e légère back off the summit" has no reading in the register.
 - `lich@5`: who charges whom differs from Stutterheim and Schönhals.
 - `ahq@3`: cites the Russian Biographical Dictionary, which the roadmap lists as not read, and has the II Column recalled at 08:45; Kutuzov's order follows the break of the IV Column.
 - `milo@3`: "caught filing off the plateau". Stutterheim has the column arriving there.
+- `walther@0` (C) has a reading for its area at dawn, Schönhals p. 158 (S9.4), found while judging its neighbours.
 
 In the plot:
 
 - `milo@2` and `kollo@2` stand 0.9 km ahead of their camp at the hour they were ordered to leave it.
 - `dok@0` to `dok@1` passes 1 km from Augezd. Every account sends the column through or by it.
-- The camp of the III Column (`prz@0`) and the head of the IV, which the accounts bring to that camp at nine (`milo@3`), are 1.4 km apart.
 - No reading names Stare Vinohrady. `gqg@6`, `guard_cav@6`, `vandamme@3` and `@6` rest on the map's identification.
 
 These come from the second readers' reports. I have not checked each against its page.

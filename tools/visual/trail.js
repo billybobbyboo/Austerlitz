@@ -30,8 +30,9 @@ function sheetMeasure(){
    On a page of its own at 1280 x 720, the size the audit walked: every formation's full dossier measured; the way back by real clicks and keys, with the
    camera moved off the phase's view first; the sources sheet and a link pressed with its site out of reach; every plotted position's basis counted, and
    under each headquarters' reading none of a formation it does not know. Each number below is the brief's (docs/audit-2026-12/ROADMAP.md PR 3) */
-const SIZE=[1280,720], MIN_COL=200, MIN_HIT=24, PLOTTED=180, LEAVES=32,
-  NONE="No source is named for this position; it is this map's plot.", READ=/^The reading for this place: \S.*\S\.$/;
+const SIZE=[1280,720], MIN_COL=200, MIN_HIT=24, PLOTTED=179, LEAVES=32,   /* 179 since 24 December 2026: no place is plotted for Kienmayer after dark (180 until then) */
+  NONE="No source is named for this position; it is this map's plot.", READ=/^The reading for this place: \S.*\S\.$/,
+  AREA=/^A reading gives this area, not the exact place: \S.*?\S\.( Another puts it elsewhere: \S.*\S\.)?$/;   /* since 24 December 2026 (the owner's word): one link for the area's reading, one more for the reading elsewhere */
 function readAll(src){                                                                     /* in the page */
   const [dm,am]=src.map(s=>(0,eval)("("+s+")")), out=[];
   Object.keys(FORMATIONS).forEach(k=>{ select("f",k); dossierExpanded=true; paintDrawer(); const D=dm(), A=am(), body=document.getElementById("drawer-body"), h=body.querySelector(".src-head button"), b=body.getBoundingClientRect(), r=h?h.getBoundingClientRect():null;
@@ -85,7 +86,8 @@ function judge(R){
     if(!x.leaf) return;
     if(!(x.anchors>0&&x.smallest>=MIN_HIT)) f.push(q+"an anchor "+x.smallest+" px to press, under "+MIN_HIT); if(x.crossing) f.push(q+x.crossing+" pairs of anchors cross");
     if(JSON.stringify(x.pos.map(y=>y.k))!==JSON.stringify(x.plotted)) f.push(q+"the positions listed are not its plotted ones: "+x.pos.map(y=>y.k).join(" "));
-    x.pos.forEach(y=>{ if(!y.shown||!(y.t===NONE&&!y.links||READ.test(y.t||"")&&y.links)) f.push(q+y.k+" shows neither basis sentence: "+JSON.stringify(y.t)); }); });
+    x.pos.forEach(y=>{ const m=AREA.exec(y.t||""); if(!y.shown||!(y.t===NONE&&!y.links||READ.test(y.t||"")&&y.links||m&&y.links>=(m[1]?2:1))) f.push(q+y.k+" shows none of the three basis sentences: "+JSON.stringify(y.t)); }); });
+  const S3=[y=>y.t===NONE,y=>READ.test(y.t||""),y=>AREA.test(y.t||"")].map(t=>N.reduce((a,x)=>a+(x.leaf?x.pos.filter(t).length:0),0)); if(S3.some(c=>!c)) f.push(w+"a basis sentence never met: "+S3.join(", ")+" (none, a place, an area)");
   const L=N.filter(x=>x.leaf), n=L.reduce((a,x)=>a+x.pos.length,0); if(L.length!==LEAVES||n!==PLOTTED) f.push(w+n+" plotted positions over "+L.length+" formations with their basis, not "+PLOTTED+" over "+LEAVES);
   const E=R.eyes||{}; if(!(E.hidden>0&&E.known>0)) f.push(w+"no formation withheld or none known under a reading: "+E.hidden+", "+E.known); (E.bad||[]).slice(0,12).forEach(x=>f.push(w+x));
   const H=R.home, at="Back to 09:30";
@@ -97,4 +99,4 @@ function judge(R){
   if(!R.link||!R.link.opened||R.link.opener!==false||!R.link.sheet) f.push(w+"a link pressed with its site out of reach: "+JSON.stringify(R.link||null));
   const A=R.after; if(!A||A.clock!==H.clock||!same(A,H)||!R.focusBack) f.push(w+"closing the sources did not return to the same clock, camera, selection and button: "+JSON.stringify([A,R.focusBack]));
   return f; }
-module.exports={dossierMeasure,anchorMeasure,sheetMeasure,runBlock,judge,NONE,READ,PLOTTED};
+module.exports={dossierMeasure,anchorMeasure,sheetMeasure,runBlock,judge,NONE,READ,AREA,PLOTTED};

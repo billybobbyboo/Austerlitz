@@ -5,6 +5,8 @@ named place (a sector); **C** where none does and the point is this map's sequen
 ([`grades-review.md`](../final-stage4-evidence/grades-review.md)) judged on the same ground. Every anchor below was A. Both readers were machine readers; the second saw the rule, the positions
 and the registers, not the first's verdicts. `lang@0` was not put to them.
 
+The table is of 23 December 2026. Four of its C positions (`kienmayer@8`, `dok@8`, `vandamme@0`, `prz@0`) were plotted elsewhere on 24 December, all but `vandamme@0` now B: [`README.md`](README.md).
+
 | anchor | clock | plotted | is | first reader | second reader | why | readings |
 |---|---|---|---|---|---|---|---|
 | santon@0 | 04:00 | The Santon | **A** | A | A | The order of 1 December sends the 17e légère "au Santon", and the 30th Bulletin has the regiment guard that position with eighteen guns "dès la veille". The unit, the named place and the night are documented, and the point is the hill. Stutterheim's "27th" disputes the regiment's number, not the place. | S9.3 `corr11.p441-449.santon-17e`; S8.5 `sokolov2006.p183-184.v-corps-17e`; step 2 §2.5 `stut.p68-70.blasowitz` |

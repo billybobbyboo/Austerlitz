@@ -1,5 +1,43 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · Four positions corrected, and the readings for the areas (a data task)
+
+**Status: on `claude/gallant-cori-z81adr` with the A grades below, one draft PR into `main` (#121), for review, not merged.** The two questions the A grades left, decided by the owner on 24 December 2026
+("Let's go with your recommendations for both questions"). The evidence is in `docs/a-grades-evidence/` (`README.md`, `areas.md`).
+
+- **1. Four positions plotted against the readings, and what follows from them.**
+
+  | Position | Was | Is | Why |
+  |---|---|---|---|
+  | `kienmayer@8`, 14:30 on | [296,377] by Augezd, C, "retreating", "Escape by the Augezd defile" | [300,445] on the heights 1.2 km east of Satschan, B, "withdrawing", "Keep the dam between the meres open" | Augezd was in French hands. He goes ahead to the heights between Satschan and Ottnitz to keep the dam open (Stutterheim; Schönhals) |
+  | `kienmayer@9`, 17:00 | [269,436], C, on the ice of the Satschan mere | no position of its own: it stays where it last stood | No reading has it on the ice at nightfall, and none names a place after dark |
+  | `dok@8`, 14:30 on | [268,384], C, 1 km west of Augezd, "Retreats south-east" | [236,395], B, on the plain between Telnitz and the mere | Turned back from Augezd, it gathers there, covered by the Austrian cavalry (Stutterheim; Schönhals) |
+  | `dok@9`, 17:00 | [265,429], C, on the ice | [276,458], C, by Satschan | By the dam between the meres, part of it over the ice, to re-form beyond it (Stutterheim; Mikhailovsky-Danilevsky) |
+  | `vandamme@0`, 04:00 | [217,171], C, "behind Girzikowitz" | [216,194], C, in the valley between Puntowitz and Girzikowitz | The ground behind Girzikowitz was Bernadotte's (Stutterheim; Schönhals). Where Vandamme stood stays disputed, and the text says so |
+  | `prz@0`, 04:00 | [290,282], C, on the Pratzeberg, 1.3 km south of Pratzen | [284,228], B, 0.5 km north-east of Pratzen | The camp was by the village, to its right (Stutterheim; the column commander's report) |
+  | `prz@1`, 07:00 | [266,296], C, a waypoint of this map's | [276,243], B, Pratzen itself | The column passes through its village (the same report) |
+
+  On the whole map: 180 plotted positions to 179; A 1, B 124 to 128, C 55 to 50.
+- **Declarations changed: five, 138 identical.** `FORMATIONS` (the rows above, with their texts, routes and, for Kienmayer, the hour's note), `FEATURES` (Girzikowitz: Bernadotte's corps behind it, not Vandamme),
+  `PLANS` (the III Column's ordered route from its camp; the staging area's name and outline; "Vandamme on his left toward Girzikowitz"), `OVERLAYS` (three arrows: the III Column's two start by Pratzen; the I Column's
+  retreat follows its own march, where it pointed at the Augezd defile) and `STATEMENT_CLAIMS` (nine claims for the new texts, each with its readings).
+- **2. A third sentence for the B positions.** A position graded B lies in an area a source gives, and its dossier said "No source is named for this position". Where a reading gives the area it now says "A reading gives this
+  area, not the exact place: ...", linked to the page, and where another account of the same standing has the formation elsewhere, "Another puts it elsewhere: ...". Of the 128: **16** name a reading for the place,
+  **98** for the area (25 of them with one that disagrees), **14** none. No grade or position changed for this (`POS_AREA` in `app.js`; `docs/a-grades-evidence/areas.md`, with the words relied on).
+- **One reading added** (S9.4): Schönhals p. 158 places Kellermann, Nansouty and d'Hautpoul before the battle. The page had been read for the sentence after it.
+- **The rule is held**: `test.js` fails when a B position is not judged, is judged twice, names a page or a work its reading does not have, or rests on words that are not in the reading's quotation.
+- **`check:data`'s reference** moved: was `archive/agrades-d94d273c.html`; is `archive/positions-eb5a77ad.html`.
+- **Build**: `austerlitz-command-map.html` 3,253,160 bytes, md5 `eb5a77add33e1c5004e00a1fbf7b8eb3` (was 3,230,677, `d94d273c...`); `check:baseline`'s recorded hash moved to it.
+- **What stays uncertain**: the dam between the meres, which three accounts name, is not drawn; its place would be a data task of its own. "Neuhof", where the I Column re-formed, is not identified. The spots inside each area are this
+  map's. The 14 B positions without a reading are listed in `areas.md`, six of them marked as plotted against the readings; under decision 272 (a) they would be C, which is the owner's to decide.
+- **What moves on screen**: 20 views compared label by label with the last build: 13 identical; in the others names move, and two drop another number of
+  them: the Overview in Study at phase 8 drops 6 (4 before; its limit is 7), the Plans view 12 (13 before; its limit is 13).
+  No limit, ceiling or baseline moved.
+- **One march now near its ceiling, named**: the III Column passes Pratzen at 07:11 and is at the castle by 08:00 as before, 3.6 km at 4.5 km/h (`NEAR_CEILING` in `check:chronology`). Its commander's report has both hours.
+- **Verified here on this build** (Chromium 159, software drawing): `npm test` (nine suites and the height guard; 5 min), `check:data` against the new reference (143 of 143) and against the last one (the five above), `check:chronology` (0 errors, the 4 named conflicts), `check:baseline`;
+  the new rule's negative controls (`tools/post-audit/trail-mutate.js --set test`, 19 of 19). `check:contrast`, `check:selftest` and `check:visual` were left to GitHub's pinned Chromium 141, the official
+  run; their results are in the pull request (#121).
+
 ## 2026-12 · The A grades that named no reading (a data task)
 
 **Status: on `claude/gallant-cori-z81adr`, a draft PR into `main`, for review, not merged.** The task PR 3 handed on: 37 positions were graded A, "Position documented in the sources.", and 36 of them named no
@@ -14,7 +52,7 @@ does. The evidence, anchor by anchor, is in `docs/a-grades-evidence/`.
     camp (`dok@0`) at B in the same kind of words ("on the heights of" a named village). Its reading stays named.
   - On the whole map: A 37 to 1, B 97 to 124, C 46 to 55.
 - **Why.** For most, the readings give a sector (a village, a stretch of the stream, a height) and the point in it is this map's: B. Nine have no reading for that hour, or readings that put the
-  formation elsewhere: C. Four of the nine are plotted against the readings (`vandamme@0`, `kienmayer@8`, `dok@8`, `prz@0`); their places are not corrected here.
+  formation elsewhere: C. Four of the nine were plotted against the readings (`vandamme@0`, `kienmayer@8`, `dok@8`, `prz@0`); their places were corrected the next day (above).
 - **Three readings added** (`docs/step4-evidence/readings.md`, S9), read on the page images: Stutterheim pp. 37-38 (Dokhturov's camp) and p. 39 (Kienmayer's), and the order and the Bulletin for the Santon. Their
   positions name them in the dossier (`POS_BASIS`: 14 rows to 17).
 - **A standing rule**: `test.js` fails on a position graded A, declared or carried forward, that names no reading. The dossier's line that such a grade "is still to be checked" is removed, since none is.
@@ -24,8 +62,8 @@ does. The evidence, anchor by anchor, is in `docs/a-grades-evidence/`.
   now. Both still judge every formation on the data as they are, then meet that case on one formation whose grades are A for that look alone.
 - **`check:data`'s reference** moved: was `archive/evidence1-e527b29e.html`; is `archive/agrades-d94d273c.html`.
 - **Build**: `austerlitz-command-map.html` 3,230,677 bytes, md5 `d94d273c1bb1ed3b91a524eb37c3b680` (was 3,229,100, `268c5918...`); `check:baseline`'s recorded hash moved to it.
-- **What stays uncertain**: B against C, and "in front of" or "on the heights of" a village as A or B, are judgements on the rule's words. 109 positions graded B still say that no source is named, though the
-  reviews name readings for the sector of many. What the readers noticed in the texts and the plot is listed there and not changed.
+- **What stays uncertain**: B against C, and "in front of" or "on the heights of" a village as A or B, are judgements on the rule's words. 109 positions graded B then still said that no source is
+  named; the readings for their areas came the next day (above). What the readers noticed in the texts and the plot is listed there.
 - **What moves on screen**: a name whose grade falls takes its B or C badge and is up to 21 px wider. In the 17 views compared item by item with the last build (Chromium 159; before `lang@0`'s letter, which shows only at
   dawn), no view drops more labels; one drops one fewer (the Overview, where the Zuran's name now stands), three (that one among them) have names moved or wider, fourteen are identical. The motion block's 16 runs, old
   build and new in the same browser: 13 identical count for count, and in the other three (the Landscape's pan, zoom and rotation) 2 to 16 more formation-frames are drawn. No limit, ceiling or baseline moved.

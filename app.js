@@ -29,7 +29,7 @@ var OVERLAYS = {
     arrows:[
      {pts:[[291,332],[272,362],[234,395]],kind:"axis",side:"al",label:"I Column → Telnitz",interp:"route: an ordered route in the Allied disposition, not a movement made"},
      {pts:[[291,308],[268,328],[237,348]],kind:"axis",side:"al",label:"II Column → Sokolnitz",interp:"route: an ordered route in the Allied disposition, not a movement made"},
-     {pts:[[290,282],[264,303],[240,330]],kind:"axis",side:"al",label:"III Column → the castle",interp:"route: an ordered route in the Allied disposition, not a movement made"},
+     {pts:[[284,228],[276,243],[242,314]],kind:"axis",side:"al",label:"III Column → the castle",interp:"route: an ordered route in the Allied disposition, not a movement made"},
      {pts:[[331,230],[285,251],[217,277]],kind:"axis",side:"al",label:"IV Column → Kobelnitz",interp:"route: an ordered route in the Allied disposition, not a movement made"},
      {leg:["lich",0,2],kind:"move",side:"al",label:"V Column counter-marches north"}],
     obj:[[212,408,"Telnitz"],[208,365,"Sokolnitz"],[205,277,"Kobelnitz"]]},
@@ -45,7 +45,7 @@ var OVERLAYS = {
     arrows:[
      {pts:[[268,328],[249,338],[229,356]],kind:"attack",side:"al",label:"II Column → Sokolnitz",
       interp:"objective: the attack on Sokolnitz village; the model has the column at the village from 08:00"},
-     {pts:[[266,296],[243,320],[219,338]],kind:"attack",side:"al",label:"III Column → castle",   /* 8J: to the column's place at the castle and pheasantry as corrected ([254,316],[236,336] until 8J) */
+     {pts:[[250,285],[234,311],[219,334]],kind:"attack",side:"al",label:"III Column → castle",   /* from Pratzen (its commander's report) since 24 December 2026; [266,296],[243,320] until then */   /* 8J: to the column's place at the castle and pheasantry as corrected ([254,316],[236,336] until 8J) */
       interp:"objective: the attack on the castle and pheasantry; the model has the column there from 08:00"},
      {leg:["lich",2,3],kind:"move",side:"al",label:"Liechtenstein crosses the front"},
      {pts:[[325,230],[301,237]],kind:"halt",side:"al",label:"IV Column halted",of:"col4",
@@ -91,8 +91,7 @@ var OVERLAYS = {
     obj:[[208,365,"Sokolnitz"]]},
 
 8:{ arrows:[
-     {pts:[[226,404],[260,385],[295,375]],kind:"retreat",side:"al",label:"I Column to the defile",
-      interp:"objective: points at the Augezd defile, the way out; the model has the column's centre stop about 900 m short, part of it crossing the ice"},
+     {leg:["dok",8,9],kind:"retreat",side:"al",label:"I Column by the dam"},   /* its own march since 24 December 2026; until then an arrow to the Augezd defile, which the French held */
      {pts:[[297,374],[282,412],[261,436]],kind:"retreat",side:"al",label:"Over the Satschan mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
      {pts:[[243,396],[226,422],[203,444]],kind:"retreat",side:"al",label:"Across the Menitz mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
      {leg:["vandamme",8,9],kind:"attack",side:"fr",label:"Vandamme takes the height"},
@@ -7303,8 +7302,11 @@ var LABELS={
   event:{disputed:"the hour is disputed", interval:"an interval, not a timestamp", recon:"a reconstruction", tag:{disputed:"hour disputed", interval:"interval", recon:"reconstruction"},
     map:{disputed:"hour disputed", interval:"interval", recon:"reconstruction"},   /* roadmap step 3: the drawn map label's note (evMapText); "hour disputed", as the caption's tag: the disputed class disputes an hour, not the event (the ce64ed0 review) */
     sameStart:"Starting at the same minute"},   /* roadmap step 3 (A-3): the events sharing a marker's place on the timeline (dossierEvent) */
-  /* PR 3 (MA-05; the owner's decision D3): what each plotted position rests on, one of two sentences (posBasis); %w the work, linked to the page */
-  basis:{none:"No source is named for this position; it is this map's plot.", read:"The reading for this place: %w.", row:"On what", title:"Where it is plotted, and on what",
+  /* PR 3 (MA-05; the owner's decision D3): what each plotted position rests on (posBasis); %w the work, linked to the page. Three sentences since 24 December
+     2026 (the owner's word): a reading that settles the place (POS_BASIS), one that gives only the area it lies in (POS_AREA), none; and after the second, where
+     another reading puts the formation elsewhere, that one */
+  basis:{none:"No source is named for this position; it is this map's plot.", read:"The reading for this place: %w.",
+    area:"A reading gives this area, not the exact place: %w.", vs:"Another puts it elsewhere: %w.", row:"On what", title:"Where it is plotted, and on what",
     at:"%c, position %g", note:"Each plotted position of the day. A reading gives a place by its name; the exact spot is this map\u2019s own."},
   /* decision 203 (b), roadmap step 4b part C: the drawer dossier's button to the claims index, and the head of the sheet it opens: the
      statements that dossier tags; a terrain line's note (world.js TERRAIN_LINES) is not among the inventoried statements, so not yet checked */
@@ -8864,11 +8866,119 @@ var POS_BASIS={
   "lang@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
   "lang@2":{src:"stutterheim1806de", at:"p. 54", rd:"stutterheim1806de.p54.sokolnitz-two-battalions"},
   "lang@4":{src:"stutterheim1806de", at:"pp. 72-73", rd:"stutterheim1806de.p72-73.sokolnitz-franceschi"},
+  "prz@1":{src:"kutuzov1951", at:"pp. 269-270", rd:"kutuzov1951.p269-270.przybyszewski"},
   "prz@7":{src:"mikhailovsky1844", at:"pp. 198-199", rd:"mikhailovsky1844.p198-199.sokolnitz-both-banks"},
   "rg_cav@0":{src:"materialien1806", at:"p. 114", rd:"materialien1806.p114.guard-camp-into-line"}
 };
-function posBasis(id,ph){ var k=id+"@"+ph, B=LABELS.basis, r=POS_BASIS.hasOwnProperty(k)?POS_BASIS[k]:null;
-  return '<span class="pos-basis" data-anchor="'+esc(k)+'">'+(r?esc(B.read).split("%w").join(claimWorks({by:[r]}).map(function(x){ return x.urls?workHtml(x):esc(x.w); }).join("")):esc(B.none))+'</span>'; }
+/* The areas (24 December 2026, the owner's word). Most readings give the ground a body stood on ("the heights right of Pratzen", "behind Puntowitz"), not a
+   spot: POS_AREA names, for a position graded B that POS_BASIS does not hold, the reading that puts the formation itself (its corps or column where the
+   source moves it as one) in the area the position is plotted in, at that moment or over a span that holds it; its sentence says so in other words. Where
+   another reading of the same standing puts the formation elsewhere at that moment, vs names it and the dossier says so. A B position no reading places
+   says that no source is named for it. The words relied on, how the point fits, and the positions left without: docs/a-grades-evidence/areas.md, held
+   to the registers and to this table by test.js. Nothing here changes a position, its grade or its claim */
+var POS_AREA={
+  "gqg@0":{src:"mikhailovsky1844", at:"p. 177", rd:"md1844.p177.kurgan-sun"},
+  "gqg@6":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte", vs:{src:"schoenhals1873", at:"p. 164", rd:"schoenhals1873.p164.guard-blasowitz"}},
+  "gqg@7":{src:"segur1877", at:"t. II, pp. 467-469", rd:"segur1873.p467-469.une-heure", vs:{src:"schoenhals1873", at:"p. 164", rd:"schoenhals1873.p164.guard-blasowitz"}},
+  "heightguns@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "sthilaire@0":{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.soult-puntowitz", vs:{src:"stutterheim1806de", at:"pp. 55-56", rd:"stut.p55-56.crossing"}},
+  "sthilaire@2":{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.soult-puntowitz", vs:{src:"stutterheim1806de", at:"pp. 55-56", rd:"stut.p55-56.crossing"}},
+  "sthilaire@3":{src:"stutterheim1806de", at:"pp. 60-61", rd:"stut.p60-61.nine-pratzen"},
+  "sthilaire@4":{src:"savary1828", at:"t. II, p. 205", rd:"savary1828.p205.two-hours"},
+  "sthilaire@5":{src:"thiebault3_1894", at:"t. III, pp. 462-463", rd:"thiebault3_1894.p462-463.augezd-sokolnitz"},
+  "sthilaire@6":{src:"thiebault3_1894", at:"t. III, pp. 462-463", rd:"thiebault3_1894.p462-463.augezd-sokolnitz"},
+  "sthilaire@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "vandamme@3":{src:"stutterheim1806de", at:"pp. 60-61", rd:"stut.p60-61.nine-pratzen"},
+  "vandamme@4":{src:"schoenhals1873", at:"pp. 161-162", rd:"schoenhals1873.p161-162.vandamme-miloradovich"},
+  "vandamme@6":{src:"schoenhals1873", at:"p. 162", rd:"schoenhals1873.p162.drouet-replaces-vandamme", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
+  "vandamme@7":{src:"schoenhals1873", at:"p. 162", rd:"schoenhals1873.p162.drouet-replaces-vandamme"},
+  "vandamme@8":{src:"stutterheim1806de", at:"pp. 74-75", rd:"stut.p74-75.kapelle-teich"},
+  "vandamme@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "legrand@0":{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.soult-puntowitz", vs:{src:"stutterheim1806de", at:"pp. 41-42", rd:"stutterheim1806de.p41-42.soult-line"}},
+  "legrand@1":{src:"stutterheim1806de", at:"pp. 41-42", rd:"stutterheim1806de.p41-42.soult-line"},
+  "legrand@2":{src:"stutterheim1806de", at:"pp. 41-42", rd:"stutterheim1806de.p41-42.soult-line"},
+  "legrand@7":{src:"davout1885", at:"t. I, no. 127, pp. 204-205", rd:"davout1885.no127.p204-205.legrand-behind-sokolnitz"},
+  "friant@0":{src:"davout1885", at:"t. I, no. 123, pp. 192-193", rd:"davout1885.no123.p192-193"},
+  "friant@1":{src:"davout1885", at:"t. I, no. 130, pp. 214-215", rd:"davout1885.no130.p214-215.friant-heudelet-sokolnitz"},
+  "friant@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk", vs:{src:"davout1885", at:"t. I, no. 127, pp. 204, 206", rd:"davout1885.no127.p204-206.sokolnitz-menitz-neuhof"}},
+  "bourcier@8":{src:"davout1885", at:"t. I, no. 126, pp. 199-201", rd:"davout1885.no126.p199-201.bourcier-friant-afternoon"},
+  "caffarelli@0":{src:"corr11_1863", at:"no. 9534, p. 441", rd:"corr11.p441.butte-reread"},
+  "caffarelli@5":{src:"mikhailovsky1844", at:"p. 190", rd:"mikhailovsky1844.p190.caffarelli-kellermann-blasowitz"},
+  "caffarelli@6":{src:"mikhailovsky1844", at:"p. 190", rd:"mikhailovsky1844.p190.caffarelli-kellermann-blasowitz"},
+  "caffarelli@7":{src:"mikhailovsky1844", at:"pp. 195-197", rd:"mikhailovsky1844.p195-197.lannes-krug-holubitz"},
+  "suchet@0":{src:"corr11_1863", at:"no. 9534, p. 441", rd:"corr11.p441.butte-reread"},
+  "suchet@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "kellermann@0":{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.lannes-murat-line"},
+  "kellermann@5":{src:"stutterheim1806de", at:"p. 56", rd:"stutterheim1806de.p56.reserve-blasowitz"},
+  "kellermann@6":{src:"stutterheim1806de", at:"p. 56", rd:"stutterheim1806de.p56.reserve-blasowitz"},
+  "kellermann@7":{src:"mikhailovsky1844", at:"pp. 195-197", rd:"mikhailovsky1844.p195-197.lannes-krug-holubitz"},
+  "nansouty@0":{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.lannes-murat-line"},
+  "dhautpoul@0":{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.lannes-murat-line"},
+  "rivaud@0":{src:"stutterheim1806de", at:"p. 41", rd:"stut.p41.centre", vs:{src:"mikhailovsky1844", at:"p. 172", rd:"mikhailovsky1844.p172.night-move"}},
+  "rivaud@3":{src:"stutterheim1806de", at:"pp. 55-56", rd:"stut.p55-56.crossing"},
+  "rivaud@6":{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line", vs:{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte"}},
+  "rivaud@7":{src:"segur1877", at:"t. II, pp. 470-472", rd:"segur1873.p470-472.guard-bernadotte"},
+  "rivaud@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "drouet@0":{src:"stutterheim1806de", at:"p. 41", rd:"stut.p41.centre", vs:{src:"mikhailovsky1844", at:"p. 172", rd:"mikhailovsky1844.p172.night-move"}},
+  "drouet@3":{src:"stutterheim1806de", at:"pp. 55-56", rd:"stut.p55-56.crossing"},
+  "drouet@6":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
+  "drouet@7":{src:"schoenhals1873", at:"p. 162", rd:"schoenhals1873.p162.drouet-replaces-vandamme"},
+  "drouet@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "guard_inf@0":{src:"thiebault3_1894", at:"t. III, p. 449", rd:"thieb.p449.monticule-reread", vs:{src:"stutterheim1806de", at:"p. 42", rd:"stutterheim1806de.p42.reserve-turas"}},
+  "guard_inf@6":{src:"sokolov2006", at:"t. II, pp. 51-52", rd:"sokolov2006.p51-52.guard-izmailovsky-krzenowitz"},
+  "guard_inf@7":{src:"thiebault3_1894", at:"t. III, p. 508", rd:"thieb.p508.augezd-two"},
+  "guard_cav@0":{src:"thiebault3_1894", at:"t. III, p. 449", rd:"thieb.p449.monticule-reread", vs:{src:"savary1828", at:"t. II, pp. 200-201", rd:"savary1828.p200-201.placement"}},
+  "guard_cav@6":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
+  "guard_cav@7":{src:"segur1877", at:"t. II, pp. 467-468", rd:"segur1873.p467-468.midi-bernadotte", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
+  "c_gren@0":{src:"thiebault3_1894", at:"t. III, p. 449", rd:"thieb.p449.monticule-reread", vs:{src:"stutterheim1806de", at:"p. 42", rd:"stutterheim1806de.p42.reserve-turas"}},
+  "c_gren@7":{src:"thiebault3_1894", at:"t. III, pp. 463-464", rd:"thiebault3_1894.p463-464.second-reading"},
+  "c_gren@8":{src:"mikhailovsky1844", at:"p. 199", rd:"mikhailovsky1844.p199.guard-augezd"},
+  "c_gren@9":{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"},
+  "ahq@0":{src:"stutterheim1806de", at:"pp. 39-41", rd:"stutterheim1806de.p39-41.krzenowitz-defiles"},
+  "ahq@3":{src:"kutuzov1951", at:"pp. 255-258", rd:"kutuzov1951.p255-258.relation"},
+  "ahq@4":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
+  "buxhowden@8":{src:"schoenhals1873", at:"p. 168", rd:"schoenhals1873.p168.kienmayer-carneville"},
+  "kienmayer@1":{src:"schoenhals1873", at:"pp. 157-159", rd:"schoenhals1873.p157-159.departure"},
+  "kienmayer@8":{src:"stutterheim1806de", at:"pp. 75-77", rd:"stutterheim1806de.p75-77.kienmayer-ottnitz"},
+  "dok@2":{src:"kutuzov1951", at:"pp. 255-258", rd:"kutuzov1951.p255-258.relation"},
+  "dok@7":{src:"mikhailovsky1844", at:"p. 202", rd:"mikhailovsky1844.p202.retreat-through-telnitz"},
+  "dok@8":{src:"stutterheim1806de", at:"pp. 75-77", rd:"stutterheim1806de.p75-77.kienmayer-ottnitz"},
+  "kamensky@2":{src:"mikhailovsky1844", at:"pp. 186-187", rd:"md1844.p186-187.kamensky~C1.10", vs:{src:"stutterheim1806de", at:"p. 64", rd:"stutterheim1806de.p64.kamensky-order"}},
+  "kamensky@3":{src:"stutterheim1806de", at:"p. 63", rd:"stut1806de.p63.kamensky"},
+  "kamensky@4":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
+  "kamensky@5":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
+  "prz@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
+  "prz@2":{src:"mikhailovsky1844", at:"p. 180", rd:"mikhailovsky1844.p180.castle-wimpffen-reserve"},
+  "prz@4":{src:"mikhailovsky1844", at:"pp. 198-199", rd:"mikhailovsky1844.p198-199.sokolnitz-both-banks"},
+  "prz@8":{src:"schoenhals1873", at:"p. 167", rd:"schoen.p167.kobelnitz-ice"},
+  "milo@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
+  "milo@2":{src:"schoenhals1873", at:"p. 161", rd:"schoenhals1873.p161.iv-column-march"},
+  "milo@3":{src:"stutterheim1806de", at:"pp. 60-61", rd:"stut.p60-61.nine-pratzen"},
+  "milo@4":{src:"stutterheim1806de", at:"p. 66", rd:"stut.p66.two-hours"},
+  "milo@9":{src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk"},
+  "kollo@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
+  "kollo@4":{src:"stutterheim1806de", at:"p. 66", rd:"stut.p66.two-hours"},
+  "kollo@5":{src:"stutterheim1806de", at:"p. 66", rd:"stut.p66.two-hours"},
+  "kollo@9":{src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk", vs:{src:"stutterheim1806de", at:"p. 66", rd:"stutterheim1806de.p66.iv-column-hodiegitz"}},
+  "lich@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
+  "lich@5":{src:"stutterheim1806de", at:"pp. 56-57", rd:"stut.p56-57.blasowitz-guard"},
+  "lich@9":{src:"stutterheim1806de", at:"p. 71", rd:"stut.p71.bagration-six"},
+  "bag@0":{src:"stutterheim1806de", at:"pp. 58, 70", rd:"stutterheim1806de.p58.p70.posthaus"},
+  "bag@5":{src:"stutterheim1806de", at:"pp. 58, 70", rd:"stutterheim1806de.p58.p70.posthaus"},
+  "bag@8":{src:"schoenhals1873", at:"pp. 165-166", rd:"schoenhals1873.p165-166.bagration", vs:{src:"stutterheim1806de", at:"p. 71", rd:"stut.p71.bagration-six"}},
+  "rg_inf@0":{src:"stutterheim1806de", at:"p. 39", rd:"stutterheim1806de.p39.guard-camp-1dec"},
+  "rg_inf@6":{src:"segur1877", at:"t. II, pp. 467-469", rd:"segur1873.p467-469.une-heure", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
+  "rg_inf@7":{src:"stutterheim1806de", at:"p. 69", rd:"stutterheim1806de.p69.guard-rally-krzenowitz"},
+  "rg_inf@8":{src:"kutuzov1951", at:"p. 259", rd:"kutuzov1951.p259.guard-austerlitz-height", vs:{src:"kavalergard1851", at:"pp. 61, 63, 64", rd:"kavalergard1851.p61-64.walkmuehle-dusk"}},
+  "rg_inf@9":{src:"kutuzov1951", at:"p. 259", rd:"kutuzov1951.p259.guard-austerlitz-height", vs:{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"}},
+  "rg_cav@6":{src:"segur1877", at:"t. II, pp. 467-469", rd:"segur1873.p467-469.une-heure", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
+  "rg_cav@7":{src:"stutterheim1806de", at:"p. 69", rd:"stutterheim1806de.p69.guard-rally-krzenowitz"},
+  "rg_cav@8":{src:"kutuzov1951", at:"p. 259", rd:"kutuzov1951.p259.guard-austerlitz-height", vs:{src:"kavalergard1851", at:"pp. 61, 63, 64", rd:"kavalergard1851.p61-64.walkmuehle-dusk"}},
+  "rg_cav@9":{src:"kutuzov1951", at:"p. 259", rd:"kutuzov1951.p259.guard-austerlitz-height", vs:{src:"mikhailovsky1844", at:"pp. 205-206", rd:"md1844.p205-206.dusk"}}
+};
+function posBasis(id,ph){ var k=id+"@"+ph, B=LABELS.basis, r=POS_BASIS.hasOwnProperty(k)?POS_BASIS[k]:null, a=!r&&POS_AREA.hasOwnProperty(k)?POS_AREA[k]:null;
+  function say(t,b){ return esc(t).split("%w").join(claimWorks({by:[b]}).map(function(x){ return x.urls?workHtml(x):esc(x.w); }).join("")); }
+  return '<span class="pos-basis" data-anchor="'+esc(k)+'">'+(r?say(B.read,r):a?say(B.area,a)+(a.vs?" "+say(B.vs,a.vs):""):esc(B.none))+'</span>'; }
 /* a formation's plotted positions, each with its clock, its grade, its place and its basis; under a reading that does not know the formation the
    reading's one sentence, as the place rows (readHidden, posRow), and nothing of how many there are */
 function posList(id){

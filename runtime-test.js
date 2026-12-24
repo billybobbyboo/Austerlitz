@@ -608,7 +608,7 @@ try{
     return leavesOf(id,[]).some(k=>{ const c=confAt(k,clock); return !!(c&&c.interp); }); };
   const expKey=id=>{ const f=FORMATIONS[id]; let ex=null; if(f.track) for(let i=0;i<=curPhase;i++){ const e=f.track[i]; if(e&&e.claim) ex=e.claim; }
     if(ex) return ex; const k=CLAIM_FROM_CONF[aggConf(id,curPhase)]||"est"; return k==="fact"&&interpNow(id)?"interp":k; };
-  /* since the data task on the A grades (23 December 2026, decision 272 (a)) one position of the 180 is graded A, so the five clocks below no longer meet an interpolated
+  /* since the data task on the A grades (23 December 2026, decision 272 (a)) one plotted position is graded A, so the five clocks below no longer meet an interpolated
      "documented" position in the data. Every check runs on the data as they are, then again on one moving formation whose grades are A for as long as it runs, so that the
      case still has to be met */
   const GP="dok", gradedA=fn=>{ const tr=FORMATIONS[GP].track, was={}; Object.keys(tr).forEach(k=>{ if(tr[k].cf){ was[k]=tr[k].cf; tr[k].cf="A"; } }); try{ return fn(); } finally { Object.keys(was).forEach(k=>{ tr[k].cf=was[k]; }); } };
@@ -1205,7 +1205,7 @@ try{
               if(hc.indexOf(w)<0) bad.push(at+": "+id+"'s card does not say "+readUnknown());
               if(hf.indexOf(p)<0) bad.push(at+": "+id+"'s dossier does not say "+readUnknown());
               if(btn) bad.push(at+": "+id+"'s dossier offers to centre on it");
-              if(/pos-basis|pos-list|No source is named for this position|The reading for this place/.test(hf)) bad.push(at+": "+id+"'s dossier gives its plotted positions or their basis");   /* PR 3 (MA-05) */
+              if(/pos-basis|pos-list|No source is named for this position|The reading for this place|A reading gives this area/.test(hf)) bad.push(at+": "+id+"'s dossier gives its plotted positions or their basis");   /* PR 3 (MA-05) */
               if(hf.indexOf(esc(LABELS.reading.noCentre.replace("%u",readUnknown())))<0) bad.push(at+": "+id+"'s dossier does not say why it does not centre");
               const M=dayTrackModel(id);
               if(!M||M.leaves.length||M.frame||M.hidden.indexOf(id)<0) bad.push(at+": "+id+"'s day-track draws its day ("+(M?M.leaves.length+" leaves, frame "+!!M.frame:"none")+")");
@@ -1248,25 +1248,27 @@ try{
       " at their known formations' mean); "+nPl+" places' nearby lists; an open dossier followed the reading OK"); }
 
   /* the December 2026 roadmap's PR 3 (MA-05; the owner's decision D3): every plotted position of every formation, counted here from data.js's tracks, is
-     listed in its dossier once, in the day's order, with one of the two sentences: a reading's, linked, or that no source is named. The "Where" part
-     says the same of the position it stands at, and of none while it marches */
-  { const mk=document.createElement, t0=clock; let made=[]; const bad=[], NONE=esc("No source is named for this position; it is this map's plot."), strip=h=>h.replace(/<[^>]+>/g,""); let n=0, nR=0, nW=0, nM=0, nA=0;
+     listed in its dossier once, in the day's order, with one of three sentences: a reading's, linked; since 24 December 2026 (the owner's word) a reading's
+     that gives the area and not the place, in other words, with the reading that puts the formation elsewhere where there is one; or that no source is named.
+     The "Where" part says the same of the position it stands at, and of none while it marches */
+  { const mk=document.createElement, t0=clock; let made=[]; const bad=[], NONE=esc("No source is named for this position; it is this map's plot."), strip=h=>h.replace(/<[^>]+>/g,""); let n=0, nR=0, nW=0, nM=0, nA=0, nG=0, nV=0;
     /* the grade's own text says of an A that the sources document it, so a reading is named beside every A (decision 272 (a); until the data task on the A grades 36 named none) */
     const LV=Object.keys(FORMATIONS).filter(id=>FORMATIONS[id].track);
     try{ document.createElement=t=>{ const x=mk(t); made.push(x); return x; };
     LV.forEach(id=>{ const want=Object.keys(FORMATIONS[id].track).map(Number).sort((a,b)=>a-b).filter(k=>Array.isArray(FORMATIONS[id].track[k].p)).map(k=>id+"@"+k);
       const h=posList(id), got=[...h.matchAll(/<span class="pos-basis" data-anchor="([^"]+)">([^]*?)<\/span><\/li>/g)]; n+=got.length;
       if(got.map(g=>g[1]).join()!==want.join()) bad.push(id+": lists "+got.map(g=>g[1]).join(" ")+", not "+want.join(" "));
-      got.forEach(g=>{ if(stateAt(id,+g[1].split("@")[1]).cf==="A"){ nA++; if(g[2]===NONE) bad.push(g[1]+": graded A, and its dossier says that no source is named for it"); } if(g[2]===NONE) return; const b=POS_BASIS[g[1]], t=strip(g[2]); nR++;
-        if(!b||!/^The reading for this place: .+\.$/.test(t)||t.indexOf(esc(APPEARANCE_SOURCES[b.src].au+", "+b.at))<0||!/<a class="srclink" href="https:/.test(g[2])) bad.push(g[1]+": neither sentence: "+t); });
+      got.forEach(g=>{ if(stateAt(id,+g[1].split("@")[1]).cf==="A"){ nA++; if(g[2]===NONE) bad.push(g[1]+": graded A, and its dossier says that no source is named for it"); } if(g[2]===NONE){ if(POS_BASIS[g[1]]||POS_AREA[g[1]]) bad.push(g[1]+": a reading is named for it, and its dossier says that none is"); return; }
+        const b=POS_BASIS[g[1]], r=b||POS_AREA[g[1]], t=strip(g[2]), W=q=>esc(APPEARANCE_SOURCES[q.src].au+", "+q.at), P=t.split(" Another puts it elsewhere: "), L=g[2].split("Another puts it elsewhere"), LK=/<a class="srclink" href="https:/; b?nR++:nG++; if(r&&r.vs) nV++;
+        if(!r||!(b?/^The reading for this place: .+\.$/:/^A reading gives this area, not the exact place: .+\.$/).test(P[0])||P[0].indexOf(W(r))<0||!LK.test(L[0])||P.length!==(r.vs?2:1)||r.vs&&(P[1].indexOf(W(r.vs))<0||!/\.$/.test(P[1])||!LK.test(L[1]))) bad.push(g[1]+": none of the three sentences: "+t); });
       const a=anchorList(id).filter(q=>q.p!==null);
       a.forEach((q,i)=>{ const w=i+1<a.length?legWindow(q,a[i+1]):null, at=t=>{ clock=t; curPhase=phaseAt(t); const L=legAt(id,t); return {L:L,h:(()=>{ made=[]; dossierFormation(id); return made.map(e=>e.innerHTML||"").join("\n"); })()}; };
         const s=at(q.arr), row='<dt>'+esc(LABELS.basis.row)+'</dt>'; if(s.L&&s.L.a.ph===q.ph&&(!s.L.b||s.L.u<=0)&&posNow(id)){ nW++; if(s.h.indexOf(row+'<dd>'+posBasis(id,q.ph))<0) bad.push(id+"@"+q.ph+": standing there, its basis is not beside its position"); }
         if(w&&w[1]-w[0]>2){ const m=at((w[0]+w[1])/2); if(m.L&&m.L.u>0&&m.L.u<1){ nM++; if(m.h.indexOf(row)>=0) bad.push(id+": marching from "+q.ph+", a plotted position's basis is given for it"); } } }); });
     } finally { document.createElement=mk; setClock(t0,{instant:true,force:true,camera:false}); }
-    if(n!==180||LV.length!==32||nR!==Object.keys(POS_BASIS).length) bad.push(n+" positions over "+LV.length+" formations, "+nR+" with a reading of "+Object.keys(POS_BASIS).length+", not 180 over 32");
-    if(bad.length||!nW||!nM||!nA) throw new Error("the plotted positions' basis (PR 3): "+(bad.slice(0,6).join("; ")||"a case never met")+" ("+nW+" standing, "+nM+" marching)");
-    console.log("the plotted positions' basis (MA-05, decision D3): "+n+" positions of "+LV.length+" formations, "+nR+" with a reading, "+(n-nR)+" with none named; each of the "+nA+" graded A names one (decision 272 (a)); beside the position at "+nW+" anchors, never on "+nM+" marches OK"); }
+    if(n!==179||LV.length!==32||nR!==Object.keys(POS_BASIS).length||nG!==Object.keys(POS_AREA).length) bad.push(n+" positions over "+LV.length+" formations, "+nR+" with a reading of "+Object.keys(POS_BASIS).length+", "+nG+" with an area's of "+Object.keys(POS_AREA).length+", not 179 over 32");
+    if(bad.length||!nW||!nM||!nA||!nG||!nV) throw new Error("the plotted positions' basis (PR 3): "+(bad.slice(0,6).join("; ")||"a case never met")+" ("+nW+" standing, "+nM+" marching)");
+    console.log("the plotted positions' basis (MA-05, decision D3): "+n+" positions of "+LV.length+" formations, "+nR+" with a reading, "+nG+" with one for the area ("+nV+" put elsewhere by another), "+(n-nR-nG)+" with none named; each of the "+nA+" graded A names one (decision 272 (a)); beside the position at "+nW+" anchors, never on "+nM+" marches OK"); }
 
   /* Stage 8, implementation PR 8A (decision 251): the sources sheet gives each claim as recorded: the index and a dossier's list carry every
      claim's note and, in a dispute, the side each work supports beside that work (narrative.js's by[].side); nothing is typed */

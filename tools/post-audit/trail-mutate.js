@@ -3,12 +3,13 @@
    guards broken, must fail and say so; the build as it is must pass. Three sets: "live", the live block "trail" (tools/visual/trail.js) on a changed copy
    of the built page; "test", test.js's part on the links and the positions' basis, on a changed copy of the tree; "runtime", runtime-test.js's
    (trail-rt.js: its two parts alone, about three minutes a run). Since the data task on the A grades (decision 272 (a)) also the rule that every
-   position graded A names its reading, by three ways of breaking it and in the dossier. The working tree is only read. Three run at a time.
+   position graded A names its reading, by three ways of breaking it and in the dossier; and since 24 December 2026 (the owner's word) the areas: POS_AREA against
+   the registers and docs/a-grades-evidence/areas.md, and its sentence in the dossier. The working tree is only read. Three run at a time.
    node tools/post-audit/trail-mutate.js [--set live|test|runtime] [--only word] */
 "use strict";
 const fs=require("fs"), os=require("os"), path=require("path"), {spawn}=require("child_process");
 const ROOT=path.resolve(__dirname,"..",".."), HTML="austerlitz-command-map.html", argv=process.argv.slice(2), opt=f=>{ const i=argv.indexOf(f); return i>=0?argv[i+1]:null; };
-const SET=opt("--set")||"live", ONLY=opt("--only"), TMP=fs.mkdtempSync(path.join(os.tmpdir(),"trail-"));
+const AREAS="docs/a-grades-evidence/areas.md", SET=opt("--set")||"live", ONLY=opt("--only"), TMP=fs.mkdtempSync(path.join(os.tmpdir(),"trail-"));
 /* [name, file, was, is, the failure expected (null: the control, which passes)] */
 const CASES={ live:[
   ["the build as it is",null,null,null,null],
@@ -22,9 +23,11 @@ const CASES={ live:[
   ["the way back takes the phase's view",HTML,"DTBACK=null; setClock(K.t,{camera:false});","DTBACK=null; setClock(K.t,{camera:false}); landCam.position.fromArray([0,300,300]);",/the way back by a click moved the camera or the selection/],
   ["the way back forgets the selection",HTML,"DTBACK=null; setClock(K.t,{camera:false});","DTBACK=null; setClock(K.t,{camera:false}); select('f','lich');",/the way back by a click moved the camera or the selection/],
   ["a second anchor becomes the way back",HTML,"if(!(DTBACK&&DTBACK.id===id&&Math.abs(clock-DTBACK.to)<1e-6)) DTBACK=","DTBACK=",/after a second on an anchor the way back reads/],
-  ["a position without its sentence",HTML,"esc(B.none))+'</span>'; }","(k==='kollo@5'?'':esc(B.none)))+'</span>'; }",/kollo@5 shows neither basis sentence/],
+  ["a position without its sentence",HTML,"esc(B.none))+'</span>'; }","(k==='kollo@5'?'':esc(B.none)))+'</span>'; }",/kollo@5 shows none of the three basis sentences/],
   ["a position left out",HTML,"return a.p!==null; }).map(function(a){\n    return '<li><b>'","return a.p!==null&&!(id==='dok'&&a.ph===7); }).map(function(a){\n    return '<li><b>'",/the positions listed are not its plotted ones/],
-  ["a reading without its link",HTML,"return x.urls?workHtml(x):esc(x.w);","return esc(x.w);",/shows neither basis sentence/],
+  ["a reading without its link",HTML,"return x.urls?workHtml(x):esc(x.w);","return esc(x.w);",/shows none of the three basis sentences/],
+  ["the reading elsewhere without its link",HTML,'(a.vs?" "+say(B.vs,a.vs):"")','(a.vs?" "+say(B.vs,a.vs).replace(/<[^>]+>/g,""):"")',/shows none of the three basis sentences/],
+  ["an area said in a settled place's words",HTML,'area:"A reading gives this area, not the exact place: %w."','area:"The reading for this place: %w."',/a basis sentence never met/],
   ["the positions given under a reading",HTML,"if(readHidden(id)) return '<p class=\"prose\">'+esc(readUnknown())+'</p>';\n  return '<p class=\"dt-note\">'","return '<p class=\"dt-note\">'",/of its places or their basis shown/],
   ["the present position's basis under a reading",HTML,"var lgp=f.track&&!readHidden(id)&&","var lgp=f.track&&",/of its places or their basis shown/],
   ["a link with a handle on the page",HTML,'target="_blank" rel="noopener noreferrer"','target="_blank" rel="opener"',/a link out of rule/],
@@ -40,12 +43,21 @@ const CASES={ live:[
   ["the generator without its second rule","tools/reading_links.py","for m in LEAF.finditer(","for m in [] and LEAF.finditer(",/none, though a register gives an address/],
   ["an A whose reading is taken out","app.js",'  "santon@0":{src:"corr11_1863", at:"pp. 441, 449", rd:"corr11.p441-449.santon-17e"},\n',"",/santon@0: graded A, and POS_BASIS names no reading for it/],
   ["a B raised to A without a reading","data.js",'p:[309,207],cf:"B",via:','p:[309,207],cf:"A",via:',/gqg@6: graded A, and POS_BASIS names no reading for it/],
-  ["an A carried on to a position without a reading","data.js",'cf:"B",act:"Artillery of IV Corps and of','cf:"A",act:"Artillery of IV Corps and of',/heightguns@9: graded A, and POS_BASIS names no reading for it/]
+  ["an A carried on to a position without a reading","data.js",'cf:"B",act:"Artillery of IV Corps and of','cf:"A",act:"Artillery of IV Corps and of',/heightguns@9: graded A, and POS_BASIS names no reading for it/],
+  ["an area's page that is not the entry's","app.js",'"gqg@0":{src:"mikhailovsky1844", at:"p. 177"','"gqg@0":{src:"mikhailovsky1844", at:"p. 187"',/POS_AREA\["gqg@0"\]: page p\. 187 is not on the entry's source line/],
+  ["an area under another work's name","app.js",'"bag@8":{src:"schoenhals1873"','"bag@8":{src:"stutterheim1806de"',/POS_AREA\["bag@8"\]: the reading is of schoenhals1873/],
+  ["an area taken out of the page","app.js",'  "lich@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},\n',"",/lich@0: graded B, and neither a reading's place nor its area is named for it/],
+  ["the reading elsewhere taken out","app.js",', vs:{src:"stutterheim1806de", at:"p. 71", rd:"stut.p71.bagration-six"}}','}',/areas\.md has another reading put it elsewhere, POS_AREA has not/],
+  ["a position graded C given an area","app.js",'  "gqg@0":{src:"mikhailovsky1844"','  "vandamme@0":{src:"mikhailovsky1844", at:"p. 177", rd:"md1844.p177.kurgan-sun"},\n  "gqg@0":{src:"mikhailovsky1844"',/POS_AREA\["vandamme@0"\]: graded C, not B/],
+  ["words the reading does not have",AREAS,"на курганѣ при Шлапаницѣ","на курганѣ при Аустерлицѣ",/words that md1844\.p177\.kurgan-sun's entry does not have/],
+  ["a position without a reading not judged",AREAS,"| `kollo@6` | ","| kollo@6 | ",/kollo@6: graded B, and neither a reading's place nor its area is named for it, nor why there is none/],
+  ["a position judged twice",AREAS,"| `kollo@6` | ","| `lich@0` | It has one. |\n| `kollo@6` | ",/areas\.md has two rows for lich@0/]
  ], runtime:[
   ["the positions given under a reading","app.js","if(readHidden(id)) return '<p class=\"prose\">'+esc(readUnknown())+'</p>';\n  return '<p class=\"dt-note\">'","return '<p class=\"dt-note\">'",/dossier gives its plotted positions or their basis/],
   ["a position left out","app.js","return a.p!==null; }).map(function(a){\n    return '<li><b>'","return a.p!==null&&!(id==='dok'&&a.ph===7); }).map(function(a){\n    return '<li><b>'",/dok: lists/],
   ["a basis given on the march","app.js","if(lgp&&(!lgp.b||lgp.u<=0)) whr+=","if(lgp) whr+=",/marching from \d+, a plotted position's basis is given/],
-  ["an A whose reading is taken out","app.js",'  "santon@0":{src:"corr11_1863", at:"pp. 441, 449", rd:"corr11.p441-449.santon-17e"},\n',"",/santon@0: graded A, and its dossier says that no source is named for it/]
+  ["an A whose reading is taken out","app.js",'  "santon@0":{src:"corr11_1863", at:"pp. 441, 449", rd:"corr11.p441-449.santon-17e"},\n',"",/santon@0: graded A, and its dossier says that no source is named for it/],
+  ["the reading elsewhere left out","app.js",'(a.vs?" "+say(B.vs,a.vs):"")','""',/none of the three sentences/]
  ] }[SET];
 const run=(cmd,args,o)=>new Promise(ok=>{ const c=spawn(cmd,args,o); let s=""; c.stdout.on("data",d=>s+=d); c.stderr.on("data",d=>s+=d); c.on("close",x=>ok({status:x,out:s})); });
 async function one(c,i){

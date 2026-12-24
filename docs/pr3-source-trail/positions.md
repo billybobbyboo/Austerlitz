@@ -3,7 +3,7 @@
 180 positions are plotted, for 32 formations. Each shows one of two sentences in the full dossier, under "Where it is plotted, and on what", and beside
 "Position at ..." while the formation stands there:
 
-**Since the data task on the A grades (23 December 2026) the numbers are 17 and 163; see the last section.** As first written:
+**The numbers have changed twice since: 17 and 163 on 23 December 2026, and three sentences, 18, 98 and 63, on 24 December. See the last two sections.** As first written:
 
 - **14** show "The reading for this place: ...", linked to the page (`POS_BASIS` in `app.js`).
 - **166** show "No source is named for this position; it is this map's plot."
@@ -124,7 +124,15 @@ them one by one under decision 272 (a): one keeps its A with its reading named (
 Three readings were added and named: `santon@0`, `kienmayer@0`, `dok@0`. So since that task **17** positions show a reading and **163** say that none is named; by grade A 1 of 1, B 15 of 124, C 1 of 55.
 The tables above keep the grades of the day they were written.
 
-**What is still open here.** That review, like the one of Stage 4 (`docs/final-stage4-evidence/grades-review.md`), names readings for many B positions, often several for one "sector", while their dossiers still say
-that no source is named. Whether to name a sector's readings there is a judgement of its own, not made.
+## Since 24 December 2026: three sentences
+
+The owner asked for the readings of the areas, in words of their own. So there are now three sentences, and with some a fourth:
+
+- "The reading for this place: ..." (`POS_BASIS`): **18** of 179, one more than before (`prz@1`, Pratzen, which its commander's report has the column pass through).
+- "A reading gives this area, not the exact place: ..." (`POS_AREA`): **98**, all graded B. At 25 of them "Another puts it elsewhere: ..." follows.
+- "No source is named for this position; it is this map's plot.": **63**, 14 of them graded B and 49 C.
+
+The rule for an area, each position's reading and words, and the 14 B positions without one are in [`docs/a-grades-evidence/areas.md`](../a-grades-evidence/areas.md). The lists under "Still open" above keep the state of the day they
+were written. There are 179 positions, not 180, because Kienmayer's at nightfall was taken out.
 
 At 34 positions the sentence on what the formation was doing cites a source while the position says none is named. Mostly the source is for the deed and not the place. Where it gives a place too, as for the Guard infantry's camp, the plot is not at it.

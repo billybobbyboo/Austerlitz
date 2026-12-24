@@ -1,7 +1,8 @@
 """The readings' addresses, generated (the December 2026 roadmap's PR 3; docs/audit-2026-12/AUDIT.md MA-05, MA-08).
 
 build.py puts the table reading_links() returns at app.js's /*READING_LINKS*/ marker: for each reading a claim of narrative.js or a plotted
-position of app.js (POS_BASIS) names (rd), the addresses of the pages it was read on, taken from the registers that record the reading. No address is typed here or anywhere else in the
+position of app.js (POS_BASIS, and since 24 December 2026 POS_AREA, each with the reading
+that puts the formation elsewhere) names (rd), the addresses of the pages it was read on, taken from the registers that record the reading. No address is typed here or anywhere else in the
 sources: each comes from a register, by the first of three rules that gives one.
 
  1. The addresses printed on the reading's own source line. Only those of the scan the line names first: a second work or edition on the same
@@ -19,7 +20,7 @@ The result depends on the files alone (sorted, no clock, no network), so that a 
 """
 import json, os, re, sys
 
-CITING = ('narrative.js', 'app.js')                                             # a claim's reading (rd), a plotted position's (POS_BASIS)
+CITING = ('narrative.js', 'app.js')                                             # a claim's reading (rd), a plotted position's (POS_BASIS, POS_AREA)
 REGISTERS = ('docs/step2-evidence/readings.md', 'docs/step4-evidence/readings.md', 'docs/wp15-evidence/readings.md')
 ADDRESS = re.compile(r'https?://(?:[^\s)>`;,|]|,(?=/))+')          # a IIIF address holds a comma before a slash
 TEMPLATE = re.compile(r'Page images: `([^`]*<identifier>[^`]*<k>[^`]*)`')
