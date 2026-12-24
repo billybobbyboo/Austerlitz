@@ -2,7 +2,7 @@
 
 ## 2026-12 · What GitHub's self-test found after the six positions (presentation and checks; no data changed)
 
-**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The self-test on GitHub of the commit below (`a53d489`) failed on three points besides the two counts put to the owner there. Each comes from a corrected position. No limit moved.
+**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The self-test on GitHub of the commit below (`a53d489`) failed on three points besides the two counts put to the owner there. Each comes from a corrected position. Those three moved no limit; the two counts then moved on the owner's word (below).
 
 - **1. Kollowrat's counter, hidden for 32.5 battle minutes while the day plays** (Landscape with counters; the bar is 30, `MOTION.LONG`). About 12:30 three live events' labels stand over the plateau and leave room for one counter below them.
   Kollowrat's and Miloradovich's share it by turns, 15 minutes each (`MLAGE`, decision 299 (D)), and since the six corrections Kollowrat's turn comes second. **The rule has one new term**: a formation whose turn it is keeps the place for 7.5 battle minutes, not 15, while
@@ -16,8 +16,9 @@
   Saint-Hilaire's division the one it judged before the six corrections; the meres' two checks; the three long Play runs, played in parts because this browser does not finish the longest in one; the motion block's four counted Play runs, count for count as before; the live block `ux2`, every check of it (its tool also reports this browser's own notices of slow pixel reads).
   Negative controls: the culling block on two broken copies fails 9 and 3 checks (`tools/stage8/mutate-8d.js`, `half`, `camonly`); the meres' five (`tools/final-stage6/mutate.js wp10m`), each as it must be; without the shorter turn the longest wait is 35 minutes here again
   (a mutation added to `tools/final-stage5/mutate-wp07.js`, measured apart from it, for the same reason).
-- **Still the owner's**: the two counts of the low Pratzen view (the entry below). GitHub measured them on `a53d489`, the same in its three runs: `low-orbit` 700 drawn of 888, `low-zoom` 438 of 578, the longest hidden 667 ms in each. Until the owner decides, `check:selftest` and `check:visual`
-  fail on these lines, and should fail on nothing else.
+- **Two recorded counts moved, on the owner's word of 24 December 2026** ("Yes", asked as "May I update the recorded counts for these two label tests to match Kutuzov's corrected position?"). `thresholds.js`, `MOTION.VIS`, each [drawn at least, in view exactly, longest hidden in ms at most]:
+  `low-orbit` [649, 859, 667] to [700, 888, 667]; `low-zoom` [441, 590, 667] to [438, 578, 667]. They are GitHub's counts on `a53d489`, the same in its three runs. The reason: at 09:50 Kutuzov is on the way to the crest, not to Krzenowitz (the entry below). The share drawn goes up in both,
+  75.6% to 78.8% and 74.7% to 75.8%. No other baseline, limit or ceiling moved. `thresholds.js` is not in the page, so the build stays the same.
 - **Not verified**: nothing was looked at by a person, and no device was used.
 
 ## 2026-12 · The positions that stood against their readings, corrected (a data task)
@@ -48,8 +49,8 @@
 - **3. The gait's kept-open count, 1 to 4, on the owner's word** (`H_CASES["4|horses|drawn|motion|rich"]`; the same words, asked as "from 1 to 4"). The self-test had failed on this one check since Vandamme's camp was corrected: his division has marched
   another distance by 13:59, and one mounted officer's hoof is then 0.0326 from the ground against 0.03. It is counted twice, playing and paused, beside the headquarters' two. The tolerance and every bound are unchanged, and this build's own count is 4.
   **No other limit, ceiling or baseline moved in this commit; two need the owner's word.** In the low Pratzen view at 09:50 Kutuzov is now on the way to the crest, not to Krzenowitz, so the motion block's exact counts of formations in view change there
-  (`thresholds.js`, `MOTION.VIS`): `low-orbit` 859 to 888; `low-zoom` 590 to 578, with 438 drawn where at least 441 are asked (75.8% of those in view, 74.7% before). He is the only formation in another place at that hour. Until the owner decides, `check:selftest` and
-  `check:visual` fail on these lines. No other counted run changes: they start at 09:00 or 09:30, when every formation is where the last build has it. This entry said the long Play runs keep to their bar; GitHub's self-test showed one of them does not (the entry above).
+  (`thresholds.js`, `MOTION.VIS`): `low-orbit` 859 to 888; `low-zoom` 590 to 578, with 438 drawn where at least 441 are asked (75.8% of those in view, 74.7% before). He is the only formation in another place at that hour. The owner has since agreed (the entry above): on
+  this commit `check:selftest` and `check:visual` fail on these lines. No other counted run changes: they start at 09:00 or 09:30, when every formation is where the last build has it. This entry said the long Play runs keep to their bar; GitHub's self-test showed one of them does not (the entry above).
 - **A second failure of the last build's self-test, found on GitHub and fixed**: the evidence skeleton's line did not meet the bends of the road over the dam, by millionths of a unit. The bends were written in tenths, which a drawn line's 32-bit numbers cannot hold, and the check asks for
   1e-6. The check is unchanged; the marches' bends (`kienmayer@8`, `dok@9`, `lang@9`) are rounded to quarter units, at most 4.5 m from the traced line. `geo-test.js` now holds every plotted point to that, in seconds.
 - **A path chosen, and why.** No reading gives the way Kamensky's brigade came down. Drawn straight, it put more feet off the steep ground than the self-test allows (36 poses against at most 29 in one group). The way over the gentler ground, south of the spur, is drawn: it adds one pose in one group.
