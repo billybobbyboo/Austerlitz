@@ -1,5 +1,25 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · What GitHub's self-test found after the six positions (presentation and checks; no data changed)
+
+**Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The self-test on GitHub of the commit below (`a53d489`) failed on three points besides the two counts put to the owner there. Each comes from a corrected position. No limit moved.
+
+- **1. Kollowrat's counter, hidden for 32.5 battle minutes while the day plays** (Landscape with counters; the bar is 30, `MOTION.LONG`). About 12:30 three live events' labels stand over the plateau and leave room for one counter below them.
+  Kollowrat's and Miloradovich's share it by turns, 15 minutes each (`MLAGE`, decision 299 (D)), and since the six corrections Kollowrat's turn comes second. **The rule has one new term**: a formation whose turn it is keeps the place for 7.5 battle minutes, not 15, while
+  another is waiting (`MLAGE.TURN`; a design value). 15 and 15 are kept otherwise. Here the longest wait goes from 35 minutes to 26.7, with no more label jumps than before (183 to 180); the other two long runs stay under 19 minutes.
+- **2. The check that a headquarters' tent stands on a mere's ice had no tent left to judge.** Buxhowden's headquarters had crossed the Satschan ice at 16:40 until its places were corrected, and no headquarters goes onto a mere since. The check now puts that block on the ice itself, by the app's own
+  placing and seating (`placeBlock`, taken out of `updateVisibility` unchanged; `settleBlock`).
+- **3. A fault in the culling check, not in the culling.** It looks for a view a formation is just out of, and read the formation's bounds as an earlier frame had left them. In one view of Saint-Hilaire's division a mesh was already back in the picture by its bounds of that moment, was
+  drawn, rightly, and was reported. The check now brings the bounds up to date before it asks, as its first part does.
+- **Build**: `austerlitz-command-map.html` 3,270,385 bytes, md5 `fa5532b9541c52a214fb97d804914286` (was 3,268,710, `f8b8015a...`); `check:baseline`'s recorded hash moved to it. `check:data`'s reference is unchanged (`archive/six-f8b8015a.html`): 143 of 143 identical to it.
+- **Verified here** (Chromium 159; GitHub's is 141): `npm test`, nine suites and the height guard, exit 0 (the guard had asked for `placeBlock` to be classified); `check:data`; `check:chronology` 0 errors; `check:baseline`; the culling block alone, 26 of 26, the view of
+  Saint-Hilaire's division the one it judged before the six corrections; the meres' two checks; the three long Play runs, played in parts because this browser does not finish the longest in one; the motion block's four counted Play runs, count for count as before; the live block `ux2`, every check of it (its tool also reports this browser's own notices of slow pixel reads).
+  Negative controls: the culling block on two broken copies fails 9 and 3 checks (`tools/stage8/mutate-8d.js`, `half`, `camonly`); the meres' five (`tools/final-stage6/mutate.js wp10m`), each as it must be; without the shorter turn the longest wait is 35 minutes here again
+  (a mutation added to `tools/final-stage5/mutate-wp07.js`, measured apart from it, for the same reason).
+- **Still the owner's**: the two counts of the low Pratzen view (the entry below). GitHub measured them on `a53d489`, the same in its three runs: `low-orbit` 700 drawn of 888, `low-zoom` 438 of 578, the longest hidden 667 ms in each. Until the owner decides, `check:selftest` and `check:visual`
+  fail on these lines, and should fail on nothing else.
+- **Not verified**: nothing was looked at by a person, and no device was used.
+
 ## 2026-12 · The positions that stood against their readings, corrected (a data task)
 
 **Status: on `claude/gallant-cori-z81adr`, the same draft PR into `main` (#121), for review, not merged.** The owner's word of 24 December 2026 ("Yep go for it - implement any other questions or decisions too, so then 121 can be finalised."). It is the last of what #121 left open. The evidence is in
@@ -29,7 +49,7 @@
   another distance by 13:59, and one mounted officer's hoof is then 0.0326 from the ground against 0.03. It is counted twice, playing and paused, beside the headquarters' two. The tolerance and every bound are unchanged, and this build's own count is 4.
   **No other limit, ceiling or baseline moved in this commit; two need the owner's word.** In the low Pratzen view at 09:50 Kutuzov is now on the way to the crest, not to Krzenowitz, so the motion block's exact counts of formations in view change there
   (`thresholds.js`, `MOTION.VIS`): `low-orbit` 859 to 888; `low-zoom` 590 to 578, with 438 drawn where at least 441 are asked (75.8% of those in view, 74.7% before). He is the only formation in another place at that hour. Until the owner decides, `check:selftest` and
-  `check:visual` fail on these lines. No other counted run changes: they start at 09:00 or 09:30, when every formation is where the last build has it. The long Play runs keep to their bar.
+  `check:visual` fail on these lines. No other counted run changes: they start at 09:00 or 09:30, when every formation is where the last build has it. This entry said the long Play runs keep to their bar; GitHub's self-test showed one of them does not (the entry above).
 - **A second failure of the last build's self-test, found on GitHub and fixed**: the evidence skeleton's line did not meet the bends of the road over the dam, by millionths of a unit. The bends were written in tenths, which a drawn line's 32-bit numbers cannot hold, and the check asks for
   1e-6. The check is unchanged; the marches' bends (`kienmayer@8`, `dok@9`, `lang@9`) are rounded to quarter units, at most 4.5 m from the traced line. `geo-test.js` now holds every plotted point to that, in seconds.
 - **A path chosen, and why.** No reading gives the way Kamensky's brigade came down. Drawn straight, it put more feet off the steep ground than the self-test allows (36 poses against at most 29 in one group). The way over the gentler ground, south of the spur, is drawn: it adds one pose in one group.

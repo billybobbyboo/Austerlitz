@@ -16,6 +16,7 @@ const GAP="gap", EV="event-named", BAND="band";
 const M=[
   {name:"none", rep:[], fails:[]},
   {name:"no aging (the rise never reached)", fails:[GAP], rep:[['var MLAGE={MIN:15, HOLD:15,','var MLAGE={MIN:1e9, HOLD:15,']]},
+  {name:"no shorter turn (the place kept for HOLD while another waits; 24 December 2026)", fails:[GAP], rep:[['hold=wait?MLAGE.TURN:MLAGE.HOLD;','hold=MLAGE.HOLD;']]},
   {name:"no event-named rise", fails:[EV], rep:[['  if(playing&&eventGroup&&eventGroup.visible) eventMarks.forEach(function(k){ if(!k.labelOn||!k.e.forms) return;','  if(false&&eventGroup&&eventGroup.visible) eventMarks.forEach(function(k){ if(!k.labelOn||!k.e.forms) return;']]},
   {name:"no band (250 always)", fails:[BAND], rep:[['(lodEch==="corps"?dist>CORPS_AT-CORPS_HYST:dist>CORPS_AT+CORPS_HYST):dist>CORPS_AT;','(dist>CORPS_AT):dist>CORPS_AT;']]}
 ];
