@@ -83,11 +83,11 @@ A label that says more ("Kobelnitz — never reached") is kept, and the base nam
 
 ## 4. The motion block's paper runs
 
-**No number in `MOTION.VIS` and no ceiling is changed: they wait for the owner.**
+**The owner agreed to the new numbers on 24 December 2026** ("I agree", asked with each number named). They are recorded in `tools/visual/thresholds.js` (`f6678b5`): the lines under "Now" below that do not say "holds", and two ceilings, jumps 251 to 256 and counters changing level 130 to 183. The glide's line is a floor raised.
 
 GitHub's figures, on the pinned Chromium 141, the official ones. Before: #121's self-test (run 51512936601, the same page as `409f1e7`). After: this branch's (run 51519460948, on `fba6ddf`, this very page; two earlier runs on `9fa9c99` give the same but for one formation-frame of the glide, 645 or 646).
 
-| Run | Jumps | Pops | Counters changing level | Flickers | Formation-frames drawn, of those in view | Longest a formation is hidden by the layout | Its line in `MOTION.VIS` | Would become |
+| Run | Jumps | Pops | Counters changing level | Flickers | Formation-frames drawn, of those in view | Longest a formation is hidden by the layout | Its line in `MOTION.VIS` was | Now |
 |---|---|---|---|---|---|---|---|---|
 | pan | 0 → 4 | 3 → 29 | 0 → 0 | 0 → 0 | 1,274 of 1,274 (100%) → 1,108 of 1,241 (89%) | 0 → 667 ms | [1274, 1274, 0] | [1108, 1241, 667] |
 | zoom | 9 → 17 | 90 → 81 | 0 → 75 | 2 → 2 | 852 of 1,232 (69%) → 815 of 1,436 (57%) | 667 → 633 ms | [852, 1232, 667] | [815, 1436, 667] |
@@ -96,7 +96,7 @@ GitHub's figures, on the pinned Chromium 141, the official ones. Before: #121's 
 | zoom, the pointer over it (also by real input) | 9 → 17 | 90 → 81 | 0 → 75 | 2 → 2 | 852 of 1,232 (69%) → 815 of 1,436 (57%) | 667 → 633 ms | [852, 1232, 667] | [815, 1436, 667] |
 | zoom, a division selected | 24 → 22 | 91 → 75 | 0 → 75 | 1 → 2 | 821 of 1,232 (67%) → 809 of 1,436 (56%) | 667 → 633 ms | [821, 1232, 667] | [809, 1436, 667] |
 | Play, the Allied reading | 4 → 3 | 29 → 23 | 2 → 2 | 1 → 1 | 1,182 of 1,331 (89%) → 1,208 of 1,331 (91%) | 667 → 667 ms | [1171, 1331, 667] | holds |
-| **all 16 counted runs** | 238 → **256** (ceiling 251) | 947 → 954 (1,049) | 108 → **183** (130) | 7 → 9 (12) | | | | |
+| **all 16 counted runs** | 238 → **256** (ceiling 251, now 256) | 947 → 954 (1,049) | 108 → **183** (130, now 183) | 7 → 9 (12) | | | | |
 
 Here, on Chromium 159, each run on both builds (`tools/ux-step5/motion-paper.js`; the causes, formation by formation, in [`records/motion-cause.txt`](records/motion-cause.txt)):
 
@@ -130,7 +130,7 @@ Here, on Chromium 159, each run on both builds (`tools/ux-step5/motion-paper.js`
 ## 5. A check that changes its meaning
 
 `FRAMED` in `tools/visual/thresholds.js`, the live block `ux5` and the self-test's plate check asked for the **whole modelled ground** inside the free area. That was the old framing. They now ask for **every formation at every quarter hour of the day it is on the field, and the twelve villages: 1,780 places**, inside the neatline and clear of
-every panel. (Before: 1,147 samples of the ground, clear of every panel.) No other limit changed.
+every panel. (Before: 1,147 samples of the ground, clear of every panel.) No other limit changed, but for the motion block's (section 4).
 
 New checks: the live block `paperframe` (`tools/visual/paperframe.js`), four checks of the self-test (363 names to 367), and rules in `css-test.js` and `runtime-test.js`. Each was tested by breaking what it guards (`tools/post-audit/frame-mutate.js`): 44 broken copies, each failing the check it should, and the page as it is passing: 7 rules of `css-test.js`, 7 of `runtime-test.js`, 13 of the self-test and 17 of the live block.
 
@@ -148,9 +148,9 @@ On this page (`528160c3…`). "Here" is Chromium 159, one browser check at a tim
 | the live block `ux5`, here | passes | 4 min 55 s |
 | `check:visual`'s six paper cases, here | inside all their limits; `phone-390-paper` drops 15 labels (limit 17) | 8 min 10 s |
 | `check:contrast`, GitHub (Chromium 141) | passes | 23 min 45 s |
-| `check:selftest`, GitHub (Chromium 141) | **fails on one check, the motion block, on the lines of section 4** and nothing else | 48 min 14 s |
+| `check:selftest`, GitHub (Chromium 141) | 367 of 367 named checks pass. The run failed on the motion block's lines of section 4 alone: it was made before they were recorded anew. Its report judged again with them (`check:report`): nothing fails | 48 min 14 s |
 
-GitHub's figures are the job's whole time, run 51519460948. That run was made before #121 moved its own two lines (`low-orbit`, `low-zoom`), so it names those as well. The full `check:visual` on GitHub, on the last commit, and the local runs of the three browser checks are reported in pull request #122.
+GitHub's figures are the job's whole time, run 51519460948. The runs on the last commit, with the new numbers, the full `check:visual` among them, are reported in pull request #122, with the local runs.
 
 ## 7. Taking a part out
 
@@ -158,7 +158,7 @@ Each of the five parts is one commit, with its own checks. Each was reverted alo
 
 | Part | Commit | Taken out alone |
 |---|---|---|
-| 1. The frame | `60486b7` | The page works and is framed on the whole sheet again. **Parts 3 and 5 need its room**: at 1280 x 720 one or both of the two names are then missing at 4 of the 15 full hours, and the phone's frame is the old one. Their checks fail, so take 3 and 5 out with it |
+| 1. The frame | `60486b7` | The page works and is framed on the whole sheet again. The motion block's numbers go back with it (`f6678b5`). **Parts 3 and 5 need its room**: at 1280 x 720 one or both of the two names are then missing at 4 of the 15 full hours, and the phone's frame is the old one. Their checks fail, so take 3 and 5 out with it |
 | 2. The cut at the neatline | `fad51df` | Every other check passes |
 | 3. The two names | `c8f37f2` | Every other check passes |
 | 4. No village twice | `518893f` | Every other check passes; Sokolnitz stands twice again |
