@@ -21602,7 +21602,7 @@ var AUSTERLITZ_DEBUG=(function(){
   }
   /* Stage 5B's sizes measured, not recomputed (T-6): the drawn frame of a ground patch (groundPatch: its uv is the w x d rectangle's own
      frame, u=(dx c - dz s)/w+0.5), from its corner nodes: |grad u| = 1/w, |grad v| = 1/d, the centre where u=v=0.5 */
-  function drawnFrame(m){ var P=m.geometry.attributes.position, UV=m.geometry.attributes.uv, X1=+String((m.userData.conf||m.userData.outline).dims).split("x")[0]+1, a=0, b=X1-1, c=P.count-X1;
+  function drawnFrame(m){ var P=m.geometry.attributes.position, UV=m.geometry.attributes.uv, q=String((m.userData.conf||m.userData.outline).dims).split("x"), X1=+q[0]+1, a=0, b=X1-1, c=X1*+q[1];   /* the cells in use, by their dims: the patch keeps room beyond them (groundPatch) */
     var dx=P.getX(b)-P.getX(a), dz=P.getZ(c)-P.getZ(a), ux=(UV.getX(b)-UV.getX(a))/dx, uz=(UV.getX(c)-UV.getX(a))/dz, vx=(UV.getY(b)-UV.getY(a))/dx, vz=(UV.getY(c)-UV.getY(a))/dz;
     var du=0.5-UV.getX(a), dv=0.5-UV.getY(a), det=ux*vz-uz*vx;
     return {w:1/Math.hypot(ux,uz), d:1/Math.hypot(vx,vz), x:P.getX(a)+(du*vz-dv*uz)/det, z:P.getZ(a)+(dv*ux-du*vx)/det}; }
@@ -21645,9 +21645,9 @@ var AUSTERLITZ_DEBUG=(function(){
           var S=TOKENS.sym.side[sideOfNation(r.f.nation)], col=lin(hexNum(S.base)), edge=lin(hexNum(S.edge)), lw=cf?OUTLINE.GRADE[g]:OUTLINE.LINE;
           if(cf) by[g]++;
           if(U.g!==g) bad.push(id+" at "+fmtClock(t)+": outlined as "+U.g+", graded "+g+(cf?"":" (off: the footprint)"));
-          else if(Math.abs(dr.w-2*U.mg-sz[0])>1e-3*Math.max(1,sz[0])||Math.abs(dr.d-2*U.mg-sz[1])>1e-3*Math.max(1,sz[1])||Math.abs(u.uIn.value.x-sz[0])>1e-6||Math.abs(u.uIn.value.y-sz[1])>1e-6)
+          else if(!(Math.abs(dr.w-2*U.mg-sz[0])<=1e-3*Math.max(1,sz[0])&&Math.abs(dr.d-2*U.mg-sz[1])<=1e-3*Math.max(1,sz[1]))||Math.abs(u.uIn.value.x-sz[0])>1e-6||Math.abs(u.uIn.value.y-sz[1])>1e-6)
             bad.push(id+" at "+fmtClock(t)+": "+g+" outlined round "+(dr.w-2*U.mg).toFixed(2)+" x "+(dr.d-2*U.mg).toFixed(2)+", the rule's "+sz[0].toFixed(2)+" x "+sz[1].toFixed(2));
-          else if(Math.hypot(dr.x-wq[0],dr.z-wq[1])>1e-3) bad.push(id+" at "+fmtClock(t)+": the outline centred "+Math.hypot(dr.x-wq[0],dr.z-wq[1]).toFixed(3)+" units off its position");
+          else if(!(Math.hypot(dr.x-wq[0],dr.z-wq[1])<=1e-3)) bad.push(id+" at "+fmtClock(t)+": the outline centred "+Math.hypot(dr.x-wq[0],dr.z-wq[1]).toFixed(3)+" units off its position");
           else if((u.uDisc.value>0.5)!==(g==="C")) bad.push(id+": "+g+" outlined as "+(u.uDisc.value>0.5?"a disc":"a rectangle"));
           else if(Math.abs(u.uCol.value.r-col.r)+Math.abs(u.uCol.value.g-col.g)+Math.abs(u.uCol.value.b-col.b)>1e-4||Math.abs(u.uEdge.value.r-edge.r)+Math.abs(u.uEdge.value.g-edge.g)+Math.abs(u.uEdge.value.b-edge.b)>1e-4) bad.push(id+": not its side's colours");
           else if(Math.abs(u.uLine.value-lw)>1e-9||Math.abs(u.uCase.value-2*lw)>1e-9) bad.push(id+": a line of "+u.uLine.value+" px on "+u.uCase.value+", want "+lw+" on "+(2*lw)); }); }); }

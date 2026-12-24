@@ -10,7 +10,7 @@ Chromium's emulation. GitHub's run, on the pinned browser, is the official one. 
 
 | | Before (#121 at `8656288`) | This build |
 |---|---|---|
-| `austerlitz-command-map.html` | 3,270,618 bytes, md5 `eb86ae649ad3615cc2819ddea0f383b1` | 3,303,141 bytes, md5 `1ae7834b3f9e892500af721545154f38` |
+| `austerlitz-command-map.html` | 3,270,618 bytes, md5 `eb86ae649ad3615cc2819ddea0f383b1` | 3,303,241 bytes, md5 `386ffcb8b33233951f0ea9edf7123b6e` |
 
 ## 1. The map as entered
 
@@ -138,19 +138,20 @@ New checks: the live block `paperframe` (`tools/visual/paperframe.js`), four che
 
 ## 6. The checks
 
-"Here" is Chromium 159, one browser check at a time. This page is `1ae7834b…`, with #121 at `8656288` merged in.
+"Here" is Chromium 159, one browser check at a time. This page is `386ffcb8…`, with #121 at `8656288` merged in. "`1ae7834b…`" is the same but for one check of the self-test's own (section 8).
 
 | Check | On | Result | Time |
 |---|---|---|---|
 | `npm run build` | this page | the committed file | under 1 s |
-| `npm test` | this page | all 9 suites and the height guard pass | 6 min 1 s |
+| `npm test` | this page | all 9 suites and the height guard pass | 6 min 34 s |
 | `npm run check:data` | this page | all 143 guarded declarations identical; the reference is #121's own | 1 s |
 | `npm run check:chronology` | this page | 0 errors, 4 known warnings | 2 s |
 | `npm run check:baseline` | this page | passes on the hash recorded for it | under 1 s |
-| the live block `ux5`, here | this page | every check passes | 8 min 43 s |
-| `check:visual`'s six paper cases, here | the page before that merge | inside all their limits; `phone-390-paper` drops 15 labels (limit 17) | 8 min 10 s |
-| `check:contrast`, GitHub (Chromium 141) | the page before that merge | passes | 12 to 24 min in three runs |
-| `check:selftest`, GitHub (Chromium 141) | the page before that merge, with the numbers of section 4 | passes, 367 of 367 named checks and every live block | 65 to 80 min in three runs |
+| the live block `ux5`, here | `1ae7834b…` | every check passes | 8 min 43 s |
+| `tools/post-audit/outline-frame.js`, here | this page | the mended check passes twice whole and fails three times broken | 4 min 22 s |
+| `check:visual`'s six paper cases, here | the page before #121's last commit | inside all their limits; `phone-390-paper` drops 15 labels (limit 17) | 8 min 10 s |
+| `check:contrast`, GitHub (Chromium 141) | the page before #121's last commit | passes | 12 to 24 min in three runs |
+| `check:selftest`, GitHub (Chromium 141) | the page before #121's last commit, with the numbers of section 4 | passes, 367 of 367 named checks and every live block | 65 to 80 min in three runs |
 
 The GitHub times are the whole job's, on `5fc79a4` (runs 51530653817, 51530653064, 51530660258). The runs on the last commit, the full `check:visual` among them, are reported in pull request #122, with the local runs.
 
@@ -172,7 +173,16 @@ After a revert: `npm run build`, then the self-test's number of checks (`count` 
 
 The commits before these five (`4c49221` to `9fa9c99`) are the same work as it grew. Repairs had landed on top of earlier parts, so none of them could be reverted alone; `ab4e9dd` takes the five out again and the next five put them back whole. No pushed commit was rewritten.
 
-## 8. Not verified, and what stays uncertain
+## 8. A check mended on the way
+
+GitHub's self-test failed in two of three runs on `cb4b1d7`, each time on one line: an outline round the French Guard at 17:30. **The outline was right, and the check read it wrongly.** The check is Stage 8's and is in `main` too.
+
+- An outline on the ground keeps its buffer and only grows it. The check read the outline's last row at the end of the buffer. With room to spare there it read another point, or nothing at all, and "nothing at all" passed.
+- Measured on a fresh page, over the check's 1,240 outlines twice: 8 read wrongly, 2,155 not measured at all, and all 2,480 drawn as the rule says.
+- It now reads the part in use, and an outline it cannot read fails. It is stricter than before. Nothing a visitor sees changed.
+- `node tools/post-audit/outline-frame.js`: passes as it is and with room to spare in every buffer; fails on an outline a tenth too wide, or a unit off its place. The old check fails on the first two.
+
+## 9. Not verified, and what stays uncertain
 
 - Nothing was looked at on a real screen or phone, only on software drawing.
 - The 22 px margin is tuned to today's data (section 2).
