@@ -1314,6 +1314,15 @@ if(cerrs) process.exitCode=1;
   if(!/function plateFrame\(\)\{ return MAPCAM\.frame\(\)\.rect; \}/.test(src)) perr.push("the neatline does not stand round the rectangle the battle was framed in");
   if(!/lim\.max=Math\.max\(0\.8,fit\(FIELD\)\.wpp\*1\.5\);/.test(src)) perr.push("the zoom's limit is not the whole modelled ground's (1.5 times farther than its fit)");
   if(/plate/i.test(fnOf("mlPanels"))) perr.push("mlPanels reads the plate (the plate's obstacles would move MAPCAM's framing)");
+  /* PR 4: the sheet ends at the neatline (MA-32), in the picture's two passes and in the layer, only while the plate stands */
+  const clip=fnOf("plateClip"), sci=fnOf("plateScissor"), fx=fnOf("renderFX"), std=fnOf("renderStandard");
+  if(!/return plateOn\(\)&&b\?\[b\[0\]\+g,b\[1\]\+g,b\[2\]-g,b\[3\]-g\]:null;/.test(fnOf("plateClipBox"))||!/var b=PLATE\.box, g=PLATE\.IN\+2\.5;/.test(fnOf("plateClipBox"))) perr.push("the sheet is not cut at the neatline's inner line, or is cut while the plate is down");
+  if(!/depthTest:false, depthWrite:false/.test(clip)||!/renderOrder=1e6/.test(clip)||!/uC\.value\.copy\(PLATE\.surr\.mat\.color\)/.test(clip)) perr.push("the cut is not drawn last, without depth, in the surround's own colour");
+  if(!/\[ML\.root,document\.getElementById\("paperletters"\)\]\.forEach\(function\(e\)\{ if\(e&&e\.style\) e\.style\.clipPath=css; \}\);/.test(clip)) perr.push("the map layer and the base lettering are not cut at the neatline");
+  if(/requestRender\(/.test(fnOf("plateClip"))) perr.push("the cut asks for a frame of its own (it is laid before its frame is drawn; a frame more moved the label pass by the machine's speed)");
+  if((fnOf("plateSync").match(/plateClip\(VW,VH\);/g)||[]).length!==2) perr.push("plateSync does not lay the cut both as the plate stands and as it goes");
+  if(!/plateScissor\(true\);[^\n]*\n(?:(?!plateScissor)[\s\S])*?renderer\.render\(scene,camera\);\s*plateScissor\(false\);/.test(fx)||(fx.match(/plateScissor\(/g)||[]).length!==2||!/plateScissor\(false\);/.test(std)||/plateScissor\(true\)/.test(std)) perr.push("the label pass alone is not the one cut by the scissor, or a pass leaves it on");
+  if(!/if\(!q\)\{ if\(C\.sc\)\{ renderer\.setScissorTest\(false\); C\.sc=false; \} return; \}/.test(sci)) perr.push("plateScissor does not switch the scissor off again");
   if(!/plateSync\(VW,VH,panels\); panels=panels\.concat\(plateObstacles\(\)\);/.test(lay)) perr.push("mlLayout does not hand the layer the plate's obstacles after the panels it reads");
   if(!/if\(!plateOn\(\)\|\|!b\) return R;/.test(obs)) perr.push("the plate's obstacles are given while the plate does not stand");
   if(!/if\(i===undefined\)\{ i=curPhase; t=clock; \}/.test(words)||!/LABELS\.plate\.date\+" (?:\u00b7|\\u00b7) "\+fmtClock\(t\), t:P\.title, s:\(act\?act\.n\+" (?:\u00b7|\\u00b7) ":""\)\+phaseSpan\(i\)/.test(words)||!/var w0=plateWords\(\),/.test(fnOf("plateCartouche"))) perr.push("the cartouche's words are not the date, the clock, the phase's title, its act and span");

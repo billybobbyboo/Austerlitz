@@ -179,6 +179,10 @@ function judge(R,so){
     if(MEAN[r.vp]&&!(mean>=MEAN[r.vp])) f.push(w+"over the four hours "+mean.toFixed(2)+" of the twelve named, under "+MEAN[r.vp]);
     if((F.covered||["?"]).length) f.push(w+"under a panel: "+(F.covered||["?"]).slice(0,6).join(", "));
     if(H.some(x=>Math.abs(x.wpp-F.wpp)>1e-4)) f.push(w+"the frame changes with the hour: "+hs(x=>Math.abs(x.wpp-F.wpp)>1e-4,""));
+    /* part 2, the cut at the neatline: from the picture, as entered, zoomed out and dragged */
+    if(!r.outside||r.outside.px) f.push(w+"drawn outside the neatline, from the picture: "+JSON.stringify(r.outside));
+    if(!(r.sheet&&r.sheet.drawn)||r.sheet.drawn.some(x=>!x)) f.push(w+"zoomed out, a corner of the sheet not drawn: "+JSON.stringify(r.sheet&&r.sheet.drawn));
+    if(!(r.drag&&r.drag.past&&r.drag.past.share>=PAST)) f.push(w+"dragged by the mouse, the sheet still cut at the neatline it had: "+JSON.stringify(r.drag));
     if(!r.cartouche||H.some(x=>!x.cartouche||!x.words)) f.push(w+"no cartouche, or not the moment's words, at "+hs(x=>!x.cartouche||!x.words,"(or as entered)"));
     if(H.some(x=>x.outside.length)) f.push(w+"items of the layer beyond the neatline: "+hs(x=>x.outside.length,""));
     const S=r.sheet||{}, B=r.back||{}, G=r.drag||{}; if(!S.whole||S.neatline||S.framed) f.push(w+"zoomed out by the wheel to its limit the whole sheet is not in the free map, or the plate still stands: "+JSON.stringify(S));

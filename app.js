@@ -3952,7 +3952,9 @@ function renderFX(){
   renderer.autoClear=false;
   scene.background=null;
   renderer.shadowMap.autoUpdate=false;
+  plateScissor(true);   /* PR 4 (MA-32): no marker, glyph or ring beyond the paper plate's neatline */
   renderer.render(scene,camera);
+  plateScissor(false);
   renderer.shadowMap.autoUpdate=sau;
   scene.background=bg;
   renderer.autoClear=ac;
@@ -3980,7 +3982,7 @@ function setFXEnabled(on){
   }
 }
 function renderStandard(){
-  camera.layers.enableAll();
+  camera.layers.enableAll(); plateScissor(false);   /* PR 4: one pass here, cut by the plate's own sheet; no scissor left behind by a post pass that failed */
   var s=renderer.getDrawingBufferSize(new THREE.Vector2()); gdepthPass(s.x,s.y);   /* Stage 8, 8B (decision 241) */
   OUTLINE.px.value=s.x/(renderer.domElement.clientWidth||innerWidth);
   renderer.setRenderTarget(null);
@@ -5377,6 +5379,36 @@ function plateSurround(on){
   }
   if(S.mesh.visible!==!!on){ S.mesh.visible=!!on; requestRender(2); }
 }
+/* PR 4 (MA-32): the sheet ends at the neatline. While the plate stands nothing of the map is drawn outside it: in the world pass a sheet of the surround's own
+   colour over everything beyond the neatline's inner line, drawn last and without depth, so that the bloom, the exposure, the tone curve and the
+   vignette take it as they take the surround beside it; in the label pass, which is not graded, the renderer's scissor (plateScissor, renderFX), the
+   standard path drawing both in one pass under the sheet; the map layer and the base lettering, laid out inside it already (plateObstacles), cut at it
+   too, so that a label fading where it last stood stays inside. When the plate stands down (a pan, a zoom, Clean) the sheet is whole again */
+PLATE.clip={mesh:null, mat:null, key:"", sc:false};
+function plateClipBox(){ var b=PLATE.box, g=PLATE.IN+2.5; return plateOn()&&b?[b[0]+g,b[1]+g,b[2]-g,b[3]-g]:null; }   /* the middle of the 1 px inner line */
+function plateClip(VW,VH){
+  var q=plateClipBox(), C=PLATE.clip, k=q?q.join(",")+"|"+VW+"x"+VH:"";
+  if(!C.mesh&&q){
+    C.mat=new THREE.ShaderMaterial({uniforms:{uC:{value:new THREE.Color()}}, vertexShader:"void main(){ gl_Position=vec4(position.xy,0.0,1.0); }",
+      fragmentShader:"uniform vec3 uC; void main(){ gl_FragColor=vec4(uC,1.0);\n#include <encodings_fragment>\n}", depthTest:false, depthWrite:false, transparent:true, fog:false, side:THREE.DoubleSide});
+    var g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.BufferAttribute(new Float32Array(24),3)); g.setIndex([0,1,5,0,5,4, 1,2,6,1,6,5, 2,3,7,2,7,6, 3,0,4,3,4,7]);
+    C.mesh=new THREE.Mesh(g,C.mat); C.mesh.renderOrder=1e6; C.mesh.frustumCulled=false; C.mesh.visible=false; C.mesh.name="plate-clip"; scene.add(C.mesh); }
+  if(!C.mesh) return;
+  if(q) C.mat.uniforms.uC.value.copy(PLATE.surr.mat.color);
+  if(k===C.key) return;
+  C.key=k; C.mesh.visible=!!q;   /* no frame asked for: the layer's pass, which calls this, stands before its frame's drawing (renderFrameNow) */
+  var css=q?"inset("+q[1]+"px "+(VW-q[2])+"px "+(VH-q[3])+"px "+q[0]+"px)":"";
+  [ML.root,document.getElementById("paperletters")].forEach(function(e){ if(e&&e.style) e.style.clipPath=css; });
+  if(!q) return;
+  var P=C.mesh.geometry.attributes.position, x=function(v){ return v/VW*2-1; }, y=function(v){ return 1-v/VH*2; };   /* the screen's corners, then the box's, as the frustum has them */
+  [[-1,1],[1,1],[1,-1],[-1,-1],[x(q[0]),y(q[1])],[x(q[2]),y(q[1])],[x(q[2]),y(q[3])],[x(q[0]),y(q[3])]].forEach(function(v,i){ P.setXYZ(i,v[0],v[1],0); });
+  P.needsUpdate=true;
+}
+function plateScissor(on){
+  var q=on?plateClipBox():null, C=PLATE.clip;
+  if(!q){ if(C.sc){ renderer.setScissorTest(false); C.sc=false; } return; }
+  renderer.setScissor(q[0],viewH()-q[3],q[2]-q[0],q[3]-q[1]); renderer.setScissorTest(true); C.sc=true;   /* three's y from the foot */
+}
 /* the cartouche's words: the date, the clock, the phase's title, its act and span (the act's line below 720 px left out) */
 function plateWords(i,t){
   if(i===undefined){ i=curPhase; t=clock; }   /* the moment; plateSlot asks for each phase's */
@@ -5425,11 +5457,12 @@ function plateCartouche(f,b,VW,VH,panels){
 function plateSync(VW,VH,panels){
   var on=plateOn(), nl=document.getElementById("neatline"), ct=document.getElementById("cartouche");
   plateSurround(mode==="staff");
-  if(!on){ if(nl&&!nl.hidden) nl.hidden=true; if(ct&&!ct.hidden) ct.hidden=true; PLATE.box=PLATE.frame=PLATE.cart=null; PLATE.nk=PLATE.pk=""; return; }
+  if(!on){ if(nl&&!nl.hidden) nl.hidden=true; if(ct&&!ct.hidden) ct.hidden=true; PLATE.box=PLATE.frame=PLATE.cart=null; PLATE.nk=PLATE.pk=""; plateClip(VW,VH); return; }
   var f=plateFrame(), o=PLATE.OUT, b=[f[0]-o,f[1]-o,f[2]+o,f[3]+o], nk=b.join(",");
   if(nl){ if(nk!==PLATE.nk){ nl.style.transform="translate("+b[0]+"px,"+b[1]+"px)"; nl.style.width=(b[2]-b[0])+"px"; nl.style.height=(b[3]-b[1])+"px"; } if(nl.hidden) nl.hidden=false; }
   PLATE.nk=nk; PLATE.frame=f; PLATE.box=b;
   plateCartouche(f,b,VW,VH,panels);
+  plateClip(VW,VH);
 }
 /* what the plate hands the map layer as panels (mlLayout): the cartouche while drawn, and the screen outside the neatline (its inner edge PLATE.IN px
    inside its box, the 1 px line's inner side) */
@@ -11130,6 +11163,29 @@ function ux5Checks(){
   if(playing) stopPlay();
   try{
     if(commandView!=="none") setCommandView("none");
+    var N6="the sheet ends at the neatline (December 2026 roadmap, PR 4; MA-32): while the plate stands a sheet of the surround's colour drawn last over everything beyond its inner line, the label pass cut there, the map layer and the base lettering too; whole again after a pan, in Clean and on the landscape";
+    guard(N6,function(){
+      var bad=[], C=PLATE.clip, L=document.getElementById("paperletters"), calls=[]; if(PHONE){ ck(N6,true,"below 720 px: no neatline, the sheet whole"); return; }
+      function css(e){ var m=/inset\(([^)]*)\)/.exec(e.style.clipPath||""); return m?m[1].split(/[ ,]+/).map(parseFloat):null; }
+      function stands(tag){ var nb=box("neatline"), VW=renderer.domElement.clientWidth, VH=viewH(); if(!nb||!C.mesh||!C.mesh.visible){ bad.push(tag+": the neatline or the sheet over what is beyond it not drawn"); return; }
+        var P=C.mesh.geometry.attributes.position, q=[(P.getX(4)+1)/2*VW,(1-P.getY(4))/2*VH,(P.getX(6)+1)/2*VW,(1-P.getY(6))/2*VH];   /* the hole in it, read from its own corners */
+        for(var i=0;i<4;i++){ if(Math.abs(P.getX(i))!==1||Math.abs(P.getY(i))!==1) bad.push(tag+": the sheet does not reach the screen's corner "+i);
+          var s=i<2?1:-1; if(!(s*(q[i]-nb[i])>=3.99&&s*(q[i]-nb[i])<=5.01)) bad.push(tag+": the hole's side "+i+" at "+q[i].toFixed(2)+", not on the neatline's inner line ("+nb[i]+")"); }
+        if(C.mat.depthTest||C.mat.depthWrite||!(C.mesh.renderOrder>=1e6)||C.mat.uniforms.uC.value.getHex()!==PLATE.surr.mat.color.getHex()) bad.push(tag+": the sheet not drawn last, without depth, in the surround's colour");
+        [["the map layer",ML.root],["the base lettering",L]].forEach(function(e){ var c=css(e[1]), w=[q[1],VW-q[2],VH-q[3],q[0]]; if(!c||c.length!==4||c.some(function(v,i){ return Math.abs(v-w[i])>0.5; })) bad.push(tag+": "+e[0]+" not cut at the neatline"); }); return q; }
+      function whole(tag){ if(C.mesh&&C.mesh.visible||css(ML.root)||css(L)) bad.push(tag+": the sheet still cut"); }
+      setClock(570,{instant:true,force:true,camera:false}); enter(); var q=stands("as entered");
+      if(q&&FX.on){ var ss=renderer.setScissor, st=renderer.setScissorTest, rr=renderer.render, on=false;
+        renderer.setScissor=function(x,y,w,h){ calls.push([x,y,w,h]); return ss.apply(renderer,arguments); }; renderer.setScissorTest=function(b){ on=b; return st.apply(renderer,arguments); };
+        renderer.render=function(sc,cm){ if(sc===scene) calls.push(on?"cut":"whole"); };   /* the passes counted, none drawn */
+        try{ renderFX(); } finally { renderer.setScissor=ss; renderer.setScissorTest=st; renderer.render=rr; }
+        var want=["whole",[q[0],viewH()-q[3],q[2]-q[0],q[3]-q[1]],"cut"];
+        if(calls.length!==3||calls[0]!==want[0]||calls[2]!==want[2]||want[1].some(function(v,i){ return Math.abs(v-calls[1][i])>0.5; })||on) bad.push("the passes "+JSON.stringify(calls)+(on?", the scissor left on":"")+", not "+JSON.stringify(want)); requestRender(2); }
+      MAPCAM.pan(40,0); updateVisibility(); mlLayout(); whole("after a pan");
+      enter(); stands("framed again"); setPresentation("map"); updateVisibility(); mlLayout(); whole("in Clean"); setPresentation("study");
+      enter(); setMode("terrain"); updateVisibility(); mlLayout(); whole("on the landscape");
+      ck(N6,!bad.length,bad.length?"WRONG: "+bad.slice(0,8).join("; "):"cut at "+q.map(function(v){ return +v.toFixed(1); }).join(", ")+(FX.on?"; the world pass whole, the label pass cut":"")+"; whole after a pan, in Clean and on the landscape");
+    });
     var N1="the paper plate as entered (UI/UX step 5, UA-08): north up, the field as it lies ("+GEOREF.ROT_DEG.toFixed(2)+" degrees from the screen's axes), the neatline round the free map, the surround in the paper's tone, the contours drawn";
     guard(N1,function(){
       var bad=[]; setClock(570,{instant:true,force:true,camera:false}); enter();
