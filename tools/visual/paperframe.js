@@ -185,6 +185,11 @@ function judge(R,so){
     if(!(r.drag&&r.drag.past&&r.drag.past.share>=PAST)) f.push(w+"dragged by the mouse, the sheet still cut at the neatline it had: "+JSON.stringify(r.drag));
     if(!r.cartouche||H.some(x=>!x.cartouche||!x.words)) f.push(w+"no cartouche, or not the moment's words, at "+hs(x=>!x.cartouche||!x.words,"(or as entered)"));
     if(H.some(x=>x.outside.length)) f.push(w+"items of the layer beyond the neatline: "+hs(x=>x.outside.length,""));
+    /* part 3, the heights and the stream, and the names clear of the leader lines */
+    if(H.some(x=>!(x.t%60)&&!x.heights)) f.push(w+"the Pratzen Heights not lettered at "+hs(x=>!(x.t%60)&&!x.heights,""));
+    if(H.some(x=>!(x.t%60)&&!x.goldbach)) f.push(w+"the Goldbach not lettered at "+hs(x=>!(x.t%60)&&!x.goldbach,""));
+    const K=H.reduce((a,x)=>a+(x.struck||[]).length,0), A=H.reduce((a,x)=>a+x.twelve+(x.heights?1:0)+(x.goldbach?1:0),0);
+    if(H.some(x=>!x.struck)||!(K<=STRUCK*A)) f.push(w+"a leader line runs through "+K+" of the "+A+" names over the hours, more than "+100*STRUCK+"%");
     const S=r.sheet||{}, B=r.back||{}, G=r.drag||{}; if(!S.whole||S.neatline||S.framed) f.push(w+"zoomed out by the wheel to its limit the whole sheet is not in the free map, or the plate still stands: "+JSON.stringify(S));
     if(!B.same||!B.neatline||!B.framed) f.push(w+"the Overview's button did not bring the frame back: "+JSON.stringify(B));
     if(G.neatline!==false||G.framed!==false) f.push(w+"dragged by the mouse, the plate still stands: "+JSON.stringify(G));
