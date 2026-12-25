@@ -1,0 +1,186 @@
+{
+ "runs": [
+  {
+   "id": "phone-pan",
+   "view": "phone",
+   "kind": "pan",
+   "real": false,
+   "point": false,
+   "select": null,
+   "reading": null,
+   "touch": true,
+   "frames": 91,
+   "moving": 73,
+   "jumps": 1,
+   "pops": 57,
+   "lod": 0,
+   "flicker": 0,
+   "overlapFrames": 0,
+   "keepHidden": 0,
+   "keepHiddenKeys": [],
+   "remnantBad": 0,
+   "unknownDrawn": 0,
+   "heldFrames": 830,
+   "restJumps": 0,
+   "restPops": 6,
+   "track": {
+    "on": 275,
+    "inView": 696,
+    "terrain": 0,
+    "placement": 421,
+    "episodes": 27,
+    "longestMs": 1367,
+    "formations": 14
+   },
+   "end": "idle",
+   "msMed": 1.1,
+   "msP95": 2.7,
+   "secs": 15.1,
+   "key": "phone-pan+touch",
+   "vis": [
+    257,
+    696,
+    1367
+   ],
+   "visFail": []
+  }
+ ],
+ "long": [
+  {
+   "id": "phone-long",
+   "view": "phone",
+   "from": 540,
+   "to": 720,
+   "frames": 1539,
+   "playFrames": 1508,
+   "evInView": 1023,
+   "evDrawn": 485,
+   "evShare": 0.474,
+   "clockFrom": 540.1666666666666,
+   "clockTo": 720,
+   "keepHidden": 0,
+   "keepHiddenKeys": [],
+   "overlapFrames": 0,
+   "unknownDrawn": 0,
+   "forms": [
+    {
+     "id": "c_iv",
+     "playInView": 1508,
+     "playShare": 0.792,
+     "longestMin": 3.33,
+     "longestMs": 667
+    },
+    {
+     "id": "c_iii",
+     "playInView": 1047,
+     "playShare": 0.669,
+     "longestMin": 18.17,
+     "longestMs": 4433
+    },
+    {
+     "id": "c_v",
+     "playInView": 209,
+     "playShare": 0.56,
+     "longestMin": 7.43,
+     "longestMs": 1533
+    },
+    {
+     "id": "c_cav",
+     "playInView": 538,
+     "playShare": 0.383,
+     "longestMin": 18.33,
+     "longestMs": 5667
+    },
+    {
+     "id": "c_i",
+     "playInView": 1025,
+     "playShare": 0.701,
+     "longestMin": 4.83,
+     "longestMs": 1333
+    },
+    {
+     "id": "c_gd",
+     "playInView": 773,
+     "playShare": 0.422,
+     "longestMin": 8.77,
+     "longestMs": 2667
+    },
+    {
+     "id": "col4",
+     "playInView": 1508,
+     "playShare": 0.569,
+     "longestMin": 15,
+     "longestMs": 5333
+    },
+    {
+     "id": "constantine",
+     "playInView": 1508,
+     "playShare": 0.436,
+     "longestMin": 15.33,
+     "longestMs": 4967
+    },
+    {
+     "id": "gqg",
+     "playInView": 253,
+     "playShare": 0.542,
+     "longestMin": 8.5,
+     "longestMs": 2333
+    },
+    {
+     "id": "c_gren",
+     "playInView": 603,
+     "playShare": 0.194,
+     "longestMin": 18.33,
+     "longestMs": 5633
+    },
+    {
+     "id": "ahq",
+     "playInView": 1508,
+     "playShare": 0.482,
+     "longestMin": 17.67,
+     "longestMs": 5533
+    },
+    {
+     "id": "buxhowden",
+     "playInView": 1231,
+     "playShare": 0.65,
+     "longestMin": 13.67,
+     "longestMs": 3367
+    },
+    {
+     "id": "lich",
+     "playInView": 1026,
+     "playShare": 0.292,
+     "longestMin": 18.33,
+     "longestMs": 5667
+    },
+    {
+     "id": "bag",
+     "playInView": 51,
+     "playShare": 0.529,
+     "longestMin": 3,
+     "longestMs": 600
+    }
+   ],
+   "secs": 22.5
+  }
+ ],
+ "build": "before.html",
+ "md5": "386ffcb8b33233951f0ea9edf7123b6e",
+ "chromium": "159.0.8154.112",
+ "variant": null,
+ "eval": null,
+ "console": [
+  "warning: [.WebGL-0x2b94020cc000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x2b94020cc000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x2b94020cc000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x2b94020cc000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "secs": 81,
+ "totals": {
+  "jumps": 0,
+  "pops": 0,
+  "lod": 0,
+  "flicker": 0
+ }
+}

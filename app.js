@@ -4149,10 +4149,10 @@ function actOf(ph){
   for(var i=0;i<ACTS.length;i++) if(ACTS[i].phases.indexOf(ph)>=0) return ACTS[i];
   return ACTS[0];
 }
-function eventGlyph(side,kind){
+function eventGlyph(side,kind,deep){   /* deep (PR 5): the side's deep tone, for a phone's paper map */
   var cv=document.createElement("canvas"); cv.width=cv.height=128;
   var x=cv.getContext("2d");
-  var col = TOKENS.sym.side[side==="fr"?"fr":"al"].light;
+  var col = TOKENS.sym.side[side==="fr"?"fr":"al"][deep?"deep":"light"];
   x.strokeStyle=col; x.lineWidth=5;
   x.beginPath(); x.arc(64,64,38,0,Math.PI*2); x.stroke();
   x.lineWidth=3.5;
@@ -4293,7 +4293,18 @@ function cleanViewHidesEvents(){ return presentation==="map"; }
    Run after updateVisibility has set their opacities (each drawn frame, and settle). Stage 8, implementation PR 8B (decision 241;
    docs/STAGE8_SPEC.md section 7.1 and 0.3.1 item 6): 64 px, from decision 57's 192, for both (a design value: Part A's `a-calm`). */
 var SYM_MAX_PX=64, SYM_FADE=[4,12];
+/* the December 2026 roadmap's PR 5, part 3: on a phone (mlPhone()) an event's glyph is its one mark on the map but for the event drawn with its words, and what a
+   finger opens it by, so it is drawn at least SYM_MIN_PHONE px across (its ring and rays then about 22 px; until PR 5 4 px on the paper map as entered, the
+   words beside it), and on the paper map in its side's deep tone, as the counters there (the light tone is drawn for the dark landscape). The label layer
+   keeps clear of the disc as drawn (k.r). A design value */
+var SYM_MIN_PHONE=28;
 function symbolSizes(){
+  symbolSizesAt();
+  var ph=mlPhone(), dp=ph&&mode==="staff";
+  eventMarks.forEach(function(k){ if(!!k.deep===dp) return; k.deep=dp; k.map0=k.map0||k.m.map; k.m.map=dp?(k.map1||(k.map1=eventGlyph(k.e.side,k.e.kind,true))):k.map0; });
+  if(ph) eventMarks.forEach(function(k){ var f=SYM_MIN_PHONE*worldPerPx(k.world)/k.sp.scale.x; if(f>1){ k.sp.scale.multiplyScalar(f); k.r*=f; } });
+}
+function symbolSizesAt(){
   if(camera.isOrthographicCamera){   /* the paper map: drawn at their authored size, as before (no eye stands among them) */
     var reset=function(o,sp){ o.fade=1; o.r=o.r0; if(sp) sp.scale.set(o.s0,o.s0,1); if(o.op0!==undefined&&sp) sp.material.opacity=o.op0; };
     eventMarks.forEach(function(k){ reset(k,k.sp); }); ovMarkers.forEach(function(m){ reset(m,m.sp); }); planMarkers.forEach(function(m){ reset(m,m.sp); });
@@ -5777,6 +5788,21 @@ function mlAgeAfter(order){
    only orders and draws what they allow. No tier changes a label's box, so every placement outside Play is the placement before step 2.
    MLT.LIVE is the audit's prototype's; MLT.PRI and MLT.GROW are design values; tools/visual/ux2.js holds the behaviour */
 var MLT={LIVE:0.3, PRI:1.5, GROW:2, on:false, calm:false, cast:null, live:{}, ev:{}, vw:0, stats:{t1:0,grown:0}};
+/* the December 2026 roadmap's PR 5 (docs/audit-2026-12/ROADMAP.md; MA-20, UA-14): the map layer on a phone (MLP.on: mlPhone()). On the Landscape
+   with counters and on the paper map a counter is its frame alone (symbols.js counterHTML's bare: side, arm, echelon, nation, grade, status), its name plate shown only
+   for the selection, for a formation a live event names (MLP.ev, by the Landscape's own rule of a live event and what it names, MLT) and for the counter
+   hovered or with the keyboard's focus. MLP.ev holds the counter that stands on the map for the formation named: its own, or its corps' where the map draws
+   the corps; a headquarters stands for itself alone (the Landscape's rule goes up to it, and every French event would name Napoleon's). Its spoken name,
+   its place in the keyboard's order and its press are as before. Under "Whose eyes?" a formation is named so only by an event whose side that headquarters
+   commands, once begun (leadEvent's rule): a name standing out must not tell what the headquarters does not know */
+var MLP={on:false, ev:{}};
+function mlPhonePrep(){
+  MLP.on=mlPhone(); MLP.ev={};
+  if(!MLP.on||mode==="terrain"||!eventGroup||!eventGroup.visible) return;
+  function drawn(id){ var r=aggregates[id], u=units[id]; return !!((r&&r.show&&r.p)||(u&&u.show&&u.p)); }
+  EVENTS.forEach(function(e){ if(!(evWeight(e,clock)>MLT.LIVE)||(commandView!=="none"&&!(e.side===commandView&&evWindow(e)[0]<=clock))) return;
+    (e.forms||[]).forEach(function(id){ for(var x=id,g=0;x&&FORMATIONS[x]&&g<6;x=FORMATIONS[x].parent,g++) if(drawn(x)&&(x===id||FORMATIONS[x].arm!=="hq")){ MLP.ev[x]=1; break; } }); });
+}
 function mlTierPrep(){
   MLT.on=(mode==="terrain"); MLT.calm=MLT.on&&presentation==="watch"&&!!playing; MLT.live={}; MLT.ev={};
   if(!MLT.on||!eventGroup||!eventGroup.visible) return;
@@ -5784,6 +5810,10 @@ function mlTierPrep(){
     MLT.live[e.id]=1;
     (e.forms||[]).forEach(function(id){ for(var x=id,g=0;x&&FORMATIONS[x]&&g<6;x=FORMATIONS[x].parent,g++) MLT.ev[x]=1; }); }
 }
+/* PR 5, part 3 (UA-14): a phone draws one event's words at a time, on every map: the event that leads the caption (leadEvent, PHASE_LEAD), or, while a visitor has
+   an event open, that one. Null where none leads (under a reading, an event that headquarters does not know). The others keep their glyph, which a tap
+   opens (pickAt), and their marker on the timeline */
+function mlPhoneEvent(){ if(selection&&selection.kind==="e") return selection.id; var e=leadEvent(clock); return e?e.id:null; }
 /* the opening's step in place of the clock's: its cast tier 2, tier 3 not drawn (after mlTierPrep, which stays as it was for every other view) */
 function mlCast(){ MLT.cast=MLT.on?openingCast():null; if(MLT.cast){ MLT.calm=true; MLT.ev=MLT.cast; } }
 /* the surface a drawn item stands on, by its tier ("" as before step 2, "1" the accent plate, "2" the plate, "q" none); prot: the keyboard's
@@ -5827,14 +5857,18 @@ function mlCollect(){
     var f=FORMATIONS[id], w=W(rec.p[0],rec.p[1]), gy=displayHeight(w[0],w[1]), S=fstate(id);
     var sel=isSel("f",id), inFam=!!(fam&&fam[id]), hov=(ML.hover===id), fo=(foc===id);
     var near=mlBandAt("full:"+id,viewDistTo(_mlV.set(w[0],gy,w[1])))<ML_FULL_DIST;   /* Stage 8, 8C: held inside the band while the view moves */
-    var o={st:S.st,cf:S.cf,sel:sel,paper:paper,dim:!!(highlight&&!highlight[id]),know:S.know,full:sel||inFam||hov||fo||near,
-           strength:S.strength,commander:shortCommander(f)};
+    var bare=MLP.on&&!(sel||MLP.ev[id]);   /* PR 5: on a phone the name by the rule (MLP); whole, as before, for the selected; the hovered and the focused, mlFocusName */
+    var o={st:S.st,cf:S.cf,sel:sel,paper:paper,dim:!!(highlight&&!highlight[id]),know:S.know,full:MLP.on?sel:sel||inFam||hov||fo||near,
+           strength:S.strength,commander:shortCommander(f),phone:MLP.on};
     var it=mlItem("c:"+id,"mlc"+(f.arm==="hq"?" mlc-hq":"")); it.hq=(f.arm==="hq");
-    mlContent(it,["c",o.st,o.cf,sel?1:0,paper?1:0,o.dim?1:0,o.know,o.full?1:0,o.strength].join("|"),counterHTML(f,o));
+    if(!!it.phc!==(MLP.on&&!sel)){ it.phc=MLP.on&&!sel; it.el.classList.toggle("mlc-ph",it.phc); }   /* no room kept at the frame's left for the selection's outline */
+    if(!!it.bare!==bare){ it.bare=bare; it.el.classList.toggle("mlc-bare",bare); }
+    mlContent(it,["c",o.st,o.cf,sel?1:0,paper?1:0,o.dim?1:0,o.know,o.full?1:0,o.strength].concat(MLP.on?["phone",bare?1:0]:[]).join("|"),counterHTML(f,o));
     it.world.set(w[0],gy+2.2,w[1]);
     it.gp=(it.gp||new THREE.Vector3()).set(w[0],gy+0.3,w[1]);
     var base=3+rank(f,S.strength);
-    add(it,{cat:"counter",mode:"counter",pri:sel?0:(hov||fo)?0.5:inFam?1:mlPriX(id,base),base:base,keep:sel||hov||fo||inFam,
+    it.up=(hov||fo)&&(!MLP.on||it.up||!it.on);   /* PR 5: on a phone's map one already drawn keeps its place under the pointer or the focus (mlFocusName), one not drawn comes first */
+    add(it,{cat:"counter",mode:"counter",pri:sel?0:it.up?0.5:inFam?1:mlPriX(id,base),base:base,keep:sel||it.up||inFam,
             fid:id,pick:{kind:"f",id:id},ground:it.gp,acl:6,aria:counterLabel(f,o)});
   }
   Object.keys(aggregates).forEach(function(id){ var r=aggregates[id]; if(r.show&&r.p) counter(id,r); });
@@ -5855,7 +5889,8 @@ function mlCollect(){
     if(it.selC!==sel){ it.el.classList.toggle("mln-sel",sel); it.selC=sel; }
   });
   /* the moments of the battle: every live event's label is kept (decision 39) */
-  if(eventGroup&&eventGroup.visible) eventMarks.forEach(function(k){ if(!k.labelOn) return;
+  var ph=mlPhone(), one=ph?mlPhoneEvent():null;   /* PR 5: on a phone one event's words, no more */
+  if(eventGroup&&eventGroup.visible) eventMarks.forEach(function(k){ if(!k.labelOn||(ph&&k.e.id!==one)) return;
     var sel=isSel("e",k.e.id);
     text("e:"+k.e.id,"event","mlt-serif",evMapText(k.e),LB.annotation,k.world,{pri:sel?0:4+(1-evWeight(k.e,clock))*0.5,base:4,keep:true,r:2.1,acl:3,
       tier:MLT.live[k.e.id]?1:0,   /* UI/UX step 2: a live event, tier 1; a selected one whose weight has fallen, tier 2 by its protection */
@@ -6196,6 +6231,22 @@ function mlGrow(elig,VW,VH,panels,obst){
     if(!!g!==!!it.growC){ it.el.classList.toggle("ml-t1g",!!g); it.growC=!!g; } });
   MLT.stats.t1=n1; MLT.stats.grown=ng;
 }
+/* the December 2026 roadmap's PR 5 (MLP): the keyboard's focus or the pointer on a counter drawn without its name shows the name (.mlc-foc). The counter is laid out
+   in the box it has without it, so that neither moves anything (A-2; a counter that moved from under the pointer would lose it); the wider box is drawn over the
+   others where the frame stands, moved only as far as the screen and the panels ask. A forced one (no room, or behind the ground) is widened where it was forced */
+function mlFocusName(fit,elig,VW,VH,panels){
+  elig.forEach(function(it){ var f=(it===fit||it.key==="c:"+ML.hover)&&!!it.bare&&it.state==="on"; if(!!it.focC!==f){ it.el.classList.toggle("mlc-foc",f); it.focC=f; it.w2=0; }
+    if(f) mlNameBox(it,VW,VH,panels); else it.fbox=null; });
+}
+function mlNameBox(fit,VW,VH,panels){
+  if(!fit.w2){ var r=fit.el.getBoundingClientRect(); fit.w2=Math.ceil(r.width||0); fit.h2=Math.ceil(r.height||0); }
+  var w=fit.w2, h=fit.h2, x=Math.max(4,Math.min(VW-w-4,fit.rect[0])), y=Math.max(4,Math.min(VH-h-4,fit.rect[1]));
+  function hit(x,y){ for(var i=0;i<panels.length;i++){ var q=panels[i]; if(x<q[2]&&x+w>q[0]&&y<q[3]&&y+h>q[1]) return q; } return null; }
+  for(var n=0;n<4;n++){ var q=hit(x,y); if(!q) break;
+    var c=[[q[0]-w-4,y],[x,q[1]-h-4],[q[2]+4,y],[x,q[3]+4]].filter(function(p){ return p[0]>=4&&p[1]>=4&&p[0]+w<=VW-4&&p[1]+h<=VH-4; })
+      .sort(function(a,b){ return Math.hypot(a[0]-x,a[1]-y)-Math.hypot(b[0]-x,b[1]-y); }); if(!c.length) break; x=c[0][0]; y=c[0][1]; }
+  fit.fbox=[x,y,x+w,y+h];
+}
 /* the pass */
 function mlLayout(){
   if(!ML.root) return;
@@ -6208,6 +6259,7 @@ function mlLayout(){
   if(MLT.vw!==window.innerWidth){ MLT.vw=window.innerWidth; for(var kw in ML.items) ML.items[kw].w1=0; }
   mlLegendFit(VW,VH);
   mlPriPrep();   /* WP-07 (decision 299): the order's Play terms for this pass */
+  mlPhonePrep();   /* PR 5: a phone's named counters */
   mlTierPrep(); mlCast();  /* the opening's cast (MA-21), then nothing else changed; UI/UX step 2: the Landscape's tiers for this pass */
   var list=mlCollect(), panels=mlPanels();
   plateSync(VW,VH,panels); panels=panels.concat(plateObstacles());   /* UI/UX step 5: the paper plate, and what it hands the layer (never MAPCAM) */
@@ -6239,7 +6291,7 @@ function mlLayout(){
     if(q.eFrame!==ML.frame&&q.disp){ if(document.activeElement===q.el) lostFocus=q; q.el.style.display="none"; q.disp=false; q.on=false; q.el.classList.remove("on"); q.tx=null; } }
   /* Stage 8, 8C: an item is measured at its own size, the size the layout places (the far step leaves every placement as it was); then the
      far step's smaller size, drawn inside that box */
-  dirty.forEach(function(it){ if(it.farC){ it.el.classList.remove("ml-far"); it.farC=false; } if(it.growC){ it.el.classList.remove("ml-t1g"); it.growC=false; } });
+  dirty.forEach(function(it){ if(it.focC){ it.el.classList.remove("mlc-foc"); it.focC=false; } if(it.farC){ it.el.classList.remove("ml-far"); it.farC=false; } if(it.growC){ it.el.classList.remove("ml-t1g"); it.growC=false; } });
   dirty.forEach(function(it){ var r=it.el.getBoundingClientRect(); it.w=Math.ceil(r.width||0); it.h=Math.ceil(r.height||0); it.dirty=false; it.fdirty=true; it.w1=0; });
   /* UI/UX step 2: a live event's label is laid out in the box it has at t-ui, the box it had before step 2, so that no other label's place changes
      with its size; its box at t-live (.ml-t1g) is measured beside it and drawn where it stands clear (mlGrow, after the placement) */
@@ -6334,6 +6386,7 @@ function mlLayout(){
     if(!pick){ var x0=Math.max(4,Math.min(VW-fw-4,cands[0][0])), y0=Math.max(4,Math.min(VH-fh-4,cands[0][1])); pick=[x0,y0,x0+fw,y0+fh]; }
     fit.rect=pick; fit.state="on"; fit.lead=true; fit.forced=true; fit.el.classList.add("ml-forced");
   }
+  mlFocusName(fit,elig,VW,VH,panels);   /* PR 5: a phone's bare counter with the focus, its name drawn over the others */
   mlGrow(elig,VW,VH,panels,obst);   /* UI/UX step 2: a live event's plate at t-live where it stands clear */
   var nlines=PHONE?plateLines(elig,VW,VH):null;   /* PR 4: on a phone a name stands clear of the layer's leader lines */
   if(!plPre&&!plMid) plateLetters(VW,VH,panels,obst,ML.taken.concat(elig.filter(function(it){ return it.grow; }).map(function(it){ return [it.grow[0],it.grow[1],it.grow[0]+it.w1,it.grow[1]+it.h1]; })),vnamed,nlines);   /* UI/UX step 5: else after the layer, in the room it leaves */
@@ -6364,13 +6417,15 @@ function mlLayout(){
     if(on){ var sf=mlSurface(it,it.forced||it.el===foc); if(sf==="1") st.t1++; else if(sf==="2"&&it.tier===2) st.t2++; else if(it.tier===3) st.t3++; if(sf!=="q") st.fills++; }
     if(on){ var x=Math.round(it.rect[0]), y=Math.round(it.rect[1]), dw=it.w, dh=it.h;
       if(it.farC&&it.fw>0){ nfar++; x=Math.round(it.rect[0]+mlAlign(it.rect[0]-it.sx,it.w,it.fw)); y=Math.round(it.rect[1]+mlAlign(it.rect[1]-it.sy,it.h,it.fh)); dw=it.fw; dh=it.fh; }   /* Stage 8, 8C: the far step's words inside its box */
+      if(it.fbox){ x=Math.round(it.fbox[0]); y=Math.round(it.fbox[1]); dw=it.w2; dh=it.h2; }   /* PR 5: the focused counter with its name */
       if(it.grow){ x=Math.round(it.grow[0]); y=Math.round(it.grow[1]); dw=it.w1; dh=it.h1; }   /* UI/UX step 2: a live event's plate at t-live, round the box laid out */
       var tx=x+","+y;
       if(it.tx!==tx){ it.el.style.transform="translate("+x+"px,"+y+"px)"; it.tx=tx; }
       it.lastOn=[x,y];
       if(it.mode==="counter"){ _mlW.copy(it.ground).project(camera);
         var g=[(_mlW.x*0.5+0.5)*VW,(-_mlW.y*0.5+0.5)*VH], foot=[x+it.ox,y+it.oy];
-        mlLine(s,g,it.lead?mlNear([x,y,x+it.w,y+it.h],g[0],g[1]):foot,C); }
+        var led=it.lead||!!it.fbox&&(Math.abs(it.fbox[0]-it.rect[0])>1||Math.abs(it.fbox[1]-it.rect[1])>1);
+        mlLine(s,g,led?mlNear([x,y,x+dw,y+dh],g[0],g[1]):foot,C); }
       else if(it.lead) mlLine(s,[it.sx,it.sy],mlNear([x,y,x+dw,y+dh],it.sx,it.sy),C);
       if(it.lead) s.push('<circle cx="'+(it.mode==="counter"?g[0]:it.sx).toFixed(1)+'" cy="'+(it.mode==="counter"?g[1]:it.sy).toFixed(1)+'" r="2.2" fill="'+C.co+'" stroke="'+C.cs+'" stroke-width="1"/>');
       if(it.mode==="place") s.push(mlPlaceMark(it));
@@ -6544,6 +6599,7 @@ function pickFormation(cx,cy){
   return best;
 }
 function mlHit(cx,cy){
+  for(var n in ML.items){ var nt=ML.items[n], b=nt.fbox; if(nt.on&&b&&cx>=b[0]&&cx<=b[2]&&cy>=b[1]&&cy<=b[3]) return nt; }   /* PR 5: a name shown over the others */
   for(var k in ML.items){ var it=ML.items[k], r=it.grow||it.rect;   /* UI/UX step 2: a live event's grown plate takes the pointer over all of it */
     if(it.on&&r&&cx>=r[0]&&cx<=r[2]&&cy>=r[1]&&cy<=r[3]) return it; }
   return null;
@@ -7117,6 +7173,19 @@ function updateVisibility(){
   updatePlanLinks();   /* the map layer lays out in the drawn frame (mlLayout), not here */
 }
 
+/* PR 5, part 3: on a phone, the events whose glyph the finger is on (its drawn ring, at least 12 px round its middle), the nearest first, with those a finger cannot
+   tell from it (within 12 px of its middle: three of them stand at Stare Vinohrady at noon). Until PR 5 each one's words took the press; without them the figures
+   under the glyph would (pickAt's footprints) */
+function mlPhoneGlyphs(cx,cy){
+  if(!mlPhone()||!eventGroup||!eventGroup.visible) return [];
+  var L=[];
+  eventMarks.forEach(function(k){ if(!k.sp.visible||!(k.m.opacity>0.05)) return;
+    v3.copy(k.sp.position).project(camera); if(!(v3.z<1&&v3.z>-1)) return;
+    var x=(v3.x*0.5+0.5)*window.innerWidth, y=(-v3.y*0.5+0.5)*window.innerHeight; L.push({e:k.e,x:x,y:y,r:Math.max(12,k.r/worldPerPx(k.sp.position)),d:Math.hypot(x-cx,y-cy)}); });
+  L.sort(function(a,b){ return a.d-b.d; });
+  var o=L.filter(function(m){ return m.d<=m.r; })[0]; if(!o) return [];
+  return [o].concat(L.filter(function(m){ return m!==o&&Math.hypot(m.x-o.x,m.y-o.y)<=12; })).map(function(m){ return m.e; });
+}
 /* ---------------- picking ----------------
    Stage 2D: an item the map layer drew (counter, name, event, place or terrain label) by its drawn box; else a formation
    by its footprint (pickFormation); else a corps counter, an event glyph or a place within 34 px of its anchor. */
@@ -7127,6 +7196,7 @@ function pickAt(cx,cy){
      hover drew the dropped formation and a click selected the label over it) */
   var hd=ML.hoverDrop; if(hd&&ML.hover===hd&&(pickFormation(cx,cy)===hd||mlAnchorWithin(hd,cx,cy,36))) return {kind:"f",id:hd};
   var hit=mlHit(cx,cy); if(hit&&hit.pick) return {kind:hit.pick.kind,id:hit.pick.id};
+  var pe=mlPhoneGlyphs(cx,cy); if(pe.length) return {kind:"e",id:pe[0].id,set:pe};   /* PR 5: on a phone the glyph is what opens an event drawn without its words */
   var fid=pickFormation(cx,cy); if(fid) return {kind:"f",id:fid};
   var best=null, bestD=34;
   function test(pos,kind,id){
@@ -7840,6 +7910,7 @@ function bindCanvas(){
     if(!drag||(e.pointerId!==undefined&&drag.id!==undefined&&e.pointerId!==drag.id)) return;
     if(drag.moved<5){
       var hit=pickAt(e.clientX,e.clientY);
+      if(!(hit&&hit.set&&hit.set.length>1&&evPickMap(hit.set,e.clientX,e.clientY)))   /* PR 5: glyphs a finger cannot tell apart, by the timeline's chooser */
       select(hit?hit.kind:null, hit?hit.id:null);
     }
     if(drag.kind==="pan"&&drag.started) LANDCAM.panEnd();
@@ -8035,6 +8106,7 @@ function buildUI(){
   function setPop(open,kb){
     var a=focusedEl(), had=!open&&!!(a&&pop.contains(a));
     pop.hidden=!open;
+    if(open&&SMALL) setDSheet(false);   /* PR 5: in a small window the panel ends above the closed sheet, not over the open one */
     popBtn.setAttribute("aria-expanded",String(open));
     if(had) focusTo(["layersbtn","play","restore"]);   /* roadmap step 3 (SW-5): its x, Esc, Watch or Clean closed it with focus inside */
     if(open&&kb) focusTo([].slice.call(pop.querySelectorAll(".modes button")).concat(["layerclose"]));
@@ -8071,7 +8143,7 @@ function buildUI(){
     requestRender(3);
     mlReset("window");   /* Stage 8, 8C (MLS) */
     syncDock();
-    syncPhone();   /* roadmap step 6 item 3 */
+    syncPhone(); syncSide();   /* roadmap step 6 item 3 */
     landCam.aspect=window.innerWidth/window.innerHeight;
     landCam.updateProjectionMatrix();
     retier();   /* the final audits' Stage 6 (CL-VIS-09): a small window enlarged takes the full tier */
@@ -8243,10 +8315,10 @@ function resizeFocus(was){
   if(a&&a!==was) return;              /* the focus went elsewhere meanwhile */
   if(a===was&&shown(was)) return;      /* still shown: it keeps it */
   if(!a&&shown(was)) return;
-  focusTo(PHONE?["menubtn","play","restore"]:["play","restore"]);
+  focusTo(PHONE||SMALL?["menubtn","play","restore"]:["play","restore"]);
   FOCUS_LOST=null;
   /* a focus the browser takes from a hidden element after this frame (its own style pass): handed on once more, as above */
-  if(typeof requestAnimationFrame==="function") requestAnimationFrame(function(){ if(!focusedEl()||!shown(focusedEl())) focusTo(PHONE?["menubtn","play","restore"]:["play","restore"]); });
+  if(typeof requestAnimationFrame==="function") requestAnimationFrame(function(){ if(!focusedEl()||!shown(focusedEl())) focusTo(PHONE||SMALL?["menubtn","play","restore"]:["play","restore"]); });
 }
 if(typeof document!=="undefined"&&document.addEventListener){
   document.addEventListener("focusin",function(){ FOCUS_LOST=null; });
@@ -8490,7 +8562,9 @@ function fitCaption(){
   function cutWhole(e){ return !!e&&shown(e)&&e.scrollWidth>e.clientWidth+1; }
   /* on the phone layout the phase's title likewise gives way whole rather than being drawn cut (as it did while the act took its room until step 1;
      the dispatch sheet's title names it, decision 224 (a)) */
-  function bad(){ return over()||cutWhole(act)||(PHONE&&cutWhole(ph))||frag(ph)||fragEv(); }
+  /* PR 5: in a small window the phase and an event's name give way whole too (the closed sheet names the phase; the event stands on the map and in the sheet) */
+  function cutEv(){ var ev=cap.querySelector(".ev"); return !!ev&&shown(ev)&&[].some.call(ev.querySelectorAll(".evt"),function(t){ return t.scrollWidth>t.clientWidth+1||t.getBoundingClientRect().right>ev.getBoundingClientRect().right+0.5; }); }
+  function bad(){ return over()||cutWhole(act)||((PHONE||SMALL)&&cutWhole(ph))||(SMALL&&cutEv())||frag(ph)||fragEv(); }
   tidy(); if(!bad()) return;
   var D=[].filter.call(cap.querySelectorAll(".der"),function(d){ return shown(d); }), ev=cap.querySelector(".ev"), em=D.length?D[0].querySelector("em.flat"):null, ls=D.length?D[0].querySelector("em.loss"):null;
   function set(e,on){ if(e) e.classList.toggle("fit-off",!on); }
@@ -8711,7 +8785,7 @@ function evPickClose(refocus){
   if(refocus&&f&&shown(f)) f.focus({preventScroll:true});
 }
 function evPickOpen(b,px,py){
-  var p=document.getElementById("evpick"); if(!p||!b) return false;
+  if(!document.getElementById("evpick")||!b) return false;
   var o0=null; _evTicks.forEach(function(o){ if(o.el===b) o0=o; }); if(!o0) return false;
   var r0=b.getBoundingClientRect(), cx=(r0.left+r0.right)/2, cy=(r0.top+r0.bottom)/2;
   if(typeof px!=="number"||!isFinite(px)){ px=cx; py=cy; }
@@ -8719,17 +8793,32 @@ function evPickOpen(b,px,py){
   var set=_evTicks.filter(function(o){ var r=o.el.getBoundingClientRect(), x=(r.left+r.right)/2, y=(r.top+r.bottom)/2;
     return o===o0||(Math.abs(x-cx)<3&&Math.abs(y-cy)<3)||Math.hypot(x-px,y-py)<=EVPICK.R; });
   if(set.length<2) return false;
-  evPickClose(false); EVPICK.from=b;
-  var t0=set[0].t, t1=set[set.length-1].t, at=t0===t1?"at "+fmtClock(t0):"from "+fmtClock(t0)+" to "+fmtClock(t1);
-  var h='<p class="evp-h" id="evpick-t">'+esc(set.length+" events "+at)+'</p>';
-  set.forEach(function(o){ h+='<button type="button" class="evp-b '+(o.e.side==="fr"?"fr":"al")+'" data-ev="'+esc(o.e.id)+'" aria-label="'+esc(o.el.getAttribute("aria-label"))+'"><i aria-hidden="true"></i>'+esc(evTimeShown(o.e)+" · "+o.e.n+evNote(o.e))+'</button>'; });
-  p.innerHTML=h; p.hidden=false;
-  set.forEach(function(o){ var c=p.querySelector('[data-ev="'+o.e.id+'"]'); if(c) c.addEventListener("click",function(){ evPickClose(false); stopPlay(); setClock(o.t,{camera:false}); select("e",o.e.id); }); });   /* UI/UX step 3: as the marker's click */
-  var tb=document.querySelector(".timebar").getBoundingClientRect(), w=p.offsetWidth;
+  evPickShow(set,b,function(o){ stopPlay(); setClock(o.t,{camera:false}); select("e",o.e.id); });   /* UI/UX step 3: as the marker's click */
+  var p=document.getElementById("evpick"), tb=document.querySelector(".timebar").getBoundingClientRect(), w=p.offsetWidth;
   p.style.left=Math.round(Math.max(8,Math.min(window.innerWidth-w-8,cx-w/2)))+"px";
   p.style.bottom=Math.round(window.innerHeight-tb.top+8)+"px";
   focusTo([p.querySelector("button")]);
   return true;
+}
+/* PR 5, part 3: the same chooser for the event glyphs of a phone's map that stand on one place (mlPhoneGlyphs), over the finger or under it, never beneath it; a choice
+   opens the event as a tap on its words does, the clock where it is */
+function evPickMap(events,px,py){
+  var set=_evTicks.filter(function(o){ return events.indexOf(o.e)>=0; }), p=document.getElementById("evpick"); if(!p||set.length<2) return false;
+  evPickShow(set,focusedEl(),function(o){ select("e",o.e.id); });
+  var w=p.offsetWidth, h=p.offsetHeight, up=py-20-h>=8;
+  p.style.left=Math.round(Math.max(8,Math.min(window.innerWidth-w-8,px-w/2)))+"px";
+  p.style.bottom=Math.round(window.innerHeight-(up?py-20:Math.min(window.innerHeight-8,py+20+h)))+"px";
+  focusTo([p.querySelector("button")]);
+  return true;
+}
+function evPickShow(set,from,act){
+  var p=document.getElementById("evpick");
+  evPickClose(false); EVPICK.from=from;
+  var t0=set[0].t, t1=set[set.length-1].t, at=t0===t1?"at "+fmtClock(t0):"from "+fmtClock(t0)+" to "+fmtClock(t1);
+  var h='<p class="evp-h" id="evpick-t">'+esc(set.length+" events "+at)+'</p>';
+  set.forEach(function(o){ h+='<button type="button" class="evp-b '+(o.e.side==="fr"?"fr":"al")+'" data-ev="'+esc(o.e.id)+'" aria-label="'+esc(o.el.getAttribute("aria-label"))+'"><i aria-hidden="true"></i>'+esc(evTimeShown(o.e)+" · "+o.e.n+evNote(o.e))+'</button>'; });
+  p.innerHTML=h; p.hidden=false;
+  set.forEach(function(o){ var c=p.querySelector('[data-ev="'+o.e.id+'"]'); if(c) c.addEventListener("click",function(){ evPickClose(false); act(o); }); });
 }
 function bindEvPick(){
   var p=document.getElementById("evpick"); if(!p||bindEvPick.done) return; bindEvPick.done=true;
@@ -10602,7 +10691,7 @@ function syncViewmode(){
   /* roadmap step 6 item 3 (decision 223): below 720 px wide, in Study, the switch stands behind the Menu, in the tools */
   var ts=document.getElementById("tools-vm");
   if(presentation==="watch"){ if(vm.parentNode!==slot) slot.appendChild(vm); }
-  else if(PHONE&&presentation==="study"&&ts){ if(vm.parentNode!==ts) ts.appendChild(vm); }
+  else if((PHONE||SMALL)&&presentation==="study"&&ts){ if(vm.parentNode!==ts) ts.appendChild(vm); }
   else if(vm.parentNode===slot||vm.parentNode===ts) home.parentNode.insertBefore(vm,home);
 }
 /* ---------------- roadmap step 6 item 3: the phone layout (docs/STEP6_SPEC.md section 4; decisions 223-226) ----------------
@@ -10617,12 +10706,21 @@ function syncViewmode(){
    400%, 400 x 225 or 320 x 256), whose wrapped controls had covered the tools and the Panels button; a phone held landscape (a coarse pointer) keeps
    the layout decision 226 (a) gave it */
 var PHONE_Q="(max-width:720px) and (min-height:431px), (max-width:720px) and (pointer:fine)", PHONE=false;
+/* the December 2026 roadmap's PR 5 (docs/audit-2026-12/ROADMAP.md; MA-19, UA-07): a small window, 721 to 1079 px wide and 431 to 600 px tall (SMALL_Q, the query
+   of style.css's block of that name). The dispatch card there took more of the window than the map had (18% of 800 x 450). Study takes the phone's
+   two pieces, the same elements and the same code: the dispatch a sheet at the foot, closed to its title, which the grip opens whole (setDSheet), and
+   the tools with the presentation switch behind the Menu (setMenu). Nothing else of the phone layout: the timeline (91 px, the phone's is 121), the
+   rail and the dossier at the sides, the views' framing and Follow stay as they are at these widths. PHONE and SMALL are never both true. The sheet and
+   the Menu's tools share the height, so one open folds the other (as the Layers do) */
+var SMALL_Q="(min-width:720.02px) and (max-width:1079.98px) and (min-height:430.02px) and (max-height:600.98px)", SMALL=false;
 function syncPhone(){
-  var want=!!(typeof window!=="undefined"&&window.matchMedia&&window.matchMedia(PHONE_Q).matches);
-  if(!want&&dsheetOpen()&&!shortSheet()) setDSheet(false);   /* Stage 6 (CL-UX-01): the short screen's sheet closed where it no longer applies */
-  if(want===PHONE) return;
-  PHONE=want;
-  if(!want){ setMenu(false); setDSheet(false); }
+  function is(q){ return !!(typeof window!=="undefined"&&window.matchMedia&&window.matchMedia(q).matches); }
+  var want=is(PHONE_Q), small=!want&&is(SMALL_Q);
+  if(!want&&!small&&dsheetOpen()&&!shortSheet()) setDSheet(false);   /* Stage 6 (CL-UX-01): the short screen's sheet closed where it no longer applies */
+  if(want===PHONE&&small===SMALL) return;
+  PHONE=want; SMALL=small;
+  if(!want&&!small){ setMenu(false); setDSheet(false); }
+  else if(small&&menuOpen()) setDSheet(false);   /* from the phone's width, where both may stand open */
   var a=focusedEl(), vm=document.getElementById("viewmode"), inVm=!!(a&&vm&&vm.contains&&vm.contains(a));
   syncViewmode(); syncInert();
   if(inVm&&a!==focusedEl()) focusTo([a,"menubtn","play"]);   /* SW-5: the switch moved in the DOM drops the focus (the review's item 9) */
@@ -10632,16 +10730,19 @@ function dsheetOpen(){ return document.body.classList.contains("dsheet-open"); }
 var SHORT_Q="(max-height:430px)";
 function shortSheet(){ return !!(typeof window!=="undefined"&&window.matchMedia&&window.matchMedia(SHORT_Q).matches)&&!(typeof docked!=="undefined"&&docked); }
 function setDSheet(open){
-  open=!!open&&(PHONE||shortSheet());
+  open=!!open&&(PHONE||SMALL||shortSheet());
+  if(open&&SMALL) setMenu(false,true);   /* PR 5: the grip pressed by a key while the Menu is open */
   var b=document.getElementById("dgrip"), pb=document.getElementById("phasebtn"); document.body.classList.toggle("dsheet-open",open); if(b) b.setAttribute("aria-expanded",String(open)); if(pb) pb.setAttribute("aria-expanded",String(open));
+  if(!open&&SMALL){ var ds=document.getElementById("dispatch"); if(ds) ds.scrollTop=0; }   /* PR 5: folded to its title, whatever was scrolled to */
   toastRelayout();   /* Stage 8, 8I: the dispatch sheet raised or folded on a phone */
   if(typeof requestRender==="function") requestRender(2);
 }
 function menuOpen(){ return document.body.classList.contains("menu-open"); }
 /* keep: closed by a press on one of its tools, whose own handler places the focus (and SW-5's hand-on runs after it, bindPhone) */
 function setMenu(open,keep){
-  open=!!open&&PHONE;
+  open=!!open&&(PHONE||SMALL);
   if(open===menuOpen()) return;
+  if(open&&SMALL) setDSheet(false);   /* PR 5: the tools stand where the open sheet does */
   var b=document.getElementById("menubtn"), tl=document.getElementById("tools"), a=focusedEl();
   if(!open&&!keep&&a&&tl&&tl.contains(a)) focusTo(["menubtn","play"]);   /* the tools go: focus stays near them (SW-5) */
   document.body.classList.toggle("menu-open",open); if(b) b.setAttribute("aria-expanded",String(open));
@@ -10671,8 +10772,14 @@ function bindPhone(){
   var pbt=document.getElementById("phasebtn"); if(pbt) pbt.addEventListener("click",function(){ setDSheet(!dsheetOpen()); if(dsheetOpen()){ var gg=document.getElementById("dgrip"); if(gg) focusTo([gg]); } });
   var rc=document.getElementById("railclose"); if(rc) rc.addEventListener("click",function(){ setPanels(false); });
   var ns=document.getElementById("now-show"); if(ns) ns.addEventListener("click",function(){ setDispatchVisible(true); focusTo(["d-title","play"]); });   /* Stage 6 (CL-UX-12) */
-  syncPhone();
+  syncPhone(); syncSide();
 }
+/* the December 2026 roadmap's PR 5: whether the map layer draws a phone's map (its counters' names and its events' words by the phone's rule): below 720 px
+   wide, and, part 4, on a phone held sideways, whose layout stays decision 226's: a short window under a finger (SIDE_Q). A desktop's short window has a
+   fine pointer and keeps every name */
+var SIDE_Q="(max-width:1079.98px) and (max-height:430px) and (pointer:coarse)", SIDE=false;
+function syncSide(){ SIDE=!PHONE&&typeof window!=="undefined"&&!!window.matchMedia&&window.matchMedia(SIDE_Q).matches; }
+function mlPhone(){ return PHONE||SIDE; }
 /* the final audits' Stage 6, WP-09 (CL-UX-12): the Now tab's hint while the phase text is hidden: until Stage 6 one sentence told a visitor to
    press D (a key that does nothing with the single-key shortcuts off, and none for a pointer or a finger) and called the opening the guided tour */
 function paintNowOff(){

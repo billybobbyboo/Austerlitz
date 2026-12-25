@@ -264,6 +264,9 @@
       for(var k=0;k<R.length;k++){ var r=R[k]; if(x>=r[0]&&x<r[2]&&y>=r[1]&&y<r[3]){ cov=true; break; } } if(!cov) free++; }
     return +(free/(nx*ny)).toFixed(4);
   }
+  /* the December 2026 roadmap's PR 5 (MA-19): the map's share of the window, the largest clear rectangle over it (the audit's measure,
+     docs/audit-2026-12/evidence/walk-scripts/j3.js), where unobstructed() counts every pixel no panel covers */
+  function mapShare(){ var f=landFreeRect(); return +((f[2]-f[0])*(f[3]-f[1])/(innerWidth*innerHeight)).toFixed(4); }
   /* decision 29: the legend never over the dispatch (the area they share, px) */
   function legendOverDispatch(){
     var lg=document.querySelector(".legend"), dp=document.querySelector(".dispatch");
@@ -562,7 +565,7 @@
       firstRunBox:(function(){ var d=document.getElementById("firstrun"); if(!d||d.hidden) return null; var r=d.getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]; })(),
       dispatchBox:(function(){ var d=document.querySelector(".dispatch"); if(!d||getComputedStyle(d).display==="none") return null; var r=d.getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]; })(),
       stats:(D()&&D().stats)?D().stats():null,
-      layer:layer(), unobstructed:unobstructed(), legendOverDispatch:legendOverDispatch(), paper:paperMap(),
+      layer:layer(), unobstructed:unobstructed(), mapShare:mapShare(), legendOverDispatch:legendOverDispatch(), paper:paperMap(),
       legendOverPanels:legendOverPanels(), docking:docking(), viewport:[window.innerWidth,window.innerHeight], timeline:timeline(), derived:derivedModel(),
       heads:headsHidden(), focus:focusOffset(), smoke:smokeShare(), smokePuffs:(typeof SMOKE!=="undefined")
     };

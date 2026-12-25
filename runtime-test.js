@@ -1692,7 +1692,15 @@ try{
       PHONE=true; S.add("menu-open"); S.add("dsheet-open"); window.matchMedia=()=>({matches:false}); syncPhone();
       if(PHONE||menuOpen()||dsheetOpen()) throw new Error("phone layout: leaving the phone layout left the Menu or the sheet open");
       console.log("phone layout: the Menu and the dispatch sheet only below 720 px, closed on leaving it; the portrait framing (factor "+k.toFixed(3)+" in this stub, and 1.75) keeps the target and the line of sight OK");
-    } finally { PHONE=P0; document.body.classList=cl0; window.matchMedia=mm0; } }
+      /* the December 2026 roadmap's PR 5, part 1: the small window takes the same sheet and Menu, never both open, and its flag follows its query alone */
+      const only=q=>s=>({matches:s===q}); S.clear(); window.matchMedia=only(SMALL_Q); syncPhone();
+      if(!SMALL||PHONE) throw new Error("small window: its query does not set its flag alone");
+      const E1=presetFrame(VANTAGE.field); if(E1.some((v,i)=>Math.abs(v-A[i])>1e-9)) throw new Error("small window: a preset reframed as on a phone");
+      setDSheet(true); setMenu(true); if(!menuOpen()||dsheetOpen()) throw new Error("small window: the Menu opened over the open sheet");
+      setDSheet(true); if(menuOpen()||!dsheetOpen()) throw new Error("small window: the sheet opened over the open Menu");
+      window.matchMedia=()=>({matches:false}); syncPhone(); if(SMALL||menuOpen()||dsheetOpen()) throw new Error("small window: left with the Menu or the sheet open");
+      console.log("small window (PR 5): the sheet and the Menu, never both open, no preset reframed OK");
+    } finally { PHONE=P0; SMALL=false; document.body.classList=cl0; window.matchMedia=mm0; } }
 
   /* the December 2026 roadmap's PR 4 (MA-16; decision D4): the ground the paper map is framed on, a dry run: every formation's place at every minute it is on
      the field and the twelve villages inside it and touching each of its four sides (no larger than they need), the same whatever the clock; framed with
@@ -1737,6 +1745,22 @@ try{
       console.log("paper map: framed again when a panel's change gives the field room ("+w1.toFixed(3)+" to "+w2.toFixed(3)+" units a pixel), never when a panel opens over it or after a pan OK");
     } finally { mlPanels=mp0; mode=m0; MAPCAM.restore(s0); } }
 
+  /* the December 2026 roadmap's PR 5, part 2 (MA-20, UA-14), a dry run over the day: on a phone's map with counters the names are the formations a live event names (or the
+     corps drawn for them), nothing else; under each headquarters' reading none that would tell it an event of the other side or one not yet begun; off a phone the rule
+     is off and a counter's markup is what it was */
+  { const P0=PHONE, m0=mode, c0=clock, v0=commandView, s0=selection, e=[]; let named=0, clocks=0;
+    const chain=id=>{ const o={}; for(let x=id;x&&FORMATIONS[x];x=FORMATIONS[x].parent) o[x]=1; return o; };
+    try{ setMode("hybrid"); selection=null;
+      for(const v of ["none","fr","al"]) for(let t=T_MIN;t<=T_MAX;t+=20){ setCommandView(v); setClock(t,{camera:false,instant:true}); updateVisibility(); clocks++;
+        PHONE=true; mlPhonePrep(); const L=EVENTS.filter(x=>evWeight(x,clock)>0.3&&(v==="none"||(x.side===v&&evWindow(x)[0]<=clock))), may={}; L.forEach(x=>(x.forms||[]).forEach(f=>Object.assign(may,chain(f))));
+        Object.keys(MLP.ev).forEach(id=>{ named++; if(!may[id]) e.push(fmtClock(t)+" "+v+": "+id+" named by no live event it may tell"); if(FORMATIONS[id].arm==="hq"&&!L.some(x=>(x.forms||[]).indexOf(id)>=0)) e.push(fmtClock(t)+" "+v+": the headquarters "+id+" named for its formations"); });
+        PHONE=false; mlPhonePrep(); if(MLP.on||Object.keys(MLP.ev).length) e.push("the phone's rule on off a phone"); }
+      if(!named) e.push("nothing named");
+      Object.keys(FORMATIONS).forEach(id=>{ const f=FORMATIONS[id], o={st:"engaged",cf:"B",know:"known",strength:1000}, h=counterHTML(f,o), p=counterHTML(f,Object.assign({phone:true},o)); if(/mlc-ic|mlc-wrap/.test(h)) e.push(id+": the phone's pieces in a desktop's counter"); if(!/mlc-ic/.test(p)||(p.split('mlc-text')[1]||"").indexOf("<svg")>=0) e.push(id+": a phone's status not on the frame"); });
+      if(e.length) throw new Error("a phone's counters (PR 5): "+e.slice(0,6).join("; "));
+      console.log("a phone's counters (PR 5): "+clocks+" clocks and readings, "+named+" counters named, each by a live event it may tell; off a phone no rule and the counters as they were OK");
+    } finally { PHONE=P0; selection=s0; setCommandView(v0); setMode(m0); setClock(c0,{camera:false,instant:true}); mlPhonePrep(); } }
+
   /* Stage 6B: the appearance table's resolution, a dry run for every drawn block (appearance.js; decision 100) */
   { const ids=Object.keys(units).filter(id=>units[id].block); let parts=0, dom=0;
     ids.forEach(id=>{ const r=appearanceOf(id);
@@ -1746,6 +1770,16 @@ try{
       r.parts.forEach(p=>{ if(!p.d) throw new Error(id+": dress "+p.dress+" unknown"); if(!p.colours) throw new Error(id+": no colours entry for "+p.dress); });
       parts+=r.parts.length; if(r.dominant) dom++; });
     console.log("appearance: "+ids.length+" blocks resolve to "+parts+" dress parts ("+dom+" by their dominant class) OK"); }
+
+  /* the December 2026 roadmap's PR 5, part 3 (MA-20, UA-14), a dry run over the day for the events: the one event whose words a phone draws is the caption's, and never one a headquarters does not know */
+  { const c0=clock, v0=commandView, s0=selection, e=[]; let told=0;
+    try{ selection=null;
+      for(const v of ["none","fr","al"]) for(let t=T_MIN;t<=T_MAX;t+=10){ setCommandView(v); setClock(t,{camera:false,instant:true}); const w=mlPhoneEvent(), q=leadEvent(clock); if(w!==(q?q.id:null)) e.push(fmtClock(t)+" "+v+": the words of "+w+", the caption's "+(q&&q.id));
+        if(w){ told++; const x=EVENTS.find(k=>k.id===w); if(v!=="none"&&(x.side!==v||evWindow(x)[0]>clock)) e.push(fmtClock(t)+" "+v+": the words of "+w+", which it does not know"); } }
+      setCommandView("none"); selection={kind:"e",id:EVENTS[0].id}; if(mlPhoneEvent()!==EVENTS[0].id) e.push("an opened event's words not shown");
+      if(!told) e.push("no words at any hour"); if(e.length) throw new Error("a phone's events (PR 5): "+e.slice(0,6).join("; "));
+      console.log("a phone's events (PR 5): "+told+" clocks and readings with one event's words, the caption's, or the opened event's OK");
+    } finally { selection=s0; setCommandView(v0); setClock(c0,{camera:false,instant:true}); } }
 
   /* Stage 8, implementation PR 8F (decisions 246 (a), 247 (a); docs/STAGE8_SPEC.md section 18): dry runs of the water's presentations (each
      water mesh given its presentation's material by setMode, the paper map's 8E's without a shader hook of their own, the landscape's ice
@@ -1764,6 +1798,14 @@ try{
     if(GDETAIL.lum.length!==12||GDETAIL.lum.some(v=>!(v>0&&v<=1))) bad.push("the atlas cells' means "+GDETAIL.lum.join(","));
     if(bad.length) throw new Error("8F: "+bad.join("; "));
     console.log("water and the near ground (8F): "+world.water.length+" water meshes ("+Object.entries(kinds).map(e=>e[1]+" "+e[0]).join(", ")+") each with its presentation's materials both ways (the paper map's 8E's, unhooked); the near detail on at this tier, its 12 cells' means made ("+Math.min(...GDETAIL.lum).toFixed(3)+" to "+Math.max(...GDETAIL.lum).toFixed(3)+", of the procedural patterns: in this stub the photographs are painted after the dry runs) OK"); }
+
+  /* the December 2026 roadmap's PR 5, part 4: a phone held sideways is told by its query alone, and has neither the Menu nor the phone's framing (decision 226) */
+  { const P0=PHONE, S0=SIDE, mm0=window.matchMedia;
+    try{ window.matchMedia=q=>({matches:q===SIDE_Q}); syncPhone(); syncSide(); if(!SIDE||PHONE||SMALL||!mlPhone()) throw new Error("a phone held sideways: its query does not set its flag alone");
+      setMenu(true); if(menuOpen()) throw new Error("a phone held sideways: the Menu opened (decision 226: its layout is the one above 720 px)");
+      window.matchMedia=()=>({matches:false}); syncPhone(); syncSide(); if(SIDE||mlPhone()) throw new Error("a phone held sideways: its flag kept off it");
+      console.log("a phone held sideways (PR 5): its map a phone's, its layout decision 226's OK");
+    } finally { PHONE=P0; SIDE=S0; window.matchMedia=mm0; } }
 
   /* the final audits' Stage 3 (docs/ROADMAP_FINAL_AUDIT.md: WP-05, WP-06): the model-side rules of its fixes, each a dry run on the app's own
      functions (the page-side ones, with the DOM and real events, are the self-test's wp56Checks). Each fails on the build before its fix

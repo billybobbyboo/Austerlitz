@@ -602,7 +602,7 @@ body.pm-map #restore{display:block}
    opening's below 1080 px, in Watch and in Clean, stay where they were */
 body.docked.pm-study.opening-on:not(.rail-hidden) #tourbar{left:0;transform:none;top:var(--now-t,150px);bottom:auto;width:calc(var(--rail) - 1px);box-sizing:border-box;
   max-height:var(--now-h,60vh);padding:2px 18px 6px;background:rgb(var(--scrim-rgb));border:0;box-shadow:none;backdrop-filter:none}
-body.docked.pm-study.opening-on:not(.rail-hidden) .rail{background:rgb(var(--scrim-rgb))}   /* one ground under the tabs and the words */
+body.docked.pm-study.opening-on:not(.rail-hidden) .rail{background:rgba(var(--scrim-rgb),1)}   /* one ground under the tabs and the words */
 body.docked.pm-study.opening-on:not(.rail-hidden) .tb-step{flex-direction:column;gap:5px;margin-bottom:8px}
 body.docked.pm-study.opening-on:not(.rail-hidden) #tour-t{font-size:var(--t-h2);line-height:1.14}
 body.docked.pm-study.opening-on:not(.rail-hidden) .now-off{display:none}   /* the hint that the words are in the opening's bar: the words are here */
@@ -904,6 +904,17 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
 .mlc-st{margin-left:9px}
 .mlc-st .ic{margin:0 4px 0 0}
 .mlc-sub{display:block}
+/* the December 2026 roadmap's PR 5 (UA-14; app.js MLP): on a phone the counter's frame alone, with its echelon, nation, grade and status, the name plate shown
+   only by the rule; .mlc-foc, the keyboard's focus on such a counter, shows it (app.js mlFocusName). The box holds everything drawn: the badge and the
+   status icon stand 8 px past the frame */
+.mlc.mlc-ph{padding-left:0}
+.mlc.mlc-bare{padding-right:8px}
+.mlc-wrap{white-space:normal;width:max-content;max-width:88px;padding:1px 4px;line-height:14px}
+.mlc.mlc-bare .mlc-text{display:none}
+.mlc.mlc-bare.mlc-foc{padding-right:0;z-index:1}
+.mlc.mlc-bare.mlc-foc .mlc-text{display:block}
+.mlc-ic{position:absolute;right:-8px;bottom:-5px;width:14px;height:14px;box-sizing:border-box;border:1px solid;border-radius:2px;font-size:var(--t-small);line-height:12px;text-align:center}
+.mlc-ic .ic{width:10px;height:10px;margin:0;vertical-align:-1px}
 
 /* ---------- Stage 0: what is selected, whenever the dossier is not on screen ---------- */
 #selchip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tb) + 14px);z-index:27;
@@ -997,7 +1008,7 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
     border-top:2px solid var(--accent);box-shadow:0 -10px 30px rgba(0,0,0,.45)}
   body.dsheet-open .dispatch{max-height:62vh}
   .dgrip{display:block;position:sticky;top:0;z-index:1;width:100%;height:28px;margin:0 0 2px;padding:0;border:0;cursor:pointer;
-    background:rgb(var(--scrim-rgb))}
+    background:rgba(var(--scrim-rgb),1)}
   .dgrip span{display:block;width:40px;height:4px;margin:12px auto;border-radius:2px;background:var(--text-muted)}
   .dispatch p.lede,#d-changes,.dispatch .tb-sit .why,.dispatch .der-note{display:none}   /* the derived readings' notes (CL-UX-08) as the sheet's .why: when it is opened */
   /* the December 2026 audit's PR 2: closed, the readings stand straight under the title (the text between them hidden), without the rule and its room, which
@@ -1085,7 +1096,7 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
   body:not(.docked).dsheet-open .dispatch{display:block;left:0;right:0;width:auto;top:0;bottom:var(--tb);max-height:none;overflow-y:auto;z-index:42;
     padding:0 14px 10px;border:0;border-bottom:2px solid var(--accent)}
   body.dsheet-open .dispatch .dgrip{display:block;position:sticky;top:0;z-index:1;width:100%;height:28px;margin:0 0 2px;padding:0;border:0;cursor:pointer;
-    background:rgb(var(--scrim-rgb))}
+    background:rgba(var(--scrim-rgb),1)}
   body.dsheet-open .dispatch .dgrip span{display:block;width:40px;height:4px;margin:12px auto;border-radius:2px;background:var(--text-muted)}
   body.dsheet-open .dispatch p.lede{display:block;max-height:none;overflow:visible}
   body.dsheet-open .dispatch ol,body.dsheet-open #d-changes,body.dsheet-open .dispatch .tb-sit .why,body.dsheet-open .dispatch .der-note{display:block}
@@ -1150,6 +1161,62 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
 .pos-list li > span{display:block;font-size:var(--t-prose)}
 .pos-list .pos-basis{color:var(--text-muted);font-size:var(--t-small)}
 
+/* the December 2026 roadmap's PR 5 (docs/audit-2026-12/ROADMAP.md; MA-19, UA-07; app.js SMALL_Q, the same query): a small window, 721 to 1079 px wide and 431 to
+   600 px tall. Study takes the phone's sheet and Menu: the dispatch at the foot, closed to its title, which its grip opens whole; the tools and the
+   presentation switch behind the Menu. The timeline, the rail, the dossier, Watch and Clean keep the layout these widths have. --ds: the closed
+   sheet's height, for what stands at the foot of the map (the Layers' end, the sightline's badge) */
+@media (min-width:720.02px) and (max-width:1079.98px) and (min-height:430.02px) and (max-height:600.98px){
+  :root{--ds:54px}
+  .dispatch,body.rail-hidden .dispatch{left:0;right:0;width:auto;bottom:var(--tb);height:var(--ds);max-height:none;padding:0 16px;border:0;
+    border-top:2px solid var(--accent);box-shadow:0 -10px 30px rgba(0,0,0,.45);overflow:hidden}
+  body:not(.rail-hidden):not(.docked) .dispatch{left:var(--rail);width:auto}   /* beside the rail, as the card stood */
+  .dgrip{display:block;position:sticky;top:0;z-index:1;width:100%;height:24px;margin:0;padding:0;border:0;cursor:pointer;background:rgba(var(--scrim-rgb),1)}
+  .dgrip span{display:block;width:40px;height:4px;margin:10px auto;border-radius:2px;background:var(--text-muted)}
+  .dispatch h2{font-size:var(--t-h3);line-height:22px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body:not(.dsheet-open) .dispatch>*:not(.dgrip):not(h2){display:none}
+  /* open: whole, scrolling inside, never over the top of the map (the Menu's button stays clear of it) */
+  body.dsheet-open .dispatch{height:auto;max-height:min(66vh,calc(100vh - var(--tb) - 62px));padding-bottom:12px;overflow-y:auto}
+  body.dsheet-open .dispatch>*:not(.dgrip){max-width:720px;margin-left:auto;margin-right:auto}
+  body.dsheet-open .dispatch h2{white-space:normal;font-size:var(--t-h2);line-height:1.14;margin-bottom:8px}
+  body.dsheet-open .dispatch ol,body.dsheet-open #d-changes{display:block}
+  /* the timeline: one row in Study on the landscape, as before. Watch (the presentation switch in the row) and the paper map (its scale bar) ran off the window's
+     edge there until PR 5 (at 800 px two of the four speeds, the north and the scale): what one row cannot hold takes a second, with the caption */
+  .tb-top{flex-wrap:wrap;row-gap:2px}
+  .tb-cap{flex-basis:0}
+  body.mode-staff .tb-cap{order:9}
+  body.pm-watch .tb-cap{order:9;flex-basis:300px}
+  /* the Menu, clear of an open dossier's own column */
+  #menubtn{display:inline-block;position:fixed;top:10px;right:10px;z-index:43;min-width:60px;min-height:40px;font-size:var(--t-ui)}
+  body.drawer-open #menubtn{right:calc(var(--draw) + 10px)}
+  body.pm-watch #menubtn,body.pm-map #menubtn{display:none}
+  .tools{display:none;top:58px;right:10px;z-index:44;width:max-content;max-width:min(440px,calc(100vw - 20px));align-items:stretch;gap:8px;padding:10px;
+    background:rgba(var(--scrim-rgb),.96);border:1px solid var(--line-2);max-height:calc(100vh - var(--tb) - 66px);overflow-y:auto}
+  body.menu-open .tools{display:flex}
+  body.drawer-open .tools{transform:none;right:calc(var(--draw) + 10px);max-width:max(230px,calc(100vw - var(--draw) - 20px))}
+  .tools .grp{max-width:none;justify-content:flex-start}
+  .tools .t{min-height:36px;font-size:var(--t-ui)}
+  .tools-vm{display:block}
+  .tools-vm #viewmode{position:static;transform:none;opacity:1;backdrop-filter:none}
+  .tools-vm .vm-btn{flex:1 1 0;min-height:36px}
+  .van-note{max-width:none;text-align:left}
+  #layerpop{top:58px;right:10px;max-height:calc(100vh - var(--tb) - var(--ds) - 66px)}
+  body.pm-study:not(.no-dispatch) #vsbadge{bottom:calc(var(--tb) + var(--ds) + 10px)}
+  /* the rail closed here too: its button stands behind the Menu */
+  .brand{position:relative;padding-right:44px}
+  .railclose{display:block;position:absolute;right:-6px;top:-4px;min-width:40px;min-height:40px;padding:0;background:none;border:0;
+    color:var(--text-muted);font-size:var(--t-h3);line-height:1;cursor:pointer}
+  #tourbar{width:min(760px,calc(100vw - 20px));bottom:calc(var(--tb) + 8px);padding:11px 16px 10px}
+  /* the welcome: its title and actions stay, the rows scroll between them (as on the phone: at 800 x 450 its title stood above the screen's top) */
+  #firstrun,body.rail-hidden #firstrun{width:min(600px,calc(100vw - 32px));bottom:calc(var(--tb) + 10px);max-height:calc(100vh - var(--tb) - 20px);padding:14px 20px 12px}
+  #firstrun:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
+  #firstrun h2,#firstrun .fr-act,#firstrun .fr-more{flex:0 0 auto}
+  #firstrun .fr-rows{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:2px}
+}
+@media (min-width:720.02px) and (max-width:760px) and (min-height:430.02px) and (max-height:600.98px){   /* the narrowest: the north in the one row, 15 px over it until PR 5 */
+  .tb-top{column-gap:8px}
+  .speeds{gap:3px}
+  .speeds .t{padding:6px 5px}
+}
 /* the final audits' Stage 6, WP-09 (CL-UX-01): the phone layout on a desktop's narrow and short window (400 x 225, 320 x 256 at 400%): the dispatch sheet
    only when opened (by the timeline's "Phase text"), over the map to the timeline's top, scrolling inside, so that the map keeps the room the timeline
    leaves (the phone's sheet head would take a third of it) */

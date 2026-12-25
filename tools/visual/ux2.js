@@ -140,10 +140,12 @@ const inPage=function(){
    formation a live event names; counted to show it), and outside the measure's denominator, as in the roadmap's: off the screen, under a panel,
    not collected ("reading": the reading does not know it; "field": not on the field at the clock; "lod": the level of detail gives it no name
    there; "aggregate": a corps, which has no name of its own on the Landscape) */
-function evShare(F,events){
+/* o.live (the December 2026 roadmap's PR 5, the owner's word of 25 December 2026): on a phone one event's words stand at a time, the others' marks alone, so an event counts while it is live (the
+   rule's own weight, above 0.3), whether its words or its mark is drawn; elsewhere while its words are drawn, as before */
+function evShare(F,events,o){
   const R={inView:0, drawn:0, miss:{occluded:0, placement:0, calm:0, withheld:0}, out:{offscreen:0, panel:0, reading:0, field:0, lod:0, aggregate:0, none:0}, by:{}, frames:0};
   F.forEach(fr=>{ if(!fr.playing) return; R.frames++; const A=fr.items;
-    events.forEach(e=>{ const ei=A["e:"+e.id]; if(!ei||ei.st!=="on") return;
+    events.forEach(e=>{ const ei=A["e:"+e.id]; if(o&&o.live?!(fr.ev&&fr.ev[e.id]>0.3):!ei||ei.st!=="on") return;
       const B=R.by[e.id]||(R.by[e.id]={frames:0, inView:0, drawn:0, miss:{}, out:{}}); B.frames++;
       (e.forms||[]).forEach(fid=>{ const s=A["c:"+fid]||A["n:"+fid];
         const outk=!s?(fr.why&&fr.why[fid])||"none":s.st==="offscreen"?"offscreen":s.st==="panel"?"panel":null;
@@ -202,7 +204,7 @@ async function runBlock(open,settle,o){
   o=o||{}; const MO=require("./motion.js"), L={still:[], modes:[]}, log=o.log||function(){}, so=!!o.selftestOnly, only=o.only?String(o.only).split(","):null, want=k=>!only||only.includes(k);
   const view=(p,a)=>p.evaluate(a=>{ if(playing) stopPlay(); select(null,null); setCommandView("none"); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
     setMode(a.mode||"terrain"); setPresentation(a.pres||"study"); setClock(a.t,{instant:true,force:true}); },a);
-  const summary=(R,events)=>{ const F=R.F, cov=F.filter(s=>s.comp&&s.comp.bbox), ms=R.ms.slice().sort((a,b)=>a-b), EV=evShare(F,events);
+  const summary=(R,events,evo)=>{ const F=R.F, cov=F.filter(s=>s.comp&&s.comp.bbox), ms=R.ms.slice().sort((a,b)=>a-b), EV=evShare(F,events,evo);
     const fr=F.map(s=>{ const on=Object.keys(s.items).filter(k=>s.items[k].st==="on"), t=n=>on.filter(k=>s.items[k].tier===n).length;
       return {f:s.f, clock:+s.clock.toFixed(2), playing:s.playing, drawn:on.length, t1:t(1), t2:t(2), t3:t(3), t0:on.filter(k=>!s.items[k].tier).length, calm:Object.keys(s.items).filter(k=>s.items[k].st==="calm").length,
         fills:on.filter(k=>s.items[k].fill).length, t3fills:on.filter(k=>s.items[k].tier===3&&s.items[k].fill&&!s.items[k].foc&&!s.items[k].forced), cover:s.comp&&s.comp.bbox?s.comp.fillCover:null,
@@ -292,7 +294,7 @@ async function runBlock(open,settle,o){
       await settle(q); return q.evaluate(()=>{ mlLayout(); return window.__ux2.snap({style:true}); }); };   /* nothing set but the size: the labels stay as they are */
     L.phone.turned=await turn(844,390); L.phone.back=await turn(390,844);
     await view(q,{t:PLAY[0]}); await settle(q);
-    L.phone.play=summary(await playRun(q,MO,{from:PLAY[0],to:so?PLAY[0]+15:PLAY[1],comp:true}),events);
+    L.phone.play=summary(await playRun(q,MO,{from:PLAY[0],to:so?PLAY[0]+15:PLAY[1],comp:true}),events,{live:true});
     const cv=L.phone.play.fr.map(x=>x.cover).filter(x=>x!==null).sort((a,b)=>a-b);
     L.phone.play.coverMedian=cv.length?cv[Math.floor(cv.length/2)]:null;
     log("ux2 a phone (390 x 844): a live event at "+[...new Set(Object.keys(S.items).filter(k=>S.items[k].st==="on"&&S.items[k].tier===1).map(k=>S.items[k].px))].join(", ")+" px; Play, "+L.phone.play.frames+" frames: filled plates over the formations' box "+(100*L.phone.play.coverMax).toFixed(1)+"% at most, "+(100*(L.phone.play.coverMedian||0)).toFixed(1)+"% (median); the formations a live event names drawn "+L.phone.play.ev.drawn+" of "+L.phone.play.ev.inView);
