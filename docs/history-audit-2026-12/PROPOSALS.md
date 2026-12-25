@@ -12,12 +12,12 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`TOUR[2].x`**, today unchecked
 - as it is: "Napoleon gave up the plateau on 1 December and camped behind the Goldbach, leaving his right so thin that a single division held five kilometres of stream. The weakness was real, which is what made it convincing."
 - proposed: "Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division held five kilometres of stream. This map reads that weakness as real."
-- claim: attributed. Note: The date is Stutterheim's, Thiébault's and Schönhals's. Whether the thin right was meant as a trap is said only after the battle, by the French side.
+- claim: interpretation. Note: The date is Stutterheim's, Thiébault's and Schönhals's. Whether the thin right was meant as a trap is said only after the battle, by the French side.
 
 **`FEATURES[#pratzen].story`**, today unchecked
 - as it is: "Napoleon gave it up on purpose on 1 December and camped his army west of it. When the Allies marched off it in the morning he took it back with two divisions; by about 11:00 it was French from end to end and their army was split in two."
 - proposed: "Napoleon's army had stood west of it since 29 November; on 1 December his outposts let it go. When the Allies marched off it in the morning he took it back with two divisions; by about 11:00, on this map, it was French from end to end."
-- claim: attributed. Note: The Bulletin and the French memoirs say it was given up on purpose; the editor of the Materialien (1806) calls Soult's withdrawal hasty, and the ruse an afterthought.
+- claim: interpretation. Note: The Bulletin and the French memoirs say it was given up on purpose; the editor of the Materialien (1806) calls Soult's withdrawal hasty, and the ruse an afterthought.
 
 **`ANALYSIS[#deception].text`**, today interpretation
 - as it is: "Napoleon abandoned the Pratzen plateau on 1 December and camped his army west of it, behind the Goldbach. …"
@@ -38,18 +38,18 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 
 **`PLANS.fr.cols[0].ord`**, today unchecked
 - as it is: "Hold the villages on the lower Goldbach and give ground slowly. Do nothing that might discourage the attack."
-- proposed: "Hold the villages on the lower Goldbach. Giving ground is told only after the battle, in the Moniteur."
-- claim: disputed. Note: The orders of the evening before have all of Soult's divisions ready to go forward. A French official remark of 1806 has the right stop the enemy until the Pratzen is attacked, and only then let him follow.
+- proposed: "Hold the villages on the lower Goldbach. Giving ground is told only after the battle."
+- claim: interpretation. Note: The orders of the evening before have all of Soult's divisions ready to go forward. A French official remark of 1806 has the right stop the enemy until the Pratzen is attacked, and only then let him follow.
 
 **`COMMAND.fr["1"][2]`**, today unchecked
 - as it is: "The right to give ground slowly and hold the villages."
 - proposed: "The right to hold and draw the enemy on (Thiébault)."
-- claim: disputed. Note: Ségur has the right told to stop the enemy; a French official remark of 1806 has it stop the enemy until the Pratzen is attacked, and only then let him follow; the one written order, of the evening before, is an advance.
+- claim: attributed. Note: Ségur has the right told to stop the enemy; a French official remark of 1806 has it stop the enemy until the Pratzen is attacked, and only then let him follow; the one written order, of the evening before, is an advance.
 
 **`EVENTS[#telnitz].why`**, today unchecked
 - as it is: "The battle opens here, on the Allied left, after a night of outpost contact along the Goldbach: the beginning of the attack Napoleon wanted."
 - proposed: "The battle opens here, on the Allied left, after a night of outpost contact along the Goldbach: the flank attack Napoleon had foreseen."
-- claim: attributed. Note: His proclamation of the day before foresees it. That he wanted it is said by the French side after the battle.
+- claim: fact. Note: His proclamation of the day before foresees it. That he wanted it is said by the French side after the battle.
 
 **`ANALYSIS[#weakness].text`**, today unchecked
 - as it is: "Legrand's single division held roughly five kilometres of the lower Goldbach on its own. Davout's III Corps detachment, some 5,300 men in Sokolov's estimate, reached Raigern only on the night of 1 December after a forced march from Vienna, 8 km from the villages it had to hold. Against them the Allies committed roughly 38,000 to 40,000. The weakness was real, not simulated, which is what made it convincing."
@@ -61,44 +61,44 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`EVENTS[#end].why`**, today unchecked
 - as it is: "Bagration holds the height toward Rausnitz, then withdraws on Austerlitz, the Guard on Austerlitz, and the Allied left has ceased to exist as a formation."
 - proposed: "Bagration holds the height toward Rausnitz, then withdraws on Austerlitz, the Guard on Austerlitz; of the broken left some 8,000 men retreat by Neuhof."
-- claim: attributed. Note: The figure is Stutterheim's, who was with them; Schönhals repeats it. The 33rd Bulletin says that not one man of the left rejoined.
+- claim: fact. Note: The figure is Stutterheim's, who was with them; Schönhals repeats it. The 33rd Bulletin says that not one man of the left rejoined.
 
 **`PHASES[#9].events[0]`**, today unchecked
 - as it is: "Allied army effectively destroyed as a field force; Russia begins withdrawing east."
 - proposed: "The Allied army, beaten and in disorder, retreats by night on the road to Hungary."
-- claim: attributed. Note: Stutterheim and Schönhals. The return to Russia was promised two days after the battle. Napoleon calls the army destroyed; Kutuzov denies it.
+- claim: fact. Note: Stutterheim and Schönhals. The return to Russia was promised two days after the battle. Napoleon calls the army destroyed; Kutuzov denies it.
 
 **`PHASES[#9].lede`**, today disputed
 - as it is: "… Napoleon claimed forty colours on 3 December and forty-five on 5 December. …"
-- proposed: "Kutuzov's return: 19,886 killed or missing, 4,579 of them since back."
-- as it is: "… and the Austrians 5,922; Schönhals about 15,000 Russian prisoners …"
-- proposed: "Schönhals the Austrians 5,922, about 15,000 Russian prisoners"
-- the rest stays; 820 characters today, 813 then
+- proposed: "Kutuzov's return has 19,886 killed or missing, 4,579 of whom came back."
+- as it is: "… , and the Austrians 5,922; Schönhals about 15,000 Russian prisoners …"
+- proposed: "; Schönhals has 5,922 Austrians lost, about 15,000 Russian prisoners"
+- the rest stays; 820 characters today, 818 then
 - claim: disputed. Note: The army's return of 25 December, old style, without the Guard; it does not count the wounded. The total is this map's sum of its ranks.
 
 **`TOUR[8].x`**, today disputed
 - as it is: "… to more than twenty-five thousand killed, wounded and taken; the French reports count near nine thousand. …"
-- proposed: "to thirty-five thousand; the French reports count near nine thousand, the bulletins far fewer."
-- the rest stays; 405 characters today, 394 then
+- proposed: "to forty-five thousand; the French reports count near nine thousand, the bulletins far fewer."
+- the rest stays; 405 characters today, 393 then
 - claim: disputed. Note: Sokolov reckons up to thirty-five thousand with the scattered; the 33rd Bulletin claims 45,000 Russians, and 900 French dead with 3,000 wounded.
 
 **`PHASES[#8].lede`**, today disputed
 - as it is: "… ; the figures usually given, thirty-eight guns, about a hundred and thirty horses and two men, were not traced to a source in this reading. …"
-- proposed: "Napoleon's 36th Bulletin, two days earlier, has forty guns and "a great quantity of corpses"."
+- proposed: "; Napoleon's 36th Bulletin, two days earlier, has forty guns and "a great quantity of corpses"."
 - the rest stays; 866 characters today, 822 then
 - claim: disputed. Note: Suchet's report counts three bodies; the 36th Bulletin of 14 December gives no number.
 
 **`EVENTS[#ice].why`**, today disputed
 - as it is: "… ; the figures usually given, thirty-eight guns, about a hundred and thirty horses and two men, were not traced to a source in this reading. …"
-- proposed: "Napoleon's 36th Bulletin, two days earlier, has forty guns and "a great quantity of corpses"."
+- proposed: "; Napoleon's 36th Bulletin, two days earlier, has forty guns and "a great quantity of corpses"."
 - the rest stays; 617 characters today, 573 then
 - claim: disputed. Note: As for the entry above.
 
 **`ANALYSIS[#collapse].text`**, today disputed
 - as it is: "… , and the figures usually given, thirty-eight guns, about a hundred and thirty horses and two men, were not traced to a source in this reading. …"
-- proposed: "Napoleon's 36th Bulletin has forty guns and "a great quantity of corpses"."
+- proposed: "; Napoleon's 36th Bulletin has forty guns and "a great quantity of corpses"."
 - the rest stays; 841 characters today, 774 then
-- claim: interpretation. Note: As for the entry above.
+- claim: disputed. Note: As for the entry above.
 
 **`FEATURES[#satschan].story`**, today disputed
 - as it is: "… The count from the drained pond is far below the Bulletin's, though by inference that count is a lower bound, not the toll. …"
@@ -113,14 +113,14 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 
 **`SOURCE_NOTE.refs[2]`**, today attributed
 - as it is: "… ; the figures usually given, 38 guns, about 130 horses and two men, were not traced to a source in this reading."
-- proposed: "the 36th Bulletin (Correspondance, t. XI, p. 479) has forty guns and "une grande quantité de cadavres"."
+- proposed: "; the 36th Bulletin (Correspondance, t. XI, p. 479) has forty guns and "une grande quantité de cadavres"."
 - the rest stays; 442 characters today, 435 then
-- claim: fact. Note: What the two papers print.
+- claim: attributed. Note: Suchet's report is known only as Sokolov quotes it; the Bulletin was read on its page.
 
 **`EVENTS[#ice].n`**, today unchecked
 - as it is: "French artillery fires on the ice of the Satschan mere"
 - proposed: "French guns fire on the retreat over the Satschan ice"
-- claim: attributed. Note: Only Marbot has them ordered to fire at the ice itself.
+- claim: fact. Note: Only Marbot has them ordered to fire at the ice itself.
 
 **`COMMAND.fr["8"][0]`**, today unchecked
 - as it is: "The Allied left crowding into the Augezd defile and onto the meres."
@@ -139,18 +139,18 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 
 **`COMMAND.al["8"][0]`**, today unchecked
 - as it is: "A retreat of the left. No order of the day naming its route has been read (the disposition's retreat for the left ran by the Turas wood, Kobelnitz and Puntowitz); that it went south over the Augezd defile and the meres is inferred from the accounts of the end (Schönhals)."
-- proposed: "A retreat of the left. Buxhowden reports his order to the I Column: Dokhturov with nine battalions to cover it through Telnitz, then left past that village; the troops still with him went near Augezd over the canal. The disposition had named Kobelnitz and Puntowitz."
-- claim: attributed. Note: Buxhowden's undated report, printed from a damaged original; he answers for his own conduct in it.
+- proposed: "A retreat of the left. Buxhowden reports his order to the I Column: Dokhturov with nine battalions to cover it through Telnitz, then leftward past that village; the troops still with him went near Augezd over the canal. The disposition had named Kobelnitz and Puntowitz."
+- claim: attributed. Note: Buxhowden's undated report, printed from a damaged original; he answers for his own conduct in it. The row's own label, today this map's reading, would change with the claim.
 
 **`EVENTS[#buxhowden-blind].why`**, today attributed
 - as it is: "Buxhowden's report has the news reach him between one and two; Mikhailovsky-Danilevsky has him fight on after an order to retire. The interval shown is this map's. Three columns go on attacking westward while the army behind them is being taken apart."
 - proposed: the words stay; only the claim or its note changes
-- claim: attributed. Note: For "No account read gives an hour for the order to retire": "Buxhowden dates his own order an hour after the news; Sokolov puts Kutuzov's before noon and names no source."
+- claim: attributed. Note: For "No account read gives an hour for the order to retire": "Buxhowden dates his own order an hour after the news; Sokolov puts Kutuzov's in the morning and names no source."
 
 **`PHASES[#8].events[0]`**, today unchecked
 - as it is: "Vandamme takes the height above Augezd; the causeway comes under fire."
 - proposed: "Vandamme gains the height above Augezd; the causeway comes under fire."
-- claim: disputed. Note: The hour is this map's; the accounts put it earlier, or an hour later.
+- claim: interpretation. Note: The hour is this map's; the accounts put it earlier, or an hour later.
 
 **`FEATURES[#satschan].why[0]`**, today unchecked
 - as it is: "Closes the southern escape route and forms the anvil of the French envelopment"
@@ -159,15 +159,15 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 
 **`FEATURES[#menitz].why[0]`**, today unchecked
 - as it is: "Second of the two water obstacles closing the southern flank"
-- proposed: "With the Satschan mere it leaves only a dam between them"
+- proposed: "Between it and the Satschan mere only a dam is left"
 - claim: interpretation
 
 ## 3. The Command tab: what each headquarters saw, knew and ordered
 
 **`COMMAND.fr["1"][0]`**, today unchecked
 - as it is: "The attack developing on Telnitz at the southern end of the line."
-- proposed: "Only fog on the far right; the guns were heard at Telnitz."
-- claim: attributed. Note: The Bulletin has the cannonade heard; Savary, sent to look, could not judge the movement for the fog.
+- proposed: "Only fog on the far right, where guns were heard."
+- claim: fact. Note: The Bulletin has the cannonade heard; Savary, sent to look, could not judge the movement for the fog.
 
 **`COMMAND.al["1"][0]`**, today unchecked
 - as it is: "Telnitz taken and retaken."
@@ -177,7 +177,7 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`COMMAND.al["5"][1]`**, today unchecked
 - as it is: "A withdrawal on Rausnitz, covering the Allied right."
 - proposed: "Bagration to hold until the left wing got round."
-- claim: attributed. Note: The standing order, in Bagration's own report. The later order from the Tsar reached him when the centre and the Guard had already been forced back.
+- claim: fact. Note: The standing order, in Bagration's own report. The later order from the Tsar reached him when the centre and the Guard had already been forced back.
 
 **`COMMAND.fr["0"][1]`**, today unchecked
 - as it is: "That the Allied army was more numerous and that the Tsar's staff, not Kutuzov, was directing it."
@@ -187,7 +187,7 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`COMMAND.fr["0"][2]`**, today unchecked
 - as it is: "The exact column boundaries and the order of march. Inferred: French accounts describe the Allied movement as read off the ground, not from captured orders."
 - proposed: "The exact column boundaries and the order of march. Inferred from French accounts; Dolgorukov told the Tsar the French knew the plan."
-- claim: disputed. Note: Dolgorukov's proof is not given; Mikhailovsky-Danilevsky accepts it, Thiers and Sokolov argue against it.
+- claim: interpretation. Note: Dolgorukov's proof is not given; Mikhailovsky-Danilevsky accepts it, Thiers and Sokolov argue against it.
 
 **`COMMAND.fr["2"][2]`**, today unchecked
 - as it is: "A further quarter of an hour's delay before releasing the attack, the signal given only once an aide reported the heights abandoned (a little prematurely, Thiébault adds): the same memoir anecdote."
@@ -197,12 +197,12 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`COMMAND.fr["3"][0]`**, today unchecked
 - as it is: "The crest of the Pratzen, once the mist lifted, and the 4th Column still on it."
 - proposed: "The crest of the Pratzen as the mist lifted, emptying of troops (Ségur)."
-- claim: disputed. Note: Thiébault has Napoleon wrongly told that the last corps had left; Sokolov says that the 4th Column's movement could be made out from the Zuran.
+- claim: attributed. Note: Thiébault has Napoleon wrongly told that the last corps had left; Sokolov says that the 4th Column's movement could be made out from the Zuran.
 
 **`COMMAND.fr["3"][2]`**, today unchecked
 - as it is: "Soult to take the Pratzeberg and Stare Vinohrady."
 - proposed: "Soult to take the heights of Pratzen."
-- claim: attributed. Note: The two summits are this map's names for where the divisions went; Thiers names Stare Vinohrady for Vandamme's.
+- claim: fact. Note: The two summits are this map's names for where the divisions went; Thiers names Stare Vinohrady for Vandamme's.
 
 **`COMMAND.fr["4"][0]`**, today unchecked
 - as it is: "That Saint-Hilaire was in difficulty on the Pratzeberg."
@@ -211,18 +211,18 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 
 **`COMMAND.fr["5"][1]`**, today unchecked
 - as it is: "The cavalry reserve committed against the Allied horse."
-- proposed: "Murat's cavalry to charge through Lannes's infantry."
-- claim: attributed. Note: A morning order in Ségur. The charge itself is ordered by Murat in his staff's report, as Sokolov quotes it, and by Lannes in Thiers.
+- proposed: "Murat's horse to charge through Lannes's intervals."
+- claim: fact. Note: A morning order in Ségur. The charge itself is ordered by Murat in his staff's report, as Sokolov quotes it, and by Lannes in Thiers.
 
 **`COMMAND.fr["6"][0]`**, today unchecked
 - as it is: "The Russian Guard attack on Stare Vinohrady."
 - proposed: "The Russian Guard's attack on the plateau."
-- claim: disputed. Note: Ségur has Napoleon watch it come; Rapp says that the ground hid it from him. Thiers names Stare Vinohrady for Vandamme's assault, not for this attack.
+- claim: interpretation. Note: Ségur has Napoleon watch it come; Rapp says that the ground hid it from him. Thiers names Stare Vinohrady for Vandamme's assault, not for this attack.
 
 **`COMMAND.fr["6"][2]`**, today unchecked
 - as it is: "That the plateau, and with it the centre of the enemy army, was his."
 - proposed: "That the enemy centre was pierced; the plateau had still to be held."
-- claim: attributed. Note: Ségur, who was at headquarters.
+- claim: fact. Note: Ségur, who was at headquarters.
 
 **`COMMAND.fr["7"][0]`**, today unchecked
 - as it is: "That Buxhowden's columns were still fighting in the villages, unaware of what had happened behind them."
@@ -232,17 +232,17 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`COMMAND.fr["7"][1]`**, today unchecked
 - as it is: "The centre to wheel south onto their rear, supported by the Guard and the grenadiers."
 - proposed: "The centre to wheel south on their rear; Savary adds the Guard and the grenadiers."
-- claim: disputed. Note: Ségur has the foot Guard left on the plateau, and the grenadiers march on Duroc's own decision.
+- claim: attributed. Note: Ségur has the foot Guard left on the plateau, and the grenadiers march on Duroc's own decision.
 
 **`COMMAND.al["0"][1]`**, today unchecked
 - as it is: "That two French divisions were standing in the Goldbach valley. The fog in the valley hid them."
 - proposed: "That French divisions had crossed the stream at night. Smoke and fog hid them in the valley."
-- claim: attributed. Note: Mikhailovsky-Danilevsky. The orders put all three of Soult's divisions across.
+- claim: fact. Note: Mikhailovsky-Danilevsky. The orders put all three of Soult's divisions across.
 
 **`COMMAND.al["2"][0]`**, today unchecked
 - as it is: "That the 4th Column was still on the plateau: Kutuzov was holding it back, and the Tsar rode up about 08:45 and ordered it forward (Russian Biographical Dictionary, 1903)."
 - proposed: "That the 4th Column was still on the plateau: in Mikhailovsky-Danilevsky, from Prince Volkonsky, Kutuzov held it back until the Tsar ordered it on."
-- claim: disputed. Note: Stutterheim and Schönhals have the column start later by order, to give the left-hand columns time. Berg, who led a brigade of it, has the Tsar with them since sunrise.
+- claim: attributed. Note: Stutterheim and Schönhals have the column start later by order, to give the left-hand columns time. Berg, who led a brigade of it, has the Tsar with them since sunrise.
 
 **`COMMAND.al["2"][1]`**, today unchecked
 - as it is: "That the villages on the stream were proving harder to take than expected."
@@ -257,7 +257,7 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`COMMAND.al["6"][0]`**, today unchecked
 - as it is: "Constantine to commit the Russian Imperial Guard against the French on Stare Vinohrady."
 - proposed: "The Guard to close on the army's left and take the height before Krzenowitz."
-- claim: disputed. Note: The Guard's official report has this order; Mikhailovsky-Danilevsky says that Constantine had none and decided for himself.
+- claim: interpretation. Note: The Guard's official report has this order; Mikhailovsky-Danilevsky says that Constantine had none and decided for himself.
 
 **`COMMAND.al["6"][2]`**, today unchecked
 - as it is: "That Blasowitz had fallen."
@@ -267,7 +267,7 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`COMMAND.al["7"][1]`**, today unchecked
 - as it is: "On the left, the scale of it. Buxhowden's columns were still attacking westward while being enveloped."
 - proposed: "On the left, the scale of it. Przybyszewski's word that he was being turned never got through."
-- claim: attributed. Note: Mikhailovsky-Danilevsky, from the trial papers.
+- claim: fact. Note: Mikhailovsky-Danilevsky, from the trial papers.
 
 ## 4. The centre, Stare Vinohrady and the Russian Guard
 
@@ -280,74 +280,92 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 - as it is: "… against Vandamme on the Old Vineyards …"
 - proposed: "against the French on the plateau"
 - as it is: "… (the Life Guard Horse in Stutterheim and Schönhals, the Chevalier Guards in Marbot) …"
-- proposed: "(the Life Guard Horse by the Tsar's charter of 1807, the Chevalier Guards in Marbot)"
-- the rest stays; 864 characters today, 861 then
-- claim: disputed. Note: The Guard's own official report has it sent to the height before Krzenowitz and attacked there; Stutterheim has it advance on Bernadotte's men; Ségur has it fall on Vandamme's. The charter names no French regiment; Pétiet has the Grand Duke himself take the eagle.
+- proposed: "(the Life Guard Horse in Stutterheim, the Chevalier Guards in Marbot)"
+- the rest stays; 864 characters today, 846 then
+- claim: disputed. Note: The Guard's own official report has it sent to the height before Krzenowitz and attacked there; Stutterheim has it advance on Bernadotte's men; Ségur has it fall on Vandamme's. The Tsar's charter of 1807 credits the Life Guard Horse with a colour, and names no French regiment; Pétiet has the Grand Duke himself take the eagle.
 
 **`ANALYSIS[#guard].text`**, today disputed
 - as it is: "… at Vandamme on the Old Vineyards …"
 - proposed: "at the French on the plateau"
 - as it is: "… who took it is disputed (the Life Guard Horse in Stutterheim and Schönhals, the Chevalier Guards in Marbot) …"
-- proposed: "its taker is disputed (the Life Guard Horse by the Tsar's charter of 1807, the Chevalier Guards in Marbot)"
+- proposed: "its taker is disputed (the Life Guard Horse in Stutterheim, the Chevalier Guards in Marbot)"
 - as it is: "… Bessières brought up the Guard cavalry and Rapp charged with the chasseurs and Mamelukes; …"
-- proposed: "Bessières's horse charged after this in Ségur, before it in Stutterheim, Rapp with it;"
-- the rest stays; 887 characters today, 879 then
+- proposed: "The French Guard horse, Rapp with it, charged before this (Stutterheim) or after (Ségur);"
+- the rest stays; 887 characters today, 867 then
 - claim: disputed. Note: In both Austrian accounts and in Mikhailovsky-Danilevsky the French horse charges first, and the eagle is taken in reply.
 
 **`EVENTS[#guard-broken].n`**, today unchecked
 - as it is: "Rapp's counter-charge breaks the Chevalier Guard"
 - proposed: "Rapp's charge meets the Chevalier Guard"
-- claim: disputed. Note: Rapp has the Russian horse overthrown; Bessières and Coignet have the chasseurs driven back until the horse grenadiers came; the Allied accounts have the Chevalier Guards let the infantry get away.
+- claim: interpretation. Note: Rapp has the Russian horse overthrown; Bessières and Coignet have the chasseurs driven back until the horse grenadiers came; the Allied accounts have the Chevalier Guards let the infantry get away.
 
 **`FEATURES[#vinohrady].facts[2]`**, today unchecked
 - as it is: "Napoleon's second command post, from about noon"
 - proposed: "Napoleon's second post, by this map's placing"
-- claim: interpretation. Note: Ségur has him on the plateau about noon, and names no hill.
+- claim: interpretation. Note: Ségur finds him on the plateau, and names no hill.
 
 **`FEATURES[#vinohrady].story`**, today disputed
 - as it is: "The Russian Guard's counterattack here …"
 - proposed: "The Russian Guard's attack near here"
 - as it is: "… credited to the Life Guard Horse by Stutterheim, Schönhals and the Chevalier Guard's own history …"
-- proposed: "credited to the Life Guard Horse by the Tsar's charter of 1807 and the Chevalier Guards' history"
-- the rest stays; 419 characters today, 417 then
-- claim: disputed. Note: Thiers names the hill, for Vandamme's assault, and puts the Guard's blow beyond it. The charter names no French regiment; Pétiet has the Grand Duke himself take the eagle.
+- proposed: "credited to the Life Guard Horse by Stutterheim and the Chevalier Guards' history"
+- as it is: "… Rapp's counter-charge with the Guard cavalry ended it."
+- proposed: "Rapp's charge with the Guard cavalry met it."
+- the rest stays; 419 characters today, 392 then
+- claim: disputed. Note: Thiers names the hill, for Vandamme's assault, and puts the Guard's blow beyond it. The Tsar's charter of 1807 credits the Life Guard Horse with a colour; it names no French regiment; Pétiet has the Grand Duke himself take the eagle.
 
 **`EVENTS[#hq-forward].n`**, today unchecked
 - as it is: "Napoleon moves forward to Stare Vinohrady"
 - proposed: "Napoleon moves forward onto the plateau"
-- claim: attributed. Note: Ségur. Where on the plateau he stood is this map's placing.
+- claim: fact. Note: Ségur. Where on the plateau he stood is this map's placing.
 
 **`EVENTS[#hq-forward].why`**, today unchecked
 - as it is: "From Stare Vinohrady he directs the centre while the Allied left is still fighting westward on the Goldbach with its rear open. Later he moves again, to the chapel of St Anthony above Augezd (Schönhals); Lejeune has him at the end on a knoll above Augezd facing the lakes, which this map takes to be the chapel's height."
 - proposed: "He directs the centre from the plateau; that he stood on Stare Vinohrady is this map's placing. The Allied left fights on along the Goldbach. Later he moves to St Anthony's chapel above Augezd (Schönhals); Lejeune has him at the end on a knoll there facing the lakes, which this map takes to be the chapel's."
 - claim: attributed
 
+**`PHASES[#6].events[1]`**, today disputed
+- as it is: "Bessières and Rapp counter-charge. The Chevalier Guard is broken; Prince Repnin captured. …"
+- proposed: "Bessières and Rapp charge and meet the Chevalier Guard; Prince Repnin captured."
+- the rest stays; 204 characters today, 194 then
+- claim: disputed. Note: As for EVENTS[#guard-broken].n.
+
+**`FEATURES[#zuran].facts[1]`**, today unchecked
+- as it is: "About noon, for Stare Vinohrady"
+- proposed: "About noon, for the plateau"
+- claim: fact. Note: Ségur.
+
+**`FORMATIONS.gqg.track["6"].act`**, today unchecked
+- as it is: "Moves forward from the Zuran to Stare Vinohrady"
+- proposed: "Moves forward from the Zuran to the plateau"
+- claim: fact. Note: Ségur; where on the plateau is this map's placing.
+
 **`PHASES[#6].events[2]`**, today unchecked
 - as it is: "Napoleon moves forward from the Zuran to Stare Vinohrady."
 - proposed: "Napoleon moves forward onto the conquered plateau."
-- claim: attributed. Note: As EVENTS[#hq-forward].n.
+- claim: fact. Note: As EVENTS[#hq-forward].n.
 
 **`FORMATIONS.gqg.role`**, today attributed
 - as it is: "… then from Stare Vinohrady …"
 - proposed: "then from the plateau"
 - the rest stays; 218 characters today, 214 then
-- claim: attributed. Note: As today.
+- claim: attributed. Note: Ségur and Schönhals; where he stood on the plateau is this map's placing.
 
 **`FORMATIONS.constantine.role`**, today attributed
 - as it is: "… Committed against Vandamme after 11:00; the hour is not established."
 - proposed: "Engaged after 11:00; the hour and the aim are disputed."
 - the rest stays; 259 characters today, 246 then
-- claim: disputed. Note: As for the phase.
+- claim: attributed. Note: As for the phase.
 
 **`FORMATIONS.kollo.commander`**, today unchecked
 - as it is: "FZM Johann Karl Graf Kollowrat-Krakowsky"
 - proposed: "FML Graf Kollowrat"
-- claim: attributed. Note: Schönhals, Kutuzov and Stutterheim give this rank. No account of the battle read gives his first name; see question 9.
+- claim: fact. Note: Schönhals, Kutuzov and Stutterheim give this rank. No account of the battle read gives his first name.
 
 **`FORMATIONS.col4.commander`**, today unchecked
 - as it is: "FZM Johann Kollowrat and Lt.-Gen. Mikhail Miloradovich"
 - proposed: "FML Graf Kollowrat and Lt.-Gen. Mikhail Miloradovich"
-- claim: attributed. Note: As for Kollowrat's own entry.
+- claim: fact. Note: As for Kollowrat's own entry.
 
 **`FORMATIONS.kollo.track["5"].act`**, today disputed
 - as it is: "Spread along the crest from the Pratzeberg to Stare Vinohrady: Jurczek on the summit, Rottermund on the Old Vineyards. …"
@@ -358,7 +376,7 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`FORMATIONS.kollo.track["6"].act`**, today unchecked
 - as it is: "Rottermund's brigade falls back on Stare Vinohrady, then east"
 - proposed: "Both brigades fall back east off the plateau"
-- claim: attributed. Note: Stutterheim and Schönhals send the column by Waschan toward Hodiegitz; the way drawn is this map's.
+- claim: fact. Note: Stutterheim and Schönhals send the column by Waschan toward Hodiegitz; the way drawn is this map's.
 
 **`FORMATIONS.kamensky.track["3"].act`**, today disputed
 - as it is: "… sees the French on the height behind him …"
@@ -375,12 +393,12 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`EVENTS[#kamensky].n`**, today unchecked
 - as it is: "Kamensky turns his brigade about and drives the French off the crest"
 - proposed: "Kamensky turns his brigade about and attacks the French on the crest"
-- claim: disputed. Note: Langeron and Kutuzov have the French give way for a time; Thiébault gave no step, and Mikhailovsky-Danilevsky has the attacks only slow the French.
+- claim: interpretation. Note: Langeron and Kutuzov have the French give way for a time; Thiébault gave no step, and Mikhailovsky-Danilevsky has the attacks only slow the French.
 
 **`FORMATIONS.kamensky.track["5"].act`**, today unchecked
 - as it is: "Fights on the crest alongside Jurczek's Austrians"
 - proposed: "Gives up the crest and goes down the slope"
-- claim: attributed. Note: Mikhailovsky-Danilevsky, from Langeron's report; the hour is this map's.
+- claim: fact. Note: Mikhailovsky-Danilevsky, from Langeron's report; the hour is this map's.
 
 **`EVENTS[#kursk].n`**, today unchecked
 - as it is: "Langeron's reinforcements arrive as the crest is lost"
@@ -390,7 +408,7 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`FORMATIONS.milo.track["4"].act`**, today unchecked
 - as it is: "Rallied by Kutuzov for a counterattack up the southern slope"
 - proposed: "Rallied by Kutuzov, fights by Pratzen and is pushed back"
-- claim: attributed. Note: Miloradovich's own report.
+- claim: fact. Note: Miloradovich's own report.
 
 **`FORMATIONS.ahq.track["3"].act`**, today unchecked
 - as it is: "… in this map's reading, which no account read gives, Kutuzov orders the column to face about; …"
@@ -400,25 +418,27 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 
 **`EVENTS[#face-about].n`**, today unchecked
 - as it is: "Kutuzov orders the 4th Column to face about"
-- proposed: "Kutuzov turns the 4th Column to face Soult"
-- claim: attributed. Note: Stutterheim has him order the enemy faced and the height occupied; Schönhals has the column wheel left to climb it.
+- proposed: "Kutuzov orders the 4th Column to face Soult"
+- claim: fact. Note: Stutterheim has him order the enemy faced and the height occupied; Schönhals has the column wheel left to climb it.
 
 **`PHASES[#3].events[0]`**, today unchecked
 - as it is: "Soult's divisions advance. The mist lifts off the heights."
 - proposed: "Soult advances as the mist lifts: eight to nine, disputed."
-- claim: disputed. Note: Ségur is the earliest; Stutterheim and Schönhals are the latest.
+- claim: interpretation. Note: Ségur is the earliest; Stutterheim and Schönhals are the latest.
 
 **`PHASES[#5].events[1]`**, today unchecked
 - as it is: "The Pratzeberg is firmly in French hands."
 - proposed: "The Pratzeberg is in French hands."
-- claim: disputed. Note: Ségur has the centre won toward this hour; Kutuzov later wrote that two Russian regiments still fought near Pratzen after it.
+- claim: interpretation. Note: Ségur has the centre won toward this hour; Kutuzov later wrote that two Russian regiments still fought near Pratzen after it.
 
 ## 5. The turn south and the fall of Sokolnitz
 
 **`ANALYSIS[#wheel].text`**, today unchecked
 - as it is: "… turned his centre ninety degrees and brought it down …"
-- proposed: "turned his centre right and brought it down"
-- the rest stays; 330 characters today, 321 then
+- proposed: "turned his centre to the right and brought it down"
+- as it is: "… surrounded in Sokolnitz and largely captured …"
+- proposed: "surrounded in Sokolnitz and mostly lost"
+- the rest stays; 330 characters today, 323 then
 - claim: attributed. Note: The hours follow Mikhailovsky-Danilevsky and Thiers; Ségur has the turn begin a little earlier.
 
 **`EVENTS[#wheel].why`**, today unchecked
@@ -426,36 +446,54 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 - proposed: "Off the heights, to the right, into the rear of Buxhowden's three columns."
 - claim: attributed. Note: Stutterheim, Schönhals, Ségur and Mikhailovsky-Danilevsky.
 
+**`PHASES[#7].lede`**, today interpretation
+- as it is: "… turns his centre ninety degrees …"
+- proposed: "turns his centre to the right"
+- the rest stays; 387 characters today, 385 then
+- claim: interpretation. Note: As today.
+
+**`TOUR[7].x`**, today interpretation
+- as it is: "The French centre turns ninety degrees and comes down …"
+- proposed: "The French centre turns to the right and comes down"
+- the rest stays; 224 characters today, 222 then
+- claim: interpretation. Note: As today.
+
+**`PLANS.fr.cols[5].ord`**, today unchecked
+- as it is: "… turn the centre ninety degrees and come down …"
+- proposed: "turn the centre to the right and come down"
+- the rest stays; 130 characters today, 128 then
+- claim: interpretation. Note: The written order of the evening before does not have it.
+
 **`PHASES[#7].events[1]`**, today unchecked
 - as it is: "Sokolnitz falls. Przybyszewski's column is broken up and largely captured."
 - proposed: "Sokolnitz falls, now or soon after. Most of Przybyszewski's men are lost."
-- claim: disputed. Note: A report from Friant's division ends the fight about this map's time; Davout's note has the castle and park still Russian after it.
+- claim: interpretation. Note: A report from Friant's division ends the fight about this map's time; Davout's note has the castle and park still Russian after it.
 
 **`EVENTS[#sokolnitz-falls].n`**, today unchecked
 - as it is: "Sokolnitz falls; Przybyszewski's column is surrounded"
 - proposed: "Przybyszewski's column is surrounded at Sokolnitz"
-- claim: attributed. Note: Sworn to by the column's officers at the general's trial.
+- claim: fact. Note: Sworn to by the column's officers at the general's trial.
 
 **`EVENTS[#sokolnitz-falls].why`**, today unchecked
 - as it is: "The column tries to break out toward Kobelnitz, comes apart, and surrenders almost entire."
 - proposed: "The column tries to break out toward Kobelnitz, comes apart, and most of it is lost."
-- claim: attributed. Note: Mikhailovsky-Danilevsky, from the trial papers: more than 5,280 lost of 7,563. He says the soldiers did not surrender; Davout has the whole column lay down its arms.
+- claim: fact. Note: Mikhailovsky-Danilevsky, from the trial papers: more than 5,280 lost of 7,563. He says the soldiers did not surrender; Davout has the whole column lay down its arms.
 
 **`FORMATIONS.prz.track["9"].act`**, today unchecked
 - as it is: "Surrendered almost entire, near Kobelnitz by evening. Przybyszewski was later court-martialled."
 - proposed: "Broken near Kobelnitz, most of it lost. Przybyszewski was later court-martialled."
-- claim: disputed. Note: Davout has the column lay down its arms; Mikhailovsky-Danilevsky says that the men did not surrender. The trial papers have the fight end in the late afternoon.
+- claim: interpretation. Note: Davout has the column lay down its arms; Mikhailovsky-Danilevsky says that the men did not surrender. The trial papers have the fight end in the late afternoon.
 
 **`FEATURES[#sokolnitz].story`**, today unchecked
 - as it is: "… It disintegrated and surrendered almost entire."
 - proposed: "It came apart, and most of it was lost."
 - the rest stays; 154 characters today, 146 then
-- claim: attributed. Note: Mikhailovsky-Danilevsky, from the trial papers: more than 5,280 lost of 7,563.
+- claim: fact. Note: Mikhailovsky-Danilevsky, from the trial papers: more than 5,280 lost of 7,563.
 
 **`FEATURES[#sokolnitz].facts[2]`**, today unchecked
 - as it is: "Early afternoon, to the converging attack"
 - proposed: "Afternoon, to the converging attack"
-- claim: disputed. Note: The accounts read lie about two hours apart.
+- claim: interpretation. Note: The accounts read lie about two hours apart.
 
 **`FORMATIONS.legrand.track["8"].act`**, today unchecked
 - as it is: "Retakes Telnitz for good"
@@ -465,7 +503,7 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`FORMATIONS.legrand.track["2"].act`**, today unchecked
 - as it is: "Fights for Sokolnitz village and the castle wall"
 - proposed: "Fights for Sokolnitz village and the castle"
-- claim: attributed. Note: Davout has men thrown back against the park's walls.
+- claim: fact. Note: Davout has men thrown back against the park's walls.
 
 **`PHASES[#6].events[3]`**, today unchecked
 - as it is: "Buxhowden, on the Allied left, is still unaware of the collapse behind him."
@@ -475,17 +513,17 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`PHASES[#2].events[0]`**, today unchecked
 - as it is: "Langeron attacks Sokolnitz; Przybyszewski goes for the castle and pheasantry."
 - proposed: "Langeron attacks Sokolnitz; Przybyszewski goes for the castle."
-- claim: disputed. Note: The hour is disputed: Davout has Sokolnitz not yet attacked at this map's time.
+- claim: interpretation. Note: The hour is disputed: Davout has Sokolnitz not yet attacked at this map's time.
 
 **`FORMATIONS.c_gren.staff`**, today unchecked
 - as it is: "Oudinot was convalescent; effective command fell to Gen. Duroc"
 - proposed: "Oudinot, recovered, in command (Stutterheim); Duroc led part"
-- claim: disputed. Note: Ségur has Duroc at their head and Schönhals has him command the reserve; the orders of the evening before name Oudinot.
+- claim: attributed. Note: Ségur has Duroc at their head and Schönhals has him command the reserve; the orders of the evening before name Oudinot.
 
 **`FORMATIONS.c_gren.track["7"].act`**, today unchecked
 - as it is: "Crosses the brook and comes on behind Saint-Hilaire"
 - proposed: "Crosses the brook; whom it supported is disputed"
-- claim: disputed. Note: A French note of 1806 has it come up behind Saint-Hilaire; Thiébault, in that division, complains that no reserve did; Ségur has it march toward the lakes.
+- claim: interpretation. Note: A French note of 1806 has it come up behind Saint-Hilaire; Thiébault, in that division, complains that no reserve did; Ségur has it march toward the lakes.
 
 ## 6. The Allied plan as it was written, and the night march
 
@@ -503,44 +541,44 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`PLANS.al.cols[2].ord`**, today unchecked
 - as it is: "Take Sokolnitz, cross the stream, conform on Dokhturov's right."
 - proposed: "Cross between Sokolnitz and Telnitz, on Dokhturov's right."
-- claim: attributed. Note: The disposition. Buxhowden held it against Langeron that he went for the village itself.
+- claim: fact. Note: The disposition. Buxhowden held it against Langeron that he went for the village itself.
 
 **`FORMATIONS.lang.track["0"].obj`**, today interpretation (by class)
 - as it is: "Take Sokolnitz"
 - proposed: "Pass the brook"
-- claim: attributed. Note: The disposition: the valley between Sokolnitz and Telnitz.
+- claim: fact. Note: The disposition: the valley between Sokolnitz and Telnitz.
 
 **`PLANS.al.cols[4].ord`**, today unchecked
 - as it is: "Move from Pratzen to Kobelnitz and hold the hinge between the attack and the right."
 - proposed: "Cross by the Kobelnitz ponds, level with the others; its vanguard to Schlapanitz."
-- claim: attributed. Note: The disposition.
+- claim: fact. Note: The disposition.
 
 **`FORMATIONS.col4.role`**, today unchecked
 - as it is: "Should have replaced the troops leaving the plateau. Delayed, then caught in the open by Soult."
 - proposed: "Was to follow the others down by Kobelnitz. Delayed, then caught in the open by Soult."
-- claim: attributed. Note: The disposition, for the first sentence.
+- claim: fact. Note: The disposition, for the first sentence.
 
 **`PLANS.al.cols[5].ord`**, today unchecked
 - as it is: "Cavalry. Cover the right of the attacking columns between Blasowitz and the plateau."
 - proposed: "Cavalry. Stand between Blasowitz and Krug, then on both sides of the high road."
-- claim: attributed. Note: The disposition.
+- claim: fact. Note: The disposition.
 
 **`PLANS.al.assumed[0]`**, today interpretation
 - as it is: "That the French were retreating and would not stand."
 - proposed: the words stay; only the claim or its note changes
-- claim: disputed. Note: Weyrother's belief, as Thiers quotes Langeron. The written disposition supposes the French standing behind the brook.
+- claim: interpretation. Note: Weyrother's belief, as Thiers quotes Langeron. The written disposition supposes the French standing behind the brook.
 
 **`PLANS.al.author`**, today unchecked
-- as it is: "… with no time to copy it out …"
-- proposed: "copied out only by morning"
-- the rest stays; 184 characters today, 183 then
-- claim: attributed. Note: As for the entry above.
+- as it is: "… officers, with no time to copy it out …"
+- proposed: "officers; copies came late and few"
+- the rest stays; 184 characters today, 181 then
+- claim: attributed. Note: Mikhailovsky-Danilevsky and the Materialien; Ermolov says that very few copies were made.
 
 **`FEATURES[#krzenowitz].story`**, today unchecked
 - as it is: "… late, and with no time to distribute copies."
 - proposed: "late; copies came toward morning or later."
 - the rest stays; 121 characters today, 119 then
-- claim: attributed. Note: Mikhailovsky-Danilevsky; Langeron had his on the march, and Ermolov says that very few were made.
+- claim: fact. Note: Mikhailovsky-Danilevsky; Langeron had his on the march, and Ermolov says that very few were made.
 
 **`PHASES[#0].events[0]`**, today unchecked
 - as it is: "Weyrother reads the dispositions at Allied headquarters, Krzenowitz. Kutuzov reportedly dozes."
@@ -550,27 +588,27 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`FORMATIONS.ahq.role`**, today unchecked
 - as it is: "Russian and Soviet accounts hold that Kutuzov opposed the plan and was overruled by the Tsar; at the council itself he reportedly dozed rather than objecting. He rode with the 4th Column and was lightly wounded in the face."
 - proposed: the words stay; only the claim or its note changes
-- claim: disputed. Note: The Materialien of 1806 deny that the Tsar directed Kutuzov, and have him ask Weyrother that night to put the battle off.
+- claim: attributed. Note: The Materialien of 1806 deny that the Tsar directed Kutuzov, and have him ask Weyrother that night to put the battle off.
 
 **`FORMATIONS.lich.role`**, today unchecked
 - as it is: "Deployed on the wrong flank overnight; its counter-march across the 4th Column's front contributed to that column's late start."
 - proposed: "Camped behind the 3rd Column, it had to cross the infantry's path to reach the right; who held up whom is disputed."
-- claim: disputed. Note: In Mikhailovsky-Danilevsky it held up the 4th Column; in Stutterheim the infantry stopped it; in Schönhals it waited for them. No account read calls its camp a mistake.
+- claim: interpretation. Note: In Mikhailovsky-Danilevsky it held up the 4th Column; in Stutterheim the infantry stopped it; in Schönhals it waited for them. No account read calls its camp a mistake.
 
 **`FORMATIONS.lich.track["0"].act`**, today unchecked
 - as it is: "Formed on the left by mistake; must ride north-west across the army's line of march"
 - proposed: "Camped behind the 3rd Column; must ride north-west across the army's line of march"
-- claim: attributed. Note: The disposition.
+- claim: fact. Note: The disposition.
 
 **`FORMATIONS.lich.track["2"].act`**, today unchecked
 - as it is: "Crossing the front of the 4th Column and holding it up"
 - proposed: "Crosses the infantry's path; who waited is disputed"
-- claim: disputed. Note: As for its role.
+- claim: interpretation. Note: As for its role.
 
 **`EVENTS[#counter-march].n`**, today unchecked
 - as it is: "Liechtenstein counter-marches across the 4th Column"
 - proposed: "Liechtenstein's horse crosses the infantry columns"
-- claim: disputed. Note: Mikhailovsky-Danilevsky has him cross the 4th Column in one place and meet the 3rd in another; Stutterheim has the infantry columns stop him.
+- claim: interpretation. Note: Mikhailovsky-Danilevsky has him cross the 4th Column in one place and meet the 3rd in another; Stutterheim has the infantry columns stop him.
 
 **`EVENTS[#counter-march].why`**, today disputed
 - as it is: "… had been posted on the wrong flank overnight …"
@@ -587,26 +625,26 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 
 **`ANALYSIS[#north].text`**, today unchecked
 - as it is: "… When Liechtenstein's and Uvarov's horse charged, Murat answered with Nansouty's and d'Hautpoul's cuirassiers. …"
-- proposed: "Nansouty's cuirassiers met Liechtenstein's and Uvarov's horse; d'Hautpoul's charged Bagration's infantry."
+- proposed: "Nansouty's cuirassiers met Liechtenstein's and Uvarov's horse; d'Hautpoul's charged Bagration's foot (Schönhals)."
 - as it is: "… (no source read gives the hour) …"
 - proposed: "(Sokolov's: before 10:30)"
-- the rest stays; 703 characters today, 693 then
+- the rest stays; 703 characters today, 701 then
 - claim: attributed. Note: Sokolov's hour is that of his chapter headings, without a source. Thiers has both cuirassier divisions charge the horse, on Lannes's order; the report of Murat's staff, as Sokolov quotes it, has Murat send Nansouty.
 
 **`PHASES[#4].events[0]`**, today unchecked
 - as it is: "Lannes advances along the highway. Bagration counter-attacks. The two battles now run in parallel."
 - proposed: "Lannes advances along the highway and meets Bagration. The two battles now run in parallel."
-- claim: disputed. Note: Bagration reports that the French attacked his left; Stutterheim and Schönhals have him advance first. The hour is this map's.
+- claim: interpretation. Note: Bagration reports that the French attacked his left; Stutterheim and Schönhals have him advance first. The hour is this map's.
 
 **`PHASES[#5].events[0]`**, today unchecked
 - as it is: "The cavalry collision west of Blasowitz. Kellermann falls back through his infantry and reforms."
 - proposed: the words stay; only the claim or its note changes
-- claim: disputed. Note: Thiers has this fight before Blasowitz falls; the Russian Guard's report and Mikhailovsky-Danilevsky have the village lost first. The hour is this map's.
+- claim: interpretation. Note: Thiers has this fight before Blasowitz falls; the Russian Guard's report and Mikhailovsky-Danilevsky have the village lost first. The hour is this map's.
 
 **`EVENTS[#blasowitz].n`**, today unchecked
 - as it is: "The French take Blasowitz from the Russian Guard"
 - proposed: the words stay; only the claim or its note changes
-- claim: attributed. Note: Who took it is disputed: Bernadotte's men in Stutterheim, a division of Lannes's corps in Thiébault and Thiers.
+- claim: fact. Note: Who took it is disputed: Bernadotte's men in Stutterheim, a division of Lannes's corps in Thiébault and Thiers.
 
 **`FORMATIONS.dhautpoul.track["5"].act`**, today unchecked
 - as it is: "Supports Nansouty against the Allied cavalry"
@@ -620,9 +658,8 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 - claim: attributed. Note: As today.
 
 **`FORMATIONS.santon.role`**, today unchecked
-- as it is: "… ; which face was scarped is not established in the sources checked."
-- proposed: "on the enemy's side (Ségur)."
-- the rest stays; 164 characters today, 126 then
+- as it is: "The anchor of the French left. Its slopes were scarped and the crest entrenched before the battle; which face was scarped is not established in the sources checked."
+- proposed: "The anchor of the French left. Its slopes were scarped on the enemy's side (Ségur) and the crest entrenched before the battle."
 - claim: attributed. Note: Ségur tells it of the days before the battle. That the enemy's side is the east is an inference.
 
 **`FEATURES[#santon].facts[1]`**, today unchecked
@@ -644,7 +681,7 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`FORMATIONS.sthilaire.track["0"].act`**, today attributed
 - as it is: "In the valley behind Puntowitz, wrapped in the fog; Ségur has it burst out of it to attack"
 - proposed: "In the valley by Puntowitz or Kobelnitz, in the fog; Ségur has it burst out to attack"
-- claim: disputed. Note: Schönhals has Puntowitz; Thiébault, a brigadier of the division, has Kobelnitz. The place drawn follows Schönhals.
+- claim: attributed. Note: Schönhals has Puntowitz; Thiébault, a brigadier of the division, has Kobelnitz. The place drawn follows Schönhals.
 
 **`FORMATIONS.bourcier.track["3"].tm.note`**, today unchecked
 - as it is: "… the dragoons' own hour or place."
@@ -664,12 +701,12 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 
 **`FORMATIONS.bag.strengthNote`**, today unchecked
 - as it is: "about 13,000 to 14,000 with 42 guns: 13,000 in Schönhals's table (1873, p. 178), 13,700 with 42 pieces in Duffy's order of battle (1977, p. 184)"
-- proposed: "about 13,000 to 14,000 with 42 guns in Schönhals (1873, p. 178) and Duffy (1977, p. 184); 10,500 with 42 guns in Sokolov (t. II, p. 198)"
+- proposed: "about 13,000 to 14,000: 13,000 in Schönhals (1873, p. 178), 13,700 with 42 guns in Duffy (1977, p. 184); 10,500 with 42 in Sokolov (II, p. 198)"
 - claim: disputed. Note: Schönhals gives no guns. Elsewhere Sokolov has about 11,000 with 24. The page of Duffy was read on a text layer.
 
 **`FORMATIONS.ahq.army.src`**, today unchecked
 - as it is: "this map's working figure; Duffy 1977, 80,000-87,000 with 278 pieces"
-- proposed: "this map's figure; Schönhals 82,575; Sokolov 84,000; Duffy 80-87,000"
+- proposed: "this map's; Schönhals 82,575; Sokolov 84,000; Duffy 80,000-87,000"
 - claim: interpretation. Note: No source read prints 85,400. Schönhals's figure is the sum of his table.
 
 **`FORMATIONS.ahq.army.men`**, today unchecked
@@ -680,7 +717,7 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 **`FORMATIONS.gqg.army.men`**, today unchecked
 - as it is: "about 73,000"
 - proposed: the words stay; only the claim or its note changes
-- claim: attributed. Note: Sokolov's estimate, from returns ten days older; no return for the day was found.
+- claim: fact. Note: Sokolov's estimate, from returns ten days older; no return for the day was found.
 
 **`FORMATIONS.c_iv.strengthNote`**, today attributed
 - as it is: "… No gun count for 2 December is read; at the Rhine crossing Sokolov's tables give the corps 36 guns"
@@ -690,7 +727,7 @@ For the data task that would follow, after PR 5 is merged. Nothing here has been
 
 **`FORMATIONS.heightguns.strengthNote`**, today disputed
 - as it is: "… ; no source read gives either on 2 December"
-- proposed: "Duffy's list has 35 and 24, nominal"
+- proposed: "; Duffy's list has 35 and 24, nominal"
 - the rest stays; 828 characters today, 822 then
 - claim: disputed
 
@@ -837,18 +874,18 @@ The claim of each stays as it is; the note, where there is one, would say who fo
 
 ## 9. The words can stay: the claim each could carry
 
-These were checked in step 2 and need no other words. "Fact" only where two sources that do not copy each other say it. `FINDINGS.csv` has the quotations.
+These were checked in step 2 and need no other words. `FINDINGS.csv` has the quotations. "The hour excepted": the event is in the sources, its hour is disputed, and its own `.dispute` text carries that.
 
 | ref | text | claim | pages |
 |---|---|---|---|
 | `PHASES[#6].events[4]` | Davout regroups and attacks; Langeron is forced back toward Sokolnitz, in this m … | interpretation | mikhailovsky1844, p. 196; mikhailovsky1844, p. 199; davout1885, t. I, p. 213 (no. 129) |
 | `PHASES[#7].events[0]` | Soult and Davout launch the converging assault on the Allied left. | fact | mikhailovsky1844, p. 196; thiers1847, t. VI, p. 324; segur1877, t. II, p. 468 |
-| `COMMAND.al["4"][1]` | Buxhowden, commanding the three left-hand columns, had not been told that the ce … | attributed | kutuzov1951, p. 242; materialien1806, p. 120 (Zusatz 14); sokolov2006, t. II, p. 62 |
+| `COMMAND.al["4"][1]` | Buxhowden, commanding the three left-hand columns, had not been told that the ce … | fact | kutuzov1951, p. 242; materialien1806, p. 120 (Zusatz 14); sokolov2006, t. II, p. 62 |
 | `COMMAND.al["7"][0]` | That the plateau was lost and the army was cut in two. | fact | kutuzov1951, p. 242; mikhailovsky1844, p. 188; segur1877, t. II, p. 467 |
 | `EVENTS[#wheel].n` | The French centre turns south | fact | savary1828, t. II, p. 206; segur1877, t. II, p. 468; stutterheim1806fr, p. 108 |
-| `EVENTS[#davout-resumes].n` | Davout resumes the offensive | disputed | mikhailovsky1844, p. 199; mikhailovsky1844, p. 196; lejeune1851, p. 90 |
+| `EVENTS[#davout-resumes].n` | Davout resumes the offensive | fact, the hour excepted | mikhailovsky1844, p. 199; mikhailovsky1844, p. 196; lejeune1851, p. 90 |
 | `EVENTS[#davout-resumes].why` | The anvil becomes a hammer. That Langeron is pushed back onto Sokolnitz from the … | interpretation | mikhailovsky1844, p. 199; davout1885, t. I, p. 213 (no. 129) |
-| `EVENTS[#buxhowden-blind].n` | Buxhowden does not yet know the centre is gone | attributed | kutuzov1951, p. 242; mikhailovsky1844, p. 202; sokolov2006, t. II, p. 62 |
+| `EVENTS[#buxhowden-blind].n` | Buxhowden does not yet know the centre is gone | fact | kutuzov1951, p. 242; mikhailovsky1844, p. 202; sokolov2006, t. II, p. 62 |
 | `COMMAND.fr["5"][0]` | The northern battle from the Zuran. Inferred from the model's terrain, not docum … | interpretation | mikhailovsky1844, p. 190 |
 | `COMMAND.fr["6"][1]` | Bessières to commit the Guard cavalry. | fact | corr11_1863, p. 451; sokolov2006, p. 53; rapp1823, p. 60 |
 | `EVENTS[#guard-attack].n` | The Russian Guard takes the eagle of the 4th Line | fact | materialien1806, p. 118; stutterheim1806fr, p. 97; savary1828, p. 207 |
@@ -860,29 +897,29 @@ These were checked in step 2 and need no other words. "Fact" only where two sour
 | `FORMATIONS.lang.track["4"].act` | Langeron rides back and sends reinforcements up the slope toward Kamensky. The a … | disputed | Mikhailovsky-Danilevsky, p. 189; Kutuzov, p. 236; Duffy, p. 183 |
 | `PHASES[#9].events[1]` | Treaty of Pressburg: Austria cedes Venetia, Istria, Dalmatia, Tyrol and Vorarlberg. | fact | martens8_1835, p. 389; martens8_1835, p. 390; martens8_1835, p. 394 |
 | `PHASES[#9].events[2]` | Francis II abdicates as Holy Roman Emperor. | fact | martens8_1835, p. 497; martens8_1835, p. 498 |
-| `EVENTS[#augezd].n` | Vandamme takes the height above the Augezd defile | disputed | stutterheim1806fr, p. 106; schoenhals1822, p. 295; stutterheim1806fr, pp. 108-109 |
-| `EVENTS[#end].n` | Organised resistance ends | disputed | materialien1806, p. 113; segur1877, p. 474; kutuzov1951, p. 229 |
+| `EVENTS[#augezd].n` | Vandamme takes the height above the Augezd defile | fact, the hour excepted | stutterheim1806fr, p. 106; schoenhals1822, p. 295; stutterheim1806fr, pp. 108-109 |
+| `EVENTS[#end].n` | Organised resistance ends | interpretation | materialien1806, p. 113; segur1877, p. 474; kutuzov1951, p. 229 |
 | `COMMAND.fr["1"][1]` | That Davout's detachment had reached Raigern overnight and would come up to the  … | fact | Correspondance de Napoléon I, p. 441; Correspondance de Napoléon I, pp. 442-443; Davout, p. 220 |
 | `COMMAND.fr["2"][0]` | Allied columns descending off the plateau in strength. | fact | Mikhailovsky-Danilevsky, p. 177; Stutterheim, p. 76 |
 | `COMMAND.al["0"][0]` | That the French had given up the Pratzen plateau and pulled back behind the Goldbach. | fact | Weyrother's disposition, p. 101; Stutterheim, p. 53 |
 | `COMMAND.al["0"][3]` | Weyrother's dispositions: four columns south-west against the French right, Bagr … | fact | Weyrother's disposition, p. 102; Weyrother's disposition, p. 101 |
-| `COMMAND.al["0"][4]` | A French army in retreat that would be turned and cut off from Vienna. | fact | Mikhailovsky-Danilevsky, p. 173; Czartoryski, p. 405; Weyrother's disposition, p. 101 |
-| `EVENTS[#decision].n` | Napoleon releases Soult against the heights | disputed | Mikhailovsky-Danilevsky, p. 177; Correspondance de Napoléon I, p. 451; Savary, p. 205 |
+| `COMMAND.al["0"][4]` | A French army in retreat that would be turned and cut off from Vienna. | interpretation | Mikhailovsky-Danilevsky, p. 173; Czartoryski, p. 405; Weyrother's disposition, p. 101 |
+| `EVENTS[#decision].n` | Napoleon releases Soult against the heights | fact, the hour excepted | Mikhailovsky-Danilevsky, p. 177; Correspondance de Napoléon I, p. 451; Savary, p. 205 |
 | `EVENTS[#columns-move].why` | Every column that goes down into the valley is a column no longer holding the centre. | interpretation | Stutterheim, p. 76; Stutterheim, p. 114; Stutterheim, pp. 62-63, note 6 |
 | `PHASES[#3].events[2]` | Thiébault's brigade clears Pratzen village; the 10e Légère pushes on for the Pratzeberg. | attributed | Thiébault, pp. 467-468; Thiébault, p. 469; Stutterheim, p. 87 |
 | `ANALYSIS[#commitment].text` | Between 07:00 and 09:00 the three left-hand columns and Kienmayer's advance guar … | interpretation | Stutterheim, p. 67; Schönhals, p. 277; Stutterheim, pp. 83-84 |
 | `COMMAND.al["1"][1]` | The left-hand columns to press on across the Goldbach and wheel north. | fact | M. I. Kutuzov. Dokumenty, p. 225; materialien1806, p. 106 |
 | `COMMAND.al["3"][0]` | French infantry on the crest of the Pratzen, at close range, from the 4th Column … | fact | Mikhailovsky-Danilevsky, p. 184; Stutterheim, pp. 83-84; Stutterheim, pp. 87-88 |
 | `COMMAND.al["3"][1]` | Kutuzov: the 4th Column to face about; part of the II Column recalled up the slo … | interpretation | Stutterheim, pp. 85-86; Schönhals, pp. 280-281; Schönhals, p. 282 |
-| `EVENTS[#columns-move].n` | The Allied columns begin to leave the plateau | disputed | Stutterheim, p. 67; Schönhals, p. 277 |
-| `EVENTS[#telnitz].n` | Kienmayer attacks Telnitz | disputed | Stutterheim, p. 68; Mikhailovsky-Danilevsky, p. 178; Russian Biographical Dictionary, pp. 652-653 |
+| `EVENTS[#columns-move].n` | The Allied columns begin to leave the plateau | fact, the hour excepted | Stutterheim, p. 67; Schönhals, p. 277 |
+| `EVENTS[#telnitz].n` | Kienmayer attacks Telnitz | fact, the hour excepted | Stutterheim, p. 68; Mikhailovsky-Danilevsky, p. 178; Russian Biographical Dictionary, pp. 652-653 |
 | `EVENTS[#raigern].n` | Friant's division at Raigern since the night | fact | Davout, p. 220; Davout, p. 192 |
 | `EVENTS[#davout].n` | Friant's leading brigade reaches the Goldbach | fact | Stutterheim, p. 73; Schönhals, p. 276; Davout, p. 214 |
-| `EVENTS[#sokolnitz].n` | Langeron and Przybyszewski attack Sokolnitz | disputed | Schönhals, p. 277; Mikhailovsky-Danilevsky, p. 180; Davout, pp. 202-204 |
+| `EVENTS[#sokolnitz].n` | Langeron and Przybyszewski attack Sokolnitz | fact, the hour excepted | Schönhals, p. 277; Mikhailovsky-Danilevsky, p. 180; Davout, pp. 202-204 |
 | `EVENTS[#telnitz-retaken].n` | Friant retakes Telnitz, then loses it again | fact | Davout, pp. 192-193; Davout, p. 204; Stutterheim, pp. 73-74 |
-| `EVENTS[#soult].n` | Saint-Hilaire and Vandamme climb the slope | disputed | Ségur, p. 466; Schönhals, p. 279; Russian Biographical Dictionary, pp. 652-653 |
+| `EVENTS[#soult].n` | Saint-Hilaire and Vandamme climb the slope | fact, the hour excepted | Ségur, p. 466; Schönhals, p. 279; Russian Biographical Dictionary, pp. 652-653 |
 | `EVENTS[#pratzen-village].n` | Thiébault's brigade clears Pratzen village | attributed | Thiébault, pp. 467-468; Stutterheim, p. 87; Schönhals, p. 281 |
-| `EVENTS[#pratzeberg].n` | The Pratzeberg is firmly in French hands | disputed | Ségur, p. 467; Thiébault, p. 476; M. I. Kutuzov. Dokumenty, p. 516 |
+| `EVENTS[#pratzeberg].n` | The Pratzeberg is firmly in French hands | fact, the hour excepted | Ségur, p. 467; Thiébault, p. 476; M. I. Kutuzov. Dokumenty, p. 516 |
 | `EVENTS[#pratzeberg].why` | From here the French centre holds the high ground above the Goldbach valley and, … | fact | Savary, p. 206; Schönhals, pp. 293-294; stutterheim1806de, p. 66 |
 | `TOUR[4].x` | In this model's terrain an observer on the Pratzeberg summit can see about 47 pe … | interpretation | Thiébault, p. 457; Ségur, p. 466; Marbot, p. 260 |
 
