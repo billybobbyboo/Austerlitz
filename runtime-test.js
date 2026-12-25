@@ -1799,6 +1799,14 @@ try{
     if(bad.length) throw new Error("8F: "+bad.join("; "));
     console.log("water and the near ground (8F): "+world.water.length+" water meshes ("+Object.entries(kinds).map(e=>e[1]+" "+e[0]).join(", ")+") each with its presentation's materials both ways (the paper map's 8E's, unhooked); the near detail on at this tier, its 12 cells' means made ("+Math.min(...GDETAIL.lum).toFixed(3)+" to "+Math.max(...GDETAIL.lum).toFixed(3)+", of the procedural patterns: in this stub the photographs are painted after the dry runs) OK"); }
 
+  /* the December 2026 roadmap's PR 5, part 4: a phone held sideways is told by its query alone, and has neither the Menu nor the phone's framing (decision 226) */
+  { const P0=PHONE, S0=SIDE, mm0=window.matchMedia;
+    try{ window.matchMedia=q=>({matches:q===SIDE_Q}); syncPhone(); syncSide(); if(!SIDE||PHONE||SMALL||!mlPhone()) throw new Error("a phone held sideways: its query does not set its flag alone");
+      setMenu(true); if(menuOpen()) throw new Error("a phone held sideways: the Menu opened (decision 226: its layout is the one above 720 px)");
+      window.matchMedia=()=>({matches:false}); syncPhone(); syncSide(); if(SIDE||mlPhone()) throw new Error("a phone held sideways: its flag kept off it");
+      console.log("a phone held sideways (PR 5): its map a phone's, its layout decision 226's OK");
+    } finally { PHONE=P0; SIDE=S0; window.matchMedia=mm0; } }
+
   /* the final audits' Stage 3 (docs/ROADMAP_FINAL_AUDIT.md: WP-05, WP-06): the model-side rules of its fixes, each a dry run on the app's own
      functions (the page-side ones, with the DOM and real events, are the self-test's wp56Checks). Each fails on the build before its fix
      (tools/final-stage3/mutate.js: the fix taken out, this suite run on the copy) */

@@ -16658,7 +16658,7 @@ function buildUI(){
     requestRender(3);
     mlReset("window");   /* Stage 8, 8C (MLS) */
     syncDock();
-    syncPhone();   /* roadmap step 6 item 3 */
+    syncPhone(); syncSide();   /* roadmap step 6 item 3 */
     landCam.aspect=window.innerWidth/window.innerHeight;
     landCam.updateProjectionMatrix();
     retier();   /* the final audits' Stage 6 (CL-VIS-09): a small window enlarged takes the full tier */
@@ -19287,10 +19287,14 @@ function bindPhone(){
   var pbt=document.getElementById("phasebtn"); if(pbt) pbt.addEventListener("click",function(){ setDSheet(!dsheetOpen()); if(dsheetOpen()){ var gg=document.getElementById("dgrip"); if(gg) focusTo([gg]); } });
   var rc=document.getElementById("railclose"); if(rc) rc.addEventListener("click",function(){ setPanels(false); });
   var ns=document.getElementById("now-show"); if(ns) ns.addEventListener("click",function(){ setDispatchVisible(true); focusTo(["d-title","play"]); });   /* Stage 6 (CL-UX-12) */
-  syncPhone();
+  syncPhone(); syncSide();
 }
-/* the December 2026 roadmap's PR 5: whether the map layer draws a phone's map (its counters' names and its events' words by the phone's rule) */
-function mlPhone(){ return PHONE; }
+/* the December 2026 roadmap's PR 5: whether the map layer draws a phone's map (its counters' names and its events' words by the phone's rule): below 720 px
+   wide, and, part 4, on a phone held sideways, whose layout stays decision 226's: a short window under a finger (SIDE_Q). A desktop's short window has a
+   fine pointer and keeps every name */
+var SIDE_Q="(max-width:1079.98px) and (max-height:430px) and (pointer:coarse)", SIDE=false;
+function syncSide(){ SIDE=!PHONE&&typeof window!=="undefined"&&!!window.matchMedia&&window.matchMedia(SIDE_Q).matches; }
+function mlPhone(){ return PHONE||SIDE; }
 /* the final audits' Stage 6, WP-09 (CL-UX-12): the Now tab's hint while the phase text is hidden: until Stage 6 one sentence told a visitor to
    press D (a key that does nothing with the single-key shortcuts off, and none for a pointer or a finger) and called the opening the guided tour */
 function paintNowOff(){

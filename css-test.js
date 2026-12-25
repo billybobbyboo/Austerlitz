@@ -441,6 +441,15 @@ if(cerrs) process.exitCode=1;
   console.log("arrows and glyphs (decision 241): "+(aerr.length?aerr.length+" wrong":"the cap 16 px, the fill 0.62 and the casing a border on the movement arrows and their drawn-on parts (the border in the perspective presentations only), the glyphs at 64 px, every overlay ribbon and tick tested against the ground"));
   if(aerr.length) process.exitCode=1;
 }
+/* the December 2026 roadmap's PR 5, part 4: the phone held sideways draws the same map in decision 226's layout; a short window with a mouse does not */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
+  has(/function mlPhone\(\)\{ return PHONE\|\|SIDE; \}/,"app.js: the phone's map on another window than a phone's");
+  has(/var SIDE_Q="\(max-width:1079\.98px\) and \(max-height:430px\) and \(pointer:coarse\)"/,"app.js: the phone held sideways not a short window under a finger");
+  if((app.match(/syncPhone\(\); syncSide\(\);/g)||[]).length!==2) e.push("app.js: SIDE not read again with PHONE, at the start and at every resize");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("a phone held sideways (PR 5): "+(e.length?e.length+" wrong":"the phone's map under a finger, 430 px tall or less"));
+  if(e.length) process.exitCode=1;
+}
 /* Stage 8, implementation PR 8C (decision 240 (a); docs/STAGE8_SPEC.md sections 3.3, 7.2 and 15): the map layer in motion. The decided values
    in place (the re-placement pass every 333 ms, two passes with room before an item returns, the band of 8%, fades of 180 ms of wall-clock time,
    the far step at 1.5 times the eye's distance to its target); the motion read from the app's own state, never from a switch a harness sets;
