@@ -1,8 +1,32 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · Small windows and phones (the December 2026 roadmap's PR 5)
+
+**Status: on `claude/blissful-carson-sxz78v`, a draft pull request into `main`, for review, not merged.** It starts from `main` with #122 merged (`d86a00f`). Fixes MA-19 and MA-20 (UA-07, UA-14). Presentation only: every guarded declaration is identical (`check:data`).
+The evidence is in `docs/pr5-small-windows/README.md`.
+
+- **1. Small windows** (721 to 1079 px wide and 431 to 600 px tall, `SMALL_Q`). Study's phase card is the phone's sheet, closed to its title line and opened whole by its grip, by pointer, finger, Enter or Space. The tools and the presentation switch stand behind the phone's Menu. Both are the phone's own elements and code.
+  The map's share of the window in Study, the largest clear rectangle: **18.0% to 53.2% at 800 x 450, 31.4% to 64.0% at 1024 x 600** (the bar was 45%). The timeline, the rail, the dossier and the framing are as they were; in Study the timeline stays 91 px tall.
+  In Watch it takes a second row, 124 px (109 at 1024 px) where it was 92: two of the four speeds and the north used to stand off the window's edge. Watch's map share goes from 70.0% to 63.1% and from 77.5% to 74.9%.
+  The Layers, the paper map, the Panels, the vantages, the tour and the presentation switch are one press away in Study (they were on screen), the sources two (one). Nothing is more than one press further.
+- **2. A phone's counters** are the frame without the name, on the Landscape with counters and on the paper map. The name shows for the selection, for the formations a live event names, and for a counter focused or hovered. The side, the arm, the size, the nation, the grade's letter, the status, the spoken name and the press target are kept.
+  Counters over the free map of a 390 px phone at 04:00, 09:00 and 16:00: with counters 32.8, 25.1, 24.3% to **20.3, 11.0, 6.1%**; the paper map 47.5, 41.2, 45.4% to **20.3, 24.6, 16.3%**. More counters are drawn: 7, 5, 5 to 14, 7, 5 and 11, 9, 11 to 14, 14, 14.
+- **3. A phone's events**: one event's words at a time, those of the event that leads the caption, or of the one opened. The others keep their mark, now at least 28 px (about 4 px on the paper map before), and a tap opens them; where several stand under one finger the timeline's chooser asks which.
+- **4. The phone held sideways** (844 x 390) has parts 2 and 3, its layout unchanged (decision 226): every existing check of that size stays inside its limits.
+- **"Whose eyes?"** hides as before: under a headquarters' reading a name shows only for an event of its own side, once begun, and no words of an event it does not know.
+- **The desktop is unchanged** at 1080 px and wider: 45 states at five sizes compared element by element, item by item and by picture (`tools/post-audit/desktop-same.js`).
+- **New checks**: the live blocks `smallwin` and `phonemap` in `check:selftest` and `check:visual`; two fixed views in `check:visual`, `small-800x450` and `small-1024x600` (now 43); rules in `css-test.js` and dry runs in `runtime-test.js`. Negative controls: `tools/post-audit/small-mutate.js`, 60 broken copies, each failing the check it should, and the page as it is passing.
+  **The new views' limits, proposed as measured, for the owner to confirm**: `small-800x450` 15 drops, unobstructed [0.681, 0.630], map share 0.532; `small-1024x600` 10 drops, [0.760, 0.630], 0.640.
+- **No existing limit, baseline or ceiling moved.** Every phone case stays inside its own, and so do the motion block's phone runs: in `phone-pan` 479 of 696 formation-frames drawn (275 before, at least 257), the longest hidden 667 ms (1,367); in `phone-long` 8.3 battle minutes (18.3). No formation is on a phone's screen for less of the time.
+- **One existing check fails, and waits for the owner's word**: `ux2`'s phone part counts a formation a live event names only while that event's words are drawn, and asks for at least 30 such readings (10 in `check:selftest`). With one event's words at a time it finds 2 (154 before).
+  Counted while the event is live, both builds give 277 of 277. The proposal: count it so on a phone, the limits unchanged. Not changed here.
+- **What stays uncertain**: nothing was looked at on a real phone or a small laptop. At 04:00 on a phone one counter of 14 is named; whether a visitor still tells the formations apart is the owner's to judge, with the captures. The live block that guards a part fails if that part is reverted alone.
+- **Build**: `austerlitz-command-map.html` 3,320,922 bytes, md5 `07c15aec39b301439bc248b96b81ed6f` (was 3,303,241, `386ffcb8...`); `check:baseline`'s recorded hash moved to it. `check:data`'s reference does not move.
+- **Verified here** (Chromium 159; GitHub's is 141): `npm test`'s nine suites and two guards, exit 0; `check:data`, 143 declarations identical; `check:chronology`, 0 errors; `check:baseline`; the live blocks `smallwin` and `phonemap` pass. `check:contrast`, `check:selftest` and `check:visual`, here and on GitHub, are reported in the pull request.
+
 ## 2026-12 · The paper map, framed on the battle (the December 2026 roadmap's PR 4)
 
-**Status: on `claude/gallant-gauss-p56je0`, draft PR #122 into `main`, for review, not merged; `main` with #121 (merged by the owner, `0c7c3e6`) is merged into it, no file changed by that.** The owner's decision D4 (22 December 2026) reopened decisions 25 and 238. Fixes MA-16 and MA-32. Presentation only:
+**Status: merged into `main` by the owner (#122, `d86a00f`).** The owner's decision D4 (22 December 2026) reopened decisions 25 and 238. Fixes MA-16 and MA-32. Presentation only:
 every guarded declaration is identical (`check:data`). The evidence is in `docs/pr4-paper-frame/README.md`.
 
 - **1. The frame.** The paper map is framed on the battle, not on the whole modelled ground: every formation's position at every minute of the day it is on the field, and the twelve villages of `PLATE_TWELVE`, read from the data and typed nowhere (`plateBattle`), one area for every hour.

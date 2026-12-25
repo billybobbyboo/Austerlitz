@@ -1,0 +1,10 @@
+ux2's phone part (390 x 844, the clock played from 08:40 to 09:05, 270 frames), Chromium 159, software WebGL.
+The limit in question: tools/visual/thresholds.js UX2.EV_MIN_PHONE, 30 readings (10 in check:selftest); then UX2's 90%.
+
+                                                      before (386ffcb8)    this build
+filled plates over the formations' box, at most       25.3%                9.6%          (limit 40%)
+the same, median                                      17.4%                7.8%          (limit 22%)
+formations named by an event whose WORDS are drawn    154 of 154           2 of 2        (the check as it is: fails, "proves nothing")
+formations named by an event that is LIVE             277 of 277           277 of 277    (the check as proposed)
+
+The second count was made on a copy of tools/visual/ux2.js in which evShare() takes an event with a weight over 0.3 in the frame, and not one whose words are drawn. The repository's file is unchanged.
