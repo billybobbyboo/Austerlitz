@@ -38,7 +38,7 @@
 - **`check:data`'s reference** moved: was `archive/foot-eb86ae64.html`; is `archive/history1-bc32dc1c.html`.
 - **Build**: `austerlitz-command-map.html` 3,380,878 bytes, md5 `bc32dc1cdca36845569d3700e97b6ac9` (was 3,320,922, `07c15aec...`); `check:baseline`'s recorded hash moved to it.
 - **Verified here** (Chromium 159; GitHub's is 141, on which the browser checks and their limits were set): `npm test`, nine suites, the height guard and the dead-code check, exit 0; `check:chronology`, 0 errors; `check:data`, 143 declarations identical to the new reference, and against the last one the eleven named above; `check:baseline`.
-  `check:contrast`: 14,117 texts in 57 states, none below AA or 10.5 px. `check:selftest`: 366 of 367 in-app checks pass. **Neither ends as passed in this browser, and `main` does the same**: it prints a driver's note while loading ("GPU stall due to ReadPixels"), which the contrast check counts as a failure,
+  `check:contrast`: 14,117 texts in 57 states, none below AA or 10.5 px. `check:selftest`: 366 of 367 in-app checks pass; stopped there, its live tests left to GitHub. **Neither ends as passed in this browser, and `main` does the same**: it prints a driver's note while loading ("GPU stall due to ReadPixels"), which the contrast check counts as a failure (its only fault, in the page's load and in 7 of its 10 start-up cases),
   and gives a transparent background another name, on which one check of the labels fails. `docs/audit-2026-12/AUDIT.md` traced both on `main`. GitHub's runs of the two are in the pull request.
 - **Not verified**: no person has read the pages or looked at the map; no phone or other device was used.
 

@@ -1,5 +1,7 @@
 # Questions for you
 
+**Since: 2, 6, 7, 8, 9 and 10 are applied as recommended, on the owner's "Go with your own ideas/recommendations" (25 December 2026, `CHANGELOG.md`). 1, 3, 4 and the track in 5 are open. The text below is as the audit left it.**
+
 Ten decisions, each with what I recommend. Nothing here has been done.
 
 1. **The strengths of Suchet and Caffarelli, and the Allied total.** Do the numbers drawn follow the sources, or only the words? Sokolov prints returns of 22 November, Suchet 6,827 and Caffarelli 6,498, and his own guess for the day, 7,000 and 6,500 (2006, pp. 183-184). *Recommendation:* both. Draw his guess for the day, named as his; the total as "about 83,600" from Schönhals (1822, p. 267). It changes the counters' order, so it needs its measurement first.
