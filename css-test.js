@@ -1243,6 +1243,22 @@ if(cerrs) process.exitCode=1;
   console.log("the phase's message under a layout's change and the far plate's token (8I): "+(ierr.length?ierr.length+" wrong":"placed again by every layout's change while seen, its 3.4 s untouched; the far plate's token 0.64 by sym.plate's rule, drawn by nothing since the tiers (decision 263 superseded, UI/UX step 2)"));
   if(ierr.length) process.exitCode=1;
 }
+/* the December 2026 roadmap's PR 5, part 2 (MA-20, UA-14): a phone's counters without their names but by the rule, nothing of it on a desktop's window. The behaviour is
+   tools/visual/phonemap.js's */
+{ const rd=f=>require("fs").readFileSync(__dirname+"/"+f,"utf8"), app=rd("app.js"), sym=rd("symbols.js"), css=rd("style.css"), e=[], has=(s,r,m)=>{ if(!r.test(s)) e.push(m); };
+  const rule=s=>{ const m=new RegExp("(?:^|\\n)"+s.replace(/[.]/g,"\\.")+"\\{([^}]*)\\}").exec(css); return m?m[1]:""; };
+  if(!/display:none/.test(rule(".mlc.mlc-bare .mlc-text"))||!/display:block/.test(rule(".mlc.mlc-bare.mlc-foc .mlc-text"))) e.push("style.css: a bare counter's name not hidden, or not shown with the focus");
+  if(!/padding-right:8px/.test(rule(".mlc.mlc-bare"))) e.push("style.css: a bare counter's box does not hold its grade and its status (8 px past the frame)");
+  if(/ellipsis|overflow:hidden/.test(rule(".mlc-wrap"))||!/white-space:normal/.test(rule(".mlc-wrap"))) e.push("style.css: a phone's name cut, not set on two lines");
+  has(app,/MLP\.on=mlPhone\(\); MLP\.ev=\{\};/,"app.js: the counters' rule on another window than a phone's");
+  has(app,/var bare=MLP\.on&&!\(sel\|\|MLP\.ev\[id\]\);/,"app.js: a counter's name by another rule than the selection and what a live event names");
+  has(app,/if\(!\(evWeight\(e,clock\)>MLT\.LIVE\)\|\|\(commandView!=="none"&&!\(e\.side===commandView&&evWindow\(e\)\[0\]<=clock\)\)\) return;/,"app.js: a live event by another threshold than the Landscape's, or a name that tells a headquarters what it does not know");
+  has(sym,/if\(!o\.full\) return h\+'<span class="mlc-text'\+\(o\.phone\?" mlc-wrap":""\)/,"symbols.js: a desktop's name plate changed");
+  has(sym,/\(o\.phone&&!o\.full&&ic\?'<span class="mlc-ic"/,"symbols.js: the status not on a phone's frame, or on a desktop's");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("a phone's counters (PR 5): "+(e.length?e.length+" wrong":"a name by the rule, whole on two lines, the status on the frame; the desktop's as they were"));
+  if(e.length) process.exitCode=1;
+}
 /* UI/UX roadmap step 2 (docs/UX_ART_AUDIT.md UA-01, UA-15, Direction A; the owner's decision of 15 November 2026, which supersedes decisions 284 (b)
    and 263 (a) where this needs it): the Landscape's label tiers as decided. In the source:
    - MLT's values (LIVE 0.3, the audit's; PRI 1.5; GROW 2); the tiers on the Landscape alone (mode "terrain"), a live event by evWeight above

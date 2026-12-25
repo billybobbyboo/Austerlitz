@@ -904,6 +904,17 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
 .mlc-st{margin-left:9px}
 .mlc-st .ic{margin:0 4px 0 0}
 .mlc-sub{display:block}
+/* the December 2026 roadmap's PR 5 (UA-14; app.js MLP): on a phone the counter's frame alone, with its echelon, nation, grade and status, the name plate shown
+   only by the rule; .mlc-foc, the keyboard's focus on such a counter, shows it (app.js mlFocusName). The box holds everything drawn: the badge and the
+   status icon stand 8 px past the frame */
+.mlc.mlc-ph{padding-left:0}
+.mlc.mlc-bare{padding-right:8px}
+.mlc-wrap{white-space:normal;width:max-content;max-width:88px;padding:1px 4px;line-height:14px}
+.mlc.mlc-bare .mlc-text{display:none}
+.mlc.mlc-bare.mlc-foc{padding-right:0;z-index:1}
+.mlc.mlc-bare.mlc-foc .mlc-text{display:block}
+.mlc-ic{position:absolute;right:-8px;bottom:-5px;width:14px;height:14px;box-sizing:border-box;border:1px solid;border-radius:2px;font-size:var(--t-small);line-height:12px;text-align:center}
+.mlc-ic .ic{width:10px;height:10px;margin:0;vertical-align:-1px}
 
 /* ---------- Stage 0: what is selected, whenever the dossier is not on screen ---------- */
 #selchip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tb) + 14px);z-index:27;

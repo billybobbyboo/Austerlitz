@@ -52,7 +52,9 @@ function armGlyphSVG(arm,col){
   else g=both;
   return '<g fill="none" stroke="'+col+'" stroke-width="1.4">'+g+'</g>';
 }
-/* o: {st, cf, sel, paper, dim, know, full, strength, commander} */
+/* o: {st, cf, sel, paper, dim, know, full, strength, commander, phone}. phone (the December 2026 roadmap's PR 5, app.js MLP): the counter's frame carries everything but
+   the name, its status icon on a small plate at the frame's foot, across from the grade's badge; the name plate holds the name alone, a long one on two
+   lines, and is shown by the rule (style.css .mlc-bare hides it; it stays in the item for the keyboard's focus, app.js mlFocusName) */
 function counterHTML(f,o){
   var K=TOKENS.sym.counter[o.paper?"paper":"dark"], S=TOKENS.sym.side[sideOfNation(f.nation)], N=NATION[f.nation], kl=TOKENS.sym.keyline;
   var dim=!!o.dim, ink=dim?K.sub:K.ink, plate="background:"+K.plate+";color:"+ink;
@@ -66,9 +68,10 @@ function counterHTML(f,o){
       armGlyphSVG(f.arm,N.edge)+'</svg>'+
     '<span class="mlc-tag" style="'+(dim?plate+';font-weight:400':'background:'+N.fill+';color:'+N.ink)+'">'+esc(N.tag)+'</span>'+
     (badge?'<span class="mlc-badge" style="background:'+K.badgePlate+';color:'+K.badgeInk+';border-color:'+kl+'">'+badge+'</span>':'')+
+    (o.phone&&!o.full&&ic?'<span class="mlc-ic" style="'+plate+';border-color:'+kl+'">'+iconSVG(ic.icon)+'</span>':'')+
     '</span>';
   var name='<b class="mlc-name" style="font-weight:'+(dim?400:500)+'">'+esc(shortName(f))+'</b>';
-  if(!o.full) return h+'<span class="mlc-text" style="'+plate+'">'+name+(ic?iconSVG(ic.icon):'')+'</span>';
+  if(!o.full) return h+'<span class="mlc-text'+(o.phone?" mlc-wrap":"")+'" style="'+plate+'">'+name+(ic&&!o.phone?iconSVG(ic.icon):'')+'</span>';
   var sub=(o.strength?'≈'+o.strength.toLocaleString("en-GB"):'')+(o.commander?(o.strength?' · ':'')+esc(o.commander):'');
   return h+'<span class="mlc-text" style="'+plate+'">'+name+
     (s?'<span class="mlc-st" style="color:'+(dim?K.sub:K.plateInk)+';font-weight:'+(dim?400:ic.weight)+'">'+iconSVG(ic.icon)+esc(s.label)+'</span>':'')+

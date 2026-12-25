@@ -1745,6 +1745,22 @@ try{
       console.log("paper map: framed again when a panel's change gives the field room ("+w1.toFixed(3)+" to "+w2.toFixed(3)+" units a pixel), never when a panel opens over it or after a pan OK");
     } finally { mlPanels=mp0; mode=m0; MAPCAM.restore(s0); } }
 
+  /* the December 2026 roadmap's PR 5, part 2 (MA-20, UA-14), a dry run over the day: on a phone's map with counters the names are the formations a live event names (or the
+     corps drawn for them), nothing else; under each headquarters' reading none that would tell it an event of the other side or one not yet begun; off a phone the rule
+     is off and a counter's markup is what it was */
+  { const P0=PHONE, m0=mode, c0=clock, v0=commandView, s0=selection, e=[]; let named=0, clocks=0;
+    const chain=id=>{ const o={}; for(let x=id;x&&FORMATIONS[x];x=FORMATIONS[x].parent) o[x]=1; return o; };
+    try{ setMode("hybrid"); selection=null;
+      for(const v of ["none","fr","al"]) for(let t=T_MIN;t<=T_MAX;t+=20){ setCommandView(v); setClock(t,{camera:false,instant:true}); updateVisibility(); clocks++;
+        PHONE=true; mlPhonePrep(); const L=EVENTS.filter(x=>evWeight(x,clock)>0.3&&(v==="none"||(x.side===v&&evWindow(x)[0]<=clock))), may={}; L.forEach(x=>(x.forms||[]).forEach(f=>Object.assign(may,chain(f))));
+        Object.keys(MLP.ev).forEach(id=>{ named++; if(!may[id]) e.push(fmtClock(t)+" "+v+": "+id+" named by no live event it may tell"); if(FORMATIONS[id].arm==="hq"&&!L.some(x=>(x.forms||[]).indexOf(id)>=0)) e.push(fmtClock(t)+" "+v+": the headquarters "+id+" named for its formations"); });
+        PHONE=false; mlPhonePrep(); if(MLP.on||Object.keys(MLP.ev).length) e.push("the phone's rule on off a phone"); }
+      if(!named) e.push("nothing named");
+      Object.keys(FORMATIONS).forEach(id=>{ const f=FORMATIONS[id], o={st:"engaged",cf:"B",know:"known",strength:1000}, h=counterHTML(f,o), p=counterHTML(f,Object.assign({phone:true},o)); if(/mlc-ic|mlc-wrap/.test(h)) e.push(id+": the phone's pieces in a desktop's counter"); if(!/mlc-ic/.test(p)||(p.split('mlc-text')[1]||"").indexOf("<svg")>=0) e.push(id+": a phone's status not on the frame"); });
+      if(e.length) throw new Error("a phone's counters (PR 5): "+e.slice(0,6).join("; "));
+      console.log("a phone's counters (PR 5): "+clocks+" clocks and readings, "+named+" counters named, each by a live event it may tell; off a phone no rule and the counters as they were OK");
+    } finally { PHONE=P0; selection=s0; setCommandView(v0); setMode(m0); setClock(c0,{camera:false,instant:true}); mlPhonePrep(); } }
+
   /* Stage 6B: the appearance table's resolution, a dry run for every drawn block (appearance.js; decision 100) */
   { const ids=Object.keys(units).filter(id=>units[id].block); let parts=0, dom=0;
     ids.forEach(id=>{ const r=appearanceOf(id);

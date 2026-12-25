@@ -5777,6 +5777,21 @@ function mlAgeAfter(order){
    only orders and draws what they allow. No tier changes a label's box, so every placement outside Play is the placement before step 2.
    MLT.LIVE is the audit's prototype's; MLT.PRI and MLT.GROW are design values; tools/visual/ux2.js holds the behaviour */
 var MLT={LIVE:0.3, PRI:1.5, GROW:2, on:false, calm:false, cast:null, live:{}, ev:{}, vw:0, stats:{t1:0,grown:0}};
+/* the December 2026 roadmap's PR 5 (docs/audit-2026-12/ROADMAP.md; MA-20, UA-14): the map layer on a phone (MLP.on: mlPhone()). On the Landscape
+   with counters and on the paper map a counter is its frame alone (symbols.js counterHTML's bare: side, arm, echelon, nation, grade, status), its name plate shown only
+   for the selection, for a formation a live event names (MLP.ev, by the Landscape's own rule of a live event and what it names, MLT) and for the counter
+   hovered or with the keyboard's focus. MLP.ev holds the counter that stands on the map for the formation named: its own, or its corps' where the map draws
+   the corps; a headquarters stands for itself alone (the Landscape's rule goes up to it, and every French event would name Napoleon's). Its spoken name,
+   its place in the keyboard's order and its press are as before. Under "Whose eyes?" a formation is named so only by an event whose side that headquarters
+   commands, once begun (leadEvent's rule): a name standing out must not tell what the headquarters does not know */
+var MLP={on:false, ev:{}};
+function mlPhonePrep(){
+  MLP.on=mlPhone(); MLP.ev={};
+  if(!MLP.on||mode==="terrain"||!eventGroup||!eventGroup.visible) return;
+  function drawn(id){ var r=aggregates[id], u=units[id]; return !!((r&&r.show&&r.p)||(u&&u.show&&u.p)); }
+  EVENTS.forEach(function(e){ if(!(evWeight(e,clock)>MLT.LIVE)||(commandView!=="none"&&!(e.side===commandView&&evWindow(e)[0]<=clock))) return;
+    (e.forms||[]).forEach(function(id){ for(var x=id,g=0;x&&FORMATIONS[x]&&g<6;x=FORMATIONS[x].parent,g++) if(drawn(x)&&(x===id||FORMATIONS[x].arm!=="hq")){ MLP.ev[x]=1; break; } }); });
+}
 function mlTierPrep(){
   MLT.on=(mode==="terrain"); MLT.calm=MLT.on&&presentation==="watch"&&!!playing; MLT.live={}; MLT.ev={};
   if(!MLT.on||!eventGroup||!eventGroup.visible) return;
@@ -5827,14 +5842,18 @@ function mlCollect(){
     var f=FORMATIONS[id], w=W(rec.p[0],rec.p[1]), gy=displayHeight(w[0],w[1]), S=fstate(id);
     var sel=isSel("f",id), inFam=!!(fam&&fam[id]), hov=(ML.hover===id), fo=(foc===id);
     var near=mlBandAt("full:"+id,viewDistTo(_mlV.set(w[0],gy,w[1])))<ML_FULL_DIST;   /* Stage 8, 8C: held inside the band while the view moves */
-    var o={st:S.st,cf:S.cf,sel:sel,paper:paper,dim:!!(highlight&&!highlight[id]),know:S.know,full:sel||inFam||hov||fo||near,
-           strength:S.strength,commander:shortCommander(f)};
+    var bare=MLP.on&&!(sel||MLP.ev[id]);   /* PR 5: on a phone the name by the rule (MLP); whole, as before, for the selected; the hovered and the focused, mlFocusName */
+    var o={st:S.st,cf:S.cf,sel:sel,paper:paper,dim:!!(highlight&&!highlight[id]),know:S.know,full:MLP.on?sel:sel||inFam||hov||fo||near,
+           strength:S.strength,commander:shortCommander(f),phone:MLP.on};
     var it=mlItem("c:"+id,"mlc"+(f.arm==="hq"?" mlc-hq":"")); it.hq=(f.arm==="hq");
-    mlContent(it,["c",o.st,o.cf,sel?1:0,paper?1:0,o.dim?1:0,o.know,o.full?1:0,o.strength].join("|"),counterHTML(f,o));
+    if(!!it.phc!==(MLP.on&&!sel)){ it.phc=MLP.on&&!sel; it.el.classList.toggle("mlc-ph",it.phc); }   /* no room kept at the frame's left for the selection's outline */
+    if(!!it.bare!==bare){ it.bare=bare; it.el.classList.toggle("mlc-bare",bare); }
+    mlContent(it,["c",o.st,o.cf,sel?1:0,paper?1:0,o.dim?1:0,o.know,o.full?1:0,o.strength].concat(MLP.on?["phone",bare?1:0]:[]).join("|"),counterHTML(f,o));
     it.world.set(w[0],gy+2.2,w[1]);
     it.gp=(it.gp||new THREE.Vector3()).set(w[0],gy+0.3,w[1]);
     var base=3+rank(f,S.strength);
-    add(it,{cat:"counter",mode:"counter",pri:sel?0:(hov||fo)?0.5:inFam?1:mlPriX(id,base),base:base,keep:sel||hov||fo||inFam,
+    it.up=(hov||fo)&&(!MLP.on||it.up||!it.on);   /* PR 5: on a phone's map one already drawn keeps its place under the pointer or the focus (mlFocusName), one not drawn comes first */
+    add(it,{cat:"counter",mode:"counter",pri:sel?0:it.up?0.5:inFam?1:mlPriX(id,base),base:base,keep:sel||it.up||inFam,
             fid:id,pick:{kind:"f",id:id},ground:it.gp,acl:6,aria:counterLabel(f,o)});
   }
   Object.keys(aggregates).forEach(function(id){ var r=aggregates[id]; if(r.show&&r.p) counter(id,r); });
@@ -6196,6 +6215,22 @@ function mlGrow(elig,VW,VH,panels,obst){
     if(!!g!==!!it.growC){ it.el.classList.toggle("ml-t1g",!!g); it.growC=!!g; } });
   MLT.stats.t1=n1; MLT.stats.grown=ng;
 }
+/* the December 2026 roadmap's PR 5 (MLP): the keyboard's focus or the pointer on a counter drawn without its name shows the name (.mlc-foc). The counter is laid out
+   in the box it has without it, so that neither moves anything (A-2; a counter that moved from under the pointer would lose it); the wider box is drawn over the
+   others where the frame stands, moved only as far as the screen and the panels ask. A forced one (no room, or behind the ground) is widened where it was forced */
+function mlFocusName(fit,elig,VW,VH,panels){
+  elig.forEach(function(it){ var f=(it===fit||it.key==="c:"+ML.hover)&&!!it.bare&&it.state==="on"; if(!!it.focC!==f){ it.el.classList.toggle("mlc-foc",f); it.focC=f; it.w2=0; }
+    if(f) mlNameBox(it,VW,VH,panels); else it.fbox=null; });
+}
+function mlNameBox(fit,VW,VH,panels){
+  if(!fit.w2){ var r=fit.el.getBoundingClientRect(); fit.w2=Math.ceil(r.width||0); fit.h2=Math.ceil(r.height||0); }
+  var w=fit.w2, h=fit.h2, x=Math.max(4,Math.min(VW-w-4,fit.rect[0])), y=Math.max(4,Math.min(VH-h-4,fit.rect[1]));
+  function hit(x,y){ for(var i=0;i<panels.length;i++){ var q=panels[i]; if(x<q[2]&&x+w>q[0]&&y<q[3]&&y+h>q[1]) return q; } return null; }
+  for(var n=0;n<4;n++){ var q=hit(x,y); if(!q) break;
+    var c=[[q[0]-w-4,y],[x,q[1]-h-4],[q[2]+4,y],[x,q[3]+4]].filter(function(p){ return p[0]>=4&&p[1]>=4&&p[0]+w<=VW-4&&p[1]+h<=VH-4; })
+      .sort(function(a,b){ return Math.hypot(a[0]-x,a[1]-y)-Math.hypot(b[0]-x,b[1]-y); }); if(!c.length) break; x=c[0][0]; y=c[0][1]; }
+  fit.fbox=[x,y,x+w,y+h];
+}
 /* the pass */
 function mlLayout(){
   if(!ML.root) return;
@@ -6208,6 +6243,7 @@ function mlLayout(){
   if(MLT.vw!==window.innerWidth){ MLT.vw=window.innerWidth; for(var kw in ML.items) ML.items[kw].w1=0; }
   mlLegendFit(VW,VH);
   mlPriPrep();   /* WP-07 (decision 299): the order's Play terms for this pass */
+  mlPhonePrep();   /* PR 5: a phone's named counters */
   mlTierPrep(); mlCast();  /* the opening's cast (MA-21), then nothing else changed; UI/UX step 2: the Landscape's tiers for this pass */
   var list=mlCollect(), panels=mlPanels();
   plateSync(VW,VH,panels); panels=panels.concat(plateObstacles());   /* UI/UX step 5: the paper plate, and what it hands the layer (never MAPCAM) */
@@ -6239,7 +6275,7 @@ function mlLayout(){
     if(q.eFrame!==ML.frame&&q.disp){ if(document.activeElement===q.el) lostFocus=q; q.el.style.display="none"; q.disp=false; q.on=false; q.el.classList.remove("on"); q.tx=null; } }
   /* Stage 8, 8C: an item is measured at its own size, the size the layout places (the far step leaves every placement as it was); then the
      far step's smaller size, drawn inside that box */
-  dirty.forEach(function(it){ if(it.farC){ it.el.classList.remove("ml-far"); it.farC=false; } if(it.growC){ it.el.classList.remove("ml-t1g"); it.growC=false; } });
+  dirty.forEach(function(it){ if(it.focC){ it.el.classList.remove("mlc-foc"); it.focC=false; } if(it.farC){ it.el.classList.remove("ml-far"); it.farC=false; } if(it.growC){ it.el.classList.remove("ml-t1g"); it.growC=false; } });
   dirty.forEach(function(it){ var r=it.el.getBoundingClientRect(); it.w=Math.ceil(r.width||0); it.h=Math.ceil(r.height||0); it.dirty=false; it.fdirty=true; it.w1=0; });
   /* UI/UX step 2: a live event's label is laid out in the box it has at t-ui, the box it had before step 2, so that no other label's place changes
      with its size; its box at t-live (.ml-t1g) is measured beside it and drawn where it stands clear (mlGrow, after the placement) */
@@ -6334,6 +6370,7 @@ function mlLayout(){
     if(!pick){ var x0=Math.max(4,Math.min(VW-fw-4,cands[0][0])), y0=Math.max(4,Math.min(VH-fh-4,cands[0][1])); pick=[x0,y0,x0+fw,y0+fh]; }
     fit.rect=pick; fit.state="on"; fit.lead=true; fit.forced=true; fit.el.classList.add("ml-forced");
   }
+  mlFocusName(fit,elig,VW,VH,panels);   /* PR 5: a phone's bare counter with the focus, its name drawn over the others */
   mlGrow(elig,VW,VH,panels,obst);   /* UI/UX step 2: a live event's plate at t-live where it stands clear */
   var nlines=PHONE?plateLines(elig,VW,VH):null;   /* PR 4: on a phone a name stands clear of the layer's leader lines */
   if(!plPre&&!plMid) plateLetters(VW,VH,panels,obst,ML.taken.concat(elig.filter(function(it){ return it.grow; }).map(function(it){ return [it.grow[0],it.grow[1],it.grow[0]+it.w1,it.grow[1]+it.h1]; })),vnamed,nlines);   /* UI/UX step 5: else after the layer, in the room it leaves */
@@ -6364,13 +6401,15 @@ function mlLayout(){
     if(on){ var sf=mlSurface(it,it.forced||it.el===foc); if(sf==="1") st.t1++; else if(sf==="2"&&it.tier===2) st.t2++; else if(it.tier===3) st.t3++; if(sf!=="q") st.fills++; }
     if(on){ var x=Math.round(it.rect[0]), y=Math.round(it.rect[1]), dw=it.w, dh=it.h;
       if(it.farC&&it.fw>0){ nfar++; x=Math.round(it.rect[0]+mlAlign(it.rect[0]-it.sx,it.w,it.fw)); y=Math.round(it.rect[1]+mlAlign(it.rect[1]-it.sy,it.h,it.fh)); dw=it.fw; dh=it.fh; }   /* Stage 8, 8C: the far step's words inside its box */
+      if(it.fbox){ x=Math.round(it.fbox[0]); y=Math.round(it.fbox[1]); dw=it.w2; dh=it.h2; }   /* PR 5: the focused counter with its name */
       if(it.grow){ x=Math.round(it.grow[0]); y=Math.round(it.grow[1]); dw=it.w1; dh=it.h1; }   /* UI/UX step 2: a live event's plate at t-live, round the box laid out */
       var tx=x+","+y;
       if(it.tx!==tx){ it.el.style.transform="translate("+x+"px,"+y+"px)"; it.tx=tx; }
       it.lastOn=[x,y];
       if(it.mode==="counter"){ _mlW.copy(it.ground).project(camera);
         var g=[(_mlW.x*0.5+0.5)*VW,(-_mlW.y*0.5+0.5)*VH], foot=[x+it.ox,y+it.oy];
-        mlLine(s,g,it.lead?mlNear([x,y,x+it.w,y+it.h],g[0],g[1]):foot,C); }
+        var led=it.lead||!!it.fbox&&(Math.abs(it.fbox[0]-it.rect[0])>1||Math.abs(it.fbox[1]-it.rect[1])>1);
+        mlLine(s,g,led?mlNear([x,y,x+dw,y+dh],g[0],g[1]):foot,C); }
       else if(it.lead) mlLine(s,[it.sx,it.sy],mlNear([x,y,x+dw,y+dh],it.sx,it.sy),C);
       if(it.lead) s.push('<circle cx="'+(it.mode==="counter"?g[0]:it.sx).toFixed(1)+'" cy="'+(it.mode==="counter"?g[1]:it.sy).toFixed(1)+'" r="2.2" fill="'+C.co+'" stroke="'+C.cs+'" stroke-width="1"/>');
       if(it.mode==="place") s.push(mlPlaceMark(it));
@@ -6544,6 +6583,7 @@ function pickFormation(cx,cy){
   return best;
 }
 function mlHit(cx,cy){
+  for(var n in ML.items){ var nt=ML.items[n], b=nt.fbox; if(nt.on&&b&&cx>=b[0]&&cx<=b[2]&&cy>=b[1]&&cy<=b[3]) return nt; }   /* PR 5: a name shown over the others */
   for(var k in ML.items){ var it=ML.items[k], r=it.grow||it.rect;   /* UI/UX step 2: a live event's grown plate takes the pointer over all of it */
     if(it.on&&r&&cx>=r[0]&&cx<=r[2]&&cy>=r[1]&&cy<=r[3]) return it; }
   return null;
