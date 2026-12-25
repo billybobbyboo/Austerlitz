@@ -1,6 +1,6 @@
 # New pages read for the history audit, December 2026
 
-The registers' own form (the head of `docs/step4-evidence/readings.md`): the source, the passage as printed, a translation, the grade and label, what it settles and what it does not, the map's texts it bears on, its status. 177 entries.
+The registers' own form (the head of `docs/step4-evidence/readings.md`): the source, the passage as printed, a translation, the grade and label, what it settles and what it does not, the map's texts it bears on, its status. 246 entries.
 **Every reader was a machine reader.** Nothing here was read by a person. The page image was the reading; text layers only found the pages. `[...]` marks a cut.
 Kutuzov's *Sbornik* of 1951, Sokolov (2006) and Duffy (1977) are, or may be, in copyright: only the page and a few words are given, and no page image is in this repository.
 
@@ -23,6 +23,8 @@ Kutuzov's *Sbornik* of 1951, Sokolov (2006) and Duffy (1977) are, or may be, in 
 | `rbs1903` (new) | *Russian Biographical Dictionary*, vol. 9, article Kutuzov | `russkijbiograficheskijslovart9knap39` | p. - 37 |
 | `bulow1806ii` (new) | [Bülow], *Der Feldzug von 1805*, vol. 2 | `10594673bsb` | see the entry |
 | `kavalergard1851` | the Chevalier Guards' history, 1851 | `istorijakavalergardovikavalergardskogoee45` | p. + 10 |
+
+The works opened for step 3 (`relation1831`, `bigarre1893`, `ducasse1870`, `saintchamans1896`, `petiet1844`, `comeau1900`, `mahlern1881`, `dumas14`, `murat4`; `kamensky1912` and `kamensky1913`, `schilder1904`, `berg1871`, `zhirkevich1874`, `guardart`, `jaegers1896`, `annenkov1849`, `novoingermanland`, `izmailovsky1882`, `toll1865`, `czartoryski1887`, `arkhangelogorod`) are listed at the head of sections HI and HJ. Where an entry there has a line "second reader", read the entry as that line corrects it.
 
 A leaf's address is `https://archive.org/download/<id>/page/n<leaf>.jpg`.
 
@@ -1986,6 +1988,918 @@ Read whole on page images in step 1: Stutterheim fr. pp. 5-128 and the twelve no
 | the dispositions and the Bulletin | `corr11_1863` p. 442, n451; pp. 447-449, n456-n458 | "l'aile droite en avant"; HE.19 |
 
 Not opened then or later: Gallica, HathiTrust, prlib.ru, elib.shpl.ru, dlib.rsl.ru, ÖNB (viewer.onb.ac.at, anno.onb.ac.at): each tried once on 25 December 2026 and refused or did not answer.
+
+## HH. Step 3: pages used for statements outside the step 2 list
+
+Source keys as in the registers. `materialien1806`: archive.org `10807964bsb` (leaf = page + 9). `stutterheim1806fr`: `labatailledaust00stutgoog` (leaf = page + 6). `schoenhals1873`: `derkriegindeuts00schgoog` (leaf = page + 4). `kutuzov1951`: `20250102_20250102_1833` (leaf = page + 28; in copyright, a few words only). `mikhailovsky1844`: `1805-.-bmk-brz`. Quotations with [...] are cut there. A page already in a register is entered again only where another sentence of it is used.
+
+### HH.1 `materialien1806.p97.soult-in-haste`
+
+- **source**: `materialien1806`, Materialien zur Geschichte der Schlacht bei Austerlitz, 1806, p. 97 (leaf n106); image: https://archive.org/download/10807964bsb/page/n106.jpg.
+- **quote** (read on: page image): «bis zum 29sten November in der Gegend von Butschowitz bis Austerlitz» [...] «verließen sie diese Cantonirungen eiligst in größter Unordnung mit Hinterlassung von Pferden und Bagage. Wahrscheinlich ist dieser Rückzug in den offiziellen französischen Bülletins gemeint, wo er als eine Kriegslist dargestellt wird»
+- **translation**: "(Soult's corps lay) until 29 November in the country from Butschowitz to Austerlitz"; "they left these quarters in great haste and the greatest disorder, leaving horses and baggage behind. This is probably the retreat meant in the official French bulletins, where it is presented as a stratagem."
+- **grade**: B (the editor's addition, 1806, unsigned; the Allied side).
+- **label**: disputed.
+- **settles**: That the withdrawal as a ruse was denied in print in 1806; 29 November again as the day Soult's corps left the Austerlitz side.
+- **does not settle**: Napoleon's intention. Thiébault, who marched with the corps, has an ordered withdrawal before day.
+- **bears on**: FEATURES[#pratzen].story; ANALYSIS[#deception].text; PHASES[#0].lede; ACTS[#deception].line.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+
+### HH.2 `materialien1806.p110.moniteur-ordre-de-tenir`
+
+- **source**: `materialien1806`, Zusatz 10, p. 110 (leaf n119), quoting in French the Moniteur's remarks on Kutuzov's report; image: https://archive.org/download/10807964bsb/page/n119.jpg.
+- **quote** (read on: page image): «encore ces troupes formoient-elles un Corps d'observation, qui etoit dans un autre Systême de l'armée, et qui avoit ordre de tenir les villages, d'arrêter la marche de l'ennemi jusqu'à ce que le canon se fit entendre sur les hauteurs de Pratzen et que toute l'armée fut prise par derrière, et alors de se laisser poursuivre par l'ennemi, pour l'attirer d'avantage et rendre sa perte plus certaine.»
+- **translation**: "moreover these troops formed a corps of observation, which was in another system of the army, and which had orders to hold the villages, to stop the enemy's march until the guns were heard on the heights of Pratzen and the whole army was taken from behind, and then to let itself be pursued by the enemy, to draw him on further and make his loss more certain."
+- **grade**: B (an official French remark after the battle, its author unnamed, read as the Materialien reprint it, not in the Moniteur itself).
+- **label**: attributed.
+- **settles**: That the French side said in 1806 that the right had an order: hold and stop the enemy first, and give way only once the Pratzen was attacked.
+- **does not settle**: That such an order was written before the battle: none is in the dispositions of 1 December (corr11_1863.p442.dispositions-ic). An hour.
+- **bears on**: PLANS.fr.cols[0].ord; COMMAND.fr["1"][2]; FEATURES[#telnitz].story; ANALYSIS[#weakness].text; TOUR[2].x. The same page as mat.p109-110.moniteur-neuf, which stops before this sentence.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+
+### HH.3 `stutterheim1806fr.p77.oudinot-retabli`
+
+- **source**: `stutterheim1806fr`, Stutterheim, La bataille d'Austerlitz, 1806 (French), p. 77 (leaf n83); image: https://archive.org/download/labatailledaust00stutgoog/page/n83.jpg.
+- **quote** (read on: page image): «dix bataillons des grenadiers du général Oudinot, qui, rétabli de sa blessure, en prit de nouveau le commandement» [...] «resta sur les hauteurs, entre Schlapanitz et Kobelnitz. Cette réserve ne tira pas un coup de fusil»
+- **translation**: "ten battalions of General Oudinot's grenadiers, who, recovered from his wound, took command of them again"; "(the reserve) stayed on the heights between Schlapanitz and Kobelnitz. This reserve did not fire a shot."
+- **grade**: A (an officer present on the Allied side, printed 1806); on the French command it is hearsay.
+- **label**: attributed.
+- **settles**: That Oudinot is said to have resumed the command; that in Stutterheim the reserve never left the west side.
+- **does not settle**: How the command was shared with Duroc.
+- **bears on**: FORMATIONS.c_gren.staff; FORMATIONS.c_gren.commander; FORMATIONS.c_gren.track["7"].act; PHASES[#7].lede.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+
+### HH.4 `stutterheim1806fr.p82.quatre-divisions`
+
+- **source**: `stutterheim1806fr`, p. 82 (leaf n88); image: https://archive.org/download/labatailledaust00stutgoog/page/n88.jpg.
+- **quote** (read on: page image): «ce centre se voyoit attaqué ou menacé par quatre divisions, auxquelles il ne pouvoit, sans espoir de secours, opposer que vingt-sept bataillons très-foibles»
+- **translation**: "this centre found itself attacked or threatened by four divisions, to which it could oppose, with no hope of help, only twenty-seven very weak battalions."
+- **grade**: A (an officer present, not with this column).
+- **label**: attributed.
+- **settles**: That Stutterheim counts four French divisions against the Allied centre.
+- **does not settle**: Which of them fought on the heights, and when.
+- **bears on**: TOUR[5].x; PHASES[#3].lede; EVENTS[#soult].why; ANALYSIS[#pratzen].text; beside stutterheim1806fr.p87.bernadotte-column and segur1873.p464-465.plan-bernadotte.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+
+### HH.5 `schoenhals1873.p156-158.plan-for-a-standing-enemy`
+
+- **source**: `schoenhals1873`, Schönhals, Der Krieg 1805 in Deutschland, 1873, pp. 156, 158 (leaves n160, n162); images: https://archive.org/download/derkriegindeuts00schgoog/page/n160.jpg, https://archive.org/download/derkriegindeuts00schgoog/page/n162.jpg.
+- **quote** (read on: page image): (p. 156) «Sie beruhte auf der Annahme, dass Napoleon mit seinem linken Flügel in dem waldigen Gebirge links von der Strasse stehe, seinen rechten an die rückwärtigen Teiche gegen Kobelnitz und Sokolnitz lehne» (p. 158) «Während man im Hauptquartier der Verbündeten den Plan entwarf, den Feind hinter dem Defilé anzugreifen, rückte Napoleon über dasselbe»
+- **translation**: "It (the disposition) rested on the assumption that Napoleon stood with his left wing in the wooded hills to the left of the road and leaned his right on the ponds in rear toward Kobelnitz and Sokolnitz"; "While at Allied headquarters they drew up the plan to attack the enemy behind the defile, Napoleon moved over it."
+- **grade**: B (an Austrian general's history from the war archive, printed after his death).
+- **label**: attributed.
+- **settles**: That the plan supposed the French in position behind the brook, and that this was its error.
+- **does not settle**: What the Tsar's circle hoped: Czartoryski and Mikhailovsky-Danilevsky have it expect a retreat.
+- **bears on**: PLANS.al.assumed[0]; PLANS.al.cost; COMMAND.al["0"][4].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+
+### HH.6 `materialien1806.p103-104.fourth-column-cavalry-guns`
+
+- **source**: `materialien1806`, Zusatz 7 (the disposition), pp. 103, 104, 106 (leaves n112, n113, n115); images: https://archive.org/download/10807964bsb/page/n112.jpg, https://archive.org/download/10807964bsb/page/n113.jpg, https://archive.org/download/10807964bsb/page/n115.jpg.
+- **quote** (read on: page image): (p. 103) «die vierte Colonne, die auch links abmarschirt ist, obbenannte Plätze durchgehet und sich mit den drei ersten Colonnen alignirt.» [...] «Drei Bataillons besetzen das Dorf Schlapanitz.» (p. 104) «vor Tages-Anbruch zwischen Blasowitz und Kruh stellt, um dadurch die Bewegungen der vierten Colonne zu decken» (p. 106) «Alle fünf Colonnen rücken um 7 Uhr aus, wobei zu beobachten, daß nach Besetzung eines Defilees, die Tete der nächsten Colonne erwartet werden muß»
+- **translation**: "the fourth column, which has also marched off by the left, passes through the places named and comes into line with the first three columns"; "three battalions occupy the village of Schlapanitz"; "(Liechtenstein) places (his artillery) before daybreak between Blasowitz and Kruh, to cover by it the movements of the fourth column"; "All five columns march out at seven, and it is to be observed that once a defile is taken the head of the next column must be waited for."
+- **grade**: A for the text of the order (a German printing of 1806).
+- **label**: fact (what the disposition orders).
+- **settles**: The 4th Column was to attack in line with the others; the horse guns' first place and purpose; that columns were to wait for each other at the defiles.
+- **does not settle**: What was done.
+- **bears on**: PLANS.al.cols[4].ord; PLANS.al.cols[5].ord; PLANS.al.assumed[2]; FORMATIONS.col4.role. Beside materialien1806.p102-103.columns-bagration and mat1806.p101-106.disposition.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+
+### HH.7 `kutuzov1951.p226-227.note7-ermolov-copies`
+
+- **source**: `kutuzov1951`, М. И. Кутузов, Документы, т. II, 1951, pp. 226-227, the editors' note 7 (leaves n254, n255); images: https://archive.org/download/20250102_20250102_1833/page/n254.jpg, https://archive.org/download/20250102_20250102_1833/page/n255.jpg.
+- **quote** (read on: page image): «лишь к шести часам утра» [...] «Списать не было позволено» [...] «весьма мало было экземпляров»
+- **translation**: "(delivered to the troops) only toward six in the morning"; Ermolov, as the note quotes him: "copying was not allowed"; "there were very few copies."
+- **grade**: C for the editors' note; B for Ermolov's words in it (a memoir, here at second hand).
+- **label**: attributed.
+- **settles**: That the translated orders did go out, late; that Ermolov could not copy them.
+- **does not settle**: Which commands never saw them.
+- **bears on**: FEATURES[#krzenowitz].story; PLANS.al.author.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+
+### HH.8 `materialien1806.p107-108.kutusof-objects`
+
+- **source**: `materialien1806`, Zusatz 8, pp. 107-108 (leaves n116, n117); images: https://archive.org/download/10807964bsb/page/n116.jpg, https://archive.org/download/10807964bsb/page/n117.jpg.
+- **quote** (read on: page image): (p. 107) «welcher ehe er sie noch las, die Bemerkung machte, daß es vielleicht besser seyn möchte, die vorhabende Schlacht zu verschieben» (p. 108) «General Weyrotter wußte diesem Einwurfe zu begegnen, und stützte seine Meinung hauptsächlich auf den Willen der beiden verbündeten Kaiser» [...] «äußerte der General Kutusof den Wunsch, daß eine engere Schlachtordnung und weniger complicirte Manoeuvres gewählt werden möchten»
+- **translation**: "who, before he had even read it, remarked that it might perhaps be better to put off the intended battle"; "General Weyrother knew how to meet this objection, and rested his opinion chiefly on the will of the two allied emperors"; "General Kutuzov expressed the wish that a closer order of battle and less complicated manœuvres might be chosen."
+- **grade**: B (the editor's addition, 1806, unsigned).
+- **label**: attributed.
+- **settles**: That a printed account of 1806 has Kutuzov object twice that night, between nine and ten in the evening.
+- **does not settle**: Whether he dozed at the reading later in the night: another meeting.
+- **bears on**: FORMATIONS.ahq.role; COMMAND.fr["0"][1]; PLANS.al.author.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+
+## HI. Step 3: western works the project had not opened
+
+New source keys. `relation1831`: archive.org `journaldesscien143unkngoog` (leaf = page + 5). `bigarre1893`: Munich State Library `bsb11605643` (image = page + 22), viewer https://www.digitale-sammlungen.de/en/view/bsb11605643. `ducasse1870`: archive.org `legnralvandamme02cassgoog` (leaf = page + 12). `saintchamans1896`: `11808362bsb` (leaf = page + 15). `petiet1844`: `bnf-bpt6k6507348f` (leaf = page + 31). `comeau1900`: `souvenirsdesgue00comegoog` (leaf = page + 13). `mahlern1881`: `bub_gb_YowMAAAAIAAJ` (leaf = page + 9). `dumas14`: `precisevenem14duma` (leaf = page + 11). `murat4`: `lettresetdocumen04mura` (leaf = page + 15). Quotations with [...] are cut there. In `relation1831` the titles stand for: duc de Dalmatie, Soult; prince d'Eckmühl, Davout; duc de Montebello, Lannes; comte d'Unsbourg, Vandamme; prince de Ponte-Corvo, Bernadotte; duc de Reggio, Oudinot; duc de Frioul, Duroc.
+
+### HI.1 `relation1831.p174.p230-231.what-it-is`
+
+- **source**: `relation1831` (archive.org `journaldesscien143unkngoog`), "Relation de la bataille d'Austerlitz", Journal des sciences militaires, vol. XXII, Paris 1831, p. 174 (leaf n179), p. 230 (leaf n235), p. 231 (leaf n236); image: https://archive.org/download/journaldesscien143unkngoog/page/n179.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n235.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n236.jpg.
+- **quote** (read on: page image): (p. 174, editor's note) «cette relation de la bataille d'Austerlitz, faite par Saint-George en 1810. Elle est très rare aujourd'hui, et avait été approuvée par Napoléon, comme on le verra par les lettres qui suivent la relation. [...] Un atlas de neuf à dix planches paraît devoir accompagner le texte; il n'était pas joint à l'épreuve qui nous a été communiquée»; (p. 230) «Renvoyé au prince de Neufchâtel; il faudra donner à Bessière le titre de duc d'Istrie, lui ôter le titre de capitaine et y substituer celui de commandant des guides, et donner les titres de comte et de baron aux officiers qui le sont. Du reste cette relation (celle de Saint-Georges) me paraît bien. Me la remettre avec les planches.»; (p. 231) «la bataille (de Saint-Georges) réimprimée ainsi qu'elle me l'a ordonné»; «la bataille dArcole (de Saint-Georges) et autres batailles des campagnes d'Italie et d'Allemagne».
+- **translation**: "this relation of the battle of Austerlitz, made by Saint-George in 1810. It is very rare today, and had been approved by Napoleon, as will be seen from the letters that follow the relation. [...] An atlas of nine to ten plates seems to have been meant to go with the text; it was not joined to the proof communicated to us"; "Returned to the Prince of Neuchâtel; Bessières must be given the title of Duke of Istria, that of captain taken from him and that of commander of the guides put in its place, and the titles of count and baron given to the officers who have them. For the rest this relation (that of Saint-Georges) seems good to me. Return it to me with the plates.".
+- **grade**: C.
+- **label**: attributed (to the editor of 1831).
+- **settles**: That a printed proof of an official relation, with plates, existed and was reprinted in 1831. The text calls Davout prince d'Eckmühl, Berthier prince de Neufchâtel et de Wagram and Bernadotte prince de Ponte-Corvo, titles held together only from August 1809 to August 1810 (this reader's dating, an inference). It answers to the "work done in his study and several times retouched" that Thiébault speaks of (HG.2), as a candidate.
+- **does not settle**: That Napoleon approved THIS text. The letters printed as proof speak of Bessières as "capitaine" and "commandant des guides" and of "the battle of Saint-Georges" beside Arcole: they seem to concern the relation of the fight of Saint-Georges in Italy in 1796, and the editor to have taken its name for an author's (this reader's inference). The author stays unknown.
+- **bears on**: the weight of every French account that agrees with it; HG.2; SOURCE_NOTE.refs[3].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. A proof reprinted in 1831: yes. "Official" is not shown: the only evidence on these pages is the letters, which the entry itself sets aside. The dating can be narrower: the text calls Oudinot duc de Reggio (p. 215), a title of April 1810 by this reader's knowledge, so this state is later than letters of February 1810. That strengthens the doubt about the approval. **To be read as**: Say: a printed proof of a French relation, probably official (inference), printed 1831; this state is of about April to August 1810 by its titles (Reggio, Ponte-Corvo; inference, the dates of the titles not read here), so later than the February letters. Link to Thiébault p. 443 note 2: he knew three versions of the Emperor's relation, the third calling Murat «le roi de Naples», as this text does.
+
+### HI.2 `relation1831.p202-203.villages-until-the-heights`
+
+- **source**: `relation1831` (archive.org `journaldesscien143unkngoog`), "Relation de la bataille d'Austerlitz", Journal des sciences militaires, vol. XXII, Paris 1831, p. 202 (leaf n207), p. 203 (leaf n208); image: https://archive.org/download/journaldesscien143unkngoog/page/n207.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n208.jpg.
+- **quote** (read on: page image): (p. 202) «il lui ordonna d'occuper en force, sur-le-champ, le village de Telnitz, et surtout celui de Sokolnitz, afin que ces villages ne soient point enlevés par les coureurs ennemis [...]; le plan général de la bataille demandant que l'ennemi ne s'emparât de ces villages que lorsque nous serions arrivés sur les hauteurs de Prazen. Le baron Merle, avec le 3e régiment de ligne, le 26e d'infanterie légère et les tirailleurs du Pô, soutenu par la cavalerie légère du baron Margaron et six pièces de canon, est chargé de la défense de ces villages.»; Davout is «de ne les attaquer vigoureusement que lorsqu'ils seraient coupés et qu'il verrait les hauteurs de Prazen occupées par nos troupes»; Levasseur «en avant de Kobelnitz», Saint-Hilaire «en avant de Puntowitz», Vandamme (comte d'Unsbourg) «en avant de Girschikowitz», across the brook at «quatre heures du matin».
+- **translation**: "he ordered him to occupy in force, at once, the village of Telnitz and above all that of Sokolnitz, so that these villages should not be carried by the enemy's light troops [...]; the general plan of the battle requiring that the enemy should seize these villages only when we had arrived on the heights of Pratzen. Baron Merle, with the 3rd line, the 26th light and the Po tirailleurs, supported by Baron Margaron's light cavalry and six guns, is charged with the defence of these villages"; Davout is "to attack them vigorously only when they were cut off and he saw the heights of Pratzen held by our troops".
+- **grade**: C (an official French relation of about 1809-1810, printed in 1831; author not established; not a witness).
+- **label**: attributed.
+- **settles**: That the official French story had the right told to hold the villages, and to lose them only late: neither "abandoned" nor "bait" in its orders. It names who held the two villages and with how many guns.
+- **does not settle**: That these orders were given in these words on the night: the text was written four years later, and the order of 1 December the project has read (Corr. XI) does not say it.
+- **bears on**: PHASES[#0].lede; ANALYSIS[#deception].text; FORMATIONS.legrand.role; FEATURES[#telnitz].story; EVENTS[#telnitz].why; FORMATIONS.legrand.track["1"].act; FEATURES[#puntowitz].facts[0].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HI.3 `relation1831.p206.twenty-minutes-half-past-eight`
+
+- **source**: `relation1831` (archive.org `journaldesscien143unkngoog`), "Relation de la bataille d'Austerlitz", Journal des sciences militaires, vol. XXII, Paris 1831, p. 206 (leaf n211); image: https://archive.org/download/journaldesscien143unkngoog/page/n211.jpg.
+- **quote** (read on: page image): ««Combien vous faut-il de temps, dit l'empereur au duc de Dalmatie, pour arriver sur les hauteurs de Prazen avec vos divisions? Moins de vingt minutes, lui répondit le duc. En ce cas, dit l'empereur, attendons encore un quart d'heure.» [...] Un aide-de-camp arrive bientôt de la droite pour annoncer que la gauche de l'ennemi, qui paraissait forte de 40 à 50,000 hommes, descendait sur cinq colonnes; que déjà la masse des colonnes avait évacué les hauteurs [...]. On sent que cet officier ignorait que l'abandon de ces villages entrait dans les plans de l'empereur. / Napoléon donne le signal: [...] il était environ huit heures et demie.».
+- **translation**: "How much time do you need, said the Emperor to the Duke of Dalmatia, to arrive on the heights of Pratzen with your divisions? Less than twenty minutes, the Duke answered him. In that case, said the Emperor, let us wait another quarter of an hour. [...] An aide-de-camp soon arrives from the right to announce that the enemy's left, which seemed 40 to 50,000 strong, was coming down in five columns; that the mass of the columns had already left the heights [...]. One feels that this officer did not know that giving up these villages entered into the Emperor's plans. / Napoleon gives the signal: [...] it was about half past eight.".
+- **grade**: C (an official French relation of about 1809-1810, printed in 1831; author not established; not a witness).
+- **label**: attributed.
+- **settles**: That the exchange, the quarter of an hour, the aide's report and the half past eight were all in an official relation of about 1810, printed in 1831, long before Thiébault's memoirs (1894) and Ségur's. Three parts of the story that the map gives to Thiébault alone are older than his book, and he says he knew the Emperor's relation (HG.2): his agreement is probably not a second witness.
+- **does not settle**: That the exchange took place. It shows one common origin, not two. That Thiébault copied this very text is likely, not proved.
+- **bears on**: SOURCE_NOTE.refs[3]; COMMAND.fr["2"][1]; COMMAND.fr["2"][2]; PHASES[#2].events[1]; EVENTS[#decision].why; EVENTS[#decision].dispute; EVENTS[#soult].dispute; FORMATIONS.gqg.track["3"].act; FORMATIONS.sthilaire.track["3"].tm.note; FORMATIONS.vandamme.track["3"].tm.note.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands. Thiébault cannot be an independent witness. He commanded a brigade, not at the Emperor's side; p. 443 he cites the Emperor's relation in three versions; p. 458 he repeats «selon sa propre expression» its words on Russians fighting for their lives (relation p. 218); p. 504 has its half past eight, its mistaken aide, and its error of counting Fanagoria and Ryazhsk apart from Kamensky's brigade. **To be read as**: Strengthen: Thiébault's telling depends on the relation, or an earlier version of it (pp. 443, 457, 458, 504), and is no second witness. Limit: "one common origin, not two" is shown for Thiébault only; Ségur's ten minutes is a different telling and may be separate. 1894 is the printing of Thiébault, not the writing. "Official": probably, not proved.
+
+### HI.4 `relation1831.p208-209.blazowitz-13e-17e`
+
+- **source**: `relation1831` (archive.org `journaldesscien143unkngoog`), "Relation de la bataille d'Austerlitz", Journal des sciences militaires, vol. XXII, Paris 1831, p. 208 (leaf n213), p. 209 (leaf n214), p. 213 (leaf n218); image: https://archive.org/download/journaldesscien143unkngoog/page/n213.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n214.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n218.jpg.
+- **quote** (read on: page image): (p. 208) «Blazowitz était occupé par 1,200 Russes.»; (p. 209) «Pendant ce temps, le duc de Montebello fait attaquer Blazowitz par le 13e d'infanterie légère, soutenu par le 17e de ligne.»; (p. 213) «A la gauche, le village de Blazowitz avait été emporté après une vive résistance. Pendant que le 17e emmenait les 1,200 prisonniers faits à ce village, un corps de cavalerie ennemie débouchait sur le flanc droit de ce régiment; le général Debilly fit aussitôt former en bataillon carré le 61e».
+- **translation**: "Blazowitz was held by 1,200 Russians"; "Meanwhile the Duke of Montebello has Blazowitz attacked by the 13th light, supported by the 17th line"; "On the left, the village of Blazowitz had been carried after a lively resistance. While the 17th was leading away the 1,200 prisoners made at this village, a body of enemy cavalry came out on the right flank of this regiment; General Debilly at once had the 61st form square".
+- **grade**: C (an official French relation of about 1809-1810, printed in 1831; author not established; not a witness).
+- **label**: attributed.
+- **settles**: That the official French account gives Blasowitz to Lannes: the 13th light and 17th line, two regiments of Caffarelli's division (this map's "1re Div., III Corps, with V Corps"). In its order the village falls after the uhlans' charge on Kellermann and before «Il était midi» (p. 215).
+- **does not settle**: The hour; and 1,200 taken out of 1,200 is the victor's figure.
+- **bears on**: EVENTS[#blasowitz].why; FEATURES[#blasowitz].facts[0]; FEATURES[#blasowitz].facts[1]; PHASES[#5].events[2]; FORMATIONS.caffarelli.track["5"].act.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HI.5 `relation1831.p210-211.davout-nine-sokolnitz-ten`
+
+- **source**: `relation1831` (archive.org `journaldesscien143unkngoog`), "Relation de la bataille d'Austerlitz", Journal des sciences militaires, vol. XXII, Paris 1831, p. 210 (leaf n215), p. 211 (leaf n216); image: https://archive.org/download/journaldesscien143unkngoog/page/n215.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n216.jpg.
+- **quote** (read on: page image): (p. 210) «le prince d'Eckmühl, arrivant de Raygern à neuf heures avec la division du comte Friant et les dragons du comte Bourcier, marcha à l'ennemi et reprit le village de Telnitz. [...] le 26e régiment d'infanterie légère [...]; le brouillard ne lui permettant pas de connaître nos troupes, ce régiment engagea un feu très vif, qui fit beaucoup souffrir la brigade du comte Heudelet. [...] Il était dix heures. / Depuis près de deux heures, les deuxième et troisième colonnes attaquaient avec vigueur le village de Sokolnitz»; (p. 211) «La division du comte Legrand [...] fut enfin obligé d'évacuer Sokolnitz et de se retirer sur les hauteurs en arrière [...] le général Lochet, à la tête du 48e, marche à l'ennemi, secondé par la brigade du baron Kister et le 111e. [...] le 48e s'empare de deux drapeaux et de six pièces de canon.».
+- **translation**: "the Prince of Eckmühl, arriving from Raigern at nine o'clock with Count Friant's division and Count Bourcier's dragoons, marched on the enemy and retook the village of Telnitz. [...] the 26th light [...]; the fog not letting it recognise our troops, this regiment opened a very sharp fire, which made Count Heudelet's brigade suffer much. [...] It was ten o'clock. / For nearly two hours the second and third columns had been attacking the village of Sokolnitz with vigour"; "Count Legrand's division [...] was at last obliged to evacuate Sokolnitz and withdraw to the heights behind it [...] General Lochet, at the head of the 48th, marches on the enemy, seconded by Baron Kister's brigade and the 111th".
+- **grade**: C (an official French relation of about 1809-1810, printed in 1831; author not established; not a witness).
+- **label**: attributed.
+- **settles**: The official account agrees with the map's hours for Friant (nine at the Goldbach, Telnitz retaken before ten) and for the attack on Sokolnitz (from about eight), and names the regiment that fired on Heudelet, the 26th light of Legrand's division.
+- **does not settle**: Independence: it follows Davout's reports closely, so it is not a second witness to 09:30.
+- **bears on**: PHASES[#2].events[0]; EVENTS[#sokolnitz].dispute; FORMATIONS.friant.track["1"].tm.note; FORMATIONS.friant.track["3"].act; FORMATIONS.friant.track["5"].act; FORMATIONS.legrand.track["4"].act; EVENTS[#telnitz-retaken].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The hours are there: Davout arrives from Raigern at nine; at ten the Sokolnitz attack is nearly two hours old. But «Il était dix heures» stands after the Allies had taken Telnitz a second time, which the entry leaves out: so both the retaking and the new loss fall between nine and ten. That it follows Davout's reports is said, not shown. **To be read as**: Add: by ten the Allies had Telnitz again (p. 210), so the French held it only for part of the hour from nine to ten. The attack on Sokolnitz began a little after eight by its reckoning. Name the passages of Davout's report it matches, or say "seems to follow".
+
+### HI.6 `relation1831.p212-213.levasseur-55e`
+
+- **source**: `relation1831` (archive.org `journaldesscien143unkngoog`), "Relation de la bataille d'Austerlitz", Journal des sciences militaires, vol. XXII, Paris 1831, p. 212 (leaf n217), p. 213 (leaf n218); image: https://archive.org/download/journaldesscien143unkngoog/page/n217.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n218.jpg.
+- **quote** (read on: page image): (p. 212) «le plateau de Prazen qu'occupaient les 10e, 14e, 36e et 43e régimens [...] Les deux régimens russes de la deuxième colonne, Fanagorisky, grenadiers, et Rhyasky, mousquetaires, qui étaient restés en réserve sur la hauteur que cette colonne avait occupée pendant la nuit, s'étaient joints au général Kamensky et aux brigades autrichiennes Jurczeck et Rottermund. [...] «Ne tirez pas, nous sommes Bavarois.» [...] lorsque le baron Levasseur, resté en réserve en avant de Kobelnitz, avec les tirailleurs corses et les 18e et 75e régimens de ligne, s'élance avec sa brigade sur le flanc gauche de cette colonne»; (p. 213) «le comte d'Unsbourg avec sa division, et le général Varé avec le 55e, achevaient de chasser l'ennemi de ses positions».
+- **translation**: "the plateau of Pratzen that the 10th, 14th, 36th and 43rd regiments held [...] The two Russian regiments of the second column, Fanagoria grenadiers and Ryazhsk musketeers, which had stayed in reserve on the height this column had occupied during the night, had joined General Kamensky and the Austrian brigades Jurczeck and Rottermund. [...] 'Do not fire, we are Bavarians.' [...] when Baron Levasseur, left in reserve before Kobelnitz with the Corsican tirailleurs and the 18th and 75th line, throws himself with his brigade on the left flank of this column"; "Count Unsbourg with his division, and General Varé with the 55th, were finishing driving the enemy from his positions".
+- **grade**: C (an official French relation of about 1809-1810, printed in 1831; author not established; not a witness).
+- **label**: attributed.
+- **settles**: It splits Varé's brigade: the 43rd fights with Saint-Hilaire, only the 55th with Vandamme. The map lists both with Vandamme. It supports Levasseur's coming up from Kobelnitz, and has the two regiments left on the height in reserve, not marching behind the column and turning about.
+- **does not settle**: The hour of any of it. It wrongly makes the two regiments distinct from "General Kamensky's" troops, so its knowledge of the Allied side is weak.
+- **bears on**: FORMATIONS.vandamme.staff; FORMATIONS.sthilaire.staff; FORMATIONS.legrand.track["4"].act; FORMATIONS.kamensky.track["2"].act; EVENTS[#kamensky].why; PHASES[#4].events[2]; EVENTS[#sokolnitz].why.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The split is really given: 43rd with Saint-Hilaire (p. 212; again under Morand, pp. 220-221), Varé with the 55th beside Vandamme. But "the map lists both with Vandamme" is loose: data.js lists Varé under Saint-Hilaire too and says so; only the figures go with Vandamme. The two regiments "in reserve" rest on a text that miscounts Kamensky's brigade. **To be read as**: Say: the map draws both regiments with Vandamme and lists the brigade under both divisions; this text and Du Casse (p. 156, the 55th only) speak for leaving the 43rd with Saint-Hilaire; Thiébault p. 467 (the register's entry) has the whole brigade ordered to follow Vandamme, so it is disputed. The two regiments left in reserve: weak, attributed only.
+
+### HI.7 `relation1831.p215.p218-219.vandamme-ordered-south`
+
+- **source**: `relation1831` (archive.org `journaldesscien143unkngoog`), "Relation de la bataille d'Austerlitz", Journal des sciences militaires, vol. XXII, Paris 1831, p. 215 (leaf n220), p. 218 (leaf n223), p. 219 (leaf n224); image: https://archive.org/download/journaldesscien143unkngoog/page/n220.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n223.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n224.jpg.
+- **quote** (read on: page image): (p. 215) «Il était midi. [...] A peine ce renfort était-il arrivé au centre, que l'empereur fit marcher le comte d'Unsbourg pour appuyer le comte Saint-Hilaire, qu'il avait déjà fait renforcer d'une division de dragons.»; (p. 218) «Il était à peine une heure, et déjà le combat avait cessé au centre et à la gauche [...]. Les villages seuls de Telnitz et de Sokolnitz étaient encore à l'ennemi. [...] La garde à pied de l'empereur, qui n'avait pu donner, en pleurait de rage [...] Le comte d'Unsbourg avait rejoint le comte Saint-Hilaire»; (p. 219) «un bataillon du 28e sur la route d'Augezd à Hostieradeck, pour intercepter cette retraite [...] elle gravissait déjà le côteau, quand la division du comte d'Unsbourg arriva. [...] Il était dix heures [sic], lorsque l'empereur arriva avec sa garde et la réserve des grenadiers sur les hauteurs au-dessus d'Augezd.».
+- **translation**: "It was noon. [...] Hardly had this reinforcement arrived at the centre when the Emperor made Count Unsbourg march to support Count Saint-Hilaire, whom he had already had reinforced with a division of dragoons"; "It was barely one o'clock, and already the fighting had ceased in the centre and on the left [...]. Only the villages of Telnitz and Sokolnitz were still the enemy's. [...] The Emperor's foot guard, which had not been able to engage, wept with rage [...] Count Unsbourg had rejoined Count Saint-Hilaire"; "It was ten o'clock [sic] when the Emperor arrived with his guard and the reserve of grenadiers on the heights above Augezd".
+- **grade**: C (an official French relation of about 1809-1810, printed in 1831; author not established; not a witness).
+- **label**: attributed.
+- **settles**: Vandamme is sent toward Saint-Hilaire about noon and has joined him about one: an hour before the map's 13:00 for the wheel. The two villages are still held at one. The Guard on foot is not engaged.
+- **does not settle**: The hour above Augezd: «dix heures» stands on the page and cannot be right after «une heure»; "deux heures" is a guess, not a reading. Whether the noon march is the wheel south or a closing up along the crest.
+- **bears on**: PHASES[#7].events[0]; PHASES[#7].lede; EVENTS[#wheel]; ANALYSIS[#wheel].text; FORMATIONS.vandamme.track["7"].tm.note; FORMATIONS.sthilaire.track["7"].tm.note; FORMATIONS.guard_inf.track["6"].act; PHASES[#8].events[0].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. Noon and one are given. But p. 218 has the corps united on the heights of Pratzen at one, and the descent to the St Anthony knoll only «alors», after it (p. 219). So the noon march is a closing up along the crest and the wheel down follows one: this agrees with the map's 13:00, it is not an hour earlier. And p. 219 sends half the Guard infantry in support later. **To be read as**: Say: Vandamme is ordered toward Saint-Hilaire about noon, leaving the 4th line and 24th light behind (p. 216), and has joined him on the heights by about one; the descent on Augezd comes after that, which supports the map's 13:00. The foot Guard had not engaged by one; half of it was later sent forward in support (pp. 219-220).
+
+### HI.8 `relation1831.p220-221.sokolnitz-falls`
+
+- **source**: `relation1831` (archive.org `journaldesscien143unkngoog`), "Relation de la bataille d'Austerlitz", Journal des sciences militaires, vol. XXII, Paris 1831, p. 220 (leaf n225), p. 221 (leaf n226); image: https://archive.org/download/journaldesscien143unkngoog/page/n225.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n226.jpg.
+- **quote** (read on: page image): (p. 220) «le comte Friand [sic], fesant faire très à propos un changement de front au 33e régiment, rallia ses trois brigades, et se précipita sur l'ennemi au moment où le comte Saint-Hilaire fesait attaquer le château de Sokolnitz par le 36e régiment. Pendant ce temps, le 14e régiment tournait le village par la gauche, et le comte Morand, avec le 10e d'infanterie légère et le 43 de ligne, se portait de l'autre côté du village par la digue des étangs de droite»; (p. 221) «Une colonne ennemie de 3,000 hommes, ayant à sa tête trois généraux, avait débouché de Sokolnitz et dépassé la gauche du comte Legrand. [...] Le baron Franceschi venait d'arriver avec le 8e de hussards [...] tous à l'instant mettent bas les armes. [...] Le comte Legrand [...] avait [...] obligé une colonne de 1,200 hommes, qui avait déjà atteint Kobelnitz, à se jeter dans les marais, où elle fut noyée en grande partie. [...] La brigade de grenadiers, commandée par le comte Dupas, sous les ordres du duc de Frioul, arrivait sur le ruisseau; elle y manœuvra de manière à serrer et à tourner un corps de 5,000 hommes que poursuivaient le 10e d'infanterie légère et le 43e [...], et lui fit rendre les armes.».
+- **translation**: "Count Friant, very aptly making the 33rd change front, rallied his three brigades and rushed on the enemy at the moment when Count Saint-Hilaire was having the castle of Sokolnitz attacked by the 36th. Meanwhile the 14th was turning the village by the left, and Count Morand, with the 10th light and the 43rd line, was going to the other side of the village by the dam of the ponds on the right"; "An enemy column of 3,000 men, with three generals at its head, had come out of Sokolnitz and passed Count Legrand's left. [...] Baron Franceschi had just arrived with the 8th hussars [...] all at once lay down their arms. [...] Count Legrand [...] had [...] forced a column of 1,200 men, which had already reached Kobelnitz, to throw itself into the marshes, where it was drowned in great part. [...] The brigade of grenadiers commanded by Count Dupas, under the Duke of Friuli, was arriving at the brook; it manoeuvred there so as to press and turn a body of 5,000 men that the 10th light and the 43rd were pursuing [...], and made it lay down its arms".
+- **grade**: C (an official French relation of about 1809-1810, printed in 1831; author not established; not a witness).
+- **label**: attributed.
+- **settles**: Two things on the map get a further source: part of the III Column got as far as Kobelnitz and was taken there; and a brigade of the grenadiers (Dupas, under Duroc) did act, against the 30th Bulletin's and Thiébault's "not in action". Men are said to have drowned at Kobelnitz as well as at the southern meres.
+- **does not settle**: The hour; the number drowned at Kobelnitz (an official French figure, with no other reading beside it).
+- **bears on**: FORMATIONS.prz.track["8"].act; FORMATIONS.prz.track["9"].act; FEATURES[#sokolnitz].story; FORMATIONS.c_gren.track["8"].act; EVENTS[#sokolnitz-falls].dispute; FORMATIONS.sthilaire.track["8"].act; PHASES[#7].events[1].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. Dupas's brigade under Duroc acting: yes, plainly. But the page does not name the column at Kobelnitz: «une colonne de 1,200 hommes»; the III Column is the reader's inference. Nor was it all taken there: most drowned in the marshes, the rest was taken while making for Schlapanitz. The figures are round French ones with no hour. **To be read as**: Quote «Friand [sic]». Say: an unnamed Allied column of 1,200 out of those at Sokolnitz had reached Kobelnitz and was thrown into the marshes, the rest taken while making for Schlapanitz; that it was the III Column's is an inference. The grenadier brigade's action stands. Quotation: One letter: p. 220 prints «le comte Friand» here, not «Friant» (seen on an enlarged image). «étangs de droite», «le 43 de ligne» are as printed; after «droite» the sentence goes on «pour couper toute retraite à l'ennemi», cut without a mark. The rest of pp. 220-221 (n225, n226) is exact.
+
+### HI.9 `relation1831.p222-223.ponds-losses`
+
+- **source**: `relation1831` (archive.org `journaldesscien143unkngoog`), "Relation de la bataille d'Austerlitz", Journal des sciences militaires, vol. XXII, Paris 1831, p. 222 (leaf n227), p. 223 (leaf n228); image: https://archive.org/download/journaldesscien143unkngoog/page/n227.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n228.jpg.
+- **quote** (read on: page image): (p. 222) «plusieurs milliers d'hommes, 36 pièces de canon, une grande quantité de caissons et de chevaux s'engagent sur ces étangs. Les 24 pièces d'artillerie de la garde brisent la glace [...] on entend s'élever les cris de plusieurs milliers d'hommes qu'on ne peut secourir.»; (p. 223) «Menitz, déjà occupé par le comte Friant [...] Le soleil achevait alors sa carrière, et ses derniers rayons réfléchis par la glace vinrent éclairer cette scène [...] L'ennemi perdit dans cette journée 8,000 hommes tués, 15,000 blessés, 23,000 prisonniers [...] 180 pièces de canon, dont 143 russes [...]. L'armée française eut 1,500 hommes tués sur le champ de bataille, 4,000 blessés».
+- **translation**: "several thousand men, 36 guns, a great number of caissons and horses venture onto these ponds. The 24 guns of the guard artillery break the ice [...] one hears the cries of several thousand men who cannot be helped"; "Menitz, already held by Count Friant [...] The sun was then ending its course, and its last rays, thrown back by the ice, came to light this scene [...] The enemy lost that day 8,000 killed, 15,000 wounded, 23,000 prisoners [...] 180 guns, 143 of them Russian [...]. The French army had 1,500 men killed on the field, 4,000 wounded".
+- **grade**: C (an official French relation of about 1809-1810, printed in 1831; author not established; not a witness).
+- **label**: attributed.
+- **settles**: The official relation already drops the Bulletin's twenty thousand to "several thousand", and gives 36 guns on the ice, the number Suchet's report has taken from the drained pond (as Sokolov quotes it), and 24 Guard guns, the number Sokolov gives. It puts the scene at sunset, later than the map's 15:00, and Friant already at Menitz.
+- **does not settle**: The toll. The 36 guns may come from the same drained-pond report, so they do not confirm it.
+- **bears on**: EVENTS[#ice].why; EVENTS[#ice].dispute; PHASES[#8].events[1]; FEATURES[#satschan].facts[1]; FEATURES[#satschan].story; SOURCE_NOTE.refs[4]; PHASES[#9].lede; FORMATIONS.friant.track["9"].act; FORMATIONS.c_gd (24 guns at the meres).
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The numbers are there. But 36 is also the size of the Russian park firing between Augezd and Telnitz half an hour before (top of p. 222): the guns on the ice are simply that park, so there is no need of the drained pond. The sunset belongs to the second and last act, after the dam height was stormed; the first breaking of the ice comes earlier. **To be read as**: Say: 36 is the relation's own count of the Russian battery in action just before, so it neither confirms nor clearly comes from the pond report. The sunset dates the last flight onto the ice, after the height by the dam fell, not the first breaking; so it does not contradict 15:00 for the beginning.
+
+### HI.10 `bigarre1893.p175-176.eagle-of-the-4th`
+
+- **source**: `bigarre1893` (Munich State Library `bsb11605643`), Mémoires du général Bigarré, Paris [1893], p. 175 (image 197), p. 176 (image 198); image: https://api.digitale-sammlungen.de/iiif/image/v2/bsb11605643_00197/full/900,/0/default.jpg and https://api.digitale-sammlungen.de/iiif/image/v2/bsb11605643_00198/full/900,/0/default.jpg.
+- **quote** (read on: page image): (p. 175) «Ce maréchal, apercevant sur sa gauche une colonne russe qui débouchait de Ikremuwitz, fut dire au général Vandamme d'envoyer un bataillon de sa division sur son flanc gauche pour l'observer. [...] J'étais à peu près à un quart de lieue de ma division»; (p. 176) «toute la cavalerie de la garde impériale russe, et que commandait le grand duc Constantin [...] démasqua six pièces d'artillerie légère [...] Cette première charge ne pénétra pas dans le carré [...], mais une seconde que fit un troisième régiment russe, pendant que les armes n'étaient plus chargées, traversa le carré en allant et en revenant et sabra plus de 200 hommes [...] un officier russe s'empara de l'aigle de ce bataillon, dans les mains d'un sergent-major nommé Saint-Cyr [...] Le 24e régiment d'infanterie légère, qui commit la faute de déployer ses masses en face de cette nombreuse cavalerie, fut également culbuté par elle.».
+- **translation**: "This marshal, seeing on his left a Russian column coming out of Ikremuwitz [Krzenowitz], went to tell General Vandamme to send a battalion of his division onto his left flank to watch it. [...] I was about a quarter of a league from my division"; "all the cavalry of the Russian Imperial Guard, commanded by Grand Duke Constantine [...] unmasked six light guns [...] This first charge did not get into the square [...], but a second, made by a third Russian regiment while the muskets were no longer loaded, crossed the square going and coming and sabred more than 200 men [...] a Russian officer seized the eagle of this battalion from the hands of a sergeant-major named Saint-Cyr [...] The 24th light, which made the mistake of deploying its masses before this numerous cavalry, was likewise overthrown by it".
+- **grade**: B (a participant, the major commanding the 4th line; memoirs written long after).
+- **label**: attributed.
+- **settles**: The commander's own account, on the page, of how the eagle was lost: one battalion of the 4th, in square, a quarter of a league from the division toward Krzenowitz, cut down by the third regiment to charge; the 24th light broken after it. Until now the project had him only through Debidour (1880).
+- **does not settle**: The hour; which Russian regiment took it (he does not say, here).
+- **bears on**: EVENTS[#guard-attack]; PHASES[#6].lede; PHASES[#6].events[0]; ANALYSIS[#guard].text; FORMATIONS.vandamme.track["6"].act; FORMATIONS.rg_cav.track["6"].act; Stage 6 register `fr.eagle.4e-ligne-bigarre`.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HI.11 `bigarre1893.p177-178.telnitz-augezd-lake`
+
+- **source**: `bigarre1893` (Munich State Library `bsb11605643`), Mémoires du général Bigarré, Paris [1893], p. 177 (image 199), p. 178 (image 200); image: https://api.digitale-sammlungen.de/iiif/image/v2/bsb11605643_00199/full/900,/0/default.jpg and https://api.digitale-sammlungen.de/iiif/image/v2/bsb11605643_00200/full/900,/0/default.jpg.
+- **quote** (read on: page image): (p. 177) «j'en ramenai les débris à son rang de bataille dans la division Vandamme, qui, dans ce même instant, se portait du plateau de Pratzen sur le château de Sokolnitz. / Lorsque cette division descendit de la chapelle Saint-Antoine sur le village d'Angerd, je profitai de cette circonstance [...] dans le moment où ils traversaient ce village. [...] La division Vandamme emporta de nouveau le village de Telnitz et fit encore beaucoup de prisonniers. Nous vîmes périr toute une colonne russe dans le lac de Dangerd, ainsi qu'un parc d'artillerie»; (p. 178) «Dans ces deux lacs, il se noya une quantité prodigieuse de ces intrépides soldats russes [...] Les pertes de l'armée française furent évaluées à 2,500 morts et à 6,000 blessés. [...] Le soir de la bataille d'Austerlitz, je passai la nuit au village de Telnitz».
+- **translation**: "I brought its remains back to its place in the line in Vandamme's division, which at that same moment was moving from the plateau of Pratzen on the castle of Sokolnitz. / When this division came down from the chapel of St Anthony on the village of Angerd [Augezd], I took advantage of it [...] at the moment when they were crossing this village. [...] Vandamme's division carried the village of Telnitz again and took many more prisoners. We saw a whole Russian column perish in the lake of Dangerd [d'Augezd], as well as an artillery park"; "In these two lakes a prodigious quantity of these intrepid Russian soldiers drowned [...] The losses of the French army were put at 2,500 dead and 6,000 wounded. [...] On the evening of the battle I spent the night in the village of Telnitz".
+- **grade**: B (a participant, the major commanding the 4th line; memoirs written long after).
+- **label**: attributed.
+- **settles**: A participant has Vandamme's division, not Legrand's, take Telnitz at the end, and its 4th line sleep there; and has the division already moving south off the plateau when the Guard cavalry's charge was over.
+- **does not settle**: The hour. He also says only Soult's, Bernadotte's and Davout's corps were engaged, which is wrong, so his view beyond his own regiment is weak; the drowned are given no number.
+- **bears on**: FORMATIONS.legrand.track["8"].act; FORMATIONS.legrand.track["8"].tm.note; FORMATIONS.vandamme.track["7"].act; FORMATIONS.vandamme.track["9"].act; EVENTS[#wheel]; EVENTS[#augezd]; EVENTS[#ice].why; SOURCE_NOTE.refs[4]; PHASES[#9].lede.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. He says Vandamme's division carried Telnitz «de nouveau». He nowhere names Legrand on these pages, so "not Legrand's" is the reader's addition; his silence does not exclude Legrand. Only he is said to sleep at Telnitz, not the regiment. The drowned do get a number, joined with the killed: 18,000 Russians and 500 Austrians «tués en combattant ou en se noyant». **To be read as**: Say: a participant credits Vandamme's division with Telnitz at the end and does not mention Legrand at all. He slept there himself; his regiment there is likely, not said. Add his figure of 18,000 Russians and 500 Austrians killed or drowned, which is copied hearsay on a Bulletin scale and lowers his weight on numbers.
+
+### HI.12 `bigarre1893.p174.how-the-torches-began`
+
+- **source**: `bigarre1893` (Munich State Library `bsb11605643`), Mémoires du général Bigarré, Paris [1893], p. 174 (image 196), p. 175 (image 197); image: https://api.digitale-sammlungen.de/iiif/image/v2/bsb11605643_00196/full/900,/0/default.jpg and https://api.digitale-sammlungen.de/iiif/image/v2/bsb11605643_00197/full/900,/0/default.jpg.
+- **quote** (read on: page image): «Quand l'Empereur fut pour sortir de ce bivouac [...] le capitaine de grenadiers Boucault alluma une torche de paille pour éclairer l'Empereur; tout aussitôt les grenadiers en mirent au bout des perches de démolition [...] et dans moins de deux minutes tous les bivouacs de l'armée furent illuminés de cette manière.».
+- **translation**: "When the Emperor was about to leave this bivouac [...] the captain of grenadiers Boucault lit a straw torch to give the Emperor light; at once the grenadiers put some on the ends of the demolition poles [...] and in less than two minutes all the bivouacs of the army were lit up in this way.".
+- **grade**: B (a participant, the major commanding the 4th line; memoirs written long after).
+- **label**: attributed.
+- **settles**: How the torches began, by the major of the regiment where he says they began.
+- **does not settle**: Pétiet, also a participant, has the soldiers light them before Napoleon came out (HI.17): the two do not agree.
+- **bears on**: no statement of the map on the torches was found; background only.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HI.13 `ducasse1870.p154-156.vandamme-division`
+
+- **source**: `ducasse1870` (archive.org `legnralvandamme02cassgoog`), A. Du Casse, Le général Vandamme et sa correspondance, vol. II, Paris 1870, p. 154 (leaf n166), p. 155 (leaf n167), p. 156 (leaf n168); image: https://archive.org/download/legnralvandamme02cassgoog/page/n166.jpg and https://archive.org/download/legnralvandamme02cassgoog/page/n167.jpg and https://archive.org/download/legnralvandamme02cassgoog/page/n168.jpg.
+- **quote** (read on: page image): (p. 154, Soult's letter to Vandamme) «Faites en sorte [...] que le mouvement s'opère dans le plus grand silence et en ordre. Votre troupe ne fera point de feu lorsqu'elle sera rendue dans la position que je vous indique.»; (pp. 154-155) «passa le défilé de Girzhowitz et s'établit, ayant le village à sa gauche, et la 1re division (Saint-Hilaire) du même corps, à une portée de canon sur sa droite. A huit heures, elle reçut ordre de se mettre en mouvement.»; (p. 155) «elle se forma ensuite, la gauche à la chapelle d'Augezd»; (p. 156) «il culbuta dans le lac de Telnitz l'infanterie russe et le parc. A l'entrée du lac, il s'empara de cinquante à soixante bouches à feu»; he has Telnitz attacked in front by some battalions while he turns it himself, and the division halts to the left of «la digue qui sépare les deux lacs de Telnitz et de Menitz».
+- **translation**: "See to it [...] that the movement is made in the greatest silence and in order. Your troops will not fire once they have reached the position I am showing you"; "passed the defile of Girzikowitz and took post with the village on its left and the 1st division (Saint-Hilaire) of the same corps a cannon shot to its right. At eight o'clock it was ordered to move"; "it then formed with its left at the chapel of Augezd"; "he threw the Russian infantry and the park into the lake of Telnitz. At the entrance of the lake he seized fifty to sixty guns".
+- **grade**: C (a biographer of 1870 working from Vandamme's papers; the passage reads like a report of the division, but he does not name it).
+- **label**: attributed.
+- **settles**: Vandamme formed just beyond Girzikowitz, on the Allied side of the defile, with the village on his left: this fits the map's place for him, with Girzikowitz itself to his left. It gives eight o'clock for his order to move. With Bigarré it has the division take Telnitz. Among the troops sent in pursuit at the end it names the 55th, not the 43rd (p. 156), as HI.6 does.
+- **does not settle**: The hour of the turn south: none is given. The same page wrongly puts the division on the Santon.
+- **bears on**: FORMATIONS.vandamme.track["0"].act; FORMATIONS.vandamme.track["2"].act; FORMATIONS.vandamme.track["3"].tm.note; EVENTS[#soult].dispute; FORMATIONS.legrand.track["8"].act; FORMATIONS.vandamme.track["8"].act; FORMATIONS.vandamme.staff; FEATURES[#satschan].facts[2].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. Eight o'clock and the village on the left are there. Omitted: on moving, the division «traversa un marais assez difficile» before the first position, so wet ground still lay in front, which weakens "beyond". Legrand's division is not named; the Corsican battalion, Legrand's, is. The Santon error makes the source mixed. **To be read as**: Cite tome II. Add the difficult marsh crossed after eight o'clock: past the defile, but not yet clear of the wet ground. Eight is the hour of the order, not of the climb. For Telnitz: Du Casse credits Vandamme and does not name Legrand's division; he puts the 55th and the Corsican battalion under Schiner in the pursuit.
+
+### HI.14 `ducasse1870.p158.vandamme-losses`
+
+- **source**: `ducasse1870` (archive.org `legnralvandamme02cassgoog`), A. Du Casse, Le général Vandamme et sa correspondance, vol. II, Paris 1870, p. 158 (leaf n170); image: https://archive.org/download/legnralvandamme02cassgoog/page/n170.jpg.
+- **quote** (read on: page image): (note 1, on the division's reaching Vienna, where it was in garrison from 23 December) 269 officers and 7,640 men present under arms; «Elle avait eu, à la bataille d'Austerlitz, 29 officiers et 774 hommes de troupes blessés, 14 et 339 tués.».
+- **translation**: "It had had, at the battle of Austerlitz, 29 officers and 774 men wounded, 14 and 339 killed.".
+- **grade**: C (a biographer of 1870 working from Vandamme's papers; the passage reads like a report of the division, but he does not name it).
+- **label**: attributed.
+- **settles**: The division's loss: 353 killed and 803 wounded (this reader's sums). Three weeks after the battle it still had more men under arms (7,909 with officers) than the 6,700 the map draws for the morning: the working figure is too low if this return is right, and Sokolov's 7,913 of 22 November fits better.
+- **does not settle**: The strength on 2 December itself: men may have rejoined in the three weeks.
+- **bears on**: FORMATIONS.vandamme.strengthNote; PHASES[#9].lede.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The loss stands, attributed. The strength argument is weak: 7,909 present after 1,156 killed and wounded nearly equals Sokolov's 7,913 before the battle, so many must have rejoined, or the counts differ. The note does not say which regiments are counted, nor whether Varé's brigade is among them. It cannot show how many stood there on 2 December. **To be read as**: Cite tome II and give the hospital and detached figures. Say: the return makes the map's 6,700 look low, but as it is three weeks later, names no units and must include men who rejoined, it gives no figure for the morning; Sokolov's 7,913 is neither confirmed nor refuted by it.
+
+### HI.15 `saintchamans1896.p24-25.eight-at-sokolnitz`
+
+- **source**: `saintchamans1896` (archive.org `11808362bsb`), Mémoires du général comte de Saint-Chamans, Paris 1896, p. 24 (leaf n39), p. 25 (leaf n40); image: https://archive.org/download/11808362bsb/page/n39.jpg and https://archive.org/download/11808362bsb/page/n40.jpg.
+- **quote** (read on: page image): (p. 24) «à huit heures du matin, l'Empereur étant près de son bivouac, entouré de ses généraux, par un brouillard épais, on entendit une vive fusillade et quelques coups de canon dans la direction de Sokolnitz; on présuma aussitôt, et avec raison, que la division du général Legrand était attaquée; l'Empereur envoya chacun à son poste et vint lui-même, à la tête de sa garde, se placer derrière la droite»; (p. 25) «l'ordre de soutenir vigoureusement cette attaque et de presser lui-même l'ennemi, qui ne pouvait pas tarder à se retirer devant lui [...] je parvins à gagner Sokolnitz sans accident, et ce village était encore occupé par nos troupes.».
+- **translation**: "at eight in the morning, the Emperor being near his bivouac, surrounded by his generals, in a thick fog, a lively musketry and some cannon shots were heard toward Sokolnitz; it was at once supposed, and rightly, that General Legrand's division was attacked; the Emperor sent each to his post and came himself, at the head of his guard, to place himself behind the right"; "the order to sustain this attack vigorously and himself to press the enemy, who could not be long in retreating before him [...] I managed to reach Sokolnitz without accident, and this village was still held by our troops".
+- **grade**: B (a participant, aide-de-camp to Soult; memoirs written later, printed 1896).
+- **label**: attributed.
+- **settles**: A witness at headquarters hears the attack at Sokolnitz at eight, which supports the map's hour against Davout's "not yet attacked about eight". The order he carried to Legrand was to hold hard and press the enemy: nothing in it of a bait or of giving ground slowly.
+- **does not settle**: How long the French held the village; the hour he reached it.
+- **bears on**: PHASES[#2].events[0]; EVENTS[#sokolnitz].dispute; FORMATIONS.legrand.role; FEATURES[#telnitz].story; ANALYSIS[#deception].text; COMMAND.fr["1"][0].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. At eight he heard firing «dans la direction de Sokolnitz» through thick fog; that Legrand was attacked was presumed there. Telnitz lies the same way. What he saw, Legrand strongly attacked in Sokolnitz, came later, at no given hour. So it does not refute Davout. One order from Soult, silent about a bait, does not show there was none. **To be read as**: Say: at eight, firing heard toward Sokolnitz and taken to be an attack on Legrand; some time after, he found Legrand there strongly attacked and the village still French, with Russian skirmishers already on his road. It fits an attack from about eight without fixing it. The order speaks of holding hard and pressing the enemy.
+
+### HI.16 `saintchamans1896.p27-28.hundred-guns-in-the-marsh`
+
+- **source**: `saintchamans1896` (archive.org `11808362bsb`), Mémoires du général comte de Saint-Chamans, Paris 1896, p. 27 (leaf n42), p. 28 (leaf n43); image: https://archive.org/download/11808362bsb/page/n42.jpg and https://archive.org/download/11808362bsb/page/n43.jpg.
+- **quote** (read on: page image): (p. 28, the dawn of 3 December) «nous trouvâmes à un quart de lieue du grand lac un parc d'artillerie russe abandonné dans les marais. Il était composé de plus de cent pièces, avec leurs caissons».
+- **translation**: "we found, a quarter of a league from the great lake, a Russian artillery park abandoned in the marshes. It was made up of more than a hundred pieces, with their caissons".
+- **grade**: B (a participant, aide-de-camp to Soult; memoirs written later, printed 1896).
+- **label**: attributed.
+- **settles**: That Allied guns were left in the marsh near the lake, not only under the ice: the guns counted in the drained pond are not all the guns lost there. Pages 27-28 also have the dragoon division (Beaumont absent, Boyé commanding) charge half-heartedly at the end, until Gardane was put at its head.
+- **does not settle**: The number (his estimate); which lake he means.
+- **bears on**: FEATURES[#satschan].facts[1]; EVENTS[#ice].why; FORMATIONS.dok.track["9"].act.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HI.17 `petiet1844.p23-30.trap-torches-pratzen`
+
+- **source**: `petiet1844` (archive.org `bnf-bpt6k6507348f`), A. Pétiet, Souvenirs militaires de l'histoire contemporaine, Paris 1844, p. 23 (leaf n54), p. 26 (leaf n57), p. 27 (leaf n58), p. 29 (leaf n60), p. 30 (leaf n61); image: https://archive.org/download/bnf-bpt6k6507348f/page/n54.jpg and https://archive.org/download/bnf-bpt6k6507348f/page/n57.jpg and https://archive.org/download/bnf-bpt6k6507348f/page/n58.jpg and https://archive.org/download/bnf-bpt6k6507348f/page/n60.jpg and https://archive.org/download/bnf-bpt6k6507348f/page/n61.jpg.
+- **quote** (read on: page image): (p. 23) Kutuzov «tombait dans le piège que lui avait tendu Napoléon»; (p. 27) Soult is woken «à six heures du matin par le général Savary», Legrand being already engaged; Kienmayer's Austrians are thrown back twice from the height before Telnitz, held by the tirailleurs du Pô, before the 3rd line and they defend the village and its vineyards; (p. 29) «Après deux heures de combat, la plus grande partie de l'armée coalisée avait été repoussée jusqu'à Austerlitz»; (p. 30) «son porte-drapeau est tué, et l'aigle est enlevé par le grand-duc Constantin».
+- **translation**: Kutuzov "was falling into the trap Napoleon had laid for him"; "at six in the morning by General Savary"; "After two hours' fighting the greater part of the allied army had been driven back to Austerlitz"; "its colour-bearer is killed, and the eagle is taken by Grand Duke Constantine".
+- **grade**: B (a participant, aide-de-camp to Soult; printed 1844).
+- **label**: attributed.
+- **settles**: A second French officer, in print in 1844, long before Marbot (1891), says "trap". The outposts by Telnitz were fighting before six. He has the torches lit before Napoleon came out, about nine in the evening, and calls the other story the historians' error. He has Constantine himself take the eagle of the 4th, a third version beside the two the map gives.
+- **does not settle**: That the trap was ordered beforehand: he writes forty years after, and gives no order.
+- **bears on**: PHASES[#0].lede (its note gives the word to Marbot); ANALYSIS[#deception].text; FEATURES[#telnitz].story; FORMATIONS.legrand.track["0"].act; EVENTS[#telnitz].dispute; PHASES[#3].lede; PHASES[#5].events[1]; FORMATIONS.rg_cav.track["6"].act; ANALYSIS[#guard].text.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HI.18 `petiet1844.p33-34.wheel-hussars-ice`
+
+- **source**: `petiet1844` (archive.org `bnf-bpt6k6507348f`), A. Pétiet, Souvenirs militaires de l'histoire contemporaine, Paris 1844, p. 33 (leaf n64), p. 34 (leaf n65); image: https://archive.org/download/bnf-bpt6k6507348f/page/n64.jpg and https://archive.org/download/bnf-bpt6k6507348f/page/n65.jpg.
+- **quote** (read on: page image): (p. 33) «Tandis que les divisions Saint-Hilaire et Vandamme avaient fait un changement de front à gauche, l'aile droite en avant, pour poursuivre les 2e et 3e colonnes russes, le général Legrand, se maintenant avec énergie dans sa position, fait tourner Socolnitz par le 8e régiment de houzards. Les Russes enveloppés abandonnent leurs pièces. [...] et 4,000 fantassins se rendent aussitôt à une poignée de houzards.»; (p. 34) the ice «ne pouvait supporter le poids énorme de près de 20,000 hommes [...] se brise en plusieurs endroits, et engloutit la plus grande partie de ces troupes».
+- **translation**: "While Saint-Hilaire's and Vandamme's divisions had made a change of front to the left, the right wing forward, to pursue the 2nd and 3rd Russian columns, General Legrand, holding his position with energy, has Sokolnitz turned by the 8th hussars. The Russians, surrounded, abandon their guns. [...] and 4,000 foot soldiers surrender at once to a handful of hussars"; the ice "could not bear the enormous weight of nearly 20,000 men [...] breaks in several places and swallows the greater part of these troops".
+- **grade**: B (a participant, aide-de-camp to Soult; printed 1844).
+- **label**: attributed.
+- **settles**: The turn of the two divisions together and the surrender north of Sokolnitz to the 8th hussars, from an officer of the corps. For the ice he repeats the Bulletin's order of size.
+- **does not settle**: Any hour. His figure for the ice is not an independent count; he gives the melting and the weight as the cause, the Guard's guns firing at the same time.
+- **bears on**: PHASES[#7].lede; ANALYSIS[#wheel].text; EVENTS[#wheel]; FORMATIONS.legrand.track["7"].act; FORMATIONS.prz.track["8"].act; EVENTS[#sokolnitz-falls]; SOURCE_NOTE.refs[4]; EVENTS[#ice].why.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HI.19 `comeau1900.p231.at-most-two-hundred`
+
+- **source**: `comeau1900` (archive.org `souvenirsdesgue00comegoog`), Baron de Comeau, Souvenirs des guerres d'Allemagne, Paris 1900, p. 231 (leaf n244); image: https://archive.org/download/souvenirsdesgue00comegoog/page/n244.jpg.
+- **quote** (read on: page image): «Le bulletin dit que cet étang en avait englouti des milliers. J'en étais assez près pour voir ce qui s'y passait. L'armée russe longeait l'étang [...]. Quand même quelques pelotons auraient eu le pied dans l'eau, il n'y avait pas de quoi les noyer. Les quelques corps d'hommes et de chevaux que j'y ai vus avaient été tués par le canon [...] Je mets en fait que ce n'est pas deux mille hommes qui ont péri là, mais au plus deux cents».
+- **translation**: "The bulletin says this pond had swallowed thousands of them. I was near enough to see what was happening there. The Russian army was skirting the pond [...]. Even if some platoons had had their feet in the water, there was not enough to drown them. The few bodies of men and horses that I saw there had been killed by cannon [...] I state as a fact that it is not two thousand men who perished there, but at most two hundred".
+- **grade**: B for the number he saw, C otherwise (an officer who says he was there; memoirs printed 1900, and his account of the rest of the day is confused).
+- **label**: attributed.
+- **settles**: A French-side eyewitness who denies the drowning: at most two hundred dead at the pond, by cannon, and water too shallow to drown in. The map's only low figure until now is the Telnitz priest's (sixty to a hundred, in Schönhals) and the drained pond.
+- **does not settle**: Which pond. The same page has Davout take «le parc du prince de Kaunitz», which he explains as Austerlitz: he, or his editor, mixes places, so the page needs care.
+- **bears on**: EVENTS[#ice].why; SOURCE_NOTE.refs[4]; FEATURES[#satschan].story; FEATURES[#satschan].sub (shallow); ANALYSIS[#collapse].text.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. He does deny the drownings. But the next page puts him by Sénarmont's battery «du santon» as the enemy's left was driven to «cet étang mal gelé»; if the Santon is meant, that is miles from Satschan. He also has the Guard infantry charge with the bayonet. By the foreword he decided to write about 1841. Being near is his claim, not established. **To be read as**: Grade C. Say: an officer attached to headquarters, writing in the 1840s, denies the drowning and puts the dead at the pond at two hundred at most; his own next page places him at the battery «du santon» at that stage, and his geography is confused, so his being an eyewitness at the southern ponds is doubtful. The Austerlitz note is the editor's.
+
+### HI.20 `mahlern1881.p518-519.night-and-seven`
+
+- **source**: `mahlern1881` (archive.org `bub_gb_YowMAAAAIAAJ`), Major Mahlern, "Tagebuchblätter aus dem Jahre 1805", Mittheilungen des k. k. Kriegs-Archivs, Vienna 1881, p. 518 (leaf n527), p. 519 (leaf n528); image: https://archive.org/download/bub_gb_YowMAAAAIAAJ/page/n527.jpg and https://archive.org/download/bub_gb_YowMAAAAIAAJ/page/n528.jpg.
+- **quote** (read on: page image): (p. 518) «Den 1. December, sehr spät Abends, kamen wir bei Austerlitz auf unserem Lagerplatze an. [...] dass keine Vorposten, sondern blos Lagerwachen, und diese letzteren auch nur bei den Österreichern ausgestellt wurden»; (p. 519) «Endlich erfuhr man um Mitternacht im Hauptquartiere, dass der Feind Miene mache anzugreifen. Es wurden nach allen Seiten [...] die Dispositionen ausgesendet. [...] daher geschah es, dass mehreren der letzteren keine Befehle zugekommen sind [...] Den 2. December, um 7 Uhr Morgens, ward, bei so dichtem Nebel, dass man kaum auf 50 Schritt weit Aussicht hatte, ein lebhaftes Feuer hörbar».
+- **translation**: "On 1 December, very late in the evening, we came to our camping place near Austerlitz. [...] that no outposts, but only camp guards, were set, and these only among the Austrians"; "At last, at midnight, it was learned at headquarters that the enemy was making as if to attack. The dispositions were sent out on all sides [...] hence it happened that several of them [the units] received no orders [...] On 2 December, at 7 in the morning, in a fog so thick that one could hardly see fifty paces, a lively fire was heard".
+- **grade**: B (a participant, commanding the 6th battalion of Kerpen in Jurczek's brigade; diary leaves printed in 1881, when they were written up is not stated on the pages read).
+- **label**: attributed.
+- **settles**: An Austrian of the IV Column, read for the first time here: firing from seven; the orders sent out after midnight and not received by all; no outposts before that column.
+- **does not settle**: Why the column stood still: he does not speak of the cavalry crossing its front, nor of the Tsar.
+- **bears on**: PHASES[#1].events[0]; EVENTS[#telnitz].dispute; PHASES[#0].lede; PHASES[#0].events[0]; EVENTS[#columns-move].dispute; FORMATIONS.kollo.track["2"].act; PHASES[#2].lede.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HI.21 `mahlern1881.p520-523.jurczek-brigade`
+
+- **source**: `mahlern1881` (archive.org `bub_gb_YowMAAAAIAAJ`), Major Mahlern, "Tagebuchblätter aus dem Jahre 1805", Mittheilungen des k. k. Kriegs-Archivs, Vienna 1881, p. 520 (leaf n529), p. 521 (leaf n530), p. 522 (leaf n531), p. 523 (leaf n532); image: https://archive.org/download/bub_gb_YowMAAAAIAAJ/page/n529.jpg and https://archive.org/download/bub_gb_YowMAAAAIAAJ/page/n530.jpg and https://archive.org/download/bub_gb_YowMAAAAIAAJ/page/n531.jpg and https://archive.org/download/bub_gb_YowMAAAAIAAJ/page/n532.jpg.
+- **quote** (read on: page image): (p. 520) «ihre aus den tiefen Defiléen der Weinberge auf die Anhöhen rückenden Truppen»; the regiment Würzburg, cut off by cavalry in the fog, «ein grosser Theil desselben gerieth in Gefangenschaft oder wurde zersprengt»; (p. 521) the brigadier «wurde jedoch dabei durch einen Schuss [...] verwundet»; (p. 522) «Ich hatte schon 1 Officier, 72 Mann todt, 2 Hauptleute und über 100 Mann verwundet, endlich 50 Mann gefangen. [...] der Stand des Bataillons, welcher vor der Affaire in 312 Köpfen bestand, nunmehr auf kaum 80 sich belief.»; retreat past a marsh, the «russischen Garde-Huszaren» beside it, then «die Anhöhe hinab auf dem Wege über die Brücke neben der Mühle [...], dass dies eine Hauptcommunication nach Austerlitz von Brünn aus sei».
+- **translation**: "their troops moving up from the deep defiles of the vineyards onto the heights"; "a great part of it was taken prisoner or scattered"; the brigadier "was however wounded by a shot"; "I already had 1 officer and 72 men dead, 2 captains and over 100 men wounded, and 50 men taken. [...] the strength of the battalion, which before the affair was 312 heads, now came to barely 80"; "down the height on the road over the bridge beside the mill [...], that this was a main way to Austerlitz from Brünn".
+- **grade**: B (a participant, commanding the 6th battalion of Kerpen in Jurczek's brigade; diary leaves printed in 1881, when they were written up is not stated on the pages read).
+- **label**: attributed.
+- **settles**: A battalion of Jurczek's brigade came off the heights to a mill bridge on the Brünn-Austerlitz road, near the Russian Guard hussars: that is east or north-east, by Krzenowitz or beyond, not south to Hostieradek. Jurczek was wounded early. The troops climbed through vineyards: a witness for vines on the plateau's slopes in 1805, beside Schönhals's.
+- **does not settle**: Which bridge (he names none); any hour; which slope the vineyards were on, so not Stare Vinohrady by name. Vines at Telnitz are settled already by Stutterheim and Mikhailovsky-Danilevsky in the register, and the open question in the sources note may be narrowed.
+- **bears on**: FORMATIONS.kollo.track["4"].act; FORMATIONS.kollo.track["5"].act; FORMATIONS.kollo.track["6"].act; FORMATIONS.kollo.strengthNote; SOURCE_NOTE.body[5] (vines); FORMATIONS.vandamme.track["3"].act; PHASES[#3].lede (fog on the heights).
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The retreat to a mill bridge on the Brünn road is his own account of one battalion, not the column. The wounded man is "the brigadier of the third line"; Jurczek is inferred. «Tiefe Defiléen der Weinberge» may be hollow ways of a place called the Weinberge (Stare Vinohrady), so growing vines are not proved. He also reports what he could not see. **To be read as**: Say: one battalion, not the brigade, came off toward the Brünn road; Jurczek's wound is likely by context. The vineyards are named, but whether as crop or place name is open. By the title given in a note on p. 499 (text layer) he says he wrote the journal in 1805. P. 519 gives an hour: firing heard at seven in thick fog; p. 523 adds an inn on the Brünn road.
+
+### HI.22 `dumas14.p184-185.blasowitz-both`
+
+- **source**: `dumas14` (archive.org `precisevenem14duma`), Mathieu Dumas, Précis des événemens militaires, vol. XIV, Paris (volume's year not read; the catalogue dates the set 1816), p. 184 (leaf n195), p. 185 (leaf n196); image: https://archive.org/download/precisevenem14duma/page/n195.jpg and https://archive.org/download/precisevenem14duma/page/n196.jpg.
+- **quote** (read on: page image): (p. 184) «Blasowitz, attaqué par la droite du maréchal Lannes et par la gauche du maréchal Bernadotte, fut emporté. Ce fut là que le brave colonel Castex fut tué.»; (p. 185) «Vers midi, les 17e, 30e et 61e régimens (division Caffarelli) chargèrent à la baïonnette, et culbutèrent, après une vive résistance, l'infanterie de la gauche du prince Bagration [...]; ils firent quinze cents prisonniers [...]. Kruh et Hollubitz furent abandonnés».
+- **translation**: "Blasowitz, attacked by Marshal Lannes's right and by Marshal Bernadotte's left, was carried. It was there that the brave Colonel Castex was killed"; "Toward noon the 17th, 30th and 61st regiments (Caffarelli's division) charged with the bayonet and, after a lively resistance, overthrew the infantry of Prince Bagration's left [...]; they took fifteen hundred prisoners [...]. Kruh and Hollubitz were abandoned".
+- **grade**: C (a later historian, a general of the time, who compiles).
+- **label**: attributed.
+- **settles**: An early French historian joins the two sides of the dispute: both corps attacked Blasowitz. It falls before noon in his order; Caffarelli's attack on Bagration's left, with Krug and Holubitz, comes after, about noon.
+- **does not settle**: His source; the hour the village fell.
+- **bears on**: EVENTS[#blasowitz].why; PHASES[#5].events[2]; PHASES[#5].lede; FEATURES[#blasowitz].facts[0]; FORMATIONS.caffarelli.track["5"].act; FORMATIONS.caffarelli.track["7"].act; FORMATIONS.rivaud.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HI.23 `murat4.p160.thirtieth-november`
+
+- **source**: `murat4` (archive.org `lettresetdocumen04mura`), Lettres et documents pour servir à l'histoire de Joachim Murat, vol. IV, Paris 1910 (the catalogue dates the set 1908), no. 2255, p. 160 (leaf n175); image: https://archive.org/download/lettresetdocumen04mura/page/n175.jpg.
+- **quote** (read on: page image): «Kritzhin, le 9 frimaire an 14, à 6 heures (30 novembre 1805). [...] L'ennemi a pris position sur les hauteurs en arrière de leurs postes, et à droite et à gauche de la route. [...] On n'a pas encore vu leurs feux [...] Je ne le crois pas très rassuré, ou du moins marche-t-il avec beaucoup de prudence et je serais tenté de croire que Votre Majesté sera obligée de l'aller attaquer, si elle veut obtenir une victoire nouvelle.».
+- **translation**: "Kritschen, 9 Frimaire year 14, at 6 o'clock (30 November 1805). [...] The enemy has taken position on the heights behind their posts, and to the right and left of the road. [...] Their fires have not yet been seen [...] I do not think him very confident, or at least he marches with much prudence, and I should be tempted to believe that Your Majesty will be obliged to go and attack him, if you wish to gain a new victory.".
+- **grade**: A (a document: Murat's own letter, from his archives).
+- **label**: fact (what Murat wrote).
+- **settles**: On the evening of 30 November the commander of the cavalry thought the Allies would not attack. The volume has no letter or report of his on the battle: the letters go from no. 2256 (30 November) to no. 2257 (Wischau, 3 December) (this last seen in the text layer).
+- **does not settle**: Napoleon's own mind.
+- **bears on**: ANALYSIS[#deception].text; COMMAND.fr["0"].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+## HJ. Step 3: Russian and other works the project had not opened
+
+New source keys, each with its leaf offset:
+
+- `kamensky1912`, `kamensky1913`: Военно-историческій вѣстникъ (Kiev), 1912 and 1913, archive.org item `vyv1-2`, files `vyv-1912` and `vyv-1913`: papers of the trial of Lieutenant-General Przybyszewski, printed from the archives of the State Council and of the General Staff in Moscow. The page numbers start again in each number: 1912, p. 44 = n457; 1913, p. 30 = n39 and p. 102 = n287.
+- `schilder1904`: archive.org `shildernkimperatoraleksandriegozhizn22` (leaf = page + 39).
+- `berg1871`: archive.org `bub_gb_3ohTAAAAcAAJ` (leaf = page + 10).
+- `zhirkevich1874`: archive.org `1789-1848.-1874-1890` (p. 218 = n11).
+- `guardart`: archive.org `11788587bsb` (p. 80 = n119, p. 81 = n126; plates between).
+- `jaegers1896`: runivers.ru book 58430 (p. 32 = image 0069). `annenkov1849`: part II, runivers.ru book 56965 (image = page + 2). `novoingermanland`: runivers.ru book 56798 (p. 79 = image 0105).
+- `izmailovsky1882`: archive.org `istorijalejbgvardiiizmajlovskogopolka162` (leaf = page + 7).
+- `toll1865`: archive.org `10067420bsb` (leaf = page + 19). `czartoryski1887`: as in the register (leaf = page + 29). `arkhangelogorod`: archive.org `istorija17gopehotnogoarhangelogorodskog8` (leaf = page + 1).
+
+Quotations with [...] are cut there. Dates in the Russian works are old style: 20 November is 2 December. The hours of "the 2nd hour" kind run from one to two. A verst is 1.07 km, a sazhen 2.13 m.
+
+### HJ.1 `kamensky1912.p44-45.langeron-half-past-nine`
+
+- **source**: `kamensky1912`, E. Kamensky (sender), "Аустерлицкое сраженіе. Матеріалы къ составленію описанія его. Дѣло о Генералъ-Лейтенантѣ Пршибышевскомъ", Военно-историческій вѣстникъ, Kiev, 1912, pp. 44-45 (leaves n457, n458); images: https://archive.org/download/vyv1-2/vyv-1912/page/n457.jpg; https://archive.org/download/vyv1-2/vyv-1912/page/n458.jpg. The page's own note 2 names its source: "Воен. Сборн. 1900 г.".
+- **quote** (read on: page image): (p. 44) «Не было еще и 9 ч. утра, говоритъ гр. Ланжеронъ въ своихъ запискахъ ²), и съ нашей стороны все шло благополучно, или, по крайней мѣрѣ, мы такъ думали; три колонны выполнили свою диспозицію и разсчитывали развернуться въ равнинѣ Тураса. Въ 9½ ч. утра, подполковникъ С.-Петербургскаго драгун- (p. 45) скаго полка Балкъ, командовавшій двумя эскадронами, присланными въ колонну гр. Ланжерона, донесъ начальнику 2-й колонны, что имъ обнаружены французскія колонны, взбирающіяся на Праценскія высоты, а затѣмъ, минуту спустя, бывшій въ хвостѣ 2-й колонны съ своей бригадой гр. Каменскій донесъ, что онъ атакованъ французами. Послѣ упорнаго сопротивленія Фанагорійскій и Ряжскій полки были разбиты, и прибывшіе имъ на помощь 2 баталіона Курскаго полка почти всѣ уничтожены.»
+- **translation**: "It was not yet nine in the morning, says Count Langeron in his memoirs, and on our side all was going well, or at least we thought so; the three columns had carried out their disposition and reckoned to deploy in the plain of Turas. At half past nine Lieutenant-Colonel Balk of the St Petersburg Dragoons, who commanded two squadrons sent to Count Langeron's column, reported to the chief of the 2nd Column that he had discovered French columns climbing the Pratzen heights, and then, a minute later, Count Kamensky, who was at the tail of the 2nd Column with his brigade, reported that he was attacked by the French. After a stubborn resistance the Fanagoria and Ryazhsk regiments were broken, and the 2 battalions of the Kursk regiment that came to help them almost all destroyed."
+- **grade**: C (a digest of 1912 that cites Langeron's memoirs as printed in 1900; the 1900 printing itself was not found).
+- **label**: attributed (Langeron, at second hand).
+- **settles**: An account does give an hour for the news of Kamensky's fight: about half past nine, when Langeron was told. In it Balk's dragoons bring the first report, and Kamensky says he is attacked. Two Kursk battalions went up and were almost destroyed.
+- **does not settle**: The hour at which Kamensky turned about (only when Langeron heard); how many of these words are Langeron's own: the page has no quotation marks, and only the first sentence says "says Count Langeron". The 1900 text must be read before it is quoted as his.
+- **bears on**: EVENTS[#kamensky].dispute; PHASES[#4].events[1]; PHASES[#4].events[3]; FORMATIONS.kamensky.track["3"].act; FORMATIONS.lang.track["4"].tm.note; FORMATIONS.lang.track["4"].act; EVENTS[#kursk].why; COMMAND.al["4"][0].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The page gives 9½ for Balk's report and Kamensky's a minute later. But it does not show that the hour is Langeron's: the reference and the "we" belong to the sentence before. The next sentence names Langeron in the third person, so it is the 1912 writer's wording. A second-hand digest, not a witness. **To be read as**: Where Langeron ends: only one sentence is certainly his (in Russian, no quotation marks), from "Не было еще и 9 ч. утра" to "въ равнинѣ Тураса": it carries "говоритъ гр. Ланжеронъ", note 2 and "мы такъ думали". From "Въ 9½ ч. утра, подполковникъ" the writer of 1912 speaks ("въ колонну гр. Ланжерона", "начальнику 2-й колонны"). He may still be paraphrasing Langeron up to "почти всѣ уничтожены"; the page does not say. The next paragraph, "Между тѣмъ, 1-я колонна", is plainly the writer's. So say: "a Russian digest of 1912, which cites Langeron's memoirs just before, puts the reports at half past nine"; not "Langeron says half past nine".
+
+### HJ.2 `kamensky1912.p56.burnashev-frozen-pond`
+
+- **source**: `kamensky1912`, E. Kamensky (sender), "Аустерлицкое сраженіе. Матеріалы къ составленію описанія его. Дѣло о Генералъ-Лейтенантѣ Пршибышевскомъ", Военно-историческій вѣстникъ, Kiev, 1912, p. 56 (leaf n469): testimony of Captain Burnashev 1st, column guide of the III Column; image: https://archive.org/download/vyv1-2/vyv-1912/page/n469.jpg.
+- **quote** (read on: page image): «2) Когда 3-я колонна была разстроена во всѣхъ частяхъ, то Пржибышевскій началъ тянуться въ право къ деревнѣ Слапаницъ. Непріятель спереди встрѣтилъ его сильною канонадою, а съ зади преслѣдовалъ изъ замка кавалеріею. 3) Смѣшавшись такимъ образомъ войска, идучи замѣтили за прудомъ въ право колонну, которую признали за цесаровъ, бросились къ оной черезъ замерзлой прудъ; но бывъ встрѣчены выстрѣлами въ пущій пришли отъ того безпорядокъ—и потомъ взяты въ плѣнъ.»
+- **translation**: "2) When the 3rd Column was disordered in all its parts, Przybyszewski began to draw off to the right, toward the village of Slapanitz. The enemy met him in front with a strong cannonade and pursued him behind from the castle with cavalry. 3) The troops, mixed up in this way, noticed as they went a column beyond the pond to the right, which they took for Austrians; they rushed to it across the frozen pond, but, met with shots, fell into still greater disorder, and were then taken prisoner."
+- **grade**: B (a witness's sworn testimony of about 1808, printed from the archive in 1912).
+- **label**: attributed.
+- **settles**: How the III Column ended: north along the stream, across a frozen pond, taken for want of a way out. This is a second frozen pond, by Kobelnitz (HJ.4), not the Satschan mere.
+- **does not settle**: An hour; that anyone drowned there (it says nothing of the ice breaking).
+- **bears on**: FORMATIONS.prz.track["8"].act; FORMATIONS.prz.track["9"].act; FEATURES[#sokolnitz].story; EVENTS[#sokolnitz-falls].why.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.3 `kamensky1912.p56-57.logunov`
+
+- **source**: `kamensky1912`, E. Kamensky (sender), "Аустерлицкое сраженіе. Матеріалы къ составленію описанія его. Дѣло о Генералъ-Лейтенантѣ Пршибышевскомъ", Военно-историческій вѣстникъ, Kiev, 1912, pp. 56-57 (leaves n469, n470): testimony of Major Logunov, Przybyszewski's adjutant; images: https://archive.org/download/vyv1-2/vyv-1912/page/n469.jpg; https://archive.org/download/vyv1-2/vyv-1912/page/n470.jpg.
+- **quote** (read on: page image): (p. 56) «Отыскалъ Графа Ланжерона при выстроенныхъ изъ 2-й колонны баталіонахъ не подалеку отъ замка.» (p. 57) «Пржибышевскій взятъ во время дѣятельныхъ его распоряженій послѣ полудня часу въ 4-мъ или въ 5-мъ сколько припомнитъ.»
+- **translation**: (p. 56) "He found Count Langeron by battalions of the 2nd Column drawn up not far from the castle." (p. 57) "Przybyszewski was taken, while actively giving orders, in the afternoon, in the 4th or the 5th hour as far as he remembers."
+- **grade**: B (testimony).
+- **label**: attributed.
+- **settles**: Przybyszewski was taken between three and five in the afternoon, in his adjutant's memory; Langeron himself was once near the castle.
+- **does not settle**: The hour of the message to Langeron ("he does not remember").
+- **bears on**: EVENTS[#sokolnitz-falls].dispute; FORMATIONS.prz.track["9"].act.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands. He was the adjutant beside Przybyszewski, and he hedges himself: "as far as he remembers". The 4th or 5th hour is three to five. The entry leaves out his place: on p. 57 he says Przybyszewski and the whole mixed column were taken "not far from the Sokolnitz castle", which sits badly with Kobelnitz (HJ.4). **To be read as**: Add to settles or does not settle: on p. 57 he puts the capture "не подалеку отъ замка Сокольницкаго" (not far from the Sokolnitz castle). He met Langeron when the castle had just been occupied by the advance parties, so early in the fight, hour not remembered.
+
+### HJ.4 `kamensky1912.p63-64.state-council-place`
+
+- **source**: `kamensky1912`, E. Kamensky (sender), "Аустерлицкое сраженіе. Матеріалы къ составленію описанія его. Дѣло о Генералъ-Лейтенантѣ Пршибышевскомъ", Военно-историческій вѣстникъ, Kiev, 1912, pp. 63-64 (leaves n476, n477): the State Council's paper on the case; images: https://archive.org/download/vyv1-2/vyv-1912/page/n476.jpg; https://archive.org/download/vyv1-2/vyv-1912/page/n477.jpg.
+- **quote** (read on: page image): «сіе происшествіе совершилось въ разстояніи отъ Сокольницы въ полторы или двухъ верстахъ, при самой плотинѣ и прудѣ того селенія куда ретировались, то по плану сраженія доставленнаго отъ Генералъ-Адъютанта князя Волконскаго [...] явствуетъ [...] что сія здача долженствовала послѣдовать между селеніями Сокольницъ и Кобельницъ, ибо при семъ послѣднемъ имѣются пруды»
+- **translation**: "this event took place at a distance of one and a half or two versts from Sokolnitz, right by the dam and pond of the village to which they were retreating; so by the plan of the battle supplied by Adjutant-General Prince Volkonsky [...] it appears [...] that this surrender must have followed between the villages of Sokolnitz and Kobelnitz, for it is by this last that there are ponds"
+- **grade**: B (an official finding of 1810 from the testimony and a plan).
+- **label**: attributed.
+- **settles**: The place of the surrender: between Sokolnitz and Kobelnitz, by the dam and pond, 1.6 to 2.1 km from Sokolnitz. The witnesses' own word for the village is "Slapanitz"; the Council corrects it.
+- **does not settle**: Whether the Council's correction is right: it is drawn from a plan, not from a witness.
+- **bears on**: FORMATIONS.prz.track["7"].obj; FORMATIONS.prz.track["8"].act; FORMATIONS.prz.track["9"].act; FEATURES[#sokolnitz].story; FEATURES[#kobelnitz].story.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The distance and the dam and pond come from the witnesses; Kobelnitz is the Council's inference from two plans. The Council does not settle it: it says "вѣроятно" (probably), and then "at whichever of the named places the event happened", he retreated the wrong way. **To be read as**: Settles: the witnesses put the surrender 1.5 to 2 versts from Sokolnitz, at the dam and pond of the village they were making for. The Council inferred, as probable, that this was Kobelnitz, and left the point open. Call the place an inference of the court, not a finding. Two plans were used, not Volkonsky's alone. Not every witness said Slapanitz: some gave no name (HJ.13).
+
+### HJ.5 `kamensky1913.p30.enemy-on-the-hill`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 30 (leaf n39): Przybyszewski's answer IX to the court; image: https://archive.org/download/vyv1-2/vyv-1913/page/n39.jpg.
+- **quote** (read on: page image): «узнавъ, что непріятель показался на горѣ и атаковалъ тылъ колонны Ген. Лейт. Графа Ланжерона, велѣлъ онъ Пршибышевскій Ген. Лейт. Барону Вимпфену остаться при Сокольницкомъ замкѣ и быть въ готовности на всякій случай съ остальными полками, тѣмъ болѣе, что и онъ Пршибышевскій находился въ опасности съ тылу»
+- **translation**: "having learned that the enemy had shown himself on the hill and attacked the rear of Lieutenant-General Count Langeron's column, he, Przybyszewski, ordered Lieutenant-General Baron Wimpffen to stay by the Sokolnitz castle and be ready for any case with the remaining regiments, the more so as he too was in danger from the rear"
+- **grade**: B (the commander's own answer in his defence, about two years later).
+- **label**: attributed.
+- **settles**: The III Column's commander knew during the fight that the French were on the heights behind him, and kept part of the column back for that reason.
+- **does not settle**: When he learned it.
+- **bears on**: COMMAND.al["4"][1]; COMMAND.al["7"][1]; FORMATIONS.prz.track["2"].act; EVENTS[#buxhowden-blind].why.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.6 `kamensky1913.p31.selekhov-column-in-rear`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 31 (leaf n40): testimony of Major-General Selekhov, commanding the reserve brigade; image: https://archive.org/download/vyv1-2/vyv-1913/page/n40.jpg.
+- **quote** (read on: page image): «Ген. Маіоръ Селеховъ, находясь еще съ бригадою на высотѣ, (уповательно Праценской, какъ то доказываетъ планъ сраженія) замѣтилъ, что съ правой стороны ихъ колонны отъ подошвы горы, шла къ нему Селехову непріятельская колонна почти въ самый тылъ; [...] три раза посылалъ донесеніе съ Адъютантами, но Пршибышевскій для исполненія Диспозиціи настоятельно ему приказалъ за нимъ слѣдовать къ Сокольницамъ.»
+- **translation**: "Major-General Selekhov, being still with his brigade on the height (presumably that of Pratzen, as the plan of the battle shows), noticed that on the right side of their column, from the foot of the hill, an enemy column was coming toward him, almost right into the rear; [...] three times he sent a report by adjutants, but Przybyszewski, to carry out the disposition, insistently ordered him to follow him to Sokolnitz."
+- **grade**: B (testimony of the brigade's commander; Przybyszewski denies having had the reports, same page).
+- **label**: disputed.
+- **settles**: In Selekhov the tail of the III Column was still on the heights when a French column came up from below, and its commander was warned and told to go on.
+- **does not settle**: The hour; whether the reports arrived (Przybyszewski: he had none).
+- **bears on**: FORMATIONS.prz.track["1"].act; FORMATIONS.prz.track["1"].tm.note; COMMAND.al["3"][0]; EVENTS[#soult].why.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.7 `kamensky1913.p31.miller-second-hour`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 31 (leaf n40): testimony of Major-General Miller 3rd, 7th Jägers; image: https://archive.org/download/vyv1-2/vyv-1913/page/n40.jpg.
+- **quote** (read on: page image): «Полковникъ Воейковъ съ однимъ батальономъ расположился за замкомъ на правомъ флангѣ между озеромъ и замкомъ Сокольницкимъ; [...] Ген. Маіоръ Миллеръ 3-й прискакавшій къ сему мѣсту, былъ раненъ и вскорѣ затѣмъ отнесенъ въ замокъ Сокольницкій для перевязанія раны. Сіе случилось во 2-мъ часу по полудни.»
+- **translation**: "Colonel Voeikov with one battalion took post beyond the castle on the right flank, between the lake and the Sokolnitz castle; [...] Major-General Miller 3rd, who had galloped up to this place, was wounded and soon after carried into the Sokolnitz castle to have his wound dressed. This happened in the 2nd hour of the afternoon."
+- **grade**: B (testimony).
+- **label**: attributed.
+- **settles**: Between one and two the Russians were still fighting beyond the castle, on the west bank, and held the castle.
+- **does not settle**: When the village and castle were lost.
+- **bears on**: EVENTS[#sokolnitz-falls].dispute; PHASES[#7].events[1]; FEATURES[#sokolnitz].facts[2].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. It gives an hour for Miller's wound only. "West bank" is not on the page, which says beyond the castle. His own report of 1806 (p. 105, n290) tells it otherwise: carried toward army headquarters, turned back to Sokolnitz, there among the wounded at eight. The castle's being held rests on his being bandaged there. **To be read as**: Settles: Miller says he was wounded beyond the castle between one and two and carried into it, so the castle was then still open to the Russians. Add that his report of 23 February 1806 (1913, p. 105) gives no hour for the wound and has him carried toward army headquarters and turned back to Sokolnitz. "West bank" is an inference.
+
+### HJ.8 `kamensky1913.p32.manyukin-kursk`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 32 (leaf n41): Przybyszewski's answer X; image: https://archive.org/download/vyv1-2/vyv-1913/page/n41.jpg.
+- **quote** (read on: page image): «рѣшилъ коммуникацію открыть черезъ сіе селеніе съ колонною Графа Ланжерона, изъ которой батальонъ Курскаго Мушк. полка при Полковникѣ Манюкинѣ, державшій въ атакѣ деревню Сокольницы съ нимъ Пршибышевскимъ соединился.»
+- **translation**: "he decided to open communication through this village with the column of Count Langeron, from which a battalion of the Kursk Musketeer regiment under Colonel Manyukin, which was holding the village of Sokolnitz under attack, joined him, Przybyszewski."
+- **grade**: B (the commander's own answer).
+- **label**: attributed.
+- **settles**: One Kursk battalion was in the fight for Sokolnitz village and joined the III Column.
+- **does not settle**: Where the regiment's other battalions were (HJ.1 has two on the slope).
+- **bears on**: EVENTS[#kursk].why; FORMATIONS.lang.track["4"].act; FORMATIONS.lang.role.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.9 `kamensky1913.p33.langeron-remains-driven-in`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 33 (leaf n42): Przybyszewski's answer XI; image: https://archive.org/download/vyv1-2/vyv-1913/page/n42.jpg.
+- **quote** (read on: page image): «въ то же почти время остальные разныхъ полковъ люди колонны Ген. Лейт. графа Ланжерона, а также Австрійская конная артиллерія ретируясь къ селенію Сокольницъ по большой дорогѣ нанесли не токмо безпорядокъ но и непріятеля съ той стороны съ собой повели. Передъ симъ временемъ Ген. Лейт. Вимпфенъ былъ атакованъ, разбитъ, раненъ и взятъ въ плѣнъ»
+- **translation**: "almost at the same time the remaining men of various regiments of the column of Lieutenant-General Count Langeron, and also Austrian horse artillery, retreating on the village of Sokolnitz by the great road, brought on not only disorder but also the enemy with them from that side. Before this time Lieutenant-General Wimpffen had been attacked, beaten, wounded and taken prisoner."
+- **grade**: B (the commander's own answer).
+- **label**: attributed.
+- **settles**: Part of Langeron's column was thrown back on Sokolnitz, bringing the French with it; Wimpffen's reserve had been destroyed before that.
+- **does not settle**: The hour. Who pushed Langeron's men, Davout from the west or Soult from the east: "from that side" is not explained.
+- **bears on**: PHASES[#6].events[4]; FORMATIONS.lang.track["7"].act; EVENTS[#sokolnitz-falls].why; FORMATIONS.prz.track["7"].act.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.10 `kamensky1913.p33.levitsky-eleven-and-three`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 33 (leaf n42): testimony of Major-General Levitsky, Podolsk regiment; image: https://archive.org/download/vyv1-2/vyv-1913/page/n42.jpg.
+- **quote** (read on: page image): «Сіи послѣдніи по требованію Ген. Лейт. Пршибышевскаго были къ нему отправлены еще до атаки, около 11 часовъ утра [...] когда резервъ былъ атакованъ сильно непріятелемъ, тогда онъ Левицкій съ Подольскимъ Мушк. полкомъ и частью Азовскаго былъ отрѣзанъ отъ Ген. Маіора Селехова, сражаясь до 3-хъ часовъ пополудни, будучи наконецъ, раненъ съ оставшеюся командою ретировался и примкнулъ къ колоннѣ Ген. Лейт. Докторова.»
+- **translation**: "These last [the two Narva battalions] were at Lieutenant-General Przybyszewski's demand sent to him still before the attack, about 11 in the morning [...] when the reserve was strongly attacked by the enemy, he, Levitsky, with the Podolsk Musketeers and part of the Azov regiment was cut off from Major-General Selekhov; fighting until 3 in the afternoon, and wounded at last, he retreated with the men left and joined the column of Lieutenant-General Dokhturov."
+- **grade**: B (testimony; Selekhov, p. 34, says Levitsky got away only in his own person).
+- **label**: disputed.
+- **settles**: The attack on the III Column's reserve east of the castle came after about eleven; part of the column was still fighting at three; not all of it was taken at Kobelnitz.
+- **does not settle**: How many men went with Levitsky.
+- **bears on**: EVENTS[#sokolnitz-falls].dispute; FORMATIONS.prz.track["7"].act; FORMATIONS.prz.track["9"].act; PHASES[#7].events[0].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. About eleven is the hour the Narva battalions were sent off, "still before the attack"; the attack itself has no hour. Fighting till three is Levitsky's word alone, and the next page says Selekhov "refutes this testimony". "East of the castle" is not on this page. So it settles less than it says. **To be read as**: Settles: Levitsky says the reserve had not yet been attacked at about eleven, and that he fought until three and then joined Dokhturov. Selekhov refutes the last part (p. 34, n43), believing he got through only in his own person. That part of the column was still fighting at three is attributed and disputed, not settled.
+
+### HJ.11 `kamensky1913.p34.przybyszewski-four`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 34 (leaf n43): Przybyszewski's answer XII; image: https://archive.org/download/vyv1-2/vyv-1913/page/n43.jpg.
+- **quote** (read on: page image): «видя невозможность возвратиться назадъ чрезъ Сокольницы, рѣшился итти съ Ген. Маіоромъ Штрикомъ и съ частью смѣшанныхъ людей, которыхъ могъ собрать въ линію берегомъ болотъ къ селенію Слапаницъ, гдѣ правое крыло нашей арміи имѣло примкнуть къ атакѣ на непріятеля. [...] Сіе случилось въ 4 часа пополудни. Такимъ образомъ кончилось сраженіе 3-й колонны, начавшееся съ 8-ми часовъ утра. По взятіи въ плѣнъ погнали ихъ всѣхъ пѣшкомъ въ Брюнъ безъ сортировки, куда они прибыли поздно вечеромъ.»
+- **translation**: "seeing that it was impossible to go back through Sokolnitz, he decided to go with Major-General Strik and part of the mixed-up men whom he could gather into a line along the edge of the marsh to the village of Slapanitz, where the right wing of our army was to join the attack on the enemy. [...] This happened at 4 in the afternoon. Thus ended the battle of the 3rd Column, which had begun at 8 in the morning. When taken they were all driven on foot to Brünn without sorting, where they arrived late in the evening."
+- **grade**: B (the commander's own answer in his defence, two years after).
+- **label**: attributed.
+- **settles**: His own account of the end: north along the marsh, taken at four. He says he went to meet the army's right wing, and that he did not count it a retreat.
+- **does not settle**: That the village was Slapanitz (the Council read Kobelnitz, HJ.4).
+- **bears on**: FORMATIONS.prz.track["7"].obj; FORMATIONS.prz.track["8"].act; FORMATIONS.prz.track["9"].act; EVENTS[#sokolnitz-falls].dispute; EVENTS[#sokolnitz-falls].why.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands. The page is the court's third-person summary of his answer, given from memory after two years and in his defence. Within that it says what the entry says: along the marsh edge toward "Slapanitz", taken at the dam at four, not counted a retreat. "North" is the reader's inference. **To be read as**: Say "as the court summarised it, in the third person". Hour of Sokolnitz: none. Four o'clock is his capture and the end of the column. All the page says of the village is that he saw it was impossible to go back through it, with no hour, and it says nothing of the castle.
+
+### HJ.12 `kamensky1913.p35.selekhov-numbers`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 35 (leaf n44): testimony of Selekhov; image: https://archive.org/download/vyv1-2/vyv-1913/page/n44.jpg.
+- **quote** (read on: page image): «впродолженіи безпорядочнаго и разсѣяннаго слѣдованія нашихъ людей до двухъ верстъ по берегу болотъ и ручья деревни Сокольницъ къ той долинѣ откуда 3-я колонна выходила на высоту, было уже потеряно до 2.000 человѣкъ убитыми и ранеными и столько же въ плѣнъ взятыми отчего и оставалось при нихъ не болѣе 500 человѣкъ всѣхъ чиновъ. [...] Сіе случилось въ 4 часа дня пополудни.»
+- **translation**: "in the course of the disorderly and scattered march of our men for up to two versts along the edge of the marsh and the stream of the village of Sokolnitz toward the valley from which the 3rd Column had come up onto the height, up to 2,000 men were already lost killed and wounded and as many taken prisoner, so that not more than 500 of all ranks were left with them. [...] This happened at 4 in the afternoon."
+- **grade**: B (testimony; his petition of 1807, p. 104, says "up to 300 or less").
+- **label**: attributed.
+- **settles**: Few were left to surrender at the last stand: most of the column had gone before.
+- **does not settle**: The column's total loss.
+- **bears on**: FORMATIONS.prz.track["9"].act; PHASES[#7].events[1]; FEATURES[#sokolnitz].story.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.13 `kamensky1913.p36.all-the-testimony`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 36 (leaf n45): the summary of all the officers' testimony; image: https://archive.org/download/vyv1-2/vyv-1913/page/n45.jpg.
+- **quote** (read on: page image): «1) Что сраженіе 3-й колонны продолжалась съ 8-ми часовъ утра до 4-хъ или 5-го часа пополудни. [...] 3) Что когда 2-я колонна Графа Ланжерона была разбита и малою частью въ разстройствѣ понесши съ собою непріятеля, примкнула къ 3-ей колоннѣ, которая уже была разрѣзана на части и окружена со всѣхъ сторонъ непріятелемъ [...] ретировались въ правую сторону отъ селенія Сокольницъ къ селенію какъ иные называютъ Слапаницъ, а другіе имени онаго не упоминая говорятъ только что къ первому отъ Сокольницъ селенію къ плотинѣ и прудамъ онаго въ разстояніи отъ Сокольницкаго замка въ полторы или двухъ верстахъ (вѣроятно къ селенію Кобельницъ)»
+- **translation**: "1) That the battle of the 3rd Column lasted from 8 in the morning until 4 or the 5th hour in the afternoon. [...] 3) That when the 2nd Column of Count Langeron was broken and a small part of it in disorder, bringing the enemy with it, joined the 3rd Column, which was already cut in pieces and surrounded by the enemy on all sides [...] they retreated to the right side from the village of Sokolnitz, to a village which some call Slapanitz, while others, not giving its name, say only that it was the first village from Sokolnitz, to its dam and ponds, at one and a half or two versts from the Sokolnitz castle (probably the village of Kobelnitz)"
+- **grade**: B (an official summary of some 190 testimonies, p. 57 of the 1912 part).
+- **label**: attributed.
+- **settles**: The broad agreement of the column's officers: from eight to four or five; surrounded; north to the ponds by Kobelnitz. The best evidence yet read for the end of the III Column.
+- **does not settle**: When Sokolnitz itself fell.
+- **bears on**: FORMATIONS.prz.role; FORMATIONS.prz.track["7"].act; FORMATIONS.prz.track["8"].act; FORMATIONS.prz.track["9"].act; FEATURES[#sokolnitz].story; EVENTS[#sokolnitz-falls].why; EVENTS[#sokolnitz].dispute; PHASES[#7].events[1].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The summary says this, but "probably Kobelnitz" is the clerk's gloss and "north" is not said. The testimonies below it scatter: Borovitenov, half a verst or less from the Sokolnitz lake; Denisov, retreat early in the 5th hour; Shubin, fighting from the 6th hour to sunset; an unsigned letter (p. 105), taken at three. **To be read as**: Settles: the court's summary puts the fight from eight to four or the 5th hour, and the end 1.5 to 2 versts from the castle, probably at Kobelnitz. Add that single witnesses differ (pp. 36-37, n45-n46; p. 105, n290). Hour of Sokolnitz: none for the village or the castle; four or five is the end of the column. Its testimonies came from 192 officers (1912, p. 57).
+
+### HJ.14 `kamensky1913.p102-103.selekhov-beside-kamensky`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, pp. 102-103 (leaves n287, n288): Selekhov's petition to the Emperor, 20 December 1807; images: https://archive.org/download/vyv1-2/vyv-1913/page/n287.jpg; https://archive.org/download/vyv1-2/vyv-1913/page/n288.jpg.
+- **quote** (read on: page image): (p. 102) «20 ноября 1805 года въ 7 часовъ по утру Г.-Л. Пршибышевскій, 3 колонны ком-ръ, призвавъ меня къ себѣ [...] объявилъ мнѣ, что есть при повелѣніи диспозиція къ атакѣ непріятеля и что онъ самъ мало ее еще читалъ» (p. 103) «показался непріятель въ колоннахъ на высотѣ на мѣстѣ, гдѣ прежде проходила вторая колонна [...] выстроилъ фронтъ на обѣ стороны, какъ казалось противъ Г.-Л. гр. Каменскаго, а другой противъ меня, и вышелъ прежде въ дѣло съ нимъ [...] Г.-Л. гр. Каменскій уже началъ ретироваться совсѣмъ отъ несоразмѣрныхъ силъ»
+- **translation**: (p. 102) "on 20 November 1805 at 7 in the morning Lieutenant-General Przybyszewski, commander of the 3rd Column, called me to him [...] and told me that with the order there was a disposition for the attack on the enemy and that he himself had as yet read little of it" (p. 103) "the enemy showed himself in columns on the height, at the place where the second column had passed before [...] he formed front on both sides, as it seemed one against Lieutenant-General Count Kamensky and the other against me, and came into action first with him [...] Count Kamensky already began to retreat altogether before disproportionate forces"
+- **grade**: B (a witness's own petition, two years after, in his own defence).
+- **label**: attributed.
+- **settles**: The French on the height engaged Kamensky first, then the III Column's reserve, which was sent up the height to help him and was broken by artillery. The map has no part of the III Column fighting back up the slope.
+- **does not settle**: The hour of the fight; who ordered Kamensky. (He does give seven for the order to set out at once: a further witness for the column's departure at seven.).
+- **bears on**: FORMATIONS.kamensky.track["4"].act; FORMATIONS.kamensky.track["5"].act; FORMATIONS.prz.track["2"].act; FORMATIONS.prz.track["7"].act; FORMATIONS.prz.track["1"].tm.note.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.15 `kamensky1913.p104.two-hours-kursk-men`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 104 (leaf n289): the same petition; image: https://archive.org/download/vyv1-2/vyv-1913/page/n289.jpg.
+- **quote** (read on: page image): «въ продолженіи почти двухъ часовъ нашего слѣдованія до 2 верстъ по берегу ручья отъ д. Сокольницы къ той долинѣ [...] Сіе было въ 4 часа пополудни. [...] когда непріятель сзади изъ деревни выбилъ людей, тогда находилось до 300 чел. или больше всѣхъ чиновъ Курскаго муш. п-ка и Пермскаго такое же число»
+- **translation**: "in the course of almost two hours of our march of up to 2 versts along the bank of the stream from the village of Sokolnitz to that valley [...] This was at 4 in the afternoon. [...] when the enemy from behind drove the men out of the village, there were then up to 300 men or more of all ranks of the Kursk Musketeers and the same number of the Perm regiment"
+- **grade**: B (the same).
+- **label**: attributed; that Sokolnitz was lost about two is derived from it (four less almost two hours).
+- **settles**: A witness puts the driving out of the village almost two hours before four o'clock: about two, which is the map's hour. It also explains the Kursk dispute: part of the regiment was in the village at the end.
+- **does not settle**: It is a sum, not an hour he states.
+- **bears on**: EVENTS[#sokolnitz-falls].dispute; PHASES[#7].events[1]; FEATURES[#sokolnitz].facts[2]; EVENTS[#kursk].why; FORMATIONS.lang.track["4"].act; FORMATIONS.lang.role.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. Four o'clock is his capture. The "almost two hours" is the length of the march under fire after the people were driven from the village, so "about two" is a subtraction, and he does not say the clock ran straight through. Ensign Denisov (p. 37) has the retreat made only early in the 5th hour. **To be read as**: Settles: Selekhov's figures allow about two, or somewhat before, for the driving out of the village; he states no hour. Say "can be reckoned from", and set Denisov against it (1913, p. 37, n46). The castle is not mentioned. On Kursk: he only counts up to 300 Kursk men in the mixed crowd when the village was cleared, which does not by itself explain the dispute. Of HJ.11, HJ.13 and HJ.15 none states an hour for the loss of village or castle.
+
+### HJ.16 `kamensky1913.p105.miller-report-1806`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 105 (leaf n290): Miller 3rd's report to the War College, 23 February 1806; image: https://archive.org/download/vyv1-2/vyv-1913/page/n290.jpg.
+- **quote** (read on: page image): «опрокинувъ непріятеля, выгнавъ его изъ м-ка Сокольницъ, заставилъ его оставить два орудія и преслѣдовалъ его до высотъ за м. Сокольницами, гдѣ остановился и удерживалъ непріятеля до безпрепятственнаго прихода черезъ м. Сокольницъ 3 колонны. Непріятель, видѣвъ выходить изъ м. Сокольницы колонну, атаковалъ оную конницею»
+- **translation**: "having overthrown the enemy and driven him out of the place Sokolnitz, I made him leave two guns and pursued him to the heights beyond Sokolnitz, where I halted and held the enemy until the 3rd Column had come through Sokolnitz unhindered. The enemy, seeing the column come out of Sokolnitz, attacked it with cavalry"
+- **grade**: A for its being his own report within three months; B for its content (his own regiment's merit).
+- **label**: attributed.
+- **settles**: The 7th Jägers led the III Column, took Sokolnitz and two guns and stood on the far heights; French cavalry met the column as it came out.
+- **does not settle**: The hours.
+- **bears on**: FORMATIONS.prz.track["2"].act; EVENTS[#sokolnitz].n; FEATURES[#sokolnitz].facts[0].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.17 `kamensky1913.p105.letter-three-oclock`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 105 (leaf n290): an unsigned letter to Count Lieven, 24 January 1806; image: https://archive.org/download/vyv1-2/vyv-1913/page/n290.jpg.
+- **quote** (read on: page image): «по полудни въ 3 часа загналъ непріятель толпу въ болото, гдѣ насъ взяли въ плѣнъ»
+- **translation**: "in the afternoon at 3 o'clock the enemy drove the crowd into a marsh, where they took us prisoner"
+- **grade**: C (unsigned, though within two months).
+- **label**: disputed (three here, four in Przybyszewski and Selekhov).
+- **settles**: A second hour for the surrender, an hour earlier.
+- **does not settle**: Who wrote it.
+- **bears on**: EVENTS[#sokolnitz-falls].dispute; FORMATIONS.prz.track["9"].act.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.18 `kamensky1913.p105-106.buxhowden-two-columns`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, pp. 105-106 (leaves n290, n291): Buxhowden to Lieven, 22 March 1806, no. 92; images: https://archive.org/download/vyv1-2/vyv-1913/page/n290.jpg; https://archive.org/download/vyv1-2/vyv-1913/page/n291.jpg.
+- **quote** (read on: page image): (p. 105) «1-я и 2-я колонны, бывшія подъ командою моею, состояли изъ 37, а 3 и 4 колонны изъ 32 бат-новъ.» (p. 106) «1-я колонна прежде всѣхъ вступила въ дѣйствіе, продолжала оное болѣе 7 часовъ, троекратно побѣждала непріятеля и, бывъ оставлена отъ прочихъ колоннъ, окруженная онымъ ретировалась, отражая всюду его. 3-я и 4-я колонны весьма краткое время въ соотношеніи съ 1 была въ сраженіи и пресиленые непріятелемъ вскорѣ ретировались»
+- **translation**: (p. 105) "the 1st and 2nd columns, which were under my command, consisted of 37 battalions, and the 3rd and 4th of 32." (p. 106) "the 1st Column went into action before all, kept it up for more than 7 hours, beat the enemy three times and, being left by the other columns, surrounded by him, retreated, everywhere throwing him back. The 3rd and 4th columns were a very short time in the battle compared with the 1st, and, overpowered by the enemy, soon retreated"
+- **grade**: A for its being his own letter; B for its content (he defends himself).
+- **label**: attributed; that he commanded three columns is disputed by it.
+- **settles**: Four months after the battle Buxhowden names only two columns as his, and leaves the third to others. The I Column fought more than seven hours.
+- **does not settle**: What the disposition gave him (that is the disposition's own text). His words may be a way of putting the loss on others.
+- **bears on**: FORMATIONS.buxhowden.track["2"].act; COMMAND.al["4"][1]; FORMATIONS.buxhowden.role; EVENTS[#buxhowden-blind].why; FORMATIONS.dok.track["7"].act.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The page prints only an extract, chosen in 1913. "The 1st and 2nd columns, which were under my command" is a side remark in a count of battalions. He does not say the third was not his. He writes to excuse himself, and calls the III and IV Columns' part very short, against the court's testimony. **To be read as**: Settles: in this extract Buxhowden calls only the 1st and 2nd columns those "under my command", and says the 1st fought more than seven hours. Do not write that he denies commanding the third: that is an inference from what he leaves out. Grade A only for its being an extract of his letter as printed in 1913.
+
+### HJ.19 `kamensky1913.p106.sentence-1810`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 106 (leaf n291): the Emperor's order of 25 November 1810; image: https://archive.org/download/vyv1-2/vyv-1913/page/n291.jpg.
+- **quote** (read on: page image): «Ген.-Лейт. Пржибышевскій, сужденный за сдачу въ плѣнъ со ввѣренной ему колонною во время Аустерлицкаго сраженія и найденный виновнымъ въ упущеніи исполненія данной ему диспозиціи по мнѣнію соединенныхъ Государственнаго Совѣта Департаментовъ Военнаго и Гражданскаго, опредѣляется на мѣсяцъ въ рядовые, а потомъ вовсе отставить отъ службы»
+- **translation**: "Lieutenant-General Przybyszewski, tried for surrendering with the column entrusted to him during the battle of Austerlitz, and found guilty of failing to carry out the disposition given to him, in the opinion of the united Military and Civil Departments of the State Council, is sentenced to a month in the ranks, and then to be dismissed the service altogether"
+- **grade**: A (the text of the order, printed from the archive).
+- **label**: fact.
+- **settles**: He was tried by court martial and sentenced: one month as a private, then dismissed.
+- **does not settle**: Nothing further is needed for the map's sentence.
+- **bears on**: FORMATIONS.prz.track["9"].act.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.20 `schilder1904.p137-138.council`
+
+- **source**: `schilder1904`, N. K. Schilder, Императоръ Александръ Первый, vol. II, 2nd ed., St Petersburg 1904, pp. 137-138 (leaves n176, n177), after Langeron's account; images: https://archive.org/download/shildernkimperatoraleksandriegozhizn22/page/n176.jpg; https://archive.org/download/shildernkimperatoraleksandriegozhizn22/page/n177.jpg.
+- **quote** (read on: page image): (p. 137) «въ полночь съ 19-го на 20-е ноября (2-го декабря), собраны были у Кутузова въ Кршеновицѣ главные начальники колоннъ [...]. Кутузовъ тотчасъ погрузился въ (p. 138) глубокій сонъ [...] ему возражалъ одинъ графъ Ланжеронъ. Онъ замѣтилъ: «Все это прекрасно, но, если непріятель насъ предупредитъ и атакуетъ въ Праценѣ, что мы будемъ дѣлать? Этотъ случай не предусмотрѣнъ» (Le cas n'est pas prévu). [...] «У него никакъ не болѣе 40,000 человѣкъ», сказалъ Вейротеръ. [...] Кутузовъ проснулся и, отпустивъ собранныхъ генераловъ, поручилъ имъ оставить адъютантовъ, чтобы снять копіи съ диспозиціи, къ переводу которой съ нѣмецкаго приступилъ тогда майоръ Толь. Было около трехъ часовъ пополуночи.»
+- **translation**: (p. 137) "at midnight from 19 to 20 November (2 December) the chief commanders of the columns were gathered at Kutuzov's in Krzenowitz [...]. Kutuzov at once sank into (p. 138) a deep sleep [...] only Count Langeron objected. He remarked: 'All this is very fine, but if the enemy forestalls us and attacks at Pratzen, what shall we do? This case is not foreseen' [...] 'He has not more than 40,000 men at all,' said Weyrother. [...] Kutuzov woke and, dismissing the generals, told them to leave adjutants to take copies of the disposition, which Major Toll then began to translate from the German. It was about three after midnight."
+- **grade**: C (a history of 1904 that names Langeron as its eyewitness; Langeron's own text was not read).
+- **label**: attributed (Langeron, in Schilder).
+- **settles**: The council in Krzenowitz, Kutuzov asleep: midnight here, eleven in the evening "or perhaps later" in Przybyszewski's answer (Kiev 1912, p. 63) and eleven in the Jägers' history (p. 32); Langeron's question about Pratzen; Weyrother's estimate of 40,000. Adjutants stayed to copy the text, so "no time to copy it out" is not quite right: it was copied and translated, but came late.
+- **does not settle**: Langeron's exact words; that Kutuzov truly slept.
+- **bears on**: PHASES[#0].events[0]; FORMATIONS.ahq.role; FORMATIONS.ahq.track["0"].act; PLANS.al.author; PLANS.al.assumed[0]; COMMAND.al["0"][2]; FEATURES[#krzenowitz].facts[0].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.21 `berg1871.p186.kutuzov-not-my-attack`
+
+- **source**: `berg1871`, Gregor von Berg, his autobiography, Dresden 1871, p. 186 (leaf n196); image: https://archive.org/download/bub_gb_3ohTAAAAcAAJ/page/n196.jpg.
+- **quote** (read on: page image): „Der Graf Kutusow [...] erschien kurz vor Sonnenaufgang bey meiner Brigade und bald nach ihm kam auch der Kayser. [...] Weder Kutusow noch Buxhoevden waren dabey zu Rathe gezogen worden [...] Als aber der Kayser sich etwas entfernt hatte, sagte er mir auf Deutsch: „ja, das ist mir was Schoenes! ich soll commandieren, da ich doch weder dies Attaquiren angeordnet noch gewollt habe,"“
+- **translation**: "Count Kutuzov [...] appeared shortly before sunrise at my brigade, and soon after him came the Emperor too. [...] Neither Kutuzov nor Buxhowden had been consulted about it [...] But when the Emperor had gone a little way off, he said to me in German: 'yes, that is a fine thing! I am to command, when I have neither ordered nor wanted this attacking'"
+- **grade**: B (a witness: the major-general of a brigade of the IV Column; memoirs printed 1871).
+- **label**: attributed.
+- **settles**: A witness has Kutuzov say on the field that the attack was neither his order nor his wish. He also has the Tsar with the IV Column from about sunrise, waiting by a fire, not first riding up about a quarter to nine.
+- **does not settle**: Whether the order to move was given then or later; that Kutuzov was not at the council (Berg was not there).
+- **bears on**: FORMATIONS.ahq.role; COMMAND.al["2"][0]; FORMATIONS.ahq.track["3"].act; PLANS.al.cost; EVENTS[#counter-march].dispute.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. Berg heard Kutuzov's words and saw both men come, so that is a witness. But "not consulted" is his belief, and he adds they were told nothing until the morning. That is wrong: the column commanders were read the disposition the evening before (1912, p. 63, n476). So his hearsay is weak. **To be read as**: Keep: Berg says Kutuzov told him, once the Tsar had moved off, that he had neither ordered nor wanted the attack; and that the Tsar came to his brigade soon after Kutuzov, who came shortly before sunrise. Mark "Neither Kutuzov nor Buxhowden had been consulted" as his belief, not something he saw. The comparison with a quarter to nine is the reader's, not Berg's.
+
+### HJ.22 `berg1871.p187.seven-and-nine`
+
+- **source**: `berg1871`, Gregor von Berg, his autobiography, Dresden 1871, p. 187 (leaf n197); image: https://archive.org/download/bub_gb_3ohTAAAAcAAJ/page/n197.jpg.
+- **quote** (read on: page image): „So rückte die dritte Colonne schon um sieben Uhr Morgens aus und die vierte Colonne that dieses erst gegen 9 Uhr, was wenigstens eine halbe Stunde früher haette geschehen müssen."
+- **translation**: "So the third column marched off already at seven in the morning, and the fourth column did so only toward 9 o'clock, which should have happened at least half an hour earlier."
+- **grade**: B (a witness in the IV Column, standing behind the III).
+- **label**: attributed.
+- **settles**: A new witness for the III Column's departure at seven, against Stutterheim's "about nine"; and for the IV Column's toward nine (Miloradovich's report: eight).
+- **does not settle**: The cause of the delay: he blames the times set in the disposition.
+- **bears on**: FORMATIONS.prz.track["1"].tm.note; FORMATIONS.prz.track["1"].act; EVENTS[#counter-march].dispute; FORMATIONS.col4.role; PLANS.al.cost; SOURCE_NOTE.body[5].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. He stood behind the III Column and saw it leave (p. 186). But he gives the hours while blaming the times the disposition prescribed, so "seven" may be the ordered hour, not one he noted. "Toward nine" for his own column is his own experience and stands better. Written from memory, printed 1871. **To be read as**: Settles: Berg, in the IV Column, puts its start toward nine and the III Column's at seven. Add: the seven may repeat the disposition. A firmer witness is Selekhov (1913, p. 102, n287): Przybyszewski called him at seven in the morning and ordered the brigade to march at once.
+
+### HJ.23 `berg1871.p187.pratzen-already-held`
+
+- **source**: `berg1871`, Gregor von Berg, his autobiography, Dresden 1871, p. 187 (leaf n197); image: https://archive.org/download/bub_gb_3ohTAAAAcAAJ/page/n197.jpg.
+- **quote** (read on: page image): „Als nun die vierte Colonne bis vor das Dorff Pratzen kam, war dasselbe schon vom Feinde besezt [...] indem die Spitze der vierten Colonne, naemlich die Brigade des Nowogrodschen und Apscheronschen Regiments, unter dem Generalmajor Repninsky das Dorff Pratzen attaquirte, um sich den Durchgang zu erzwingen, was aber nicht gelang"
+- **translation**: "When the fourth column came before the village of Pratzen, it was already held by the enemy [...] in that the head of the fourth column, the brigade of the Novgorod and Apsheron regiments under Major-General Repninsky, attacked the village of Pratzen to force a passage, which however did not succeed"
+- **grade**: B (a witness, in the brigade behind).
+- **label**: disputed (Toll, HJ.31, has the head of the column already through the village when it was fired on).
+- **settles**: In Berg the French were in Pratzen village before the IV Column reached it.
+- **does not settle**: The hour.
+- **bears on**: FORMATIONS.milo.track["3"].act; COMMAND.al["3"][0]; EVENTS[#soult].why; FORMATIONS.col4.role.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.24 `berg1871.p190-191.napoleon-on-a-height`
+
+- **source**: `berg1871`, Gregor von Berg, his autobiography, Dresden 1871, pp. 190-191 (leaves n200, n201); images: https://archive.org/download/bub_gb_3ohTAAAAcAAJ/page/n200.jpg; https://archive.org/download/bub_gb_3ohTAAAAcAAJ/page/n201.jpg.
+- **quote** (read on: page image): „Auf einer Anhoehe, hinter der 3. Linie seiner Truppen, kam ich zu Napoleon. [...] Von der Anhoehe konnte man vollkommen das ganze Schlachtfeld bis nach dem Schlosse Austerlitz übersehen [...] denn wir standen der Anhoehe ganz gegenüber, auf welcher ich mich herumgeschlagen hatte"
+- **translation**: "On a height, behind the 3rd line of his troops, I came to Napoleon. [...] From the height one could fully overlook the whole field of battle as far as the castle of Austerlitz [...] for we stood right opposite the height on which I had fought"
+- **grade**: B (a witness, brought there as a prisoner).
+- **label**: attributed.
+- **settles**: After the IV Column's defeat Napoleon was still on a height west of the Pratzen, behind his third line, facing it, with the guns still thundering.
+- **does not settle**: The hour; which height it was: he does not name it. (He took that day for the anniversary of Napoleon's accession; it was that of the coronation.).
+- **bears on**: FORMATIONS.gqg.role; FEATURES[#vinohrady].facts[2]; COMMAND.fr["5"][0]; FEATURES[#zuran].why[0].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.25 `zhirkevich1874.p219.guard-lines`
+
+- **source**: `zhirkevich1874`, Записки И. С. Жиркевича, Русская старина, 1874 (the archive.org file gathers the parts), p. 219 (leaf n12); image: https://archive.org/download/1789-1848.-1874-1890/page/n12.jpg.
+- **quote** (read on: page image): «Полки гвардіи расположились въ двѣ линіи на правомъ флангѣ; въ первой линіи стоялъ Семеновскій полкъ, а во второй—Преображенскій; на лѣвомъ флангѣ въ первой линіи—Егерскій, а во второй—Измайловскій. [...] Внезапно раздались крики: «Гвардія на лѣвый флангъ!» и баталіоны [...] отошли, оставя всѣ свои ранцы на мѣстѣ и батарею нашу одну въ полѣ.»
+- **translation**: "The Guard regiments took post in two lines on the right flank; in the first line stood the Semenovsky regiment and in the second the Preobrazhensky; on the left flank in the first line the Jägers and in the second the Izmailovsky. [...] Suddenly there were shouts: 'Guard to the left flank!' and the battalions [...] went off, leaving all their knapsacks where they were and our battery alone in the field."
+- **grade**: B (a witness: a very young officer of the Guard foot artillery; memoirs printed 1874).
+- **label**: disputed (the Guard's own histories have the Preobrazhensky and Semenovsky in the first line and the Izmailovsky and Jägers in the second: HJ.27, and p. 33 of the Jägers' history, HJ.28).
+- **settles**: The Guard stood in two lines and then moved off to its left, toward the heights.
+- **does not settle**: The hour; which order of the regiments is right. He says nothing of Blasowitz.
+- **bears on**: FORMATIONS.rg_inf.track["5"].act; FORMATIONS.rg_inf.track["6"].act; COMMAND.al["6"][0].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. He was there, but standing with the second ammunition wagons out of range, and he wrote long after. He says the battalions went off to the left flank; "toward the heights" is not in his words. The Jägers' history (p. 33) does give the other order of regiments, so "disputed" is right. **To be read as**: Settles: the Guard infantry stood in two lines and then, at a cry of "Guard to the left flank", filed off to the left behind the battery, leaving its knapsacks. Drop "toward the heights", or give it to the Jägers' history, p. 34 (image 0071), which does say the Tsesarevich moved toward the Pratzen heights by the left.
+
+### HJ.26 `zhirkevich1874.p218-221.weather-dusk`
+
+- **source**: `zhirkevich1874`, Записки И. С. Жиркевича, Русская старина, 1874 (the archive.org file gathers the parts), pp. 218, 220, 221 (leaves n11, n13, n14); images: https://archive.org/download/1789-1848.-1874-1890/page/n11.jpg; https://archive.org/download/1789-1848.-1874-1890/page/n13.jpg; https://archive.org/download/1789-1848.-1874-1890/page/n14.jpg.
+- **quote** (read on: page image): (p. 218) «Прекрасная погода.» (p. 220) «Два орудія наши сдѣлали по одному выстрѣлу, французская конница отошла [...]. Часа въ четыре начало смеркаться.» (p. 221) «Тихо, безъ шума снимаемся съ мѣста и идемъ чрезъ городъ назадъ. Въ городѣ — тѣснота, давка, стонъ отъ раненыхъ, разбитые погреба!.. Вино изъ бочекъ рѣкой течетъ по улицамъ; сыро, снѣгъ съ вѣтромъ и мятелью»
+- **translation**: (p. 218) "Fine weather." (p. 220) "Two guns of ours fired one shot each, the French cavalry drew off [...]. About four o'clock it began to get dark." (p. 221) "Quietly, without noise, we leave our place and go back through the town. In the town a crush, a press, the groans of the wounded, cellars broken open!.. Wine runs from the barrels like a river in the streets; damp, snow with wind and a snowstorm"
+- **grade**: B (a witness).
+- **label**: attributed.
+- **settles**: The Guard's fight ended across the brook, by the mill, with two battalions of Life Grenadiers coming up; dusk about four; then the retreat through Austerlitz, in snow.
+- **does not settle**: The hour of the retreat.
+- **bears on**: FORMATIONS.rg_inf.track["7"].act; FORMATIONS.rg_cav.track["0"].act; PHASES[#8].events[2].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.27 `guardart.p80-81.blasowitz`
+
+- **source**: `guardart`, Исторія гвардейской артиллеріи, archive.org `11788587bsb`, pp. 80-81 (leaves n119, n126); images: https://archive.org/download/11788587bsb/page/n119.jpg; https://archive.org/download/11788587bsb/page/n126.jpg.
+- **quote** (read on: page image): (p. 80) «въ первой стали полки: Л.-Гв. Преображенскій и Семеновскій, во второй Л.-Гв. Измайловскій и Егерскій баталіонъ [...] приказалъ лейбъ-Егерямъ занять эту деревню, находившуюся на разстояніи менѣе 400 саженъ впереди первой линіи» (p. 81) «былъ атакованъ полкомъ дивизіи Кафарелли, корпуса Ланна. [...] Съ своей стороны Бернадотъ послалъ въ деревню часть пѣхоты своего корпуса. Два гвардейскіе баталіона съ 4-мя орудіями, послѣ упорнаго боя, должны были уступить деревню непріятелю, наступавшему въ огромныхъ силахъ.»
+- **translation**: (p. 80) "in the first [line] stood the Life Guard Preobrazhensky and Semenovsky regiments, in the second the Life Guard Izmailovsky and the Jäger battalion [...] he ordered the Life Jägers to occupy this village, which lay less than 400 sazhens in front of the first line" (p. 81) "it was attacked by a regiment of Caffarelli's division, of Lannes's corps. [...] On his side Bernadotte sent part of his corps's infantry into the village. Two Guard battalions with 4 guns, after a stubborn fight, had to give up the village to the enemy, who came on in huge strength."
+- **grade**: C (a later regimental history; it uses Zhirkevich and others).
+- **label**: attributed.
+- **settles**: The Guard held Blasowitz with the Jägers, then a Semenovsky battalion and four guns; attackers of both Lannes's and Bernadotte's corps. The Guard uhlans' charge comes after the village is given up. The Guard's line was under 850 m behind the village.
+- **does not settle**: An hour: none is given.
+- **bears on**: EVENTS[#blasowitz].why; EVENTS[#blasowitz].n; FEATURES[#blasowitz].facts[0]; FEATURES[#blasowitz].facts[1]; FORMATIONS.rg_inf.track["5"].act.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.28 `jaegers1896.p33.blasowitz`
+
+- **source**: `jaegers1896`, Исторія Лейб-гвардіи Егерскаго полка за сто лѣтъ, 1796-1896, runivers.ru book 58430, p. 33 (image 0070); image: https://runivers.ru/books/58430/0070.gif. The page's note 2 cites the archive: "М. О. А. Г. Ш. Дѣла Цесаревича, опись 160, связка 124, № 330".
+- **quote** (read on: page image): «Баталіонъ благополучно, безъ малѣйшаго вреда, подъ ядрами съ непріятельскихъ батарей, вступилъ въ деревню Блазовицъ [...] французская колонна (изъ дивизіи Риво) [...] приняла вправо, стрѣлки ея начинали подаваться къ саду и обходить нашъ лѣвый флангъ [...] Наши двѣ роты бросились тогда въ штыки и, прогнавши непріятеля, опять возвратились въ садъ. [...] Обходное движеніе дивизій Кафарели (пѣх.) и Келермана (кав.) ³), заставили Сенъ-При начать отступленіе»
+- **translation**: "The battalion, safely, without the least loss, under the shot of the enemy's batteries, entered the village of Blasowitz [...] a French column (of Rivaud's division) [...] bore to the right, its skirmishers began to move on the garden and turn our left flank [...] Our two companies then went in with the bayonet and, having driven the enemy off, came back into the garden. [...] The turning movement of Caffarelli's (infantry) and Kellermann's (cavalry) divisions made Saint-Priest begin the retreat"
+- **grade**: C (a regimental history of 1896), but this passage rests on a paper in the Grand Duke's archive, cited on the page; the name of Caffarelli's division is from Mikhailovsky-Danilevsky (its note 3).
+- **label**: attributed.
+- **settles**: The most detailed account found of the fight in Blasowitz, from the defenders' side: Rivaud's skirmishers first, twice driven back, then a turning movement. It joins the two sides of the dispute: both corps came at the village.
+- **does not settle**: An hour: none. Whether the archive paper itself names Rivaud (the footnote stands at the end of the passage).
+- **bears on**: EVENTS[#blasowitz].why; EVENTS[#blasowitz].n; FEATURES[#blasowitz].facts[0]; FEATURES[#blasowitz].facts[1]; FORMATIONS.rg_inf.track["5"].act.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. A compiler of 1896, not a witness. The archive note stands at the end of the fight and does not show who named Rivaud: the name is in brackets, like the compiler's own glosses. Caffarelli and Kellermann come from Mikhailovsky-Danilevsky. So "both corps came at the village" is the compiler's joining of sources, not evidence. **To be read as**: Settles: a detailed account of the Jägers' fight, with an archive paper cited for it: two turning attempts on the left driven back, then an attack on the right, then retreat. Say "the regimental history of 1896 names Rivaud's division first and Caffarelli's and Kellermann's after"; do not say it settles or joins the dispute.
+
+### HJ.29 `jaegers1896.p34.retreat`
+
+- **source**: `jaegers1896`, runivers.ru book 58430, p. 34 (image 0071); image: https://runivers.ru/books/58430/0071.gif.
+- **quote** (read on: page image): «Отступая по тому же направленію, Егерскій баталіонъ занялъ въ деревнѣ Крженовицы рѣку и палисадники, окружающіе правую сторону деревни, и открылъ огонь по непріятельскимъ колоннамъ, которыя сходили съ высоты. [...] Послѣ этого прекратились попытки французовъ преслѣдовать гвардію [...]. Въ сраженіи подъ Аустерлицомъ лейбъ-егеря потеряли 47 нижнихъ чиновъ»
+- **translation**: "Retreating in the same direction, the Jäger battalion occupied in the village of Krzenowitz the river and the fences round the right side of the village, and opened fire on the enemy columns that were coming down from the height. [...] After this the French attempts to pursue the Guard ceased [...]. In the battle of Austerlitz the Life Jägers lost 47 men of the ranks"
+- **grade**: C (regimental history; its notes cite the archive).
+- **label**: attributed.
+- **settles**: Where the Guard infantry went: back over the brook at Krzenowitz, held there, not pursued beyond.
+- **does not settle**: The hour.
+- **bears on**: FORMATIONS.rg_inf.track["7"].act.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.30 `izmailovsky1882.p40.battalion-to-miloradovich`
+
+- **source**: `izmailovsky1882`, Исторія Лейб-гвардіи Измайловскаго полка (Znosko-Borovsky), archive.org `istorijalejbgvardiiizmajlovskogopolka162`, p. 40 (leaf n47); image: https://archive.org/download/istorijalejbgvardiiizmajlovskogopolka162/page/n47.jpg.
+- **quote** (read on: page image): «Въ это время пришло приказаніе отъ Государя Императора послать подкрѣпленіе войскамъ Милорадовича и Цесаревичъ отрядилъ для этого первый [...] баталіонъ Измайловцевъ, подъ начальствомъ полковника Храповицкаго. [...] Вотъ передъ фронтомъ оказывается ручей съ обрывистыми и почти отвѣсными берегами, чрезъ который перейти нѣтъ возможности. [...] Онъ присоединился къ остальной гвардіи уже въ то время, когда эта послѣдняя была въ Аустерлицѣ.»
+- **translation**: "At this time an order came from the Emperor to send reinforcement to Miloradovich's troops, and the Tsesarevich detached for this the first [...] battalion of the Izmailovsky, under Colonel Khrapovitsky. [...] Now before its front there appears a stream with steep and almost sheer banks, which it is impossible to cross. [...] It rejoined the rest of the Guard only when the latter was in Austerlitz."
+- **grade**: C (a regimental history, no note at the passage).
+- **label**: attributed.
+- **settles**: One of the seven Guard battalions left before the Guard's attack, so six fought ("шесть баталіоновъ", pp. 40-41).
+- **does not settle**: The hour.
+- **bears on**: FORMATIONS.rg_inf.strengthNote; FORMATIONS.rg_inf.track["6"].act; COMMAND.al["6"][0].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.31 `toll1865.p182-183.through-pratzen`
+
+- **source**: `toll1865`, T. von Bernhardi, Denkwürdigkeiten [...] Toll, 2nd ed., vol. I, Leipzig 1865, pp. 182-183 (leaves n201, n202); images: https://archive.org/download/10067420bsb/page/n201.jpg; https://archive.org/download/10067420bsb/page/n202.jpg.
+- **quote** (read on: page image): (p. 182) „Nur von einem Kosacken begleitet ritt der Major Toll in geringer (p. 183) Entfernung vor der Colonne her durch das Dorf Pratze, den jenseitigen Abhang hinan. Höher hinauf bemerkte er, durch die dünner werdenden Nebel, Truppen die sich auf dem Kamm der Hügel bewegten. Er hielt sie für den Nachtrab der abrückenden dritten Colonne und ritt getrost darauf zu, bis plötzlich von oben herab ein lebhaftes Flintenfeuer losbrach [...] Die beiden Bataillone des Nowgorodschen Infanterie-Regiments, die an der Spitze marschirten und schon aus den Gassen von Pratze hinaus waren, stürzten [...] in das Dorf zurück"
+- **translation**: (p. 182) "Accompanied only by one Cossack, Major Toll rode a little (p. 183) way ahead of the column through the village of Pratzen and up the slope beyond. Higher up he noticed, through the thinning mist, troops moving on the crest of the hills. He took them for the rearguard of the departing third column and rode confidently toward them, until suddenly a lively musket fire broke out from above [...] The two battalions of the Novgorod infantry regiment, which marched at the head and were already out of the lanes of Pratzen, rushed [...] back into the village"
+- **grade**: B for Toll's own ride (he was there; his papers, worked up by Bernhardi); C for the rest.
+- **label**: attributed.
+- **settles**: How the IV Column met the French: thinning mist on the crest, French taken for the III Column's tail, the head of the column already past the village.
+- **does not settle**: The hour; against Berg (HJ.23), who has the French in the village first.
+- **bears on**: COMMAND.al["3"][0]; FORMATIONS.milo.track["3"].act; EVENTS[#soult].why; PHASES[#3].lede.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.32 `toll1865.p187.tsar-under-a-tree`
+
+- **source**: `toll1865`, p. 187 (leaf n206); image: https://archive.org/download/10067420bsb/page/n206.jpg.
+- **quote** (read on: page image): „Ein auf etwa 8000 Mann geschätzter Rest der Truppen fand sich rückwärts, bei Neudorf und Ottnitz, wieder zusammen, und suchte im Abenddunkel den Weg von dort nach Milleschowitz [...] als er unerwartet den Kaiser Alexander, nur von dem Leibarzt Wyllie und dem Bereiter (Stallmeister) Jene begleitet, in einiger Entfernung querfeldein dahin reiten sah. [...] Er stieg ab, setzte sich unter einen Baum auf die feuchte Erde, bedeckte das Gesicht mit einem Tuch, und brach in Thränen aus."
+- **translation**: "A remnant of the troops put at about 8,000 men came together again to the rear, by Neudorf and Ottnitz, and in the dusk of the evening sought the way from there to Milleschowitz [...] when he unexpectedly saw the Emperor Alexander, accompanied only by the physician Wylie and the groom Jene, riding across country some way off. [...] He dismounted, sat down under a tree on the damp ground, covered his face with a cloth, and burst into tears."
+- **grade**: B for what Toll saw (told by his biographer); C for the 8,000.
+- **label**: attributed.
+- **settles**: The Tsar's flight, almost alone; the left wing's remnant re-formed by Neudorf and Ottnitz at dusk.
+- **does not settle**: Whether the 8,000 are the first and second columns only.
+- **bears on**: FORMATIONS.dok.track["9"].act; FORMATIONS.ahq.staff; PHASES[#8].events[2].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.33 `czartoryski1887.p408-409.order-to-bagration`
+
+- **source**: `czartoryski1887`, t. I, pp. 408-409 (leaves n437, n438); images: https://archive.org/download/mmoiresduprincea01czar/page/n437.jpg; https://archive.org/download/mmoiresduprincea01czar/page/n438.jpg.
+- **quote** (read on: page image): (p. 408) « Il fallait penser à rétrograder, et l'Empereur se rendit en face d'Austerlitz, qui était encore occupé par le corps de Bagration, devenu maintenant l'arrière-garde de l'armée. » (p. 409) « Le général Wintzingerode fut chargé de traverser la ville d'Austerlitz et de porter à Bagration l'ordre de se retirer dans cette ville, et de s'y maintenir aussi longtemps que possible [...]. Bientôt après nous entendîmes les acclamations des soldats français; elles annonçaient l'arrivée de Napoléon au milieu de ses troupes. Le jour commençait à baisser »
+- **translation**: (p. 408) "We had to think of going back, and the Emperor went to a place facing Austerlitz, which was still held by Bagration's corps, now become the army's rearguard." (p. 409) "General Wintzingerode was charged to cross the town of Austerlitz and carry to Bagration the order to withdraw into that town and hold it as long as possible [...]. Soon after we heard the cheers of the French soldiers; they announced Napoleon's arrival among his troops. The day was beginning to fail"
+- **grade**: B (a witness with the Tsar; dictated in old age).
+- **label**: attributed.
+- **settles**: Toward dusk the Tsar was before Austerlitz with Miloradovich, Lieven, Dolgorukov and Weyrother, and ordered Bagration to fall back into the town and hold it: an order, not only a withdrawal.
+- **does not settle**: The hour (only that daylight was failing). It does not support an order for Rausnitz.
+- **bears on**: COMMAND.al["5"][1]; FORMATIONS.bag.track["8"].act; FORMATIONS.bag.role; FORMATIONS.milo.track["8"].act; PHASES[#8].events[2]; FORMATIONS.ahq.track["9"].act.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands. He was in the group round the Tsar and tells of the order. Against it: written long after; p. 408 says Bagration's corps already held Austerlitz, while p. 409 has him ordered to withdraw into it. He does not say the order arrived or was obeyed. No hour, as the entry says. **To be read as**: Add the order's limit: hold the town as long as possible "without exposing himself to some disaster". Add to does not settle: whether Bagration received or carried it out, and that the two pages disagree on whether he was already in the town. The Dolgorukov present is Prince Michael, not Peter.
+
+### HJ.34 `czartoryski1887.p410.buxhowden-abandoned`
+
+- **source**: `czartoryski1887`, t. I, p. 410 (leaf n439); image: https://archive.org/download/mmoiresduprincea01czar/page/n439.jpg.
+- **quote** (read on: page image): « je rencontrai le général Buxhoewden et ses colonnes en déroute. Le pauvre général avait perdu son chapeau, ses vêtements étaient en désordre; du plus loin qu'il m'aperçut il s'écria : On m'a abandonné, on m'a sacrifié! Il continua sa retraite »
+- **translation**: "I met General Buxhowden and his columns in rout. The poor general had lost his hat, his clothes were in disorder; from as far off as he saw me he cried: I have been abandoned, I have been sacrificed! He went on with his retreat"
+- **grade**: B (a witness; dictated in old age).
+- **label**: attributed.
+- **settles**: Buxhowden in retreat about nightfall, on the left of the Tsar's road, saying he had been abandoned. It bears on the charge of drunkenness by its silence: Czartoryski describes him and says nothing of drink.
+- **does not settle**: The place; whether he was told of the defeat, and when.
+- **bears on**: FORMATIONS.buxhowden.track["9"].act; FORMATIONS.buxhowden.role; EVENTS[#buxhowden-blind].why; COMMAND.al["4"][1].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The meeting and the words stand: he was there, just before night fell, to the left of the Tsar's road. But silence about drink proves nothing: it was a short meeting, and a friendly writer describes a man hatless and in disorder. It neither supports nor answers the charge. **To be read as**: Settles: shortly before nightfall Czartoryski met Buxhowden in retreat, his columns in rout, crying that he had been abandoned and sacrificed. Drop the sentence on drunkenness, or say only that Czartoryski does not mention it, from which nothing follows.
+
+### HJ.35 `arkhangelogorod.p255-256.midnight`
+
+- **source**: `arkhangelogorod`, history of the 17th Arkhangelogorod Infantry regiment, archive.org `istorija17gopehotnogoarhangelogorodskog8`, pp. 255-256 (leaves n256, n257); images: https://archive.org/download/istorija17gopehotnogoarhangelogorodskog8/page/n256.jpg; https://archive.org/download/istorija17gopehotnogoarhangelogorodskog8/page/n257.jpg.
+- **quote** (read on: page image): (p. 255) «при указанной выше потерѣ въ 1.600 чел., въ строю полка осталось всего около 600 чел.» (p. 256) «позицію у Раузницы, передъ которой Ланнъ, по приказанію Наполена, остановился [...]. Багратіонъ достигъ Аустерлица только къ полуночи, но тамъ засталъ лишь Милорадовича, вмѣстѣ съ которымъ и обратился въ арріергардъ союзныхъ войскъ»
+- **translation**: (p. 255) "with the loss of 1,600 men given above, only about 600 men were left in the ranks of the regiment" (p. 256) "the position by Rausnitz, before which Lannes, by Napoleon's order, halted [...]. Bagration reached Austerlitz only toward midnight, but found there only Miloradovich, together with whom he became the rearguard of the Allied troops"
+- **grade**: C (a later regimental history; for the regiment's list of 13 November, 2,209 men, it cites the archive).
+- **label**: disputed (Schönhals: Bagration withdraws on Austerlitz about six; Stutterheim: he is behind it by six).
+- **settles**: A later Russian account has Bagration in Austerlitz only toward midnight.
+- **does not settle**: Its source for "toward midnight": none is named.
+- **bears on**: FORMATIONS.bag.track["8"].act; FORMATIONS.bag.role; PHASES[#8].events[2].
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.36 `novoingermanland.p79-80.telnitz-eleven`
+
+- **source**: `novoingermanland`, Исторія 10-го пѣхотнаго Новоингерманландскаго полка, runivers.ru book 56798, pp. 79-80 (images 0105, 0106); images: https://runivers.ru/books/56798/0105.gif; https://runivers.ru/books/56798/0106.gif.
+- **quote** (read on: page image): (p. 79) «Въ то время, какъ взятъ былъ Тельницъ, что было около 11 час. утра, Наполеонъ атаковалъ центръ арміи [...] въ двѣнадцатомъ часу утра Багратіонъ немедленно началъ отступать къ Раусницу.» (p. 80) «по приказанію Дохтурова, Новоингерманландцы [...] составили аріергардъ отступавшихъ войскъ и заняли Тельницъ. [...] колонна Дохтурова, хотя и потеряла масссу людей и артиллеріи, какъ отъ непріятельскаго огня, такъ и утонувшихъ въ Сачанскомъ озерѣ подъ проваливавшимся подъ ногами льдомъ, но все таки успѣла къ ночи пріити въ Нейдорфъ.»
+- **translation**: (p. 79) "At the time when Telnitz was taken, which was about 11 in the morning, Napoleon attacked the army's centre [...] in the twelfth hour of the morning Bagration at once began to retreat to Rausnitz." (p. 80) "by Dokhturov's order the New Ingermanland men [...] formed the rearguard of the retreating troops and occupied Telnitz. [...] Dokhturov's column, though it lost a mass of men and artillery both from the enemy's fire and drowned in the Satschan lake under ice that gave way beneath their feet, still managed to reach Neudorf by night."
+- **grade**: C (a later regimental history, close to Mikhailovsky-Danilevsky; the archive note on the page is for one officer's record).
+- **label**: attributed.
+- **settles**: The regiment that held Telnitz as rearguard is named; the column's goal by night is Neudorf.
+- **does not settle**: Its "about 11" for the attack on the centre is against every witness; do not use its hours.
+- **bears on**: FORMATIONS.dok.track["8"].act; FORMATIONS.dok.track["9"].act; EVENTS[#telnitz].why.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
+
+### HJ.37 `annenkov1849.p58.charter-1807`
+
+- **source**: `annenkov1849`, Annenkov, Исторія Лейб-гвардіи Коннаго полка 1731-1848, part II, runivers.ru book 56965, p. 58 (image 0060): the Emperor's charter to the Life Guard Horse, 28 September 1807, whose original the regiment kept; image: https://runivers.ru/books/56965/0060.gif.
+- **quote** (read on: page image): «Нашему Лейбъ-Гвардіи Конному полку. Оказанныя Намъ услуги въ продолженіе кампаніи противъ Французскихъ войскъ, въ прошломъ 1805 году, гдѣ вы, въ сраженіи при Аустерлицѣ 20 Ноября, преоборяя всѣ опасности, своею храбростію и неустрашимымъ мужествомъ, отняли у непріятеля знамя, обратили особенное Наше вниманіе. [...] Данъ въ С. Петербургѣ Сентября 28 дня 1807 года.»
+- **translation**: "To Our Life Guard Horse Regiment. The services rendered to Us in the campaign against the French troops in the past year 1805, in which you, in the battle of Austerlitz on 20 November, overcoming all dangers, by your bravery and undaunted courage took a colour from the enemy, have drawn Our particular attention. [...] Given in St Petersburg, 28 September 1807."
+- **grade**: A (an official document of 1807, printed in full).
+- **label**: fact for what the charter says.
+- **settles**: The Emperor of Russia credited the captured colour to the Life Guard Horse. With Stutterheim, Schönhals and the Chevalier Guard's own history, that leaves Marbot alone on the other side.
+- **does not settle**: That the colour was the 4th Line's: the charter does not name the regiment; Annenkov does (HJ.38).
+- **bears on**: FORMATIONS.rg_cav.track["6"].act; EVENTS[#guard-attack].why; FEATURES[#vinohrady].story.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The charter says the regiment took a colour, and that stands, as printed in 1849. But it is the court's credit two years later, not a witness. "Leaves Marbot alone" is wrong by the audit's own reading HI.17: Pétiet (1844) has Grand Duke Constantine take the eagle. **To be read as**: Settles: in 1807 the Emperor credited the Life Guard Horse with taking a colour at Austerlitz, and gave it a standard for it. Replace the last sentence: Marbot (the Chevalier Guards and the Grand Duke's cuirassiers) and Pétiet (Constantine himself, HI.17) say otherwise. The charter says "знамя", a colour, not an eagle, and names no French regiment.
+
+### HJ.38 `annenkov1849.p56-57.horse-guards`
+
+- **source**: `annenkov1849`, the same work, pp. 56-57 (images 0058, 0059); images: https://runivers.ru/books/56965/0058.gif; https://runivers.ru/books/56965/0059.gif.
+- **quote** (read on: page image): (p. 56) «Въ 2 часа успѣхъ ясно былъ на сторонѣ Арміи Буксгевдена; когда самъ Наполеонъ съ лѣваго фланга прибылъ на правый [...]» (p. 57) «Предметъ спора сдѣлались Блазовицы. [...] баталіонъ 4 линейнаго полка (4 de ligne) дрогнулъ и смѣшался, а 3 взводъ эскадрона Оленина сшибъ съ ногъ Подпрапорщика, державшаго знамя.»
+- **translation**: (p. 56) "At 2 o'clock success was clearly on the side of Buxhowden's army; when Napoleon himself came from the left flank to the right [...]" (p. 57) "Blasowitz became the object of the dispute. [...] the battalion of the 4th regiment of the line (4 de ligne) wavered and fell into confusion, and the 3rd platoon of Olenin's squadron knocked down the ensign who held the colour."
+- **grade**: C (a regimental history; for the battle it quotes a French book, p. 55: "Histoire de Napoleon racontée par lui meme au tribunal de Cesar", that is Jomini's).
+- **label**: attributed (the regiment's own tradition).
+- **settles**: The regiment's account of how the colour was taken: the first division (Ozharovsky's and Olenin's squadrons) charged Schiner's brigade.
+- **does not settle**: Anything about the battle at large or its hours: there it follows a French book.
+- **bears on**: FORMATIONS.rg_cav.track["6"].act; EVENTS[#guard-attack].why; EVENTS[#blasowitz].why.
+- **status**: read by one machine reader, 25 December 2026, history audit; not read by a person.
+- **second reader**: none.
 
 ## Appendix 1. The 26 northern positions that name no reading
 
