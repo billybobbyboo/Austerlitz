@@ -270,6 +270,13 @@ PHONE.timeline["zoom-320x256-explore"]=141; PHONE.timeline["zoom-400x225-explore
 PHONE.framing["zoom-320x256-explore"]=1; PHONE.framing["zoom-400x225-explore"]=0;
 PHONE.cutAllow["zoom-320x256-explore"]=[]; PHONE.cutAllow["zoom-400x225-explore"]=[];
 PHONE.reachAllow["zoom-320x256-explore"]=Object.assign({},TWO); PHONE.reachAllow["zoom-400x225-explore"]=Object.assign({},TWO);
+/* The December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the two small windows in Study at 09:00 (cases.js small-800x450, small-1024x600), new cases, their limits as
+   the build that adds them measures them on GitHub's browser, Chromium 141 (rounded down to 0.1 point; the drops as measured), accepted by the owner on 25 December 2026: unobstructed
+   0.6814 and 0.7600, and 0.6291 once each page is resized to 1280 x 720; drops 16 and 10; the map's share of the window 0.5319 and 0.6404 (measure.js mapShare; on the build before 0.180
+   and 0.314; the owner's bar 0.45). Until GitHub's first run 15 drops and 0.630 twice, Chromium 159's, and 0.532, a rounding error */
+UNOBSTRUCTED["small-800x450"]=[0.681,0.629]; UNOBSTRUCTED["small-1024x600"]=[0.760,0.629];
+DROP_LIMIT["small-800x450"]=16; DROP_LIMIT["small-1024x600"]=10;
+const MAP_SHARE={"small-800x450":0.531, "small-1024x600":0.640}; module.exports.MAP_SHARE=MAP_SHARE;
 module.exports.PHONE=PHONE;
 /* Stage 4B (docs/STAGE4_SPEC.md section A.6): the Stage 0 darkness limit, and the views the harness renders through the day without
    the shadow toe: [case, clock or null (the case's own), factor or null (the case's own)]. New */
@@ -631,6 +638,7 @@ module.exports.check=function(name,m,spec,opts){
   /* (strict: a case without a baseline, or a report without both measures, fails in requirements below) */
   if(U&&m.unobstructed!==undefined&&m.unobstructed<U[0]) f.push("unobstructed map "+(100*m.unobstructed).toFixed(1)+"%, below the baseline "+(100*U[0]).toFixed(1)+"%");
   if(U&&m.unobstructed720!==undefined&&m.unobstructed720<U[1]) f.push("unobstructed map at 1280 x 720 "+(100*m.unobstructed720).toFixed(1)+"%, below the baseline "+(100*U[1]).toFixed(1)+"%");
+  if(MAP_SHARE[name]!==undefined&&!(m.mapShare>=MAP_SHARE[name])) f.push("the map's clear rectangle is "+(100*(m.mapShare||0)).toFixed(1)+"% of the window, below "+(100*MAP_SHARE[name]).toFixed(1)+"%");
   if(m.legendOverDispatch>0) f.push("the legend lies over the dispatch ("+Math.round(m.legendOverDispatch)+" px)");
   /* Stage 3B (docs/STAGE3_SPEC.md sections B.2 and H; owner decisions 49, 54, 55, 58). All new; run only on a build that has
      the Now tab (the harness also measures earlier builds for comparison) */
@@ -1018,7 +1026,12 @@ function checkLive(live,opts){
       if(!nh||!Array.isArray(nh.roses)||nh.roses.length!==1||nh.roses[0]!=="tb-rose-needle") f.push("narrow layout: at 1000 px no north shown but the timeline's, or more than one (CL-MAP-04): "+JSON.stringify(nh&&nh.roses)); }
     /* the final audits' Stage 6, WP-09 (CL-UX-18): at 800 x 450 with the Panels open, the tools and the dispatch card both shown, not overlapping */
     if(!opts.legacy){ const n8=by["800x450 panels"];
-      if(!n8||n8.docked||!n8.rail||!n8.tools||!n8.card||n8.over) f.push("narrow layout: at 800 x 450 with the Panels open the tools and the dispatch card overlap or are not both shown (CL-UX-18): "+JSON.stringify(n8)); }
+      /* where the tools stand behind the Menu (the December 2026 roadmap's PR 5, the owner's word of 25 December 2026): the same, asked of the Menu's button and of the tools it opens */
+      const M8=n8&&n8.menu, ov=(a,b)=>!!a&&!!b&&Math.min(a[2],b[2])>Math.max(a[0],b[0])+0.5&&Math.min(a[3],b[3])>Math.max(a[1],b[1])+0.5;
+      if(M8){ const s=M8.shut, o=M8.open, e=M8.end;
+        if(n8.docked||!n8.rail||!s||!s.menu||!s.card||s.tools||ov(s.menu,s.card)||ov(s.menu,s.rail)||!o||!o.tools||!o.card||!(o.n>=9)||o.under.length||ov(o.tools,o.card)||ov(o.tools,o.rail)||ov(o.tools,o.bar)||o.tools[0]<0||o.tools[1]<0||o.tools[2]>o.w||o.tools[3]>o.h||!e||e.tools||!e.card)
+          f.push("narrow layout: at 800 x 450 with the Panels open the Menu's button or the tools it opens stand over the dispatch card, the rail or the timeline, or are not all shown (CL-UX-18): "+JSON.stringify(n8)); }
+      else if(!n8||n8.docked||!n8.rail||!n8.tools||!n8.card||n8.over) f.push("narrow layout: at 800 x 450 with the Panels open the tools and the dispatch card overlap or are not both shown (CL-UX-18): "+JSON.stringify(n8)); }
     /* the final audits' Stage 5, WP-08 (CL-MAP-06; CAPTION below): the caption at three widths, in Study and Watch, at four clocks */
     if(!opts.legacy){ const nc=by["caption"], C=(nc&&nc.caps)||[], want=CAPTION.SIZES.length*2*CAPTION.CLOCKS.length;
       if(C.length!==want) f.push("the caption (CL-MAP-06): "+C.length+" of its "+want+" reads made");
@@ -1058,10 +1071,14 @@ function checkLive(live,opts){
   if(req("ux5","the paper plate as entered by real clicks: the neatline, the counters inside it, the twelve villages, the cartouche; down and back; the phone (UI/UX roadmap step 5)")) checkUx5(live.ux5,so).forEach(x=>f.push(x));
   /* the December 2026 roadmap's PR 4 (MA-16, MA-32): the live block "paperframe" (tools/visual/paperframe.js) */
   if(req("paperframe","the paper map framed on the battle, at three sizes, by real input: its places, its scale, its names hour by hour, the way back to the whole sheet; the phone (MA-16, MA-32)")) require("./paperframe.js").judge(live.paperframe,so).forEach(x=>f.push(x));
+  /* the December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the live block "smallwin" (tools/visual/smallwin.js) */
+  if(req("smallwin","the small windows, 721 to 1079 by 431 to 600 px: the map's share, the sheet, the Menu, each feature's presses, every panel, every edge crossed while it plays (MA-19)")) require("./smallwin.js").judge(live.smallwin).forEach(x=>f.push(x));
   /* the December 2026 audit's MA-05 and MA-17: the live block "trail" (tools/visual/trail.js) */
   if(req("trail","from a formation to its source and back: the day-track in the first screen, its anchors, the way back, the links, every plotted position's basis (MA-05, MA-17)")) require("./trail.js").judge(live.trail).forEach(x=>f.push(x));
   /* the December 2026 audit's MA-23: the live block "nowtab" (tools/visual/nowtab.js) */
   if(req("nowtab","the Now tab begins with the phase: the title within 150 px of the tab bar at 1280 x 720 at every phase (MA-23)")) require("./nowtab.js").judge(live.nowtab).forEach(x=>f.push(x));
+  /* the December 2026 roadmap's PR 5, parts 2 to 4 (MA-20, UA-14): the live block "phonemap" (tools/visual/phonemap.js) */
+  if(req("phonemap","a phone's map, upright and sideways: the counters' cover at three hours on both maps, their names by the rule, one event's words at a time, each mark's tap, the readings, the focus, the hover, the phone turned while it plays (MA-20)")) require("./phonemap.js").judge(live.phonemap).forEach(x=>f.push(x));
   if(req("tips","the timeline's tips by real keys, mouse and touch (Stage 8, implementation PR 8A, decision 251)")){ const T=live.tips, b=[];
     const is=(o,k)=>!!(o&&o.tip&&o.tip===o[k]), none=o=>!!(o&&o.tip===null);
     if(!is(T.focus,"focusTip")) b.push("Tab to a marker showed no tip");

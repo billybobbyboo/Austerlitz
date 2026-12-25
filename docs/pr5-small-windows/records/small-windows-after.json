@@ -1,0 +1,3905 @@
+{
+ "chromium": "159.0.8154.112",
+ "builds": [
+  {
+   "label": "after",
+   "file": "../../../tmp/claude-0/s/153215619906/scratchpad/same-now.html",
+   "bytes": 3320922,
+   "md5": "07c15aec39b301439bc248b96b81ed6f",
+   "sha256": "995d719da6d37d0a6ea2cd568d81eb1542afbc74131b651b15199e1e01b299f6"
+  }
+ ],
+ "windows": [
+  {
+   "build": "after",
+   "vp": "800x450",
+   "states": {
+    "welcome": {
+     "free": [
+      16,
+      16,
+      720,
+      344
+     ],
+     "share": 0.6414,
+     "unobstructed": 0.2412,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 97
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 97
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "The Pratzen",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Pratzeberg",
+       "w": 48
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Reckoning",
+       "w": 48
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       360,
+       800,
+       450
+      ],
+      "card": [
+       100,
+       10,
+       700,
+       349
+      ],
+      "menu": [
+       730,
+       10,
+       790,
+       50
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "study-0400": {
+     "free": [
+      16,
+      16,
+      720,
+      288
+     ],
+     "share": 0.5319,
+     "unobstructed": 0.6814,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 97
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 97
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "The Pratzen",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Pratzeberg",
+       "w": 48
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Reckoning",
+       "w": 48
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       360,
+       800,
+       450
+      ],
+      "dispatch": [
+       0,
+       305,
+       800,
+       359
+      ],
+      "menu": [
+       730,
+       10,
+       790,
+       50
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "study": {
+     "free": [
+      16,
+      16,
+      720,
+      288
+     ],
+     "share": 0.5319,
+     "unobstructed": 0.6814,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 97
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 97
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Reckoning",
+       "w": 48
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       360,
+       800,
+       450
+      ],
+      "dispatch": [
+       0,
+       305,
+       800,
+       359
+      ],
+      "menu": [
+       730,
+       10,
+       790,
+       50
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "button.step '09:30 - 10:30, Pratzeberg: The crisis on' under span.step-l",
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "sheet-open": {
+     "free": [
+      16,
+      16,
+      720,
+      48
+     ],
+     "share": 0.0626,
+     "unobstructed": 0.1416,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 97
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 97
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Reckoning",
+       "w": 48
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       360,
+       800,
+       450
+      ],
+      "dispatch": [
+       0,
+       62,
+       800,
+       359
+      ],
+      "menu": [
+       730,
+       10,
+       790,
+       50
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "button.step '09:30 - 10:30, Pratzeberg: The crisis on' under span.step-l",
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "menu": {
+     "free": [
+      16,
+      16,
+      384,
+      288
+     ],
+     "share": 0.278,
+     "unobstructed": 0.5226,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "layers": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "paperMap": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "panels": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#panelsbtn"
+      },
+      "tour": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 97
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 97
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Reckoning",
+       "w": 48
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       360,
+       800,
+       450
+      ],
+      "dispatch": [
+       0,
+       305,
+       800,
+       359
+      ],
+      "tools": [
+       399,
+       58,
+       790,
+       206
+      ],
+      "menu": [
+       730,
+       10,
+       790,
+       50
+      ],
+      "viewmode": [
+       410,
+       69,
+       779,
+       107
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "button.step '09:30 - 10:30, Pratzeberg: The crisis on' under span.step-l",
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "layers": {
+     "free": [
+      16,
+      16,
+      488,
+      288
+     ],
+     "share": 0.3566,
+     "unobstructed": 0.4903,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 97
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 97
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Reckoning",
+       "w": 48
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       360,
+       800,
+       450
+      ],
+      "dispatch": [
+       0,
+       305,
+       800,
+       359
+      ],
+      "menu": [
+       730,
+       10,
+       790,
+       50
+      ],
+      "layers": [
+       502,
+       58,
+       790,
+       297
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "button.step '09:30 - 10:30, Pratzeberg: The crisis on' under span.step-l",
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "paper": {
+     "free": [
+      16,
+      16,
+      720,
+      272
+     ],
+     "share": 0.5006,
+     "unobstructed": 0.6283,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 97
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 97
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Reckoning",
+       "w": 48
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       337,
+       800,
+       450
+      ],
+      "dispatch": [
+       0,
+       282,
+       800,
+       336
+      ],
+      "menu": [
+       730,
+       10,
+       790,
+       50
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "button.step '09:30 - 10:30, Pratzeberg: The crisis on' under span.step-l",
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "panels": {
+     "free": [
+      288,
+      16,
+      720,
+      288
+     ],
+     "share": 0.3264,
+     "unobstructed": 0.4527,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 97
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 97
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Reckoning",
+       "w": 48
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "rail": [
+       0,
+       0,
+       272,
+       359
+      ],
+      "timebar": [
+       0,
+       360,
+       800,
+       450
+      ],
+      "dispatch": [
+       272,
+       305,
+       800,
+       359
+      ],
+      "menu": [
+       730,
+       10,
+       790,
+       50
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "button.step '09:30 - 10:30, Pratzeberg: The crisis on' under span.step-l",
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "dossier": {
+     "free": [
+      16,
+      64,
+      424,
+      344
+     ],
+     "share": 0.3173,
+     "unobstructed": 0.4469,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 97
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 97
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Reckoning",
+       "w": 48
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       360,
+       800,
+       450
+      ],
+      "menu": [
+       370,
+       10,
+       430,
+       50
+      ],
+      "drawer": [
+       440,
+       0,
+       800,
+       359
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "button.step '09:30 - 10:30, Pratzeberg: The crisis on' under span.step-l",
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "tour": {
+     "free": [
+      16,
+      16,
+      720,
+      176
+     ],
+     "share": 0.3129,
+     "unobstructed": 0.469,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 97
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 97
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "The Pratzen",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Pratzeberg",
+       "w": 48
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Reckoning",
+       "w": 48
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       360,
+       800,
+       450
+      ],
+      "menu": [
+       730,
+       10,
+       790,
+       50
+      ],
+      "tourbar": [
+       20,
+       194,
+       780,
+       351
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "watch": {
+     "free": [
+      16,
+      16,
+      784,
+      312
+     ],
+     "share": 0.6315,
+     "unobstructed": 0.7257,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "layers": {
+       "depth": 2,
+       "state": "hidden",
+       "via": ".vm-btn[data-vm=\"study\"] > #menubtn"
+      },
+      "paperMap": {
+       "depth": 2,
+       "state": "hidden",
+       "via": ".vm-btn[data-vm=\"study\"] > #menubtn"
+      },
+      "panels": {
+       "depth": 2,
+       "state": "hidden",
+       "via": ".vm-btn[data-vm=\"study\"] > #menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 2,
+       "state": "hidden",
+       "via": ".vm-btn[data-vm=\"study\"] > #menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 3,
+       "state": "hidden",
+       "via": ".vm-btn[data-vm=\"study\"] > #menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 2,
+       "state": "hidden",
+       "via": ".vm-btn[data-vm=\"study\"] > #menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 97
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 97
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "The Pratzen",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Pratzeberg",
+       "w": 48
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 34
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Reckoning",
+       "w": 48
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       326,
+       800,
+       450
+      ],
+      "viewmode": [
+       546,
+       329,
+       717,
+       363
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "clean": {
+     "free": [
+      16,
+      64,
+      784,
+      392
+     ],
+     "share": 0.6997,
+     "unobstructed": 0.9833,
+     "reach": {
+      "play": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "clock": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "phases": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "presentation": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "layers": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "paperMap": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "panels": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "follow": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "vantages": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "help": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "sources": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "tour": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "events": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "eyes": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "speeds": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      }
+     },
+     "cut": [],
+     "overlaps": [],
+     "panels": {
+      "viewmode": [
+       314,
+       14,
+       486,
+       48
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [],
+     "outside": []
+    }
+   },
+   "railClock": 540,
+   "errors": []
+  },
+  {
+   "build": "after",
+   "vp": "1024x600",
+   "states": {
+    "welcome": {
+     "free": [
+      16,
+      16,
+      944,
+      496
+     ],
+     "share": 0.725,
+     "unobstructed": 0.4795,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 125
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 125
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "The Pratzen",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 46
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       510,
+       1024,
+       600
+      ],
+      "card": [
+       212,
+       126,
+       812,
+       499
+      ],
+      "menu": [
+       954,
+       10,
+       1014,
+       50
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "study-0400": {
+     "free": [
+      16,
+      16,
+      944,
+      440
+     ],
+     "share": 0.6404,
+     "unobstructed": 0.76,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 125
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 125
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "The Pratzen",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 46
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       510,
+       1024,
+       600
+      ],
+      "dispatch": [
+       0,
+       455,
+       1024,
+       509
+      ],
+      "menu": [
+       954,
+       10,
+       1014,
+       50
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "study": {
+     "free": [
+      16,
+      16,
+      944,
+      440
+     ],
+     "share": 0.6404,
+     "unobstructed": 0.76,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 125
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 125
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 46
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       510,
+       1024,
+       600
+      ],
+      "dispatch": [
+       0,
+       455,
+       1024,
+       509
+      ],
+      "menu": [
+       954,
+       10,
+       1014,
+       50
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "sheet-open": {
+     "free": [
+      16,
+      16,
+      944,
+      96
+     ],
+     "share": 0.1208,
+     "unobstructed": 0.1867,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 125
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 125
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 46
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       510,
+       1024,
+       600
+      ],
+      "dispatch": [
+       0,
+       113,
+       1024,
+       509
+      ],
+      "menu": [
+       954,
+       10,
+       1014,
+       50
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "menu": {
+     "free": [
+      16,
+      16,
+      608,
+      440
+     ],
+     "share": 0.4085,
+     "unobstructed": 0.6665,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "layers": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "paperMap": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "panels": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#panelsbtn"
+      },
+      "tour": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 125
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 125
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 46
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       510,
+       1024,
+       600
+      ],
+      "dispatch": [
+       0,
+       455,
+       1024,
+       509
+      ],
+      "tools": [
+       623,
+       58,
+       1014,
+       206
+      ],
+      "menu": [
+       954,
+       10,
+       1014,
+       50
+      ],
+      "viewmode": [
+       634,
+       69,
+       1003,
+       107
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "layers": {
+     "free": [
+      16,
+      16,
+      712,
+      440
+     ],
+     "share": 0.4803,
+     "unobstructed": 0.5763,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 125
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 125
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 46
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       510,
+       1024,
+       600
+      ],
+      "dispatch": [
+       0,
+       455,
+       1024,
+       509
+      ],
+      "menu": [
+       954,
+       10,
+       1014,
+       50
+      ],
+      "layers": [
+       726,
+       58,
+       1014,
+       447
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "button.lp-row.layer-btn 'Position confidenceEach formation's posi' under button#dgrip.dgrip",
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "paper": {
+     "free": [
+      16,
+      16,
+      944,
+      440
+     ],
+     "share": 0.6404,
+     "unobstructed": 0.76,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 125
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 125
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 46
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       510,
+       1024,
+       600
+      ],
+      "dispatch": [
+       0,
+       455,
+       1024,
+       509
+      ],
+      "menu": [
+       954,
+       10,
+       1014,
+       50
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "panels": {
+     "free": [
+      288,
+      16,
+      944,
+      440
+     ],
+     "share": 0.4527,
+     "unobstructed": 0.5581,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 125
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 125
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 46
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "rail": [
+       0,
+       0,
+       272,
+       509
+      ],
+      "timebar": [
+       0,
+       510,
+       1024,
+       600
+      ],
+      "dispatch": [
+       272,
+       455,
+       1024,
+       509
+      ],
+      "menu": [
+       954,
+       10,
+       1014,
+       50
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "dossier": {
+     "free": [
+      16,
+      64,
+      648,
+      496
+     ],
+     "share": 0.4444,
+     "unobstructed": 0.549,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 125
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 125
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 46
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       510,
+       1024,
+       600
+      ],
+      "menu": [
+       594,
+       10,
+       654,
+       50
+      ],
+      "drawer": [
+       664,
+       0,
+       1024,
+       509
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "tour": {
+     "free": [
+      16,
+      16,
+      944,
+      328
+     ],
+     "share": 0.4713,
+     "unobstructed": 0.6537,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "layers": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "paperMap": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "panels": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 2,
+       "state": "hidden",
+       "via": "#menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 1,
+       "state": "hidden",
+       "via": "#menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 125
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 125
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "The Pratzen",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 46
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       510,
+       1024,
+       600
+      ],
+      "menu": [
+       954,
+       10,
+       1014,
+       50
+      ],
+      "tourbar": [
+       132,
+       344,
+       892,
+       501
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "watch": {
+     "free": [
+      16,
+      16,
+      1008,
+      480
+     ],
+     "share": 0.7492,
+     "unobstructed": 0.82,
+     "reach": {
+      "play": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "clock": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "phases": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "presentation": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "layers": {
+       "depth": 2,
+       "state": "hidden",
+       "via": ".vm-btn[data-vm=\"study\"] > #menubtn"
+      },
+      "paperMap": {
+       "depth": 2,
+       "state": "hidden",
+       "via": ".vm-btn[data-vm=\"study\"] > #menubtn"
+      },
+      "panels": {
+       "depth": 2,
+       "state": "hidden",
+       "via": ".vm-btn[data-vm=\"study\"] > #menubtn"
+      },
+      "follow": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "vantages": {
+       "depth": 2,
+       "state": "hidden",
+       "via": ".vm-btn[data-vm=\"study\"] > #menubtn"
+      },
+      "help": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "sources": {
+       "depth": 3,
+       "state": "hidden",
+       "via": ".vm-btn[data-vm=\"study\"] > #menubtn > #panelsbtn"
+      },
+      "tour": {
+       "depth": 2,
+       "state": "hidden",
+       "via": ".vm-btn[data-vm=\"study\"] > #menubtn"
+      },
+      "events": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "eyes": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "speeds": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      }
+     },
+     "cut": [
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Allied Advance",
+       "w": 125
+      },
+      {
+       "el": "button.act-btn",
+       "why": "ellipsis",
+       "text": "The Pratzen Strike",
+       "w": 125
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Sokolnitz",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "The Pratzen",
+       "w": 46
+      },
+      {
+       "el": "span.step-l",
+       "why": "ellipsis",
+       "text": "Olmütz road",
+       "w": 46
+      }
+     ],
+     "overlaps": [],
+     "panels": {
+      "timebar": [
+       0,
+       491,
+       1024,
+       600
+      ],
+      "viewmode": [
+       546,
+       494,
+       717,
+       528
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [
+      "div#timerail.timerail 'Battle clock' under button.ev-mark.al"
+     ],
+     "outside": []
+    },
+    "clean": {
+     "free": [
+      16,
+      64,
+      1008,
+      544
+     ],
+     "share": 0.775,
+     "unobstructed": 0.9902,
+     "reach": {
+      "play": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "clock": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "phases": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "presentation": {
+       "depth": 0,
+       "state": "ok",
+       "via": null
+      },
+      "layers": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "paperMap": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "panels": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "follow": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "vantages": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "help": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "sources": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "tour": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "events": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "eyes": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      },
+      "speeds": {
+       "depth": null,
+       "state": "hidden",
+       "via": null
+      }
+     },
+     "cut": [],
+     "overlaps": [],
+     "panels": {
+      "viewmode": [
+       426,
+       14,
+       598,
+       48
+      ]
+     },
+     "small": [],
+     "under24": [],
+     "covered": [],
+     "outside": []
+    }
+   },
+   "railClock": 540,
+   "errors": []
+  }
+ ],
+ "cover": [
+  {
+   "build": "after",
+   "vp": "390x844",
+   "map": "hybrid",
+   "at": "04:00",
+   "free": [
+    16,
+    64,
+    376,
+    560
+   ],
+   "counters": 0.2031,
+   "all": 0.3392,
+   "countersFrame": 0.2031,
+   "n": 14,
+   "items": 24,
+   "dropped": 16,
+   "names": [
+    "XXXX FR B",
+    "XXXX RU B",
+    "XXX RU C",
+    "XXX FR C",
+    "XXX AT B",
+    "XXX RU B",
+    "XXX FR B",
+    "XXX FR B",
+    "XXX RU B",
+    "XXX FR C",
+    "XXX FR B",
+    "XXX RU B",
+    "XXX FR C III Corps (detachment)",
+    "XX FR B"
+   ],
+   "named": 1,
+   "events": []
+  },
+  {
+   "build": "after",
+   "vp": "390x844",
+   "map": "hybrid",
+   "at": "09:00",
+   "free": [
+    16,
+    64,
+    376,
+    560
+   ],
+   "counters": 0.1103,
+   "all": 0.1589,
+   "countersFrame": 0.1103,
+   "n": 7,
+   "items": 11,
+   "dropped": 6,
+   "names": [
+    "XXXX RU B",
+    "XXX RU C",
+    "XX AT C",
+    "XX RU B",
+    "XX FR B Saint-Hilaire",
+    "XX RU C",
+    "XX RU B"
+   ],
+   "named": 1,
+   "events": []
+  },
+  {
+   "build": "after",
+   "vp": "390x844",
+   "map": "hybrid",
+   "at": "16:00",
+   "free": [
+    16,
+    64,
+    376,
+    600
+   ],
+   "counters": 0.0607,
+   "all": 0.1219,
+   "countersFrame": 0.0607,
+   "n": 5,
+   "items": 10,
+   "dropped": 5,
+   "names": [
+    "XXXX FR B",
+    "XXX RU B",
+    "XXX FR C",
+    "XXX FR C",
+    "XX FR B"
+   ],
+   "named": 0,
+   "events": []
+  },
+  {
+   "build": "after",
+   "vp": "390x844",
+   "map": "staff",
+   "at": "04:00",
+   "free": [
+    16,
+    64,
+    376,
+    560
+   ],
+   "counters": 0.2027,
+   "all": 0.394,
+   "countersFrame": 0.2027,
+   "n": 14,
+   "items": 28,
+   "dropped": 12,
+   "names": [
+    "XXXX FR B",
+    "XXXX RU B",
+    "XXX RU C",
+    "XXX FR C",
+    "XXX AT B",
+    "XXX RU B",
+    "XXX FR B",
+    "XXX FR B",
+    "XXX RU B",
+    "XXX FR C",
+    "XXX FR B",
+    "XXX RU B",
+    "XXX FR C III Corps (detachment)",
+    "XX FR B"
+   ],
+   "named": 1,
+   "events": []
+  },
+  {
+   "build": "after",
+   "vp": "390x844",
+   "map": "staff",
+   "at": "09:00",
+   "free": [
+    16,
+    64,
+    376,
+    560
+   ],
+   "counters": 0.2463,
+   "all": 0.3349,
+   "countersFrame": 0.2463,
+   "n": 14,
+   "items": 21,
+   "dropped": 12,
+   "names": [
+    "XXXX FR B Imperial Headquarters",
+    "XXXX RU B",
+    "XXX RU C",
+    "XXX FR C IV Corps",
+    "XXX AT C",
+    "XXX RU B",
+    "XXX FR B",
+    "XXX FR B",
+    "XXX RU C",
+    "XXX FR C",
+    "XXX FR B",
+    "XXX RU C",
+    "XXX FR C III Corps (detachment)",
+    "XX FR B"
+   ],
+   "named": 3,
+   "events": []
+  },
+  {
+   "build": "after",
+   "vp": "390x844",
+   "map": "staff",
+   "at": "16:00",
+   "free": [
+    16,
+    64,
+    376,
+    600
+   ],
+   "counters": 0.1628,
+   "all": 0.2492,
+   "countersFrame": 0.1628,
+   "n": 14,
+   "items": 21,
+   "dropped": 12,
+   "names": [
+    "XXXX FR B",
+    "XXXX RU C",
+    "XXX RU B",
+    "XXX FR C",
+    "XXX AT C",
+    "XXX RU C",
+    "XXX FR C",
+    "XXX FR B",
+    "XXX RU B",
+    "XXX FR C",
+    "XXX FR C",
+    "XXX RU C",
+    "XXX FR C",
+    "XX FR B"
+   ],
+   "named": 0,
+   "events": []
+  },
+  {
+   "build": "after",
+   "vp": "844x390",
+   "map": "hybrid",
+   "at": "04:00",
+   "free": [
+    16,
+    136,
+    832,
+    288
+   ],
+   "counters": 0.1803,
+   "all": 0.2505,
+   "countersFrame": 0.1803,
+   "n": 13,
+   "items": 20,
+   "dropped": 18,
+   "names": [
+    "XXXX FR B",
+    "XXXX RU B",
+    "XXX RU C",
+    "XXX FR C",
+    "XXX AT B",
+    "XXX RU B",
+    "XXX FR B",
+    "XXX FR B",
+    "XXX RU B",
+    "XXX FR C",
+    "XXX FR B",
+    "XXX RU B",
+    "XX FR B"
+   ],
+   "named": 0,
+   "events": []
+  },
+  {
+   "build": "after",
+   "vp": "844x390",
+   "map": "hybrid",
+   "at": "09:00",
+   "free": [
+    16,
+    136,
+    832,
+    288
+   ],
+   "counters": 0.2227,
+   "all": 0.2988,
+   "countersFrame": 0.2227,
+   "n": 14,
+   "items": 20,
+   "dropped": 14,
+   "names": [
+    "XXXX RU B",
+    "XXX RU B",
+    "XXX RU C",
+    "XX AT C",
+    "XX RU B",
+    "XX FR C Vandamme",
+    "XX FR B",
+    "XX FR B",
+    "XX RU C",
+    "XX RU B",
+    "XX FR B",
+    "XX FR C",
+    "XX FR C",
+    "X RU B"
+   ],
+   "named": 1,
+   "events": []
+  },
+  {
+   "build": "after",
+   "vp": "844x390",
+   "map": "hybrid",
+   "at": "16:00",
+   "free": [
+    16,
+    136,
+    832,
+    288
+   ],
+   "counters": 0.1842,
+   "all": 0.2577,
+   "countersFrame": 0.1842,
+   "n": 10,
+   "items": 16,
+   "dropped": 5,
+   "names": [
+    "XXXX FR B",
+    "XXXX RU C",
+    "XX RU C",
+    "XX RU C",
+    "XX FR B",
+    "XX FR B",
+    "XX AT B",
+    "XX FR B",
+    "X RU C",
+    "X FR B"
+   ],
+   "named": 0,
+   "events": []
+  },
+  {
+   "build": "after",
+   "vp": "844x390",
+   "map": "staff",
+   "at": "04:00",
+   "free": [
+    16,
+    136,
+    832,
+    288
+   ],
+   "counters": 0.1277,
+   "all": 0.2463,
+   "countersFrame": 0.1277,
+   "n": 13,
+   "items": 21,
+   "dropped": 17,
+   "names": [
+    "XXXX FR B",
+    "XXXX RU B",
+    "XXX RU C",
+    "XXX FR C",
+    "XXX AT B",
+    "XXX RU B",
+    "XXX FR B",
+    "XXX FR B",
+    "XXX RU B",
+    "XXX FR C",
+    "XXX FR B",
+    "XXX RU B",
+    "XX FR B"
+   ],
+   "named": 0,
+   "events": []
+  },
+  {
+   "build": "after",
+   "vp": "844x390",
+   "map": "staff",
+   "at": "09:00",
+   "free": [
+    16,
+    136,
+    832,
+    288
+   ],
+   "counters": 0.2135,
+   "all": 0.2868,
+   "countersFrame": 0.2135,
+   "n": 13,
+   "items": 20,
+   "dropped": 10,
+   "names": [
+    "XXXX FR B Imperial Headquarters",
+    "XXXX RU B",
+    "XXX RU C",
+    "XXX FR C IV Corps",
+    "XXX AT C",
+    "XXX RU B",
+    "XXX FR B",
+    "XXX FR B",
+    "XXX RU C",
+    "XXX FR C",
+    "XXX FR B",
+    "XXX RU C",
+    "XX FR B"
+   ],
+   "named": 2,
+   "events": []
+  },
+  {
+   "build": "after",
+   "vp": "844x390",
+   "map": "staff",
+   "at": "16:00",
+   "free": [
+    16,
+    136,
+    832,
+    288
+   ],
+   "counters": 0.1865,
+   "all": 0.2425,
+   "countersFrame": 0.1865,
+   "n": 14,
+   "items": 20,
+   "dropped": 11,
+   "names": [
+    "XXXX FR B",
+    "XXXX RU C",
+    "XXX RU B",
+    "XXX FR C",
+    "XXX AT C",
+    "XXX RU C",
+    "XXX FR C",
+    "XXX FR B",
+    "XXX RU B",
+    "XXX FR C",
+    "XXX FR C",
+    "XXX RU C",
+    "XXX FR C",
+    "XX FR B"
+   ],
+   "named": 0,
+   "events": []
+  }
+ ]
+}

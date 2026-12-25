@@ -485,9 +485,13 @@ async function interact(page,it,vp){
     AT="nowtab"; if(!LEGACY) LIVE.nowtab=await require("./nowtab.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" nowtab"),{log:s=>console.log(s)});
     /* the December 2026 roadmap's PR 4 (MA-16, MA-32; tools/visual/paperframe.js, which judges it too): the paper map framed on the battle */
     AT="paperframe"; if(!LEGACY) LIVE.paperframe=await require("./paperframe.js").runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" paperframe"+(dev?" ("+dev+")":""),dev),{selftestOnly:SELFTEST_ONLY,log:s=>console.log(s)});
+    /* the December 2026 roadmap's PR 5, part 1 (MA-19; tools/visual/smallwin.js, which judges it too): the small windows, by clicks, keys and taps */
+    AT="smallwin"; if(!LEGACY) LIVE.smallwin=await require("./smallwin.js").runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" smallwin"+(dev?" ("+dev+")":""),dev),{log:s=>console.log(s)});
     /* the December 2026 audit's MA-05 and MA-17 (tools/visual/trail.js, which judges it too): from a formation to its source and back, 1280 x 720: every
        full dossier measured, the way back, the links, each plotted position's basis, and nothing of it under a reading that does not know the formation */
     AT="trail"; if(!LEGACY) LIVE.trail=await require("./trail.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" trail"),{log:s=>console.log(s)});
+    /* the December 2026 roadmap's PR 5, parts 2 to 4 (MA-20, UA-14; tools/visual/phonemap.js, which judges it too): a phone's counters and events, by taps, keys and a pointer */
+    AT="phonemap"; if(!LEGACY) LIVE.phonemap=await require("./phonemap.js").runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" phonemap"+(dev?" ("+dev+")":""),dev),{log:s=>console.log(s),selftestOnly:SELFTEST_ONLY});
     /* the December 2026 audit's MA-23 (tools/visual/tabtour.js, which judges it too): the Tab key twice round the page, by real presses */
     AT="tabtour"; if(!LEGACY) LIVE.tabtour=await require("./tabtour.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" tabtour"),{log:s=>console.log(s)});
     /* Stage 8, implementation PR 8C (decision 240 (a); docs/STAGE8_SPEC.md sections 3.5 and 15): the map layer in motion. On a page of its own at
@@ -636,6 +640,15 @@ async function interact(page,it,vp){
         const ts=getComputedStyle(t).display!=="none"&&a.width>0, ds=getComputedStyle(d).display!=="none"&&b.width>0;
         return {docked:docked, rail:!document.body.classList.contains("rail-hidden"), tools:ts, card:ds, toolsBottom:+a.bottom.toFixed(1), cardTop:+b.top.toFixed(1),
           over:ts&&ds&&Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)}; })));
+      /* the December 2026 roadmap's PR 5 (the owner's word of 25 December 2026): in this window the tools stand behind the Menu. Its button, by a real click with the Panels open: shown and clear of the
+         card before; then the tools shown, whole on the window, clear of the card, the rail and the timeline, and every one of them pressable; then closed again */
+      if(await first.evaluate(()=>typeof SMALL!=="undefined"&&SMALL===true)){
+        const box=()=>first.evaluate(()=>{ const g=e=>{ if(!e) return null; const c=getComputedStyle(e), r=e.getBoundingClientRect(); return c.display!=="none"&&c.visibility!=="hidden"&&r.width>0&&r.height>0?[r.left,r.top,r.right,r.bottom].map(v=>+v.toFixed(1)):null; };
+          const T=document.getElementById("tools"), B=[].slice.call(T.querySelectorAll("button")).filter(b=>g(b));
+          return {menu:g(document.getElementById("menubtn")), tools:g(T), card:g(document.querySelector(".dispatch")), rail:document.body.classList.contains("rail-hidden")?null:g(document.querySelector(".rail")), bar:g(document.querySelector(".timebar")), w:innerWidth, h:innerHeight,
+            n:B.length, under:B.filter(b=>{ const r=b.getBoundingClientRect(), t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2); return !(t&&(t===b||b.contains(t))); }).map(b=>b.textContent.trim().slice(0,20))}; });
+        await first.waitForTimeout(500);   /* the rail slid in */
+        const M={shut:await box()}; await first.click("#menubtn",{timeout:120000}); await first.waitForTimeout(400); M.open=await box(); await first.click("#menubtn",{timeout:120000}); await first.waitForTimeout(400); M.end=await box(); NR[NR.length-1].menu=M; }
       await size(700,800);
       /* decision 174 (the owner's answer): at 700 px in Study at 05:00 (the plateau reading due), with the rail hidden, the dispatch card shows the
          reading whole inside it; the caption shows none cut */

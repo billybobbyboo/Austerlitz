@@ -1,0 +1,11 @@
+A copy of this build whose small range was stretched from 600.98 to 800.98 px of height, at 1024 x 768 (not built). Today, by the same measure, in small-windows-before.json: Study 36.0%, unobstructed 54.5%.
+tablet  1024x768  welcome     share 76.5% unobstructed 59.3% free 16,16,944,664 cut 5 overlaps 0
+tablet  1024x768  study-0400  share 69.9% unobstructed 81.3% free 16,16,944,608 cut 5 overlaps 0
+tablet  1024x768  study       share 69.9% unobstructed 81.3% free 16,16,944,608 cut 4 overlaps 0
+tablet  1024x768  sheet-open  share 17.0% unobstructed 22.4% free 16,16,944,160 cut 4 overlaps 0
+tablet  1024x768  menu        share 49.5% unobstructed 74.0% free 16,216,1008,608 cut 4 overlaps 0
+tablet  1024x768  layers      share 52.4% unobstructed 60.7% free 16,16,712,608 cut 4 overlaps 0
+tablet  1024x768  paper       share 69.9% unobstructed 81.3% free 16,16,944,608 cut 4 overlaps 0
+tablet  1024x768  panels      share 49.8% unobstructed 59.7% free 288,64,1008,608 cut 4 overlaps 0
+tablet  1024x768  dossier     share 48.2% unobstructed 57.1% free 16,64,648,664 cut 4 overlaps 0
+tablet  1024x768  tour        share 56.6% unobstructed 73.0% free 16,16,944,496 cut 5 overlaps 0

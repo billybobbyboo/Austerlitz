@@ -441,6 +441,15 @@ if(cerrs) process.exitCode=1;
   console.log("arrows and glyphs (decision 241): "+(aerr.length?aerr.length+" wrong":"the cap 16 px, the fill 0.62 and the casing a border on the movement arrows and their drawn-on parts (the border in the perspective presentations only), the glyphs at 64 px, every overlay ribbon and tick tested against the ground"));
   if(aerr.length) process.exitCode=1;
 }
+/* the December 2026 roadmap's PR 5, part 4: the phone held sideways draws the same map in decision 226's layout; a short window with a mouse does not */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
+  has(/function mlPhone\(\)\{ return PHONE\|\|SIDE; \}/,"app.js: the phone's map on another window than a phone's");
+  has(/var SIDE_Q="\(max-width:1079\.98px\) and \(max-height:430px\) and \(pointer:coarse\)"/,"app.js: the phone held sideways not a short window under a finger");
+  if((app.match(/syncPhone\(\); syncSide\(\);/g)||[]).length!==2) e.push("app.js: SIDE not read again with PHONE, at the start and at every resize");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("a phone held sideways (PR 5): "+(e.length?e.length+" wrong":"the phone's map under a finger, 430 px tall or less"));
+  if(e.length) process.exitCode=1;
+}
 /* Stage 8, implementation PR 8C (decision 240 (a); docs/STAGE8_SPEC.md sections 3.3, 7.2 and 15): the map layer in motion. The decided values
    in place (the re-placement pass every 333 ms, two passes with room before an item returns, the band of 8%, fades of 180 ms of wall-clock time,
    the far step at 1.5 times the eye's distance to its target); the motion read from the app's own state, never from a switch a harness sets;
@@ -1166,6 +1175,24 @@ if(cerrs) process.exitCode=1;
   console.log("the phone layout: "+(herr.length?herr.length+" wrong":"below 720 px the compact timeline, the phases listed, the sheets and the Menu, their words from LABELS; held landscape the phone's timeline (decisions 223-226)"));
   if(herr.length) process.exitCode=1;
 }
+/* the December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the small window, 721 to 1079 px wide and 431 to 600 px tall: one query in app.js and style.css, touching the phone's on one
+   side and the docked layout's on the other; the phone's sheet and Menu and nothing of its timeline (every rule of the block for these pieces alone); the grip and the
+   Menu shown, their presses at least 24 px; the sheet closed to one line, hidden but for its title; it and the Menu never open together. Its behaviour is the harness's live block "smallwin" */
+{
+  const src=fs.readFileSync('app.js','utf8'), serr=[], q=(/var SMALL_Q="([^"]+)"/.exec(src)||[])[1];
+  if(q!=="(min-width:720.02px) and (max-width:1079.98px) and (min-height:430.02px) and (max-height:600.98px)") serr.push("app.js: SMALL_Q is not the small window's query: "+q);
+  const B=allRules.filter(r=>r.media===q), decl=(sel,p)=>{ let v=null; B.filter(x=>x.sels.indexOf(sel)>=0).forEach(x=>declsOf(x.body).forEach(([k,w])=>{ if(k===p) v=w; })); return v; };
+  if(!B.length) serr.push("style.css: no @media "+q+" block (the small window)");
+  if(decl(".dgrip","display")!=="block"||decl("#menubtn","display")!=="inline-block"||decl(".tools","display")!=="none"||decl("body.menu-open .tools","display")!=="flex") serr.push("style.css: the small window's grip, Menu and tools are not the phone's");
+  [["#menubtn","min-height"],[".dgrip","height"],[".tools .t","min-height"],[".tools-vm .vm-btn","min-height"],[".railclose","min-height"]].forEach(([s,p])=>{ if(!(parseFloat(decl(s,p))>=24)) serr.push("style.css: "+s+" under 24 px high in a small window ("+decl(s,p)+")"); });
+  if(decl(".dispatch","height")!=="var(--ds)"||!(parseFloat(decl(":root","--ds"))<=60)||decl("body:not(.dsheet-open) .dispatch>*:not(.dgrip):not(h2)","display")!=="none"||decl("body.dsheet-open .dispatch","overflow-y")!=="auto") serr.push("style.css: the small window's sheet not closed to its title line, or not scrolling when open");
+  ["#prev","#next","#eyesbtn",".speeds",".tb-acts",".step","#phlist",".phlist"].forEach(s=>{ if(decl(s,"display")!==null||decl(s,"pointer-events")!==null) serr.push("style.css: "+s+" changed in a small window (its timeline is the desktop's)"); });
+  if(!/PHONE=want; SMALL=small;/.test(src)||!/small=!want&&is\(SMALL_Q\)/.test(src)) serr.push("app.js: PHONE and SMALL can both be true");
+  if(!/if\(open&&SMALL\) setMenu\(false,true\);/.test(src)||!/if\(open&&SMALL\) setDSheet\(false\);   \/\* PR 5: the tools/.test(src)) serr.push("app.js: the sheet and the Menu can stand open together in a small window");
+  serr.forEach(e=>console.log("  ! "+e));
+  console.log("the small window (PR 5): "+(serr.length?serr.length+" wrong":"721-1079 by 431-600 px, one query; the phone's sheet closed to its title and its Menu, never open together; the desktop's timeline"));
+  if(serr.length) process.exitCode=1;
+}
 /* Stage 8, implementation PR 8A (decision 253 (b); docs/STAGE8_SPEC.md section 13.2): the roads' and streams' ribbons wound facing up and drawn
    on both faces, and their widths the display convention recorded: half the widths they were built with, on the landscape and on the paper map.
    Whether each kind is drawn where it lies is the self-test's rendered check (ribbonVisibility) */
@@ -1224,6 +1251,22 @@ if(cerrs) process.exitCode=1;
   ierr.forEach(e=>console.log("  ! "+e));
   console.log("the phase's message under a layout's change and the far plate's token (8I): "+(ierr.length?ierr.length+" wrong":"placed again by every layout's change while seen, its 3.4 s untouched; the far plate's token 0.64 by sym.plate's rule, drawn by nothing since the tiers (decision 263 superseded, UI/UX step 2)"));
   if(ierr.length) process.exitCode=1;
+}
+/* the December 2026 roadmap's PR 5, part 2 (MA-20, UA-14): a phone's counters without their names but by the rule, nothing of it on a desktop's window. The behaviour is
+   tools/visual/phonemap.js's */
+{ const rd=f=>require("fs").readFileSync(__dirname+"/"+f,"utf8"), app=rd("app.js"), sym=rd("symbols.js"), css=rd("style.css"), e=[], has=(s,r,m)=>{ if(!r.test(s)) e.push(m); };
+  const rule=s=>{ const m=new RegExp("(?:^|\\n)"+s.replace(/[.]/g,"\\.")+"\\{([^}]*)\\}").exec(css); return m?m[1]:""; };
+  if(!/display:none/.test(rule(".mlc.mlc-bare .mlc-text"))||!/display:block/.test(rule(".mlc.mlc-bare.mlc-foc .mlc-text"))) e.push("style.css: a bare counter's name not hidden, or not shown with the focus");
+  if(!/padding-right:8px/.test(rule(".mlc.mlc-bare"))) e.push("style.css: a bare counter's box does not hold its grade and its status (8 px past the frame)");
+  if(/ellipsis|overflow:hidden/.test(rule(".mlc-wrap"))||!/white-space:normal/.test(rule(".mlc-wrap"))) e.push("style.css: a phone's name cut, not set on two lines");
+  has(app,/MLP\.on=mlPhone\(\); MLP\.ev=\{\};/,"app.js: the counters' rule on another window than a phone's");
+  has(app,/var bare=MLP\.on&&!\(sel\|\|MLP\.ev\[id\]\);/,"app.js: a counter's name by another rule than the selection and what a live event names");
+  has(app,/if\(!\(evWeight\(e,clock\)>MLT\.LIVE\)\|\|\(commandView!=="none"&&!\(e\.side===commandView&&evWindow\(e\)\[0\]<=clock\)\)\) return;/,"app.js: a live event by another threshold than the Landscape's, or a name that tells a headquarters what it does not know");
+  has(sym,/if\(!o\.full\) return h\+'<span class="mlc-text'\+\(o\.phone\?" mlc-wrap":""\)/,"symbols.js: a desktop's name plate changed");
+  has(sym,/\(o\.phone&&!o\.full&&ic\?'<span class="mlc-ic"/,"symbols.js: the status not on a phone's frame, or on a desktop's");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("a phone's counters (PR 5): "+(e.length?e.length+" wrong":"a name by the rule, whole on two lines, the status on the frame; the desktop's as they were"));
+  if(e.length) process.exitCode=1;
 }
 /* UI/UX roadmap step 2 (docs/UX_ART_AUDIT.md UA-01, UA-15, Direction A; the owner's decision of 15 November 2026, which supersedes decisions 284 (b)
    and 263 (a) where this needs it): the Landscape's label tiers as decided. In the source:
@@ -1286,6 +1329,18 @@ if(cerrs) process.exitCode=1;
   terr.forEach(e=>console.log("  ! "+e));
   console.log("the Landscape's label tiers (UI/UX step 2): "+(terr.length?terr.length+" wrong":"a live event above weight 0.3 on the accent plate, at t-live 13.5 px where the larger plate stands clear and never in the layout's box; the formations it names tier 2, placed first while the clock plays; every other label cased by 24 unblurred shadows of the keyline, on no plate; Watch's set tier 3 alone, never the focus; forced colours"));
   if(terr.length) process.exitCode=1;
+}
+/* the December 2026 roadmap's PR 5, part 3 (MA-20, UA-14): one event's words at a time on a phone, the marks a finger can find */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
+  has(/var ph=mlPhone\(\), one=ph\?mlPhoneEvent\(\):null;/,"app.js: one event's words on another window than a phone's");
+  has(/if\(!k\.labelOn\|\|\(ph&&k\.e\.id!==one\)\) return;/,"app.js: more than one event's words on a phone");
+  has(/function mlPhoneEvent\(\)\{ if\(selection&&selection\.kind==="e"\) return selection\.id; var e=leadEvent\(clock\); return e\?e\.id:null; \}/,"app.js: a phone's event not the one that leads the caption (or the one opened)");
+  const mp=/var SYM_MIN_PHONE=(\d+);/.exec(app); if(!mp||!(+mp[1]>=24&&+mp[1]<=40)) e.push("app.js: SYM_MIN_PHONE "+(mp&&mp[1])+", a mark under 24 px or over 40");
+  has(/var ph=mlPhone\(\), dp=ph&&mode==="staff";/,"app.js: the marks' deep tone elsewhere than on a phone's paper map");
+  has(/if\(!mlPhone\(\)\|\|!eventGroup\|\|!eventGroup\.visible\) return \[\];/,"app.js: a tap on an event's mark by the phone's rule off a phone");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("a phone's events (PR 5): "+(e.length?e.length+" wrong":"one event's words, the one that leads the caption or the one opened; the marks at least "+mp[1]+" px, deep on the paper map"));
+  if(e.length) process.exitCode=1;
 }
 /* UI/UX roadmap step 5 (docs/UX_ART_AUDIT.md UA-08, Direction B on the paper map): the paper plate. Its colours are the paper theme's variables and
    TOKENS.theme.paper.ink, never a literal; the cartouche reads the day as the rail's head gives it; no obstacle of the plate reaches MAPCAM's framing
