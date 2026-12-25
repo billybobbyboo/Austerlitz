@@ -1072,6 +1072,8 @@ function checkLive(live,opts){
   if(req("trail","from a formation to its source and back: the day-track in the first screen, its anchors, the way back, the links, every plotted position's basis (MA-05, MA-17)")) require("./trail.js").judge(live.trail).forEach(x=>f.push(x));
   /* the December 2026 audit's MA-23: the live block "nowtab" (tools/visual/nowtab.js) */
   if(req("nowtab","the Now tab begins with the phase: the title within 150 px of the tab bar at 1280 x 720 at every phase (MA-23)")) require("./nowtab.js").judge(live.nowtab).forEach(x=>f.push(x));
+  /* the December 2026 roadmap's PR 5, parts 2 to 4 (MA-20, UA-14): the live block "phonemap" (tools/visual/phonemap.js) */
+  if(req("phonemap","a phone's map, upright and sideways: the counters' cover at three hours on both maps, their names by the rule, one event's words at a time, each mark's tap, the readings, the focus, the hover, the phone turned while it plays (MA-20)")) require("./phonemap.js").judge(live.phonemap).forEach(x=>f.push(x));
   if(req("tips","the timeline's tips by real keys, mouse and touch (Stage 8, implementation PR 8A, decision 251)")){ const T=live.tips, b=[];
     const is=(o,k)=>!!(o&&o.tip&&o.tip===o[k]), none=o=>!!(o&&o.tip===null);
     if(!is(T.focus,"focusTip")) b.push("Tab to a marker showed no tip");

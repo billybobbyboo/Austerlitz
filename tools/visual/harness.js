@@ -490,6 +490,8 @@ async function interact(page,it,vp){
     /* the December 2026 audit's MA-05 and MA-17 (tools/visual/trail.js, which judges it too): from a formation to its source and back, 1280 x 720: every
        full dossier measured, the way back, the links, each plotted position's basis, and nothing of it under a reading that does not know the formation */
     AT="trail"; if(!LEGACY) LIVE.trail=await require("./trail.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" trail"),{log:s=>console.log(s)});
+    /* the December 2026 roadmap's PR 5, parts 2 to 4 (MA-20, UA-14; tools/visual/phonemap.js, which judges it too): a phone's counters and events, by taps, keys and a pointer */
+    AT="phonemap"; if(!LEGACY) LIVE.phonemap=await require("./phonemap.js").runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" phonemap"+(dev?" ("+dev+")":""),dev),{log:s=>console.log(s),selftestOnly:SELFTEST_ONLY});
     /* the December 2026 audit's MA-23 (tools/visual/tabtour.js, which judges it too): the Tab key twice round the page, by real presses */
     AT="tabtour"; if(!LEGACY) LIVE.tabtour=await require("./tabtour.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" tabtour"),{log:s=>console.log(s)});
     /* Stage 8, implementation PR 8C (decision 240 (a); docs/STAGE8_SPEC.md sections 3.5 and 15): the map layer in motion. On a page of its own at
