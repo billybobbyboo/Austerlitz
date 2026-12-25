@@ -1,6 +1,6 @@
 # New pages read for the history audit, December 2026
 
-The registers' own form (the head of `docs/step4-evidence/readings.md`): the source, the passage as printed, a translation, the grade and label, what it settles and what it does not, the map's texts it bears on, its status. 246 entries.
+The registers' own form (the head of `docs/step4-evidence/readings.md`): the source, the passage as printed, a translation, the grade and label, what it settles and what it does not, the map's texts it bears on, its status. 247 entries.
 **Every reader was a machine reader.** Nothing here was read by a person. The page image was the reading; text layers only found the pages. `[...]` marks a cut.
 Kutuzov's *Sbornik* of 1951, Sokolov (2006) and Duffy (1977) are, or may be, in copyright: only the page and a few words are given, and no page image is in this repository.
 
@@ -1988,6 +1988,16 @@ Read whole on page images in step 1: Stutterheim fr. pp. 5-128 and the twelve no
 | the dispositions and the Bulletin | `corr11_1863` p. 442, n451; pp. 447-449, n456-n458 | "l'aile droite en avant"; HE.19 |
 
 Not opened then or later: Gallica, HathiTrust, prlib.ru, elib.shpl.ru, dlib.rsl.ru, ÖNB (viewer.onb.ac.at, anno.onb.ac.at): each tried once on 25 December 2026 and refused or did not answer.
+
+### HG.7 `wurzbach12.p387-397.two-kolowrats`
+- **source**: Wurzbach, *Biographisches Lexikon des Kaiserthums Oesterreich*, vol. 12 (Vienna 1864), archive.org `biographischesle12wurz`, p. 387 (leaf n387), p. 396 (n378), p. 397 (n408; the leaves of this scan are out of order); images: https://archive.org/download/biographischesle12wurz/page/n387.jpg, https://archive.org/download/biographischesle12wurz/page/n378.jpg, https://archive.org/download/biographischesle12wurz/page/n408.jpg. With `schoenhals1873`, p. 143 (n147): https://archive.org/download/derkriegindeuts00schgoog/page/n147.jpg
+- **quote** (read on: page image): Johann Karl: „Am 28. October 1800 wurde K. General-Feldzeugmeister"; from 1803 he held the general command in Bohemia, „auf welchem er besondere Umsicht entwickelte, als er den Erzherzog Ferdinand auf seinem Rückzuge durch Franken und in dessen Unternehmung gegen die mährische Grenze unterstützte". Vincenz Maria Kolowrat-Liebsteinsky: „am 28. Februar 1797 Feldmarschall-Lieutenant [...] kam 1805 als Commandirender nach Siebenbürgen und wurde am 16. September 1808 Feldzeugmeister". Schönhals: „Unterdessen beschloss der FZM. Graf Kolowrat [...] sich bei Pilsen aufzustellen"
+- **translation**: "On 28 October 1800 K. became Feldzeugmeister"; "in which [post] he showed special care when he supported Archduke Ferdinand on his retreat through Franconia and in his undertaking against the Moravian border". "On 28 February 1797 Feldmarschall-Leutnant [...] came in 1805 to Transylvania as commanding general and on 16 September 1808 became Feldzeugmeister". "Meanwhile the FZM Count Kolowrat decided to take post by Pilsen"
+- **grade**: C (a dictionary of 1864; Schönhals B). **label**: disputed
+- **settles**: That two Counts Kollowrat were generals in 1805. Johann Karl, the map's man, was FZM and held the command in Bohemia that autumn. Vincenz was FML, the rank Schönhals (p. 177) and Kutuzov (1951, p. 256) give to the commander of the IV Column.
+- **does not settle**: Which of them was at Austerlitz. No account of the battle read gives a first name. The dictionary does not place Vincenz there. The Soviet editors' index (Kutuzov 1951, p. 552) names Johann Karl, but as a lieutenant-general.
+- **bears on**: FORMATIONS.kollo.commander, FORMATIONS.col4.commander; `test.js` holds "FZM" by an assertion
+- **status**: the second reader's find, read again by the lead reader on the images, 25 December 2026, history audit; not read by a person
 
 ## HH. Step 3: pages used for statements outside the step 2 list
 
