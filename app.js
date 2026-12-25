@@ -10688,6 +10688,8 @@ function bindPhone(){
   var ns=document.getElementById("now-show"); if(ns) ns.addEventListener("click",function(){ setDispatchVisible(true); focusTo(["d-title","play"]); });   /* Stage 6 (CL-UX-12) */
   syncPhone();
 }
+/* the December 2026 roadmap's PR 5: whether the map layer draws a phone's map (its counters' names and its events' words by the phone's rule) */
+function mlPhone(){ return PHONE; }
 /* the final audits' Stage 6, WP-09 (CL-UX-12): the Now tab's hint while the phase text is hidden: until Stage 6 one sentence told a visitor to
    press D (a key that does nothing with the single-key shortcuts off, and none for a pointer or a finger) and called the opening the guided tour */
 function paintNowOff(){
