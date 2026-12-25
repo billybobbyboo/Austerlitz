@@ -154,12 +154,15 @@ Framing: the map items inside the free area (a floor). Drops: the items with no 
 
 ## 6. The two new fixed views and their limits
 
-`small-800x450` and `small-1024x600`, Study at 09:00, in `check:visual`. As measured, unobstructed rounded down to 0.1 point; accepted by the owner on 25 December 2026.
+`small-800x450` and `small-1024x600`, Study at 09:00, in `check:visual`. As measured on GitHub's browser (Chromium 141), rounded down to 0.1 point; accepted by the owner on 25 December 2026.
 
 | Case | Drops, at most | Unobstructed, at least | at 1280 x 720 after a resize | The map's share, at least (measured) | Old build's share |
 |---|---|---|---|---|---|
-| `small-800x450` | 15 | 0.681 (0.6814) | 0.630 (0.6301) | 0.532 (0.532) | 0.180 |
-| `small-1024x600` | 10 | 0.760 (0.7600) | 0.630 (0.6301) | 0.640 (0.640) | 0.314 |
+| `small-800x450` | 16 (16) | 0.681 (0.6814) | 0.629 (0.6291) | 0.531 (0.5319) | 0.180 |
+| `small-1024x600` | 10 (10) | 0.760 (0.7600) | 0.629 (0.6291) | 0.640 (0.6404) | 0.314 |
+
+The limits were first set from the browser here (Chromium 159), which reads slightly more: 15 drops and a share of 0.532 at 800 x 450, 0.6301 after the resize. GitHub's first full run failed on those four lines, and the owner agreed to GitHub's figures the same day.
+The one label more that finds no room on GitHub's browser is the Russian Guard cavalry's name.
 
 ## 7. The desktop is identical
 
@@ -197,6 +200,7 @@ The pictures: 0 pixels differ in 29 of the 35; in the other six 6 to 13 pixels, 
 | 6 | the live block `phonemap`, the negative controls and the desktop's comparison |
 | 7 | the records |
 | 8 | the two older checks' question (section 5) and the owner's answers |
+| 9 | the two new views' limits as GitHub's browser measures them (section 6) |
 
 Each of parts 1 to 4 was reverted alone on a scratch copy: git takes it out without a conflict, the page it leaves equals a fresh build, and `css-test.js` passes. The live block that guards the part then fails,
 as it should, until its checks are taken out too.

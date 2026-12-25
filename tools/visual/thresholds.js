@@ -271,12 +271,12 @@ PHONE.framing["zoom-320x256-explore"]=1; PHONE.framing["zoom-400x225-explore"]=0
 PHONE.cutAllow["zoom-320x256-explore"]=[]; PHONE.cutAllow["zoom-400x225-explore"]=[];
 PHONE.reachAllow["zoom-320x256-explore"]=Object.assign({},TWO); PHONE.reachAllow["zoom-400x225-explore"]=Object.assign({},TWO);
 /* The December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the two small windows in Study at 09:00 (cases.js small-800x450, small-1024x600), new cases, their limits as
-   the build that adds them measures them (rounded down to 0.1 point; the drops as measured), accepted by the owner on 25 December 2026: unobstructed 0.6814 and 0.7600,
-   and 0.6301 once each page is resized to 1280 x 720; drops 15 and 10; the map's share of the window (measure.js mapShare; on the build before 0.180 and
-   0.314; the owner's bar 0.45) */
-UNOBSTRUCTED["small-800x450"]=[0.681,0.630]; UNOBSTRUCTED["small-1024x600"]=[0.760,0.630];
-DROP_LIMIT["small-800x450"]=15; DROP_LIMIT["small-1024x600"]=10;
-const MAP_SHARE={"small-800x450":0.532, "small-1024x600":0.640}; module.exports.MAP_SHARE=MAP_SHARE;
+   the build that adds them measures them on GitHub's browser, Chromium 141 (rounded down to 0.1 point; the drops as measured), accepted by the owner on 25 December 2026: unobstructed
+   0.6814 and 0.7600, and 0.6291 once each page is resized to 1280 x 720; drops 16 and 10; the map's share of the window 0.5319 and 0.6404 (measure.js mapShare; on the build before 0.180
+   and 0.314; the owner's bar 0.45). Until GitHub's first run they were Chromium 159's: 15 drops and 0.532 at 800 x 450, 0.6301 after the resize */
+UNOBSTRUCTED["small-800x450"]=[0.681,0.629]; UNOBSTRUCTED["small-1024x600"]=[0.760,0.629];
+DROP_LIMIT["small-800x450"]=16; DROP_LIMIT["small-1024x600"]=10;
+const MAP_SHARE={"small-800x450":0.531, "small-1024x600":0.640}; module.exports.MAP_SHARE=MAP_SHARE;
 module.exports.PHONE=PHONE;
 /* Stage 4B (docs/STAGE4_SPEC.md section A.6): the Stage 0 darkness limit, and the views the harness renders through the day without
    the shadow toe: [case, clock or null (the case's own), factor or null (the case's own)]. New */
