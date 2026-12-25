@@ -1321,6 +1321,18 @@ if(cerrs) process.exitCode=1;
   console.log("the Landscape's label tiers (UI/UX step 2): "+(terr.length?terr.length+" wrong":"a live event above weight 0.3 on the accent plate, at t-live 13.5 px where the larger plate stands clear and never in the layout's box; the formations it names tier 2, placed first while the clock plays; every other label cased by 24 unblurred shadows of the keyline, on no plate; Watch's set tier 3 alone, never the focus; forced colours"));
   if(terr.length) process.exitCode=1;
 }
+/* the December 2026 roadmap's PR 5, part 3 (MA-20, UA-14): one event's words at a time on a phone, the marks a finger can find */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
+  has(/var ph=mlPhone\(\), one=ph\?mlPhoneEvent\(\):null;/,"app.js: one event's words on another window than a phone's");
+  has(/if\(!k\.labelOn\|\|\(ph&&k\.e\.id!==one\)\) return;/,"app.js: more than one event's words on a phone");
+  has(/function mlPhoneEvent\(\)\{ if\(selection&&selection\.kind==="e"\) return selection\.id; var e=leadEvent\(clock\); return e\?e\.id:null; \}/,"app.js: a phone's event not the one that leads the caption (or the one opened)");
+  const mp=/var SYM_MIN_PHONE=(\d+);/.exec(app); if(!mp||!(+mp[1]>=24&&+mp[1]<=40)) e.push("app.js: SYM_MIN_PHONE "+(mp&&mp[1])+", a mark under 24 px or over 40");
+  has(/var ph=mlPhone\(\), dp=ph&&mode==="staff";/,"app.js: the marks' deep tone elsewhere than on a phone's paper map");
+  has(/if\(!mlPhone\(\)\|\|!eventGroup\|\|!eventGroup\.visible\) return \[\];/,"app.js: a tap on an event's mark by the phone's rule off a phone");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("a phone's events (PR 5): "+(e.length?e.length+" wrong":"one event's words, the one that leads the caption or the one opened; the marks at least "+mp[1]+" px, deep on the paper map"));
+  if(e.length) process.exitCode=1;
+}
 /* UI/UX roadmap step 5 (docs/UX_ART_AUDIT.md UA-08, Direction B on the paper map): the paper plate. Its colours are the paper theme's variables and
    TOKENS.theme.paper.ink, never a literal; the cartouche reads the day as the rail's head gives it; no obstacle of the plate reaches MAPCAM's framing
    (env.panels reads mlPanels alone; the plate's obstacles are concatenated in mlLayout only); since the December 2026 roadmap's PR 4 the plan is framed on

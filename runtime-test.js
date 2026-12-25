@@ -1771,6 +1771,16 @@ try{
       parts+=r.parts.length; if(r.dominant) dom++; });
     console.log("appearance: "+ids.length+" blocks resolve to "+parts+" dress parts ("+dom+" by their dominant class) OK"); }
 
+  /* the December 2026 roadmap's PR 5, part 3 (MA-20, UA-14), a dry run over the day for the events: the one event whose words a phone draws is the caption's, and never one a headquarters does not know */
+  { const c0=clock, v0=commandView, s0=selection, e=[]; let told=0;
+    try{ selection=null;
+      for(const v of ["none","fr","al"]) for(let t=T_MIN;t<=T_MAX;t+=10){ setCommandView(v); setClock(t,{camera:false,instant:true}); const w=mlPhoneEvent(), q=leadEvent(clock); if(w!==(q?q.id:null)) e.push(fmtClock(t)+" "+v+": the words of "+w+", the caption's "+(q&&q.id));
+        if(w){ told++; const x=EVENTS.find(k=>k.id===w); if(v!=="none"&&(x.side!==v||evWindow(x)[0]>clock)) e.push(fmtClock(t)+" "+v+": the words of "+w+", which it does not know"); } }
+      setCommandView("none"); selection={kind:"e",id:EVENTS[0].id}; if(mlPhoneEvent()!==EVENTS[0].id) e.push("an opened event's words not shown");
+      if(!told) e.push("no words at any hour"); if(e.length) throw new Error("a phone's events (PR 5): "+e.slice(0,6).join("; "));
+      console.log("a phone's events (PR 5): "+told+" clocks and readings with one event's words, the caption's, or the opened event's OK");
+    } finally { selection=s0; setCommandView(v0); setClock(c0,{camera:false,instant:true}); } }
+
   /* Stage 8, implementation PR 8F (decisions 246 (a), 247 (a); docs/STAGE8_SPEC.md section 18): dry runs of the water's presentations (each
      water mesh given its presentation's material by setMode, the paper map's 8E's without a shader hook of their own, the landscape's ice
      and streams with 8F's, and back) and of the near detail (on at this tier; its cells' means in (0, 1]). The stub's geometry and materials

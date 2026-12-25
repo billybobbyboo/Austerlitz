@@ -4149,10 +4149,10 @@ function actOf(ph){
   for(var i=0;i<ACTS.length;i++) if(ACTS[i].phases.indexOf(ph)>=0) return ACTS[i];
   return ACTS[0];
 }
-function eventGlyph(side,kind){
+function eventGlyph(side,kind,deep){   /* deep (PR 5): the side's deep tone, for a phone's paper map */
   var cv=document.createElement("canvas"); cv.width=cv.height=128;
   var x=cv.getContext("2d");
-  var col = TOKENS.sym.side[side==="fr"?"fr":"al"].light;
+  var col = TOKENS.sym.side[side==="fr"?"fr":"al"][deep?"deep":"light"];
   x.strokeStyle=col; x.lineWidth=5;
   x.beginPath(); x.arc(64,64,38,0,Math.PI*2); x.stroke();
   x.lineWidth=3.5;
@@ -4293,7 +4293,18 @@ function cleanViewHidesEvents(){ return presentation==="map"; }
    Run after updateVisibility has set their opacities (each drawn frame, and settle). Stage 8, implementation PR 8B (decision 241;
    docs/STAGE8_SPEC.md section 7.1 and 0.3.1 item 6): 64 px, from decision 57's 192, for both (a design value: Part A's `a-calm`). */
 var SYM_MAX_PX=64, SYM_FADE=[4,12];
+/* the December 2026 roadmap's PR 5, part 3: on a phone (mlPhone()) an event's glyph is its one mark on the map but for the event drawn with its words, and what a
+   finger opens it by, so it is drawn at least SYM_MIN_PHONE px across (its ring and rays then about 22 px; until PR 5 4 px on the paper map as entered, the
+   words beside it), and on the paper map in its side's deep tone, as the counters there (the light tone is drawn for the dark landscape). The label layer
+   keeps clear of the disc as drawn (k.r). A design value */
+var SYM_MIN_PHONE=28;
 function symbolSizes(){
+  symbolSizesAt();
+  var ph=mlPhone(), dp=ph&&mode==="staff";
+  eventMarks.forEach(function(k){ if(!!k.deep===dp) return; k.deep=dp; k.map0=k.map0||k.m.map; k.m.map=dp?(k.map1||(k.map1=eventGlyph(k.e.side,k.e.kind,true))):k.map0; });
+  if(ph) eventMarks.forEach(function(k){ var f=SYM_MIN_PHONE*worldPerPx(k.world)/k.sp.scale.x; if(f>1){ k.sp.scale.multiplyScalar(f); k.r*=f; } });
+}
+function symbolSizesAt(){
   if(camera.isOrthographicCamera){   /* the paper map: drawn at their authored size, as before (no eye stands among them) */
     var reset=function(o,sp){ o.fade=1; o.r=o.r0; if(sp) sp.scale.set(o.s0,o.s0,1); if(o.op0!==undefined&&sp) sp.material.opacity=o.op0; };
     eventMarks.forEach(function(k){ reset(k,k.sp); }); ovMarkers.forEach(function(m){ reset(m,m.sp); }); planMarkers.forEach(function(m){ reset(m,m.sp); });
@@ -5799,6 +5810,10 @@ function mlTierPrep(){
     MLT.live[e.id]=1;
     (e.forms||[]).forEach(function(id){ for(var x=id,g=0;x&&FORMATIONS[x]&&g<6;x=FORMATIONS[x].parent,g++) MLT.ev[x]=1; }); }
 }
+/* PR 5, part 3 (UA-14): a phone draws one event's words at a time, on every map: the event that leads the caption (leadEvent, PHASE_LEAD), or, while a visitor has
+   an event open, that one. Null where none leads (under a reading, an event that headquarters does not know). The others keep their glyph, which a tap
+   opens (pickAt), and their marker on the timeline */
+function mlPhoneEvent(){ if(selection&&selection.kind==="e") return selection.id; var e=leadEvent(clock); return e?e.id:null; }
 /* the opening's step in place of the clock's: its cast tier 2, tier 3 not drawn (after mlTierPrep, which stays as it was for every other view) */
 function mlCast(){ MLT.cast=MLT.on?openingCast():null; if(MLT.cast){ MLT.calm=true; MLT.ev=MLT.cast; } }
 /* the surface a drawn item stands on, by its tier ("" as before step 2, "1" the accent plate, "2" the plate, "q" none); prot: the keyboard's
@@ -5874,7 +5889,8 @@ function mlCollect(){
     if(it.selC!==sel){ it.el.classList.toggle("mln-sel",sel); it.selC=sel; }
   });
   /* the moments of the battle: every live event's label is kept (decision 39) */
-  if(eventGroup&&eventGroup.visible) eventMarks.forEach(function(k){ if(!k.labelOn) return;
+  var ph=mlPhone(), one=ph?mlPhoneEvent():null;   /* PR 5: on a phone one event's words, no more */
+  if(eventGroup&&eventGroup.visible) eventMarks.forEach(function(k){ if(!k.labelOn||(ph&&k.e.id!==one)) return;
     var sel=isSel("e",k.e.id);
     text("e:"+k.e.id,"event","mlt-serif",evMapText(k.e),LB.annotation,k.world,{pri:sel?0:4+(1-evWeight(k.e,clock))*0.5,base:4,keep:true,r:2.1,acl:3,
       tier:MLT.live[k.e.id]?1:0,   /* UI/UX step 2: a live event, tier 1; a selected one whose weight has fallen, tier 2 by its protection */
@@ -7157,6 +7173,19 @@ function updateVisibility(){
   updatePlanLinks();   /* the map layer lays out in the drawn frame (mlLayout), not here */
 }
 
+/* PR 5, part 3: on a phone, the events whose glyph the finger is on (its drawn ring, at least 12 px round its middle), the nearest first, with those a finger cannot
+   tell from it (within 12 px of its middle: three of them stand at Stare Vinohrady at noon). Until PR 5 each one's words took the press; without them the figures
+   under the glyph would (pickAt's footprints) */
+function mlPhoneGlyphs(cx,cy){
+  if(!mlPhone()||!eventGroup||!eventGroup.visible) return [];
+  var L=[];
+  eventMarks.forEach(function(k){ if(!k.sp.visible||!(k.m.opacity>0.05)) return;
+    v3.copy(k.sp.position).project(camera); if(!(v3.z<1&&v3.z>-1)) return;
+    var x=(v3.x*0.5+0.5)*window.innerWidth, y=(-v3.y*0.5+0.5)*window.innerHeight; L.push({e:k.e,x:x,y:y,r:Math.max(12,k.r/worldPerPx(k.sp.position)),d:Math.hypot(x-cx,y-cy)}); });
+  L.sort(function(a,b){ return a.d-b.d; });
+  var o=L.filter(function(m){ return m.d<=m.r; })[0]; if(!o) return [];
+  return [o].concat(L.filter(function(m){ return m!==o&&Math.hypot(m.x-o.x,m.y-o.y)<=12; })).map(function(m){ return m.e; });
+}
 /* ---------------- picking ----------------
    Stage 2D: an item the map layer drew (counter, name, event, place or terrain label) by its drawn box; else a formation
    by its footprint (pickFormation); else a corps counter, an event glyph or a place within 34 px of its anchor. */
@@ -7167,6 +7196,7 @@ function pickAt(cx,cy){
      hover drew the dropped formation and a click selected the label over it) */
   var hd=ML.hoverDrop; if(hd&&ML.hover===hd&&(pickFormation(cx,cy)===hd||mlAnchorWithin(hd,cx,cy,36))) return {kind:"f",id:hd};
   var hit=mlHit(cx,cy); if(hit&&hit.pick) return {kind:hit.pick.kind,id:hit.pick.id};
+  var pe=mlPhoneGlyphs(cx,cy); if(pe.length) return {kind:"e",id:pe[0].id,set:pe};   /* PR 5: on a phone the glyph is what opens an event drawn without its words */
   var fid=pickFormation(cx,cy); if(fid) return {kind:"f",id:fid};
   var best=null, bestD=34;
   function test(pos,kind,id){
@@ -7880,6 +7910,7 @@ function bindCanvas(){
     if(!drag||(e.pointerId!==undefined&&drag.id!==undefined&&e.pointerId!==drag.id)) return;
     if(drag.moved<5){
       var hit=pickAt(e.clientX,e.clientY);
+      if(!(hit&&hit.set&&hit.set.length>1&&evPickMap(hit.set,e.clientX,e.clientY)))   /* PR 5: glyphs a finger cannot tell apart, by the timeline's chooser */
       select(hit?hit.kind:null, hit?hit.id:null);
     }
     if(drag.kind==="pan"&&drag.started) LANDCAM.panEnd();
@@ -8754,7 +8785,7 @@ function evPickClose(refocus){
   if(refocus&&f&&shown(f)) f.focus({preventScroll:true});
 }
 function evPickOpen(b,px,py){
-  var p=document.getElementById("evpick"); if(!p||!b) return false;
+  if(!document.getElementById("evpick")||!b) return false;
   var o0=null; _evTicks.forEach(function(o){ if(o.el===b) o0=o; }); if(!o0) return false;
   var r0=b.getBoundingClientRect(), cx=(r0.left+r0.right)/2, cy=(r0.top+r0.bottom)/2;
   if(typeof px!=="number"||!isFinite(px)){ px=cx; py=cy; }
@@ -8762,17 +8793,32 @@ function evPickOpen(b,px,py){
   var set=_evTicks.filter(function(o){ var r=o.el.getBoundingClientRect(), x=(r.left+r.right)/2, y=(r.top+r.bottom)/2;
     return o===o0||(Math.abs(x-cx)<3&&Math.abs(y-cy)<3)||Math.hypot(x-px,y-py)<=EVPICK.R; });
   if(set.length<2) return false;
-  evPickClose(false); EVPICK.from=b;
-  var t0=set[0].t, t1=set[set.length-1].t, at=t0===t1?"at "+fmtClock(t0):"from "+fmtClock(t0)+" to "+fmtClock(t1);
-  var h='<p class="evp-h" id="evpick-t">'+esc(set.length+" events "+at)+'</p>';
-  set.forEach(function(o){ h+='<button type="button" class="evp-b '+(o.e.side==="fr"?"fr":"al")+'" data-ev="'+esc(o.e.id)+'" aria-label="'+esc(o.el.getAttribute("aria-label"))+'"><i aria-hidden="true"></i>'+esc(evTimeShown(o.e)+" · "+o.e.n+evNote(o.e))+'</button>'; });
-  p.innerHTML=h; p.hidden=false;
-  set.forEach(function(o){ var c=p.querySelector('[data-ev="'+o.e.id+'"]'); if(c) c.addEventListener("click",function(){ evPickClose(false); stopPlay(); setClock(o.t,{camera:false}); select("e",o.e.id); }); });   /* UI/UX step 3: as the marker's click */
-  var tb=document.querySelector(".timebar").getBoundingClientRect(), w=p.offsetWidth;
+  evPickShow(set,b,function(o){ stopPlay(); setClock(o.t,{camera:false}); select("e",o.e.id); });   /* UI/UX step 3: as the marker's click */
+  var p=document.getElementById("evpick"), tb=document.querySelector(".timebar").getBoundingClientRect(), w=p.offsetWidth;
   p.style.left=Math.round(Math.max(8,Math.min(window.innerWidth-w-8,cx-w/2)))+"px";
   p.style.bottom=Math.round(window.innerHeight-tb.top+8)+"px";
   focusTo([p.querySelector("button")]);
   return true;
+}
+/* PR 5, part 3: the same chooser for the event glyphs of a phone's map that stand on one place (mlPhoneGlyphs), over the finger or under it, never beneath it; a choice
+   opens the event as a tap on its words does, the clock where it is */
+function evPickMap(events,px,py){
+  var set=_evTicks.filter(function(o){ return events.indexOf(o.e)>=0; }), p=document.getElementById("evpick"); if(!p||set.length<2) return false;
+  evPickShow(set,focusedEl(),function(o){ select("e",o.e.id); });
+  var w=p.offsetWidth, h=p.offsetHeight, up=py-20-h>=8;
+  p.style.left=Math.round(Math.max(8,Math.min(window.innerWidth-w-8,px-w/2)))+"px";
+  p.style.bottom=Math.round(window.innerHeight-(up?py-20:Math.min(window.innerHeight-8,py+20+h)))+"px";
+  focusTo([p.querySelector("button")]);
+  return true;
+}
+function evPickShow(set,from,act){
+  var p=document.getElementById("evpick");
+  evPickClose(false); EVPICK.from=from;
+  var t0=set[0].t, t1=set[set.length-1].t, at=t0===t1?"at "+fmtClock(t0):"from "+fmtClock(t0)+" to "+fmtClock(t1);
+  var h='<p class="evp-h" id="evpick-t">'+esc(set.length+" events "+at)+'</p>';
+  set.forEach(function(o){ h+='<button type="button" class="evp-b '+(o.e.side==="fr"?"fr":"al")+'" data-ev="'+esc(o.e.id)+'" aria-label="'+esc(o.el.getAttribute("aria-label"))+'"><i aria-hidden="true"></i>'+esc(evTimeShown(o.e)+" · "+o.e.n+evNote(o.e))+'</button>'; });
+  p.innerHTML=h; p.hidden=false;
+  set.forEach(function(o){ var c=p.querySelector('[data-ev="'+o.e.id+'"]'); if(c) c.addEventListener("click",function(){ evPickClose(false); act(o); }); });
 }
 function bindEvPick(){
   var p=document.getElementById("evpick"); if(!p||bindEvPick.done) return; bindEvPick.done=true;
