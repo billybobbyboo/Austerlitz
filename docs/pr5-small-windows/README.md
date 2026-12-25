@@ -161,7 +161,8 @@ Framing: the map items inside the free area (a floor). Drops: the items with no 
 | `small-800x450` | 16 (16) | 0.681 (0.6814) | 0.629 (0.6291) | 0.531 (0.5319) | 0.180 |
 | `small-1024x600` | 10 (10) | 0.760 (0.7600) | 0.629 (0.6291) | 0.640 (0.6404) | 0.314 |
 
-The limits were first set from the browser here (Chromium 159), which reads slightly more: 15 drops and a share of 0.532 at 800 x 450, 0.6301 after the resize. GitHub's first full run failed on those four lines, and the owner agreed to GitHub's figures the same day.
+GitHub's first full run failed on four of the limits as first set, and the owner agreed to these figures the same day. Three had been taken from the browser here (Chromium 159), which reads slightly more: 15 drops at 800 x 450, 0.6301 after the resize in both.
+The fourth, the share of 0.532 at 800 x 450, was a rounding error: both browsers read 0.5319, rounded up and not down.
 The one label more that finds no room on GitHub's browser is the Russian Guard cavalry's name.
 
 ## 7. The desktop is identical
