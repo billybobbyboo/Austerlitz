@@ -271,7 +271,7 @@ PHONE.framing["zoom-320x256-explore"]=1; PHONE.framing["zoom-400x225-explore"]=0
 PHONE.cutAllow["zoom-320x256-explore"]=[]; PHONE.cutAllow["zoom-400x225-explore"]=[];
 PHONE.reachAllow["zoom-320x256-explore"]=Object.assign({},TWO); PHONE.reachAllow["zoom-400x225-explore"]=Object.assign({},TWO);
 /* The December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the two small windows in Study at 09:00 (cases.js small-800x450, small-1024x600), new cases, their limits as
-   the build that adds them measures them (rounded down to 0.1 point; the drops as measured), proposed to the owner with the pull request: unobstructed 0.6814 and 0.7600,
+   the build that adds them measures them (rounded down to 0.1 point; the drops as measured), accepted by the owner on 25 December 2026: unobstructed 0.6814 and 0.7600,
    and 0.6301 once each page is resized to 1280 x 720; drops 15 and 10; the map's share of the window (measure.js mapShare; on the build before 0.180 and
    0.314; the owner's bar 0.45) */
 UNOBSTRUCTED["small-800x450"]=[0.681,0.630]; UNOBSTRUCTED["small-1024x600"]=[0.760,0.630];
@@ -1026,7 +1026,12 @@ function checkLive(live,opts){
       if(!nh||!Array.isArray(nh.roses)||nh.roses.length!==1||nh.roses[0]!=="tb-rose-needle") f.push("narrow layout: at 1000 px no north shown but the timeline's, or more than one (CL-MAP-04): "+JSON.stringify(nh&&nh.roses)); }
     /* the final audits' Stage 6, WP-09 (CL-UX-18): at 800 x 450 with the Panels open, the tools and the dispatch card both shown, not overlapping */
     if(!opts.legacy){ const n8=by["800x450 panels"];
-      if(!n8||n8.docked||!n8.rail||!n8.tools||!n8.card||n8.over) f.push("narrow layout: at 800 x 450 with the Panels open the tools and the dispatch card overlap or are not both shown (CL-UX-18): "+JSON.stringify(n8)); }
+      /* where the tools stand behind the Menu (the December 2026 roadmap's PR 5, the owner's word of 25 December 2026): the same, asked of the Menu's button and of the tools it opens */
+      const M8=n8&&n8.menu, ov=(a,b)=>!!a&&!!b&&Math.min(a[2],b[2])>Math.max(a[0],b[0])+0.5&&Math.min(a[3],b[3])>Math.max(a[1],b[1])+0.5;
+      if(M8){ const s=M8.shut, o=M8.open, e=M8.end;
+        if(n8.docked||!n8.rail||!s||!s.menu||!s.card||s.tools||ov(s.menu,s.card)||ov(s.menu,s.rail)||!o||!o.tools||!o.card||!(o.n>=9)||o.under.length||ov(o.tools,o.card)||ov(o.tools,o.rail)||ov(o.tools,o.bar)||o.tools[0]<0||o.tools[1]<0||o.tools[2]>o.w||o.tools[3]>o.h||!e||e.tools||!e.card)
+          f.push("narrow layout: at 800 x 450 with the Panels open the Menu's button or the tools it opens stand over the dispatch card, the rail or the timeline, or are not all shown (CL-UX-18): "+JSON.stringify(n8)); }
+      else if(!n8||n8.docked||!n8.rail||!n8.tools||!n8.card||n8.over) f.push("narrow layout: at 800 x 450 with the Panels open the tools and the dispatch card overlap or are not both shown (CL-UX-18): "+JSON.stringify(n8)); }
     /* the final audits' Stage 5, WP-08 (CL-MAP-06; CAPTION below): the caption at three widths, in Study and Watch, at four clocks */
     if(!opts.legacy){ const nc=by["caption"], C=(nc&&nc.caps)||[], want=CAPTION.SIZES.length*2*CAPTION.CLOCKS.length;
       if(C.length!==want) f.push("the caption (CL-MAP-06): "+C.length+" of its "+want+" reads made");

@@ -640,6 +640,15 @@ async function interact(page,it,vp){
         const ts=getComputedStyle(t).display!=="none"&&a.width>0, ds=getComputedStyle(d).display!=="none"&&b.width>0;
         return {docked:docked, rail:!document.body.classList.contains("rail-hidden"), tools:ts, card:ds, toolsBottom:+a.bottom.toFixed(1), cardTop:+b.top.toFixed(1),
           over:ts&&ds&&Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)}; })));
+      /* the December 2026 roadmap's PR 5 (the owner's word of 25 December 2026): in this window the tools stand behind the Menu. Its button, by a real click with the Panels open: shown and clear of the
+         card before; then the tools shown, whole on the window, clear of the card, the rail and the timeline, and every one of them pressable; then closed again */
+      if(await first.evaluate(()=>typeof SMALL!=="undefined"&&SMALL===true)){
+        const box=()=>first.evaluate(()=>{ const g=e=>{ if(!e) return null; const c=getComputedStyle(e), r=e.getBoundingClientRect(); return c.display!=="none"&&c.visibility!=="hidden"&&r.width>0&&r.height>0?[r.left,r.top,r.right,r.bottom].map(v=>+v.toFixed(1)):null; };
+          const T=document.getElementById("tools"), B=[].slice.call(T.querySelectorAll("button")).filter(b=>g(b));
+          return {menu:g(document.getElementById("menubtn")), tools:g(T), card:g(document.querySelector(".dispatch")), rail:document.body.classList.contains("rail-hidden")?null:g(document.querySelector(".rail")), bar:g(document.querySelector(".timebar")), w:innerWidth, h:innerHeight,
+            n:B.length, under:B.filter(b=>{ const r=b.getBoundingClientRect(), t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2); return !(t&&(t===b||b.contains(t))); }).map(b=>b.textContent.trim().slice(0,20))}; });
+        await first.waitForTimeout(500);   /* the rail slid in */
+        const M={shut:await box()}; await first.click("#menubtn",{timeout:120000}); await first.waitForTimeout(400); M.open=await box(); await first.click("#menubtn",{timeout:120000}); await first.waitForTimeout(400); M.end=await box(); NR[NR.length-1].menu=M; }
       await size(700,800);
       /* decision 174 (the owner's answer): at 700 px in Study at 05:00 (the plateau reading due), with the rail hidden, the dispatch card shows the
          reading whole inside it; the caption shows none cut */

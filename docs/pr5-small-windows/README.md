@@ -82,7 +82,7 @@ old build (35, 25, 24 and 48, 41, 45; 34, 22, 41 sideways) are confirmed within 
 **Which counters are named.** The selected one; for each live event, each formation it names, or the corps drawn in its place (a headquarters only when the event names it); and the one focused or
 hovered. Live is the Landscape's own rule (`MLT.LIVE`). Each counter keeps its side, arm, size mark, nation, grade letter and status, its whole spoken name, and a press target of at least 24 x 24 px.
 
-> **For the owner to look at.** With names shown only by this rule, at 04:00 one counter of 14 is named on the 390 px phone (III Corps, by Friant's march, the one live event). A visitor
+> **Put to the owner with the captures, and kept as built on 25 December 2026.** With names shown only by this rule, at 04:00 one counter of 14 is named on the 390 px phone (III Corps, by Friant's march, the one live event). A visitor
 > tells the others apart by side, arm, size and nation, and by a tap. That is the rule as asked for; the captures `phone-390x844-*-0400.jpg` show what it costs.
 
 A tap opens the dossier, whose title is the formation's name. On an upright phone the dossier's sheet can cover the counter just tapped, since a tap does not move the camera; the name is then
@@ -142,14 +142,19 @@ Framing: the map items inside the free area (a floor). Drops: the items with no 
 | the Imperial Guard | 42% | 83% | Buxhowden | 65% | 87% |
 | Bagration | 53% | 82% | Liechtenstein's cavalry | 29% | 71% |
 
-**One existing check fails and needs the owner's word: `ux2`'s phone part.** While the clock plays from 08:40 to 09:05 it counts how often a formation that a live event names stands on the phone's screen, and
-asks for at least 30 such readings (10 in `check:selftest`) so that the run proves something. It counts a formation only while *its event's words* are drawn. With one event's words at a time it finds 2, where the old
-build gave 154. The formations are there as before. Counted while the event is *live*, whether its words or only its mark is drawn, both builds give **277 of 277 drawn**. So the measure, not the map, needs to follow
-part 3: on a phone, count the event while it is live. The limit of 30 (10) and the share of 90% would stay. **Not changed here.** Its other phone figure improves: plates over the formations' box at most 25.3% → 9.6%, median 17.4% → 7.8% (limits 40% and 22%).
+**Two existing checks asked for the old layout. Their question changed, not their limits, on the owner's word of 25 December 2026 ("Go with your recommendations for all."). GitHub's self-test had failed on these two lines and on nothing else, in three runs.
 
-## 6. The two new fixed views: limits proposed
+1. **`ux2`'s phone part.** While the clock plays from 08:40 to 09:05 it counts how often a formation that a live event names stands on the phone's screen, and asks for at least 30 such readings (10 in `check:selftest`) so that the run proves something.
+   It counted a formation only while *its event's words* were drawn: with one event's words at a time it found 2, where the old build gave 154. On a phone it now counts while the event is *live*, whether its words or only its mark is drawn. **Both builds give 277 of 277 drawn.** The limits, 30 (10) and 90%, are as they were.
+   The part's other figure improves: plates over the formations' box at most 25.3% → 9.6%, median 17.4% → 7.8% (limits 40% and 22%).
+2. **The narrow layout at 800 x 450 with the Panels open** (CL-UX-18). It asked for the tools and the text card on screen together, neither over the other. In this window the tools stand behind the Menu. It now presses the Menu's button and asks the same of the button and of the tools it opens:
+   shown, whole on the window, every one of the twelve pressable, clear of the card, the Panels and the timeline. Where the tools are not behind the Menu the check is as it was, and the old build passes it.
 
-`small-800x450` and `small-1024x600`, Study at 09:00, in `check:visual`. As measured, unobstructed rounded down to 0.1 point.
+`tools/post-audit/small-older.js` runs both on this page, which passes, and on four broken ones, which fail: the tools over the timeline, the card over the Panels and the Menu, the vantages gone, and no formation's name drawn (0 of 277).
+
+## 6. The two new fixed views and their limits
+
+`small-800x450` and `small-1024x600`, Study at 09:00, in `check:visual`. As measured, unobstructed rounded down to 0.1 point; accepted by the owner on 25 December 2026.
 
 | Case | Drops, at most | Unobstructed, at least | at 1280 x 720 after a resize | The map's share, at least (measured) | Old build's share |
 |---|---|---|---|---|---|
@@ -190,6 +195,8 @@ The pictures: 0 pixels differ in 29 of the 35; in the other six 6 to 13 pixels, 
 | 4 | part 3, the events |
 | 5 | part 4, the phone held sideways |
 | 6 | the live block `phonemap`, the negative controls and the desktop's comparison |
+| 7 | the records |
+| 8 | the two older checks' question (section 5) and the owner's answers |
 
 Each of parts 1 to 4 was reverted alone on a scratch copy: git takes it out without a conflict, the page it leaves equals a fresh build, and `css-test.js` passes. The live block that guards the part then fails,
 as it should, until its checks are taken out too.
