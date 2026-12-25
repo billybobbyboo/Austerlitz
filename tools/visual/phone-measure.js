@@ -91,17 +91,20 @@
      in place of; Study what Watch does not show (decision 60: Watch is the battlefield and the timeline): the Menu and the dispatch below 720 px,
      the tools and the dispatch above */
   var B=function(c){ return document.body.classList.contains(c); }, PH=function(){ return typeof PHONE!=="undefined"&&PHONE===true; };
+  /* the December 2026 roadmap's PR 5: a small window (app.js SMALL) has the phone's Menu and sheet too; there the phases stay on the timeline, the sheet beside an open rail and
+     above the Layers */
+  var MN=function(){ return PH()||(typeof SMALL!=="undefined"&&SMALL===true); };
   /* the final audits' Stage 6, WP-09 (CL-UX-01; decision 305 (a)): on a short window the sheet, hidden until opened, by the timeline's "Phase text" */
   var SHORT=function(){ return typeof shortSheet==="function"&&shortSheet(); };
-  var OPENER=[["#tools","#menubtn",PH],["#phlist","#dgrip"],["#phlist,.dispatch","#phasebtn",SHORT],[".rail","#panelsbtn"],
+  var OPENER=[["#tools","#menubtn",MN],["#phlist","#dgrip"],["#phlist,.dispatch","#phasebtn",SHORT],[".rail","#panelsbtn"],
     ["#now","#tab-now"],["#oob","#tab-oob"],["#analysis","#tab-analysis"],["#command","#tab-command"],["#plans","#tab-plans"],[".dispatch,#tools","#fr-close",function(){ return B("firstrun-on"); }],
     [".dispatch","#drawer-close",function(){ return B("drawer-open"); }],
     [".dispatch","#railclose",function(){ return PH()&&!B("rail-hidden"); }],
     [".dispatch","#tour-exit",function(){ return !document.getElementById("tourbar").hidden; }],
-    ["#tools","#tour-exit",function(){ return !document.getElementById("tourbar").hidden&&!PH(); }],
+    ["#tools","#tour-exit",function(){ return !document.getElementById("tourbar").hidden&&!MN(); }],
     [".dispatch,#tools","#layerclose",function(){ return !document.getElementById("layerpop").hidden; }],
-    ["#menubtn,.dispatch",'.vm-btn[data-vm="study"]',function(){ return B("pm-watch")&&PH(); }],
-    ["#tools,.dispatch",'.vm-btn[data-vm="study"]',function(){ return B("pm-watch")&&!PH(); }]];
+    ["#menubtn,.dispatch",'.vm-btn[data-vm="study"]',function(){ return B("pm-watch")&&MN(); }],
+    ["#tools,.dispatch",'.vm-btn[data-vm="study"]',function(){ return B("pm-watch")&&!MN(); }]];
   function onTop(e){ var r=e.getBoundingClientRect(), on=0, top=null, ok=false;
     [[.5,.5],[.2,.2],[.8,.2],[.2,.8],[.8,.8],[.5,.2],[.5,.8],[.2,.5],[.8,.5]].forEach(function(q){ if(ok) return; var x=r.left+q[0]*r.width, y=r.top+q[1]*r.height;
       if(x<0||y<0||x>=innerWidth||y>=innerHeight) return; on++; var t=document.elementFromPoint(x,y); if(t&&(t===e||e.contains(t))) ok=true; else if(!top) top=t; });

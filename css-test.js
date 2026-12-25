@@ -1166,6 +1166,24 @@ if(cerrs) process.exitCode=1;
   console.log("the phone layout: "+(herr.length?herr.length+" wrong":"below 720 px the compact timeline, the phases listed, the sheets and the Menu, their words from LABELS; held landscape the phone's timeline (decisions 223-226)"));
   if(herr.length) process.exitCode=1;
 }
+/* the December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the small window, 721 to 1079 px wide and 431 to 600 px tall: one query in app.js and style.css, touching the phone's on one
+   side and the docked layout's on the other; the phone's sheet and Menu and nothing of its timeline (every rule of the block for these pieces alone); the grip and the
+   Menu shown, their presses at least 24 px; the sheet closed to one line, hidden but for its title; it and the Menu never open together. Its behaviour is the harness's live block "smallwin" */
+{
+  const src=fs.readFileSync('app.js','utf8'), serr=[], q=(/var SMALL_Q="([^"]+)"/.exec(src)||[])[1];
+  if(q!=="(min-width:720.02px) and (max-width:1079.98px) and (min-height:430.02px) and (max-height:600.98px)") serr.push("app.js: SMALL_Q is not the small window's query: "+q);
+  const B=allRules.filter(r=>r.media===q), decl=(sel,p)=>{ let v=null; B.filter(x=>x.sels.indexOf(sel)>=0).forEach(x=>declsOf(x.body).forEach(([k,w])=>{ if(k===p) v=w; })); return v; };
+  if(!B.length) serr.push("style.css: no @media "+q+" block (the small window)");
+  if(decl(".dgrip","display")!=="block"||decl("#menubtn","display")!=="inline-block"||decl(".tools","display")!=="none"||decl("body.menu-open .tools","display")!=="flex") serr.push("style.css: the small window's grip, Menu and tools are not the phone's");
+  [["#menubtn","min-height"],[".dgrip","height"],[".tools .t","min-height"],[".tools-vm .vm-btn","min-height"],[".railclose","min-height"]].forEach(([s,p])=>{ if(!(parseFloat(decl(s,p))>=24)) serr.push("style.css: "+s+" under 24 px high in a small window ("+decl(s,p)+")"); });
+  if(decl(".dispatch","height")!=="var(--ds)"||!(parseFloat(decl(":root","--ds"))<=60)||decl("body:not(.dsheet-open) .dispatch>*:not(.dgrip):not(h2)","display")!=="none"||decl("body.dsheet-open .dispatch","overflow-y")!=="auto") serr.push("style.css: the small window's sheet not closed to its title line, or not scrolling when open");
+  ["#prev","#next","#eyesbtn",".speeds",".tb-acts",".step","#phlist",".phlist"].forEach(s=>{ if(decl(s,"display")!==null||decl(s,"pointer-events")!==null) serr.push("style.css: "+s+" changed in a small window (its timeline is the desktop's)"); });
+  if(!/PHONE=want; SMALL=small;/.test(src)||!/small=!want&&is\(SMALL_Q\)/.test(src)) serr.push("app.js: PHONE and SMALL can both be true");
+  if(!/if\(open&&SMALL\) setMenu\(false,true\);/.test(src)||!/if\(open&&SMALL\) setDSheet\(false\);   \/\* PR 5: the tools/.test(src)) serr.push("app.js: the sheet and the Menu can stand open together in a small window");
+  serr.forEach(e=>console.log("  ! "+e));
+  console.log("the small window (PR 5): "+(serr.length?serr.length+" wrong":"721-1079 by 431-600 px, one query; the phone's sheet closed to its title and its Menu, never open together; the desktop's timeline"));
+  if(serr.length) process.exitCode=1;
+}
 /* Stage 8, implementation PR 8A (decision 253 (b); docs/STAGE8_SPEC.md section 13.2): the roads' and streams' ribbons wound facing up and drawn
    on both faces, and their widths the display convention recorded: half the widths they were built with, on the landscape and on the paper map.
    Whether each kind is drawn where it lies is the self-test's rendered check (ribbonVisibility) */

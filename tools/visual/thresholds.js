@@ -270,6 +270,13 @@ PHONE.timeline["zoom-320x256-explore"]=141; PHONE.timeline["zoom-400x225-explore
 PHONE.framing["zoom-320x256-explore"]=1; PHONE.framing["zoom-400x225-explore"]=0;
 PHONE.cutAllow["zoom-320x256-explore"]=[]; PHONE.cutAllow["zoom-400x225-explore"]=[];
 PHONE.reachAllow["zoom-320x256-explore"]=Object.assign({},TWO); PHONE.reachAllow["zoom-400x225-explore"]=Object.assign({},TWO);
+/* The December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the two small windows in Study at 09:00 (cases.js small-800x450, small-1024x600), new cases, their limits as
+   the build that adds them measures them (rounded down to 0.1 point; the drops as measured), proposed to the owner with the pull request: unobstructed 0.6814 and 0.7600,
+   and 0.6301 once each page is resized to 1280 x 720; drops 15 and 10; the map's share of the window (measure.js mapShare; on the build before 0.180 and
+   0.314; the owner's bar 0.45) */
+UNOBSTRUCTED["small-800x450"]=[0.681,0.630]; UNOBSTRUCTED["small-1024x600"]=[0.760,0.630];
+DROP_LIMIT["small-800x450"]=15; DROP_LIMIT["small-1024x600"]=10;
+const MAP_SHARE={"small-800x450":0.532, "small-1024x600":0.640}; module.exports.MAP_SHARE=MAP_SHARE;
 module.exports.PHONE=PHONE;
 /* Stage 4B (docs/STAGE4_SPEC.md section A.6): the Stage 0 darkness limit, and the views the harness renders through the day without
    the shadow toe: [case, clock or null (the case's own), factor or null (the case's own)]. New */
@@ -631,6 +638,7 @@ module.exports.check=function(name,m,spec,opts){
   /* (strict: a case without a baseline, or a report without both measures, fails in requirements below) */
   if(U&&m.unobstructed!==undefined&&m.unobstructed<U[0]) f.push("unobstructed map "+(100*m.unobstructed).toFixed(1)+"%, below the baseline "+(100*U[0]).toFixed(1)+"%");
   if(U&&m.unobstructed720!==undefined&&m.unobstructed720<U[1]) f.push("unobstructed map at 1280 x 720 "+(100*m.unobstructed720).toFixed(1)+"%, below the baseline "+(100*U[1]).toFixed(1)+"%");
+  if(MAP_SHARE[name]!==undefined&&!(m.mapShare>=MAP_SHARE[name])) f.push("the map's clear rectangle is "+(100*(m.mapShare||0)).toFixed(1)+"% of the window, below "+(100*MAP_SHARE[name]).toFixed(1)+"%");
   if(m.legendOverDispatch>0) f.push("the legend lies over the dispatch ("+Math.round(m.legendOverDispatch)+" px)");
   /* Stage 3B (docs/STAGE3_SPEC.md sections B.2 and H; owner decisions 49, 54, 55, 58). All new; run only on a build that has
      the Now tab (the harness also measures earlier builds for comparison) */
@@ -1058,6 +1066,8 @@ function checkLive(live,opts){
   if(req("ux5","the paper plate as entered by real clicks: the neatline, the counters inside it, the twelve villages, the cartouche; down and back; the phone (UI/UX roadmap step 5)")) checkUx5(live.ux5,so).forEach(x=>f.push(x));
   /* the December 2026 roadmap's PR 4 (MA-16, MA-32): the live block "paperframe" (tools/visual/paperframe.js) */
   if(req("paperframe","the paper map framed on the battle, at three sizes, by real input: its places, its scale, its names hour by hour, the way back to the whole sheet; the phone (MA-16, MA-32)")) require("./paperframe.js").judge(live.paperframe,so).forEach(x=>f.push(x));
+  /* the December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the live block "smallwin" (tools/visual/smallwin.js) */
+  if(req("smallwin","the small windows, 721 to 1079 by 431 to 600 px: the map's share, the sheet, the Menu, each feature's presses, every panel, every edge crossed while it plays (MA-19)")) require("./smallwin.js").judge(live.smallwin).forEach(x=>f.push(x));
   /* the December 2026 audit's MA-05 and MA-17: the live block "trail" (tools/visual/trail.js) */
   if(req("trail","from a formation to its source and back: the day-track in the first screen, its anchors, the way back, the links, every plotted position's basis (MA-05, MA-17)")) require("./trail.js").judge(live.trail).forEach(x=>f.push(x));
   /* the December 2026 audit's MA-23: the live block "nowtab" (tools/visual/nowtab.js) */

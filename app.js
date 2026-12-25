@@ -8035,6 +8035,7 @@ function buildUI(){
   function setPop(open,kb){
     var a=focusedEl(), had=!open&&!!(a&&pop.contains(a));
     pop.hidden=!open;
+    if(open&&SMALL) setDSheet(false);   /* PR 5: in a small window the panel ends above the closed sheet, not over the open one */
     popBtn.setAttribute("aria-expanded",String(open));
     if(had) focusTo(["layersbtn","play","restore"]);   /* roadmap step 3 (SW-5): its x, Esc, Watch or Clean closed it with focus inside */
     if(open&&kb) focusTo([].slice.call(pop.querySelectorAll(".modes button")).concat(["layerclose"]));
@@ -8243,10 +8244,10 @@ function resizeFocus(was){
   if(a&&a!==was) return;              /* the focus went elsewhere meanwhile */
   if(a===was&&shown(was)) return;      /* still shown: it keeps it */
   if(!a&&shown(was)) return;
-  focusTo(PHONE?["menubtn","play","restore"]:["play","restore"]);
+  focusTo(PHONE||SMALL?["menubtn","play","restore"]:["play","restore"]);
   FOCUS_LOST=null;
   /* a focus the browser takes from a hidden element after this frame (its own style pass): handed on once more, as above */
-  if(typeof requestAnimationFrame==="function") requestAnimationFrame(function(){ if(!focusedEl()||!shown(focusedEl())) focusTo(PHONE?["menubtn","play","restore"]:["play","restore"]); });
+  if(typeof requestAnimationFrame==="function") requestAnimationFrame(function(){ if(!focusedEl()||!shown(focusedEl())) focusTo(PHONE||SMALL?["menubtn","play","restore"]:["play","restore"]); });
 }
 if(typeof document!=="undefined"&&document.addEventListener){
   document.addEventListener("focusin",function(){ FOCUS_LOST=null; });
@@ -8490,7 +8491,9 @@ function fitCaption(){
   function cutWhole(e){ return !!e&&shown(e)&&e.scrollWidth>e.clientWidth+1; }
   /* on the phone layout the phase's title likewise gives way whole rather than being drawn cut (as it did while the act took its room until step 1;
      the dispatch sheet's title names it, decision 224 (a)) */
-  function bad(){ return over()||cutWhole(act)||(PHONE&&cutWhole(ph))||frag(ph)||fragEv(); }
+  /* PR 5: in a small window the phase and an event's name give way whole too (the closed sheet names the phase; the event stands on the map and in the sheet) */
+  function cutEv(){ var ev=cap.querySelector(".ev"); return !!ev&&shown(ev)&&[].some.call(ev.querySelectorAll(".evt"),function(t){ return t.scrollWidth>t.clientWidth+1||t.getBoundingClientRect().right>ev.getBoundingClientRect().right+0.5; }); }
+  function bad(){ return over()||cutWhole(act)||((PHONE||SMALL)&&cutWhole(ph))||(SMALL&&cutEv())||frag(ph)||fragEv(); }
   tidy(); if(!bad()) return;
   var D=[].filter.call(cap.querySelectorAll(".der"),function(d){ return shown(d); }), ev=cap.querySelector(".ev"), em=D.length?D[0].querySelector("em.flat"):null, ls=D.length?D[0].querySelector("em.loss"):null;
   function set(e,on){ if(e) e.classList.toggle("fit-off",!on); }
@@ -10602,7 +10605,7 @@ function syncViewmode(){
   /* roadmap step 6 item 3 (decision 223): below 720 px wide, in Study, the switch stands behind the Menu, in the tools */
   var ts=document.getElementById("tools-vm");
   if(presentation==="watch"){ if(vm.parentNode!==slot) slot.appendChild(vm); }
-  else if(PHONE&&presentation==="study"&&ts){ if(vm.parentNode!==ts) ts.appendChild(vm); }
+  else if((PHONE||SMALL)&&presentation==="study"&&ts){ if(vm.parentNode!==ts) ts.appendChild(vm); }
   else if(vm.parentNode===slot||vm.parentNode===ts) home.parentNode.insertBefore(vm,home);
 }
 /* ---------------- roadmap step 6 item 3: the phone layout (docs/STEP6_SPEC.md section 4; decisions 223-226) ----------------
@@ -10617,12 +10620,21 @@ function syncViewmode(){
    400%, 400 x 225 or 320 x 256), whose wrapped controls had covered the tools and the Panels button; a phone held landscape (a coarse pointer) keeps
    the layout decision 226 (a) gave it */
 var PHONE_Q="(max-width:720px) and (min-height:431px), (max-width:720px) and (pointer:fine)", PHONE=false;
+/* the December 2026 roadmap's PR 5 (docs/audit-2026-12/ROADMAP.md; MA-19, UA-07): a small window, 721 to 1079 px wide and 431 to 600 px tall (SMALL_Q, the query
+   of style.css's block of that name). The dispatch card there took more of the window than the map had (18% of 800 x 450). Study takes the phone's
+   two pieces, the same elements and the same code: the dispatch a sheet at the foot, closed to its title, which the grip opens whole (setDSheet), and
+   the tools with the presentation switch behind the Menu (setMenu). Nothing else of the phone layout: the timeline (91 px, the phone's is 121), the
+   rail and the dossier at the sides, the views' framing and Follow stay as they are at these widths. PHONE and SMALL are never both true. The sheet and
+   the Menu's tools share the height, so one open folds the other (as the Layers do) */
+var SMALL_Q="(min-width:720.02px) and (max-width:1079.98px) and (min-height:430.02px) and (max-height:600.98px)", SMALL=false;
 function syncPhone(){
-  var want=!!(typeof window!=="undefined"&&window.matchMedia&&window.matchMedia(PHONE_Q).matches);
-  if(!want&&dsheetOpen()&&!shortSheet()) setDSheet(false);   /* Stage 6 (CL-UX-01): the short screen's sheet closed where it no longer applies */
-  if(want===PHONE) return;
-  PHONE=want;
-  if(!want){ setMenu(false); setDSheet(false); }
+  function is(q){ return !!(typeof window!=="undefined"&&window.matchMedia&&window.matchMedia(q).matches); }
+  var want=is(PHONE_Q), small=!want&&is(SMALL_Q);
+  if(!want&&!small&&dsheetOpen()&&!shortSheet()) setDSheet(false);   /* Stage 6 (CL-UX-01): the short screen's sheet closed where it no longer applies */
+  if(want===PHONE&&small===SMALL) return;
+  PHONE=want; SMALL=small;
+  if(!want&&!small){ setMenu(false); setDSheet(false); }
+  else if(small&&menuOpen()) setDSheet(false);   /* from the phone's width, where both may stand open */
   var a=focusedEl(), vm=document.getElementById("viewmode"), inVm=!!(a&&vm&&vm.contains&&vm.contains(a));
   syncViewmode(); syncInert();
   if(inVm&&a!==focusedEl()) focusTo([a,"menubtn","play"]);   /* SW-5: the switch moved in the DOM drops the focus (the review's item 9) */
@@ -10632,16 +10644,19 @@ function dsheetOpen(){ return document.body.classList.contains("dsheet-open"); }
 var SHORT_Q="(max-height:430px)";
 function shortSheet(){ return !!(typeof window!=="undefined"&&window.matchMedia&&window.matchMedia(SHORT_Q).matches)&&!(typeof docked!=="undefined"&&docked); }
 function setDSheet(open){
-  open=!!open&&(PHONE||shortSheet());
+  open=!!open&&(PHONE||SMALL||shortSheet());
+  if(open&&SMALL) setMenu(false,true);   /* PR 5: the grip pressed by a key while the Menu is open */
   var b=document.getElementById("dgrip"), pb=document.getElementById("phasebtn"); document.body.classList.toggle("dsheet-open",open); if(b) b.setAttribute("aria-expanded",String(open)); if(pb) pb.setAttribute("aria-expanded",String(open));
+  if(!open&&SMALL){ var ds=document.getElementById("dispatch"); if(ds) ds.scrollTop=0; }   /* PR 5: folded to its title, whatever was scrolled to */
   toastRelayout();   /* Stage 8, 8I: the dispatch sheet raised or folded on a phone */
   if(typeof requestRender==="function") requestRender(2);
 }
 function menuOpen(){ return document.body.classList.contains("menu-open"); }
 /* keep: closed by a press on one of its tools, whose own handler places the focus (and SW-5's hand-on runs after it, bindPhone) */
 function setMenu(open,keep){
-  open=!!open&&PHONE;
+  open=!!open&&(PHONE||SMALL);
   if(open===menuOpen()) return;
+  if(open&&SMALL) setDSheet(false);   /* PR 5: the tools stand where the open sheet does */
   var b=document.getElementById("menubtn"), tl=document.getElementById("tools"), a=focusedEl();
   if(!open&&!keep&&a&&tl&&tl.contains(a)) focusTo(["menubtn","play"]);   /* the tools go: focus stays near them (SW-5) */
   document.body.classList.toggle("menu-open",open); if(b) b.setAttribute("aria-expanded",String(open));

@@ -485,6 +485,8 @@ async function interact(page,it,vp){
     AT="nowtab"; if(!LEGACY) LIVE.nowtab=await require("./nowtab.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" nowtab"),{log:s=>console.log(s)});
     /* the December 2026 roadmap's PR 4 (MA-16, MA-32; tools/visual/paperframe.js, which judges it too): the paper map framed on the battle */
     AT="paperframe"; if(!LEGACY) LIVE.paperframe=await require("./paperframe.js").runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" paperframe"+(dev?" ("+dev+")":""),dev),{selftestOnly:SELFTEST_ONLY,log:s=>console.log(s)});
+    /* the December 2026 roadmap's PR 5, part 1 (MA-19; tools/visual/smallwin.js, which judges it too): the small windows, by clicks, keys and taps */
+    AT="smallwin"; if(!LEGACY) LIVE.smallwin=await require("./smallwin.js").runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" smallwin"+(dev?" ("+dev+")":""),dev),{log:s=>console.log(s)});
     /* the December 2026 audit's MA-05 and MA-17 (tools/visual/trail.js, which judges it too): from a formation to its source and back, 1280 x 720: every
        full dossier measured, the way back, the links, each plotted position's basis, and nothing of it under a reading that does not know the formation */
     AT="trail"; if(!LEGACY) LIVE.trail=await require("./trail.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" trail"),{log:s=>console.log(s)});

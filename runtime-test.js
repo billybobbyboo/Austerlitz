@@ -1692,7 +1692,15 @@ try{
       PHONE=true; S.add("menu-open"); S.add("dsheet-open"); window.matchMedia=()=>({matches:false}); syncPhone();
       if(PHONE||menuOpen()||dsheetOpen()) throw new Error("phone layout: leaving the phone layout left the Menu or the sheet open");
       console.log("phone layout: the Menu and the dispatch sheet only below 720 px, closed on leaving it; the portrait framing (factor "+k.toFixed(3)+" in this stub, and 1.75) keeps the target and the line of sight OK");
-    } finally { PHONE=P0; document.body.classList=cl0; window.matchMedia=mm0; } }
+      /* the December 2026 roadmap's PR 5, part 1: the small window takes the same sheet and Menu, never both open, and its flag follows its query alone */
+      const only=q=>s=>({matches:s===q}); S.clear(); window.matchMedia=only(SMALL_Q); syncPhone();
+      if(!SMALL||PHONE) throw new Error("small window: its query does not set its flag alone");
+      const E1=presetFrame(VANTAGE.field); if(E1.some((v,i)=>Math.abs(v-A[i])>1e-9)) throw new Error("small window: a preset reframed as on a phone");
+      setDSheet(true); setMenu(true); if(!menuOpen()||dsheetOpen()) throw new Error("small window: the Menu opened over the open sheet");
+      setDSheet(true); if(menuOpen()||!dsheetOpen()) throw new Error("small window: the sheet opened over the open Menu");
+      window.matchMedia=()=>({matches:false}); syncPhone(); if(SMALL||menuOpen()||dsheetOpen()) throw new Error("small window: left with the Menu or the sheet open");
+      console.log("small window (PR 5): the sheet and the Menu, never both open, no preset reframed OK");
+    } finally { PHONE=P0; SMALL=false; document.body.classList=cl0; window.matchMedia=mm0; } }
 
   /* the December 2026 roadmap's PR 4 (MA-16; decision D4): the ground the paper map is framed on, a dry run: every formation's place at every minute it is on
      the field and the twelve villages inside it and touching each of its four sides (no larger than they need), the same whatever the clock; framed with

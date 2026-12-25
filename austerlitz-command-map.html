@@ -608,7 +608,7 @@ body.pm-map #restore{display:block}
    opening's below 1080 px, in Watch and in Clean, stay where they were */
 body.docked.pm-study.opening-on:not(.rail-hidden) #tourbar{left:0;transform:none;top:var(--now-t,150px);bottom:auto;width:calc(var(--rail) - 1px);box-sizing:border-box;
   max-height:var(--now-h,60vh);padding:2px 18px 6px;background:rgb(var(--scrim-rgb));border:0;box-shadow:none;backdrop-filter:none}
-body.docked.pm-study.opening-on:not(.rail-hidden) .rail{background:rgb(var(--scrim-rgb))}   /* one ground under the tabs and the words */
+body.docked.pm-study.opening-on:not(.rail-hidden) .rail{background:rgba(var(--scrim-rgb),1)}   /* one ground under the tabs and the words */
 body.docked.pm-study.opening-on:not(.rail-hidden) .tb-step{flex-direction:column;gap:5px;margin-bottom:8px}
 body.docked.pm-study.opening-on:not(.rail-hidden) #tour-t{font-size:var(--t-h2);line-height:1.14}
 body.docked.pm-study.opening-on:not(.rail-hidden) .now-off{display:none}   /* the hint that the words are in the opening's bar: the words are here */
@@ -1003,7 +1003,7 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
     border-top:2px solid var(--accent);box-shadow:0 -10px 30px rgba(0,0,0,.45)}
   body.dsheet-open .dispatch{max-height:62vh}
   .dgrip{display:block;position:sticky;top:0;z-index:1;width:100%;height:28px;margin:0 0 2px;padding:0;border:0;cursor:pointer;
-    background:rgb(var(--scrim-rgb))}
+    background:rgba(var(--scrim-rgb),1)}
   .dgrip span{display:block;width:40px;height:4px;margin:12px auto;border-radius:2px;background:var(--text-muted)}
   .dispatch p.lede,#d-changes,.dispatch .tb-sit .why,.dispatch .der-note{display:none}   /* the derived readings' notes (CL-UX-08) as the sheet's .why: when it is opened */
   /* the December 2026 audit's PR 2: closed, the readings stand straight under the title (the text between them hidden), without the rule and its room, which
@@ -1091,7 +1091,7 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
   body:not(.docked).dsheet-open .dispatch{display:block;left:0;right:0;width:auto;top:0;bottom:var(--tb);max-height:none;overflow-y:auto;z-index:42;
     padding:0 14px 10px;border:0;border-bottom:2px solid var(--accent)}
   body.dsheet-open .dispatch .dgrip{display:block;position:sticky;top:0;z-index:1;width:100%;height:28px;margin:0 0 2px;padding:0;border:0;cursor:pointer;
-    background:rgb(var(--scrim-rgb))}
+    background:rgba(var(--scrim-rgb),1)}
   body.dsheet-open .dispatch .dgrip span{display:block;width:40px;height:4px;margin:12px auto;border-radius:2px;background:var(--text-muted)}
   body.dsheet-open .dispatch p.lede{display:block;max-height:none;overflow:visible}
   body.dsheet-open .dispatch ol,body.dsheet-open #d-changes,body.dsheet-open .dispatch .tb-sit .why,body.dsheet-open .dispatch .der-note{display:block}
@@ -1156,6 +1156,62 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
 .pos-list li > span{display:block;font-size:var(--t-prose)}
 .pos-list .pos-basis{color:var(--text-muted);font-size:var(--t-small)}
 
+/* the December 2026 roadmap's PR 5 (docs/audit-2026-12/ROADMAP.md; MA-19, UA-07; app.js SMALL_Q, the same query): a small window, 721 to 1079 px wide and 431 to
+   600 px tall. Study takes the phone's sheet and Menu: the dispatch at the foot, closed to its title, which its grip opens whole; the tools and the
+   presentation switch behind the Menu. The timeline, the rail, the dossier, Watch and Clean keep the layout these widths have. --ds: the closed
+   sheet's height, for what stands at the foot of the map (the Layers' end, the sightline's badge) */
+@media (min-width:720.02px) and (max-width:1079.98px) and (min-height:430.02px) and (max-height:600.98px){
+  :root{--ds:54px}
+  .dispatch,body.rail-hidden .dispatch{left:0;right:0;width:auto;bottom:var(--tb);height:var(--ds);max-height:none;padding:0 16px;border:0;
+    border-top:2px solid var(--accent);box-shadow:0 -10px 30px rgba(0,0,0,.45);overflow:hidden}
+  body:not(.rail-hidden):not(.docked) .dispatch{left:var(--rail);width:auto}   /* beside the rail, as the card stood */
+  .dgrip{display:block;position:sticky;top:0;z-index:1;width:100%;height:24px;margin:0;padding:0;border:0;cursor:pointer;background:rgba(var(--scrim-rgb),1)}
+  .dgrip span{display:block;width:40px;height:4px;margin:10px auto;border-radius:2px;background:var(--text-muted)}
+  .dispatch h2{font-size:var(--t-h3);line-height:22px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body:not(.dsheet-open) .dispatch>*:not(.dgrip):not(h2){display:none}
+  /* open: whole, scrolling inside, never over the top of the map (the Menu's button stays clear of it) */
+  body.dsheet-open .dispatch{height:auto;max-height:min(66vh,calc(100vh - var(--tb) - 62px));padding-bottom:12px;overflow-y:auto}
+  body.dsheet-open .dispatch>*:not(.dgrip){max-width:720px;margin-left:auto;margin-right:auto}
+  body.dsheet-open .dispatch h2{white-space:normal;font-size:var(--t-h2);line-height:1.14;margin-bottom:8px}
+  body.dsheet-open .dispatch ol,body.dsheet-open #d-changes{display:block}
+  /* the timeline: one row in Study on the landscape, as before. Watch (the presentation switch in the row) and the paper map (its scale bar) ran off the window's
+     edge there until PR 5 (at 800 px two of the four speeds, the north and the scale): what one row cannot hold takes a second, with the caption */
+  .tb-top{flex-wrap:wrap;row-gap:2px}
+  .tb-cap{flex-basis:0}
+  body.mode-staff .tb-cap{order:9}
+  body.pm-watch .tb-cap{order:9;flex-basis:300px}
+  /* the Menu, clear of an open dossier's own column */
+  #menubtn{display:inline-block;position:fixed;top:10px;right:10px;z-index:43;min-width:60px;min-height:40px;font-size:var(--t-ui)}
+  body.drawer-open #menubtn{right:calc(var(--draw) + 10px)}
+  body.pm-watch #menubtn,body.pm-map #menubtn{display:none}
+  .tools{display:none;top:58px;right:10px;z-index:44;width:max-content;max-width:min(440px,calc(100vw - 20px));align-items:stretch;gap:8px;padding:10px;
+    background:rgba(var(--scrim-rgb),.96);border:1px solid var(--line-2);max-height:calc(100vh - var(--tb) - 66px);overflow-y:auto}
+  body.menu-open .tools{display:flex}
+  body.drawer-open .tools{transform:none;right:calc(var(--draw) + 10px);max-width:max(230px,calc(100vw - var(--draw) - 20px))}
+  .tools .grp{max-width:none;justify-content:flex-start}
+  .tools .t{min-height:36px;font-size:var(--t-ui)}
+  .tools-vm{display:block}
+  .tools-vm #viewmode{position:static;transform:none;opacity:1;backdrop-filter:none}
+  .tools-vm .vm-btn{flex:1 1 0;min-height:36px}
+  .van-note{max-width:none;text-align:left}
+  #layerpop{top:58px;right:10px;max-height:calc(100vh - var(--tb) - var(--ds) - 66px)}
+  body.pm-study:not(.no-dispatch) #vsbadge{bottom:calc(var(--tb) + var(--ds) + 10px)}
+  /* the rail closed here too: its button stands behind the Menu */
+  .brand{position:relative;padding-right:44px}
+  .railclose{display:block;position:absolute;right:-6px;top:-4px;min-width:40px;min-height:40px;padding:0;background:none;border:0;
+    color:var(--text-muted);font-size:var(--t-h3);line-height:1;cursor:pointer}
+  #tourbar{width:min(760px,calc(100vw - 20px));bottom:calc(var(--tb) + 8px);padding:11px 16px 10px}
+  /* the welcome: its title and actions stay, the rows scroll between them (as on the phone: at 800 x 450 its title stood above the screen's top) */
+  #firstrun,body.rail-hidden #firstrun{width:min(600px,calc(100vw - 32px));bottom:calc(var(--tb) + 10px);max-height:calc(100vh - var(--tb) - 20px);padding:14px 20px 12px}
+  #firstrun:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
+  #firstrun h2,#firstrun .fr-act,#firstrun .fr-more{flex:0 0 auto}
+  #firstrun .fr-rows{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:2px}
+}
+@media (min-width:720.02px) and (max-width:760px) and (min-height:430.02px) and (max-height:600.98px){   /* the narrowest: the north in the one row, 15 px over it until PR 5 */
+  .tb-top{column-gap:8px}
+  .speeds{gap:3px}
+  .speeds .t{padding:6px 5px}
+}
 /* the final audits' Stage 6, WP-09 (CL-UX-01): the phone layout on a desktop's narrow and short window (400 x 225, 320 x 256 at 400%): the dispatch sheet
    only when opened (by the timeline's "Phase text"), over the map to the timeline's top, scrolling inside, so that the map keeps the room the timeline
    leaves (the phone's sheet head would take a third of it) */
@@ -16480,6 +16536,7 @@ function buildUI(){
   function setPop(open,kb){
     var a=focusedEl(), had=!open&&!!(a&&pop.contains(a));
     pop.hidden=!open;
+    if(open&&SMALL) setDSheet(false);   /* PR 5: in a small window the panel ends above the closed sheet, not over the open one */
     popBtn.setAttribute("aria-expanded",String(open));
     if(had) focusTo(["layersbtn","play","restore"]);   /* roadmap step 3 (SW-5): its x, Esc, Watch or Clean closed it with focus inside */
     if(open&&kb) focusTo([].slice.call(pop.querySelectorAll(".modes button")).concat(["layerclose"]));
@@ -16688,10 +16745,10 @@ function resizeFocus(was){
   if(a&&a!==was) return;              /* the focus went elsewhere meanwhile */
   if(a===was&&shown(was)) return;      /* still shown: it keeps it */
   if(!a&&shown(was)) return;
-  focusTo(PHONE?["menubtn","play","restore"]:["play","restore"]);
+  focusTo(PHONE||SMALL?["menubtn","play","restore"]:["play","restore"]);
   FOCUS_LOST=null;
   /* a focus the browser takes from a hidden element after this frame (its own style pass): handed on once more, as above */
-  if(typeof requestAnimationFrame==="function") requestAnimationFrame(function(){ if(!focusedEl()||!shown(focusedEl())) focusTo(PHONE?["menubtn","play","restore"]:["play","restore"]); });
+  if(typeof requestAnimationFrame==="function") requestAnimationFrame(function(){ if(!focusedEl()||!shown(focusedEl())) focusTo(PHONE||SMALL?["menubtn","play","restore"]:["play","restore"]); });
 }
 if(typeof document!=="undefined"&&document.addEventListener){
   document.addEventListener("focusin",function(){ FOCUS_LOST=null; });
@@ -16935,7 +16992,9 @@ function fitCaption(){
   function cutWhole(e){ return !!e&&shown(e)&&e.scrollWidth>e.clientWidth+1; }
   /* on the phone layout the phase's title likewise gives way whole rather than being drawn cut (as it did while the act took its room until step 1;
      the dispatch sheet's title names it, decision 224 (a)) */
-  function bad(){ return over()||cutWhole(act)||(PHONE&&cutWhole(ph))||frag(ph)||fragEv(); }
+  /* PR 5: in a small window the phase and an event's name give way whole too (the closed sheet names the phase; the event stands on the map and in the sheet) */
+  function cutEv(){ var ev=cap.querySelector(".ev"); return !!ev&&shown(ev)&&[].some.call(ev.querySelectorAll(".evt"),function(t){ return t.scrollWidth>t.clientWidth+1||t.getBoundingClientRect().right>ev.getBoundingClientRect().right+0.5; }); }
+  function bad(){ return over()||cutWhole(act)||((PHONE||SMALL)&&cutWhole(ph))||(SMALL&&cutEv())||frag(ph)||fragEv(); }
   tidy(); if(!bad()) return;
   var D=[].filter.call(cap.querySelectorAll(".der"),function(d){ return shown(d); }), ev=cap.querySelector(".ev"), em=D.length?D[0].querySelector("em.flat"):null, ls=D.length?D[0].querySelector("em.loss"):null;
   function set(e,on){ if(e) e.classList.toggle("fit-off",!on); }
@@ -19047,7 +19106,7 @@ function syncViewmode(){
   /* roadmap step 6 item 3 (decision 223): below 720 px wide, in Study, the switch stands behind the Menu, in the tools */
   var ts=document.getElementById("tools-vm");
   if(presentation==="watch"){ if(vm.parentNode!==slot) slot.appendChild(vm); }
-  else if(PHONE&&presentation==="study"&&ts){ if(vm.parentNode!==ts) ts.appendChild(vm); }
+  else if((PHONE||SMALL)&&presentation==="study"&&ts){ if(vm.parentNode!==ts) ts.appendChild(vm); }
   else if(vm.parentNode===slot||vm.parentNode===ts) home.parentNode.insertBefore(vm,home);
 }
 /* ---------------- roadmap step 6 item 3: the phone layout (docs/STEP6_SPEC.md section 4; decisions 223-226) ----------------
@@ -19062,12 +19121,21 @@ function syncViewmode(){
    400%, 400 x 225 or 320 x 256), whose wrapped controls had covered the tools and the Panels button; a phone held landscape (a coarse pointer) keeps
    the layout decision 226 (a) gave it */
 var PHONE_Q="(max-width:720px) and (min-height:431px), (max-width:720px) and (pointer:fine)", PHONE=false;
+/* the December 2026 roadmap's PR 5 (docs/audit-2026-12/ROADMAP.md; MA-19, UA-07): a small window, 721 to 1079 px wide and 431 to 600 px tall (SMALL_Q, the query
+   of style.css's block of that name). The dispatch card there took more of the window than the map had (18% of 800 x 450). Study takes the phone's
+   two pieces, the same elements and the same code: the dispatch a sheet at the foot, closed to its title, which the grip opens whole (setDSheet), and
+   the tools with the presentation switch behind the Menu (setMenu). Nothing else of the phone layout: the timeline (91 px, the phone's is 121), the
+   rail and the dossier at the sides, the views' framing and Follow stay as they are at these widths. PHONE and SMALL are never both true. The sheet and
+   the Menu's tools share the height, so one open folds the other (as the Layers do) */
+var SMALL_Q="(min-width:720.02px) and (max-width:1079.98px) and (min-height:430.02px) and (max-height:600.98px)", SMALL=false;
 function syncPhone(){
-  var want=!!(typeof window!=="undefined"&&window.matchMedia&&window.matchMedia(PHONE_Q).matches);
-  if(!want&&dsheetOpen()&&!shortSheet()) setDSheet(false);   /* Stage 6 (CL-UX-01): the short screen's sheet closed where it no longer applies */
-  if(want===PHONE) return;
-  PHONE=want;
-  if(!want){ setMenu(false); setDSheet(false); }
+  function is(q){ return !!(typeof window!=="undefined"&&window.matchMedia&&window.matchMedia(q).matches); }
+  var want=is(PHONE_Q), small=!want&&is(SMALL_Q);
+  if(!want&&!small&&dsheetOpen()&&!shortSheet()) setDSheet(false);   /* Stage 6 (CL-UX-01): the short screen's sheet closed where it no longer applies */
+  if(want===PHONE&&small===SMALL) return;
+  PHONE=want; SMALL=small;
+  if(!want&&!small){ setMenu(false); setDSheet(false); }
+  else if(small&&menuOpen()) setDSheet(false);   /* from the phone's width, where both may stand open */
   var a=focusedEl(), vm=document.getElementById("viewmode"), inVm=!!(a&&vm&&vm.contains&&vm.contains(a));
   syncViewmode(); syncInert();
   if(inVm&&a!==focusedEl()) focusTo([a,"menubtn","play"]);   /* SW-5: the switch moved in the DOM drops the focus (the review's item 9) */
@@ -19077,16 +19145,19 @@ function dsheetOpen(){ return document.body.classList.contains("dsheet-open"); }
 var SHORT_Q="(max-height:430px)";
 function shortSheet(){ return !!(typeof window!=="undefined"&&window.matchMedia&&window.matchMedia(SHORT_Q).matches)&&!(typeof docked!=="undefined"&&docked); }
 function setDSheet(open){
-  open=!!open&&(PHONE||shortSheet());
+  open=!!open&&(PHONE||SMALL||shortSheet());
+  if(open&&SMALL) setMenu(false,true);   /* PR 5: the grip pressed by a key while the Menu is open */
   var b=document.getElementById("dgrip"), pb=document.getElementById("phasebtn"); document.body.classList.toggle("dsheet-open",open); if(b) b.setAttribute("aria-expanded",String(open)); if(pb) pb.setAttribute("aria-expanded",String(open));
+  if(!open&&SMALL){ var ds=document.getElementById("dispatch"); if(ds) ds.scrollTop=0; }   /* PR 5: folded to its title, whatever was scrolled to */
   toastRelayout();   /* Stage 8, 8I: the dispatch sheet raised or folded on a phone */
   if(typeof requestRender==="function") requestRender(2);
 }
 function menuOpen(){ return document.body.classList.contains("menu-open"); }
 /* keep: closed by a press on one of its tools, whose own handler places the focus (and SW-5's hand-on runs after it, bindPhone) */
 function setMenu(open,keep){
-  open=!!open&&PHONE;
+  open=!!open&&(PHONE||SMALL);
   if(open===menuOpen()) return;
+  if(open&&SMALL) setDSheet(false);   /* PR 5: the tools stand where the open sheet does */
   var b=document.getElementById("menubtn"), tl=document.getElementById("tools"), a=focusedEl();
   if(!open&&!keep&&a&&tl&&tl.contains(a)) focusTo(["menubtn","play"]);   /* the tools go: focus stays near them (SW-5) */
   document.body.classList.toggle("menu-open",open); if(b) b.setAttribute("aria-expanded",String(open));

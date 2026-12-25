@@ -101,6 +101,12 @@ module.exports = [
      card over the map, as before 3B. The Field vantage in Study at 09:30, as overview-field */
   { name:"narrow-1024", viewport:[1024,768], t:570, presentation:"study", mode:"terrain", cam:[-195,92,156,-33,4,-2],
     note:"Study at 1024 x 768: below 1080 px the dispatch stays a card (Stage 3B, decision 58)." },
+  /* the December 2026 roadmap's PR 5 (docs/audit-2026-12/ROADMAP.md; MA-19, UA-07): the small windows, 721 to 1079 px wide and 431 to 600 px tall, Study with the dispatch sheet
+     closed to its title and the tools behind the Menu; at 09:00, the owner's hour, the Field vantage as narrow-1024 */
+  { name:"small-800x450", viewport:[800,450], t:540, presentation:"study", mode:"terrain", cam:[-195,92,156,-33,4,-2],
+    note:"Study at 800 x 450: the sheet closed to its title, the tools behind the Menu (the December 2026 roadmap's PR 5)." },
+  { name:"small-1024x600", viewport:[1024,600], t:540, presentation:"study", mode:"terrain", cam:[-195,92,156,-33,4,-2],
+    note:"Study at 1024 x 600: the same layout (PR 5)." },
   /* Stage 3C (docs/STAGE3_SPEC.md sections B.3 and H): the phase-8 Overview, where two Allied arrows' heads lay under the old
      timebar; in Study and in Watch, at 14:40 */
   { name:"ph8-overview-study", viewport:[1600,900], t:880, presentation:"study", mode:"terrain", cam:[-27,272,41,-27,0,9],
