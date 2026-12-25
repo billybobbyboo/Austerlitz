@@ -24,12 +24,13 @@
   "tour": 9
  },
  "byClaim": {
-  "interpretation (by class)": 74,
-  "interpretation": 21,
-  "unchecked": 429,
-  "attributed": 117,
-  "disputed": 85,
+  "interpretation (by class)": 73,
+  "interpretation": 47,
+  "attributed": 143,
+  "disputed": 88,
+  "unchecked": 343,
   "uncertain": 7,
+  "fact": 32,
   "derived": 3
  },
  "rows": [
@@ -49,7 +50,7 @@
    "file": "data.js",
    "line": 53,
    "label": null,
-   "text": "Napoleon has deliberately given up the Pratzen plateau and left his right, along the lower Goldbach, looking thin enough to invite attack. Weyrother's Allied orders, read out at Krzenowitz after midnight to commanders many of whom understood them poorly, send four of five columns south-west across the French front. Fog fills the Goldbach valley. Soult's two assault divisions are standing in it, invisible from the heights.",
+   "text": "Napoleon has let the Pratzen plateau go, on purpose by Thiébault's account, and his right, along the lower Goldbach, is thin. Weyrother's Allied orders, read out at Krzenowitz after midnight to commanders many of whom understood them poorly, send four of five columns south-west across the French front. Fog fills the Goldbach valley. Soult's two assault divisions are standing in it, invisible from the heights.",
    "claim": "interpretation",
    "by": [
     {
@@ -88,6 +89,16 @@
      "src": "marbot1891",
      "at": "t. I, p. 260",
      "rd": "marbot1891.p260.centre-ravine"
+    },
+    {
+     "src": "stutterheim1806fr2",
+     "at": "pp. 52-53, note 5",
+     "rd": "stutterheim1806fr2.p52-53.army-29nov"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 449, 453, 457-458",
+     "rd": "thiebault3_1894.p449-458.trap-refused-right"
     }
    ]
   },
@@ -97,9 +108,20 @@
    "file": "data.js",
    "line": 55,
    "label": "c. 01:00",
-   "text": "Weyrother reads the dispositions at Allied headquarters, Krzenowitz. Kutuzov reportedly dozes.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Weyrother reads the dispositions at Kutuzov's quarters, Krzenowitz. Kutuzov dozes (Langeron).",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 301-303",
+     "rd": "thiers1847.p301-303.langeron-council"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "pp. 232-234",
+     "rd": "mikhailovsky1846.p232-234.dispositions-night"
+    }
+   ]
   },
   {
    "ref": "PHASES[#0].events[1]",
@@ -312,9 +334,20 @@
    "file": "data.js",
    "line": 70,
    "label": "c. 08:00",
-   "text": "Langeron attacks Sokolnitz; Przybyszewski goes for the castle and pheasantry.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Langeron attacks Sokolnitz; Przybyszewski goes for the castle.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 269-270",
+     "rd": "kutuzov1951.p269-270.przybyszewski"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, p. 204",
+     "rd": "davout1885.no127.p202-204"
+    }
+   ]
   },
   {
    "ref": "PHASES[#2].events[1]",
@@ -421,9 +454,30 @@
    "file": "data.js",
    "line": 77,
    "label": "c. 08:45",
-   "text": "Soult's divisions advance. The mist lifts off the heights.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Soult advances as the mist lifts: eight to nine, disputed.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 466",
+     "rd": "segur1873.p466.huit-heures"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 83-84",
+     "rd": "stutterheim1806fr.p83-84.eight-to-give-time"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 159-161",
+     "rd": "schoenhals1873.p159-161.nine"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 456-458",
+     "rd": "thieb.p456-458.twenty-minutes"
+    }
+   ]
   },
   {
    "ref": "PHASES[#3].events[1]",
@@ -487,7 +541,7 @@
    "file": "data.js",
    "line": 80,
    "label": "c. 09:15",
-   "text": "Kutuzov orders the 4th Column to face about, in this map's reading: Schönhals has him order its Austrian brigades to take the height, other accounts give other orders, and none read gives the hour; part of the II Column is recalled up the slope.",
+   "text": "Kutuzov orders the 4th Column to face the enemy (Stutterheim); that all of it turned about is this map's reading. Schönhals has him order its Austrian brigades to take the height; none read gives the hour; part of the II Column is recalled.",
    "claim": "disputed",
    "by": [
     {
@@ -507,6 +561,12 @@
      "at": "pp. 186-187",
      "rd": "md1844.p186-187.kamensky~C1.10",
      "side": "Kamensky turned his brigade on his own"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 85-86",
+     "rd": "stutterheim1806fr.p85-86.faire-face",
+     "side": "Kutuzov ordered the enemy faced and the height occupied"
     }
    ]
   },
@@ -573,7 +633,7 @@
    "file": "data.js",
    "line": 85,
    "label": null,
-   "text": "Kamensky's brigade, marching for Sokolnitz at the tail of Langeron's column, sees the French on the height behind it, turns about and attacks. Jurczek's Austrians join in and Saint-Hilaire is pushed back toward the crest. In the same hour, and independently, Lannes begins his advance astride the Olmütz highway in the north.",
+   "text": "Kamensky's brigade, marching for Sokolnitz at the tail of Langeron's column, sees the French climbing behind it, turns about and attacks. Jurczek's Austrians join in and Saint-Hilaire is pushed back toward the crest. In the same hour, and independently, Lannes begins his advance astride the Olmütz highway in the north.",
    "claim": "interpretation",
    "by": [
     {
@@ -791,9 +851,20 @@
    "file": "data.js",
    "line": 97,
    "label": "c. 11:00",
-   "text": "The Pratzeberg is firmly in French hands.",
-   "claim": "unchecked",
-   "by": []
+   "text": "The Pratzeberg is in French hands.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-468",
+     "rd": "segur1873.p467-468.midi-bernadotte"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 516",
+     "rd": "kutuzov1951.p516.first-hour-after-noon"
+    }
+   ]
   },
   {
    "ref": "PHASES[#5].events[2]",
@@ -827,7 +898,7 @@
    "file": "data.js",
    "line": 101,
    "label": null,
-   "text": "The Russian Guard at Stare Vinohrady",
+   "text": "The Russian Guard's attack",
    "claim": "interpretation (by class)",
    "by": []
   },
@@ -837,7 +908,7 @@
    "file": "data.js",
    "line": 102,
    "label": null,
-   "text": "Grand Duke Constantine commits the Guard, which Stutterheim calls the reserve of the Allied right, against Vandamme on the Old Vineyards. In Mikhailovsky-Danilevsky the Guard infantry overthrows the first two French columns with the bayonet; in Schönhals the Life Guard Horse cuts down a battalion of the 4th Line and a light battalion of the 24th and takes the 4th's eagle, which an Allied official report, first printed in the Materialien of 1806, calls the only trophy of the day; who took it is disputed (the Life Guard Horse in Stutterheim and Schönhals, the Chevalier Guards in Marbot). Bessières brings up the Guard cavalry and Rapp charges with the chasseurs and Mamelukes; a division of Bernadotte's corps, Drouet's by his own memoir as Sokolov quotes it, meets the attack, though Thiébault counts I Corps' 2nd division among the troops that took no part.",
+   "text": "Grand Duke Constantine commits the Guard, which Stutterheim calls the reserve of the Allied right, against the French on the plateau. In Mikhailovsky-Danilevsky the Guard infantry overthrows the first two French columns with the bayonet; in Schönhals the Life Guard Horse cuts down a battalion of the 4th Line and a light battalion of the 24th and takes the 4th's eagle, which an Allied official report, first printed in the Materialien of 1806, calls the only trophy of the day; who took it is disputed (the Life Guard Horse in Stutterheim, the Chevalier Guards in Marbot). Bessières brings up the Guard cavalry and Rapp charges with the chasseurs and Mamelukes; a division of Bernadotte's corps, Drouet's by his own memoir as Sokolov quotes it, meets the attack, though Thiébault counts I Corps' 2nd division among the troops that took no part.",
    "claim": "disputed",
    "by": [
     {
@@ -884,6 +955,27 @@
      "at": "no. 9541, p. 451",
      "rd": "corr11_1863.p451.guard-centre-reserve",
      "side": "a battalion of the 4th charged and overthrown by the Russian Guard horse"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 116-117",
+     "rd": "materialien1806.p116-117.guard-ordered-krzenowitz"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 95-97",
+     "rd": "stutterheim1806fr.p95-97.guard-line"
+    },
+    {
+     "src": "annenkov1849",
+     "at": "part II, p. 58",
+     "rd": "annenkov1849.p58.charter-1807"
+    },
+    {
+     "src": "petiet1844",
+     "at": "pp. 23-30",
+     "rd": "petiet1844.p23-30.trap-torches-pratzen",
+     "side": "Grand Duke Constantine took the eagle (Pétiet)"
     }
    ]
   },
@@ -934,7 +1026,7 @@
    "file": "data.js",
    "line": 105,
    "label": "after 11:15",
-   "text": "Bessières and Rapp counter-charge. The Chevalier Guard is broken; Prince Repnin captured. The hour is disputed: the map draws the charge from 11:15; Rapp and Ségur put the Guard's last effort about 13:00.",
+   "text": "Bessières and Rapp charge and meet the Chevalier Guard; Prince Repnin captured. The hour is disputed: the map draws the charge from 11:15; Rapp and Ségur put the Guard's last effort about 13:00.",
    "claim": "disputed",
    "by": [
     {
@@ -968,9 +1060,15 @@
    "file": "data.js",
    "line": 106,
    "label": "c. 12:00",
-   "text": "Napoleon moves forward from the Zuran to Stare Vinohrady.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Napoleon moves forward onto the conquered plateau.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-468",
+     "rd": "segur1873.p467-468.midi-bernadotte"
+    }
+   ]
   },
   {
    "ref": "PHASES[#6].events[3]",
@@ -978,9 +1076,20 @@
    "file": "data.js",
    "line": 107,
    "label": "c. 12:00",
-   "text": "Buxhowden, on the Allied left, is still unaware of the collapse behind him.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Buxhowden, by his own report, has no news yet of the collapse behind him.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 241-242",
+     "rd": "kutuzov1951.p241-242.buxhowden"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 61-62",
+     "rd": "sokolov2006.p62.langeron-warns-buxhowden"
+    }
+   ]
   },
   {
    "ref": "PHASES[#6].events[4]",
@@ -1008,7 +1117,7 @@
    "file": "data.js",
    "line": 112,
    "label": null,
-   "text": "With the plateau secure and the Allied right pushed back beyond Blasowitz, Napoleon turns his centre ninety degrees. Saint-Hilaire and Vandamme come down off the heights onto the back of Buxhowden's three columns, supported by the Guard and the grenadier division, while Davout resumes the offensive from the west. Przybyszewski's column, caught between them in Sokolnitz, is surrounded.",
+   "text": "With the plateau secure and the Allied right pushed back beyond Blasowitz, Napoleon turns his centre to the right. Saint-Hilaire and Vandamme come down off the heights onto the back of Buxhowden's three columns, supported by the Guard and the grenadier division, while Davout resumes the offensive from the west. Przybyszewski's column, caught between them in Sokolnitz, is surrounded.",
    "claim": "interpretation",
    "by": [
     {
@@ -1066,9 +1175,25 @@
    "file": "data.js",
    "line": 115,
    "label": "c. 14:00",
-   "text": "Sokolnitz falls. Przybyszewski's column is broken up and largely captured.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Sokolnitz falls, now or soon after. Most of Przybyszewski's men are lost.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 65-66",
+     "rd": "sokolov2006.p65-66.breakout-kobelnitz"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 129, pp. 212-213",
+     "rd": "davout1885.no129.p212-213.half-past-two-sokolnitz"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 200-201",
+     "rd": "mikhailovsky1844.p200-201.kobelnitz-surrender"
+    }
+   ]
   },
   {
    "ref": "PHASES[#8].title",
@@ -1086,7 +1211,7 @@
    "file": "data.js",
    "line": 119,
    "label": null,
-   "text": "By the afternoon two ways out for the Allied left run south: past Augezd, and over the narrow dam between the frozen meres. This map reads them as ways left open, and the retreat the disposition ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. French guns on the heights fire down on the ice. The 30th Bulletin claimed twenty thousand Russians drowned here; Schönhals, on the Telnitz priest's word, has sixty to at most a hundred. General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained; the figures usually given, thirty-eight guns, about a hundred and thirty horses and two men, were not traced to a source in this reading. Napoleon comes to the chapel of St Anthony above Augezd (Schönhals).",
+   "text": "By the afternoon two ways out for the Allied left run south: past Augezd, and over the narrow dam between the frozen meres. This map reads them as ways left open, and the retreat the disposition ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. French guns on the heights fire down on the ice. The 30th Bulletin claimed twenty thousand Russians drowned here; Schönhals, on the Telnitz priest's word, has sixty to at most a hundred. General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained; Napoleon's 36th Bulletin, two days earlier, has forty guns and 'a great quantity of corpses'. Napoleon comes to the chapel of St Anthony above Augezd (Schönhals).",
    "claim": "disputed",
    "by": [
     {
@@ -1104,7 +1229,8 @@
     {
      "src": "sokolov2006",
      "at": "t. II, pp. 70-71",
-     "rd": "sokolov.p71.suchet-drain"
+     "rd": "sokolov.p71.suchet-drain",
+     "side": "three bodies (Suchet)"
     },
     {
      "src": "materialien1806",
@@ -1125,6 +1251,12 @@
      "src": "stutterheim1806de",
      "at": "pp. 75-77",
      "rd": "stutterheim1806de.p75-77.kienmayer-ottnitz"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9574, p. 479",
+     "rd": "corr11_1863.p479.bulletin36-lake-drained",
+     "side": "forty guns and a great quantity of corpses (the 36th Bulletin)"
     }
    ]
   },
@@ -1134,9 +1266,20 @@
    "file": "data.js",
    "line": 121,
    "label": "c. 14:30",
-   "text": "Vandamme takes the height above Augezd; the causeway comes under fire.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Vandamme gains the height above Augezd; the causeway comes under fire.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 105-106",
+     "rd": "stutterheim1806fr.p106.vandamme-chapel"
+    },
+    {
+     "src": "schoenhals1822",
+     "at": "pp. 295-296",
+     "rd": "schoenhals1822.p295-296.height-guns"
+    }
+   ]
   },
   {
    "ref": "PHASES[#8].events[1]",
@@ -1234,36 +1377,26 @@
    "file": "data.js",
    "line": 127,
    "label": null,
-   "text": "The figures for the losses differ widely. Mikhailovsky-Danilevsky has the Russians lose up to 21,000 killed, wounded and taken and 133 guns, and the Austrians 5,922; Schönhals about 15,000 Russian prisoners and 5,000 to 6,000 killed and wounded; an unsigned official report, first printed in the Materialien of 1806, has 3,000 to 4,000 killed and wounded and 8,000 to 10,000 prisoners. Napoleon claimed forty colours on 3 December and forty-five on 5 December. The French reports, as Sokolov gives them, count 1,305 killed, 6,940 wounded and 573 taken or missing; Sokolov himself puts the French loss at nine to nine and a half thousand. Austria signs at Pressburg on 26 December. The Confederation of the Rhine follows in July, and on 6 August 1806 Francis II lays down the imperial crown, ending the Holy Roman Empire.",
+   "text": "The figures for the losses differ widely. Mikhailovsky-Danilevsky has the Russians lose up to 21,000 killed, wounded and taken and 133 guns; Schönhals has 5,922 Austrians lost, about 15,000 Russian prisoners and 5,000 to 6,000 killed and wounded; an unsigned official report, first printed in the Materialien of 1806, has 3,000 to 4,000 killed and wounded and 8,000 to 10,000 prisoners. Kutuzov's return has 19,886 killed or missing, 4,579 of whom came back. The French reports, as Sokolov gives them, count 1,305 killed, 6,940 wounded and 573 taken or missing; Sokolov himself puts the French loss at nine to nine and a half thousand. Austria signs at Pressburg on 26 December. The Confederation of the Rhine follows in July, and on 6 August 1806 Francis II lays down the imperial crown, ending the Holy Roman Empire.",
    "claim": "disputed",
    "by": [
     {
      "src": "mikhailovsky1844",
      "at": "pp. 209-210",
      "rd": "md1844.p209-210.losses",
-     "side": "up to 21,000 Russian, 5,922 Austrian"
+     "side": "up to 21,000 Russian"
     },
     {
      "src": "schoenhals1873",
      "at": "p. 169",
      "rd": "schoenhals1873.p169.losses",
-     "side": "about 15,000 Russian prisoners and 5,000 to 6,000 killed and wounded"
+     "side": "5,922 Austrian, about 15,000 Russian prisoners and 5,000 to 6,000 killed and wounded"
     },
     {
      "src": "materialien1806",
      "at": "pp. 114-119",
      "rd": "materialien1806.p114-119.official-report-losses",
      "side": "3,000 to 4,000 killed and wounded, 8,000 to 10,000 prisoners"
-    },
-    {
-     "src": "corr11_1863",
-     "at": "nos. 9537, 9538, 9541",
-     "rd": "corr11.9537-9538-9541.losses-3dec"
-    },
-    {
-     "src": "corr11_1863",
-     "at": "nos. 9544, 9546",
-     "rd": "corr11.9544-9546.losses-5dec"
     },
     {
      "src": "sokolov2006",
@@ -1276,6 +1409,12 @@
      "at": "t. II, p. 79",
      "rd": "sokolov2006.p79.french-killed",
      "side": "nine to nine and a half thousand (Sokolov)"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 235-236",
+     "rd": "kutuzov1951.p235-236.return-killed-missing",
+     "side": "19,886 Russian killed and missing"
     }
    ]
   },
@@ -1285,9 +1424,25 @@
    "file": "data.js",
    "line": 129,
    "label": "2 Dec",
-   "text": "Allied army effectively destroyed as a field force; Russia begins withdrawing east.",
-   "claim": "unchecked",
-   "by": []
+   "text": "The Allied army, beaten and in disorder, retreats by night on the road to Hungary.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 118-120",
+     "rd": "stutterheim1806fr.p118-120.road-to-hungary"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 112-113",
+     "rd": "stutterheim1806fr.p112-113.hodiegitz-weakened"
+    },
+    {
+     "src": "schoenhals1822",
+     "at": "pp. 297-299",
+     "rd": "schoenhals1822.p297-299.evening-positions"
+    }
+   ]
   },
   {
    "ref": "PHASES[#9].events[1]",
@@ -1365,7 +1520,7 @@
    "file": "data.js",
    "line": 158,
    "label": null,
-   "text": "Direction of the army. Napoleon directed the battle from the height of his bivouac, taken here to be the Zuran, then from Stare Vinohrady, and in the last phase from the height above Augezd by the chapel of St Anthony.",
+   "text": "Direction of the army. Napoleon directed the battle from the height of his bivouac, taken here to be the Zuran, then from the plateau, and in the last phase from the height above Augezd by the chapel of St Anthony.",
    "claim": "attributed",
    "by": [
     {
@@ -1382,6 +1537,11 @@
      "src": "stutterheim1806fr2",
      "at": "pp. 115-116",
      "rd": "stutfr2.p115-116.chapel-note11"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-468",
+     "rd": "segur1873.p467-468.midi-bernadotte"
     }
    ]
   },
@@ -1457,9 +1617,15 @@
    "file": "data.js",
    "line": 164,
    "label": null,
-   "text": "Moves forward from the Zuran to Stare Vinohrady",
-   "claim": "unchecked",
-   "by": []
+   "text": "Moves forward from the Zuran to the plateau",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-468",
+     "rd": "segur1873.p467-468.midi-bernadotte"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.gqg.track[\"7\"].act",
@@ -2262,9 +2428,15 @@
    "file": "data.js",
    "line": 228,
    "label": null,
-   "text": "The bait. Two brigades in Sokolov's order of battle cover roughly five kilometres of the lower Goldbach alone.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Two brigades, one in reserve by a French note of 1806, cover roughly five kilometres of the lower Goldbach.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "stutterheim1806fr2",
+     "at": "pp. 111-112, note 10",
+     "rd": "stutterheim1806fr2.p112.note10-legrand"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.legrand.track[\"0\"].obj",
@@ -2333,9 +2505,25 @@
    "file": "data.js",
    "line": 232,
    "label": null,
-   "text": "Fights for Sokolnitz village and the castle wall",
-   "claim": "unchecked",
-   "by": []
+   "text": "Fights for Sokolnitz village and the castle",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, pp. 449-450",
+     "rd": "corr11_1863.p449-450.line-legrand-sokolnitz"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, p. 203",
+     "rd": "davout1885.no127.p203.margaron-legrand"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, pp. 204-205",
+     "rd": "davout1885.no127.p204-205.legrand-behind-sokolnitz"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.legrand.track[\"4\"].act",
@@ -2399,9 +2587,20 @@
    "file": "data.js",
    "line": 243,
    "label": null,
-   "text": "Retakes Telnitz for good",
-   "claim": "unchecked",
-   "by": []
+   "text": "Closes on Telnitz",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "bigarre1893",
+     "at": "pp. 177-178",
+     "rd": "bigarre1893.p177-178.telnitz-augezd-lake"
+    },
+    {
+     "src": "ducasse1870",
+     "at": "t. II, pp. 154-156",
+     "rd": "ducasse1870.p154-156.vandamme-division"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_iii.desig",
@@ -4315,9 +4514,35 @@
    "file": "data.js",
    "line": 445,
    "label": null,
-   "text": "Oudinot was convalescent; effective command fell to Gen. Duroc",
-   "claim": "unchecked",
-   "by": []
+   "text": "Oudinot, recovered, in command (Stutterheim); Duroc led part",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "p. 77",
+     "rd": "stutterheim1806fr.p77.oudinot-retabli"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 450",
+     "rd": "corr11_1863.p450.reserve-defined"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 469",
+     "rd": "segur1873.p469.grenadiers-duroc"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 158",
+     "rd": "schoenhals1873.p158.line"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9535, p. 442",
+     "rd": "corr11_1863.p442.dispositions-ic"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_gren.strengthNote",
@@ -4465,9 +4690,25 @@
    "file": "data.js",
    "line": 455,
    "label": null,
-   "text": "Crosses the brook and comes on behind Saint-Hilaire",
-   "claim": "unchecked",
-   "by": []
+   "text": "Crosses the brook; whom it supported is disputed",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806fr2",
+     "at": "pp. 115-116",
+     "rd": "stutfr2.p115-116.chapel-note11"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 504",
+     "rd": "thiebault3_1894.p504.second-reading"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 469",
+     "rd": "segur1873.p469.grenadiers-duroc"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_gren.track[\"8\"].act",
@@ -4555,8 +4796,29 @@
    "line": 465,
    "label": null,
    "text": "Russian and Soviet accounts hold that Kutuzov opposed the plan and was overruled by the Tsar; at the council itself he reportedly dozed rather than objecting. He rode with the 4th Column and was lightly wounded in the face.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "rbs1903",
+     "at": "vol. 9, p. 653",
+     "rd": "rbs1903.p653.tsar-orders-iv-column"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 301-303",
+     "rd": "thiers1847.p301-303.langeron-council"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 107-108",
+     "rd": "materialien1806.p107-108.kutusof-objects"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 98",
+     "rd": "materialien1806.p98.kutusof-command"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.ahq.note",
@@ -4594,9 +4856,25 @@
    "file": "data.js",
    "line": 469,
    "label": null,
-   "text": "The Tsar has just ridden up and ordered the 4th Column forward (about 08:45; Russian Biographical Dictionary, 1903). Soult appears on the heights; in this map's reading, which no account read gives, Kutuzov orders the column to face about; part of the II Column is recalled",
-   "claim": "unchecked",
-   "by": []
+   "text": "The Tsar has just ridden up and ordered the 4th Column forward (about 08:45; Russian Biographical Dictionary, 1903). Soult appears on the heights; in Stutterheim Kutuzov orders the enemy faced and the height occupied; part of the II Column is recalled",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 85-86",
+     "rd": "stutterheim1806fr.p85-86.faire-face"
+    },
+    {
+     "src": "rbs1903",
+     "at": "vol. 9, p. 653",
+     "rd": "rbs1903.p653.tsar-orders-iv-column"
+    },
+    {
+     "src": "berg1871",
+     "at": "p. 186",
+     "rd": "berg1871.p186.kutuzov-not-my-attack"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.ahq.track[\"4\"].act",
@@ -5292,9 +5570,20 @@
    "file": "data.js",
    "line": 536,
    "label": null,
-   "text": "Take Sokolnitz",
-   "claim": "interpretation (by class)",
-   "by": []
+   "text": "Pass the brook",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 262",
+     "rd": "kutuzov1951.p262.buxhowden-letter"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lang.track[\"0\"].act",
@@ -5513,7 +5802,7 @@
    "file": "data.js",
    "line": 559,
    "label": null,
-   "text": "Kamensky sees the French on the height behind him, sends word to Langeron and turns his brigade about, in Mikhailovsky-Danilevsky's account citing Langeron's report (the accounts differ on who turned it, and none read gives the hour)",
+   "text": "Kamensky sees the French climbing behind him, sends word to Langeron and turns his brigade about, in Mikhailovsky-Danilevsky's account citing Langeron's report (the accounts differ on who turned it, and none read gives the hour)",
    "claim": "disputed",
    "by": [
     {
@@ -5574,9 +5863,15 @@
    "file": "data.js",
    "line": 563,
    "label": null,
-   "text": "Fights on the crest alongside Jurczek's Austrians",
-   "claim": "unchecked",
-   "by": []
+   "text": "Gives up the crest and goes down the slope",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 188-189",
+     "rd": "md1844.p188-189.kamensky-kursk"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kamensky.track[\"6\"].act",
@@ -5835,9 +6130,30 @@
    "file": "data.js",
    "line": 592,
    "label": null,
-   "text": "Surrendered almost entire, near Kobelnitz by evening. Przybyszewski was later court-martialled.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Broken near Kobelnitz, most of it lost. Przybyszewski was later court-martialled.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 200-201",
+     "rd": "mikhailovsky1844.p200-201.kobelnitz-surrender"
+    },
+    {
+     "src": "kamensky1913",
+     "at": "p. 36",
+     "rd": "kamensky1913.p36.all-the-testimony"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 129, pp. 212-213",
+     "rd": "davout1885.no129.p212-213.sokolnitz-half-past-two"
+    },
+    {
+     "src": "kamensky1913",
+     "at": "p. 106",
+     "rd": "kamensky1913.p106.sentence-1810"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.col4.desig",
@@ -5855,9 +6171,25 @@
    "file": "data.js",
    "line": 595,
    "label": null,
-   "text": "FZM Johann Kollowrat and Lt.-Gen. Mikhail Miloradovich",
-   "claim": "unchecked",
-   "by": []
+   "text": "FML Graf Kollowrat and Lt.-Gen. Mikhail Miloradovich",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177.iv-column"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 256",
+     "rd": "kutuzov1951.p256.kollowrat-rank"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 83-84",
+     "rd": "stutterheim1806fr.p83-84.eight-to-give-time"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.col4.mixedNote",
@@ -5904,9 +6236,25 @@
    "file": "data.js",
    "line": 598,
    "label": null,
-   "text": "Should have replaced the troops leaving the plateau. Delayed, then caught in the open by Soult.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Was to follow the others down by Kobelnitz. Delayed, then caught in the open by Soult.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 103-104, 106",
+     "rd": "materialien1806.p103-104.fourth-column-cavalry-guns"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 230",
+     "rd": "kutuzov1951.p230.miloradovich-eight"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 161",
+     "rd": "schoenhals1873.p161.iv-column-march"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.col4.note",
@@ -6027,9 +6375,20 @@
    "file": "data.js",
    "line": 611,
    "label": null,
-   "text": "Rallied by Kutuzov for a counterattack up the southern slope",
-   "claim": "unchecked",
-   "by": []
+   "text": "Rallied by Kutuzov, fights by Pratzen and is pushed back",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "p. 230",
+     "rd": "kutuzov1951.p230.miloradovich-eight"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "t. II, p. 231",
+     "rd": "kutuzov1951.p231.miloradovich-into-austerlitz"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.milo.track[\"8\"].act",
@@ -6068,9 +6427,25 @@
    "file": "data.js",
    "line": 619,
    "label": null,
-   "text": "FZM Johann Karl Graf Kollowrat-Krakowsky",
-   "claim": "unchecked",
-   "by": []
+   "text": "FML Graf Kollowrat",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177.iv-column"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 256",
+     "rd": "kutuzov1951.p256.kollowrat-rank"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 83-84",
+     "rd": "stutterheim1806fr.p83-84.eight-to-give-time"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kollo.staff",
@@ -6154,7 +6529,7 @@
    "file": "data.js",
    "line": 628,
    "label": null,
-   "text": "Spread along the crest from the Pratzeberg to Stare Vinohrady: Jurczek on the summit, Rottermund on the Old Vineyards. The accounts differ: Schönhals has the Austrians and Kamensky climb the height in a second bayonet attack before Boyer's dragoons drive them off; Thiébault has them dispersed by his guns",
+   "text": "Fighting for the crest by the Pratzeberg; where each brigade stood no account read says. The accounts differ: Schönhals has the Austrians and Kamensky climb the height in a second bayonet attack before Boyer's dragoons drive them off; Thiébault has them dispersed by his guns",
    "claim": "disputed",
    "by": [
     {
@@ -6177,9 +6552,25 @@
    "file": "data.js",
    "line": 629,
    "label": null,
-   "text": "Rottermund's brigade falls back on Stare Vinohrady, then east",
-   "claim": "unchecked",
-   "by": []
+   "text": "Both brigades fall back east off the plateau",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "p. 93",
+     "rd": "stutterheim1806fr.p93"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 66",
+     "rd": "stutterheim1806de.p66.iv-column-hodiegitz"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 162",
+     "rd": "schoenhals1873.p162-163.two-hours"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lich.desig",
@@ -6263,9 +6654,30 @@
    "file": "data.js",
    "line": 637,
    "label": null,
-   "text": "Deployed on the wrong flank overnight; its counter-march across the 4th Column's front contributed to that column's late start.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Camped behind the 3rd Column, it had to cross the infantry's path to reach the right; who held up whom is disputed.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 78-81",
+     "rd": "stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 181",
+     "rd": "md1844.p181.ninth-hour"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 190",
+     "rd": "mikhailovsky1844.p190.liechtenstein-third-column"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 163",
+     "rd": "schoenhals1873.p163.liechtenstein-later"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lich.track[\"0\"].obj",
@@ -6283,9 +6695,20 @@
    "file": "data.js",
    "line": 639,
    "label": null,
-   "text": "Formed on the left by mistake; must ride north-west across the army's line of march",
-   "claim": "unchecked",
-   "by": []
+   "text": "Camped behind the 3rd Column; must ride north-west across the army's line of march",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 101-106",
+     "rd": "mat1806.p101-106.disposition"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 78-81",
+     "rd": "stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lich.track[\"2\"].obj",
@@ -6303,9 +6726,25 @@
    "file": "data.js",
    "line": 640,
    "label": null,
-   "text": "Crossing the front of the 4th Column and holding it up",
-   "claim": "unchecked",
-   "by": []
+   "text": "Crosses the infantry's path; who waited is disputed",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 78-81",
+     "rd": "stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 181",
+     "rd": "md1844.p181.ninth-hour"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 190",
+     "rd": "mikhailovsky1844.p190.liechtenstein-third-column"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lich.track[\"5\"].obj",
@@ -6528,7 +6967,7 @@
    "file": "data.js",
    "line": 673,
    "label": null,
-   "text": "The reserve of the Allied right (Stutterheim); the disposition posts it at daybreak behind Blasowitz and Kruh, to reinforce Liechtenstein's cavalry and the left of Bagration's advance guard. Committed against Vandamme after 11:00; the hour is not established.",
+   "text": "The reserve of the Allied right (Stutterheim); the disposition posts it at daybreak behind Blasowitz and Kruh, to reinforce Liechtenstein's cavalry and the left of Bagration's advance guard. Engaged after 11:00; the hour and the aim are disputed.",
    "claim": "attributed",
    "by": [
     {
@@ -6540,6 +6979,16 @@
      "src": "materialien1806",
      "at": "p. 106",
      "rd": "materialien1806.p106.reserve-guard-retreat"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 116-117",
+     "rd": "materialien1806.p116-117.guard-ordered-krzenowitz"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 95-97",
+     "rd": "stutterheim1806fr.p95-97.guard-line"
     }
    ]
   },
@@ -6992,9 +7441,40 @@
    "file": "data.js",
    "line": 711,
    "label": null,
-   "text": "Napoleon gave it up on purpose on 1 December and camped his army west of it. When the Allies marched off it in the morning he took it back with two divisions; by about 11:00 it was French from end to end and their army was split in two.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Napoleon's army had stood west of it since 29 November; on 1 December his outposts let it go. When the Allies marched off it in the morning he took it back with two divisions; by about 11:00, on this map, it was French from end to end.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806fr2",
+     "at": "pp. 52-53, note 5",
+     "rd": "stutterheim1806fr2.p52-53.army-29nov"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "p. 53",
+     "rd": "stutterheim1806fr.p53"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 153-156",
+     "rd": "schoenhals1873.p153-156.french-line-outposts"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 448",
+     "rd": "thieb.p448.date-29"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 97",
+     "rd": "materialien1806.p97.soult-in-haste"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 449, 453, 457-458",
+     "rd": "thiebault3_1894.p449-458.trap-refused-right"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#vinohrady].sub",
@@ -7032,9 +7512,15 @@
    "file": "data.js",
    "line": 715,
    "label": "Also",
-   "text": "Napoleon's second command post, from about noon",
-   "claim": "unchecked",
-   "by": []
+   "text": "Napoleon's second post, by this map's placing",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-468",
+     "rd": "segur1873.p467-468.midi-bernadotte"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#vinohrady].why[0]",
@@ -7062,7 +7548,7 @@
    "file": "data.js",
    "line": 718,
    "label": null,
-   "text": "The Russian Guard's counterattack here broke two of Vandamme's battalions, and its cavalry took the eagle of the 4th Line, credited to the Life Guard Horse by Stutterheim, Schönhals and the Chevalier Guard's own history and to the Chevalier Guards by Marbot; an Allied official report, first printed in the Materialien of 1806, calls it the only trophy of the day. Rapp's counter-charge with the Guard cavalry ended it.",
+   "text": "The Russian Guard's attack near here broke two of Vandamme's battalions, and its cavalry took the eagle of the 4th Line, credited to the Life Guard Horse by Stutterheim and the Chevalier Guards' history and to the Chevalier Guards by Marbot; an Allied official report, first printed in the Materialien of 1806, calls it the only trophy of the day. Rapp's charge with the Guard cavalry met that attack.",
    "claim": "disputed",
    "by": [
     {
@@ -7093,6 +7579,27 @@
      "src": "materialien1806",
      "at": "pp. 118-119",
      "rd": "materialien1806.p118-119.einzige-trophaee"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 312-313",
+     "rd": "thiers1847.p312-313.stari-winobradi"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 322-323",
+     "rd": "thiers1847.p322-323.vines-guard"
+    },
+    {
+     "src": "annenkov1849",
+     "at": "part II, p. 58",
+     "rd": "annenkov1849.p58.charter-1807"
+    },
+    {
+     "src": "petiet1844",
+     "at": "pp. 23-30",
+     "rd": "petiet1844.p23-30.trap-torches-pratzen",
+     "side": "Grand Duke Constantine took it (Pétiet)"
     }
    ]
   },
@@ -7313,9 +7820,15 @@
    "file": "data.js",
    "line": 735,
    "label": "Vacated",
-   "text": "About noon, for Stare Vinohrady",
-   "claim": "unchecked",
-   "by": []
+   "text": "About noon, for the plateau",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-468",
+     "rd": "segur1873.p467-468.midi-bernadotte"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#zuran].why[0]",
@@ -7571,9 +8084,25 @@
    "file": "data.js",
    "line": 761,
    "label": "Fell finally",
-   "text": "Early afternoon, to the converging attack",
-   "claim": "unchecked",
-   "by": []
+   "text": "Afternoon, to the converging attack",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 129, pp. 212-213",
+     "rd": "davout1885.no129.p212-213.half-past-two-sokolnitz"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 269-270",
+     "rd": "kutuzov1951.p269-270.przybyszewski"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 65-66",
+     "rd": "sokolov2006.p65-66.breakout-kobelnitz"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#sokolnitz].why[0]",
@@ -7597,9 +8126,25 @@
    "file": "data.js",
    "line": 763,
    "label": null,
-   "text": "Przybyszewski's column was surrounded here in the afternoon and tried to break out north toward Kobelnitz. It disintegrated and surrendered almost entire.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Przybyszewski's column was surrounded here in the afternoon and tried to break out north toward Kobelnitz. It came apart, and most of it was lost.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 200-201",
+     "rd": "mikhailovsky1844.p200-201.kobelnitz-surrender"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 269-270",
+     "rd": "kutuzov1951.p269-270.przybyszewski"
+    },
+    {
+     "src": "kamensky1913",
+     "at": "p. 36",
+     "rd": "kamensky1913.p36.all-the-testimony"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#kobelnitz].sub",
@@ -7924,13 +8469,20 @@
    "file": "data.js",
    "line": 801,
    "label": "Recovered when drained",
-   "text": "36 guns, 138 horses and three bodies in General Suchet's report of 16 December 1805, as Sokolov quotes it; 38 guns, about 130 horses and two men as usually given, not traced to a source",
-   "claim": "attributed",
+   "text": "36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and 'a great quantity of corpses' in Napoleon's 36th Bulletin, 14 December",
+   "claim": "disputed",
    "by": [
     {
      "src": "sokolov2006",
      "at": "t. II, pp. 70-71",
-     "rd": "sokolov.p71.suchet-drain"
+     "rd": "sokolov.p71.suchet-drain",
+     "side": "36 guns and three bodies (Suchet)"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9574, p. 479",
+     "rd": "corr11_1863.p479.bulletin36-lake-drained",
+     "side": "forty guns and a great quantity of corpses (the 36th Bulletin)"
     }
    ]
   },
@@ -7966,9 +8518,15 @@
    "file": "data.js",
    "line": 803,
    "label": null,
-   "text": "Closes the southern escape route and forms the anvil of the French envelopment",
-   "claim": "unchecked",
-   "by": []
+   "text": "Narrows the way south to a dam and the defile at Augezd",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 204",
+     "rd": "mikhailovsky1844.p204"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#satschan].story",
@@ -7976,7 +8534,7 @@
    "file": "data.js",
    "line": 804,
    "label": null,
-   "text": "French gunners did fire on the ice, and some men died there. The mass drowning is the 30th Bulletin's claim, twenty thousand; Marbot's memoirs tell of thousands drowned, Thiébault's of three to four thousand and Lejeune's of more than six thousand; Stutterheim (1806) has some die in the pond, and Schönhals, on the Telnitz priest's word, sixty to at most a hundred, calling the mass drowning a French exaggeration. The count from the drained pond is far below the Bulletin's, though by inference that count is a lower bound, not the toll. This map reads the Bulletin's figure as propaganda and the catastrophe as encirclement rather than drowning: an interpretation.",
+   "text": "French gunners did fire on the ice, and some men died there. The mass drowning is the 30th Bulletin's claim, twenty thousand; Marbot's memoirs tell of thousands drowned, Thiébault's of three to four thousand and Lejeune's of more than six thousand; Stutterheim (1806) has some die in the pond, and Schönhals, on the Telnitz priest's word, sixty to at most a hundred, calling the mass drowning a French exaggeration. Suchet's count from the drained pond, three bodies, is by inference a minimum; the 36th Bulletin has 'a great quantity'. This map reads the Bulletin's figure as propaganda and the catastrophe as encirclement rather than drowning: an interpretation.",
    "claim": "disputed",
    "by": [
     {
@@ -8014,6 +8572,18 @@
      "at": "t. I, pp. 262-263",
      "rd": "marbot.p262-263.ice",
      "side": "thousands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 70-71",
+     "rd": "sokolov.p71.suchet-drain",
+     "side": "three bodies (Suchet)"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9574, p. 479",
+     "rd": "corr11_1863.p479.bulletin36-lake-drained",
+     "side": "a great quantity of corpses (the 36th Bulletin)"
     }
    ]
   },
@@ -8043,9 +8613,15 @@
    "file": "data.js",
    "line": 809,
    "label": null,
-   "text": "Second of the two water obstacles closing the southern flank",
-   "claim": "unchecked",
-   "by": []
+   "text": "Between it and the Satschan mere only a dam is left",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 204",
+     "rd": "mikhailovsky1844.p204"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#austerlitz].sub",
@@ -8149,9 +8725,30 @@
    "file": "data.js",
    "line": 821,
    "label": null,
-   "text": "The orders were read in German to an audience of largely Russian commanders, late, and with no time to distribute copies.",
-   "claim": "unchecked",
-   "by": []
+   "text": "The orders were read in German to an audience of largely Russian commanders, late; copies came toward morning or later.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 175",
+     "rd": "md1844.p175.seven-sixth"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 109",
+     "rd": "mat1806.p109.delivery"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 301-303",
+     "rd": "thiers1847.p301-303.langeron-council"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 226-227, note 7",
+     "rd": "kutuzov1951.p226-227.note7-ermolov-copies"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#olmutzroad].sub",
@@ -8560,13 +9157,18 @@
    "file": "data.js",
    "line": 862,
    "label": null,
-   "text": "Figures for the meres: General Suchet's report of 16 December 1805, as Sokolov quotes it (2006, t. II, pp. 70-71, his note 88 citing Alombert and Colin, Paris, 2002, t. 5, p. 297; the French text was not read), has the pond near Augezd drained over five days and 36 Russian guns, 138 horse carcasses and three bodies taken from it; the figures usually given, 38 guns, about 130 horses and two men, were not traced to a source in this reading.",
+   "text": "Figures for the meres: General Suchet's report of 16 December 1805, as Sokolov quotes it (2006, t. II, pp. 70-71, his note 88 citing Alombert and Colin, Paris, 2002, t. 5, p. 297; the French text was not read), has the pond near Augezd drained over five days and 36 Russian guns, 138 horse carcasses and three bodies taken from it; the 36th Bulletin (Correspondance, t. XI, p. 479) has forty guns and 'une grande quantité de cadavres'.",
    "claim": "attributed",
    "by": [
     {
      "src": "sokolov2006",
      "at": "t. II, pp. 70-71",
      "rd": "sokolov.p71.suchet-drain"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9574, p. 479",
+     "rd": "corr11_1863.p479.bulletin36-lake-drained"
     }
    ]
   },
@@ -8684,9 +9286,50 @@
    "file": "analysis.js",
    "line": 15,
    "label": null,
-   "text": "Weyrother's dispositions send four of the five Allied columns south-west off the Pratzen plateau to turn the French right and cut the road to Vienna. Bagration holds the highway in the north, Liechtenstein's cavalry links the two, and the Russian Guard, the reserve, is to take post at daybreak behind Blasowitz and Kruh. The plan assumes the French will stand still while those four columns march across their front.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Weyrother's dispositions send four of the five Allied columns south-west off the Pratzen plateau to turn the French right. Bagration holds the highway in the north, Liechtenstein's cavalry links the two, and the Russian Guard, the reserve, is to take post at daybreak behind Blasowitz and Kruh. The plan supposes the French standing behind the stream, where many of them no longer were.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 106",
+     "rd": "materialien1806.p106.reserve-guard-retreat"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 101-106",
+     "rd": "mat1806.p101-106.disposition"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 59-61",
+     "rd": "stutterheim1806fr.p59-61.disposition-supposed"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 156, 158",
+     "rd": "schoenhals1873.p156-158.plan-for-a-standing-enemy"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "pp. 216-217",
+     "rd": "mikhailovsky1846.p216-217.route-de-vienne"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 301-303",
+     "rd": "thiers1847.p301-303.langeron-council"
+    },
+    {
+     "src": "bulow1806ii",
+     "at": "pp. 65-66",
+     "rd": "bulow1806ii.p65-66.grenzpfaehle"
+    }
+   ]
   },
   {
    "ref": "ANALYSIS[#deception].text",
@@ -8694,7 +9337,7 @@
    "file": "analysis.js",
    "line": 20,
    "label": null,
-   "text": "Napoleon abandoned the Pratzen plateau on 1 December and camped his army west of it, behind the Goldbach. He asked for an armistice interview and let his outposts be pushed in. His proclamation to the army that day says in terms that the enemy, marching to turn his right, will present its flank; the 30th Bulletin says everything tended to confirm the Russian general in his ill-calculated operation, and Marbot calls the thin right a trap. This map reads the thinness of the right as meant to draw the Allies off the high ground in the centre.",
+   "text": "Napoleon's army had stood behind the Goldbach since 29 November; on 1 December he let the plateau go. He asked for an armistice interview and let his outposts be pushed in. His proclamation to the army that day says in terms that the enemy, marching to turn his right, will present its flank; the 30th Bulletin says everything tended to confirm the Russian general in his ill-calculated operation, and Marbot calls the thin right a trap. This map reads the thinness of the right as meant to draw the Allies off the high ground in the centre.",
    "claim": "interpretation",
    "by": [
     {
@@ -8711,6 +9354,16 @@
      "src": "marbot1891",
      "at": "t. I, p. 259",
      "rd": "marbot.p259.trap"
+    },
+    {
+     "src": "stutterheim1806fr2",
+     "at": "pp. 52-53, note 5",
+     "rd": "stutterheim1806fr2.p52-53.army-29nov"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "p. 53",
+     "rd": "stutterheim1806fr.p53"
     }
    ]
   },
@@ -8720,9 +9373,30 @@
    "file": "analysis.js",
    "line": 25,
    "label": null,
-   "text": "Legrand's single division held roughly five kilometres of the lower Goldbach on its own. Davout's III Corps detachment, some 5,300 men in Sokolov's estimate, reached Raigern only on the night of 1 December after a forced march from Vienna, 8 km from the villages it had to hold. Against them the Allies committed roughly 38,000 to 40,000. The weakness was real, not simulated, which is what made it convincing.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Legrand's division alone held the lower Goldbach, one brigade in reserve. Davout's III Corps detachment, some 5,300 men in Sokolov's estimate, reached Raigern, 8 km from the villages, only on the night of 1 December after a forced march from Vienna. Against them the Allies committed about 38,000 to 40,000. This map reads the weakness as real; the 30th Bulletin tells of a retreat made to look like a defeat.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806fr2",
+     "at": "pp. 111-112, note 10",
+     "rd": "stutterheim1806fr2.p112.note10-legrand"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 131, p. 220",
+     "rd": "davout1885.p220.raigern-3300"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 188-189",
+     "rd": "sokolov2006.p188-189.davout"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, pp. 447-449",
+     "rd": "corr11_1863.p447-449.feigned-retreat"
+    }
+   ]
   },
   {
    "ref": "ANALYSIS[#commitment].text",
@@ -8826,7 +9500,7 @@
    "file": "analysis.js",
    "line": 45,
    "label": null,
-   "text": "Grand Duke Constantine threw the Guard, which Stutterheim calls the reserve of the Allied right, at Vandamme on the Old Vineyards. In Mikhailovsky-Danilevsky the Guard infantry overthrew the first two French columns with the bayonet; in Schönhals the Life Guard Horse cut down a battalion of the 4th Line and a light battalion of the 24th and took the 4th's eagle, which an Allied official report, first printed in the Materialien of 1806, calls the only trophy of the day; who took it is disputed (the Life Guard Horse in Stutterheim and Schönhals, the Chevalier Guards in Marbot). Bessières brought up the Guard cavalry and Rapp charged with the chasseurs and Mamelukes; a division of Bernadotte's corps, Drouet's by his own memoir as Sokolov quotes it, met the attack, though Thiébault counts I Corps' 2nd division among the troops that took no part. Prince Repnin was taken prisoner.",
+   "text": "Grand Duke Constantine threw the Guard, which Stutterheim calls the reserve of the Allied right, at the French on the plateau. In Mikhailovsky-Danilevsky the Guard infantry overthrew the first two French columns with the bayonet; in Schönhals the Life Guard Horse cut down a battalion of the 4th Line and a light battalion of the 24th and took the 4th's eagle, which an Allied official report, first printed in the Materialien of 1806, calls the only trophy of the day; its taker is disputed (the Life Guard Horse in Stutterheim, the Chevalier Guards in Marbot). The French Guard horse charged before this, under Bessières (Stutterheim), or after, Rapp leading (Ségur); a division of Bernadotte's corps, Drouet's by his own memoir as Sokolov quotes it, met the attack, though Thiébault counts I Corps' 2nd division among the troops that took no part. Prince Repnin was taken prisoner.",
    "claim": "disputed",
    "by": [
     {
@@ -8873,6 +9547,34 @@
      "src": "marbot1891",
      "at": "t. I, p. 260",
      "rd": "marbot1891.p260.eagle"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 95-97",
+     "rd": "stutterheim1806fr.p95-97.guard-line",
+     "side": "the French Guard horse charged first (Stutterheim)"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-469",
+     "rd": "segur1873.p467-469.une-heure",
+     "side": "the French Guard horse charged after the rout of the 4th (Ségur)"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 116-117",
+     "rd": "materialien1806.p116-117.guard-ordered-krzenowitz"
+    },
+    {
+     "src": "annenkov1849",
+     "at": "part II, p. 58",
+     "rd": "annenkov1849.p58.charter-1807"
+    },
+    {
+     "src": "petiet1844",
+     "at": "pp. 23-30",
+     "rd": "petiet1844.p23-30.trap-torches-pratzen",
+     "side": "Grand Duke Constantine took the eagle (Pétiet)"
     }
    ]
   },
@@ -8892,9 +9594,40 @@
    "file": "analysis.js",
    "line": 55,
    "label": null,
-   "text": "Between about 13:00 and 14:00 Napoleon turned his centre ninety degrees and brought it down off the plateau onto the back of Buxhowden's columns, while Davout attacked from the west. Przybyszewski's column was surrounded in Sokolnitz and largely captured. The Allied left was now being attacked from the direction of its own rear.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Between about 13:00 and 14:00 Napoleon turned his centre to the right and brought it down off the plateau onto the back of Buxhowden's columns, while Davout attacked from the west. Przybyszewski's column was surrounded in Sokolnitz and mostly lost. The Allied left was now being attacked from the direction of its own rear.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 196",
+     "rd": "md1844.p196.one-oclock"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 324-326",
+     "rd": "thiers1847.p324-326.turn-right"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 472-473",
+     "rd": "segur1873.p472-473.three-sides"
+    },
+    {
+     "src": "savary1828",
+     "at": "t. II, pp. 206-207",
+     "rd": "savary1828.p206-207.half-circle"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 102-103, 108-109",
+     "rd": "stutterheim1806fr.p102-109.left-attacked"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 269-270",
+     "rd": "kutuzov1951.p269-270.przybyszewski"
+    }
+   ]
   },
   {
    "ref": "ANALYSIS[#collapse].text",
@@ -8902,7 +9635,7 @@
    "file": "analysis.js",
    "line": 60,
    "label": null,
-   "text": "This map reads two ways left to the Allied left: south past Augezd, until the French took the village, and the narrow dam between the two meres to Satschan, both under French guns; and the retreat the disposition had ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. Some formations broke south across the frozen water. The 30th Bulletin claimed twenty thousand drowned; General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained, and the figures usually given, thirty-eight guns, about a hundred and thirty horses and two men, were not traced to a source in this reading. The catastrophe was real; this map reads it as encirclement rather than drowning, an interpretation.",
+   "text": "This map reads two ways left to the Allied left: south past Augezd, until the French took the village, and the narrow dam between the two meres to Satschan, both under French guns; and the retreat the disposition had ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. Some formations broke south across the frozen water. The 30th Bulletin claimed twenty thousand drowned; General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained; Napoleon's 36th Bulletin has forty guns and 'a great quantity of corpses'. The catastrophe was real; this map reads it as encirclement rather than drowning, an interpretation.",
    "claim": "disputed",
    "by": [
     {
@@ -8925,7 +9658,8 @@
     {
      "src": "sokolov2006",
      "at": "t. II, pp. 70-71",
-     "rd": "sokolov.p71.suchet-drain"
+     "rd": "sokolov.p71.suchet-drain",
+     "side": "three bodies (Suchet)"
     },
     {
      "src": "stutterheim1806de",
@@ -8936,6 +9670,12 @@
      "src": "mikhailovsky1844",
      "at": "pp. 204-205",
      "rd": "mikhailovsky1844.p204-205.kienmayer-augezd-dusk"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9574, p. 479",
+     "rd": "corr11_1863.p479.bulletin36-lake-drained",
+     "side": "forty guns and a great quantity of corpses (the 36th Bulletin)"
     }
    ]
   },
@@ -8966,9 +9706,15 @@
    "file": "analysis.js",
    "line": 67,
    "label": "knew / doc",
-   "text": "That the Allied army was more numerous and that the Tsar's staff, not Kutuzov, was directing it.",
-   "claim": "unchecked",
-   "by": []
+   "text": "That those around the Tsar led him (his letter to Talleyrand, 30 November 1805).",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9532, p. 440",
+     "rd": "corr11_1863.p440.talleyrand-entours"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"0\"][2]",
@@ -8976,9 +9722,25 @@
    "file": "analysis.js",
    "line": 68,
    "label": "didnt / inf",
-   "text": "The exact column boundaries and the order of march. Inferred: French accounts describe the Allied movement as read off the ground, not from captured orders.",
-   "claim": "unchecked",
-   "by": []
+   "text": "The exact column boundaries and the order of march. Inferred from French accounts; Dolgorukov told the Tsar the French knew the plan.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 173, 177",
+     "rd": "mikhailovsky1844.p173-177.plan-known-retreat"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, p. 295",
+     "rd": "thiers1847.p295"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 24",
+     "rd": "sokolov2006.p24"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"0\"][3]",
@@ -9033,9 +9795,25 @@
    "file": "analysis.js",
    "line": 71,
    "label": "saw / doc",
-   "text": "The attack developing on Telnitz at the southern end of the line.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Only fog on the far right, where guns were heard.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 450",
+     "rd": "corr11.9541.p450"
+    },
+    {
+     "src": "savary1828",
+     "at": "t. II, pp. 203-205",
+     "rd": "savary.p203-205.night-seven"
+    },
+    {
+     "src": "savary1828",
+     "at": "t. II, pp. 204-205",
+     "rd": "savary1828.p204-205.seven-davout"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"1\"][1]",
@@ -9053,9 +9831,35 @@
    "file": "analysis.js",
    "line": 73,
    "label": "ordered / doc",
-   "text": "The right to give ground slowly and hold the villages.",
-   "claim": "unchecked",
-   "by": []
+   "text": "The right to hold and draw the enemy on (Thiébault).",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 461",
+     "rd": "thiebault3_1894.p461"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 460",
+     "rd": "thiebault3_1894.p460"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 455, 464-465",
+     "rd": "segur1877.p455-464.trap-orders-right"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 110",
+     "rd": "materialien1806.p110.moniteur-ordre-de-tenir"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9535, p. 442",
+     "rd": "corr11.p442.soult-0730"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"2\"][0]",
@@ -9096,9 +9900,27 @@
    "file": "analysis.js",
    "line": 76,
    "label": "ordered / anec",
-   "text": "A further quarter of an hour's delay before releasing the attack, the signal given only once an aide reported the heights abandoned (a little prematurely, Thiébault adds): the same memoir anecdote.",
-   "claim": "unchecked",
-   "by": []
+   "text": "A further quarter of an hour, the signal given as an aide reported the heights abandoned (a little prematurely, Thiébault adds): a memoir anecdote. In Savary he waits for the fight on the right.",
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 456-458",
+     "rd": "thieb.p456-458.twenty-minutes",
+     "side": "an aide's report that the heights were abandoned"
+    },
+    {
+     "src": "savary1828",
+     "at": "t. II, pp. 204-205",
+     "rd": "savary1828.p204-205.seven-davout",
+     "side": "the attack on his right become serious (Savary)"
+    },
+    {
+     "src": "relation1831",
+     "at": "p. 206",
+     "rd": "relation1831.p206.twenty-minutes-half-past-eight"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"3\"][0]",
@@ -9106,9 +9928,25 @@
    "file": "analysis.js",
    "line": 77,
    "label": "saw / doc",
-   "text": "The crest of the Pratzen, once the mist lifted, and the 4th Column still on it.",
-   "claim": "unchecked",
-   "by": []
+   "text": "The crest of the Pratzen as the mist lifted, emptying of troops (Ségur).",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 466",
+     "rd": "segur1877.p466.fumee-des-bivouacs"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 504",
+     "rd": "thiebault3_1894.p504.trompe-par-laide-de-camp"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 41",
+     "rd": "sokolov2006.p41"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"3\"][1]",
@@ -9142,9 +9980,25 @@
    "file": "analysis.js",
    "line": 79,
    "label": "ordered / doc",
-   "text": "Soult to take the Pratzeberg and Stare Vinohrady.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Soult to take the heights of Pratzen.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 450",
+     "rd": "corr11.9541.p450"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 456-458",
+     "rd": "thieb.p456-458.twenty-minutes"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 312-313",
+     "rd": "thiers1847.p312-313.stari-winobradi"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"4\"][0]",
@@ -9152,9 +10006,15 @@
    "file": "analysis.js",
    "line": 80,
    "label": "knew / doc",
-   "text": "That Saint-Hilaire was in difficulty on the Pratzeberg.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Thiébault: that Saint-Hilaire was in difficulty.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 470",
+     "rd": "thiebault3_1894.p470.six-pieces-de-12"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"4\"][1]",
@@ -9210,9 +10070,25 @@
    "file": "analysis.js",
    "line": 83,
    "label": "ordered / doc",
-   "text": "The cavalry reserve committed against the Allied horse.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Murat's horse to charge through Lannes's intervals.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 464-465",
+     "rd": "segur1873.p464-465.plan-bernadotte"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 58-61",
+     "rd": "sokolov2006.p58-61.north-afternoon"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 318-320",
+     "rd": "thiers1847.p318-320.santon-lannes-orders-cuirassiers"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"6\"][0]",
@@ -9220,9 +10096,25 @@
    "file": "analysis.js",
    "line": 84,
    "label": "saw / doc",
-   "text": "The Russian Guard attack on Stare Vinohrady.",
-   "claim": "unchecked",
-   "by": []
+   "text": "The Russian Guard's advance (Ségur).",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-468",
+     "rd": "segur1873.p467-468.midi-bernadotte"
+    },
+    {
+     "src": "rapp1823",
+     "at": "pp. 60-61",
+     "rd": "rapp1823.p60-61.guard-charge"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 322-323",
+     "rd": "thiers1847.p322-323.vines-guard"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"6\"][1]",
@@ -9240,9 +10132,20 @@
    "file": "analysis.js",
    "line": 86,
    "label": "knew / doc",
-   "text": "That the plateau, and with it the centre of the enemy army, was his.",
-   "claim": "unchecked",
-   "by": []
+   "text": "That the enemy centre was pierced; the plateau had still to be held.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-468",
+     "rd": "segur1873.p467-468.midi-bernadotte"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-469",
+     "rd": "segur1873.p467-469.noon-one"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"7\"][0]",
@@ -9250,9 +10153,15 @@
    "file": "analysis.js",
    "line": 87,
    "label": "knew / doc",
-   "text": "That Buxhowden's columns were still fighting in the villages, unaware of what had happened behind them.",
-   "claim": "unchecked",
-   "by": []
+   "text": "That Buxhowden's columns were still fighting in the villages, cut off from the beaten centre.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 472-473",
+     "rd": "segur1873.p472-473.three-sides"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"7\"][1]",
@@ -9260,9 +10169,25 @@
    "file": "analysis.js",
    "line": 88,
    "label": "ordered / doc",
-   "text": "The centre to wheel south onto their rear, supported by the Guard and the grenadiers.",
-   "claim": "unchecked",
-   "by": []
+   "text": "The centre to wheel south on their rear; Savary adds the Guard and the grenadiers.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "savary1828",
+     "at": "t. II, pp. 206-207",
+     "rd": "savary1828.p206-207.half-circle"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 472-473",
+     "rd": "segur1873.p472-473.three-sides"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 469",
+     "rd": "segur1873.p469.grenadiers-duroc"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"8\"][0]",
@@ -9270,9 +10195,15 @@
    "file": "analysis.js",
    "line": 89,
    "label": "saw / doc",
-   "text": "The Allied left crowding into the Augezd defile and onto the meres.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Allied troops throwing themselves into the lakes (his Bulletin).",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, pp. 451-452",
+     "rd": "corr11.9541.p452"
+    }
+   ]
   },
   {
    "ref": "COMMAND.fr[\"8\"][1]",
@@ -9280,9 +10211,20 @@
    "file": "analysis.js",
    "line": 90,
    "label": "ordered / doc",
-   "text": "Artillery fire onto the defile and the ice.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Artillery fire on the ice (Marbot's word).",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "marbot1891",
+     "at": "t. I, pp. 262-263",
+     "rd": "marbot.p262-263.ice"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, pp. 451-452",
+     "rd": "corr11.9541.p452"
+    }
+   ]
   },
   {
    "ref": "COMMAND.al[\"0\"][0]",
@@ -9300,9 +10242,25 @@
    "file": "analysis.js",
    "line": 94,
    "label": "didnt / doc",
-   "text": "That two French divisions were standing in the Goldbach valley. The fog in the valley hid them.",
-   "claim": "unchecked",
-   "by": []
+   "text": "That French divisions stood across the stream. Smoke and fog hid them in the valley.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 177",
+     "rd": "mikhailovsky1844.p177.orders"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 173, 177",
+     "rd": "mikhailovsky1844.p173-177.plan-known-retreat"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9535, p. 442",
+     "rd": "corr11.p442.soult-0730"
+    }
+   ]
   },
   {
    "ref": "COMMAND.al[\"0\"][2]",
@@ -9345,10 +10303,16 @@
    "cls": "command",
    "file": "analysis.js",
    "line": 98,
-   "label": "saw / doc",
-   "text": "Telnitz taken and retaken.",
-   "claim": "unchecked",
-   "by": []
+   "label": "didnt / inf",
+   "text": "How Telnitz was faring.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "p. 265",
+     "rd": "kutuzov1951.p265.could-not-see-elsewhere"
+    }
+   ]
   },
   {
    "ref": "COMMAND.al[\"1\"][1]",
@@ -9366,9 +10330,30 @@
    "file": "analysis.js",
    "line": 100,
    "label": "knew / doc",
-   "text": "That the 4th Column was still on the plateau: Kutuzov was holding it back, and the Tsar rode up about 08:45 and ordered it forward (Russian Biographical Dictionary, 1903).",
-   "claim": "unchecked",
-   "by": []
+   "text": "That the 4th Column was still on the plateau: in Mikhailovsky-Danilevsky, from Prince Volkonsky, Kutuzov held it back until the Tsar ordered it on.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 181-182",
+     "rd": "mikhailovsky1844.p181-182.volkonsky-tsaritsyn-meadow"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 83-84",
+     "rd": "stutterheim1806fr.p83-84.eight-to-give-time"
+    },
+    {
+     "src": "schoenhals1822",
+     "at": "pp. 280-281",
+     "rd": "schoenhals1822.p280-281.links-schwenkte"
+    },
+    {
+     "src": "berg1871",
+     "at": "p. 186",
+     "rd": "berg1871.p186.kutuzov-not-my-attack"
+    }
+   ]
   },
   {
    "ref": "COMMAND.al[\"2\"][1]",
@@ -9376,9 +10361,15 @@
    "file": "analysis.js",
    "line": 101,
    "label": "knew / doc",
-   "text": "That the villages on the stream were proving harder to take than expected.",
-   "claim": "unchecked",
-   "by": []
+   "text": "That the outposts' attacks had gained nothing yet (Czartoryski).",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "czartoryski1887",
+     "at": "t. I, p. 407",
+     "rd": "czartoryski1887.p407"
+    }
+   ]
   },
   {
    "ref": "COMMAND.al[\"3\"][0]",
@@ -9395,10 +10386,29 @@
    "cls": "command",
    "file": "analysis.js",
    "line": 103,
-   "label": "ordered / inf",
-   "text": "Kutuzov: the 4th Column to face about; part of the II Column recalled up the slope. This map's reading: Schönhals has him order the column's Austrian brigades to take the height, other accounts give other orders, and who turned the II Column's regiments is disputed (below).",
-   "claim": "unchecked",
-   "by": []
+   "label": "ordered / doc",
+   "text": "Kutuzov: to face the enemy and take the height (Stutterheim); that the whole 4th Column turned about is this map's reading. Schönhals has him order its Austrian brigades to take the height; who turned the II Column's regiments, recalled up the slope, is disputed (below).",
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 85-86",
+     "rd": "stutterheim1806fr.p85-86.faire-face",
+     "side": "Kutuzov ordered the enemy faced and the height occupied"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 162",
+     "rd": "schoenhals1873.p162-163.two-hours",
+     "side": "Kutuzov ordered the Austrian brigades to take the height"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 63-64",
+     "rd": "stut.p63-64.jurczeck",
+     "side": "Kollowrath, ordered to hold the enemy, sent the Austrian brigades forward"
+    }
+   ]
   },
   {
    "ref": "COMMAND.al[\"4\"][0]",
@@ -9463,9 +10473,20 @@
    "file": "analysis.js",
    "line": 106,
    "label": "knew / doc",
-   "text": "That Bagration could not force the Santon.",
-   "claim": "unchecked",
-   "by": []
+   "text": "That Bagration could not pass the Santon.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 98-100",
+     "rd": "stutterheim1806fr.p98-100.bagration-dwaroschna"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 318-320",
+     "rd": "thiers1847.p318-320.santon-lannes-orders-cuirassiers"
+    }
+   ]
   },
   {
    "ref": "COMMAND.al[\"5\"][1]",
@@ -9473,9 +10494,20 @@
    "file": "analysis.js",
    "line": 107,
    "label": "ordered / doc",
-   "text": "A withdrawal on Rausnitz, covering the Allied right.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Bagration to hold until the left wing got round.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 228-229",
+     "rd": "kutuzov1951.p228-229.bagration-report"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    }
+   ]
   },
   {
    "ref": "COMMAND.al[\"6\"][0]",
@@ -9483,9 +10515,20 @@
    "file": "analysis.js",
    "line": 108,
    "label": "ordered / doc",
-   "text": "Constantine to commit the Russian Imperial Guard against the French on Stare Vinohrady.",
-   "claim": "unchecked",
-   "by": []
+   "text": "The Guard, by its report, to close on the left and take the height before Krzenowitz.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 116-117",
+     "rd": "materialien1806.p116-117.guard-ordered-krzenowitz"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 193",
+     "rd": "mikhailovsky1844.p193.constantine-no-orders"
+    }
+   ]
   },
   {
    "ref": "COMMAND.al[\"6\"][1]",
@@ -9510,8 +10553,14 @@
    "line": 110,
    "label": "knew / doc",
    "text": "That Blasowitz had fallen.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 114-116",
+     "rd": "mat.p114-116.report-blasowitz"
+    }
+   ]
   },
   {
    "ref": "COMMAND.al[\"7\"][0]",
@@ -9529,29 +10578,62 @@
    "file": "analysis.js",
    "line": 112,
    "label": "didnt / doc",
-   "text": "On the left, the scale of it. Buxhowden's columns were still attacking westward while being enveloped.",
-   "claim": "unchecked",
-   "by": []
+   "text": "On the left, the scale of it. Przybyszewski's word that he was being turned never got through.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 198-199",
+     "rd": "mikhailovsky1844.p198-199.sokolnitz-both-banks"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 199",
+     "rd": "mikhailovsky1844.p199"
+    }
+   ]
   },
   {
    "ref": "COMMAND.al[\"8\"][0]",
    "cls": "command",
    "file": "analysis.js",
    "line": 113,
-   "label": "ordered / inf",
-   "text": "A retreat of the left. No order of the day naming its route has been read (the disposition's retreat for the left ran by the Turas wood, Kobelnitz and Puntowitz); that it went south over the Augezd defile and the meres is inferred from the accounts of the end (Schönhals).",
-   "claim": "unchecked",
-   "by": []
+   "label": "ordered / doc",
+   "text": "A retreat of the left. Buxhowden reports his order to the I Column: Dokhturov with nine battalions to cover it through Telnitz, then leftward past that village; the troops still with him went near Augezd over the canal. The disposition had named Kobelnitz and Puntowitz.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 242-243",
+     "rd": "kutuzov1951.p242-243.buxhowden-retreat"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 105",
+     "rd": "materialien1806.p105.retraite-kobelnitz"
+    }
+   ]
   },
   {
    "ref": "COMMAND.al[\"8\"][1]",
    "cls": "command",
    "file": "analysis.js",
    "line": 114,
-   "label": "knew / inf",
-   "text": "That the way out by Augezd came under artillery fire from the height (Schönhals's 'auf der Höhe'; that it is the height above Augezd, ground the army had held at dawn, is this map's reading); what the command knew of it is inferred.",
-   "claim": "unchecked",
-   "by": []
+   "label": "knew / doc",
+   "text": "That the heights and every way of retreat were in enemy hands: so Buxhowden, who commanded the left, reports. The guns on the height above Augezd are named by Mikhailovsky-Danilevsky; whether the command knew of them is inferred.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 242-243",
+     "rd": "kutuzov1951.p242-243.buxhowden-retreat"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 203-204",
+     "rd": "md1844.p203-204.guard-artillery"
+    }
+   ]
   },
   {
    "ref": "PLANS.al.author",
@@ -9559,9 +10641,30 @@
    "file": "analysis.js",
    "line": 156,
    "label": null,
-   "text": "Drafted by Gen. Franz von Weyrother, Quartermaster-General. Read aloud at Krzenowitz after midnight, in German, to an audience largely of Russian officers, with no time to copy it out.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Drafted by Gen. Franz von Weyrother, Quartermaster-General. Read aloud at Krzenowitz after midnight, in German, to an audience largely of Russian officers; copies came late and few.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 175",
+     "rd": "md1844.p175.seven-sixth"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 109",
+     "rd": "mat1806.p109.delivery"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 301-303",
+     "rd": "thiers1847.p301-303.langeron-council"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 226-227, note 7",
+     "rd": "kutuzov1951.p226-227.note7-ermolov-copies"
+    }
+   ]
   },
   {
    "ref": "PLANS.al.intent",
@@ -9591,6 +10694,16 @@
      "src": "stutterheim1806de",
      "at": "pp. 10-11, 20-21",
      "rd": "stutterheim1806de.p10-11-20-21.allied-knowledge"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 301-303",
+     "rd": "thiers1847.p301-303.langeron-council"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 59-61",
+     "rd": "stutterheim1806fr.p59-61.disposition-supposed"
     }
    ]
   },
@@ -9680,9 +10793,20 @@
    "file": "analysis.js",
    "line": 176,
    "label": null,
-   "text": "Take Sokolnitz, cross the stream, conform on Dokhturov's right.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Cross between Sokolnitz and Telnitz, on Dokhturov's right.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 262",
+     "rd": "kutuzov1951.p262.buxhowden-letter"
+    }
+   ]
   },
   {
    "ref": "PLANS.al.cols[3].ord",
@@ -9700,9 +10824,20 @@
    "file": "analysis.js",
    "line": 180,
    "label": null,
-   "text": "Move from Pratzen to Kobelnitz and hold the hinge between the attack and the right.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Cross by the Kobelnitz ponds, level with the others; its vanguard to Schlapanitz.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 103-104, 106",
+     "rd": "materialien1806.p103-104.fourth-column-cavalry-guns"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 230",
+     "rd": "kutuzov1951.p230.miloradovich-eight"
+    }
+   ]
   },
   {
    "ref": "PLANS.al.cols[5].ord",
@@ -9710,9 +10845,20 @@
    "file": "analysis.js",
    "line": 182,
    "label": null,
-   "text": "Cavalry. Cover the right of the attacking columns between Blasowitz and the plateau.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Cavalry. Stand between Blasowitz and Krug, then on both sides of the high road.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 103-104, 106",
+     "rd": "materialien1806.p103-104.fourth-column-cavalry-guns"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 101-106",
+     "rd": "mat1806.p101-106.disposition"
+    }
+   ]
   },
   {
    "ref": "PLANS.al.cols[6].ord",
@@ -9861,9 +11007,25 @@
    "file": "analysis.js",
    "line": 208,
    "label": null,
-   "text": "Hold the villages on the lower Goldbach and give ground slowly. Do nothing that might discourage the attack.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Hold the villages on the lower Goldbach. Giving ground is told only after the battle.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9535, p. 442",
+     "rd": "corr11_1863.p442.dispositions-ic"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 110",
+     "rd": "materialien1806.p110.moniteur-ordre-de-tenir"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 460",
+     "rd": "thiebault3_1894.p460"
+    }
+   ]
   },
   {
    "ref": "PLANS.fr.cols[1].ord",
@@ -9927,9 +11089,20 @@
    "file": "analysis.js",
    "line": 219,
    "label": null,
-   "text": "Once the plateau is held from Pratzen to the highway, turn the centre ninety degrees and come down on the rear of the Allied left.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Once the plateau is held from Pratzen to the highway, turn the centre to the right and come down on the rear of the Allied left.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9535, p. 442",
+     "rd": "corr11_1863.p442.dispositions-ic"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 195-197",
+     "rd": "mikhailovsky1844.p195-197.lannes-krug-holubitz"
+    }
+   ]
   },
   {
    "ref": "ACTS[#deception].line",
@@ -10143,9 +11316,25 @@
    "file": "analysis.js",
    "line": 255,
    "label": null,
-   "text": "Liechtenstein counter-marches across the 4th Column",
-   "claim": "unchecked",
-   "by": []
+   "text": "Liechtenstein's horse crosses the infantry columns",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 78-81",
+     "rd": "stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 181",
+     "rd": "md1844.p181.ninth-hour"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 190",
+     "rd": "mikhailovsky1844.p190.liechtenstein-third-column"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#counter-march].why",
@@ -10153,7 +11342,7 @@
    "file": "analysis.js",
    "line": 257,
    "label": null,
-   "text": "The cavalry column had been posted on the wrong flank overnight; in Mikhailovsky-Danilevsky its crossing of the line of march held up the 4th Column at the set hour, and Kutuzov then stood still, though the disposition ordered him forward. Stutterheim has the 4th Column ordered off only toward eight, to give the left wing's columns time, and Schönhals has it leave half an hour after the first three.",
+   "text": "The cavalry column had camped behind the 3rd Column overnight; in Mikhailovsky-Danilevsky its crossing of the line of march held up the 4th Column at the set hour, and Kutuzov then stood still, though the disposition ordered him forward. Stutterheim has the 4th Column ordered off only toward eight, to give the left wing's columns time, and Schönhals has it leave half an hour after the first three.",
    "claim": "disputed",
    "by": [
     {
@@ -10194,6 +11383,11 @@
      "src": "kutuzov1951",
      "at": "p. 230",
      "rd": "kutuzov1951.p230.miloradovich-eight"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 78-81",
+     "rd": "stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann"
     }
    ]
   },
@@ -10248,9 +11442,25 @@
    "file": "analysis.js",
    "line": 262,
    "label": null,
-   "text": "The battle opens here, on the Allied left, after a night of outpost contact along the Goldbach: the beginning of the attack Napoleon wanted.",
-   "claim": "unchecked",
-   "by": []
+   "text": "The battle opens here, on the Allied left, after a night of outpost contact along the Goldbach: the flank attack Napoleon had foreseen.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 49-52",
+     "rd": "stut1806de.p49-52.telnitz"
+    },
+    {
+     "src": "savary1828",
+     "at": "t. II, pp. 203-205",
+     "rd": "savary.p203-205.night-seven"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9533, pp. 440-441",
+     "rd": "corr11.p441.proclamation"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#telnitz].dispute",
@@ -10670,9 +11880,25 @@
    "file": "analysis.js",
    "line": 295,
    "label": null,
-   "text": "Kutuzov orders the 4th Column to face about",
-   "claim": "unchecked",
-   "by": []
+   "text": "Kutuzov orders the 4th Column to face Soult",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 85-86",
+     "rd": "stutterheim1806fr.p85-86.faire-face"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 161",
+     "rd": "schoenhals1873.p161.iv-column-march"
+    },
+    {
+     "src": "schoenhals1822",
+     "at": "pp. 280-281",
+     "rd": "schoenhals1822.p280-281.links-schwenkte"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#face-about].why",
@@ -10680,7 +11906,7 @@
    "file": "analysis.js",
    "line": 297,
    "label": null,
-   "text": "The Allied commander-in-chief, riding with the column, sees what has happened. Which orders turned the column's troops against the French is disputed: Schönhals has Kutuzov order the Austrian brigades of Jurczek and Rottermund to take the height, and Stutterheim has Kollowrath ordered to hold the enemy and send the same brigades forward; in Mikhailovsky-Danilevsky Kutuzov rides to the left wing and Kamensky turns his brigade on his own; in Kutuzov's own public report he orders Kamensky's regiments onto the ridge; his private relation names no order. That the column as a whole faced about is this map's reading.",
+   "text": "The Allied commander, riding with the column, orders the enemy faced and the height occupied (Stutterheim). Which orders turned its troops is disputed: Schönhals has Kutuzov order the Austrian brigades of Jurczek and Rottermund to take the height, and Stutterheim has Kollowrath ordered to hold the enemy and send the same brigades forward; in Mikhailovsky-Danilevsky Kutuzov rides to the left wing and Kamensky turns his brigade on his own; in Kutuzov's own public report he orders Kamensky's regiments onto the ridge; his private relation names no order. That the whole column faced about is this map's reading.",
    "claim": "disputed",
    "by": [
     {
@@ -10712,6 +11938,12 @@
      "at": "p. 265",
      "rd": "kutuzov1951.p265.private-relation",
      "side": "no order of Kutuzov's (his private relation)"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 85-86",
+     "rd": "stutterheim1806fr.p85-86.faire-face",
+     "side": "Kutuzov ordered the enemy faced and the height occupied"
     }
    ]
   },
@@ -10721,9 +11953,40 @@
    "file": "analysis.js",
    "line": 299,
    "label": null,
-   "text": "Kamensky turns his brigade about and drives the French off the crest",
-   "claim": "unchecked",
-   "by": []
+   "text": "Kamensky turns his brigade about and attacks the French on the crest",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 186-187",
+     "rd": "md1844.p186-187.kamensky~C1.10"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 89-92",
+     "rd": "stutterheim1806fr.p89-92.plia-un-instant"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 475-476",
+     "rd": "thiebault3_1894.p475-476.pouzet"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 188-189",
+     "rd": "md1844.p188-189.kamensky-kursk"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 46",
+     "rd": "sokolov2006.p46"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 255-258",
+     "rd": "kutuzov1951.p255-258.relation"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#kamensky].why",
@@ -10809,9 +12072,25 @@
    "file": "analysis.js",
    "line": 304,
    "label": null,
-   "text": "Langeron's reinforcements arrive as the crest is lost",
-   "claim": "unchecked",
-   "by": []
+   "text": "Langeron's reinforcements come too late for the crest",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 189",
+     "rd": "mikhailovsky1844.p189"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 62",
+     "rd": "sokolov2006.p62.kursk-two-battalions"
+    },
+    {
+     "src": "schoenhals1822",
+     "at": "pp. 293-294",
+     "rd": "schoenhals1822.p293-294.kursk-after-the-height"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#kursk].why",
@@ -11042,9 +12321,35 @@
    "file": "analysis.js",
    "line": 322,
    "label": null,
-   "text": "Rapp's counter-charge breaks the Chevalier Guard",
-   "claim": "unchecked",
-   "by": []
+   "text": "Rapp's charge meets the Chevalier Guard",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "rapp1823",
+     "at": "pp. 60-61",
+     "rd": "rapp1823.p60-61.guard-charge"
+    },
+    {
+     "src": "coignet1909",
+     "at": "pp. 121-123",
+     "rd": "coignet1909.p121-123.guard-followed"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 53",
+     "rd": "sokolov2006.p53.guard-drouet"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 95-97",
+     "rd": "stutterheim1806fr.p95-97.guard-line"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 164",
+     "rd": "schoenhals1873.p164.guard-blasowitz"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#guard-broken].why",
@@ -11109,9 +12414,15 @@
    "file": "analysis.js",
    "line": 327,
    "label": null,
-   "text": "Napoleon moves forward to Stare Vinohrady",
-   "claim": "unchecked",
-   "by": []
+   "text": "Napoleon moves forward onto the plateau",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-468",
+     "rd": "segur1873.p467-468.midi-bernadotte"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#hq-forward].why",
@@ -11119,9 +12430,25 @@
    "file": "analysis.js",
    "line": 329,
    "label": null,
-   "text": "From Stare Vinohrady he directs the centre while the Allied left is still fighting westward on the Goldbach with its rear open. Later he moves again, to the chapel of St Anthony above Augezd (Schönhals); Lejeune has him at the end on a knoll above Augezd facing the lakes, which this map takes to be the chapel's height.",
-   "claim": "unchecked",
-   "by": []
+   "text": "He directs the centre from the plateau; that he stood on Stare Vinohrady is this map's placing. The Allied left fights on along the Goldbach. Later he moves to St Anthony's chapel above Augezd (Schönhals); Lejeune has him at the end on a knoll there facing the lakes, which this map takes to be the chapel's.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-468",
+     "rd": "segur1873.p467-468.midi-bernadotte"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 167",
+     "rd": "schoen.p167.kapelle"
+    },
+    {
+     "src": "lejeune1895",
+     "at": "t. I, pp. 39-40",
+     "rd": "lejeune.p39-40.augezd-ice"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#buxhowden-blind].n",
@@ -11156,6 +12483,16 @@
      "src": "mikhailovsky1846",
      "at": "p. 253",
      "rd": "mikhailovsky1846.p253.order-to-retire"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 242-243",
+     "rd": "kutuzov1951.p242-243.buxhowden-retreat"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 61-62",
+     "rd": "sokolov2006.p62.langeron-warns-buxhowden"
     }
    ]
   },
@@ -11218,9 +12555,35 @@
    "file": "analysis.js",
    "line": 342,
    "label": null,
-   "text": "Ninety degrees, off the heights, into the rear of Buxhowden's three columns.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Off the heights, to the right, into the rear of Buxhowden's three columns.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 196",
+     "rd": "md1844.p196.one-oclock"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 472-473",
+     "rd": "segur1873.p472-473.three-sides"
+    },
+    {
+     "src": "savary1828",
+     "at": "t. II, pp. 206-207",
+     "rd": "savary1828.p206-207.half-circle"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 102-103, 108-109",
+     "rd": "stutterheim1806fr.p102-109.left-attacked"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 324-326",
+     "rd": "thiers1847.p324-326.turn-right"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#sokolnitz-falls].n",
@@ -11228,9 +12591,25 @@
    "file": "analysis.js",
    "line": 344,
    "label": null,
-   "text": "Sokolnitz falls; Przybyszewski's column is surrounded",
-   "claim": "unchecked",
-   "by": []
+   "text": "Przybyszewski's column is surrounded at Sokolnitz",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 269-270",
+     "rd": "kutuzov1951.p269-270.przybyszewski"
+    },
+    {
+     "src": "kamensky1913",
+     "at": "p. 36",
+     "rd": "kamensky1913.p36.all-the-testimony"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 200-201",
+     "rd": "mikhailovsky1844.p200-201.kobelnitz-surrender"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#sokolnitz-falls].why",
@@ -11238,9 +12617,30 @@
    "file": "analysis.js",
    "line": 346,
    "label": null,
-   "text": "The column tries to break out toward Kobelnitz, comes apart, and surrenders almost entire.",
-   "claim": "unchecked",
-   "by": []
+   "text": "The column tries to break out toward Kobelnitz, comes apart, and most of it is lost.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 200-201",
+     "rd": "mikhailovsky1844.p200-201.kobelnitz-surrender"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 269-270",
+     "rd": "kutuzov1951.p269-270.przybyszewski"
+    },
+    {
+     "src": "kamensky1913",
+     "at": "p. 36",
+     "rd": "kamensky1913.p36.all-the-testimony"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 129, pp. 212-213",
+     "rd": "davout1885.no129.p212-213.sokolnitz-half-past-two"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#sokolnitz-falls].dispute",
@@ -11346,9 +12746,30 @@
    "file": "analysis.js",
    "line": 354,
    "label": null,
-   "text": "French artillery fires on the ice of the Satschan mere",
-   "claim": "unchecked",
-   "by": []
+   "text": "French guns fire on the retreat over the Satschan ice",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 105-106",
+     "rd": "stutterheim1806fr.p106.vandamme-chapel"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 74-75",
+     "rd": "stut.p74-75.kapelle-teich"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 169",
+     "rd": "schoen.p169.ice-few"
+    },
+    {
+     "src": "marbot1891",
+     "at": "t. I, pp. 262-263",
+     "rd": "marbot.p262-263.ice"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#ice].dispute",
@@ -11385,7 +12806,7 @@
    "file": "analysis.js",
    "line": 357,
    "label": null,
-   "text": "The 30th Bulletin claimed twenty thousand drowned; Schönhals calls the mass drowning a French exaggeration and, on the Telnitz priest's word, puts it at sixty to at most a hundred. General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained, by inference a lower bound, not the toll; the figures usually given, thirty-eight guns, about a hundred and thirty horses and two men, were not traced to a source in this reading. This map reads the catastrophe as encirclement rather than drowning, an interpretation.",
+   "text": "The 30th Bulletin claimed twenty thousand drowned; Schönhals calls the mass drowning a French exaggeration and, on the Telnitz priest's word, puts it at sixty to at most a hundred. General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained, by inference a lower bound, not the toll; Napoleon's 36th Bulletin, two days earlier, has forty guns and 'a great quantity of corpses'. This map reads the catastrophe as encirclement rather than drowning, an interpretation.",
    "claim": "disputed",
    "by": [
     {
@@ -11408,7 +12829,14 @@
     {
      "src": "sokolov2006",
      "at": "t. II, pp. 70-71",
-     "rd": "sokolov.p71.suchet-drain"
+     "rd": "sokolov.p71.suchet-drain",
+     "side": "three bodies (Suchet)"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9574, p. 479",
+     "rd": "corr11_1863.p479.bulletin36-lake-drained",
+     "side": "forty guns and a great quantity of corpses (the 36th Bulletin)"
     }
    ]
   },
@@ -11428,9 +12856,35 @@
    "file": "analysis.js",
    "line": 361,
    "label": null,
-   "text": "Bagration holds the height toward Rausnitz, then withdraws on Austerlitz, the Guard on Austerlitz, and the Allied left has ceased to exist as a formation.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Bagration holds the height toward Rausnitz, then withdraws on Austerlitz, the Guard on Austerlitz; of the broken left some 8,000 men retreat by Neuhof.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "p. 111",
+     "rd": "stutterheim1806fr.p111"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 105-106",
+     "rd": "stutterheim1806fr.p106.vandamme-chapel"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 98-100",
+     "rd": "stutterheim1806fr.p98-100.bagration-dwaroschna"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 259",
+     "rd": "kutuzov1951.p259.guard-austerlitz-height"
+    },
+    {
+     "src": "schoenhals1822",
+     "at": "pp. 297-299",
+     "rd": "schoenhals1822.p297-299.evening-positions"
+    }
+   ]
   },
   {
    "ref": "EVENTS[#end].dispute",
@@ -11505,9 +12959,25 @@
    "file": "analysis.js",
    "line": 378,
    "label": null,
-   "text": "Weyrother's orders send four of the five Allied columns south-west, off the plateau, to turn the French right and cut the road to Vienna. The heavy arrows are the intended lines of march. Note what they all have in common: they lead away from the centre.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Weyrother's orders send four of the five Allied columns south-west, off the plateau, to turn the French right. The heavy arrows are the intended lines of march. Note what they all have in common: they lead away from the centre.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 59-61",
+     "rd": "stutterheim1806fr.p59-61.disposition-supposed"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 301-303",
+     "rd": "thiers1847.p301-303.langeron-council"
+    }
+   ]
   },
   {
    "ref": "TOUR[2].x",
@@ -11515,9 +12985,30 @@
    "file": "analysis.js",
    "line": 380,
    "label": null,
-   "text": "Napoleon gave up the plateau on 1 December and camped behind the Goldbach, leaving his right so thin that a single division held five kilometres of stream. The weakness was real, which is what made it convincing.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division held five kilometres of stream. This map reads that weakness as real.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806fr2",
+     "at": "pp. 52-53, note 5",
+     "rd": "stutterheim1806fr2.p52-53.army-29nov"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "p. 53",
+     "rd": "stutterheim1806fr.p53"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 153-156",
+     "rd": "schoenhals1873.p153-156.french-line-outposts"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 448",
+     "rd": "thieb.p448.date-29"
+    }
+   ]
   },
   {
    "ref": "TOUR[3].x",
@@ -11642,7 +13133,7 @@
    "file": "analysis.js",
    "line": 390,
    "label": null,
-   "text": "The French centre turns ninety degrees and comes down off the heights into the rear of the Allied left. The ways out for them, past Augezd and over the dam between the meres, lie under guns on ground the Allies held at dawn.",
+   "text": "The French centre turns to the right and comes down off the heights into the rear of the Allied left. The ways out for them, past Augezd and over the dam between the meres, lie under guns on ground the Allies held at dawn.",
    "claim": "interpretation",
    "by": [
     {
@@ -11688,7 +13179,7 @@
    "file": "analysis.js",
    "line": 392,
    "label": null,
-   "text": "The accounts put the Allied losses anywhere from about eleven thousand to more than twenty-five thousand killed, wounded and taken; the French reports count near nine thousand. Everything you have watched today is a reconstruction: positions are graded A, B or C, strengths carry their ranges, and two figures on the situation line are computed rather than recorded. The sources panel says which is which.",
+   "text": "The accounts put the Allied losses anywhere from about eleven thousand to forty-five thousand; the French reports count near nine thousand, the bulletins far fewer. Everything you have watched today is a reconstruction: positions are graded A, B or C, strengths carry their ranges, and two figures on the situation line are computed rather than recorded. The sources panel says which is which.",
    "claim": "disputed",
    "by": [
     {
@@ -11714,6 +13205,18 @@
      "at": "t. II, p. 79",
      "rd": "sokolov2006.p79.french-killed",
      "side": "nine to nine and a half thousand (Sokolov)"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9550, pp. 463-464",
+     "rd": "corr11_1863.p463-464.bulletin33-losses",
+     "side": "45,000 Russians (the 33rd Bulletin)"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 77-78",
+     "rd": "sokolov2006.p77-78.allied-estimate",
+     "side": "thirty to thirty-five thousand (Sokolov)"
     }
    ]
   }
