@@ -32,7 +32,7 @@ var ANALYSIS = [
 { id:"pratzen", n:"The attack on the Pratzen", at:"ev:soult", moments:["ev:decision","ev:soult","ev:pratzen-village","ev:face-about","ev:kamensky","ev:pratzeberg"],
   forms:["sthilaire","vandamme","c_iv","milo","kollo","ahq"],
   feats:["pratzen","pratzeberg","vinohrady","puntowitz","girzikowitz"],
-  text:"Saint-Hilaire and Vandamme had been standing in fog in the Goldbach valley, invisible from the heights. At about 08:45 they climbed the western slope and struck the 4th Column, which was still on the plateau. The disposition set every column off at seven; Stutterheim has the 4th Column ordered off only toward eight, to give the left wing's columns time, and Schönhals has it leave half an hour after the first three; Mikhailovsky-Danilevsky has it held up by Liechtenstein's cavalry crossing its line of march and then by Kutuzov standing still, though the disposition ordered him forward. The fight for the two summits lasted about two hours in Stutterheim and Schönhals, three in Thiébault; on this map the plateau is French from end to end by about 11:00."},
+  text:"Saint-Hilaire and Vandamme had been standing in fog in the Goldbach valley, invisible from the heights. At about 08:45 they climbed the western slope and struck the 4th Column, which was still on the plateau. The disposition set every column off at seven; Stutterheim has the 4th Column ordered off only toward eight, to give the left wing's columns time, and Schönhals has it leave half an hour after the first three; Mikhailovsky-Danilevsky has it held up by Liechtenstein's cavalry crossing its line of march and then by Kutuzov standing still, though the disposition ordered him forward. The fight for both summits lasted about two hours in Stutterheim (so Schönhals), three in Thiébault; on this map the plateau is French from end to end by about 11:00."},
 
 { id:"cut", n:"The cutting of the Allied army", at:"ev:pratzeberg", moments:["ev:pratzeberg","ev:buxhowden-blind"], cam:[-75,38,42,7,8,12],
   forms:["sthilaire","vandamme","buxhowden","dok","lang","prz","constantine","bag"],
@@ -47,7 +47,7 @@ var ANALYSIS = [
 { id:"north", n:"Lannes, Murat and Bagration", at:"ph:5", moments:["ev:blasowitz"],
   forms:["c_v","caffarelli","suchet","santon","c_cav","kellermann","nansouty","dhautpoul","bag","lich"],
   feats:["santon","olmutzroad","blasowitz"],
-  text:"The northern battle was a holding action that Lannes turned into an advance. This map reads the Santon, scarped and carrying eighteen guns, as anchoring the flank, so that Bagration could not get past it. When Liechtenstein's and Uvarov's horse charged, Murat answered with Nansouty's and d'Hautpoul's cuirassiers. Blasowitz fell, about 11:15 by this map's reckoning (no source read gives the hour); in Thiers, Lannes then carries Holubitz and Krug and parts Bagration's infantry from Liechtenstein's cavalry, while Schönhals has Bagration's battalions thrown into disorder after an attack on his left toward noon, when the Guards had given way, then gathered again, somewhat, on the height by Rausnitz."},
+  text:"The northern battle was a holding action that Lannes turned into an advance. This map reads the Santon, scarped and carrying eighteen guns, as anchoring the flank, so that Bagration could not get past it. Nansouty's cuirassiers met Liechtenstein's and Uvarov's horse; d'Hautpoul's charged Bagration's foot (Schönhals). Blasowitz fell, about 11:15 by this map's reckoning (Sokolov's: before 10:30); in Thiers, Lannes then carries Holubitz and Krug and parts Bagration's infantry from Liechtenstein's cavalry, while Schönhals has Bagration's battalions thrown into disorder after an attack on his left toward noon, when the Guards had given way, then gathered again, somewhat, on the height by Rausnitz."},
 
 { id:"wheel", n:"The French wheel", at:"ev:wheel", moments:["ev:davout-resumes","ev:wheel","ev:sokolnitz-falls"],
   forms:["sthilaire","vandamme","c_gren","guard_inf","heightguns","friant","legrand","prz","lang","dok"],
@@ -75,7 +75,7 @@ fr:{
     ["knew","anec","Soult's answer that his troops needed twenty minutes at most to reach the heights: a memoir anecdote, as Thiébault tells it; Ségur tells the same exchange with ten minutes."],
     ["ordered","anec","A further quarter of an hour, the signal given as an aide reported the heights abandoned (a little prematurely, Thiébault adds): a memoir anecdote. In Savary he waits for the fight on the right."]],
  3:[["saw","doc","The crest of the Pratzen as the mist lifted, emptying of troops (Ségur)."],
-    ["didnt","inf","How strong the force still on the plateau was. Inferred: the attack went in with Soult's two divisions; the reserve, the Guard and the grenadiers, was not committed (the 30th Bulletin; Schönhals); whether Bernadotte's corps moved with it is disputed."],
+    ["didnt","inf","How strong the force still on the plateau was. Inferred: the attack went in with Soult's two divisions; the reserve, the Guard and the grenadiers, was not committed (the 30th Bulletin); whether Bernadotte's corps moved with it is disputed."],
     ["ordered","doc","Soult to take the heights of Pratzen."]],
  4:[["knew","doc","Thiébault: that Saint-Hilaire was in difficulty."],
     ["ordered","inf","Bernadotte's corps forward between Soult and Lannes, toward the heights by Blasowitz (Stutterheim); no dated order to it is printed, and the hour is disputed, from the start of Soult's attack (Mikhailovsky-Danilevsky) to about noon (Ségur). Lannes to advance in the north."]],
@@ -195,7 +195,7 @@ fr:{
    "That the Allies would read the abandoned plateau and the withdrawn outposts as weakness.",
    "That Davout could reach the lower Goldbach from Vienna in time to keep the right alive.",
    "That Legrand could hold roughly five kilometres of stream on his own for several hours."],
-  cost:"The risk was carried entirely on the right. In this map's interpretation, a counterfactual: if Davout had not arrived, or if Legrand had broken before nine o'clock, the bait would have been swallowed with the army behind it.",
+  cost:"The risk was carried entirely on the right. In this map's interpretation, a counterfactual: if Davout had not arrived, or if Legrand had broken before nine o'clock, the wing would have been swallowed with the army behind it.",
   staging:[
    {n:"Soult concealed in the Goldbach valley", c:[210,205], rx:40, ry:66},
    {n:"Reserve behind the Zuran", c:[189,161], rx:50, ry:40},
@@ -205,9 +205,9 @@ fr:{
    {n:"Pratzeberg", p:[285,289]},{n:"Stare Vinohrady", p:[313,205]},
    {n:"Hold the Santon", p:[222,87]},{n:"Close the Augezd defile", p:[297,372]}],
   cols:[
-   {n:"The bait - Legrand, then Davout", forms:["legrand", "friant"], obj:[212,410], ord:"Hold the villages on the lower Goldbach. Giving ground is told only after the battle.",
+   {n:"The right - Legrand and Davout", forms:["legrand", "friant"], obj:[212,410], ord:"Hold the villages on the lower Goldbach. Giving ground is told only after the battle.",
     route:[[208,312],[207,371],[214,390],[212,410]]},
-   {n:"The concealed centre - Soult", forms:["sthilaire"], obj:[285,289], ord:"Saint-Hilaire behind Puntowitz, Vandamme on his left toward Girzikowitz, out of sight in the valley. On the signal, take the Pratzeberg and Stare Vinohrady.",
+   {n:"The concealed centre - Soult", forms:["sthilaire"], obj:[285,289], ord:"Saint-Hilaire behind Puntowitz, Vandamme on his left toward Girzikowitz, out of sight in the valley. On the signal, take the heights of Pratzen.",
     route:[[204,218],[228,236],[254,260],[271,274],[285,287]]},
    {n:"The second axis - Vandamme", forms:["vandamme"], obj:[309,207], ord:"Climb the northern shoulder of the plateau and take the Old Vineyards, linking the assault to Lannes.",
     route:[[221,179],[236,191],[267,200],[309,207]]},
@@ -250,7 +250,7 @@ var EVENTS = [
 {id:"columns-move", t:[420,480], n:"The Allied columns begin to leave the plateau", side:"al", kind:"movement",
  p:[291,276], forms:["kienmayer","dok","lang","prz"], cf:"B", claim:"disputed",
  why:"Every column that goes down into the valley is a column no longer holding the centre.",
- dispute:"When the columns left the plateau: the disposition ordered all the columns to march at 07:00, and the I Column left its camp at seven (Buxhowden's and Kutuzov's reports), as did the III Column in Przybyszewski's report; Schönhals has the left wing off at half past six and the II and III Columns at 07:30, Buxhowden's report the II Column coming down at 08:00, and Mikhailovsky-Danilevsky the first three columns between seven and eight. Stutterheim has the III Column only just off the height by Pratzen at about nine. The map moves the three columns from 07:00, the disposition's hour."},
+ dispute:"When the columns left the plateau: the disposition ordered all the columns to march at 07:00, and the I Column left its camp at seven (Buxhowden's report), as did the III Column in Przybyszewski's report; Schönhals has the left wing off at half past six and the II and III Columns at 07:30, Buxhowden's report the II Column coming down at 08:00, and Mikhailovsky-Danilevsky the first three columns between seven and eight. Stutterheim has the III Column only just off the height by Pratzen at about nine. The map moves the three columns from 07:00, the disposition's hour."},
 
 {id:"counter-march", t:[255,480], n:"Liechtenstein's horse crosses the infantry columns", side:"al", kind:"movement",
  p:[311,227], forms:["lich","milo","kollo"], cf:"B", claim:"disputed",
@@ -264,10 +264,10 @@ var EVENTS = [
 
 {id:"raigern", t:[240,285], n:"Friant's division at Raigern since the night", side:"fr", kind:"arrival",
  p:[18,500], forms:["friant","bourcier"], cf:"B", claim:"est",
- why:"Davout and Friant reached Raigern on the night of 1 December: about 115 km from Vienna in under two days in Sokolov, thirty-six leagues in forty-eight hours in Thiers. Davout's reports send the division on from Raigern at 05:00 (his report of 2 December) or between 05:30 and 06:00 (his report of 26 December), Sokolov about six; this map moves it from 05:00. Raigern lies just beyond this corner of the map."},
+ why:"Davout and Friant reached Raigern on the night of 1 December: about 115 km from Vienna in under two days in Sokolov, thirty-six leagues in forty-eight hours in Thiers. Davout's reports send the division on from Raigern at 05:00 (2 December) or between 05:30 and 06:00 (26 December, and so Sokolov, about six); this map moves it from 05:00. Raigern lies just beyond this corner of the map."},
 {id:"davout", t:[525,555], n:"Friant's leading brigade reaches the Goldbach", side:"fr", kind:"arrival",
  p:[198,402], forms:["friant"], cf:"B", claim:"fact",
- why:"About nine near Telnitz in Stutterheim and in the Moniteur's remarks of 1806, attacking about nine in Schönhals, after Telnitz had fallen in Mikhailovsky-Danilevsky. Davout's report has word of the attack reach him on the march about eight and gives no hour for the arrival. In this map's interpretation, a counterfactual: without it the French right does not survive the morning."},
+ why:"About nine near Telnitz in Stutterheim, in words the Moniteur's remarks of 1806 share and Schönhals repeats, after Telnitz had fallen in Mikhailovsky-Danilevsky. Davout's report has word of the attack reach him on the march about eight and gives no hour for the arrival. In this map's interpretation, a counterfactual: without it the French right does not survive the morning."},
 
 {id:"sokolnitz", t:480, n:"Langeron and Przybyszewski attack Sokolnitz", side:"al", kind:"attack",
  p:[208,365], forms:["lang","prz","legrand"], cf:"B", claim:"disputed",
@@ -276,17 +276,17 @@ var EVENTS = [
 
 {id:"telnitz-retaken", t:570, n:"Friant retakes Telnitz, then loses it again", side:"fr", kind:"attack",
  p:[214,406], forms:["friant"], cf:"A", claim:"fact",
- why:"Heudelet's brigade throws itself into the village straight off the march. Davout's report has it in French hands at 09:30, then lost again when a French regiment, not recognising the brigade in the fog, fired on it and the Russians came back with fresh troops; Schönhals has Friant attack the village anew about nine, and Stutterheim Davout's reinforcement up about nine."},
+ why:"Heudelet's brigade throws itself into the village straight off the march. Davout's report has it in French hands at 09:30, then lost again when a French regiment, not recognising the brigade in the fog, fired on it and the Russians came back with fresh troops; Stutterheim has Davout's reinforcement up about nine, and Schönhals, in the same details, attacking then."},
 
 {id:"decision", t:[505,525], n:"Napoleon releases Soult against the heights", side:"fr", kind:"decision",
  p:[177,134], forms:["gqg","c_iv","sthilaire","vandamme"], cf:"B", claim:"disputed",
  why:"Asked how long his troops needed to crown the plateau, Soult is reported to have answered twenty minutes at most (Thiébault) or ten (Ségur), and Napoleon to have waited a further quarter of an hour, giving the signal only once an aide reported the heights abandoned (a little prematurely, Thiébault adds). A memoir anecdote.",
- dispute:"When Napoleon released Soult: 08:25-08:45 on this map; Ségur has the divisions appear at 08:00, Thiébault the aide's report at 08:30, and the Austrian accounts the French columns moving about 09:00 (Stutterheim) and the order to attack about 09:00 (Schönhals)."},
+ dispute:"When Napoleon released Soult: 08:25-08:45 on this map; Ségur has the divisions appear at 08:00, Thiébault the aide's report at 08:30, and Stutterheim the French columns moving about 09:00, the hour Schönhals gives the order."},
 
 {id:"soult", t:[525,555], n:"Saint-Hilaire and Vandamme climb the slope", side:"fr", kind:"attack",
  p:[262,262], forms:["sthilaire","vandamme"], cf:"C", claim:"disputed",
- why:"Two divisions that had been standing in fog, invisible from the crest, climb onto a plateau the 4th Column has not yet left (Stutterheim; Schönhals; Thiébault).",
- dispute:"When the two divisions climbed: 08:45-09:15 on this map; Ségur has them appear at 08:00, Thiébault the signal given on an aide's report at 08:30, Stutterheim the French columns moving and Schönhals the order to attack about 09:00."},
+ why:"Two divisions that had been standing in fog, invisible from the crest, climb onto a plateau the 4th Column has not yet left (Stutterheim; Thiébault).",
+ dispute:"When the two divisions climbed: 08:45-09:15 on this map; Ségur has them appear at 08:00, Thiébault the signal given on an aide's report at 08:30, Stutterheim the French columns moving about 09:00 (Schönhals the order)."},
 
 {id:"pratzen-village", t:540, n:"Thiébault's brigade clears Pratzen village", side:"fr", kind:"capture",
  p:[276,243], forms:["sthilaire"], tolKm:1.5, tolWhy:"Thiébault\u2019s brigade is not plotted separately: the marker is the village it cleared, and at about 09:00 the division\u2019s plotted centre is still climbing the western slope below it", cf:"C", claim:"est",
@@ -308,7 +308,7 @@ var EVENTS = [
 {id:"pratzeberg", t:660, n:"The Pratzeberg is firmly in French hands", side:"fr", kind:"capture",
  p:[285,289], forms:["sthilaire","legrand"], cf:"B", claim:"disputed",
  why:"From here the French centre holds the high ground above the Goldbach valley and, in time, comes down into the back of the Allied columns fighting in it.",
- dispute:"When the Pratzeberg was firmly French: 11:00 on this map, Ségur's 'towards eleven'; Stutterheim and Schönhals have the plateau fight last about two hours from about 09:00, Thiébault three, with no start given."},
+ dispute:"When the Pratzeberg was firmly French: 11:00 on this map, Ségur's 'towards eleven'; Stutterheim (so Schönhals) has the plateau fight last about two hours from about 09:00, Thiébault three, with no start given."},
 
 {id:"blasowitz", t:675, n:"The French take Blasowitz from the Russian Guard", side:"fr", kind:"capture",
  p:[296,147], forms:["caffarelli","rivaud","rg_inf"], tolKm:1.3, tolWhy:"division-level: the marker is the village; Caffarelli\u2019s plotted centre lies about 1.2 km from it, within the division\u2019s frontage", cf:"C", claim:"est",
@@ -359,7 +359,7 @@ var EVENTS = [
 {id:"end", t:990, n:"Organised resistance ends", side:"fr", kind:"collapse",
  p:[290,366], forms:[], cf:"B", claim:"disputed",
  why:"Bagration holds the height toward Rausnitz, then withdraws on Austerlitz, the Guard on Austerlitz; of the broken left some 8,000 men retreat by Neuhof.",
- dispute:"When the fighting ended: this map puts the end of organised resistance at 16:30, after Sokolov's end of the firing in the north; an Allied report printed in 1806 has the northern front quiet from 15:00, Thiébault the firing over about half an hour after three, and Mikhailovsky-Danilevsky the last shots between five and six; the 30th Bulletin has the victory decided at one. Schönhals has Bagration, no longer attacked, retreat on Austerlitz about 18:00, and Stutterheim behind Austerlitz at 18:00."}
+ dispute:"When the fighting ended: this map puts the end of organised resistance at 16:30, after Sokolov's end of the firing in the north; an Allied report printed in 1806 has the northern front quiet from 15:00, Thiébault the firing over about half an hour after three, and Mikhailovsky-Danilevsky the last shots between five and six; the 30th Bulletin has the victory decided at one. Stutterheim has Bagration behind Austerlitz at 18:00; Schönhals has him, no longer attacked, set off then."}
 ];
 
 /* ============================================================

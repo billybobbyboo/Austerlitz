@@ -1,6 +1,6 @@
 # Proposed texts
 
-**Since: groups 1 to 6 are applied (25 December 2026, `CHANGELOG.md`, "The history audit, part 1"), some with other words where the page asked it. Groups 7 to 10 are not. The text below is as the audit left it.**
+**Since: groups 1 to 6 are applied (25 December 2026, `CHANGELOG.md`, "The history audit, part 1"), some with other words where the page asked it; groups 7 to 10 on 26 December 2026 ("The history audit, part 2"). The text below is as the audit left it.**
 
 For the data task that would follow, after PR 5 is merged. Nothing here has been applied. No text is longer than today's (counted by script), no position is moved, no grade or hour is changed. Where the drawing itself stands against a page, it is in `QUESTIONS.md`.
 
