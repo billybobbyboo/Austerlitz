@@ -4127,7 +4127,7 @@ var PHASE_LEAD=[
   {lead:["face-about","pratzen-village","soult"], cast:["sthilaire","vandamme","milo","kollo","kamensky"]},   /* 08:45 Soult storms the heights */
   {lead:["kamensky","telnitz-retaken","kursk"]},                    /* 09:30 The crisis on the Pratzeberg */
   {lead:["pratzeberg","kursk"], cast:["sthilaire","vandamme","legrand","friant","milo","kollo","kamensky","rg_inf","rg_cav","buxhowden","dok","lang","prz"]},   /* 10:30 The northern battle decided */
-  {lead:["guard-attack","guard-broken"]},                           /* 11:15 The Russian Guard at Stare Vinohrady */
+  {lead:["guard-attack","guard-broken"]},                           /* 11:15 The Russian Guard's attack */
   {lead:["sokolnitz-falls","wheel","guard-broken"]},                /* 12:45 The centre turns south */
   {lead:["end","ice","augezd"], cast:["vandamme","sthilaire","heightguns","legrand","friant","buxhowden","kienmayer","dok","lang","prz"]},   /* 14:30 Augezd, the ponds and the ice */
   {lead:[]}                                                         /* 17:00 The reckoning */

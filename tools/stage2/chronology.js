@@ -203,10 +203,15 @@ module.exports={ST,X,hm,lineOf,namesIn,timesIn,extract,inventory};
    time minus the engine's (positive = early). A kind of null: no timed statement about this move ("undetermined").
    Unlisted anchors: under 250 m of movement "minor"; phase 9 "nightfall"; otherwise "undetermined". Flag "creep": the engine
    spread the move from 04:00 although the text starts it later; it is reported while the engine still starts it 15 minutes
-   or more before the text's time. */
+   or more before the text's time.
+   The history audit, part 1 (25 December 2026): every timed statement that task reworded was read again against its row, before the rehash. No
+   clock, window or anchor time changed with the words: the 08:45 of Soult's advance (now "eight to nine, disputed"), the 09:15 of the order on the
+   heights, the 11:00 of the Pratzeberg, the 11:15 and 13:00 of the Guard's charge, noon for the plateau, the wheel's 13:00-14:00, the 14:00 of
+   Sokolnitz ("now or soon after"), the 14:30 and 15:00 of Augezd and the ice are the ones the rows judged before. Two statements lost their hour and
+   their cites (Stare Vinohrady's "Also" line, gqg@6; the Command row on the 4th Column, ahq@3). */
 const T=(h,m)=>h*60+(m||0);
 const REVIEW={
- "gqg@6":["early","during",T(12),T(12),"data.js:106; analysis.js:327; data.js:715; data.js:735","the move to Stare Vinohrady is c. 12:00; the engine arrives 11:15"],
+ "gqg@6":["early","during",T(12),T(12),"data.js:106; analysis.js:327; data.js:735","the move forward onto the plateau is c. 12:00 (Ségur finds him there 'vers midi', 1877, t. II, p. 467); the engine arrives 11:15. Reviewed again on 25 December 2026 (the history audit, part 1): the texts name the plateau now, not Stare Vinohrady, which is this map's placing and where the anchor stays; the place's own line gives no hour any more and is no longer cited"],
  "gqg@7":["undetermined",null,null,null,"analysis.js:55","the order to wheel is untimed; the wheel itself is 13:00-14:00"],
  "heightguns@8":["consistent","during",T(14,30),T(15),"data.js:121; analysis.js:349; analysis.js:354; analysis.js:356; data.js:122","the causeway under fire from c. 14:30; the engine's battery arrives 14:30"],
  "sthilaire@2":["undetermined",null,null,null,"data.js:71; analysis.js:281; analysis.js:284","the crossing is untimed; the release is 08:25-08:45"],
@@ -217,11 +222,11 @@ const REVIEW={
  "vandamme@3":["early","start",T(8,45),T(9),"data.js:77; analysis.js:286; analysis.js:289; analysis.js:35; analysis.js:386; data.js:79","as Saint-Hilaire: the climb starts c. 08:45; the engine climbs 08:00-08:45"],
  "vandamme@6":["consistent","during",T(11),null,"data.js:104; analysis.js:317; data.js:673; data.js:715","the Guard attacks after 11:00 (hour not established); the engine arrives 11:15"],
  "vandamme@7":["early","start",T(13),T(14),"data.js:114; analysis.js:340; analysis.js:55","as Saint-Hilaire: the wheel is 13:00-14:00"],
- "vandamme@8":["consistent","arrival",T(14,30),T(14,30),"data.js:121; analysis.js:349; analysis.js:352","takes the height above Augezd c. 14:30; the engine arrives 14:30"],
+ "vandamme@8":["consistent","arrival",T(14,30),T(14,30),"data.js:121; analysis.js:349; analysis.js:352","gains the height above Augezd c. 14:30; the engine arrives 14:30"],
  "legrand@1":["consistent","arrival",T(7),T(7),"data.js:63; analysis.js:260; data.js:754; analysis.js:263","Telnitz attacked c. 07:00; the engine's defenders are in place at 07:00"],
  "legrand@2":["consistent","arrival",T(8),T(8),"data.js:70; analysis.js:272","Sokolnitz attacked c. 08:00"],
  "legrand@7":["early","during",T(13),T(14),"data.js:114; analysis.js:55","the act ties the move to the trap closing, dated 13:00-14:00; the engine arrives 12:45 (at least 15 min early)"],
- "legrand@8":["early","arrival",T(15),T(15),"data.js:754","Telnitz changed hands until 15:00 and the act (phase 8) retakes it 'for good'; the engine arrives 14:30"],
+ "legrand@8":["early","arrival",T(15),T(15),"data.js:754","Telnitz changed hands until 15:00 and the act (phase 8) closes on it (until 25 December 2026 it retook it 'for good': Bigarré, who was there, gives the last taking to Vandamme's division; the anchor is left, the history audit's question 6); the engine arrives 14:30"],
  "friant@1":["early","span",T(5),T(9),"analysis.js:267; data.js:854; data.js:78","the march from Raigern: Davout sent the division off at five (his report of 2 December, no. 123) or between half past five and six (his report of 26 December, no. 127), Sokolov about six; the leading brigade came up to the Goldbach near Telnitz about nine (Stutterheim, 1806, p. 52; the Moniteur's remarks, Materialien 1806, pp. 109-110), attacking about nine in Schönhals. Since roadmap step 4b (question 177 (b)) the engine departs at 05:00 and reaches the anchor short of the stream at 09:00 (tm.dep and tm.at, grade B); in step 4 it moved the division from 04:00, a named conflict, and until then the row had no kind: the statement then matched to it (the leading brigade at the Goldbach c. 08:00) dated the leg into friant@2. Section M counted it early by 60 (re-reviewed in the chronology data task)"],
  "friant@3":["early","arrival",T(9,30),T(9,30),"data.js:81; analysis.js:277; analysis.js:279; data.js:854","Telnitz in French hands at half past nine in Davout's report of 26 December (no. 127, p. 204), then lost again. Since roadmap step 4b (question 177 (b)) the anchor is the phase-3 entry, reached at 09:30 (tm.at, grade A); until then it was friant@2, reached at 08:30 (tm.at since the chronology data task; a named conflict in step 4), and until step 4 the row judged this map's own c. 08:30 line"],
  "friant@7":["consistent","during",T(12,30),T(12,30),"data.js:265; data.js:108; analysis.js:335; analysis.js:338","the act itself says 'at about 12:30'; the engine arrives 12:45"],
@@ -239,14 +244,14 @@ const REVIEW={
  "drouet@6":["consistent","during",T(11),null,"data.js:104; analysis.js:322","the Guard attack after 11:00; the engine forms the line by 11:15"],
  "guard_inf@6":["consistent","during",T(11),null,"data.js:104; analysis.js:317","committed as the Russian Guard attacks, after 11:00; the engine arrives 11:15"],
  "guard_inf@7":["early","span",T(13),T(14),"analysis.js:340","the wheel (which names the Guard infantry) is 13:00-14:00; the engine moves 11:15-12:45"],
- "guard_cav@6":["early","during",T(13),T(13),"analysis.js:320; data.js:105; data.js:854; data.js:439; analysis.js:325; data.js:104","Rapp's counter-charge about 13:00 or after in Rapp's own memoirs (1823, pp. 60-62: 'Il était déjà une heure' before the Russian Guard's last effort) and in Ségur's (1877, t. II, pp. 467-469); the engine arrives 11:15. Since roadmap step 4 (decision 125 (b), question 161) the row judges the sources' side: until then it judged this map's own c. 11:45 timeline line against its 11:15 event. Schönhals (1873, pp. 164-165) has the Guard's fight over by about noon, an upper bound that agrees with the engine (allowed by name); the Bulletin's order puts it before one. The map keeps 11:15 (decision 42)"],
+ "guard_cav@6":["early","during",T(13),T(13),"analysis.js:320; data.js:105; data.js:854; data.js:439; analysis.js:325; data.js:104","Rapp's charge about 13:00 or after in Rapp's own memoirs (1823, pp. 60-62: 'Il était déjà une heure' before the Russian Guard's last effort) and in Ségur's (1877, t. II, pp. 467-469); the engine arrives 11:15. Since roadmap step 4 (decision 125 (b), question 161) the row judges the sources' side: until then it judged this map's own c. 11:45 timeline line against its 11:15 event. Schönhals (1873, pp. 164-165) has the Guard's fight over by about noon, an upper bound that agrees with the engine (allowed by name); the Bulletin's order puts it before one. The map keeps 11:15 (decision 42)"],
  "c_gren@6":["consistent","arrival",T(12),T(12),"data.js:451","about noon Ségur is back with the Emperor on the plateau from leading the grenadiers to the rise behind the brook (1877, t. II, pp. 467-468); the engine arrives 12:00 (tm.at, grade B). Row added 24 December 2026 with the anchor moved there and dated; until then no text dated the move, which ended across the brook at 11:15"],
  "c_gren@7":["early","start",T(13),T(14),"analysis.js:340","the wheel (which names the grenadiers) is 13:00-14:00, and Ségur and Mikhailovsky-Danilevsky set the grenadiers moving toward the lakes about one; the engine departs at 13:00 (tm.dep) and, since roadmap step 4b (question 181 (b)), derives the arrival at the tactical rate (13:29): the row judges the departure. Since 24 December 2026 it sets out from the rise behind the brook, further off, and arrives 14:00 at the same rate. Until step 4b the map dated the arrival at 14:00, its own, and the row judged the move as a span of the wheel (consistent at 13:00-14:00); the wheel's end is judged by c_gren@8 (during); the wheel\'s end is judged by c_gren@8, during"],
  "c_gren@8":["consistent","during",T(13),T(14),"analysis.js:340","the wheel 13:00-14:00 overlaps the engine's 13:29-14:30 (since roadmap step 4b c_gren@7 carries 13:00-13:29; until then 12:45-14:30, inside which the row had the wheel)"],
- "ahq@3":["consistent","during",T(8,30),T(9),"data.js:468; data.js:469; analysis.js:100","the emperors join the column about 08:30-09:00; the engine arrives 08:45; but the headquarters is 'at Krzenowitz' in phase 0 and the engine moves it from 04:00","creep"],
+ "ahq@3":["consistent","during",T(8,30),T(9),"data.js:468; data.js:469","the emperors join the column about 08:30-09:00; the engine arrives 08:45; but the headquarters is 'at Krzenowitz' in phase 0 and the engine moves it from 04:00. Reviewed again on 25 December 2026 (the history audit, part 1): the Command row on the 4th Column gives no hour any more and is no longer cited; the act keeps the Russian Biographical Dictionary's (about 08:45). Berg, who led a brigade there, has the Tsar with them soon after Kutuzov, who came shortly before sunrise (1871, p. 186): his hour is in the act's claim note, not judged here","creep"],
  "ahq@6":["undetermined",null,null,null,"data.js:471","Kutuzov's going down to the foot of the heights is untimed; the hour in the act, half past three, is when he leaves it (ahq@9's row). Reviewed again on 24 December 2026 with the anchor moved there from the way to Krzenowitz; the verdict stands"],
  "ahq@9":["consistent","start",T(15,30),null,"data.js:471","Kutuzov's report has the two regiments he was with stand at the foot of the hill until half past three (Materialien 1806, p. 112); the engine departs at 15:30 (tm.dep, grade B: his letter of June 1806 has them there until evening). Row added 24 December 2026"],
- "buxhowden@7":["undetermined",null,null,null,"data.js:107; analysis.js:331","the statement (still unaware c. 12:00) concerns knowledge, not the move"],
+ "buxhowden@7":["undetermined",null,null,null,"data.js:107; analysis.js:331","the statement (no news yet c. 12:00, by his own report) concerns knowledge, not the move"],
  "kienmayer@1":["consistent","arrival",T(7),T(7),"data.js:63; analysis.js:260; data.js:754","attacks Telnitz c. 07:00; the engine arrives 07:00"],
  "kienmayer@8":["early","start",T(14,30),T(14,30),"data.js:121","Kienmayer goes ahead once the French hold Augezd (Stutterheim, 1806, pp. 75-77; Schönhals, 1873, p. 168), c. 14:30 on this map; the engine departs at 14:30, its arrival derived. Reviewed again on 24 December 2026 with the anchor moved from Augezd to the heights between Satschan and Ottnitz and its act rewritten; until then a span, 14:30-15:00, for an act that fell back over the neck at Augezd 'under artillery fire'. kienmayer@9, on the ice at nightfall, had a row until then: no place is plotted for it after dark now"],
  "dok@1":["early","start",T(6,30),T(7),"data.js:64; data.js:854; analysis.js:253","the I Column leaves its camp at seven as the disposition ordered (Materialien 1806, pp. 101-106) and as Buxhowden's and Kutuzov's reports give it (Kutuzov, documents, 1951, pp. 241-242, 255-258); Schönhals (1873, pp. 157-159) has the left wing off at half past six. Since roadmap step 4 (decision 125 (b)) the engine departs at 07:00 (tm.dep, grade A); section M's verdict (frozen) judged the timeline's c. 07:30 against the engine's descent from 04:00"],
@@ -260,14 +265,14 @@ const REVIEW={
  "kamensky@3":["early","during",T(9,45),T(9,45),"data.js:88; analysis.js:299; data.js:854; analysis.js:302","turns about c. 09:45 (timeline and event); the engine arrives 08:45. The texts disagree: the act puts the turn in phase 3 (08:45-09:30)"],
  "kamensky@4":["early","during",T(9,45),T(9,45),"data.js:88; analysis.js:299; data.js:854","drives the 10e Légère off the crest c. 09:45; the engine arrives 09:30"],
  "kamensky@5":["consistent","during",T(10,15),T(10,15),"data.js:89","Jurczek's attack c. 10:15, inside the engine's 09:30-10:30"],
- "kamensky@6":["consistent","during",T(10,30),T(11),"analysis.js:304; analysis.js:308; data.js:97; data.js:75; analysis.js:35; data.js:711; data.js:715; data.js:722","the crest is lost c. 10:30 and firmly French by 11:00, inside 10:30-11:15"],
+ "kamensky@6":["consistent","during",T(10,30),T(11),"analysis.js:304; analysis.js:308; data.js:97; data.js:75; analysis.js:35; data.js:711; data.js:715; data.js:722","the crest is lost by c. 10:30 (Langeron's reinforcements come too late for it) and in French hands c. 11:00, inside 10:30-11:15"],
  "kamensky@9":["consistent","start",T(15,30),null,"data.js:564","as ahq@9: the two regiments stand at the foot of the heights until half past three in Kutuzov's report; the engine departs at 15:30. Row added 24 December 2026; kamensky@7, a retreat east 'after 11:15' that no reading has, had a row until then"],
  "prz@1":["consistent","start",T(7),T(7,30),"data.js:854; analysis.js:253","the III Column: Przybyszewski's report has it set out at seven (Kutuzov, documents, 1951, pp. 269-270), Schönhals at half past seven (1873, p. 160), and Stutterheim has it only just off the height by Pratzen at about nine (1806, p. 60); since roadmap step 4b (question 176 (b)) the engine departs at 07:00 (tm.dep, grade B); until then it moved the column from 04:00, a named conflict in step 4"],
  "prz@2":["consistent","arrival",T(8),T(8),"data.js:70; analysis.js:272","goes for the castle c. 08:00"],
- "prz@8":["consistent","during",T(14),T(14),"data.js:585; analysis.js:344; data.js:115","written for the engine's rule: holds until surrounded c. 14:00, then 14:10-14:30. Its text time was typed 14:00-14:30 until roadmap step 1: 14:30 is the phase's start, not a time of any text (rule L4)"],
+ "prz@8":["consistent","during",T(14),T(14),"data.js:585; analysis.js:344; data.js:115","written for the engine's rule: holds until surrounded c. 14:00, 'now or soon after' since 25 December 2026, then 14:10-14:30. Its text time was typed 14:00-14:30 until roadmap step 1: 14:30 is the phase's start, not a time of any text (rule L4)"],
  "milo@2":["consistent","during",T(4,15),T(8),"analysis.js:255","held up by the counter-march 04:15-08:00"],
  "milo@3":["consistent","arrival",T(8,45),T(8,45),"data.js:77","caught as Soult appears c. 08:45; the engine arrives 08:45"],
- "milo@4":["consistent","during",T(9,15),T(9,15),"data.js:80; analysis.js:295","faces about c. 09:15, inside 08:45-09:30"],
+ "milo@4":["consistent","during",T(9,15),T(9,15),"data.js:80; analysis.js:295","ordered to face the enemy c. 09:15 (this map's hour; no account read gives one), inside 08:45-09:30"],
  "kollo@2":["consistent","during",T(4,15),T(8),"analysis.js:255","held up by the counter-march 04:15-08:00"],
  "kollo@4":["early","arrival",T(10,15),T(10,15),"data.js:89","Jurczek attacks the Pratzeberg c. 10:15; the engine arrives 09:30"],
  "kollo@5":["consistent","during",T(10,15),T(11),"data.js:89; analysis.js:308; data.js:97; analysis.js:311","inside 09:30-10:30"],
@@ -292,18 +297,18 @@ const REVIEW={
    within the beginning its cite names fails L3 until its row is reviewed again; a reword that keeps the time and the cited
    beginning is not detected (the ledger is by ref and time, not by full text). */
 const REVIEW_CITES={
- "gqg@6":["timeline 6: Napoleon moves forward from the @12:00","event hq-forward @12:00-12:40","feature vinohrady fact Also @12:00","feature zuran fact Vacated @12:00"],
+ "gqg@6":["timeline 6: Napoleon moves forward onto the @12:00","event hq-forward @12:00-12:40","feature zuran fact Vacated @12:00"],
  "gqg@7":["chapter wheel text @13:00","chapter wheel text @14:00"],
- "heightguns@8":["timeline 8: Vandamme takes the height above @14:30","event augezd @14:30","event ice @15:00","event ice dispute @15:00","timeline 8: French artillery fires on the @15:00"],
+ "heightguns@8":["timeline 8: Vandamme gains the height above @14:30","event augezd @14:30","event ice @15:00","event ice dispute @15:00","timeline 8: French artillery fires on the @15:00"],
  "sthilaire@2":["timeline 2: Napoleon asks Soult how long @08:30","event decision @08:25-08:45","event decision dispute @08:25-08:45"],
- "sthilaire@3":["timeline 3: Soult's divisions advance. The mist @08:45","timeline 3: Thiébault's brigade clears Pratzen village; @09:00","event pratzen-village @09:00","event soult @08:45-09:15","event soult dispute @08:45-09:15","chapter pratzen text @08:45","tour 6 x @08:45","feature pratzenv fact Cleared by @09:00"],
+ "sthilaire@3":["timeline 3: Soult advances as the mist @08:45","timeline 3: Thiébault's brigade clears Pratzen village; @09:00","event pratzen-village @09:00","event soult @08:45-09:15","event soult dispute @08:45-09:15","chapter pratzen text @08:45","tour 6 x @08:45","feature pratzenv fact Cleared by @09:00"],
  "sthilaire@4":["timeline 3: Thiébault's brigade clears Pratzen village; @09:00","event pratzen-village @09:00","timeline 4: Kamensky turns his brigade about @09:45","event kamensky @09:45","feature pratzenv fact Cleared by @09:00"],
  "sthilaire@7":["timeline 7: Soult and Davout launch the @13:00-14:00","event wheel @13:00-14:00","chapter wheel text @13:00","chapter wheel text @14:00"],
  "sthilaire@8":["timeline 7: Soult and Davout launch the @13:00-14:00","event sokolnitz-falls @14:00","timeline 7: Sokolnitz falls @14:00"],
- "vandamme@3":["timeline 3: Soult's divisions advance. The mist @08:45","event soult @08:45-09:15","event soult dispute @08:45-09:15","chapter pratzen text @08:45","tour 6 x @08:45","timeline 3: Thiébault's brigade clears Pratzen village @09:00"],
+ "vandamme@3":["timeline 3: Soult advances as the mist @08:45","event soult @08:45-09:15","event soult dispute @08:45-09:15","chapter pratzen text @08:45","tour 6 x @08:45","timeline 3: Thiébault's brigade clears Pratzen village @09:00"],
  "vandamme@6":["timeline 6: The Russian Guard attacks Vandamme; @11:00+","event guard-attack @11:00-13:00","formation constantine role @11:00+","feature vinohrady fact Contested by @11:00"],
  "vandamme@7":["timeline 7: Soult and Davout launch the @13:00-14:00","event wheel @13:00-14:00","chapter wheel text @13:00","chapter wheel text @14:00"],
- "vandamme@8":["timeline 8: Vandamme takes the height above @14:30","event augezd @14:30","event augezd dispute @14:30"],
+ "vandamme@8":["timeline 8: Vandamme gains the height above @14:30","event augezd @14:30","event augezd dispute @14:30"],
  "legrand@1":["timeline 1: Kienmayer's advance guard attacks Telnitz. @07:00","event telnitz @07:00","feature telnitz fact Changed hands @07:00","event telnitz dispute @07:00"],
  "legrand@2":["timeline 2: Langeron attacks Sokolnitz; Przybyszewski goes @08:00","event sokolnitz @08:00"],
  "legrand@7":["timeline 7: Soult and Davout launch the @13:00-14:00","chapter wheel text @13:00","chapter wheel text @14:00"],
@@ -320,28 +325,28 @@ const REVIEW_CITES={
  "kellermann@5":["timeline 5: The cavalry collision west of @10:40"],
  "nansouty@5":["timeline 5: The cavalry collision west of @10:40"],
  "dhautpoul@5":["timeline 5: The cavalry collision west of @10:40"],
- "rivaud@3":["timeline 3: Soult's divisions advance. The mist @08:45"],
- "drouet@3":["timeline 3: Soult's divisions advance. The mist @08:45"],
+ "rivaud@3":["timeline 3: Soult advances as the mist @08:45"],
+ "drouet@3":["timeline 3: Soult advances as the mist @08:45"],
  "drouet@6":["timeline 6: The Russian Guard attacks Vandamme; @11:00+","event guard-broken @11:15-13:15"],
  "guard_inf@6":["timeline 6: The Russian Guard attacks Vandamme; @11:00+","event guard-attack @11:00-13:00"],
  "guard_inf@7":["event wheel @13:00-14:00"],
- "guard_cav@6":["event guard-attack dispute @13:00","timeline 6: Bessières and Rapp counter-charge. The @13:00","source-note body.5 @13:00","anchor guard_cav@6 act @13:00","event guard-broken dispute @13:00","timeline 6: The Russian Guard attacks Vandamme; @13:00"],
+ "guard_cav@6":["event guard-attack dispute @13:00","timeline 6: Bessières and Rapp charge and meet @13:00","source-note body.5 @13:00","anchor guard_cav@6 act @13:00","event guard-broken dispute @13:00","timeline 6: The Russian Guard attacks Vandamme; @13:00"],
  "c_gren@6":["anchor c_gren@6 act @12:00"],
  "c_gren@7":["event wheel @13:00-14:00"],
  "c_gren@8":["event wheel @13:00-14:00"],
- "ahq@3":["anchor ahq@0 act @08:30-09:00","anchor ahq@3 act @08:45","command al@2: That the 4th Column was @08:45"],
+ "ahq@3":["anchor ahq@0 act @08:30-09:00","anchor ahq@3 act @08:45"],
  "ahq@6":[],
  "ahq@9":["anchor ahq@6 act @15:30"],
- "buxhowden@7":["timeline 6: Buxhowden, on the Allied left, @12:00","event buxhowden-blind @11:40-12:40"],
+ "buxhowden@7":["timeline 6: Buxhowden, by his own report, @12:00","event buxhowden-blind @11:40-12:40"],
  "kienmayer@1":["timeline 1: Kienmayer's advance guard attacks Telnitz. @07:00","event telnitz @07:00","feature telnitz fact Changed hands @07:00"],
- "kienmayer@8":["timeline 8: Vandamme takes the height above @14:30"],
+ "kienmayer@8":["timeline 8: Vandamme gains the height above @14:30"],
  "dok@1":["timeline 1: Dokhturov's I Column leaves its camp @07:00","source-note body.5 @07:00","source-note body.5 @06:30","event columns-move dispute @07:00","event columns-move dispute @06:30"],
  "dok@2":["chapter commitment text @07:00","chapter commitment text @09:00","tour 4 x @07:00","timeline 1: Dokhturov's I Column leaves its camp @08:30"],
    /* tour 4 x @07:00 ("From seven o'clock the Allied left goes down into the villages") is left unmarked in roadmap step 2 (C6,
       question 144): it dates the arrival in the villages (this row; the telnitz event at 07:00), not the start of the columns'
       descent, so it takes neither side. Since roadmap step 4 the I Column departs at 07:00 (dok@1, as the disposition ordered); its
       head at Telnitz at half past eight in Mikhailovsky-Danilevsky (1844, p. 179) is inside this row's 07:00-09:00 */
- "dok@8":["timeline 8: Vandamme takes the height above @14:30","event ice @15:00","timeline 8: French artillery fires on the @15:00","timeline 8: French artillery fires on the @14:30"],
+ "dok@8":["timeline 8: Vandamme gains the height above @14:30","event ice @15:00","timeline 8: French artillery fires on the @15:00","timeline 8: French artillery fires on the @14:30"],
  "dok@9":["event ice @15:00","timeline 8: French artillery fires on the @15:00"],
  "lang@1":["source-note body.5 @07:00","source-note body.5 @07:30","source-note body.5 @08:00","event columns-move dispute @07:00","event columns-move dispute @07:30","event columns-move dispute @08:00","event columns-move @07:00-08:00"],
  /* the sokolnitz dispute's 08:00 is two hours at once: the map's (Przybyszewski's and Buxhowden's reports) and the bound in Davout's
@@ -352,17 +357,17 @@ const REVIEW_CITES={
  "kamensky@3":["timeline 4: Kamensky turns his brigade about @09:45","event kamensky @09:45","source-note body.5 @09:45","event kamensky dispute @09:45"],
  "kamensky@4":["timeline 4: Kamensky turns his brigade about @09:45","event kamensky @09:45","source-note body.5 @09:45"],
  "kamensky@5":["timeline 4: Jurczek's Austrians attack the Pratzeberg; @10:15"],
- "kamensky@6":["event kursk @10:30","event pratzeberg @11:00","timeline 5: The Pratzeberg is firmly in @11:00","lede 3 @11:00","chapter pratzen text @11:00","feature pratzen story @11:00","feature vinohrady fact Taken by @11:00","feature pratzeberg fact Secure by @11:00"],
+ "kamensky@6":["event kursk @10:30","event pratzeberg @11:00","timeline 5: The Pratzeberg is in French @11:00","lede 3 @11:00","chapter pratzen text @11:00","feature pratzen story @11:00","feature vinohrady fact Taken by @11:00","feature pratzeberg fact Secure by @11:00"],
  "kamensky@9":["anchor kamensky@6 act @15:30"],
  "prz@1":["source-note body.5 @07:00","source-note body.5 @07:30","event columns-move dispute @07:00","event columns-move dispute @07:30"],
  "prz@2":["timeline 2: Langeron attacks Sokolnitz; Przybyszewski goes @08:00","event sokolnitz @08:00"],
  "prz@8":["comment data.js: timing inferred: holds at Sokolnitz @14:00","event sokolnitz-falls @14:00","timeline 7: Sokolnitz falls @14:00"],
  "milo@2":["event counter-march @04:15-08:00"],
- "milo@3":["timeline 3: Soult's divisions advance. The mist @08:45"],
+ "milo@3":["timeline 3: Soult advances as the mist @08:45"],
  "milo@4":["timeline 3: Kutuzov orders the 4th Column @09:15","event face-about @09:15"],
  "kollo@2":["event counter-march @04:15-08:00"],
  "kollo@4":["timeline 4: Jurczek's Austrians attack the Pratzeberg; @10:15"],
- "kollo@5":["timeline 4: Jurczek's Austrians attack the Pratzeberg; @10:15","event pratzeberg @11:00","timeline 5: The Pratzeberg is firmly in @11:00","event pratzeberg dispute @11:00"],
+ "kollo@5":["timeline 4: Jurczek's Austrians attack the Pratzeberg; @10:15","event pratzeberg @11:00","timeline 5: The Pratzeberg is in French @11:00","event pratzeberg dispute @11:00"],
  /* the counter-march dispute's 08:00 is the readings' (Stutterheim's 4th Column ordered off toward eight, Miloradovich's report), the
     other side from the map's 04:15; it falls at the end of the map's window 04:15-08:00, so this row's cite counts it */
  "lich@2":["event counter-march @04:15-08:00","event counter-march dispute @04:15","event counter-march dispute @08:00"],
@@ -373,7 +378,7 @@ const REVIEW_CITES={
  "bag@7":["timeline 5: Blasowitz falls; no source read gives @11:15"],
  "bag@8":[],
  "rg_inf@6":["formation constantine role @11:00+","timeline 6: The Russian Guard attacks Vandamme; @11:00+","feature vinohrady fact Contested by @11:00"],
- "rg_inf@7":["timeline 6: Bessières and Rapp counter-charge. The @11:15+","event guard-broken @11:15-13:15"],
+ "rg_inf@7":["timeline 6: Bessières and Rapp charge and meet @11:15+","event guard-broken @11:15-13:15"],
  "rg_cav@6":["timeline 6: The Russian Guard attacks Vandamme; @11:00+","feature vinohrady fact Contested by @11:00"],
  "rg_cav@7":["event guard-broken @11:15-13:15"]
 };
@@ -428,7 +433,7 @@ const ALLOW_TIMED={
  "timeline 0: The disposition orders the Allied columns @04:00":"the phase line's mark at the phase's start, not a time of any column's move: the line states the disposition's order to march at seven and the night's noise Thiébault records; the columns' departures are judged at seven by dok@1, lang@1 and prz@1 (question 176 (b))",
  "event kamensky dispute @08:45":"the other side of the named conflicts kamensky@3 and kamensky@4 (decision 42), restated in the event's dispute: the phase's clock, where kamensky@3 arrives. Not cited by kamensky@3 (as body.5 @08:45): that row judges the 09:45 side at 09:45, and L4b keeps its cites inside it",
  "timeline 4: Kamensky turns his brigade about @08:45":"the other side of the named conflicts kamensky@3 and kamensky@4 (decision 42), restated in the phase line's mark: the phase's clock, where kamensky@3 arrives. Not cited by kamensky@3 (as body.5 @08:45): that row judges the line's own 09:45 at 09:45, and L4b keeps its cites inside it",
- "timeline 6: Bessières and Rapp counter-charge. The @11:15":"the other side of the named conflict guard_cav@6 (decision 42), restated in the phase line's text: the event's time, where guard_cav@6 arrives. Not cited by guard_cav@6 (as body.5 @11:15): that row judges the sources' 13:00, and L4b keeps its cites inside it"
+ "timeline 6: Bessières and Rapp charge and meet @11:15":"the other side of the named conflict guard_cav@6 (decision 42), restated in the phase line's text: the event's time, where guard_cav@6 arrives. Not cited by guard_cav@6 (as body.5 @11:15): that row judges the sources' 13:00, and L4b keeps its cites inside it"
 };
 /* ---- the timed strings the extractor does not read, by class (rule L1); a class that covers nothing fails ---- */
 const EXCLUDED_PATHS=[   /* [name, path class, reason] */

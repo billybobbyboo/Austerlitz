@@ -605,7 +605,9 @@ OOB.forEach(([id,k,v])=>{
 const PIN=[ [()=>FORMATIONS.gqg.army&&FORMATIONS.gqg.army.guns===139, "the 139 guns are the army total, on gqg.army"],
   [()=>JSON.stringify(FORMATIONS.col4.strengthRange)==="[12000,23900]", "4th Column range 12,000-23,900"],
   [()=>JSON.stringify(FORMATIONS.milo.strengthRange)==="[4800,7000]", "Miloradovich range 4,800-7,000"],
-  [()=>/^FZM /.test(FORMATIONS.kollo.commander)&&/^FZM /.test(FORMATIONS.col4.commander), "Kollowrat is FZM (Deutsche Biographie)"],
+  /* the history audit, part 1 (question 9, the owner's word of 25 December 2026): FML and no first name, as Schönhals (1873, p. 177), Kutuzov's relation
+     (1951, p. 256) and Stutterheim (1806, p. 83) have it; this pin held "FZM (Deutsche Biographie)" until then, the rank of Johann Karl Kollowrat */
+  [()=>FORMATIONS.kollo.commander==="FML Graf Kollowrat"&&/^FML Graf Kollowrat and /.test(FORMATIONS.col4.commander), "Kollowrat is FML, no first name (Schönhals; Kutuzov; Stutterheim)"],
   [()=>/Kologrivov/.test(FORMATIONS.rg_cav.commander), "Kologrivov commands the Guard cavalry"],
   [()=>/Claparède/.test(FORMATIONS.santon.commander), "Claparède commands on the Santon"],
   /* roadmap step 4b (decision 184): Legrand's brigadiers the readings' (Sokolov's order of battle of 22 November), no longer Duffy's and Smith's
