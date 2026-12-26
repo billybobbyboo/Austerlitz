@@ -1330,6 +1330,14 @@ if(cerrs) process.exitCode=1;
   console.log("the Landscape's label tiers (UI/UX step 2): "+(terr.length?terr.length+" wrong":"a live event above weight 0.3 on the accent plate, at t-live 13.5 px where the larger plate stands clear and never in the layout's box; the formations it names tier 2, placed first while the clock plays; every other label cased by 24 unblurred shadows of the keyline, on no plate; Watch's set tier 3 alone, never the focus; forced colours"));
   if(terr.length) process.exitCode=1;
 }
+/* PR 6, part 2 (MA-13; a design choice): no headquarters knows the other's decision, on the map or in the dossier of a formation it does know */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
+  has(/if\(e\.kind==="decision"\) return true;\n  return e\.forms\.length>0/,"app.js: the enemy's decision is not hidden at every hour");
+  has(/mine=mine\.filter\(function\(x\)\{ return !eventHidden\(x\.e\); \}\);/,"app.js: a known formation's dossier links the enemy's decision");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("the enemy's decisions (PR 6): "+(e.length?e.length+" wrong":"hidden at every hour under a reading, linked by no dossier"));
+  if(e.length) process.exitCode=1;
+}
 /* the December 2026 roadmap's PR 5, part 3 (MA-20, UA-14): one event's words at a time on a phone, the marks a finger can find */
 { const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
   has(/var ph=mlPhone\(\), one=ph\?mlPhoneEvent\(\):null;/,"app.js: one event's words on another window than a phone's");

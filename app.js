@@ -4630,6 +4630,10 @@ function readUnknown(){ return LABELS.reading.unknown.replace("%r",EYES.LABEL[co
    the field") tells of no formation, and stays. Everyone's reading: no event is hidden */
 function eventHidden(e){
   if(commandView==="none"||!e||e.side===commandView) return false;
+  /* a design choice (the owner's brief for PR 6): an order given is not a thing seen. No headquarters knows the other's decision, even when it can see the
+     troops it moves: the enemy's events of kind "decision" are unknown at every hour ("Napoleon releases Soult against the heights", "Napoleon moves
+     forward onto the plateau", "Kutuzov orders the 4th Column to face Soult"). No source is claimed for it */
+  if(e.kind==="decision") return true;
   return e.forms.length>0&&e.forms.every(readHidden);
 }
 /* the dossier's reading pill under a reading (roadmap step 5, S-4 and question 170 (c); the review of 22c77ac): {kn, why}, as drawn. A
@@ -9551,7 +9555,9 @@ function dossierFormation(id){
     se.innerHTML='<h4>Historical event</h4>';
     /* the final audits' Stage 6 (decision 312 (a)): under a reading that does not know it, the reading's sentence for its events' links (their names, some of
        them places, said where it was) */
-    if(hidAct){ se.appendChild(el("p","prose",esc(readUnknown()))); pNow.appendChild(se); mine=[]; }
+    /* PR 6 (MA-13): nor a link to the enemy's decision in the dossier of a formation the reading does know; where no other event is left, the sentence */
+    if(!hidAct) mine=mine.filter(function(x){ return !eventHidden(x.e); });
+    if(hidAct||!mine.length){ se.appendChild(el("p","prose",esc(readUnknown()))); pNow.appendChild(se); mine=[]; }
     var ule=el("ul","links");
     mine.slice(0,3).forEach(function(x){
       var li=el("li");
