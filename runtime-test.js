@@ -1781,6 +1781,33 @@ try{
       console.log("a phone's events (PR 5): "+told+" clocks and readings with one event's words, the caption's, or the opened event's OK");
     } finally { selection=s0; setCommandView(v0); setClock(c0,{camera:false,instant:true}); } }
 
+  /* the December 2026 roadmap's PR 6 (docs/audit-2026-12/AUDIT.md MA-13), a dry run over the day: under each headquarters' reading what the enemy does and it does not know. What
+     is hidden is worked out here from the guarded rule (knowledgeOf) and the data; tools/visual/eyes.js holds the drawn page */
+  { const c0=clock, v0=commandView, s0=selection, m0=mode, mk=document.createElement, e=[], N={hid:0,back:0,none:0,rows:0,said:0,links:0,opened:0}; let made=[];
+    const esc2=x=>esc(x), host=document.getElementById("d-changes"), bad=(t,v,x)=>{ if(e.length<12) e.push(fmtClock(t)+" "+v+": "+x); };
+    const unk=id=>{ const f=FORMATIONS[id]; if(f.track) return !!posNow(id)&&knowledgeOf(id)==="unknown"; const L=leavesOf(id,[]).filter(k=>posNow(k)); return L.length>0&&L.every(k=>knowledgeOf(k)==="unknown"); };
+    const plain=ph=>{ const A=[], B=[]; Object.keys(FORMATIONS).forEach(id=>{ const f=FORMATIONS[id], q=f.track&&f.track[ph]; if(!q) return; let x=q.act||(q.st&&STATUS[q.st]?f.name+" "+STATUS[q.st].label.toLowerCase():null); if(!x) return;
+      const an=anchorList(id).filter(k=>k.ph===ph)[0]; if(an&&an.w&&an.w[0]>PHASES[ph].t0) x="From "+fmtClock(an.w[0])+": "+x; (q.act?A:B).push([id,x]); }); return A.concat(B).slice(0,7); };
+    const rows=R=>R.map(r=>'<li><i style="background:'+NATION[FORMATIONS[r[0]].nation].fill+'"></i><span>'+esc2(r[1])+'</span></li>').join("");
+    try{ selection=null; if(mode!=="terrain") setMode("terrain");
+      for(const v of ["none","fr","al"]){ setCommandView(v); const was={};
+        for(let t=T_MIN;t<=T_MAX;t+=5){ setClock(t,{camera:false,instant:true}); const H={}; EVENTS.forEach(x=>{ H[x.id]=v!=="none"&&x.side!==v&&(x.kind==="decision"||(x.forms.length>0&&x.forms.every(unk))); if(eventHidden(x)!==H[x.id]) bad(t,v,x.id+" hidden "+eventHidden(x)); });
+          updateEventLayer(); mlTierPrep(); const may={}; EVENTS.forEach(x=>{ if(!H[x.id]&&evWeight(x,t)>MLT.LIVE) x.forms.forEach(f=>{ for(let k=f;k;k=FORMATIONS[k].parent) may[k]=1; }); });
+          eventMarks.forEach(k=>{ const w=evWeight(k.e,t), on=!H[k.e.id]&&w>0.02; if(k.sp.visible!==on||(on?k.m.opacity<=0:k.m.opacity>0)) bad(t,v,k.e.id+"'s glyph "+k.sp.visible); if(k.labelOn!==(!H[k.e.id]&&w>0.45)) bad(t,v,k.e.id+"'s label "+k.labelOn); if(w>0.02){ if(H[k.e.id]) N.hid++; else if(was[k.e.id]) N.back++; was[k.e.id]=H[k.e.id]; } });
+          Object.keys(MLT.ev).forEach(id=>{ if(!may[id]) bad(t,v,id+" stands out for no event it may tell"); }); Object.keys(MLT.live).forEach(id=>{ if(H[id]) bad(t,v,id+" a live label"); });
+          [t,t+FOLLOW.LEAD].forEach(q=>liveKnown(q).forEach(x=>{ if(H[x.e.id]) bad(t,v,"Follow frames "+x.e.id); }));
+          const P=plain(phaseAt(t)), K=P.filter(r=>v==="none"||!unk(r[0])), want=rows(K)+(K.length<P.length?"<li><i></i><span>"+esc2(readUnknown())+"</span></li>":""), h=host.innerHTML, got=h.slice(h.indexOf("<ul>")+4,h.lastIndexOf("</ul>"));
+          if(got!==want) bad(t,v,"What changed reads "+got.replace(/<[^>]+>/g,"|").slice(0,90)); N.rows+=K.length; if(K.length<P.length) N.said++;
+          if(v==="none"){ N.none++; continue; }
+          if(t%30===0){ document.createElement=q=>{ const x=mk(q); made.push(x); return x; }; const HN=EVENTS.filter(x=>H[x.id]&&evWeight(x,t)>0.02);
+            EVENTS.filter(x=>HN.includes(x)).forEach(x=>{ x.forms.filter(id=>FORMATIONS[id].track&&posNow(id)&&!unk(id)).forEach(id=>{ made=[]; dossierFormation(id); N.links++; made.filter(q=>q.className==="linkb evlink").forEach(q=>{ if(HN.some(y=>(q.innerHTML||q.textContent||"").indexOf(esc2(y.n))>=0)) bad(t,v,id+"'s dossier links a hidden event"); }); }); });
+            HN.forEach(x=>{ selection={kind:"e",id:x.id}; made=[]; dossierEvent(x.id); N.opened++; if(!made.some(q=>q.className==="hh read-note"&&(q.innerHTML||"").indexOf(esc2(readUnknown()))===0)) bad(t,v,x.id+"'s dossier does not say why the map shows nothing"); updateEventLayer(); if(eventMarks.some(k=>k.e.id===x.id&&(k.sp.visible||k.labelOn))) bad(t,v,x.id+" drawn because it is opened"); if(mlPhoneEvent()===x.id) bad(t,v,x.id+"'s words on a phone"); selection=null; });
+            document.createElement=mk; } } }
+      if(!(N.hid&&N.back&&N.said&&N.links&&N.opened)) e.push("a case never met: "+JSON.stringify(N));
+      if(e.length) throw new Error("what a reading hides (PR 6): "+e.slice(0,8).join("; "));
+      console.log("what a reading hides (PR 6): "+N.hid+" event-clocks without a glyph, a label or a named formation, "+N.back+" event-clocks back once known; What changed: "+N.rows+" rows, the reading's sentence once at "+N.said+" clocks; "+N.links+" known formations' dossiers without a hidden order, "+N.opened+" opened events that say why; nobody's eyes: every event and every row, "+N.none+" clocks OK");
+    } finally { document.createElement=mk; selection=s0; setCommandView(v0); if(mode!==m0) setMode(m0); setClock(c0,{camera:false,instant:true}); updateEventLayer(); } }
+
   /* Stage 8, implementation PR 8F (decisions 246 (a), 247 (a); docs/STAGE8_SPEC.md section 18): dry runs of the water's presentations (each
      water mesh given its presentation's material by setMode, the paper map's 8E's without a shader hook of their own, the landscape's ice
      and streams with 8F's, and back) and of the near detail (on at this tier; its cells' means in (0, 1]). The stub's geometry and materials

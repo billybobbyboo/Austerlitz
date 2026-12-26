@@ -1079,6 +1079,8 @@ function checkLive(live,opts){
   if(req("nowtab","the Now tab begins with the phase: the title within 150 px of the tab bar at 1280 x 720 at every phase (MA-23)")) require("./nowtab.js").judge(live.nowtab).forEach(x=>f.push(x));
   /* the December 2026 roadmap's PR 5, parts 2 to 4 (MA-20, UA-14): the live block "phonemap" (tools/visual/phonemap.js) */
   if(req("phonemap","a phone's map, upright and sideways: the counters' cover at three hours on both maps, their names by the rule, one event's words at a time, each mark's tap, the readings, the focus, the hover, the phone turned while it plays (MA-20)")) require("./phonemap.js").judge(live.phonemap).forEach(x=>f.push(x));
+  /* the December 2026 roadmap's PR 6 (MA-13): the live block "eyes" (tools/visual/eyes.js) */
+  if(req("eyes","\"Whose eyes?\" every five minutes under each reading, on a desktop's three maps and a phone's: no label, glyph, name, press, named formation, move of Follow or row of \"What changed\" tells of what it does not know (MA-13)")) require("./eyes.js").judge(live.eyes).forEach(x=>f.push(x));
   if(req("tips","the timeline's tips by real keys, mouse and touch (Stage 8, implementation PR 8A, decision 251)")){ const T=live.tips, b=[];
     const is=(o,k)=>!!(o&&o.tip&&o.tip===o[k]), none=o=>!!(o&&o.tip===null);
     if(!is(T.focus,"focusTip")) b.push("Tab to a marker showed no tip");

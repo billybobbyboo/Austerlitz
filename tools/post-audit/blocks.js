@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /* The December 2026 roadmap's PR 2: its live blocks (tools/visual/nowtab.js, opencard.js, tabtour.js) on their own, on any build, each judged by its own
    judge. On PR 1's build (e527b29e...) the record is the reproduction. Pages as the harness opens them (?harness=1, software WebGL, CSS transitions off).
-   node tools/post-audit/blocks.js [build.html] [--only nowtab,opencard,tabtour,trail,paperframe,smallwin,phonemap] [--selftest] [--part 800|1024|touch|edges|up|side|pointer] [--json out.json]
+   node tools/post-audit/blocks.js [build.html] [--only nowtab,opencard,tabtour,trail,paperframe,smallwin,phonemap,eyes] [--selftest] [--part 800|1024|touch|edges|up|side|pointer] [--json out.json]
    --part: one of smallwin's or phonemap's pages alone, for their negative controls (small-mutate.js); the judge fails the rest as not run */
 "use strict";
 const fs=require("fs"), path=require("path"), L=require("../ux-step3/lib.js");
-const argv=process.argv.slice(2), opt=f=>{ const i=argv.indexOf(f); return i>=0?argv[i+1]:null; }, OUT=opt("--json"), SO=argv.includes("--selftest"), ONLY=(opt("--only")||"nowtab,opencard,tabtour,trail,paperframe,smallwin,phonemap").split(",").filter(k=>opt("--only")||fs.existsSync(path.join(L.ROOT,"tools","visual",k+".js")));
+const argv=process.argv.slice(2), opt=f=>{ const i=argv.indexOf(f); return i>=0?argv[i+1]:null; }, OUT=opt("--json"), SO=argv.includes("--selftest"), ONLY=(opt("--only")||"nowtab,opencard,tabtour,trail,paperframe,smallwin,phonemap,eyes").split(",").filter(k=>opt("--only")||fs.existsSync(path.join(L.ROOT,"tools","visual",k+".js")));
 const html=path.resolve(argv.find((a,i)=>a.endsWith(".html")&&argv[i-1]!=="--json")||path.join(L.ROOT,"austerlitz-command-map.html"));
 (async()=>{
   const b=await L.launch(), pages=[], live={}; let f=[];
