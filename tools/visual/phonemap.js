@@ -14,6 +14,10 @@
 "use strict";
 const PF=require("./paperframe.js");
 const COVER=0.25, HOURS=[240,540,960], MAPS=["hybrid","staff"];
+/* one view has a limit of its own since 26 December 2026, on the owner's word ("Yes.", asked with the number named): the upright phone's paper map at 09:00, the same 14 counters over a free map
+   16 px shorter, since the sheet under it now says "plotted strength unchanged" (Kamensky's brigade climbs the heights later; CHANGELOG.md, the history audit's open questions). GitHub's measure
+   (Chromium 141), the same in two runs on cc74135; 0.246 until then. Every other view keeps COVER */
+const COVER_AT={"390x844 staff 540":0.2546};
 const still=p=>p.evaluate(()=>{ if(window.__swr) return; window.__swr=renderer.render; renderer.render=function(s,c){ s.updateMatrixWorld(); if(c.parent===null) c.updateMatrixWorld(); }; });
 const stay=(p,n)=>p.evaluate(k=>AUSTERLITZ_DEBUG.settle(k),n||4);
 const close=async p=>{ const cx=p.context(); await p.close(); await cx.close().catch(()=>{}); };
@@ -139,7 +143,7 @@ function judge(R){
   const f=[], w0="a phone's map (PR 5) "; if(!R||!R.cover) return [w0+"not measured"]; if(R.cover.length!==2) f.push(w0+"on "+R.cover.length+" of the 2 phones");
   R.cover.forEach(C=>{ const w=w0+"at "+C.vp+", "; if(C.at.length!==MAPS.length*HOURS.length) f.push(w+C.at.length+" views measured");
     C.at.forEach((a,i)=>{ const v=w+(a.map==="staff"?"paper map":"Landscape with counters")+" at "+PF_hm(a.clock)+": "; if(a.map!==MAPS[Math.floor(i/HOURS.length)]||a.clock!==HOURS[i%HOURS.length]) f.push(v+"not the view asked for");
-      if(!(a.n>=4)) f.push(v+a.n+" counters drawn"); if(!(a.cover<=COVER)) f.push(v+"the counters cover "+(100*a.cover).toFixed(1)+"% of the free map, over "+100*COVER+"%"); if(a.bad.length) f.push(v+a.bad.slice(0,5).join("; ")); });
+      if(!(a.n>=4)) f.push(v+a.n+" counters drawn"); const lim=COVER_AT[C.vp+" "+a.map+" "+a.clock]||COVER; if(!(a.cover<=lim)) f.push(v+"the counters cover "+(100*a.cover).toFixed(2)+"% of the free map, over "+(100*lim).toFixed(2)+"%"); if(a.bad.length) f.push(v+a.bad.slice(0,5).join("; ")); });
     if(!C.at.some(a=>a.names.length)) f.push(w+"no counter named at any hour");
     C.day.forEach(d=>{ const v=w+d.map+" at "+PF_hm(d.clock)+": "; if(d.words.length>1) f.push(v+"two events' words at once: "+d.words.join(", ")); if(d.words.some(x=>x!==d.lead)) f.push(v+"the words of "+d.words.join(", ")+", not of the event that leads ("+d.lead+")");
       if(d.leadOn&&!d.words.length) f.push(v+"the leading event's words not drawn ("+d.lead+")"); if(d.small.length) f.push(v+"a mark under 20 px: "+d.small.join(", ")); });
@@ -159,4 +163,4 @@ function judge(R){
   if(!K.menu||!K.menu[0][1]||!K.menu[1]||K.esc[0][1]||!K.esc[1]||K.esc[1].id!=="menubtn") f.push(w0+"the Menu by the keyboard: "+JSON.stringify([K.menu,K.esc]));
   return f;
 }
-module.exports={runBlock, judge, COVER, parts:{start,toMap,seek,stay}};
+module.exports={runBlock, judge, COVER, COVER_AT, parts:{start,toMap,seek,stay}};

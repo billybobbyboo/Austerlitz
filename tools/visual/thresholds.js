@@ -455,10 +455,14 @@ const MOTION={JUMPS:256, POPS:1049, FLICKER:12, LOD:183, REAL_TOL:{abs:6, rel:0.
      clock plays. GitHub's count (Chromium 141), the same in three runs of the self-test on 22618e0 (main's 1,208). First recorded as 1,166 ("Go with your
      recommendations"), Chromium 159's count, by mistake; then 1,160 ("Go for it", asked with both numbers named). Every other baseline, ceiling and limit
      unchanged */
+  /* the history audit's open questions (question 5; CHANGELOG.md): one line moved, on the owner's word of 26 December 2026 ("Yes.", asked with the number
+     named). Kamensky's brigade reaches the crest at 09:45, not 09:30: in the low view at 09:50 its name is hidden while the view pans past the crest.
+     "low-pan" [806,861,533] to [795,861,533]. GitHub's count on cc74135 (Chromium 141), the same in two runs of the self-test. JUMPS 256, POPS 1,049,
+     FLICKER 12 and LOD 183 hold (253, 950, 11 and 183); every other baseline unchanged. Over the 16, 22,260 to 22,265 formation-frames drawn, 22,177 before */
   VIS:{"hybrid-pan":[1436,2189,3033], "hybrid-zoom":[1241,2203,2133], "hybrid-orbit":[1520,2548,2200], "hybrid-glide":[1153,1786,1700],
     "hybrid-play":[2073,3388,4033], "paper-pan":[1108,1241,667], "paper-zoom":[815,1436,667], "paper-glide":[645,820,667],
     "paper-play":[1533,1694,667], "land-pan":[1783,2038,667], "land-zoom":[1649,2207,667], "land-orbit":[1749,2366,1167],
-    "land-play":[2904,3236,667], "low-pan":[806,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
+    "land-play":[2904,3236,667], "low-pan":[795,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
     "paper-zoom+sel":[809,1436,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1160,1331,667],
     "phone-pan+touch":[257,696,1367],
     "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,2200], "hybrid-zoom+point":[1241,2203,2133], "paper-zoom+point":[815,1436,667]}};
