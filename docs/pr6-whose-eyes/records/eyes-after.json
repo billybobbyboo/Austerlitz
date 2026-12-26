@@ -1,0 +1,634 @@
+{
+ "build": {
+  "file": "austerlitz-command-map.html",
+  "bytes": 3421830,
+  "md5": "ed9e9fcb8a83f02168371920cba53fe7",
+  "sha256": "90cec833acf1a6a122fed4045f0be6c0618b347ac0a2554689a9af3fe3b965cb"
+ },
+ "sweeps": [
+  {
+   "page": "desktop",
+   "map": "terrain",
+   "reading": "al",
+   "clocks": 169,
+   "live": 43,
+   "label": 0,
+   "glyph": 0,
+   "name": 0,
+   "press": 0,
+   "named": 0,
+   "rowClocks": 0,
+   "rowReads": 817,
+   "rowLeaks": 0,
+   "events": {
+    "raigern": {
+     "clocks": 15,
+     "label": 0,
+     "glyph": 0,
+     "from": "04:00",
+     "to": "05:10"
+    },
+    "decision": {
+     "clocks": 12,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:15",
+     "to": "09:10"
+    },
+    "davout": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "soult": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "hq-forward": {
+     "clocks": 16,
+     "label": 0,
+     "glyph": 0,
+     "from": "11:50",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "desktop",
+   "map": "terrain",
+   "reading": "fr",
+   "clocks": 169,
+   "live": 21,
+   "label": 0,
+   "glyph": 0,
+   "name": 0,
+   "press": 0,
+   "named": 0,
+   "rowClocks": 0,
+   "rowReads": 1154,
+   "rowLeaks": 0,
+   "events": {
+    "face-about": {
+     "clocks": 8,
+     "label": 0,
+     "glyph": 0,
+     "from": "09:05",
+     "to": "09:40"
+    },
+    "buxhowden-blind": {
+     "clocks": 13,
+     "label": 0,
+     "glyph": 0,
+     "from": "12:05",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "desktop",
+   "map": "hybrid",
+   "reading": "al",
+   "clocks": 169,
+   "live": 43,
+   "label": 0,
+   "glyph": 0,
+   "name": 0,
+   "press": 0,
+   "named": 0,
+   "rowClocks": 0,
+   "rowReads": 817,
+   "rowLeaks": 0,
+   "events": {
+    "raigern": {
+     "clocks": 15,
+     "label": 0,
+     "glyph": 0,
+     "from": "04:00",
+     "to": "05:10"
+    },
+    "decision": {
+     "clocks": 12,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:15",
+     "to": "09:10"
+    },
+    "davout": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "soult": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "hq-forward": {
+     "clocks": 16,
+     "label": 0,
+     "glyph": 0,
+     "from": "11:50",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "desktop",
+   "map": "hybrid",
+   "reading": "fr",
+   "clocks": 169,
+   "live": 21,
+   "label": 0,
+   "glyph": 0,
+   "name": 0,
+   "press": 0,
+   "named": 0,
+   "rowClocks": 0,
+   "rowReads": 1154,
+   "rowLeaks": 0,
+   "events": {
+    "face-about": {
+     "clocks": 8,
+     "label": 0,
+     "glyph": 0,
+     "from": "09:05",
+     "to": "09:40"
+    },
+    "buxhowden-blind": {
+     "clocks": 13,
+     "label": 0,
+     "glyph": 0,
+     "from": "12:05",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "desktop",
+   "map": "staff",
+   "reading": "al",
+   "clocks": 169,
+   "live": 43,
+   "label": 0,
+   "glyph": 0,
+   "name": 0,
+   "press": 0,
+   "named": 0,
+   "rowClocks": 0,
+   "rowReads": 817,
+   "rowLeaks": 0,
+   "events": {
+    "raigern": {
+     "clocks": 15,
+     "label": 0,
+     "glyph": 0,
+     "from": "04:00",
+     "to": "05:10"
+    },
+    "decision": {
+     "clocks": 12,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:15",
+     "to": "09:10"
+    },
+    "davout": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "soult": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "hq-forward": {
+     "clocks": 16,
+     "label": 0,
+     "glyph": 0,
+     "from": "11:50",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "desktop",
+   "map": "staff",
+   "reading": "fr",
+   "clocks": 169,
+   "live": 21,
+   "label": 0,
+   "glyph": 0,
+   "name": 0,
+   "press": 0,
+   "named": 0,
+   "rowClocks": 0,
+   "rowReads": 1154,
+   "rowLeaks": 0,
+   "events": {
+    "face-about": {
+     "clocks": 8,
+     "label": 0,
+     "glyph": 0,
+     "from": "09:05",
+     "to": "09:40"
+    },
+    "buxhowden-blind": {
+     "clocks": 13,
+     "label": 0,
+     "glyph": 0,
+     "from": "12:05",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "phone",
+   "map": "terrain",
+   "reading": "al",
+   "clocks": 169,
+   "live": 43,
+   "label": 0,
+   "glyph": 0,
+   "name": 0,
+   "press": 0,
+   "named": 0,
+   "rowClocks": 0,
+   "rowReads": 817,
+   "rowLeaks": 0,
+   "events": {
+    "raigern": {
+     "clocks": 15,
+     "label": 0,
+     "glyph": 0,
+     "from": "04:00",
+     "to": "05:10"
+    },
+    "decision": {
+     "clocks": 12,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:15",
+     "to": "09:10"
+    },
+    "davout": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "soult": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "hq-forward": {
+     "clocks": 16,
+     "label": 0,
+     "glyph": 0,
+     "from": "11:50",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "phone",
+   "map": "terrain",
+   "reading": "fr",
+   "clocks": 169,
+   "live": 21,
+   "label": 0,
+   "glyph": 0,
+   "name": 0,
+   "press": 0,
+   "named": 0,
+   "rowClocks": 0,
+   "rowReads": 1154,
+   "rowLeaks": 0,
+   "events": {
+    "face-about": {
+     "clocks": 8,
+     "label": 0,
+     "glyph": 0,
+     "from": "09:05",
+     "to": "09:40"
+    },
+    "buxhowden-blind": {
+     "clocks": 13,
+     "label": 0,
+     "glyph": 0,
+     "from": "12:05",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "phone",
+   "map": "hybrid",
+   "reading": "al",
+   "clocks": 169,
+   "live": 43,
+   "label": 0,
+   "glyph": 0,
+   "name": 0,
+   "press": 0,
+   "named": 0,
+   "rowClocks": 0,
+   "rowReads": 817,
+   "rowLeaks": 0,
+   "events": {
+    "raigern": {
+     "clocks": 15,
+     "label": 0,
+     "glyph": 0,
+     "from": "04:00",
+     "to": "05:10"
+    },
+    "decision": {
+     "clocks": 12,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:15",
+     "to": "09:10"
+    },
+    "davout": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "soult": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "hq-forward": {
+     "clocks": 16,
+     "label": 0,
+     "glyph": 0,
+     "from": "11:50",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "phone",
+   "map": "hybrid",
+   "reading": "fr",
+   "clocks": 169,
+   "live": 21,
+   "label": 0,
+   "glyph": 0,
+   "name": 0,
+   "press": 0,
+   "named": 0,
+   "rowClocks": 0,
+   "rowReads": 1154,
+   "rowLeaks": 0,
+   "events": {
+    "face-about": {
+     "clocks": 8,
+     "label": 0,
+     "glyph": 0,
+     "from": "09:05",
+     "to": "09:40"
+    },
+    "buxhowden-blind": {
+     "clocks": 13,
+     "label": 0,
+     "glyph": 0,
+     "from": "12:05",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "phone",
+   "map": "staff",
+   "reading": "al",
+   "clocks": 169,
+   "live": 43,
+   "label": 0,
+   "glyph": 0,
+   "name": 0,
+   "press": 0,
+   "named": 0,
+   "rowClocks": 0,
+   "rowReads": 817,
+   "rowLeaks": 0,
+   "events": {
+    "raigern": {
+     "clocks": 15,
+     "label": 0,
+     "glyph": 0,
+     "from": "04:00",
+     "to": "05:10"
+    },
+    "decision": {
+     "clocks": 12,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:15",
+     "to": "09:10"
+    },
+    "davout": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "soult": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 0,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "hq-forward": {
+     "clocks": 16,
+     "label": 0,
+     "glyph": 0,
+     "from": "11:50",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "phone",
+   "map": "staff",
+   "reading": "fr",
+   "clocks": 169,
+   "live": 21,
+   "label": 0,
+   "glyph": 0,
+   "name": 0,
+   "press": 0,
+   "named": 0,
+   "rowClocks": 0,
+   "rowReads": 1154,
+   "rowLeaks": 0,
+   "events": {
+    "face-about": {
+     "clocks": 8,
+     "label": 0,
+     "glyph": 0,
+     "from": "09:05",
+     "to": "09:40"
+    },
+    "buxhowden-blind": {
+     "clocks": 13,
+     "label": 0,
+     "glyph": 0,
+     "from": "12:05",
+     "to": "13:05"
+    }
+   }
+  }
+ ],
+ "rowsAtPhaseStarts": {
+  "al": {
+   "rows": 56,
+   "leaks": 0,
+   "which": []
+  },
+  "fr": {
+   "rows": 66,
+   "leaks": 0,
+   "which": []
+  }
+ },
+ "minuteByMinute": {
+  "al": {
+   "minutes": 841,
+   "wrong": 0,
+   "turns": [
+    {
+     "id": "davout",
+     "at": "08:45",
+     "now": "back",
+     "drawn": true
+    },
+    {
+     "id": "soult",
+     "at": "08:45",
+     "now": "back",
+     "drawn": true
+    }
+   ]
+  },
+  "fr": {
+   "minutes": 841,
+   "wrong": 0,
+   "turns": [
+    {
+     "id": "buxhowden-blind",
+     "at": "12:03",
+     "now": "hidden",
+     "drawn": false
+    }
+   ]
+  }
+ },
+ "follow": {
+  "goals": 338,
+  "movedByAHiddenEvent": 0,
+  "reducedMotion": {
+   "none": {
+    "jumps": [
+     "11:59"
+    ],
+    "to": "12:04"
+   },
+   "al": {
+    "jumps": [],
+    "to": "12:04"
+   }
+  },
+  "smokeFullerRecordedOnly": [
+   "fr 09:30 ahq 0.57 / 0.25",
+   "fr 09:30 milo 0.57 / 0.25",
+   "fr 09:30 kollo 0.57 / 0.25",
+   "fr 09:35 ahq 0.42 / 0.25",
+   "fr 09:35 milo 0.42 / 0.25",
+   "fr 09:35 kollo 0.42 / 0.25",
+   "fr 09:40 ahq 0.28 / 0.25",
+   "fr 09:40 milo 0.28 / 0.25",
+   "fr 09:40 kollo 0.28 / 0.25"
+  ]
+ },
+ "play": [
+  {
+   "v": "al",
+   "m": "terrain",
+   "frames": 80,
+   "hid": 80,
+   "to": "12:20",
+   "bad": 0
+  },
+  {
+   "v": "al",
+   "m": "hybrid",
+   "frames": 74,
+   "hid": 68,
+   "to": "08:35",
+   "bad": 0
+  },
+  {
+   "v": "fr",
+   "m": "terrain",
+   "frames": 68,
+   "hid": 35,
+   "to": "12:20",
+   "bad": 0
+  }
+ ],
+ "opened": {
+  "sel": {
+   "sel": "e:hq-forward",
+   "label": [],
+   "glyph": [],
+   "press": [],
+   "says": true,
+   "shown": true
+  },
+  "later": true,
+  "everyone": {
+   "says": false,
+   "glyph": true,
+   "label": true
+  },
+  "focus": {
+   "drawn": true,
+   "had": true,
+   "hidden": true,
+   "gone": true,
+   "said": "An item has left the view; the focus is on The Russian Guard takes the eagle of the 4th Line.",
+   "names": false
+  }
+ },
+ "nobodysEyes": {
+  "clocks": 169,
+  "wrong": 0
+ },
+ "judgedFailures": 0
+}

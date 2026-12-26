@@ -1,0 +1,670 @@
+{
+ "build": {
+  "file": "austerlitz-command-map.html (main at bfc1b32)",
+  "bytes": 3416670,
+  "md5": "2fa8cb87882d9d573458d8159c8a1fe0",
+  "sha256": "66c4e77211701d3fe2ce144172838418e7e3d6b98d837841e648d52fb50d07da"
+ },
+ "sweeps": [
+  {
+   "page": "desktop",
+   "map": "terrain",
+   "reading": "al",
+   "clocks": 169,
+   "live": 43,
+   "label": 32,
+   "glyph": 43,
+   "name": 32,
+   "press": 23,
+   "named": 35,
+   "rowClocks": 145,
+   "rowReads": 1183,
+   "rowLeaks": 511,
+   "events": {
+    "raigern": {
+     "clocks": 15,
+     "label": 12,
+     "glyph": 15,
+     "from": "04:00",
+     "to": "05:10"
+    },
+    "decision": {
+     "clocks": 12,
+     "label": 8,
+     "glyph": 12,
+     "from": "08:15",
+     "to": "09:10"
+    },
+    "davout": {
+     "clocks": 2,
+     "label": 1,
+     "glyph": 2,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "soult": {
+     "clocks": 2,
+     "label": 1,
+     "glyph": 2,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "hq-forward": {
+     "clocks": 16,
+     "label": 12,
+     "glyph": 16,
+     "from": "11:50",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "desktop",
+   "map": "terrain",
+   "reading": "fr",
+   "clocks": 169,
+   "live": 21,
+   "label": 14,
+   "glyph": 21,
+   "name": 14,
+   "press": 20,
+   "named": 16,
+   "rowClocks": 31,
+   "rowReads": 1183,
+   "rowLeaks": 60,
+   "events": {
+    "face-about": {
+     "clocks": 8,
+     "label": 4,
+     "glyph": 8,
+     "from": "09:05",
+     "to": "09:40"
+    },
+    "buxhowden-blind": {
+     "clocks": 13,
+     "label": 10,
+     "glyph": 13,
+     "from": "12:05",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "desktop",
+   "map": "hybrid",
+   "reading": "al",
+   "clocks": 169,
+   "live": 43,
+   "label": 20,
+   "glyph": 43,
+   "name": 20,
+   "press": 9,
+   "named": 0,
+   "rowClocks": 145,
+   "rowReads": 1183,
+   "rowLeaks": 511,
+   "events": {
+    "raigern": {
+     "clocks": 15,
+     "label": 0,
+     "glyph": 15,
+     "from": "04:00",
+     "to": "05:10"
+    },
+    "decision": {
+     "clocks": 12,
+     "label": 8,
+     "glyph": 12,
+     "from": "08:15",
+     "to": "09:10"
+    },
+    "davout": {
+     "clocks": 2,
+     "label": 1,
+     "glyph": 2,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "soult": {
+     "clocks": 2,
+     "label": 1,
+     "glyph": 2,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "hq-forward": {
+     "clocks": 16,
+     "label": 12,
+     "glyph": 16,
+     "from": "11:50",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "desktop",
+   "map": "hybrid",
+   "reading": "fr",
+   "clocks": 169,
+   "live": 21,
+   "label": 14,
+   "glyph": 21,
+   "name": 14,
+   "press": 17,
+   "named": 0,
+   "rowClocks": 31,
+   "rowReads": 1183,
+   "rowLeaks": 60,
+   "events": {
+    "face-about": {
+     "clocks": 8,
+     "label": 4,
+     "glyph": 8,
+     "from": "09:05",
+     "to": "09:40"
+    },
+    "buxhowden-blind": {
+     "clocks": 13,
+     "label": 10,
+     "glyph": 13,
+     "from": "12:05",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "desktop",
+   "map": "staff",
+   "reading": "al",
+   "clocks": 169,
+   "live": 43,
+   "label": 32,
+   "glyph": 43,
+   "name": 32,
+   "press": 35,
+   "named": 0,
+   "rowClocks": 145,
+   "rowReads": 1183,
+   "rowLeaks": 511,
+   "events": {
+    "raigern": {
+     "clocks": 15,
+     "label": 12,
+     "glyph": 15,
+     "from": "04:00",
+     "to": "05:10"
+    },
+    "decision": {
+     "clocks": 12,
+     "label": 8,
+     "glyph": 12,
+     "from": "08:15",
+     "to": "09:10"
+    },
+    "davout": {
+     "clocks": 2,
+     "label": 1,
+     "glyph": 2,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "soult": {
+     "clocks": 2,
+     "label": 1,
+     "glyph": 2,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "hq-forward": {
+     "clocks": 16,
+     "label": 12,
+     "glyph": 16,
+     "from": "11:50",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "desktop",
+   "map": "staff",
+   "reading": "fr",
+   "clocks": 169,
+   "live": 21,
+   "label": 14,
+   "glyph": 21,
+   "name": 14,
+   "press": 20,
+   "named": 0,
+   "rowClocks": 31,
+   "rowReads": 1183,
+   "rowLeaks": 60,
+   "events": {
+    "face-about": {
+     "clocks": 8,
+     "label": 4,
+     "glyph": 8,
+     "from": "09:05",
+     "to": "09:40"
+    },
+    "buxhowden-blind": {
+     "clocks": 13,
+     "label": 10,
+     "glyph": 13,
+     "from": "12:05",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "phone",
+   "map": "terrain",
+   "reading": "al",
+   "clocks": 169,
+   "live": 43,
+   "label": 0,
+   "glyph": 43,
+   "name": 0,
+   "press": 41,
+   "named": 35,
+   "rowClocks": 145,
+   "rowReads": 1183,
+   "rowLeaks": 511,
+   "events": {
+    "raigern": {
+     "clocks": 15,
+     "label": 0,
+     "glyph": 15,
+     "from": "04:00",
+     "to": "05:10"
+    },
+    "decision": {
+     "clocks": 12,
+     "label": 0,
+     "glyph": 12,
+     "from": "08:15",
+     "to": "09:10"
+    },
+    "davout": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 2,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "soult": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 2,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "hq-forward": {
+     "clocks": 16,
+     "label": 0,
+     "glyph": 16,
+     "from": "11:50",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "phone",
+   "map": "terrain",
+   "reading": "fr",
+   "clocks": 169,
+   "live": 21,
+   "label": 0,
+   "glyph": 21,
+   "name": 0,
+   "press": 20,
+   "named": 16,
+   "rowClocks": 31,
+   "rowReads": 1183,
+   "rowLeaks": 60,
+   "events": {
+    "face-about": {
+     "clocks": 8,
+     "label": 0,
+     "glyph": 8,
+     "from": "09:05",
+     "to": "09:40"
+    },
+    "buxhowden-blind": {
+     "clocks": 13,
+     "label": 0,
+     "glyph": 13,
+     "from": "12:05",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "phone",
+   "map": "hybrid",
+   "reading": "al",
+   "clocks": 169,
+   "live": 43,
+   "label": 0,
+   "glyph": 43,
+   "name": 0,
+   "press": 41,
+   "named": 0,
+   "rowClocks": 145,
+   "rowReads": 1183,
+   "rowLeaks": 511,
+   "events": {
+    "raigern": {
+     "clocks": 15,
+     "label": 0,
+     "glyph": 15,
+     "from": "04:00",
+     "to": "05:10"
+    },
+    "decision": {
+     "clocks": 12,
+     "label": 0,
+     "glyph": 12,
+     "from": "08:15",
+     "to": "09:10"
+    },
+    "davout": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 2,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "soult": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 2,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "hq-forward": {
+     "clocks": 16,
+     "label": 0,
+     "glyph": 16,
+     "from": "11:50",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "phone",
+   "map": "hybrid",
+   "reading": "fr",
+   "clocks": 169,
+   "live": 21,
+   "label": 0,
+   "glyph": 21,
+   "name": 0,
+   "press": 20,
+   "named": 0,
+   "rowClocks": 31,
+   "rowReads": 1183,
+   "rowLeaks": 60,
+   "events": {
+    "face-about": {
+     "clocks": 8,
+     "label": 0,
+     "glyph": 8,
+     "from": "09:05",
+     "to": "09:40"
+    },
+    "buxhowden-blind": {
+     "clocks": 13,
+     "label": 0,
+     "glyph": 13,
+     "from": "12:05",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "phone",
+   "map": "staff",
+   "reading": "al",
+   "clocks": 169,
+   "live": 43,
+   "label": 0,
+   "glyph": 43,
+   "name": 0,
+   "press": 41,
+   "named": 0,
+   "rowClocks": 145,
+   "rowReads": 1183,
+   "rowLeaks": 511,
+   "events": {
+    "raigern": {
+     "clocks": 15,
+     "label": 0,
+     "glyph": 15,
+     "from": "04:00",
+     "to": "05:10"
+    },
+    "decision": {
+     "clocks": 12,
+     "label": 0,
+     "glyph": 12,
+     "from": "08:15",
+     "to": "09:10"
+    },
+    "davout": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 2,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "soult": {
+     "clocks": 2,
+     "label": 0,
+     "glyph": 2,
+     "from": "08:35",
+     "to": "08:40"
+    },
+    "hq-forward": {
+     "clocks": 16,
+     "label": 0,
+     "glyph": 16,
+     "from": "11:50",
+     "to": "13:05"
+    }
+   }
+  },
+  {
+   "page": "phone",
+   "map": "staff",
+   "reading": "fr",
+   "clocks": 169,
+   "live": 21,
+   "label": 0,
+   "glyph": 21,
+   "name": 0,
+   "press": 19,
+   "named": 0,
+   "rowClocks": 31,
+   "rowReads": 1183,
+   "rowLeaks": 60,
+   "events": {
+    "face-about": {
+     "clocks": 8,
+     "label": 0,
+     "glyph": 8,
+     "from": "09:05",
+     "to": "09:40"
+    },
+    "buxhowden-blind": {
+     "clocks": 13,
+     "label": 0,
+     "glyph": 13,
+     "from": "12:05",
+     "to": "13:05"
+    }
+   }
+  }
+ ],
+ "rowsAtPhaseStarts": {
+  "al": {
+   "rows": 70,
+   "leaks": 21,
+   "which": [
+    "04:00 gqg",
+    "04:00 sthilaire",
+    "04:00 vandamme",
+    "04:00 legrand",
+    "04:00 friant",
+    "04:00 caffarelli",
+    "04:00 suchet",
+    "07:00 legrand",
+    "07:00 friant",
+    "07:00 santon",
+    "08:00 sthilaire",
+    "08:00 vandamme",
+    "08:00 legrand",
+    "09:30 legrand",
+    "11:15 gqg",
+    "12:45 gqg",
+    "12:45 heightguns",
+    "12:45 legrand",
+    "12:45 caffarelli",
+    "14:30 gqg",
+    "14:30 legrand"
+   ]
+  },
+  "fr": {
+   "rows": 70,
+   "leaks": 7,
+   "which": [
+    "07:00 kienmayer",
+    "07:00 dok",
+    "07:00 lang",
+    "08:00 buxhowden",
+    "08:00 lang",
+    "08:00 kamensky",
+    "09:30 lang"
+   ]
+  }
+ },
+ "minuteByMinute": {
+  "al": {
+   "minutes": 841,
+   "wrong": 235,
+   "turns": [
+    {
+     "id": "davout",
+     "at": "08:45",
+     "now": "back",
+     "drawn": true
+    },
+    {
+     "id": "soult",
+     "at": "08:45",
+     "now": "back",
+     "drawn": true
+    }
+   ]
+  },
+  "fr": {
+   "minutes": 841,
+   "wrong": 102,
+   "turns": [
+    {
+     "id": "buxhowden-blind",
+     "at": "12:03",
+     "now": "hidden",
+     "drawn": true
+    }
+   ]
+  }
+ },
+ "follow": {
+  "goals": 338,
+  "movedByAHiddenEvent": 73,
+  "reducedMotion": {
+   "none": {
+    "jumps": [
+     "11:59"
+    ],
+    "to": "12:04"
+   },
+   "al": {
+    "jumps": [
+     "11:59"
+    ],
+    "to": "12:04"
+   }
+  },
+  "smokeFullerRecordedOnly": [
+   "fr 09:30 ahq 0.57 / 0.25",
+   "fr 09:30 milo 0.57 / 0.25",
+   "fr 09:30 kollo 0.57 / 0.25",
+   "fr 09:35 ahq 0.42 / 0.25",
+   "fr 09:35 milo 0.42 / 0.25",
+   "fr 09:35 kollo 0.42 / 0.25",
+   "fr 09:40 ahq 0.28 / 0.25",
+   "fr 09:40 milo 0.28 / 0.25",
+   "fr 09:40 kollo 0.28 / 0.25"
+  ]
+ },
+ "play": [
+  {
+   "v": "al",
+   "m": "terrain",
+   "frames": 80,
+   "hid": 80,
+   "to": "12:20",
+   "bad": 12
+  },
+  {
+   "v": "al",
+   "m": "hybrid",
+   "frames": 74,
+   "hid": 68,
+   "to": "08:35",
+   "bad": 12
+  },
+  {
+   "v": "fr",
+   "m": "terrain",
+   "frames": 68,
+   "hid": 35,
+   "to": "12:20",
+   "bad": 12
+  }
+ ],
+ "opened": {
+  "sel": {
+   "sel": "e:hq-forward",
+   "label": [
+    "hq-forward"
+   ],
+   "glyph": [
+    "hq-forward"
+   ],
+   "press": [],
+   "says": false,
+   "shown": true
+  },
+  "later": false,
+  "everyone": {
+   "says": false,
+   "glyph": true,
+   "label": true
+  },
+  "focus": {
+   "drawn": true,
+   "had": true,
+   "hidden": true,
+   "gone": false,
+   "said": "",
+   "names": false
+  }
+ },
+ "nobodysEyes": {
+  "clocks": 169,
+  "wrong": 0
+ },
+ "judgedFailures": 512
+}

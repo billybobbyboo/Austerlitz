@@ -449,11 +449,17 @@ const MOTION={JUMPS:256, POPS:1049, FLICKER:12, LOD:183, REAL_TOL:{abs:6, rel:0.
      drawn, 22,178 formation-frames against 22,136. GitHub's counts on eedc941 and ba25126 (Chromium 141), the same in three runs of the self-test;
      "hybrid-zoom+point", run by check:visual alone, hovers nothing and so equals its 16's run. JUMPS 256, POPS 1,049, FLICKER 12 and LOD 183 hold (256,
      952, 11 and 183); every other baseline unchanged */
+  /* the December 2026 roadmap's PR 6, what a headquarters' reading hides (docs/pr6-whose-eyes/README.md section 6): one count moved, on the owner's word of
+     26 December 2026. "paper-play+al" [1171,1331,667] to [1160,1331,667]: under the Allied reading the fading mark of "Napoleon releases Soult against the
+     heights" is no longer drawn at 09:00, the counters no longer keep clear of it at the Zuran, and Liechtenstein's counter is hidden for moments while the
+     clock plays. GitHub's count (Chromium 141), the same in three runs of the self-test on 22618e0 (main's 1,208). First recorded as 1,166 ("Go with your
+     recommendations"), Chromium 159's count, by mistake; then 1,160 ("Go for it", asked with both numbers named). Every other baseline, ceiling and limit
+     unchanged */
   VIS:{"hybrid-pan":[1436,2189,3033], "hybrid-zoom":[1241,2203,2133], "hybrid-orbit":[1520,2548,2200], "hybrid-glide":[1153,1786,1700],
     "hybrid-play":[2073,3388,4033], "paper-pan":[1108,1241,667], "paper-zoom":[815,1436,667], "paper-glide":[645,820,667],
     "paper-play":[1533,1694,667], "land-pan":[1783,2038,667], "land-zoom":[1649,2207,667], "land-orbit":[1749,2366,1167],
     "land-play":[2904,3236,667], "low-pan":[806,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
-    "paper-zoom+sel":[809,1436,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1171,1331,667],
+    "paper-zoom+sel":[809,1436,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1160,1331,667],
     "phone-pan+touch":[257,696,1367],
     "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,2200], "hybrid-zoom+point":[1241,2203,2133], "paper-zoom+point":[815,1436,667]}};
 /* the final audits' Stage 5, WP-07 (CL-TEST-02, CL-TEST-14; owner decision 299 (D), 8 November 2026): the long Play runs (tools/visual/motion.js
@@ -1090,6 +1096,8 @@ function checkLive(live,opts){
   if(req("nowtab","the Now tab begins with the phase: the title within 150 px of the tab bar at 1280 x 720 at every phase (MA-23)")) require("./nowtab.js").judge(live.nowtab).forEach(x=>f.push(x));
   /* the December 2026 roadmap's PR 5, parts 2 to 4 (MA-20, UA-14): the live block "phonemap" (tools/visual/phonemap.js) */
   if(req("phonemap","a phone's map, upright and sideways: the counters' cover at three hours on both maps, their names by the rule, one event's words at a time, each mark's tap, the readings, the focus, the hover, the phone turned while it plays (MA-20)")) require("./phonemap.js").judge(live.phonemap).forEach(x=>f.push(x));
+  /* the December 2026 roadmap's PR 6 (MA-13): the live block "eyes" (tools/visual/eyes.js) */
+  if(req("eyes","\"Whose eyes?\" every five minutes under each reading, on a desktop's three maps and a phone's: no label, glyph, name, press, named formation, move of Follow or row of \"What changed\" tells of what it does not know (MA-13)")) require("./eyes.js").judge(live.eyes).forEach(x=>f.push(x));
   if(req("tips","the timeline's tips by real keys, mouse and touch (Stage 8, implementation PR 8A, decision 251)")){ const T=live.tips, b=[];
     const is=(o,k)=>!!(o&&o.tip&&o.tip===o[k]), none=o=>!!(o&&o.tip===null);
     if(!is(T.focus,"focusTip")) b.push("Tab to a marker showed no tip");

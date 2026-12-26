@@ -1,8 +1,46 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · "Whose eyes?" keeps the enemy's secrets (the December 2026 roadmap's PR 6)
+
+**Status: on `claude/beautiful-goldberg-ik45bf`, a draft pull request into `main`, for review, not merged.** It starts from `main` with #125 merged (`10e7e0b`); the history audit's part 2 (#126, `bfc1b32`) was merged into it on 26 December 2026 and the build made again. Fixes MA-13. Presentation only: every guarded declaration is identical (`check:data`).
+The evidence is in `docs/pr6-whose-eyes/README.md`.
+
+- **1. The map.** Under a headquarters' reading, an enemy event whose every named formation that headquarters does not know at the clock's minute has no label and no glyph: not drawn, not in the keyboard's order, not found by hover or tap. One test, `eventHidden`, asks the existing one (`readHidden`) of each formation.
+  An event opened from the timeline is not drawn either; its dossier says "Not known to Allied headquarters at 12:10 (a model reading): the map does not show it." When a focused item leaves the map, the message no longer names what the reading lost.
+- **2. An enemy order: a design choice, not a finding.** No headquarters sees the other's decision, even when it can see the troops. The enemy's events of kind "decision" are unknown under a reading at every hour. No source is claimed for it.
+  It hides "Napoleon releases Soult against the heights" and "Kutuzov orders the 4th Column to face Soult"; "Napoleon moves forward onto the plateau" was already hidden by part 1 at its hours. A known formation's dossier no longer links such an order.
+- **3. Names and moves that follow from an event.** Changed: the Landscape's label tiers, Follow's framing, Follow under reduced motion, and "Go to this moment" (it sets the clock and does not centre). Checked, no change needed: a phone's named counters, Play's rise, and the caption's lead (PR 2).
+- **4. "What changed".** The rows about formations the reading does not know give way to its sentence, "Not known to Allied headquarters at 08:20", once, naming no one. The list follows the clock's minute and the reading.
+- **5. What still tells the whole battle** is said in one sentence beside the control while a reading is on, and in the sources sheet's paragraph on "Whose eyes?": the timeline's markers, the phase's title and text, and the tour are the map's own account.
+- **Measured** at 169 clocks, every five minutes, on `main` and on this build (Allied reading / French reading):
+
+  | Clocks at which a hidden event is told | Label | Glyph | A press opens it | A formation named for it |
+  |---|---|---|---|---|
+  | Landscape | 32 / 14 → 0 / 0 | 43 / 21 → 0 / 0 | 23 / 20 → 0 / 0 | 35 / 16 → 0 / 0 |
+  | Landscape with counters | 20 / 14 → 0 / 0 | 43 / 21 → 0 / 0 | 9 / 17 → 0 / 0 | none |
+  | paper map | 32 / 14 → 0 / 0 | 43 / 21 → 0 / 0 | 35 / 20 → 0 / 0 | none |
+  | a phone, the three maps | none (PR 2) | 43 / 21 → 0 / 0 on each | 41 / 19 to 20 → 0 / 0 | 35 / 16 → 0 / 0 (Landscape) |
+
+  Rows of "What changed" about formations the reading does not know: 511 of 1,183 and 60 of 1,183 → 0 and 0; at the ten phases' first minutes 21 and 7 of 70 → 0 and 0. Minute by minute over the day: 235 and 102 event-minutes wrong → 0 and 0.
+- **With nobody's eyes chosen nothing differs from `main`**, element by element: 46 states at 1440 x 900, 1080 x 720, 1080 x 450 and on a phone both ways up, and every five minutes of the day on the Landscape and the paper map (`tools/post-audit/desktop-same.js`, which gained `--phone`, `--every` and `--sheet`).
+  **One stated exception**: the sources sheet's paragraph, part 5.
+- **New checks**: the live block `eyes` (`tools/visual/eyes.js`) in `check:selftest` and `check:visual`; a dry run over the day in `runtime-test.js`; five rules in `css-test.js`. Each was broken once on a copy and failed (`tools/post-audit/eyes-mutate.js`, 50 broken copies).
+  One older rule of `css-test.js` asks for the new form of the same function (`mlPhoneEvent`: the opened event's words, unless the reading hides it).
+- **A fault of the new check, found by GitHub's first run and mended the same day**: `tools/visual/eyes.js` asked the harness for a phone called "iPhone", which it does not have ("ios" is its name), so `check:selftest` stopped at the block's phone half, after the desktop half had
+  passed there with 0 leaks. Here the block had been run alone, by `tools/post-audit/blocks.js`, which took any name; it now takes only the harness's own (`PHONE_DEVICES`), and refuses "iPhone". Run again through the harness's own page opener: desktop and phone pass.
+- **One recorded count moved, on the owner's word of 26 December 2026**: `MOTION.VIS` `paper-play+al`, the motion block's Play on the paper map under the Allied reading, 1,171 formation-frames drawn to 1,160 (`main` draws 1,208). The fading mark of Napoleon's order, hidden
+  since part 2, no longer keeps the counters clear of the Zuran, and Liechtenstein's counter is hidden for moments while the clock plays (over the run 11 short disappearances against 8, the longest 667 ms on both); with the clock standing nothing is lost. The count is
+  GitHub's (Chromium 141), the same in three runs; it was first put to the owner as 1,166, this machine's (Chromium 159), and asked again with both numbers named ("Go for it"). No other limit, baseline or ceiling moved.
+- **What stays uncertain, or still tells something**: the names on the groups' arrows and lines, which decision 312 (a) keeps: under the Allied reading they name Legrand at 75 of 169 clocks ("Soult's assault · Legrand" from 04:00), under the French Langeron's or Buxhowden's columns at 66 (put to the owner and kept); Play still holds the clock a moment at the start of a hidden event, naming nothing; the smoke of a known formation is a little fuller at 9 of 338 clocks for a hidden event.
+  Nothing was looked at on a real phone.
+- **Build**: `austerlitz-command-map.html` 3,421,830 bytes, md5 `ed9e9fcb8a83f02168371920cba53fe7` (`main` with #126: 3,416,670, `2fa8cb87...`); `check:baseline`'s recorded hash moved to it. `check:data`'s reference is #126's. Before #126 was merged in, this pull request's build was 3,386,038 bytes, md5 `7b4c4eae...`, against `main`'s 3,380,878, `bc32dc1c...`.
+- **Verified here, on the build with #126 in it** (Chromium 159; GitHub's is 141): `npm test`, nine suites and the two guards, exit 0; `check:data`, 143 declarations identical to #126's; `check:chronology`, 0 errors; `check:baseline`; the live block `eyes`, which fails on `main`'s page; the 50 broken copies; the comparison with `main`. Every number above came out as before the merge. Each of the five parts reverts alone without a conflict.
+- **Verified on GitHub before #126 was merged in** (Chromium 141, md5 `7b4c4eae...`): `checks`, `check:contrast` and `check:selftest` pass on `22bc620`, the self-test in both runs. The full `check:visual` ran to its end on `22618e0` (run 51882936462, 4 h 15 min): 43 views, 367 of 367 in-app checks and
+  every live block pass; its one failing line was the count above, against the 1,166 recorded then, and judged again with 1,160 (`check:report`) its report raises no failure of its own. GitHub's results on the build with #126 in it are reported in the pull request (#127).
+- **The self-test's time limit on GitHub is 120 minutes, was 90**, on the owner's word of 26 December 2026: its jobs took 67 to 84 minutes on this pull request's commits, and up to 84 before it. It changes how long GitHub waits, not what is tested; `check:contrast` keeps 90.
 ## 2026-12 · The history audit, part 2 (a data task)
 
-**Status: on `claude/awesome-ptolemy-v2n58a`, a draft pull request into `main`, for review, not merged.** It starts from `main` with part 1 merged (#125, `10e7e0b`). It applies groups 7, 7b, 8, 9 and 10 of `docs/history-audit-2026-12/PROPOSALS.md` and question 1 of its `QUESTIONS.md` (the strengths),
+**Status: merged into `main` by the owner (#126, `bfc1b32`).** It starts from `main` with part 1 merged (#125, `10e7e0b`). It applies groups 7, 7b, 8, 9 and 10 of `docs/history-audit-2026-12/PROPOSALS.md` and question 1 of its `QUESTIONS.md` (the strengths),
 as recommended there, on the owner's earlier "Go with your own ideas/recommendations" and "Commence the second stage" (26 December 2026).
 
 - **What it does.** 120 statements: 62 have new words, 58 keep their words and have a new or a better claim. No text is longer than it was. **No position, grade, hour or event is changed**; every changed value of the data, compared field by field with `main`, is a sentence or a name,
