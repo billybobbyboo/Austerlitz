@@ -116,7 +116,7 @@ async function opened(p){ const o={};
   await p.evaluate(()=>{ setCommandView("none"); select(null,null); }); return o; }
 /* o.only: "desktop" or "phone", one page alone; "desktop:sweep", ":none", ":minute", ":follow", ":play" or ":open", one part of it, for the negative controls (eyes-mutate.js) */
 async function runBlock(open,o){ const R={sweeps:[],rows:null}, [page,bit]=(o.only||"").split(":"), doing=k=>!bit||bit===k;
-  for(const [dev,vp] of [[null,[1600,900]],["iPhone",[390,844]]]){ if(page&&page!==(dev?"phone":"desktop")) continue;
+  for(const [dev,vp] of [[null,[1600,900]],["ios",[390,844]]]){ if(page&&page!==(dev?"phone":"desktop")) continue;
     const p=await start(open,vp,dev), where=dev?"phone":"desktop"; try{
       if(doing("sweep")&&(!dev||page==="phone")) R.rows=await phaseRows(p);
       if(doing("sweep")) for(const m of bit?["terrain"]:MAPS) for(const v of bit?["al"]:["al","fr"]){ const r=await sweep(p,m,v), s=sum(r); R.sweeps.push({where,map:m,view:v,sum:s,bad:r.filter(x=>x.label.length||x.glyph.length||Object.keys(x.name).length||Object.keys(x.press).length||x.named.length||x.missing.length||x.extra.length||x.rows.leak.length||x.rows.bad.length).slice(0,40)});

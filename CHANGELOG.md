@@ -26,6 +26,8 @@ The evidence is in `docs/pr6-whose-eyes/README.md`.
   **One stated exception**: the sources sheet's paragraph, part 5.
 - **New checks**: the live block `eyes` (`tools/visual/eyes.js`) in `check:selftest` and `check:visual`; a dry run over the day in `runtime-test.js`; five rules in `css-test.js`. Each was broken once on a copy and failed (`tools/post-audit/eyes-mutate.js`, 50 broken copies).
   One older rule of `css-test.js` asks for the new form of the same function (`mlPhoneEvent`: the opened event's words, unless the reading hides it).
+- **A fault of the new check, found by GitHub's first run and mended the same day**: `tools/visual/eyes.js` asked the harness for a phone called "iPhone", which it does not have ("ios" is its name), so `check:selftest` stopped at the block's phone half, after the desktop half had
+  passed there with 0 leaks. Here the block had been run alone, by `tools/post-audit/blocks.js`, which took any name; it now takes only the harness's own (`PHONE_DEVICES`), and refuses "iPhone". Run again through the harness's own page opener: desktop and phone pass.
 - **One recorded count moved, on the owner's word of 26 December 2026** ("Go with your recommendations", asked with both numbers named): `MOTION.VIS` `paper-play+al`, the motion block's Play on the paper map under the Allied reading, 1,171 formation-frames drawn
   to 1,166 (`main` draws 1,208). The fading mark of Napoleon's order, hidden since part 2, no longer keeps the counters clear of the Zuran, and Liechtenstein's counter is hidden three times while the clock plays, for 0.57 s at most; with the clock standing nothing is
   lost. No other limit, baseline or ceiling moved.
