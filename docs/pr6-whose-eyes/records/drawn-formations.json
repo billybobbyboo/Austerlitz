@@ -1,0 +1,98 @@
+{
+ "what": "formations drawn over 169 clocks (04:00 to 18:00, every five minutes), a fresh layout at each, 1600 x 900: on = drawn, view = in view",
+ "main": {
+  "terrain al": {
+   "on": 722,
+   "view": 722
+  },
+  "terrain fr": {
+   "on": 453,
+   "view": 453
+  },
+  "hybrid al": {
+   "on": 1594,
+   "view": 1662
+  },
+  "hybrid fr": {
+   "on": 1797,
+   "view": 1856
+  },
+  "staff al": {
+   "on": 1662,
+   "view": 1662
+  },
+  "staff fr": {
+   "on": 1897,
+   "view": 1897
+  }
+ },
+ "thisBuild": {
+  "terrain al": {
+   "on": 722,
+   "view": 722
+  },
+  "terrain fr": {
+   "on": 453,
+   "view": 453
+  },
+  "hybrid al": {
+   "on": 1602,
+   "view": 1662
+  },
+  "hybrid fr": {
+   "on": 1797,
+   "view": 1856
+  },
+  "staff al": {
+   "on": 1662,
+   "view": 1662
+  },
+  "staff fr": {
+   "on": 1897,
+   "view": 1897
+  }
+ },
+ "motionRunsUnderAReading [drawn, in view, longest hidden ms]": {
+  "main": {
+   "hybrid-pan+fr": [
+    1378,
+    2112,
+    3033
+   ],
+   "hybrid-pan+al": [
+    1016,
+    1321,
+    1467
+   ],
+   "paper-play+al": [
+    1208,
+    1331,
+    667
+   ]
+  },
+  "thisBuild": {
+   "hybrid-pan+fr": [
+    1515,
+    2112,
+    3033
+   ],
+   "hybrid-pan+al": [
+    1016,
+    1321,
+    1467
+   ],
+   "paper-play+al": [
+    1166,
+    1331,
+    667
+   ]
+  },
+  "thisBuildWithoutPart2": {
+   "paper-play+al": [
+    1208,
+    1331,
+    667
+   ]
+  }
+ }
+}
