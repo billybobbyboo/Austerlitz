@@ -1208,6 +1208,16 @@ if(cerrs) process.exitCode=1;
   console.log("roads and streams: "+(rerr.length?rerr.length+" wrong":"wound facing up, drawn on both faces, at half the widths they were built with in both presentations (decision 253)"));
   if(rerr.length) process.exitCode=1;
 }
+/* PR 6, part 5 (MA-13): what still tells the whole battle under a reading, said beside the control and in the sources sheet, in the same words; and nothing with nobody's eyes chosen */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), sh=require("fs").readFileSync(__dirname+"/shell.html","utf8"), e=[], own=/\n  OWN:"([^"]+)",\n/.exec(app);
+  if(!own||!["timeline","title","text","tour","map's own account"].every(w=>own[1].indexOf(w)>=0)||(own[1].match(/\./g)||[]).length!==1) e.push("app.js: EYES.OWN is not one sentence on the timeline, the phase's title and text and the tour");
+  if((app.match(/EYES\.OWN/g)||[]).length!==2) e.push("app.js: EYES.OWN is not said twice, beside the control and in the sources sheet");
+  const pc=/function paintCommand\(\)\{[\s\S]*?\n\}/.exec(app), none=pc&&pc[0].slice(0,pc[0].indexOf("return;\n  }")); if(!pc||none.indexOf("EYES.OWN")>=0||pc[0].indexOf("EYES.OWN")<0) e.push("app.js: the sentence is not the control's, or stands with nobody's eyes chosen");
+  if(sh.indexOf("own account")>=0) e.push("shell.html: the sentence is on the page with nobody's eyes chosen");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("what a reading does not touch (PR 6): "+(e.length?e.length+" wrong":"one sentence beside the control while a reading is on, and in the sources sheet"));
+  if(e.length) process.exitCode=1;
+}
 /* Stage 8, the follow-up 8I (docs/STAGE8_SPEC.md section 21). (1) The phase's message placed again whenever the layout can change while it is
    seen (the audit of 8H's build: placed only as flash() showed it): toastRelayout asked by a presentation's change (setPresentation), the landscape
    or the paper map (setMode), the window (onResize, orientationchange), a panel (syncInert, syncVis, setDSheet) and a slide's end (transitionend);

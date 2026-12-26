@@ -4531,7 +4531,8 @@ function paintCommand(){
   for(var i=curPhase;i>=0;i--){ if(book[i]){ items=book[i]; ph=i; break; } }
   var who = side==="fr" ? "Imperial Headquarters, Napoleon" : "Allied Headquarters, Kutuzov and the Tsar";
   var KIND={saw:"Could see",knew:"Knew",didnt:"Did not know",ordered:"Ordered",expected:"Expected"};
-  var h='<p class="cmdwho">'+esc(who)+' <span class="hh">'+esc(PHASES[curPhase].clock)+'</span></p>';
+  /* PR 6 (MA-13): what a reading does not touch, said beside the control while one is on */
+  var h='<p class="eyes-note" id="eyes-own">'+esc(EYES.OWN)+'</p><p class="cmdwho">'+esc(who)+' <span class="hh">'+esc(PHASES[curPhase].clock)+'</span></p>';
   if(!items) h+='<p class="muted">Nothing recorded for this hour.</p>';
   /* the final audits' WP-01 (CL-HIS-12): one label per statement across screens. A row of the documented kind is marked DOCUMENTED only
      where its statement's claim rests on a reading (fact, attributed, disputed); otherwise it carries its claim's tag, as the dossiers
@@ -4572,6 +4573,7 @@ function setCommandView(v){
 var EYES={min:"", vs:null, vsAt:0, VS_MS:500, VS_MOVE:1,
   NOTE:"A model reading: line of sight over this model's ground from the headquarters' plotted position, the valley fog's rule, and "+
     "authored limits on what each side knew. Not a record of what was seen.",
+  OWN:"The timeline's markers, the phase's title and text, and the tour are the map's own account: they tell the whole battle under every reading.",
   LABEL:{none:"Everyone", fr:"Napoleon's headquarters", al:"Allied headquarters"}, SHORT:{none:"everyone", fr:"Napoleon's HQ", al:"Allied HQ"},   /* roadmap step 5 (R-3): the headquarters, as LABEL names it */
   HQ:{fr:"gqg", al:"ahq"}};
 /* the timeline's button: its visible words, and its name, which begins with them (decision 173) */
@@ -10329,8 +10331,11 @@ function openSources(o){
     '<li>'+esc("The ordered routes (a layer, off at first) draw each plan column's line of march, dashed and faint, as the two plans set them out: "+
       "intentions, not what was marched. A formation's dossier then gives the largest distance of its executed track from its column's route, derived.")+'</li>'+
     /* the final audits' Stage 6 (decision 312 (a)): what "Whose eyes?" does not filter */
-    '<li>'+esc("\u201cWhose eyes?\u201d (a model reading) hides the formations a headquarters does not know, their arrows and their places in the dossiers; "+
-      "the plans' routes, their objectives and the groups' arrows are interpretation, bound to no formation's present place, and stay drawn under every reading.")+'</li></ul>'+
+    /* PR 6 (MA-13): and what it hides of the enemy's events, and what is the map's own account */
+    '<li>'+esc("\u201cWhose eyes?\u201d (a model reading) hides the formations a headquarters does not know, their arrows and their places in the dossiers, their rows in "+
+      "\u201cWhat changed\u201d, and the map's marks and names for the enemy's events that concern only such formations. The enemy's decisions are hidden at every hour, by a "+
+      "design choice: an order given is not a thing seen; "+
+      "the plans' routes, their objectives and the groups' arrows are interpretation, bound to no formation's present place, and stay drawn under every reading. "+EYES.OWN)+'</li></ul>'+
     '<h3>Basis</h3><ul class="bul">'+SOURCE_NOTE.refs.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>'+
     /* the display (decisions 19, 32, 35, 36): written by the app, so the guarded SOURCE_NOTE stays as it is */
     '<h3>How the ground and the symbols are drawn</h3><ul class="bul">'+
