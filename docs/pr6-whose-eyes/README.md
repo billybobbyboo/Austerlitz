@@ -95,7 +95,7 @@ claimed for it; the sources sheet calls it a design choice.
 - **The names on the groups' arrows and lines (decision 312 (a), which the brief keeps): the one thing on the map itself that still names troops a reading does not know.** They are bound to no formation, so no reading
   touches them. Read on the Landscape at the same 169 clocks: under the Allied reading Legrand, whom the Allies never know, is named at 75 ("Soult's assault · Legrand" 04:00 to 06:55, "Legrand on the stream" 08:00 to
   08:40, "Legrand and Friant" 14:30 to 16:55); under the French reading Langeron's or Buxhowden's columns at 66 ("II Column → Sokolnitz" to 08:40, "Buxhowden's columns, now cut off" 12:45 to 14:25). An arrow bound to a
-  formation already goes with it. **Put to the owner**: keep them as decided, or withhold the name (or the arrow) where every formation it names is unknown.
+  formation already goes with it. Put to the owner on 26 December 2026 and kept: the brief and decision 312 (a) stand. Withholding a name whose every formation is unknown was named as the alternative and not built.
 - **The dwell**: Play still holds the clock a moment at the start of an event the reading hides. It names nothing and moves nothing; the timeline shows the same moment.
 - **The smoke** of a formation the reading knows is a little fuller at 9 of the clocks because a hidden event names it (French reading, 09:30 to 09:40, the 4th Column's fight). It shows that troops in sight are fighting, which they are.
 
@@ -124,11 +124,11 @@ The seven pictures at 1440 x 900 differ in 0 pixels.
 - **`runtime-test.js`**: a dry run over the day under both readings and none, held against `knowledgeOf` and the tracks. **`css-test.js`**: five rules, one a part.
 - **Negative controls** (`tools/post-audit/eyes-mutate.js`): 50 broken copies, 22 of the page, 15 for `css-test.js`, 13 for the dry run; each fails the check it should, and the build as it is passes all three ([`records/negative-controls.txt`](records/negative-controls.txt)).
 
-No limit, baseline or ceiling moved. **One would have to, and is the owner's to decide:** the motion block's Play on the paper map under the Allied reading, from 09:00 (`MOTION.VIS` `paper-play+al`, `tools/visual/thresholds.js`).
+**One recorded count moved, on the owner's word of 26 December 2026** ("Go with your recommendations"): the motion block's Play on the paper map under the Allied reading, from 09:00 (`MOTION.VIS` `paper-play+al`, `tools/visual/thresholds.js`), 1,171 to 1,166. No other limit, baseline or ceiling moved.
 
 | `paper-play+al`, Chromium 159 | Formation-frames drawn | In view | Longest hidden |
 |---|---|---|---|
-| The recorded baseline | at least 1,171 | 1,331 | at most 667 ms |
+| The recorded baseline, before | at least 1,171 | 1,331 | at most 667 ms |
 | `main` | 1,208 | 1,331 | 667 ms |
 | This build | **1,166** | 1,331 | 667 ms |
 | This build without part 2 | 1,208 | 1,331 | 667 ms |
