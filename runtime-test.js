@@ -1530,6 +1530,16 @@ try{
           Object.keys(units).forEach(id=>{ const w=headingAt(id,clock); o[id]=w===null?enemyFacing(id):w; }); R.push(o); });
         Object.keys(R[0]).forEach(id=>{ gN++; if(R[0][id]!==R[1][id]||R[0][id]!==R[2][id]) bad.push("S-5 at "+t+": "+id+" faces "+[R[0][id],R[1][id],R[2][id]].join(", ")+" by three paths"); }); }); });
       log.push(gN+" facings at three clocks of each phase, each the same by three paths");
+      /* the facings minute by minute (26 December 2026; the self-test's CL-VIS-03 looks every tenth): from 05:00 to 17:00 no formation halted, or drifting
+         under GAIT.KMH, is posed more than a quarter-turn from its nearest enemy within 1.5 km, the enemy sought here and not by enemyBearing; the clock alone moved, nothing drawn */
+      { let nF=0; const away=[], kc=clock; for(let t=300;t<=1020;t++){ clock=t; curPhase=phaseAt(t); Object.keys(units).forEach(id=>{ const f=FORMATIONS[id], me=posNow(id); if(f.arm==="hq"||!me) return;
+            const mr=f.track?marchRate(id,clock):null; if(mr&&mr.moving&&!(mr.kmh<GAIT.KMH)) return; let best=null, bd=1e9;
+            Object.keys(units).forEach(k=>{ const g=FORMATIONS[k], q=posNow(k); if(g.arm==="hq"||(g.nation==="fr")===(f.nation==="fr")||!q) return; const dd=Math.hypot(q[0]-me[0],q[1]-me[1]); if(dd<bd){ bd=dd; best=q; } });
+            if(!best||bd*KM_PER_MAP>1.5) return; const a=W(me[0],me[1]), c=W(best[0],best[1]), w=faceWant(id,mr); let d=(w-Math.atan2(c[0]-a[0],c[1]-a[1]))%(2*Math.PI);
+            if(d>Math.PI) d-=2*Math.PI; if(d<-Math.PI) d+=2*Math.PI; nF++; if(w===null||Math.abs(d)>Math.PI/2+1e-9) away.push(id+" "+fmtClock(t)); }); }
+        clock=kc; setClock(kc,{force:true});
+        if(nF<4000) bad.push("the facings minute by minute: only "+nF+" read"); if(away.length) bad.push("the facings minute by minute: "+away.length+" with the nearest enemy behind ("+away.slice(0,6).join(", ")+")");
+        log.push(nF+" facings minute by minute, none with its nearest enemy behind"); }
       /* the sources sheet's notes on the guns and on the step: the table's values as read (D-5 (b)), the design values as set, the step described
          as decision 244 asks */
       { const an=artilleryNotes().join(" "), gn=gaitNotes().join(" "), Wl=ORDNANCE.fr.wheels, Dr=ORDNANCE.fr.drivers[0];

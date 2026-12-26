@@ -15865,6 +15865,9 @@ function posAtT(id,t){
    kept facing an enemy that had since moved on, and some stood with their backs to an adjacent one. Now it is taken again every FACING.STEP clock
    minutes after that, and turned when the nearest enemy's bearing has moved more than FACING.TURN from the facing held (a material change, not
    every drift): a function of the clock alone (S-5), walked from faceClock in its steps, so a clock shows one facing however it was reached.
+   Since 26 December 2026 the clock's own whole minute is looked at besides: an enemy found behind the block there (more than twice FACING.TURN from
+   the facing held, a quarter-turn to either side) is turned to at once, not up to a step later. Kamensky's brigade, whose plotted path crosses
+   Saint-Hilaire's, had its back to them for five minutes, and the build before had 23 such minutes in the day, eight units', between its check's samples.
    Design values */
 var FACING={STEP:10, TURN:Math.PI/4};
 function enemyBearing(id,tc){
@@ -15904,6 +15907,8 @@ function enemyFacing(id){
     if(r===null){ r=b; continue; }
     var d=b-r; while(d>Math.PI) d-=Math.PI*2; while(d<-Math.PI) d+=Math.PI*2;
     if(Math.abs(d)>FACING.TURN) r=b; }
+  var m=Math.floor(clock+1e-9), bm=m>t0&&r!==null?enemyBearing(id,m):null;
+  if(bm!==null){ var dm=bm-r; while(dm>Math.PI) dm-=Math.PI*2; while(dm<-Math.PI) dm+=Math.PI*2; if(Math.abs(dm)>2*FACING.TURN) r=bm; }
   _efT[id]=clock; _efV[id]=r; return r;
 }
 /* Different arms carry different mass, so they wheel at different rates. */
