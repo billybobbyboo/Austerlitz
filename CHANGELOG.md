@@ -35,7 +35,9 @@ The evidence is in `docs/pr6-whose-eyes/README.md`.
   Nothing was looked at on a real phone.
 - **Build**: `austerlitz-command-map.html` 3,386,038 bytes, md5 `7b4c4eaef1dec68c8deec4297955d118` (was 3,380,878, `bc32dc1c...`); `check:baseline`'s recorded hash moved to it. `check:data`'s reference does not move.
 - **Verified here** (Chromium 159; GitHub's is 141): `npm test`, nine suites and the two guards, exit 0; `check:data`, 143 declarations identical; `check:chronology`, 0 errors; `check:baseline`; the live block `eyes`, which fails on `main`'s page. Each of the five parts reverts alone without a conflict.
-  `check:contrast`, `check:selftest` and `check:visual` on GitHub are reported in the pull request.
+- **Verified on GitHub** (Chromium 141, this same page): `checks`, `check:contrast` and `check:selftest` pass on `22bc620`, the self-test in both runs. The full `check:visual` ran to its end on `22618e0` (run 51882936462, 4 h 15 min): 43 views, 367 of 367 in-app checks and
+  every live block pass; its one failing line was the count above, against the 1,166 recorded then, and judged again with 1,160 (`check:report`) its report raises no failure of its own.
+- **The self-test's time limit on GitHub is 120 minutes, was 90**, on the owner's word of 26 December 2026: its jobs took 67 to 84 minutes on this pull request's commits, and up to 84 before it. It changes how long GitHub waits, not what is tested; `check:contrast` keeps 90.
 
 ## 2026-12 · The history audit, part 1 (a data task)
 

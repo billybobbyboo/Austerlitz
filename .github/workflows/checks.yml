@@ -48,7 +48,9 @@ jobs:
   # took 33 minutes); the other seven took 33 to 53 minutes
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    # the self-test's own limit is 120 minutes since the December 2026 roadmap's PR 6 (the owner's word, 26 December 2026): its jobs took 83 and
+    # 84 minutes there, up to 84 before it; contrast keeps 90 (about 20)
+    timeout-minutes: ${{ matrix.check == 'selftest' && 120 || 90 }}
     strategy:
       fail-fast: false
       matrix:
