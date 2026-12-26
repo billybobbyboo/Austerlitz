@@ -1,9 +1,9 @@
 {
  "build": {
   "file": "austerlitz-command-map.html",
-  "bytes": 3386038,
-  "md5": "7b4c4eaef1dec68c8deec4297955d118",
-  "sha256": "d86cb51ea6a2c8c3088bb619dbca8d4c55aaf11fc0ee9d934a7d4a9c464cde36"
+  "bytes": 3421830,
+  "md5": "ed9e9fcb8a83f02168371920cba53fe7",
+  "sha256": "90cec833acf1a6a122fed4045f0be6c0618b347ac0a2554689a9af3fe3b965cb"
  },
  "sweeps": [
   {

@@ -40,7 +40,7 @@
    "view": 1662
   },
   "hybrid fr": {
-   "on": 1797,
+   "on": 1799,
    "view": 1856
   },
   "staff al": {
@@ -53,6 +53,7 @@
   }
  },
  "motionRunsUnderAReading [drawn, in view, longest hidden ms]": {
+  "note": "Chromium 159, before #126 was merged in; GitHub's counts are in the README",
   "main": {
    "hybrid-pan+fr": [
     1378,

@@ -7,9 +7,11 @@ Evidence for the draft pull request. Presentation only: every guarded declaratio
 
 **Where the numbers come from:** headless Chromium 159 with software WebGL, Linux, 4 cores; not GitHub's pinned Chromium 141. A phone is Chromium's emulation (390 x 844); no real phone was used.
 
-| | Before (`main` at `10e7e0b`) | This build |
+| | Before (`main` at `bfc1b32`) | This build |
 |---|---|---|
-| `austerlitz-command-map.html` | 3,380,878 bytes, md5 `bc32dc1cdca36845569d3700e97b6ac9` | 3,386,038 bytes, md5 `7b4c4eaef1dec68c8deec4297955d118` |
+| `austerlitz-command-map.html` | 3,416,670 bytes, md5 `2fa8cb87882d9d573458d8159c8a1fe0` | 3,421,830 bytes, md5 `ed9e9fcb8a83f02168371920cba53fe7` |
+
+**Measured twice.** First against `main` at `10e7e0b` (md5 `bc32dc1c...`, this build then `7b4c4eae...`); then, after the history audit's part 2 (#126) was merged in, again on both pages. The records and the captures are the second measure's. Every number of sections 1 to 5 came out the same both times, but for the length of the sources sheet, which #126 changed.
 
 ## 1. What a reading gave away, and gives away now
 
@@ -115,7 +117,7 @@ This build against `main`'s, element by element (box, text, attributes, computed
 
 The seven pictures at 1440 x 900 differ in 0 pixels.
 
-**One stated exception**: the sources sheet's paragraph on "Whose eyes?" has more words (one list item of 4,252 elements; the rest of the sheet stands lower by its height). The user's brief asked for it.
+**One stated exception**: the sources sheet's paragraph on "Whose eyes?" has more words (one list item of 4,775 elements; the rest of the sheet stands lower by its height). The user's brief asked for it.
 
 ## 6. The checks, and each one broken
 
@@ -136,7 +138,7 @@ the count of the browser of this work's machine (Chromium 159); the project reco
 
 On Chromium 159 the difference is 42 formation-frames, all Liechtenstein's counter; on GitHub's it is 48, with 11 disappearances over the run against `main`'s 8 (whose they are is not in its report). At 09:00 `main` still drew the fading mark of "Napoleon releases Soult against the heights" at the Zuran, and the counters kept clear of it. Without the mark Napoleon's counter stands closer to its place,
 V Corps' on its other side, and Liechtenstein's finds no steady room while the clock plays: it is hidden three times, for 17 frames at most (0.57 s; the baseline allows 667 ms). The other two runs under a reading: `hybrid-pan+fr` 1,378 to 1,515 (GitHub 1,387 to 1,515), `hybrid-pan+al`
-1,016 on both (GitHub 1,010). With the clock standing nothing is lost: over the 169 clocks and both readings the two builds draw the same formations on the Landscape and the paper map, and 8 more with counters under the Allied reading
+1,016 on both (GitHub 1,010). With the clock standing nothing is lost: over the 169 clocks and both readings the two builds draw the same formations on the Landscape and the paper map, and more with counters: 8 more under the Allied reading, 2 more under the French (none more there before #126 was merged in)
 ([`records/drawn-formations.json`](records/drawn-formations.json)).
 
 ## 7. Taking a part out
