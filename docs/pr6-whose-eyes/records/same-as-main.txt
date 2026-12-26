@@ -1,0 +1,26 @@
+== 1440 x 900
+1440 x 900: 46 states, 41645 elements, 1051 map items, 1196 event marks: identical; pictures, pixels that differ: welcome 0 of 1296000, terrain study 540 0 of 1296000, hybrid study 540 0 of 1296000, staff study 540 0 of 1296000, a dossier 0 of 1296000, the Layers 0 of 1296000, the opening 0 of 1296000
+exit 0
+
+== 1080 wide
+1080 x 450: 46 states, 41645 elements, 1085 map items, 1196 event marks: identical
+exit 0
+1080 x 720: 46 states, 41645 elements, 1016 map items, 1196 event marks: identical
+exit 0
+
+== a phone, then the sources sheet
+390 x 844: 46 states, 41582 elements, 876 map items, 1196 event marks: identical
+844 x 390: 46 states, 41645 elements, 922 map items, 1196 event marks: identical
+exit 0
+  its own words or attributes differ in 1 elements (874 li); every other difference is a place or a height below or around them
+1440 x 900: 1 states, 4775 elements, 27 map items, 26 event marks: 3840 DIFFERENCES
+  the sources sheet: dom 843 div#modal-body: 441,108,558,64669.67 13jkcz7 8k80rl 45h / 441,108,558,64778.11 lwxzu4 8k80rl 45h
+
+== every five minutes, the Landscape
+1440 x 900: 169 states, 151854 elements, 5108 map items, 4394 event marks: identical
+exit 0
+
+== every five minutes, the paper map
+1440 x 900: 169 states, 152361 elements, 5940 map items, 4394 event marks: identical
+exit 0
+

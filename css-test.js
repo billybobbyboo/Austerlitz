@@ -1208,6 +1208,16 @@ if(cerrs) process.exitCode=1;
   console.log("roads and streams: "+(rerr.length?rerr.length+" wrong":"wound facing up, drawn on both faces, at half the widths they were built with in both presentations (decision 253)"));
   if(rerr.length) process.exitCode=1;
 }
+/* PR 6, part 5 (MA-13): what still tells the whole battle under a reading, said beside the control and in the sources sheet, in the same words; and nothing with nobody's eyes chosen */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), sh=require("fs").readFileSync(__dirname+"/shell.html","utf8"), e=[], own=/\n  OWN:"([^"]+)",\n/.exec(app);
+  if(!own||!["timeline","title","text","tour","map's own account"].every(w=>own[1].indexOf(w)>=0)||(own[1].match(/\./g)||[]).length!==1) e.push("app.js: EYES.OWN is not one sentence on the timeline, the phase's title and text and the tour");
+  if((app.match(/EYES\.OWN/g)||[]).length!==2) e.push("app.js: EYES.OWN is not said twice, beside the control and in the sources sheet");
+  const pc=/function paintCommand\(\)\{[\s\S]*?\n\}/.exec(app), none=pc&&pc[0].slice(0,pc[0].indexOf("return;\n  }")); if(!pc||none.indexOf("EYES.OWN")>=0||pc[0].indexOf("EYES.OWN")<0) e.push("app.js: the sentence is not the control's, or stands with nobody's eyes chosen");
+  if(sh.indexOf("own account")>=0) e.push("shell.html: the sentence is on the page with nobody's eyes chosen");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("what a reading does not touch (PR 6): "+(e.length?e.length+" wrong":"one sentence beside the control while a reading is on, and in the sources sheet"));
+  if(e.length) process.exitCode=1;
+}
 /* Stage 8, the follow-up 8I (docs/STAGE8_SPEC.md section 21). (1) The phase's message placed again whenever the layout can change while it is
    seen (the audit of 8H's build: placed only as flash() showed it): toastRelayout asked by a presentation's change (setPresentation), the landscape
    or the paper map (setMode), the window (onResize, orientationchange), a panel (syncInert, syncVis, setDSheet) and a slide's end (transitionend);
@@ -1252,6 +1262,19 @@ if(cerrs) process.exitCode=1;
   console.log("the phase's message under a layout's change and the far plate's token (8I): "+(ierr.length?ierr.length+" wrong":"placed again by every layout's change while seen, its 3.4 s untouched; the far plate's token 0.64 by sym.plate's rule, drawn by nothing since the tiers (decision 263 superseded, UI/UX step 2)"));
   if(ierr.length) process.exitCode=1;
 }
+/* PR 6, part 3 (MA-13): no formation stands out and no camera moves for an event the reading hides */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
+  has(/if\(!\(evWeight\(e,clock\)>MLT\.LIVE\)\) continue;\n    if\(eventHidden\(e\)\) continue;/,"app.js: the Landscape's tiers name a formation for a hidden event");
+  has(/\(commandView!=="none"&&!\(e\.side===commandView&&evWindow\(e\)\[0\]<=clock\)\)\) return;/,"app.js: a phone's counter named for an event of the other side");
+  has(/eventMarks\.forEach\(function\(k\)\{ if\(!k\.labelOn\|\|!k\.e\.forms\) return;/,"app.js: Play's rise does not ask for the event's label, which a hidden event has not");
+  has(/function liveKnown\(t\)\{ return liveEvents\(t\)\.filter\(function\(x\)\{ return !eventHidden\(x\.e\); \}\); \}/,"app.js: liveKnown keeps a hidden event");
+  const fg=/function followGoal\(\)\{[\s\S]*?\n\}/.exec(app); if(!fg||/liveEvents\(/.test(fg[0])||(fg[0].match(/liveKnown\(/g)||[]).length!==2) e.push("app.js: Follow's goal reads liveEvents, hidden events among them");
+  has(/if\(j>j0&&!EVENTS\.some\(/,"app.js: under reduced motion Follow moves at a hidden event's start");
+  has(/if\(!eventHidden\(e\)\) centreOnMap\(e\.p,96\);/,"app.js: \"Go to this moment\" centres on a hidden event");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("names and moves that follow an event (PR 6): "+(e.length?e.length+" wrong":"none for a hidden one: the tiers, the phone's plates, Play's rise, Follow, \"Go to this moment\""));
+  if(e.length) process.exitCode=1;
+}
 /* the December 2026 roadmap's PR 5, part 2 (MA-20, UA-14): a phone's counters without their names but by the rule, nothing of it on a desktop's window. The behaviour is
    tools/visual/phonemap.js's */
 { const rd=f=>require("fs").readFileSync(__dirname+"/"+f,"utf8"), app=rd("app.js"), sym=rd("symbols.js"), css=rd("style.css"), e=[], has=(s,r,m)=>{ if(!r.test(s)) e.push(m); };
@@ -1266,6 +1289,16 @@ if(cerrs) process.exitCode=1;
   has(sym,/\(o\.phone&&!o\.full&&ic\?'<span class="mlc-ic"/,"symbols.js: the status not on a phone's frame, or on a desktop's");
   e.forEach(x=>console.log("  ! "+x));
   console.log("a phone's counters (PR 5): "+(e.length?e.length+" wrong":"a name by the rule, whole on two lines, the status on the frame; the desktop's as they were"));
+  if(e.length) process.exitCode=1;
+}
+/* PR 6, part 4 (MA-13): "What changed" under a reading: the sentence once for all it does not know, no name, no nation's colour, at the clock's own minute */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
+  has(/var known=items\.filter\(function\(it\)\{ return !readHidden\(it\.id\); \}\);/,"app.js: the rows are not asked of readHidden");
+  has(/\.join\(""\)\+\(known\.length<items\.length\?'<li><i><\/i><span>'\+esc\(readUnknown\(\)\)\+'<\/span><\/li>':""\)\+'<\/ul>';/,"app.js: the sentence does not stand once, without a name or a colour");
+  has(/function changesKey\(\)\{ return commandView==="none"\?"none":commandView\+"\|"\+Math\.floor\(clock\+1e-9\); \}/,"app.js: the list is painted again with nobody's eyes chosen, or not at each minute of a reading");
+  if((app.match(/changesFollow\(\);/g)||[]).length!==2) e.push("app.js: the list does not follow both the clock (setClock) and the control (setCommandView)");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("What changed under a reading (PR 6): "+(e.length?e.length+" wrong":"the rows it knows, then its sentence once; followed at each minute and each change of the reading"));
   if(e.length) process.exitCode=1;
 }
 /* UI/UX roadmap step 2 (docs/UX_ART_AUDIT.md UA-01, UA-15, Direction A; the owner's decision of 15 November 2026, which supersedes decisions 284 (b)
@@ -1330,16 +1363,35 @@ if(cerrs) process.exitCode=1;
   console.log("the Landscape's label tiers (UI/UX step 2): "+(terr.length?terr.length+" wrong":"a live event above weight 0.3 on the accent plate, at t-live 13.5 px where the larger plate stands clear and never in the layout's box; the formations it names tier 2, placed first while the clock plays; every other label cased by 24 unblurred shadows of the keyline, on no plate; Watch's set tier 3 alone, never the focus; forced colours"));
   if(terr.length) process.exitCode=1;
 }
+/* PR 6, part 2 (MA-13; a design choice): no headquarters knows the other's decision, on the map or in the dossier of a formation it does know */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
+  has(/if\(e\.kind==="decision"\) return true;\n  return e\.forms\.length>0/,"app.js: the enemy's decision is not hidden at every hour");
+  has(/mine=mine\.filter\(function\(x\)\{ return !eventHidden\(x\.e\); \}\);/,"app.js: a known formation's dossier links the enemy's decision");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("the enemy's decisions (PR 6): "+(e.length?e.length+" wrong":"hidden at every hour under a reading, linked by no dossier"));
+  if(e.length) process.exitCode=1;
+}
 /* the December 2026 roadmap's PR 5, part 3 (MA-20, UA-14): one event's words at a time on a phone, the marks a finger can find */
 { const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
   has(/var ph=mlPhone\(\), one=ph\?mlPhoneEvent\(\):null;/,"app.js: one event's words on another window than a phone's");
   has(/if\(!k\.labelOn\|\|\(ph&&k\.e\.id!==one\)\) return;/,"app.js: more than one event's words on a phone");
-  has(/function mlPhoneEvent\(\)\{ if\(selection&&selection\.kind==="e"\) return selection\.id; var e=leadEvent\(clock\); return e\?e\.id:null; \}/,"app.js: a phone's event not the one that leads the caption (or the one opened)");
+  has(/function mlPhoneEvent\(\)\{ var s=selection&&selection\.kind==="e"\?eventById\(selection\.id\):null; if\(s&&!eventHidden\(s\)\) return s\.id;[^\n]*\n  var e=leadEvent\(clock\); return e\?e\.id:null; \}/,"app.js: a phone's event not the one that leads the caption (or the one opened, unless the reading hides it: PR 6)");
   const mp=/var SYM_MIN_PHONE=(\d+);/.exec(app); if(!mp||!(+mp[1]>=24&&+mp[1]<=40)) e.push("app.js: SYM_MIN_PHONE "+(mp&&mp[1])+", a mark under 24 px or over 40");
   has(/var ph=mlPhone\(\), dp=ph&&mode==="staff";/,"app.js: the marks' deep tone elsewhere than on a phone's paper map");
   has(/if\(!mlPhone\(\)\|\|!eventGroup\|\|!eventGroup\.visible\) return \[\];/,"app.js: a tap on an event's mark by the phone's rule off a phone");
   e.forEach(x=>console.log("  ! "+x));
   console.log("a phone's events (PR 5): "+(e.length?e.length+" wrong":"one event's words, the one that leads the caption or the one opened; the marks at least "+mp[1]+" px, deep on the paper map"));
+  if(e.length) process.exitCode=1;
+}
+/* the December 2026 roadmap's PR 6, part 1 (MA-13): an event the reading does not know has no glyph, label, press or named message, opened or not; one test, readHidden's */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
+  has(/function eventHidden\(e\)\{\n  if\(commandView==="none"\|\|!e\|\|e\.side===commandView\) return false;/,"app.js: eventHidden hides something with nobody's eyes chosen, or an event of the observer's own side");
+  has(/return e\.forms\.length>0&&e\.forms\.every\(readHidden\);/,"app.js: eventHidden does not ask readHidden of every formation the event names");
+  has(/var a=eventHidden\(k\.e\)\?0:sel\?1:w;\n    k\.m\.opacity=a\*0\.95;\n    k\.sp\.visible=a>0\.02; k\.labelOn=\(a>0\.45\);/,"app.js: an event's glyph and label do not follow eventHidden first, the selection after");
+  has(/nm=function\(it\)\{ var p=it\.pick; return p&&\(p\.kind==="f"\?readHidden\(p\.id\):p\.kind==="e"&&eventHidden\(eventById\(p\.id\)\)\)\?null:mlShortName\(it\); \};/,"app.js: the message for an item that left the map names what the reading lost");
+  has(/if\(eventHidden\(e\)\) wrap\.appendChild\(el\("p","hh read-note",esc\(LABELS\.reading\.noEvent\.replace\("%u",readUnknown\(\)\)\)\)\);/,"app.js: a hidden event's dossier does not say why the map shows nothing");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("a hidden event on the map (PR 6): "+(e.length?e.length+" wrong":"no glyph and no label, also when opened; the message names nothing; its dossier says why"));
   if(e.length) process.exitCode=1;
 }
 /* UI/UX roadmap step 5 (docs/UX_ART_AUDIT.md UA-08, Direction B on the paper map): the paper plate. Its colours are the paper theme's variables and
