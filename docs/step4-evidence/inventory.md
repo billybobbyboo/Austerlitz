@@ -37,11 +37,11 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | claim | statements |
 |---|---|
 | unchecked | 285 |
-| attributed | 159 |
+| attributed | 160 |
 | disputed | 88 |
 | interpretation (by class) | 73 |
-| interpretation | 60 |
 | fact | 60 |
+| interpretation | 59 |
 | uncertain | 7 |
 | derived | 3 |
 | design | 1 |
@@ -170,17 +170,17 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | `FORMATIONS.bourcier.role` | data.js:275 | Covers Davout's open southern flank and the Vienna road. | unchecked |  |
 | `FORMATIONS.c_v.desig` | data.js:287 | V Corps | unchecked |  |
 | `FORMATIONS.c_v.commander` | data.js:288 | Marshal Jean Lannes | unchecked |  |
-| `FORMATIONS.c_v.strengthNote` | data.js:289 | about 12,700 with 20 guns, as Duffy's order of battle prints them (1977, p. 181); Sokolov presumes 13,800 for Lannes on 2 December (13,673 … | attributed | sokolov2006.p193.guard-totals-source; sokolov2006.p183-184.v-corps-17e; duffy1977.p179-185.oob |
+| `FORMATIONS.c_v.strengthNote` | data.js:289 | about 13,800: Sokolov's estimate for Lannes on 2 December, from 13,673 on 22 November; Duffy's order of battle has 12,700 with 20 guns (197… | attributed | sokolov2006.p193.guard-totals-source; sokolov2006.p183-184.v-corps-17e; duffy1977.p179-185.oob |
 | `FORMATIONS.c_v.role` | data.js:290 | Holds and then advances along the Brünn–Olmütz highway; forbidden to press too hard early. | unchecked |  |
 | `FORMATIONS.caffarelli.desig` | data.js:293 | 1re Div., III Corps, with V Corps | unchecked |  |
 | `FORMATIONS.caffarelli.commander` | data.js:294 | Gen. de division Marie-François de Caffarelli du Falga | unchecked |  |
 | `FORMATIONS.caffarelli.staff` | data.js:295 | Attached from III Corps for the battle | unchecked |  |
 | `FORMATIONS.caffarelli.note` | data.js:296 | Its number: the 1st division of III Corps in the situation of 28 October 1805, then under Bisson (Alombert and Colin, t. IV, pp. 723-724); … | unchecked |  |
-| `FORMATIONS.caffarelli.strengthNote` | data.js:297 | about 6,700 | interpretation | sokolov2006.p183-184.v-corps-17e |
+| `FORMATIONS.caffarelli.strengthNote` | data.js:297 | about 6,500 | attributed | sokolov2006.p183-184.v-corps-17e |
 | `FORMATIONS.suchet.desig` | data.js:309 | 3e Div., V Corps | unchecked |  |
 | `FORMATIONS.suchet.commander` | data.js:310 | Gen. de division Louis-Gabriel Suchet | unchecked |  |
 | `FORMATIONS.suchet.note` | data.js:311 | Its number in V Corps: the two French returns of October 1805 read number it the 3rd (the situation of V Corps of 26 October and the situat… | attributed | alo.p732.suchet; sokolov2006.p183-185.v-and-i-corps |
-| `FORMATIONS.suchet.strengthNote` | data.js:312 | about 6,000, this map's figure; Sokolov presumes 7,000, from 6,827 on 22 November (t. II, p. 183); 6,977 fit to fight on 6 November (Alombe… | attributed | sokolov2006.p183-184.v-corps-17e; alombert4.p765 |
+| `FORMATIONS.suchet.strengthNote` | data.js:312 | about 7,000: Sokolov's estimate for the day, from 6,827 on 22 November (t. II, p. 183); 6,977 fit to fight on 6 November (Alombert and Coli… | attributed | sokolov2006.p183-184.v-corps-17e; alombert4.p765 |
 | `FORMATIONS.santon.desig` | data.js:329 | 17e Légère with the Santon battery | unchecked |  |
 | `FORMATIONS.santon.commander` | data.js:330 | Gen. de brigade Michel Claparède | unchecked |  |
 | `FORMATIONS.santon.strengthNote` | data.js:331 | about 1,600 infantry of the 17e Légère with 18 guns, this map's working figure (Tvarožná municipal history); Duffy's order of battle names … | unchecked |  |

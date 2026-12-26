@@ -5,14 +5,14 @@
 **Status: on `claude/awesome-ptolemy-v2n58a`, a draft pull request into `main`, for review, not merged.** It starts from `main` with part 1 merged (#125, `10e7e0b`). It applies groups 7, 7b, 8, 9 and 10 of `docs/history-audit-2026-12/PROPOSALS.md` and question 1 of its `QUESTIONS.md` (the strengths),
 as recommended there, on the owner's earlier "Go with your own ideas/recommendations" and "Commence the second stage" (26 December 2026).
 
-- **What it does.** 120 statements: 60 have new words, 60 keep their words and have a new or a better claim. No text is longer than it was. **No position, grade, hour, drawn strength or event is changed**; every changed value of the data, compared field by field with `main`, is a sentence or a name,
-  but for the rows of two new sources.
-- **Question 1, the strengths: done in words, not in the numbers drawn.** The Allied total is "about 83,600", from Schönhals's 83,645 (1822, p. 267); 85,400 stood in no source read. Sokolov's estimates for the day (t. II, pp. 183-184) stand beside the map's own figures: Suchet 7,000 beside 6,000 and Lannes 13,800 beside 12,700 in the dossiers' strength notes, Caffarelli 6,500 beside 6,700 in the claim's note, under "How this is sourced".
-  **His numbers are not drawn, because a label limit stands in the way, and loosening a limit is the owner's word.** A drawn strength decides which counter gives way, so it was measured first, on today's build with the three numbers alone changed (Chromium 159, both builds on this machine):
-  - Of 20 fixed views, 19 are inside their limits. `small-1024x600` (Study in a 1024 x 600 window) drops 11 labels where 10 are allowed: the Goldbach's name goes. Today's build drops exactly 10 there.
-  - Over the 16 motions of the motion block: 261 jumps against 259, 951 pops against 953, 183 level-of-detail switches on both, 9 flickers against 8. In some motions more formations are drawn (hybrid-play 2,247 against 2,200), in others fewer (land-zoom 1,712 against 1,763); in hybrid-orbit one formation stays hidden for 2.2 s, not 1.1.
-  - GitHub's browser, on which the limits were set, has today's build exactly at two of them (256 jumps; 1,833 ms in hybrid-orbit). GitHub's self-test on the first commit of this pull request, which drew them, is being read.
-  To draw them the owner would have to allow at least 11 dropped labels in that view.
+- **What it does.** 120 statements: 62 have new words, 58 keep their words and have a new or a better claim. No text is longer than it was. **No position, grade, hour or event is changed**; every changed value of the data, compared field by field with `main`, is a sentence or a name,
+  but for three formations' strengths and the rows of two new sources.
+- **Question 1, the strengths**: Suchet 6,000 to 7,000, Caffarelli 6,700 to 6,500 and Lannes 12,700 to 13,800 are Sokolov's estimates for the day (t. II, pp. 183-184), named as his and drawn; the Allied total is "about 83,600", from Schönhals's 83,645 (1822, p. 267), where 85,400 stood in no source read.
+- **One limit moved, on the owner's word of 26 December 2026** ("You may. Go for it."): `check:visual`'s drop limit for `small-1024x600` (Study in a 1024 x 600 window at 09:00), 10 to 11 (`thresholds.js`). A drawn strength decides which counter gives way; with these three the place name "Goldbach" finds no room in that window. No other limit moved.
+  Measured with the three numbers alone changed against the build before (Chromium 159, both on this machine):
+  - The 43 fixed views: 20 are inside their limits here, `small-1024x600` at its new 11 (10 on the build before); in `small-800x450` Walther's name goes too, 16 labels dropped against 15, its limit exactly. GitHub's browser counted 16 there on the build before, so its full visual run on this build has to show that window; the other 23 views are its to judge as well.
+  - The 16 motions of the motion block: 261 jumps against 259, 951 pops against 953, 183 level-of-detail switches on both, 9 flickers against 8. In some motions more formations are drawn (hybrid-pan 1,486 against 1,429, hybrid-play 2,247 against 2,200), in others fewer (land-zoom 1,712 against 1,763); in hybrid-orbit one formation stays hidden for 2.2 s, not 1.1.
+  - GitHub's browser, on which the limits were set, stood exactly at two of them on the build before (256 jumps; 1,833 ms in hybrid-orbit). GitHub's runs on this pull request judge this build against them.
 - **One source shown as two** (groups 7b and 8). Schönhals says himself that his French side is from the French bulletins (1873, p. V) and that he followed the French statements throughout for their strength and position (1822, p. 276); his hours and losses for the plateau are Stutterheim's.
   So he no longer stands as a second witness beside the Bulletin or Stutterheim; the same for the Moniteur's remarks beside Stutterheim, for Kutuzov's report on the I Column's hour beside Buxhowden's, and for Sokolov where he follows an account already named. The texts say "so Schönhals" or leave him out.
 - **What the pages settle that the map left open**: the Santon's foot was dug away on the enemy's side (Ségur, p. 444); the park of Sokolnitz had walls (Davout, p. 213); vines at Telnitz (Stutterheim); Soult's "less than twenty minutes" stands in a French relation of about 1810 (printed 1831, p. 206) from which Thiébault draws;
@@ -31,13 +31,13 @@ as recommended there, on the owner's earlier "Go with your own ideas/recommendat
 - **Declarations changed: ten** (PHASES, FORMATIONS, FEATURES, SOURCE_NOTE, ANALYSIS, COMMAND, PLANS, EVENTS, APPEARANCE_SOURCES, STATEMENT_CLAIMS); the other 133 identical.
 - **Left out, and why**: question 3 (when Blasowitz fell), question 4 (an event after 16:30) and Kamensky's track in question 5: each moves an hour or a point or adds an event, and the owner has not answered them.
 - **What stays uncertain**: which Kollowrat it was; what Schönhals had of his own for the Allied side; the losses, where no account agrees with another. Duffy is cited as read on the owner's photographs; Smith was not read.
-- **`check:data`'s reference** moved: was `archive/history1-bc32dc1c.html`; is `archive/history2-02ef5e08.html`.
-- **Build**: `austerlitz-command-map.html` 3,416,761 bytes, md5 `02ef5e089718bdd8bac9d15baf7e00c3` (was 3,380,878, `bc32dc1c...`); `check:baseline`'s recorded hash moved to it.
+- **`check:data`'s reference** moved: was `archive/history1-bc32dc1c.html`; is `archive/history2-2fa8cb87.html`.
+- **Build**: `austerlitz-command-map.html` 3,416,670 bytes, md5 `2fa8cb87882d9d573458d8159c8a1fe0` (was 3,380,878, `bc32dc1c...`); `check:baseline`'s recorded hash moved to it.
 - **Verified here** (Chromium 159; GitHub's is 141, on which the browser checks and their limits were set): `npm test`, nine suites, the height guard and the dead-code check, exit 0; `check:chronology`, 0 errors; `check:data`, 143 declarations identical to the new reference, and against the last one the ten named above; `check:baseline`. The browser checks are GitHub's, on the pull request.
 - **Not verified**: no person has read the pages or looked at the map; no phone or other device was used.
 
 **Every changed statement: what it was, what it is, its claim, and the pages.** In a long text only the changed passages stand here, "[...]" between them; the rest is as it was. The pages are those of the works in `docs/step4-evidence/readings.md` (section S11 and before), by author, as in part 1's table; "trial papers" are Kiev 1913, "(1912)" the volume before it; "as before" means that the claim's readings are the ones it had.
-Not statements, and so not in the table: the name of the French plan's first column, "The bait - Legrand, then Davout" to "The right - Legrand and Davout"; and four timing quotations (`tm.ev`) of `caffarelli`, `suchet` and `bag` in phase 5 and `dok` in phase 8, which repeat the new words of `PHASES[#4].events[0]` and `PHASES[#8].events[1]`.
+Not statements, and so not in the table: three strengths, `FORMATIONS.suchet` 6,000 to 7,000, `caffarelli` 6,700 to 6,500 and `c_v` 12,700 to 13,800; the name of the French plan's first column, "The bait - Legrand, then Davout" to "The right - Legrand and Davout"; and four timing quotations (`tm.ev`) of `caffarelli`, `suchet` and `bag` in phase 5 and `dok` in phase 8, which repeat the new words of `PHASES[#4].events[0]` and `PHASES[#8].events[1]`.
 
 **Group 7: the north, the strengths, the sources sheet**
 
@@ -64,7 +64,9 @@ Not statements, and so not in the table: the name of the French plan's first col
 
 | statement | was | is | claim | page |
 |---|---|---|---|---|
-| `FORMATIONS.suchet.strengthNote` | about 6,000, including the detachment on the Santon: the 17e Légère, of this division (numbered there the 3rd of V Corps) in the French situation of 28 October 1805 (Alombert and Colin, t. IV, p. 732) | about 6,000, this map's figure; Sokolov presumes 7,000, from 6,827 on 22 November (t. II, p. 183); 6,977 fit to fight on 6 November (Alombert and Colin, t. IV, p. 765); its 17e Légère is on the Santon | unchecked to attributed | Sokolov t. II, pp. 183-184; Alombert and Colin t. IV, p. 765 |
+| `FORMATIONS.suchet.strengthNote` | about 6,000, including the detachment on the Santon: the 17e Légère, of this division (numbered there the 3rd of V Corps) in the French situation of 28 October 1805 (Alombert and Colin, t. IV, p. 732) | about 7,000: Sokolov's estimate for the day, from 6,827 on 22 November (t. II, p. 183); 6,977 fit to fight on 6 November (Alombert and Colin, t. IV, p. 765); its 17e Légère is on the Santon | unchecked to attributed | Sokolov t. II, pp. 183-184; Alombert and Colin t. IV, p. 765 |
+| `FORMATIONS.caffarelli.strengthNote` | about 6,700 | about 6,500 | unchecked to attributed | Sokolov t. II, pp. 183-184 |
+| `FORMATIONS.c_v.strengthNote` | about 12,700 with 20 guns, as Duffy's order of battle prints them (1977, p. 181); Sokolov presumes 13,800 for Lannes on 2 December (13,673 on 22 November) | about 13,800: Sokolov's estimate for Lannes on 2 December, from 13,673 on 22 November; Duffy's order of battle has 12,700 with 20 guns (1977, p. 181) | unchecked to attributed | Sokolov t. II, p. 193; Sokolov t. II, pp. 183-184; Duffy pp. 179-185 |
 | `FORMATIONS.ahq.army.men` | about 85,400 | about 83,600 | unchecked to attributed | Schönhals 1822 p. 267; Schönhals 1873 p. 178; Sokolov t. II, p. 200; Marbot t. I, p. 263 |
 | `FORMATIONS.ahq.army.src` | this map's working figure; Duffy 1977, 80,000-87,000 with 278 pieces | Schönhals 1822, 83,645; Duffy 1977, 80,000-87,000 with 278 pieces | unchecked to attributed | Schönhals 1822 p. 267; Sokolov t. II, p. 200; Schönhals 1873 p. 178 |
 
@@ -135,8 +137,6 @@ Not statements, and so not in the table: the name of the French plan's first col
 - `EVENTS[#blasowitz].n`: unchecked to fact; Materialien pp. 114-116; Stutterheim pp. 95-97; M-D 1844 pp. 190-192; Thiébault t. III, p. 462; Thiers t. VI, pp. 317-318.
 - `FORMATIONS.gqg.track["0"].act`: attributed; Sokolov t. II, p. 41.
 - `FORMATIONS.bourcier.track["3"].act`: attributed; Davout t. I, no. 127, pp. 203-206.
-- `FORMATIONS.caffarelli.strengthNote`: unchecked to interpretation; Sokolov t. II, pp. 183-184.
-- `FORMATIONS.c_v.strengthNote`: unchecked to attributed; Sokolov t. II, p. 193; Sokolov t. II, pp. 183-184; Duffy pp. 179-185.
 - `FORMATIONS.gqg.army.men`: unchecked to attributed; Sokolov t. II, p. 35; Sokolov t. II, p. 193.
 - `EVENTS[#decision].why`: disputed; Relation 1831 p. 206.
 - `FORMATIONS.col4.strengthNote`: disputed; as before: Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-197.

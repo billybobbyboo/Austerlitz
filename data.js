@@ -286,7 +286,7 @@ bourcier:{ ech:"div", nation:"fr", arm:"cav", desig:"4e Div. Dragons",
 
 c_v:{ ech:"corps", nation:"fr", arm:"inf", desig:"V Corps",
   name:"V Corps", commander:"Marshal Jean Lannes", parent:null,
-  strength:12700, strengthNote:"about 12,700 with 20 guns, as Duffy's order of battle prints them (1977, p. 181); Sokolov presumes 13,800 for Lannes on 2 December (13,673 on 22 November)",
+  strength:13800, strengthNote:"about 13,800: Sokolov's estimate for Lannes on 2 December, from 13,673 on 22 November; Duffy's order of battle has 12,700 with 20 guns (1977, p. 181)",
   role:"Holds and then advances along the Brünn–Olmütz highway; forbidden to press too hard early.",
   children:["caffarelli","suchet"]},
 
@@ -294,7 +294,7 @@ caffarelli:{ ech:"div", nation:"fr", arm:"inf", desig:"1re Div., III Corps, with
   name:"Caffarelli's Division", commander:"Gen. de division Marie-François de Caffarelli du Falga",
   staff:"Attached from III Corps for the battle", parent:"c_v",
   note:"Its number: the 1st division of III Corps in the situation of 28 October 1805, then under Bisson (Alombert and Colin, t. IV, pp. 723-724); in the same work, in its account of 2 November, Caffarelli replaces the wounded Bisson and commands the division to the end of the campaign (p. 69). Neither is a return of 2 December; this map draws the division with Lannes's V Corps, as its staff line says.",
-  strength:6700, strengthNote:"about 6,700",
+  strength:6500, strengthNote:"about 6,500",
   track:{
     0:{p:[240,115],st:"holding",cf:"B",obj:"Hold south of the highway; do not press",act:"Forward, to the right of the road and level with the Santon, by the order of 1 December"},
     5:{tm:{dep:570,gr:"B",basis:"app narrative, unsourced",ev:["Lannes advances along the highway and meets Bagration."],note:"Lannes's advance is dated c. 09:30; before it the division holds"},
@@ -309,7 +309,7 @@ caffarelli:{ ech:"div", nation:"fr", arm:"inf", desig:"1re Div., III Corps, with
 suchet:{ ech:"div", nation:"fr", arm:"inf", desig:"3e Div., V Corps",
   name:"Suchet's Division", commander:"Gen. de division Louis-Gabriel Suchet", parent:"c_v",
   note:"Its number in V Corps: the two French returns of October 1805 read number it the 3rd (the situation of V Corps of 26 October and the situation of 28 October; Alombert and Colin, t. IV, pp. 756 and 732), and so does Sokolov's order of battle built on the returns of 22 November (t. II, pp. 183-185); none is of 2 December.",
-  strength:6000, strengthNote:"about 6,000, this map's figure; Sokolov presumes 7,000, from 6,827 on 22 November (t. II, p. 183); 6,977 fit to fight on 6 November (Alombert and Colin, t. IV, p. 765); its 17e Légère is on the Santon",
+  strength:7000, strengthNote:"about 7,000: Sokolov's estimate for the day, from 6,827 on 22 November (t. II, p. 183); 6,977 fit to fight on 6 November (Alombert and Colin, t. IV, p. 765); its 17e Légère is on the Santon",
   children:["santon"],
   track:{
     0:{p:[235,103],st:"holding",cf:"B",obj:"Hold the highway on the Santon's flank",act:"Formed south of the road, on its right as ordered the evening before, level with the fortified hill"},

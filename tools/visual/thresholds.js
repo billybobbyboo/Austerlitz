@@ -273,9 +273,11 @@ PHONE.reachAllow["zoom-320x256-explore"]=Object.assign({},TWO); PHONE.reachAllow
 /* The December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the two small windows in Study at 09:00 (cases.js small-800x450, small-1024x600), new cases, their limits as
    the build that adds them measures them on GitHub's browser, Chromium 141 (rounded down to 0.1 point; the drops as measured), accepted by the owner on 25 December 2026: unobstructed
    0.6814 and 0.7600, and 0.6291 once each page is resized to 1280 x 720; drops 16 and 10; the map's share of the window 0.5319 and 0.6404 (measure.js mapShare; on the build before 0.180
-   and 0.314; the owner's bar 0.45). Until GitHub's first run 15 drops and 0.630 twice, Chromium 159's, and 0.532, a rounding error */
+   and 0.314; the owner's bar 0.45). Until GitHub's first run 15 drops and 0.630 twice, Chromium 159's, and 0.532, a rounding error.
+   small-1024x600's drops 10 to 11 on the owner's word of 26 December 2026 ("You may. Go for it."; the history audit, part 2, question 1): with Sokolov's strengths drawn (Suchet
+   7,000, Caffarelli 6,500, Lannes 13,800) the counters rank otherwise and the place name "Goldbach" finds no room there; no other limit moved */
 UNOBSTRUCTED["small-800x450"]=[0.681,0.629]; UNOBSTRUCTED["small-1024x600"]=[0.760,0.629];
-DROP_LIMIT["small-800x450"]=16; DROP_LIMIT["small-1024x600"]=10;
+DROP_LIMIT["small-800x450"]=16; DROP_LIMIT["small-1024x600"]=11;
 const MAP_SHARE={"small-800x450":0.531, "small-1024x600":0.640}; module.exports.MAP_SHARE=MAP_SHARE;
 module.exports.PHONE=PHONE;
 /* Stage 4B (docs/STAGE4_SPEC.md section A.6): the Stage 0 darkness limit, and the views the harness renders through the day without
