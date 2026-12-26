@@ -8,18 +8,18 @@ excluded and why). A statement with no entry in `STATEMENT_CLAIMS` takes its cla
 (its own citation, where it names one, is not checked here either). The readings named are in `docs/step4-evidence/readings.md` (C*n*.*k*)
 or `docs/step2-evidence/readings.md` (§*n*.*k*).
 
-**736 statements.**
+**742 statements.**
 
 | class | statements |
 |---|---|
 | phase title | 10 |
 | phase lede | 10 |
-| phase line | 32 |
+| phase line | 33 |
 | phase flash | 1 |
 | formation | 174 |
 | track objective | 62 |
 | track act | 128 |
-| timing note | 28 |
+| timing note | 29 |
 | place | 38 |
 | place fact | 45 |
 | place why | 30 |
@@ -29,20 +29,20 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | plan | 12 |
 | plan order | 14 |
 | act | 5 |
-| event name | 25 |
-| event why | 25 |
-| event dispute | 15 |
+| event name | 26 |
+| event why | 26 |
+| event dispute | 17 |
 | tour | 9 |
 
 | claim | statements |
 |---|---|
 | unchecked | 285 |
-| attributed | 160 |
-| disputed | 88 |
+| attributed | 161 |
+| disputed | 92 |
 | interpretation (by class) | 73 |
-| fact | 60 |
-| interpretation | 59 |
-| uncertain | 7 |
+| fact | 61 |
+| interpretation | 60 |
+| uncertain | 6 |
 | derived | 3 |
 | design | 1 |
 
@@ -70,7 +70,7 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | `PHASES[#2].lede` | data.js:68 | Langeron and Przybyszewski attack Sokolnitz village, its castle and the pheasantry beyond. On the plateau the 4th Column, ordered to follow… | interpretation | schoenhals1873.p160.sokolnitz-jaeger; mikhailovsky1844.p180.castle-wimpffen-reserve; sokolov2006.p37.sokolnitz-26e-leger; md1844.p181.ninth-hour (the cavalry's crossing holds up the 4th Column); stut1806de.p60-61.ninehours (the 4th Column ordered off only later, to give the others time); materialien1806.p102-103.columns-bagration |
 | `PHASES[#3].lede` | data.js:75 | Saint-Hilaire and Vandamme climb out of the fog into sunlight onto a plateau the 4th Column is still crossing. Saint-Hilaire makes for the … | interpretation | stut1806de.p60-61.ninehours; schoenhals1873.p161.iv-column-march; marbot1891.p260.centre-ravine; thiebault3_1894.p462-463.augezd-sokolnitz; schoenhals1873.p161-162.vandamme-miloradovich; stut.p66.two-hours (about two hours' fighting on the heights); thieb.p469.trois-heures (three full hours) |
 | `PHASES[#4].lede` | data.js:85 | Kamensky's brigade, marching for Sokolnitz at the tail of Langeron's column, sees the French climbing behind it, turns about and attacks. J… | interpretation | md1844.p186-187.kamensky~C1.10 (Kamensky turned his brigade on his own); schoenhals1873.p161.kamensky-langeron (Langeron sent the brigade); kutuzov1951.p255-258.relation (Kutuzov ordered it (his official report)); stut.p63-64.jurczeck; schoenhals1873.p162-163.jurschek; thiebault3_1894.p475-476.pouzet; mikhailovsky1844.p195-197.lannes-krug-holubitz (Napoleon orders Lannes forward only once the centre is won) |
-| `PHASES[#5].lede` | data.js:94 | Liechtenstein's and Uvarov's horse charge the French cavalry screen and Murat answers with Nansouty's and d'Hautpoul's cuirassiers. The San… | disputed | thiers1845.p317-318.blaziowitz-levered (Lannes parts Bagration's infantry from Liechtenstein's cavalry after Blasowitz falls); schoenhals1873.p165-166.bagration (Bagration's line is broken later, after the plateau is lost); schoenhals1873.p166.posthaus-suchet (Bagration's line is broken later, after the plateau is lost); stutterheim1806de.p57-58.kellermann-caffarelli-line; sokolov2006.p58-61.north-afternoon; sokolov2006.p183-184.v-corps-17e; thiebault3_1894.p475-476.pouzet; schoenhals1873.p161.levasseur |
+| `PHASES[#5].lede` | data.js:94 | Blasowitz falls. Liechtenstein's and Uvarov's horse charge the French cavalry screen and Murat answers with Nansouty's and d'Hautpoul's cui… | disputed | thiers1845.p317-318.blaziowitz-levered (Lannes parts Bagration's infantry from Liechtenstein's cavalry after Blasowitz falls); schoenhals1873.p165-166.bagration (Bagration's line is broken later, after the plateau is lost); schoenhals1873.p166.posthaus-suchet (Bagration's line is broken later, after the plateau is lost); stutterheim1806de.p57-58.kellermann-caffarelli-line; sokolov2006.p58-61.north-afternoon; sokolov2006.p183-184.v-corps-17e; thiebault3_1894.p475-476.pouzet; schoenhals1873.p161.levasseur |
 | `PHASES[#6].lede` | data.js:102 | Grand Duke Constantine commits the Guard, which Stutterheim calls the reserve of the Allied right, against the French on the plateau. In Mi… | disputed | sokolov2006.p53.guard-drouet (a division of I Corps met the attack (Drouet's memoir)); thiebault3_1894.p466.second-reading (I Corps' 2nd division took no part); stutterheim1806de.p56.reserve-blasowitz; materialien1806.p118-119.einzige-trophaee; marbot1891.p260.eagle; mikhailovsky1846.p259.guard-columns (the Guard infantry overthrew the first two French columns with the bayonet); schoenhals1873.p164.guard-blasowitz (the Life Guard Horse cut down a battalion of the 4th and one of the 24th Light); corr11_1863.p451.guard-centre-reserve (a battalion of the 4th charged and overthrown by the Russian Guard horse); materialien1806.p116-117.guard-ordered-krzenowitz; stutterheim1806fr.p95-97.guard-line; annenkov1849.p58.charter-1807; petiet1844.p23-30.trap-torches-pratzen (Grand Duke Constantine took the eagle (Pétiet)) |
 | `PHASES[#7].lede` | data.js:112 | With the plateau secure and the Allied right pushed back beyond Blasowitz, Napoleon turns his centre to the right. Saint-Hilaire and Vandam… | interpretation | mikhailovsky1844.p195-197.lannes-krug-holubitz (part of Soult's corps, the Guard and the grenadiers sent at the rear of the three columns); mikhailovsky1844.p199.guard-augezd; schoenhals1873.p169.guard-infantry-not-engaged (neither the Guard infantry nor the grenadiers in action); thiebault3_1894.p479.coteau-sokolnitz; thiebault3_1894.p462-463.augezd-sokolnitz; kutuzov1951.p269-270.przybyszewski; stutterheim1806de.p72-73.sokolnitz-franceschi |
 | `PHASES[#8].lede` | data.js:119 | By the afternoon two ways out for the Allied left run south: past Augezd, and over the narrow dam between the frozen meres. This map reads … | disputed | materialien1806.p121.zusatz15 (twenty thousand drowned (the 30th Bulletin, quoted)); schoen.p169-170.tellnitz-pfarrer (sixty to at most a hundred); sokolov.p71.suchet-drain (three bodies (Suchet)); materialien1806.p105.retraite-kobelnitz; schoen.p167.kapelle; mikhailovsky1844.p204-205.kienmayer-augezd-dusk; stutterheim1806de.p75-77.kienmayer-ottnitz; corr11_1863.p479.bulletin36-lake-drained (forty guns and a great quantity of corpses (the 36th Bulletin)) |
@@ -96,9 +96,9 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | `PHASES[#4].events[1]` | data.js:88 | c. 09:45 / Kamensky turns his brigade about and attacks the French on the crest. No account read gives the hour of the turn, only its seque… | uncertain | stut1806de.p63.kamensky; md1844.p186-187.kamensky~C1.10; schoenhals1873.p161.kamensky-langeron; kutuzov1951.p255-258.relation |
 | `PHASES[#4].events[2]` | data.js:89 | c. 10:15 / Jurczek's Austrians attack the Pratzeberg; French and Austrians briefly mistake each other's identity. No source read gives the … | uncertain | schoenhals1873.p162-163.jurschek; stutterheim1806de; thieb.p469-472.kollowrath |
 | `PHASES[#4].events[3]` | data.js:90 | c. 10:30 / Langeron rides back and sends reinforcements up the slope; they arrive as the position is lost. The Kursk regiment in the accoun… | disputed | md1844.p188-189.kamensky-kursk (up to 1,600 men lost); sokolov2006.p62.kursk-two-battalions (two battalions); schoenhals1873.p167.chapel-kamensky-kursk; kutuzov1951.p235-236.return-killed-missing (1,276 killed and missing (the army's return)) |
-| `PHASES[#5].events[0]` | data.js:96 | c. 10:40 / The cavalry collision west of Blasowitz. Kellermann falls back through his infantry and reforms. | interpretation | stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann; thiers1847.p315-316.kellermann-reforms; thiers1845.p317-318.blaziowitz-levered; mat.p114-116.report-blasowitz; mikhailovsky1844.p190-192.guard-walkmuehle-blasowitz |
-| `PHASES[#5].events[1]` | data.js:97 | c. 11:00 / The Pratzeberg is in French hands. | interpretation | segur1873.p467-468.midi-bernadotte; kutuzov1951.p516.first-hour-after-noon |
-| `PHASES[#5].events[2]` | data.js:98 | c. 11:15 / Blasowitz falls; no source read gives the hour, and the accounts differ on its order: the Allied report printed in 1806 has it f… | uncertain | schoenhals1873.p163-164.blaziowitz; mat.p114-116.report-blasowitz; schoenhals1873.p165-166.bagration |
+| `PHASES[#5].events[0]` | data.js:96 | c. 10:30 / Blasowitz falls. No source near the event gives the hour, and the order is disputed: before Liechtenstein's uhlans charge in the… | disputed | mat.p114-116.report-blasowitz (the village lost before the uhlans' charge); mikhailovsky1844.p190-192.guard-walkmuehle-blasowitz (the village lost before the uhlans' charge); schoenhals1873.p163-164.blaziowitz (its loss told during the cavalry fights); thiers1847.p316-317.blaziowitz-after-cavalry (taken after the cavalry fight) |
+| `PHASES[#5].events[1]` | data.js:97 | c. 10:40 / The cavalry collision west of Blasowitz. Kellermann falls back through his infantry and reforms. | interpretation | stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann; thiers1847.p315-316.kellermann-reforms; thiers1845.p317-318.blaziowitz-levered; mat.p114-116.report-blasowitz; mikhailovsky1844.p190-192.guard-walkmuehle-blasowitz |
+| `PHASES[#5].events[2]` | data.js:98 | c. 11:00 / The Pratzeberg is in French hands. | interpretation | segur1873.p467-468.midi-bernadotte; kutuzov1951.p516.first-hour-after-noon |
 | `PHASES[#6].events[0]` | data.js:104 | after 11:00 / The Russian Guard attacks Vandamme; the 4th Line loses its eagle. The hour is disputed: before one by the order of the 30th B… | disputed | corr11.9541.p451.guard-one (before one, by the order of the Bulletin's narrative (an inference)); md1844.p194-196.guard (before one, by the order of his narrative (an inference)); schoenhals1873.p164-165.guard-noon (by about noon); rapp1823.p60-62.une-heure (about one); segur1873.p467-469.une-heure (about one) |
 | `PHASES[#6].events[1]` | data.js:105 | after 11:15 / Bessières and Rapp charge and meet the Chevalier Guard; Prince Repnin captured. The hour is disputed: the map draws the charg… | disputed | rapp1823.p60-62.une-heure (about one); segur1873.p467-469.une-heure (about one); schoenhals1873.p164-165.guard-noon (by about noon); corr11.9541.p452.rapp-repnin |
 | `PHASES[#6].events[2]` | data.js:106 | c. 12:00 / Napoleon moves forward onto the conquered plateau. | fact | segur1873.p467-468.midi-bernadotte |
@@ -109,9 +109,10 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | `PHASES[#8].events[0]` | data.js:121 | c. 14:30 / Vandamme gains the height above Augezd; the causeway comes under fire. | interpretation | stutterheim1806fr.p106.vandamme-chapel; schoenhals1822.p295-296.height-guns |
 | `PHASES[#8].events[1]` | data.js:122 | c. 15:00 / French guns fire on the retreat over the Satschan ice. The accounts differ on the hour: Schönhals has the whole left wing past t… | disputed | schoen.p169.ice-few (the whole left wing past the Satschan dam by half past two); thieb.p466.ice (the drowning in the last half hour of the firing); thieb.p465-466.three-pm (the firing over about half an hour after three) |
 | `PHASES[#8].events[2]` | data.js:123 | c. 16:30 / Organised resistance ends, by this map's reckoning after Sokolov's end of the firing in the north; the accounts end the fighting… | disputed | sokolov2006.p19-61 (the firing in the north ended about 16:30 (Sokolov)); mat.p118-119.report-evening (the northern front quiet from three (an Allied report)); thieb.p465-466.three-pm (the firing over about half an hour after three); md1844.p205-206.dusk (the last shots between five and six); corr11.9541.p451.instant (the victory decided at one (the 30th Bulletin)); schoenhals1873.p165-166.bagration; stut.p71.bagration-six |
-| `PHASES[#9].events[0]` | data.js:129 | 2 Dec / The Allied army, beaten and in disorder, retreats by night on the road to Hungary. | fact | stutterheim1806fr.p118-120.road-to-hungary; stutterheim1806fr.p112-113.hodiegitz-weakened; schoenhals1822.p297-299.evening-positions |
-| `PHASES[#9].events[1]` | data.js:130 | 26 Dec / Treaty of Pressburg: Austria cedes Venetia, Istria, Dalmatia, Tyrol and Vorarlberg. | fact | martens8_1835.p388-395.treaty-pressburg |
-| `PHASES[#9].events[2]` | data.js:131 | 6 Aug 1806 / Francis II abdicates as Holy Roman Emperor. | fact | martens8_1835.p497-498.abdication |
+| `PHASES[#9].events[0]` | data.js:129 | c. 18:00 / Bagration withdraws on Austerlitz (Schönhals); Stutterheim has him behind the town by then. | disputed | schoenhals1873.p165-166.bagration (he sets off about six); stut.p71.bagration-six (he is behind Austerlitz at six) |
+| `PHASES[#9].events[1]` | data.js:130 | 2 Dec / The Allied army, beaten and in disorder, retreats by night on the road to Hungary. | fact | stutterheim1806fr.p118-120.road-to-hungary; stutterheim1806fr.p112-113.hodiegitz-weakened; schoenhals1822.p297-299.evening-positions |
+| `PHASES[#9].events[2]` | data.js:131 | 26 Dec / Treaty of Pressburg: Austria cedes Venetia, Istria, Dalmatia, Tyrol and Vorarlberg. | fact | martens8_1835.p388-395.treaty-pressburg |
+| `PHASES[#9].events[3]` | data.js:132 | 6 Aug 1806 / Francis II abdicates as Holy Roman Emperor. | fact | martens8_1835.p497-498.abdication |
 
 ## phase flash
 
@@ -123,562 +124,563 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 
 | ref | where | statement | claim | readings |
 |---|---|---|---|---|
-| `FORMATIONS.gqg.desig` | data.js:153 | G.Q.G. | unchecked |  |
-| `FORMATIONS.gqg.commander` | data.js:154 | Emperor Napoleon I | unchecked |  |
-| `FORMATIONS.gqg.staff` | data.js:155 | Marshal Berthier, chief of staff. Gen. Songis commanding the artillery. | unchecked |  |
-| `FORMATIONS.gqg.army.men` | data.js:157 | about 73,000 | attributed | sokolov2006.p35.armies-on-the-day; sokolov2006.p193.guard-totals-source |
-| `FORMATIONS.gqg.army.src` | data.js:157 | Duffy 1977, nominal; Sokolov 2006, 72,500 | unchecked |  |
-| `FORMATIONS.gqg.role` | data.js:158 | Direction of the army. Napoleon directed the battle from the height of his bivouac, taken here to be the Zuran, then from the plateau, and … | attributed | corr11.p441.butte-reread; schoen.p167.kapelle; stutfr2.p115-116.chapel-note11; segur1873.p467-468.midi-bernadotte |
-| `FORMATIONS.gqg.note` | data.js:159 | About 73,000 French of all arms with 139 guns: an army total, not the headquarters' own. Duffy (1977) gives a nominal 73,000-75,000 with 13… | unchecked |  |
-| `FORMATIONS.c_iv.desig` | data.js:168 | IV Corps | unchecked |  |
-| `FORMATIONS.c_iv.commander` | data.js:169 | Marshal Nicolas Soult | unchecked |  |
-| `FORMATIONS.c_iv.strengthNote` | data.js:170 | 23,600 is Sokolov's estimate for 2 December from the returns of 22 November, when he counts 24,690 present: Saint-Hilaire 8,128 (Varé's bri… | attributed | sokolov2006.p186-187.iv-corps; sokolov2006.p193.guard-totals-source; sokolov2006.p146-151.rhine-crossing; duffy1977.p179-185.oob |
-| `FORMATIONS.c_iv.role` | data.js:171 | The centre assault. Two divisions storm the Pratzen; the third holds the lower Goldbach. | unchecked |  |
-| `FORMATIONS.heightguns.desig` | data.js:174 | Batteries on the plateau | unchecked |  |
-| `FORMATIONS.heightguns.commander` | data.js:175 | Corps and Guard artillery | unchecked |  |
-| `FORMATIONS.heightguns.strengthNote` | data.js:177 | The number of pieces brought onto the plateau in the wheel is not recorded. For the guns turned on the Allied left at the meres at the end,… | disputed | corr11.9541.p452 (twenty guns against the corps by the lake); thieb.p466.ice (24 pieces of the Guard broke the ice); sokolov2006.p70.couin-24 (24 guns of the Guard horse artillery); schoen.p168.artillery-iv-garde; sokolov2006.p146-151.rhine-crossing; turistika.kaple; duffy1977.p179-185.oob |
-| `FORMATIONS.heightguns.role` | data.js:178 | Fires from the captured plateau into the rear of the Allied left, and later onto the Augezd defile and the ice. | unchecked |  |
-| `FORMATIONS.heightguns.note` | data.js:179 | That French artillery fired from the height above Augezd onto the retreating Allied left and the ice of the Satschan mere is documented (Sc… | attributed | schoen.p168.artillery-iv-garde; md1844.p203-204.guard-artillery; stut.p74-75.kapelle-teich |
-| `FORMATIONS.sthilaire.desig` | data.js:189 | 1re Div., IV Corps | unchecked |  |
-| `FORMATIONS.sthilaire.commander` | data.js:190 | Gen. de division Louis Vincent de Saint-Hilaire | unchecked |  |
-| `FORMATIONS.sthilaire.staff` | data.js:191 | Brigades: Morand · Thiébault · Varé | unchecked |  |
-| `FORMATIONS.sthilaire.strengthNote` | data.js:192 | about 6,600, this map's working figure, not from a source read; Sokolov counts 8,128 present on 22 November, Varé's brigade (the 43e and 55… | attributed | sokolov2006.p186-187.iv-corps |
-| `FORMATIONS.sthilaire.role` | data.js:193 | Right-hand assault division against the Pratzeberg; later the hinge of the wheel south. | unchecked |  |
-| `FORMATIONS.vandamme.desig` | data.js:207 | 2e Div., IV Corps | unchecked |  |
-| `FORMATIONS.vandamme.commander` | data.js:208 | Gen. de division Dominique Vandamme | unchecked |  |
-| `FORMATIONS.vandamme.staff` | data.js:209 | 43e and 55e de Ligne attached from Saint-Hilaire | unchecked |  |
-| `FORMATIONS.vandamme.strengthNote` | data.js:210 | about 6,700, this map's working figure, not from a source read; Sokolov counts 7,913 present on 22 November (its lines add to 7,895), witho… | attributed | sokolov2006.p186-187.iv-corps |
-| `FORMATIONS.vandamme.role` | data.js:211 | Left-hand assault division against Stare Vinohrady; receives the Russian Guard counterattack. | unchecked |  |
-| `FORMATIONS.legrand.desig` | data.js:224 | 3e Div., IV Corps | unchecked |  |
-| `FORMATIONS.legrand.commander` | data.js:225 | Gen. de division Claude Legrand | unchecked |  |
-| `FORMATIONS.legrand.staff` | data.js:226 | Brigades: Merle · Levasseur (Sokolov, 22 November); the situation of 28 October gives Levasseur, Merle and Brouard. Duffy and Smith (Smith … | attributed | sokolov2006.p186-187.iv-corps; duffy1977.p179-185.oob |
-| `FORMATIONS.legrand.strengthNote` | data.js:227 | about 7,000, this map's working figure, not from a source read; 7,361 present on 22 November (Sokolov); 5,000 to 6,000 in Stutterheim (1806) | disputed | sokolov2006.p186-187.iv-corps (7,361 present on 22 November); stutterheim1806de.p72.legrand-5-6000 (5,000 to 6,000) |
-| `FORMATIONS.legrand.role` | data.js:228 | Two brigades, one in reserve by a French note of 1806, cover roughly five kilometres of the lower Goldbach. | attributed | stutterheim1806fr2.p112.note10-legrand |
-| `FORMATIONS.c_iii.desig` | data.js:246 | III Corps | unchecked |  |
-| `FORMATIONS.c_iii.commander` | data.js:247 | Marshal Louis-Nicolas Davout | unchecked |  |
-| `FORMATIONS.c_iii.strengthNote` | data.js:248 | 5,300, Sokolov's estimate for 2 December from the returns of 22 November (Friant 7,037 and Bourcier 1,900 on 22 November, presumed 3,800 an… | disputed | sokolov2006.p188-189.davout (5,300 presumed; Friant 3,500-4,000 and Bourcier 1,200-1,500 after the march); thiers1845.p310.seven-eight-thousand (Friant reduced to 6,000 at most); duffy1977.p179-185.oob (Friant 3,800 with 9 guns, Bourcier 2,500 with 3, by nominal establishment) |
-| `FORMATIONS.c_iii.role` | data.js:249 | Holds the extreme right for most of the morning against forces several times its number: Thiers gives seven to eight thousand foot, with th… | derived | thiers1845.p310.seven-eight-thousand; davout1885.no123.p192-193.plus-belle-resistance |
-| `FORMATIONS.c_iii.note` | data.js:251 | Caffarelli's division, normally of III Corps, fought under Lannes on the opposite flank. | unchecked |  |
-| `FORMATIONS.friant.desig` | data.js:253 | 2e Div., III Corps | unchecked |  |
-| `FORMATIONS.friant.commander` | data.js:254 | Gen. de division Louis Friant | unchecked |  |
-| `FORMATIONS.friant.staff` | data.js:255 | Brigades: Kister · Lochet · Heudelet | unchecked |  |
-| `FORMATIONS.friant.strengthNote` | data.js:256 | 3,800, Sokolov's estimate for 2 December: 7,037 under arms on 22 November, and after the march no more than 3,500-4,000 at Davout's disposa… | disputed | sokolov2006.p188-189.davout (3,800 presumed, no more than 3,500-4,000); thiers1845.p310.seven-eight-thousand (6,000 at most); duffy1977.p179-185.oob (3,800 with 9 guns) |
-| `FORMATIONS.friant.role` | data.js:257 | Arrives straight from the march and counterattacks without resting. | unchecked |  |
-| `FORMATIONS.bourcier.desig` | data.js:272 | 4e Div. Dragons | unchecked |  |
-| `FORMATIONS.bourcier.commander` | data.js:273 | Gen. de division François Bourcier | unchecked |  |
-| `FORMATIONS.bourcier.strengthNote` | data.js:274 | 1,500 sabres, Sokolov's estimate for 2 December: 1,900 on 22 November, and no more than 1,200-1,500 at Davout's disposal after the march; o… | disputed | sokolov2006.p188-189.davout (1,500 presumed, no more than 1,200-1,500); duffy1977.p179-185.oob (2,500 with 3 guns) |
-| `FORMATIONS.bourcier.role` | data.js:275 | Covers Davout's open southern flank and the Vienna road. | unchecked |  |
-| `FORMATIONS.c_v.desig` | data.js:287 | V Corps | unchecked |  |
-| `FORMATIONS.c_v.commander` | data.js:288 | Marshal Jean Lannes | unchecked |  |
-| `FORMATIONS.c_v.strengthNote` | data.js:289 | about 13,800: Sokolov's estimate for Lannes on 2 December, from 13,673 on 22 November; Duffy's order of battle has 12,700 with 20 guns (197… | attributed | sokolov2006.p193.guard-totals-source; sokolov2006.p183-184.v-corps-17e; duffy1977.p179-185.oob |
-| `FORMATIONS.c_v.role` | data.js:290 | Holds and then advances along the Brünn–Olmütz highway; forbidden to press too hard early. | unchecked |  |
-| `FORMATIONS.caffarelli.desig` | data.js:293 | 1re Div., III Corps, with V Corps | unchecked |  |
-| `FORMATIONS.caffarelli.commander` | data.js:294 | Gen. de division Marie-François de Caffarelli du Falga | unchecked |  |
-| `FORMATIONS.caffarelli.staff` | data.js:295 | Attached from III Corps for the battle | unchecked |  |
-| `FORMATIONS.caffarelli.note` | data.js:296 | Its number: the 1st division of III Corps in the situation of 28 October 1805, then under Bisson (Alombert and Colin, t. IV, pp. 723-724); … | unchecked |  |
-| `FORMATIONS.caffarelli.strengthNote` | data.js:297 | about 6,500 | attributed | sokolov2006.p183-184.v-corps-17e |
-| `FORMATIONS.suchet.desig` | data.js:309 | 3e Div., V Corps | unchecked |  |
-| `FORMATIONS.suchet.commander` | data.js:310 | Gen. de division Louis-Gabriel Suchet | unchecked |  |
-| `FORMATIONS.suchet.note` | data.js:311 | Its number in V Corps: the two French returns of October 1805 read number it the 3rd (the situation of V Corps of 26 October and the situat… | attributed | alo.p732.suchet; sokolov2006.p183-185.v-and-i-corps |
-| `FORMATIONS.suchet.strengthNote` | data.js:312 | about 7,000: Sokolov's estimate for the day, from 6,827 on 22 November (t. II, p. 183); 6,977 fit to fight on 6 November (Alombert and Coli… | attributed | sokolov2006.p183-184.v-corps-17e; alombert4.p765 |
-| `FORMATIONS.santon.desig` | data.js:329 | 17e Légère with the Santon battery | unchecked |  |
-| `FORMATIONS.santon.commander` | data.js:330 | Gen. de brigade Michel Claparède | unchecked |  |
-| `FORMATIONS.santon.strengthNote` | data.js:331 | about 1,600 infantry of the 17e Légère with 18 guns, this map's working figure (Tvarožná municipal history); Duffy's order of battle names … | unchecked |  |
-| `FORMATIONS.santon.role` | data.js:332 | The anchor of the French left. Its slopes were scarped on the enemy's side (Ségur) and the crest entrenched before the battle. | attributed | segur1877.p444; corr11.p441-449.santon-17e |
-| `FORMATIONS.c_cav.desig` | data.js:339 | Réserve de cavalerie | unchecked |  |
-| `FORMATIONS.c_cav.commander` | data.js:340 | Marshal Joachim Murat | unchecked |  |
-| `FORMATIONS.c_cav.strengthNote` | data.js:341 | 7,100 sabres, Sokolov's estimate for 2 December (8,729 on 22 November); 7,400 in Duffy's order of battle (1977, p. 181), which gives the re… | attributed | sokolov2006.p193.guard-totals-source; sokolov2006.p190-191.cavalry; duffy1977.p179-185.oob |
-| `FORMATIONS.c_cav.role` | data.js:342 | Operates between Lannes and Soult; fights the cavalry battle in the north. | unchecked |  |
-| `FORMATIONS.c_cav.note` | data.js:344 | Beaumont's dragoon division was also with the reserve but is not plotted separately, because no position for it can be given with confidenc… | unchecked |  |
-| `FORMATIONS.kellermann.desig` | data.js:346 | Div. Cavalerie Légère | unchecked |  |
-| `FORMATIONS.kellermann.commander` | data.js:347 | Gen. de division François Étienne Kellermann | unchecked |  |
-| `FORMATIONS.kellermann.strengthNote` | data.js:348 | 1,500, Sokolov's estimate for 2 December: 2,021 under arms on 22 November (t. II, p. 191). Until the final audits' Stage 2 this map drew 2,… | attributed | sokolov2006.p190-191.cavalry |
-| `FORMATIONS.nansouty.desig` | data.js:356 | 1re Div. Cuirassiers | unchecked |  |
-| `FORMATIONS.nansouty.commander` | data.js:357 | Gen. de division Étienne de Nansouty | unchecked |  |
-| `FORMATIONS.nansouty.strengthNote` | data.js:358 | 1,300, Sokolov's estimate for 2 December: 1,496 on 22 November, the six regiments 1,387 (derived) and 92 gunners (t. II, p. 189). Duffy's o… | attributed | sokolov2006.p190-191.cavalry |
-| `FORMATIONS.dhautpoul.desig` | data.js:366 | 2e Div. Cuirassiers | unchecked |  |
-| `FORMATIONS.dhautpoul.commander` | data.js:367 | Gen. de division Jean-Joseph d'Hautpoul | unchecked |  |
-| `FORMATIONS.dhautpoul.strengthNote` | data.js:368 | 1,100, Sokolov's estimate for 2 December: 1,136 under arms on 22 November (t. II, p. 190). Until the final audits' Stage 2 this map drew 1,… | attributed | sokolov2006.p190-191.cavalry |
-| `FORMATIONS.walther.desig` | data.js:375 | Div. Dragons | unchecked |  |
-| `FORMATIONS.walther.commander` | data.js:376 | Gen. de division Frédéric Walther | unchecked |  |
-| `FORMATIONS.walther.strengthNote` | data.js:377 | 1,200, Sokolov's estimate for 2 December: 1,340 under arms on 22 November (t. II, p. 190). Until the final audits' Stage 2 this map drew 1,… | attributed | sokolov2006.p190-191.cavalry |
-| `FORMATIONS.c_i.desig` | data.js:384 | I Corps | unchecked |  |
-| `FORMATIONS.c_i.commander` | data.js:385 | Marshal Jean-Baptiste Bernadotte | unchecked |  |
-| `FORMATIONS.c_i.strengthNote` | data.js:386 | 11,500, Sokolov's estimate for 2 December (11,642 on 22 November); 13,000 with 24 guns in Duffy's order of battle (1977, p. 179). Until the… | attributed | sokolov2006.p193.guard-totals-source; duffy1977.p179-185.oob |
-| `FORMATIONS.c_i.role` | data.js:387 | The centre, between Murat's cavalry and Soult, in the 30th Bulletin, Stutterheim and Marbot; no source read calls it the general reserve. W… | disputed | corr11_1863.p449.centre (the centre); stut.p41.centre (the centre); marbot1891.p260.centre-ravine (the centre, with Soult's troops); schoenhals1873.p158.line (the centre, forward of Schlapanitz); savary1828.p200-201.placement (in the second line behind Soult); mikhailovsky1844.p172.night-move (across the brook since the evening before); sokolov2006.p53.guard-drouet; thiebault3_1894.p466.second-reading |
-| `FORMATIONS.c_i.note` | data.js:388 | No source read calls the corps the general reserve. The 30th Bulletin gives Bernadotte the command of the centre, with Rivaud's division on… | unchecked |  |
-| `FORMATIONS.rivaud.desig` | data.js:391 | 1re or 2e Div., I Corps | unchecked |  |
-| `FORMATIONS.rivaud.commander` | data.js:392 | Gen. de division Olivier Rivaud | unchecked |  |
-| `FORMATIONS.rivaud.strengthNote` | data.js:393 | 5,200, this map's working figure at Sokolov's return of 22 November, 5,216 under arms (t. II, pp. 183-185): a strength that could only have… | attributed | sokolov2006.p183-185.v-and-i-corps |
-| `FORMATIONS.rivaud.note` | data.js:394 | Its number in I Corps differs between two French returns of October 1805, neither of 2 December: the situation of 28 October numbers Rivaud… | unchecked |  |
-| `FORMATIONS.drouet.desig` | data.js:403 | 2e or 1re Div., I Corps | unchecked |  |
-| `FORMATIONS.drouet.commander` | data.js:404 | Gen. de division Jean-Baptiste Drouet d'Erlon | unchecked |  |
-| `FORMATIONS.drouet.strengthNote` | data.js:405 | 6,300, this map's working figure at Sokolov's return of 22 November, 6,318 under arms (t. II, pp. 183-185): a strength that could only have… | attributed | sokolov2006.p183-185.v-and-i-corps |
-| `FORMATIONS.drouet.note` | data.js:406 | Its number in I Corps differs between two French returns of October 1805, neither of 2 December: the 2nd division in the force return of 26… | unchecked |  |
-| `FORMATIONS.c_gd.desig` | data.js:415 | Garde impériale | unchecked |  |
-| `FORMATIONS.c_gd.commander` | data.js:416 | Marshal Jean-Baptiste Bessières | unchecked |  |
-| `FORMATIONS.c_gd.strengthNote` | data.js:417 | about 5,500, Sokolov's estimate for 2 December from the returns of 22 November. No return read gives its guns on the day: the 30th Bulletin… | attributed | corr11.9541.p450; schoenhals1873.p158-159.reserve-guns-columns; sokolov2006.p70.couin-24; sokolov2006.p193.guard-totals-source; schoenhals1873.p5.bulletins |
-| `FORMATIONS.c_gd.role` | data.js:418 | Held in reserve with the Emperor and the grenadiers (the 30th Bulletin); its cavalry charges and breaks the Russian Guard, its artillery fi… | disputed | corr11_1863.p450.reserve-defined; schoenhals1873.p169.guard-infantry-not-engaged (the Guard infantry not engaged); coignet1909.p122.second-line (the Guard broke the Russian second line in the attack on the Pratzen (Coignet)); segur1873.p471-472.guard-guns; coignet1909.p121-123.guard-followed (not engaged against the Russian Guard (Coignet)); corr11_1863.p451.guard-centre-reserve (the reserve not engaged) |
-| `FORMATIONS.guard_inf.desig` | data.js:421 | Infanterie de la Garde | unchecked |  |
-| `FORMATIONS.guard_inf.commander` | data.js:422 | Grenadiers and Chasseurs à pied | unchecked |  |
-| `FORMATIONS.guard_inf.staff` | data.js:423 | With the Grenadiers of the Italian Royal Guard | unchecked |  |
-| `FORMATIONS.guard_inf.strengthNote` | data.js:424 | 3,000, this map's working figure, below Sokolov's return of 22 November: the foot chasseurs 1,270, the foot grenadiers 1,346 and the Italia… | attributed | sokolov2006.p193.guard-totals-source |
-| `FORMATIONS.guard_cav.desig` | data.js:433 | Cavalerie de la Garde | unchecked |  |
-| `FORMATIONS.guard_cav.commander` | data.js:434 | Marshal Bessières; charge led by Gen. Rapp | unchecked |  |
-| `FORMATIONS.guard_cav.staff` | data.js:435 | Horse Grenadiers, Chasseurs à cheval, Mamelukes | unchecked |  |
-| `FORMATIONS.guard_cav.strengthNote` | data.js:436 | 1,000, this map's working figure at Sokolov's return of 22 November: the horse chasseurs 376, the Mamelukes 48 and the horse grenadiers 599… | attributed | sokolov2006.p193.guard-totals-source |
-| `FORMATIONS.c_gren.desig` | data.js:443 | Div. de Grenadiers | unchecked |  |
-| `FORMATIONS.c_gren.commander` | data.js:444 | Gen. de division Nicolas Oudinot | unchecked |  |
-| `FORMATIONS.c_gren.staff` | data.js:445 | Oudinot, recovered, in command (Stutterheim); Duroc led part | attributed | stutterheim1806fr.p77.oudinot-retabli; corr11_1863.p450.reserve-defined; segur1873.p469.grenadiers-duroc; schoenhals1873.p158.line; corr11_1863.p442.dispositions-ic |
-| `FORMATIONS.c_gren.strengthNote` | data.js:446 | about 5,500 to 5,700 (5,700 is Sokolov's estimate for 2 December; 5,016 present on 22 November); elite companies drawn from regiments on ga… | attributed | schoenhals1873.p158-159.reserve-guns-columns; corr11.9541.p450; sokolov2006.p192.murat-grenadiers; sokolov2006.p193.guard-totals-source; schoenhals1873.p5.bulletins |
-| `FORMATIONS.c_gren.role` | data.js:447 | General reserve with the Guard in the 30th Bulletin; Napoleon's dispositions put the grenadiers under Lannes's orders. It joins the wheel s… | attributed | corr11_1863.p450.reserve-defined; corr11_1863.p442.dispositions-ic; schoenhals1873.p158.line; savary1828.p205-208.bernadotte-division; stutterheim1806de.p42.reserve-turas |
-| `FORMATIONS.ahq.desig` | data.js:460 | Allied H.Q. | unchecked |  |
-| `FORMATIONS.ahq.commander` | data.js:461 | Gen. Mikhail Kutuzov (commander-in-chief in name) | unchecked |  |
-| `FORMATIONS.ahq.staff` | data.js:462 | Tsar Alexander I and Emperor Francis II (Francis I of Austria) present; plan by Gen. Franz von Weyrother | unchecked |  |
-| `FORMATIONS.ahq.army.men` | data.js:464 | about 83,600 | attributed | schoenhals1822.p267.strengths; schoenhals1873.p178.lich-bagration-recap; sokolov2006.p200.allied-totals; marbot1891.p263.totals |
-| `FORMATIONS.ahq.army.src` | data.js:464 | Schönhals 1822, 83,645; Duffy 1977, 80,000-87,000 with 278 pieces | attributed | schoenhals1822.p267.strengths; sokolov2006.p200.allied-totals; schoenhals1873.p178.lich-bagration-recap |
-| `FORMATIONS.ahq.role` | data.js:465 | Russian and Soviet accounts hold that Kutuzov opposed the plan and was overruled by the Tsar; at the council itself he reportedly dozed rat… | attributed | rbs1903.p653.tsar-orders-iv-column; thiers1847.p301-303.langeron-council; materialien1806.p107-108.kutusof-objects; materialien1806.p98.kutusof-command |
-| `FORMATIONS.ahq.note` | data.js:466 | Allied strength is variously given as 73,000–89,000 with 278–334 guns: Schönhals's table sums to 82,575, and Duffy gives 80,000-87,000 with… | unchecked |  |
-| `FORMATIONS.buxhowden.desig` | data.js:479 | Left Wing | unchecked |  |
-| `FORMATIONS.buxhowden.commander` | data.js:480 | Gen. Friedrich Wilhelm von Buxhowden | unchecked |  |
-| `FORMATIONS.buxhowden.strengthNote` | data.js:481 | Columns I–III with Kienmayer's advance guard: roughly 38,000–40,000 (Schönhals's table 38,480, Sokolov's 39,520, both by addition) | interpretation | schoenhals1873.p177.kienmayer; schoenhals1873.p178.lich-bagration-recap; sokolov2006.p194.kienmayer; sokolov2006.p195-197.columns; corr11_1863.p463-464.bulletin33-losses |
-| `FORMATIONS.buxhowden.role` | data.js:482 | Commands the whole southern attack. His own report has the news of the defeat behind him reach him between one and two in the afternoon; La… | attributed | kutuzov1951.p241-242.buxhowden |
-| `FORMATIONS.kienmayer.desig` | data.js:492 | Advance Guard, I Column | unchecked |  |
-| `FORMATIONS.kienmayer.commander` | data.js:493 | Feldmarschall-Leutnant Michael von Kienmayer | unchecked |  |
-| `FORMATIONS.kienmayer.staff` | data.js:494 | Grenz infantry (Broder Nr. 7, 1st and 2nd Szekler Nr. 14 and 15) with chevau-legers, hussars and Cossacks | unchecked |  |
-| `FORMATIONS.kienmayer.strengthNote` | data.js:495 | 6,340, used here, is Schönhals's table, its lines making about 3,400 foot and 2,940 horse (its total line prints 2,440 horses), with two ca… | disputed | schoenhals1873.p177.kienmayer (6,340 (its total line prints 2,440 horses)); sokolov2006.p194.kienmayer (6,380, with 12 guns); duffy1977.p179-185.oob (6,780 in its heading, its rows 3,440 foot and 3,440 horse) |
-| `FORMATIONS.kienmayer.role` | data.js:496 | Opens the battle. The Allied extreme left. | unchecked |  |
-| `FORMATIONS.dok.desig` | data.js:512 | I Column | unchecked |  |
-| `FORMATIONS.dok.commander` | data.js:513 | Lt.-Gen. Dmitry Dokhturov | unchecked |  |
-| `FORMATIONS.dok.strengthNote` | data.js:514 | 13,490, this map's working figure (13,240 infantry and 250 cavalry, a transcription no source read prints), with 64 guns: Sokolov has 13,80… | disputed | sokolov2006.p195-197.columns (13,800 infantry and 200 Cossacks with 64 guns); schoenhals1873.p177.iv-column (12,730 (13,730 on its sum line)); duffy1977.p179-185.oob (13,650 with 64 pieces) |
-| `FORMATIONS.dok.role` | data.js:515 | Main weight of the attack on Telnitz. | unchecked |  |
-| `FORMATIONS.lang.desig` | data.js:529 | II Column | unchecked |  |
-| `FORMATIONS.lang.commander` | data.js:530 | Lt.-Gen. Louis de Langeron | unchecked |  |
-| `FORMATIONS.lang.staff` | data.js:531 | A French émigré in Russian service | unchecked |  |
-| `FORMATIONS.lang.strengthNote` | data.js:532 | 11,700 with 30 guns, as Duffy's order of battle prints them (1977, p. 183); Schönhals's table gives 10,840 infantry, and so Sokolov, with 3… | disputed | duffy1977.p179-185.oob (11,700 with 30 light pieces); schoenhals1873.p177.iv-column (10,840); sokolov2006.p195-197.columns (10,840 infantry and 300 cavalry with 30 guns) |
-| `FORMATIONS.lang.role` | data.js:533 | Attacks Sokolnitz. Warned by Kamensky in Mikhailovsky-Danilevsky's account (citing Langeron's report), Langeron rode back and sent reinforc… | disputed | md1844.p188-189.kamensky-kursk (up to 1,600 men lost); sokolov2006.p62.kursk-two-battalions (two battalions); md1844.p186-187.kamensky~C1.10; schoenhals1873.p167.chapel-kamensky-kursk (left in reserve behind Sokolnitz) |
-| `FORMATIONS.kamensky.desig` | data.js:553 | Brigade, II Column | unchecked |  |
-| `FORMATIONS.kamensky.commander` | data.js:554 | Maj.-Gen. Sergey Kamensky | unchecked |  |
-| `FORMATIONS.kamensky.strengthNote` | data.js:555 | the Fanagoria Grenadier and Ryazhsk Musketeer regiments, as Mikhailovsky-Danilevsky names them (1844, pp. 167, 179, 187-189, 198, 205, p. 1… | unchecked |  |
-| `FORMATIONS.kamensky.role` | data.js:556 | Allied initiative on the plateau, but whose is disputed: turned about on its own commander's judgement in Mikhailovsky-Danilevsky, citing L… | disputed | md1844.p186-187.kamensky~C1.10 (Kamensky on his own judgement); schoenhals1873.p161.kamensky-langeron (Langeron sent the brigade); kutuzov1951.p262.buxhowden-letter (Langeron sent the brigade); kutuzov1951.p255-258.relation (Kutuzov ordered it (his official report)); kutuzov1951.p265.private-relation (no order of Kutuzov's (his private relation)) |
-| `FORMATIONS.prz.desig` | data.js:572 | III Column | unchecked |  |
-| `FORMATIONS.prz.commander` | data.js:573 | Lt.-Gen. Ignacy Przybyszewski | unchecked |  |
-| `FORMATIONS.prz.strengthNote` | data.js:574 | 7,700, this map's working figure, with 30 guns: Schönhals's table gives 8,570 with 500 horse, Sokolov 8,000 infantry with 30 guns, and Duff… | disputed | schoenhals1873.p177.iv-column (8,570 with 500 horse); sokolov2006.p195-197.columns (8,000 infantry with 30 guns); duffy1977.p179-185.oob (7,770) |
-| `FORMATIONS.prz.role` | data.js:575 | Attacks the Sokolnitz castle and pheasantry; surrounded and destroyed as a formation. | unchecked |  |
-| `FORMATIONS.col4.desig` | data.js:594 | IV Column | unchecked |  |
-| `FORMATIONS.col4.commander` | data.js:595 | FML Graf Kollowrat and Lt.-Gen. Mikhail Miloradovich | fact | schoenhals1873.p177.iv-column; kutuzov1951.p256.kollowrat-rank; stutterheim1806fr.p83-84.eight-to-give-time |
-| `FORMATIONS.col4.mixedNote` | data.js:596 | Austrian and Russian: fifteen Austrian battalions and twelve Russian (Stutterheim 1806; Schönhals 1873), or fourteen Russian (WarHistory) | unchecked |  |
-| `FORMATIONS.col4.strengthNote` | data.js:597 | 16,115, the recapitulation of Schönhals's table (1873, p. 178; the Russian wing 6,965, the Austrians 9,150, p. 177, whose own sum line prin… | disputed | schoenhals1873.p177.iv-column (16,115); sokolov2006.p195-197.columns (15,900 infantry and 300 cavalry with 76 guns); duffy1977.p179-185.oob (23,900 with 52 light and 24 heavy pieces) |
-| `FORMATIONS.col4.role` | data.js:598 | Was to follow the others down by Kobelnitz. Delayed, then caught in the open by Soult. | fact | materialien1806.p103-104.fourth-column-cavalry-guns; kutuzov1951.p230.miloradovich-eight; schoenhals1873.p161.iv-column-march |
-| `FORMATIONS.col4.note` | data.js:600 | Its objective was Kobelnitz. Liechtenstein's cavalry, misplaced on the left, crossed its line of march riding north-west and held it up; Ru… | unchecked |  |
-| `FORMATIONS.milo.desig` | data.js:602 | Russian wing, IV Column | unchecked |  |
-| `FORMATIONS.milo.commander` | data.js:603 | Lt.-Gen. Mikhail Miloradovich | unchecked |  |
-| `FORMATIONS.milo.strengthNote` | data.js:605 | 6,965 is Schönhals's table (1873, p. 177): until the final audits' Stage 2 this map drew 4,800, its 13,900 for the column less the Austrian… | attributed | schoenhals1873.p177.iv-column |
-| `FORMATIONS.kollo.desig` | data.js:618 | Austrian wing, IV Column | unchecked |  |
-| `FORMATIONS.kollo.commander` | data.js:619 | FML Graf Kollowrat | fact | schoenhals1873.p177.iv-column; kutuzov1951.p256.kollowrat-rank; stutterheim1806fr.p83-84.eight-to-give-time |
-| `FORMATIONS.kollo.staff` | data.js:620 | Brigades: Jurczek · Rottermund | unchecked |  |
-| `FORMATIONS.kollo.strengthNote` | data.js:621 | 9,150 infantry, the lines of Rottermund's and Jurczek's brigades in Schönhals's table (1873, p. 177); until the final audits' Stage 2 this … | attributed | schoenhals1873.p177.iv-column |
-| `FORMATIONS.lich.desig` | data.js:633 | V Column | unchecked |  |
-| `FORMATIONS.lich.commander` | data.js:634 | FML Prince Johann von Liechtenstein | unchecked |  |
-| `FORMATIONS.lich.staff` | data.js:635 | Mixed, mostly Russian: the Austrian cuirassier brigades of Caramelli and Weber (about 1,100; Schönhals 1873; Duffy 1977; Smith 1998) and th… | disputed | schoenhals1873.p178.lich-bagration-recap (Penitsky under Uvarov); sokolov2006.p197-198.v-column (Gizhitsky under Uvarov); duffy1977.p179-185.oob |
-| `FORMATIONS.lich.strengthNote` | data.js:636 | 5,400 is this map's working figure, inside the range read: 5,600 in 69 squadrons, the Austrians 1,100 (Schönhals, undated); 4,600 with 24 g… | disputed | schoenhals1873.p178.lich-bagration-recap (5,600); sokolov2006.p197-198.v-column (4,600 with 24 guns); stutterheim1806de.p25-27.march-27nov |
-| `FORMATIONS.lich.role` | data.js:637 | Camped behind the 3rd Column, it had to cross the infantry's path to reach the right; who held up whom is disputed. | interpretation | stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann; md1844.p181.ninth-hour; mikhailovsky1844.p190.liechtenstein-third-column; schoenhals1873.p163.liechtenstein-later |
-| `FORMATIONS.bag.desig` | data.js:648 | Advance Guard | unchecked |  |
-| `FORMATIONS.bag.commander` | data.js:649 | Lt.-Gen. Prince Pyotr Bagration | unchecked |  |
-| `FORMATIONS.bag.strengthNote` | data.js:650 | about 13,000 to 14,000: 13,000 in Schönhals (1873, p. 178), 13,700 with 42 guns in Duffy (1977, p. 184); 10,500 with 42 in Sokolov (II, p. … | disputed | schoenhals1873.p178.lich-bagration-recap (13,000 (Schönhals)); duffy1977.p179-185.oob (13,700 with 42 guns (Duffy)); sokolov2006.p198.bagration-10500 (10,500 with 42 guns (Sokolov, the sum of his foot and horse)); sokolov2006.p29 (about 11,000 with 24 guns (Sokolov, elsewhere)) |
-| `FORMATIONS.bag.role` | data.js:651 | Holds the Brünn–Olmütz highway. Driven back from Holubitz and Kruh, it re-forms on the height toward Rausnitz and withdraws toward Austerli… | attributed | schoenhals1873.p166.posthaus-suchet; schoenhals1873.p165-166.bagration; stutterheim1806de.p71.bagration-posorsitz |
-| `FORMATIONS.constantine.desig` | data.js:670 | Imperial Guard | unchecked |  |
-| `FORMATIONS.constantine.commander` | data.js:671 | Grand Duke Constantine Pavlovich | unchecked |  |
-| `FORMATIONS.constantine.strengthNote` | data.js:672 | Duffy gives the Guard 10,530 men and 40 pieces; his rows give 6,730 infantry, the Guard grenadier regiment's 2,300 'in reserve' among them,… | attributed | duffy1977.p184-185.guard-oob; schoenhals1873.p178.guard-kollowrizow; sokolov2006.p199-200.guard-columns; stutterheim1806fr2.p42.note4-a-fifth |
-| `FORMATIONS.constantine.role` | data.js:673 | The reserve of the Allied right (Stutterheim); the disposition posts it at daybreak behind Blasowitz and Kruh, to reinforce Liechtenstein's… | attributed | stutterheim1806de.p56.reserve-blasowitz; materialien1806.p106.reserve-guard-retreat; materialien1806.p116-117.guard-ordered-krzenowitz; stutterheim1806fr.p95-97.guard-line |
-| `FORMATIONS.rg_inf.desig` | data.js:676 | Guard Infantry | unchecked |  |
-| `FORMATIONS.rg_inf.commander` | data.js:677 | Not established on the day | uncertain | sokolov2006.p199-200.guard-columns; kavalergard1851.p54.march-commanders; kavalergard1851.p56-57.malutin-blazovits; kavalergard1851.p58-59.horse-guard-eagle-depreradovich; materialien1806.p118-119.malutin-chevaliergarde; mikhailovsky1844.p144-145.guard-commanders |
-| `FORMATIONS.rg_inf.strengthNote` | data.js:678 | 4,430: the seven battalions with the Tsesarevich in Duffy's order of battle, the Izmailovsky 1,000, Semenovsky 1,400 and Preobrazhensky 1,5… | attributed | sokolov2006.p199-200.guard-columns; mikhailovsky1844.p144-145.guard-commanders; kavalergard1851.p54.march-commanders; kavalergard1851.p56-57.malutin-blazovits; kavalergard1851.p58-59.horse-guard-eagle-depreradovich; materialien1806.p118-119.malutin-chevaliergarde; duffy1977.p184-185.guard-oob; schoenhals1873.p178.guard-kollowrizow |
-| `FORMATIONS.rg_cav.desig` | data.js:692 | Guard Cavalry | unchecked |  |
-| `FORMATIONS.rg_cav.commander` | data.js:693 | Lt.-Gen. Andrei Kologrivov | attributed | sokolov2006.p199.kologrivov; schoenhals1873.p178.guard-kollowrizow; duffy1977.p184-185.guard-oob |
-| `FORMATIONS.rg_cav.strengthNote` | data.js:694 | 2,900 horse: Duffy's rows, the Chevalier Garde 800, the Gardes du Corps 1,000, the Life Guard Hussars 800 and the Life Guard Cossacks 300 (… | attributed | sokolov2006.p199.kologrivov; schoenhals1873.p178.guard-kollowrizow; kavalergard1851.p56-57.malutin-blazovits; mikhailovsky1844.p144-145.guard-commanders; kavalergard1851.p54.march-commanders; duffy1977.p184-185.guard-oob |
+| `FORMATIONS.gqg.desig` | data.js:154 | G.Q.G. | unchecked |  |
+| `FORMATIONS.gqg.commander` | data.js:155 | Emperor Napoleon I | unchecked |  |
+| `FORMATIONS.gqg.staff` | data.js:156 | Marshal Berthier, chief of staff. Gen. Songis commanding the artillery. | unchecked |  |
+| `FORMATIONS.gqg.army.men` | data.js:158 | about 73,000 | attributed | sokolov2006.p35.armies-on-the-day; sokolov2006.p193.guard-totals-source |
+| `FORMATIONS.gqg.army.src` | data.js:158 | Duffy 1977, nominal; Sokolov 2006, 72,500 | unchecked |  |
+| `FORMATIONS.gqg.role` | data.js:159 | Direction of the army. Napoleon directed the battle from the height of his bivouac, taken here to be the Zuran, then from the plateau, and … | attributed | corr11.p441.butte-reread; schoen.p167.kapelle; stutfr2.p115-116.chapel-note11; segur1873.p467-468.midi-bernadotte |
+| `FORMATIONS.gqg.note` | data.js:160 | About 73,000 French of all arms with 139 guns: an army total, not the headquarters' own. Duffy (1977) gives a nominal 73,000-75,000 with 13… | unchecked |  |
+| `FORMATIONS.c_iv.desig` | data.js:169 | IV Corps | unchecked |  |
+| `FORMATIONS.c_iv.commander` | data.js:170 | Marshal Nicolas Soult | unchecked |  |
+| `FORMATIONS.c_iv.strengthNote` | data.js:171 | 23,600 is Sokolov's estimate for 2 December from the returns of 22 November, when he counts 24,690 present: Saint-Hilaire 8,128 (Varé's bri… | attributed | sokolov2006.p186-187.iv-corps; sokolov2006.p193.guard-totals-source; sokolov2006.p146-151.rhine-crossing; duffy1977.p179-185.oob |
+| `FORMATIONS.c_iv.role` | data.js:172 | The centre assault. Two divisions storm the Pratzen; the third holds the lower Goldbach. | unchecked |  |
+| `FORMATIONS.heightguns.desig` | data.js:175 | Batteries on the plateau | unchecked |  |
+| `FORMATIONS.heightguns.commander` | data.js:176 | Corps and Guard artillery | unchecked |  |
+| `FORMATIONS.heightguns.strengthNote` | data.js:178 | The number of pieces brought onto the plateau in the wheel is not recorded. For the guns turned on the Allied left at the meres at the end,… | disputed | corr11.9541.p452 (twenty guns against the corps by the lake); thieb.p466.ice (24 pieces of the Guard broke the ice); sokolov2006.p70.couin-24 (24 guns of the Guard horse artillery); schoen.p168.artillery-iv-garde; sokolov2006.p146-151.rhine-crossing; turistika.kaple; duffy1977.p179-185.oob |
+| `FORMATIONS.heightguns.role` | data.js:179 | Fires from the captured plateau into the rear of the Allied left, and later onto the Augezd defile and the ice. | unchecked |  |
+| `FORMATIONS.heightguns.note` | data.js:180 | That French artillery fired from the height above Augezd onto the retreating Allied left and the ice of the Satschan mere is documented (Sc… | attributed | schoen.p168.artillery-iv-garde; md1844.p203-204.guard-artillery; stut.p74-75.kapelle-teich |
+| `FORMATIONS.sthilaire.desig` | data.js:190 | 1re Div., IV Corps | unchecked |  |
+| `FORMATIONS.sthilaire.commander` | data.js:191 | Gen. de division Louis Vincent de Saint-Hilaire | unchecked |  |
+| `FORMATIONS.sthilaire.staff` | data.js:192 | Brigades: Morand · Thiébault · Varé | unchecked |  |
+| `FORMATIONS.sthilaire.strengthNote` | data.js:193 | about 6,600, this map's working figure, not from a source read; Sokolov counts 8,128 present on 22 November, Varé's brigade (the 43e and 55… | attributed | sokolov2006.p186-187.iv-corps |
+| `FORMATIONS.sthilaire.role` | data.js:194 | Right-hand assault division against the Pratzeberg; later the hinge of the wheel south. | unchecked |  |
+| `FORMATIONS.vandamme.desig` | data.js:208 | 2e Div., IV Corps | unchecked |  |
+| `FORMATIONS.vandamme.commander` | data.js:209 | Gen. de division Dominique Vandamme | unchecked |  |
+| `FORMATIONS.vandamme.staff` | data.js:210 | 43e and 55e de Ligne attached from Saint-Hilaire | unchecked |  |
+| `FORMATIONS.vandamme.strengthNote` | data.js:211 | about 6,700, this map's working figure, not from a source read; Sokolov counts 7,913 present on 22 November (its lines add to 7,895), witho… | attributed | sokolov2006.p186-187.iv-corps |
+| `FORMATIONS.vandamme.role` | data.js:212 | Left-hand assault division against Stare Vinohrady; receives the Russian Guard counterattack. | unchecked |  |
+| `FORMATIONS.legrand.desig` | data.js:225 | 3e Div., IV Corps | unchecked |  |
+| `FORMATIONS.legrand.commander` | data.js:226 | Gen. de division Claude Legrand | unchecked |  |
+| `FORMATIONS.legrand.staff` | data.js:227 | Brigades: Merle · Levasseur (Sokolov, 22 November); the situation of 28 October gives Levasseur, Merle and Brouard. Duffy and Smith (Smith … | attributed | sokolov2006.p186-187.iv-corps; duffy1977.p179-185.oob |
+| `FORMATIONS.legrand.strengthNote` | data.js:228 | about 7,000, this map's working figure, not from a source read; 7,361 present on 22 November (Sokolov); 5,000 to 6,000 in Stutterheim (1806) | disputed | sokolov2006.p186-187.iv-corps (7,361 present on 22 November); stutterheim1806de.p72.legrand-5-6000 (5,000 to 6,000) |
+| `FORMATIONS.legrand.role` | data.js:229 | Two brigades, one in reserve by a French note of 1806, cover roughly five kilometres of the lower Goldbach. | attributed | stutterheim1806fr2.p112.note10-legrand |
+| `FORMATIONS.c_iii.desig` | data.js:247 | III Corps | unchecked |  |
+| `FORMATIONS.c_iii.commander` | data.js:248 | Marshal Louis-Nicolas Davout | unchecked |  |
+| `FORMATIONS.c_iii.strengthNote` | data.js:249 | 5,300, Sokolov's estimate for 2 December from the returns of 22 November (Friant 7,037 and Bourcier 1,900 on 22 November, presumed 3,800 an… | disputed | sokolov2006.p188-189.davout (5,300 presumed; Friant 3,500-4,000 and Bourcier 1,200-1,500 after the march); thiers1845.p310.seven-eight-thousand (Friant reduced to 6,000 at most); duffy1977.p179-185.oob (Friant 3,800 with 9 guns, Bourcier 2,500 with 3, by nominal establishment) |
+| `FORMATIONS.c_iii.role` | data.js:250 | Holds the extreme right for most of the morning against forces several times its number: Thiers gives seven to eight thousand foot, with th… | derived | thiers1845.p310.seven-eight-thousand; davout1885.no123.p192-193.plus-belle-resistance |
+| `FORMATIONS.c_iii.note` | data.js:252 | Caffarelli's division, normally of III Corps, fought under Lannes on the opposite flank. | unchecked |  |
+| `FORMATIONS.friant.desig` | data.js:254 | 2e Div., III Corps | unchecked |  |
+| `FORMATIONS.friant.commander` | data.js:255 | Gen. de division Louis Friant | unchecked |  |
+| `FORMATIONS.friant.staff` | data.js:256 | Brigades: Kister · Lochet · Heudelet | unchecked |  |
+| `FORMATIONS.friant.strengthNote` | data.js:257 | 3,800, Sokolov's estimate for 2 December: 7,037 under arms on 22 November, and after the march no more than 3,500-4,000 at Davout's disposa… | disputed | sokolov2006.p188-189.davout (3,800 presumed, no more than 3,500-4,000); thiers1845.p310.seven-eight-thousand (6,000 at most); duffy1977.p179-185.oob (3,800 with 9 guns) |
+| `FORMATIONS.friant.role` | data.js:258 | Arrives straight from the march and counterattacks without resting. | unchecked |  |
+| `FORMATIONS.bourcier.desig` | data.js:273 | 4e Div. Dragons | unchecked |  |
+| `FORMATIONS.bourcier.commander` | data.js:274 | Gen. de division François Bourcier | unchecked |  |
+| `FORMATIONS.bourcier.strengthNote` | data.js:275 | 1,500 sabres, Sokolov's estimate for 2 December: 1,900 on 22 November, and no more than 1,200-1,500 at Davout's disposal after the march; o… | disputed | sokolov2006.p188-189.davout (1,500 presumed, no more than 1,200-1,500); duffy1977.p179-185.oob (2,500 with 3 guns) |
+| `FORMATIONS.bourcier.role` | data.js:276 | Covers Davout's open southern flank and the Vienna road. | unchecked |  |
+| `FORMATIONS.c_v.desig` | data.js:288 | V Corps | unchecked |  |
+| `FORMATIONS.c_v.commander` | data.js:289 | Marshal Jean Lannes | unchecked |  |
+| `FORMATIONS.c_v.strengthNote` | data.js:290 | about 13,800: Sokolov's estimate for Lannes on 2 December, from 13,673 on 22 November; Duffy's order of battle has 12,700 with 20 guns (197… | attributed | sokolov2006.p193.guard-totals-source; sokolov2006.p183-184.v-corps-17e; duffy1977.p179-185.oob |
+| `FORMATIONS.c_v.role` | data.js:291 | Holds and then advances along the Brünn–Olmütz highway; forbidden to press too hard early. | unchecked |  |
+| `FORMATIONS.caffarelli.desig` | data.js:294 | 1re Div., III Corps, with V Corps | unchecked |  |
+| `FORMATIONS.caffarelli.commander` | data.js:295 | Gen. de division Marie-François de Caffarelli du Falga | unchecked |  |
+| `FORMATIONS.caffarelli.staff` | data.js:296 | Attached from III Corps for the battle | unchecked |  |
+| `FORMATIONS.caffarelli.note` | data.js:297 | Its number: the 1st division of III Corps in the situation of 28 October 1805, then under Bisson (Alombert and Colin, t. IV, pp. 723-724); … | unchecked |  |
+| `FORMATIONS.caffarelli.strengthNote` | data.js:298 | about 6,500 | attributed | sokolov2006.p183-184.v-corps-17e |
+| `FORMATIONS.suchet.desig` | data.js:310 | 3e Div., V Corps | unchecked |  |
+| `FORMATIONS.suchet.commander` | data.js:311 | Gen. de division Louis-Gabriel Suchet | unchecked |  |
+| `FORMATIONS.suchet.note` | data.js:312 | Its number in V Corps: the two French returns of October 1805 read number it the 3rd (the situation of V Corps of 26 October and the situat… | attributed | alo.p732.suchet; sokolov2006.p183-185.v-and-i-corps |
+| `FORMATIONS.suchet.strengthNote` | data.js:313 | about 7,000: Sokolov's estimate for the day, from 6,827 on 22 November (t. II, p. 183); 6,977 fit to fight on 6 November (Alombert and Coli… | attributed | sokolov2006.p183-184.v-corps-17e; alombert4.p765 |
+| `FORMATIONS.santon.desig` | data.js:330 | 17e Légère with the Santon battery | unchecked |  |
+| `FORMATIONS.santon.commander` | data.js:331 | Gen. de brigade Michel Claparède | unchecked |  |
+| `FORMATIONS.santon.strengthNote` | data.js:332 | about 1,600 infantry of the 17e Légère with 18 guns, this map's working figure (Tvarožná municipal history); Duffy's order of battle names … | unchecked |  |
+| `FORMATIONS.santon.role` | data.js:333 | The anchor of the French left. Its slopes were scarped on the enemy's side (Ségur) and the crest entrenched before the battle. | attributed | segur1877.p444; corr11.p441-449.santon-17e |
+| `FORMATIONS.c_cav.desig` | data.js:340 | Réserve de cavalerie | unchecked |  |
+| `FORMATIONS.c_cav.commander` | data.js:341 | Marshal Joachim Murat | unchecked |  |
+| `FORMATIONS.c_cav.strengthNote` | data.js:342 | 7,100 sabres, Sokolov's estimate for 2 December (8,729 on 22 November); 7,400 in Duffy's order of battle (1977, p. 181), which gives the re… | attributed | sokolov2006.p193.guard-totals-source; sokolov2006.p190-191.cavalry; duffy1977.p179-185.oob |
+| `FORMATIONS.c_cav.role` | data.js:343 | Operates between Lannes and Soult; fights the cavalry battle in the north. | unchecked |  |
+| `FORMATIONS.c_cav.note` | data.js:345 | Beaumont's dragoon division was also with the reserve but is not plotted separately, because no position for it can be given with confidenc… | unchecked |  |
+| `FORMATIONS.kellermann.desig` | data.js:347 | Div. Cavalerie Légère | unchecked |  |
+| `FORMATIONS.kellermann.commander` | data.js:348 | Gen. de division François Étienne Kellermann | unchecked |  |
+| `FORMATIONS.kellermann.strengthNote` | data.js:349 | 1,500, Sokolov's estimate for 2 December: 2,021 under arms on 22 November (t. II, p. 191). Until the final audits' Stage 2 this map drew 2,… | attributed | sokolov2006.p190-191.cavalry |
+| `FORMATIONS.nansouty.desig` | data.js:357 | 1re Div. Cuirassiers | unchecked |  |
+| `FORMATIONS.nansouty.commander` | data.js:358 | Gen. de division Étienne de Nansouty | unchecked |  |
+| `FORMATIONS.nansouty.strengthNote` | data.js:359 | 1,300, Sokolov's estimate for 2 December: 1,496 on 22 November, the six regiments 1,387 (derived) and 92 gunners (t. II, p. 189). Duffy's o… | attributed | sokolov2006.p190-191.cavalry |
+| `FORMATIONS.dhautpoul.desig` | data.js:367 | 2e Div. Cuirassiers | unchecked |  |
+| `FORMATIONS.dhautpoul.commander` | data.js:368 | Gen. de division Jean-Joseph d'Hautpoul | unchecked |  |
+| `FORMATIONS.dhautpoul.strengthNote` | data.js:369 | 1,100, Sokolov's estimate for 2 December: 1,136 under arms on 22 November (t. II, p. 190). Until the final audits' Stage 2 this map drew 1,… | attributed | sokolov2006.p190-191.cavalry |
+| `FORMATIONS.walther.desig` | data.js:376 | Div. Dragons | unchecked |  |
+| `FORMATIONS.walther.commander` | data.js:377 | Gen. de division Frédéric Walther | unchecked |  |
+| `FORMATIONS.walther.strengthNote` | data.js:378 | 1,200, Sokolov's estimate for 2 December: 1,340 under arms on 22 November (t. II, p. 190). Until the final audits' Stage 2 this map drew 1,… | attributed | sokolov2006.p190-191.cavalry |
+| `FORMATIONS.c_i.desig` | data.js:385 | I Corps | unchecked |  |
+| `FORMATIONS.c_i.commander` | data.js:386 | Marshal Jean-Baptiste Bernadotte | unchecked |  |
+| `FORMATIONS.c_i.strengthNote` | data.js:387 | 11,500, Sokolov's estimate for 2 December (11,642 on 22 November); 13,000 with 24 guns in Duffy's order of battle (1977, p. 179). Until the… | attributed | sokolov2006.p193.guard-totals-source; duffy1977.p179-185.oob |
+| `FORMATIONS.c_i.role` | data.js:388 | The centre, between Murat's cavalry and Soult, in the 30th Bulletin, Stutterheim and Marbot; no source read calls it the general reserve. W… | disputed | corr11_1863.p449.centre (the centre); stut.p41.centre (the centre); marbot1891.p260.centre-ravine (the centre, with Soult's troops); schoenhals1873.p158.line (the centre, forward of Schlapanitz); savary1828.p200-201.placement (in the second line behind Soult); mikhailovsky1844.p172.night-move (across the brook since the evening before); sokolov2006.p53.guard-drouet; thiebault3_1894.p466.second-reading |
+| `FORMATIONS.c_i.note` | data.js:389 | No source read calls the corps the general reserve. The 30th Bulletin gives Bernadotte the command of the centre, with Rivaud's division on… | unchecked |  |
+| `FORMATIONS.rivaud.desig` | data.js:392 | 1re or 2e Div., I Corps | unchecked |  |
+| `FORMATIONS.rivaud.commander` | data.js:393 | Gen. de division Olivier Rivaud | unchecked |  |
+| `FORMATIONS.rivaud.strengthNote` | data.js:394 | 5,200, this map's working figure at Sokolov's return of 22 November, 5,216 under arms (t. II, pp. 183-185): a strength that could only have… | attributed | sokolov2006.p183-185.v-and-i-corps |
+| `FORMATIONS.rivaud.note` | data.js:395 | Its number in I Corps differs between two French returns of October 1805, neither of 2 December: the situation of 28 October numbers Rivaud… | unchecked |  |
+| `FORMATIONS.drouet.desig` | data.js:404 | 2e or 1re Div., I Corps | unchecked |  |
+| `FORMATIONS.drouet.commander` | data.js:405 | Gen. de division Jean-Baptiste Drouet d'Erlon | unchecked |  |
+| `FORMATIONS.drouet.strengthNote` | data.js:406 | 6,300, this map's working figure at Sokolov's return of 22 November, 6,318 under arms (t. II, pp. 183-185): a strength that could only have… | attributed | sokolov2006.p183-185.v-and-i-corps |
+| `FORMATIONS.drouet.note` | data.js:407 | Its number in I Corps differs between two French returns of October 1805, neither of 2 December: the 2nd division in the force return of 26… | unchecked |  |
+| `FORMATIONS.c_gd.desig` | data.js:416 | Garde impériale | unchecked |  |
+| `FORMATIONS.c_gd.commander` | data.js:417 | Marshal Jean-Baptiste Bessières | unchecked |  |
+| `FORMATIONS.c_gd.strengthNote` | data.js:418 | about 5,500, Sokolov's estimate for 2 December from the returns of 22 November. No return read gives its guns on the day: the 30th Bulletin… | attributed | corr11.9541.p450; schoenhals1873.p158-159.reserve-guns-columns; sokolov2006.p70.couin-24; sokolov2006.p193.guard-totals-source; schoenhals1873.p5.bulletins |
+| `FORMATIONS.c_gd.role` | data.js:419 | Held in reserve with the Emperor and the grenadiers (the 30th Bulletin); its cavalry charges and breaks the Russian Guard, its artillery fi… | disputed | corr11_1863.p450.reserve-defined; schoenhals1873.p169.guard-infantry-not-engaged (the Guard infantry not engaged); coignet1909.p122.second-line (the Guard broke the Russian second line in the attack on the Pratzen (Coignet)); segur1873.p471-472.guard-guns; coignet1909.p121-123.guard-followed (not engaged against the Russian Guard (Coignet)); corr11_1863.p451.guard-centre-reserve (the reserve not engaged) |
+| `FORMATIONS.guard_inf.desig` | data.js:422 | Infanterie de la Garde | unchecked |  |
+| `FORMATIONS.guard_inf.commander` | data.js:423 | Grenadiers and Chasseurs à pied | unchecked |  |
+| `FORMATIONS.guard_inf.staff` | data.js:424 | With the Grenadiers of the Italian Royal Guard | unchecked |  |
+| `FORMATIONS.guard_inf.strengthNote` | data.js:425 | 3,000, this map's working figure, below Sokolov's return of 22 November: the foot chasseurs 1,270, the foot grenadiers 1,346 and the Italia… | attributed | sokolov2006.p193.guard-totals-source |
+| `FORMATIONS.guard_cav.desig` | data.js:434 | Cavalerie de la Garde | unchecked |  |
+| `FORMATIONS.guard_cav.commander` | data.js:435 | Marshal Bessières; charge led by Gen. Rapp | unchecked |  |
+| `FORMATIONS.guard_cav.staff` | data.js:436 | Horse Grenadiers, Chasseurs à cheval, Mamelukes | unchecked |  |
+| `FORMATIONS.guard_cav.strengthNote` | data.js:437 | 1,000, this map's working figure at Sokolov's return of 22 November: the horse chasseurs 376, the Mamelukes 48 and the horse grenadiers 599… | attributed | sokolov2006.p193.guard-totals-source |
+| `FORMATIONS.c_gren.desig` | data.js:444 | Div. de Grenadiers | unchecked |  |
+| `FORMATIONS.c_gren.commander` | data.js:445 | Gen. de division Nicolas Oudinot | unchecked |  |
+| `FORMATIONS.c_gren.staff` | data.js:446 | Oudinot, recovered, in command (Stutterheim); Duroc led part | attributed | stutterheim1806fr.p77.oudinot-retabli; corr11_1863.p450.reserve-defined; segur1873.p469.grenadiers-duroc; schoenhals1873.p158.line; corr11_1863.p442.dispositions-ic |
+| `FORMATIONS.c_gren.strengthNote` | data.js:447 | about 5,500 to 5,700 (5,700 is Sokolov's estimate for 2 December; 5,016 present on 22 November); elite companies drawn from regiments on ga… | attributed | schoenhals1873.p158-159.reserve-guns-columns; corr11.9541.p450; sokolov2006.p192.murat-grenadiers; sokolov2006.p193.guard-totals-source; schoenhals1873.p5.bulletins |
+| `FORMATIONS.c_gren.role` | data.js:448 | General reserve with the Guard in the 30th Bulletin; Napoleon's dispositions put the grenadiers under Lannes's orders. It joins the wheel s… | attributed | corr11_1863.p450.reserve-defined; corr11_1863.p442.dispositions-ic; schoenhals1873.p158.line; savary1828.p205-208.bernadotte-division; stutterheim1806de.p42.reserve-turas |
+| `FORMATIONS.ahq.desig` | data.js:461 | Allied H.Q. | unchecked |  |
+| `FORMATIONS.ahq.commander` | data.js:462 | Gen. Mikhail Kutuzov (commander-in-chief in name) | unchecked |  |
+| `FORMATIONS.ahq.staff` | data.js:463 | Tsar Alexander I and Emperor Francis II (Francis I of Austria) present; plan by Gen. Franz von Weyrother | unchecked |  |
+| `FORMATIONS.ahq.army.men` | data.js:465 | about 83,600 | attributed | schoenhals1822.p267.strengths; schoenhals1873.p178.lich-bagration-recap; sokolov2006.p200.allied-totals; marbot1891.p263.totals |
+| `FORMATIONS.ahq.army.src` | data.js:465 | Schönhals 1822, 83,645; Duffy 1977, 80,000-87,000 with 278 pieces | attributed | schoenhals1822.p267.strengths; sokolov2006.p200.allied-totals; schoenhals1873.p178.lich-bagration-recap |
+| `FORMATIONS.ahq.role` | data.js:466 | Russian and Soviet accounts hold that Kutuzov opposed the plan and was overruled by the Tsar; at the council itself he reportedly dozed rat… | attributed | rbs1903.p653.tsar-orders-iv-column; thiers1847.p301-303.langeron-council; materialien1806.p107-108.kutusof-objects; materialien1806.p98.kutusof-command |
+| `FORMATIONS.ahq.note` | data.js:467 | Allied strength is variously given as 73,000–89,000 with 278–334 guns: Schönhals's table sums to 82,575, and Duffy gives 80,000-87,000 with… | unchecked |  |
+| `FORMATIONS.buxhowden.desig` | data.js:480 | Left Wing | unchecked |  |
+| `FORMATIONS.buxhowden.commander` | data.js:481 | Gen. Friedrich Wilhelm von Buxhowden | unchecked |  |
+| `FORMATIONS.buxhowden.strengthNote` | data.js:482 | Columns I–III with Kienmayer's advance guard: roughly 38,000–40,000 (Schönhals's table 38,480, Sokolov's 39,520, both by addition) | interpretation | schoenhals1873.p177.kienmayer; schoenhals1873.p178.lich-bagration-recap; sokolov2006.p194.kienmayer; sokolov2006.p195-197.columns; corr11_1863.p463-464.bulletin33-losses |
+| `FORMATIONS.buxhowden.role` | data.js:483 | Commands the whole southern attack. His own report has the news of the defeat behind him reach him between one and two in the afternoon; La… | attributed | kutuzov1951.p241-242.buxhowden |
+| `FORMATIONS.kienmayer.desig` | data.js:493 | Advance Guard, I Column | unchecked |  |
+| `FORMATIONS.kienmayer.commander` | data.js:494 | Feldmarschall-Leutnant Michael von Kienmayer | unchecked |  |
+| `FORMATIONS.kienmayer.staff` | data.js:495 | Grenz infantry (Broder Nr. 7, 1st and 2nd Szekler Nr. 14 and 15) with chevau-legers, hussars and Cossacks | unchecked |  |
+| `FORMATIONS.kienmayer.strengthNote` | data.js:496 | 6,340, used here, is Schönhals's table, its lines making about 3,400 foot and 2,940 horse (its total line prints 2,440 horses), with two ca… | disputed | schoenhals1873.p177.kienmayer (6,340 (its total line prints 2,440 horses)); sokolov2006.p194.kienmayer (6,380, with 12 guns); duffy1977.p179-185.oob (6,780 in its heading, its rows 3,440 foot and 3,440 horse) |
+| `FORMATIONS.kienmayer.role` | data.js:497 | Opens the battle. The Allied extreme left. | unchecked |  |
+| `FORMATIONS.dok.desig` | data.js:513 | I Column | unchecked |  |
+| `FORMATIONS.dok.commander` | data.js:514 | Lt.-Gen. Dmitry Dokhturov | unchecked |  |
+| `FORMATIONS.dok.strengthNote` | data.js:515 | 13,490, this map's working figure (13,240 infantry and 250 cavalry, a transcription no source read prints), with 64 guns: Sokolov has 13,80… | disputed | sokolov2006.p195-197.columns (13,800 infantry and 200 Cossacks with 64 guns); schoenhals1873.p177.iv-column (12,730 (13,730 on its sum line)); duffy1977.p179-185.oob (13,650 with 64 pieces) |
+| `FORMATIONS.dok.role` | data.js:516 | Main weight of the attack on Telnitz. | unchecked |  |
+| `FORMATIONS.lang.desig` | data.js:530 | II Column | unchecked |  |
+| `FORMATIONS.lang.commander` | data.js:531 | Lt.-Gen. Louis de Langeron | unchecked |  |
+| `FORMATIONS.lang.staff` | data.js:532 | A French émigré in Russian service | unchecked |  |
+| `FORMATIONS.lang.strengthNote` | data.js:533 | 11,700 with 30 guns, as Duffy's order of battle prints them (1977, p. 183); Schönhals's table gives 10,840 infantry, and so Sokolov, with 3… | disputed | duffy1977.p179-185.oob (11,700 with 30 light pieces); schoenhals1873.p177.iv-column (10,840); sokolov2006.p195-197.columns (10,840 infantry and 300 cavalry with 30 guns) |
+| `FORMATIONS.lang.role` | data.js:534 | Attacks Sokolnitz. Warned by Kamensky in Mikhailovsky-Danilevsky's account (citing Langeron's report), Langeron rode back and sent reinforc… | disputed | md1844.p188-189.kamensky-kursk (up to 1,600 men lost); sokolov2006.p62.kursk-two-battalions (two battalions); md1844.p186-187.kamensky~C1.10; schoenhals1873.p167.chapel-kamensky-kursk (left in reserve behind Sokolnitz) |
+| `FORMATIONS.kamensky.desig` | data.js:554 | Brigade, II Column | unchecked |  |
+| `FORMATIONS.kamensky.commander` | data.js:555 | Maj.-Gen. Sergey Kamensky | unchecked |  |
+| `FORMATIONS.kamensky.strengthNote` | data.js:556 | the Fanagoria Grenadier and Ryazhsk Musketeer regiments, as Mikhailovsky-Danilevsky names them (1844, pp. 167, 179, 187-189, 198, 205, p. 1… | unchecked |  |
+| `FORMATIONS.kamensky.role` | data.js:557 | Allied initiative on the plateau, but whose is disputed: turned about on its own commander's judgement in Mikhailovsky-Danilevsky, citing L… | disputed | md1844.p186-187.kamensky~C1.10 (Kamensky on his own judgement); schoenhals1873.p161.kamensky-langeron (Langeron sent the brigade); kutuzov1951.p262.buxhowden-letter (Langeron sent the brigade); kutuzov1951.p255-258.relation (Kutuzov ordered it (his official report)); kutuzov1951.p265.private-relation (no order of Kutuzov's (his private relation)) |
+| `FORMATIONS.prz.desig` | data.js:577 | III Column | unchecked |  |
+| `FORMATIONS.prz.commander` | data.js:578 | Lt.-Gen. Ignacy Przybyszewski | unchecked |  |
+| `FORMATIONS.prz.strengthNote` | data.js:579 | 7,700, this map's working figure, with 30 guns: Schönhals's table gives 8,570 with 500 horse, Sokolov 8,000 infantry with 30 guns, and Duff… | disputed | schoenhals1873.p177.iv-column (8,570 with 500 horse); sokolov2006.p195-197.columns (8,000 infantry with 30 guns); duffy1977.p179-185.oob (7,770) |
+| `FORMATIONS.prz.role` | data.js:580 | Attacks the Sokolnitz castle and pheasantry; surrounded and destroyed as a formation. | unchecked |  |
+| `FORMATIONS.col4.desig` | data.js:599 | IV Column | unchecked |  |
+| `FORMATIONS.col4.commander` | data.js:600 | FML Graf Kollowrat and Lt.-Gen. Mikhail Miloradovich | fact | schoenhals1873.p177.iv-column; kutuzov1951.p256.kollowrat-rank; stutterheim1806fr.p83-84.eight-to-give-time |
+| `FORMATIONS.col4.mixedNote` | data.js:601 | Austrian and Russian: fifteen Austrian battalions and twelve Russian (Stutterheim 1806; Schönhals 1873), or fourteen Russian (WarHistory) | unchecked |  |
+| `FORMATIONS.col4.strengthNote` | data.js:602 | 16,115, the recapitulation of Schönhals's table (1873, p. 178; the Russian wing 6,965, the Austrians 9,150, p. 177, whose own sum line prin… | disputed | schoenhals1873.p177.iv-column (16,115); sokolov2006.p195-197.columns (15,900 infantry and 300 cavalry with 76 guns); duffy1977.p179-185.oob (23,900 with 52 light and 24 heavy pieces) |
+| `FORMATIONS.col4.role` | data.js:603 | Was to follow the others down by Kobelnitz. Delayed, then caught in the open by Soult. | fact | materialien1806.p103-104.fourth-column-cavalry-guns; kutuzov1951.p230.miloradovich-eight; schoenhals1873.p161.iv-column-march |
+| `FORMATIONS.col4.note` | data.js:605 | Its objective was Kobelnitz. Liechtenstein's cavalry, misplaced on the left, crossed its line of march riding north-west and held it up; Ru… | unchecked |  |
+| `FORMATIONS.milo.desig` | data.js:607 | Russian wing, IV Column | unchecked |  |
+| `FORMATIONS.milo.commander` | data.js:608 | Lt.-Gen. Mikhail Miloradovich | unchecked |  |
+| `FORMATIONS.milo.strengthNote` | data.js:610 | 6,965 is Schönhals's table (1873, p. 177): until the final audits' Stage 2 this map drew 4,800, its 13,900 for the column less the Austrian… | attributed | schoenhals1873.p177.iv-column |
+| `FORMATIONS.kollo.desig` | data.js:623 | Austrian wing, IV Column | unchecked |  |
+| `FORMATIONS.kollo.commander` | data.js:624 | FML Graf Kollowrat | fact | schoenhals1873.p177.iv-column; kutuzov1951.p256.kollowrat-rank; stutterheim1806fr.p83-84.eight-to-give-time |
+| `FORMATIONS.kollo.staff` | data.js:625 | Brigades: Jurczek · Rottermund | unchecked |  |
+| `FORMATIONS.kollo.strengthNote` | data.js:626 | 9,150 infantry, the lines of Rottermund's and Jurczek's brigades in Schönhals's table (1873, p. 177); until the final audits' Stage 2 this … | attributed | schoenhals1873.p177.iv-column |
+| `FORMATIONS.lich.desig` | data.js:638 | V Column | unchecked |  |
+| `FORMATIONS.lich.commander` | data.js:639 | FML Prince Johann von Liechtenstein | unchecked |  |
+| `FORMATIONS.lich.staff` | data.js:640 | Mixed, mostly Russian: the Austrian cuirassier brigades of Caramelli and Weber (about 1,100; Schönhals 1873; Duffy 1977; Smith 1998) and th… | disputed | schoenhals1873.p178.lich-bagration-recap (Penitsky under Uvarov); sokolov2006.p197-198.v-column (Gizhitsky under Uvarov); duffy1977.p179-185.oob |
+| `FORMATIONS.lich.strengthNote` | data.js:641 | 5,400 is this map's working figure, inside the range read: 5,600 in 69 squadrons, the Austrians 1,100 (Schönhals, undated); 4,600 with 24 g… | disputed | schoenhals1873.p178.lich-bagration-recap (5,600); sokolov2006.p197-198.v-column (4,600 with 24 guns); stutterheim1806de.p25-27.march-27nov |
+| `FORMATIONS.lich.role` | data.js:642 | Camped behind the 3rd Column, it had to cross the infantry's path to reach the right; who held up whom is disputed. | interpretation | stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann; md1844.p181.ninth-hour; mikhailovsky1844.p190.liechtenstein-third-column; schoenhals1873.p163.liechtenstein-later |
+| `FORMATIONS.bag.desig` | data.js:653 | Advance Guard | unchecked |  |
+| `FORMATIONS.bag.commander` | data.js:654 | Lt.-Gen. Prince Pyotr Bagration | unchecked |  |
+| `FORMATIONS.bag.strengthNote` | data.js:655 | about 13,000 to 14,000: 13,000 in Schönhals (1873, p. 178), 13,700 with 42 guns in Duffy (1977, p. 184); 10,500 with 42 in Sokolov (II, p. … | disputed | schoenhals1873.p178.lich-bagration-recap (13,000 (Schönhals)); duffy1977.p179-185.oob (13,700 with 42 guns (Duffy)); sokolov2006.p198.bagration-10500 (10,500 with 42 guns (Sokolov, the sum of his foot and horse)); sokolov2006.p29 (about 11,000 with 24 guns (Sokolov, elsewhere)) |
+| `FORMATIONS.bag.role` | data.js:656 | Holds the Brünn–Olmütz highway. Driven back from Holubitz and Kruh, it re-forms on the height toward Rausnitz and withdraws toward Austerli… | attributed | schoenhals1873.p166.posthaus-suchet; schoenhals1873.p165-166.bagration; stutterheim1806de.p71.bagration-posorsitz |
+| `FORMATIONS.constantine.desig` | data.js:676 | Imperial Guard | unchecked |  |
+| `FORMATIONS.constantine.commander` | data.js:677 | Grand Duke Constantine Pavlovich | unchecked |  |
+| `FORMATIONS.constantine.strengthNote` | data.js:678 | Duffy gives the Guard 10,530 men and 40 pieces; his rows give 6,730 infantry, the Guard grenadier regiment's 2,300 'in reserve' among them,… | attributed | duffy1977.p184-185.guard-oob; schoenhals1873.p178.guard-kollowrizow; sokolov2006.p199-200.guard-columns; stutterheim1806fr2.p42.note4-a-fifth |
+| `FORMATIONS.constantine.role` | data.js:679 | The reserve of the Allied right (Stutterheim); the disposition posts it at daybreak behind Blasowitz and Kruh, to reinforce Liechtenstein's… | attributed | stutterheim1806de.p56.reserve-blasowitz; materialien1806.p106.reserve-guard-retreat; materialien1806.p116-117.guard-ordered-krzenowitz; stutterheim1806fr.p95-97.guard-line |
+| `FORMATIONS.rg_inf.desig` | data.js:682 | Guard Infantry | unchecked |  |
+| `FORMATIONS.rg_inf.commander` | data.js:683 | Not established on the day | uncertain | sokolov2006.p199-200.guard-columns; kavalergard1851.p54.march-commanders; kavalergard1851.p56-57.malutin-blazovits; kavalergard1851.p58-59.horse-guard-eagle-depreradovich; materialien1806.p118-119.malutin-chevaliergarde; mikhailovsky1844.p144-145.guard-commanders |
+| `FORMATIONS.rg_inf.strengthNote` | data.js:684 | 4,430: the seven battalions with the Tsesarevich in Duffy's order of battle, the Izmailovsky 1,000, Semenovsky 1,400 and Preobrazhensky 1,5… | attributed | sokolov2006.p199-200.guard-columns; mikhailovsky1844.p144-145.guard-commanders; kavalergard1851.p54.march-commanders; kavalergard1851.p56-57.malutin-blazovits; kavalergard1851.p58-59.horse-guard-eagle-depreradovich; materialien1806.p118-119.malutin-chevaliergarde; duffy1977.p184-185.guard-oob; schoenhals1873.p178.guard-kollowrizow |
+| `FORMATIONS.rg_cav.desig` | data.js:698 | Guard Cavalry | unchecked |  |
+| `FORMATIONS.rg_cav.commander` | data.js:699 | Lt.-Gen. Andrei Kologrivov | attributed | sokolov2006.p199.kologrivov; schoenhals1873.p178.guard-kollowrizow; duffy1977.p184-185.guard-oob |
+| `FORMATIONS.rg_cav.strengthNote` | data.js:700 | 2,900 horse: Duffy's rows, the Chevalier Garde 800, the Gardes du Corps 1,000, the Life Guard Hussars 800 and the Life Guard Cossacks 300 (… | attributed | sokolov2006.p199.kologrivov; schoenhals1873.p178.guard-kollowrizow; kavalergard1851.p56-57.malutin-blazovits; mikhailovsky1844.p144-145.guard-commanders; kavalergard1851.p54.march-commanders; duffy1977.p184-185.guard-oob |
 
 ## track objective
 
 | ref | where | statement | claim | readings |
 |---|---|---|---|---|
-| `FORMATIONS.gqg.track["0"].obj` | data.js:161 | Hold the right; break the Allied centre once it has committed | interpretation (by class) |  |
-| `FORMATIONS.heightguns.track["7"].obj` | data.js:182 | Beat the ground behind Buxhowden's columns | interpretation (by class) |  |
-| `FORMATIONS.heightguns.track["8"].obj` | data.js:185 | Command the Augezd defile and the meres | interpretation (by class) |  |
-| `FORMATIONS.sthilaire.track["0"].obj` | data.js:195 | Await the signal in the Goldbach valley | interpretation (by class) |  |
-| `FORMATIONS.sthilaire.track["3"].obj` | data.js:198 | Seize the Pratzeberg | interpretation (by class) |  |
-| `FORMATIONS.sthilaire.track["4"].obj` | data.js:199 | Hold the Pratzeberg | interpretation (by class) |  |
-| `FORMATIONS.sthilaire.track["6"].obj` | data.js:201 | Cover the right of the plateau | interpretation (by class) |  |
-| `FORMATIONS.sthilaire.track["7"].obj` | data.js:203 | Take Buxhowden's columns in the rear | interpretation (by class) |  |
-| `FORMATIONS.vandamme.track["0"].obj` | data.js:213 | Await the signal | interpretation (by class) |  |
-| `FORMATIONS.vandamme.track["3"].obj` | data.js:216 | Seize Stare Vinohrady | interpretation (by class) |  |
-| `FORMATIONS.vandamme.track["6"].obj` | data.js:218 | Hold the plateau | interpretation (by class) |  |
-| `FORMATIONS.vandamme.track["7"].obj` | data.js:220 | Wheel south along the plateau | interpretation (by class) |  |
-| `FORMATIONS.vandamme.track["8"].obj` | data.js:221 | Take the height above Augezd | interpretation (by class) |  |
-| `FORMATIONS.legrand.track["0"].obj` | data.js:230 | Hold the lower Goldbach from Kobelnitz to Telnitz | interpretation (by class) |  |
-| `FORMATIONS.legrand.track["1"].obj` | data.js:231 | Hold Telnitz | interpretation (by class) |  |
-| `FORMATIONS.legrand.track["2"].obj` | data.js:232 | Hold Sokolnitz | interpretation (by class) |  |
-| `FORMATIONS.friant.track["0"].obj` | data.js:259 | Reach the lower Goldbach | interpretation (by class) |  |
-| `FORMATIONS.friant.track["3"].obj` | data.js:263 | Retake Telnitz | interpretation (by class) |  |
-| `FORMATIONS.friant.track["5"].obj` | data.js:264 | Hold Sokolnitz | interpretation (by class) |  |
-| `FORMATIONS.friant.track["7"].obj` | data.js:265 | Press east across the Goldbach | interpretation (by class) |  |
-| `FORMATIONS.bourcier.track["3"].obj` | data.js:279 | Cover the right of the Goldbach line | interpretation (by class) |  |
-| `FORMATIONS.caffarelli.track["0"].obj` | data.js:299 | Hold south of the highway; do not press | interpretation (by class) |  |
-| `FORMATIONS.caffarelli.track["5"].obj` | data.js:301 | Advance on Blasowitz | interpretation (by class) |  |
-| `FORMATIONS.caffarelli.track["7"].obj` | data.js:303 | Attack Bagration's left at Krug and Holubitz | interpretation (by class) |  |
-| `FORMATIONS.caffarelli.track["8"].obj` | data.js:304 | Follow Bagration toward Rausnitz | interpretation (by class) |  |
-| `FORMATIONS.suchet.track["0"].obj` | data.js:315 | Hold the highway on the Santon's flank | interpretation (by class) |  |
-| `FORMATIONS.santon.track["0"].obj` | data.js:334 | Anchor the army's left; the position is not to be given up | interpretation (by class) |  |
-| `FORMATIONS.kellermann.track["0"].obj` | data.js:350 | Screen the front between Lannes and Soult | interpretation (by class) |  |
-| `FORMATIONS.nansouty.track["5"].obj` | data.js:361 | Break the Allied horse | interpretation (by class) |  |
-| `FORMATIONS.rivaud.track["0"].obj` | data.js:396 | Close up behind Vandamme | interpretation (by class) |  |
-| `FORMATIONS.drouet.track["6"].obj` | data.js:411 | Restore the line on the plateau | interpretation (by class) |  |
-| `FORMATIONS.guard_inf.track["0"].obj` | data.js:426 | Remain in hand near the Zuran | interpretation (by class) |  |
-| `FORMATIONS.guard_cav.track["6"].obj` | data.js:439 | Break the Russian Guard | interpretation (by class) |  |
-| `FORMATIONS.c_gren.track["0"].obj` | data.js:449 | Remain in general reserve | interpretation (by class) |  |
-| `FORMATIONS.c_gren.track["7"].obj` | data.js:455 | Support the wheel south | interpretation (by class) |  |
-| `FORMATIONS.ahq.track["0"].obj` | data.js:468 | Execute Weyrother's dispositions | interpretation (by class) |  |
-| `FORMATIONS.buxhowden.track["2"].obj` | data.js:486 | Turn the French right and cut the Vienna road | interpretation (by class) |  |
-| `FORMATIONS.kienmayer.track["0"].obj` | data.js:498 | Take Telnitz and turn the French right | interpretation (by class) |  |
-| `FORMATIONS.kienmayer.track["1"].obj` | data.js:499 | Take Telnitz | interpretation (by class) |  |
-| `FORMATIONS.kienmayer.track["8"].obj` | data.js:505 | Keep the dam between the meres open | interpretation (by class) |  |
-| `FORMATIONS.dok.track["0"].obj` | data.js:517 | Follow Kienmayer through Telnitz and wheel north | interpretation (by class) |  |
-| `FORMATIONS.dok.track["2"].obj` | data.js:520 | Force the crossing at Telnitz | interpretation (by class) |  |
-| `FORMATIONS.lang.track["0"].obj` | data.js:536 | Pass the brook | fact | materialien1806.p102-103.columns-bagration; kutuzov1951.p262.buxhowden-letter |
-| `FORMATIONS.lang.track["2"].obj` | data.js:539 | Take Sokolnitz village | interpretation (by class) |  |
-| `FORMATIONS.kamensky.track["2"].obj` | data.js:558 | Follow the II Column to Sokolnitz | interpretation (by class) |  |
-| `FORMATIONS.kamensky.track["3"].obj` | data.js:559 | Retake the Pratzeberg | interpretation (by class) |  |
-| `FORMATIONS.kamensky.track["4"].obj` | data.js:562 | Drive Saint-Hilaire off the crest | interpretation (by class) |  |
-| `FORMATIONS.prz.track["0"].obj` | data.js:577 | Take the Sokolnitz castle and pheasantry | interpretation (by class) |  |
-| `FORMATIONS.prz.track["2"].obj` | data.js:582 | Take the castle and pheasantry | interpretation (by class) |  |
-| `FORMATIONS.prz.track["7"].obj` | data.js:584 | Break out toward Kobelnitz | interpretation (by class) |  |
-| `FORMATIONS.milo.track["0"].obj` | data.js:607 | Advance on Kobelnitz | interpretation (by class) |  |
-| `FORMATIONS.milo.track["2"].obj` | data.js:609 | Advance on Kobelnitz | interpretation (by class) |  |
-| `FORMATIONS.kollo.track["0"].obj` | data.js:623 | Follow the Russian wing toward Kobelnitz | interpretation (by class) |  |
-| `FORMATIONS.kollo.track["4"].obj` | data.js:627 | Retake the Pratzeberg | interpretation (by class) |  |
-| `FORMATIONS.lich.track["0"].obj` | data.js:639 | Join the Allied right beyond Blasowitz | interpretation (by class) |  |
-| `FORMATIONS.lich.track["2"].obj` | data.js:640 | Reach the right wing | interpretation (by class) |  |
-| `FORMATIONS.lich.track["5"].obj` | data.js:642 | Break the French cavalry screen | interpretation (by class) |  |
-| `FORMATIONS.bag.track["0"].obj` | data.js:653 | Hold the highway and cover the Allied right | interpretation (by class) |  |
-| `FORMATIONS.bag.track["5"].obj` | data.js:655 | Drive Lannes back on Brünn | interpretation (by class) |  |
-| `FORMATIONS.rg_inf.track["0"].obj` | data.js:680 | Take post at daybreak behind Blasowitz and Kruh | interpretation (by class) |  |
-| `FORMATIONS.rg_inf.track["6"].obj` | data.js:685 | Retake the plateau | interpretation (by class) |  |
-| `FORMATIONS.rg_cav.track["6"].obj` | data.js:697 | Break the French line on the plateau | interpretation (by class) |  |
+| `FORMATIONS.gqg.track["0"].obj` | data.js:162 | Hold the right; break the Allied centre once it has committed | interpretation (by class) |  |
+| `FORMATIONS.heightguns.track["7"].obj` | data.js:183 | Beat the ground behind Buxhowden's columns | interpretation (by class) |  |
+| `FORMATIONS.heightguns.track["8"].obj` | data.js:186 | Command the Augezd defile and the meres | interpretation (by class) |  |
+| `FORMATIONS.sthilaire.track["0"].obj` | data.js:196 | Await the signal in the Goldbach valley | interpretation (by class) |  |
+| `FORMATIONS.sthilaire.track["3"].obj` | data.js:199 | Seize the Pratzeberg | interpretation (by class) |  |
+| `FORMATIONS.sthilaire.track["4"].obj` | data.js:200 | Hold the Pratzeberg | interpretation (by class) |  |
+| `FORMATIONS.sthilaire.track["6"].obj` | data.js:202 | Cover the right of the plateau | interpretation (by class) |  |
+| `FORMATIONS.sthilaire.track["7"].obj` | data.js:204 | Take Buxhowden's columns in the rear | interpretation (by class) |  |
+| `FORMATIONS.vandamme.track["0"].obj` | data.js:214 | Await the signal | interpretation (by class) |  |
+| `FORMATIONS.vandamme.track["3"].obj` | data.js:217 | Seize Stare Vinohrady | interpretation (by class) |  |
+| `FORMATIONS.vandamme.track["6"].obj` | data.js:219 | Hold the plateau | interpretation (by class) |  |
+| `FORMATIONS.vandamme.track["7"].obj` | data.js:221 | Wheel south along the plateau | interpretation (by class) |  |
+| `FORMATIONS.vandamme.track["8"].obj` | data.js:222 | Take the height above Augezd | interpretation (by class) |  |
+| `FORMATIONS.legrand.track["0"].obj` | data.js:231 | Hold the lower Goldbach from Kobelnitz to Telnitz | interpretation (by class) |  |
+| `FORMATIONS.legrand.track["1"].obj` | data.js:232 | Hold Telnitz | interpretation (by class) |  |
+| `FORMATIONS.legrand.track["2"].obj` | data.js:233 | Hold Sokolnitz | interpretation (by class) |  |
+| `FORMATIONS.friant.track["0"].obj` | data.js:260 | Reach the lower Goldbach | interpretation (by class) |  |
+| `FORMATIONS.friant.track["3"].obj` | data.js:264 | Retake Telnitz | interpretation (by class) |  |
+| `FORMATIONS.friant.track["5"].obj` | data.js:265 | Hold Sokolnitz | interpretation (by class) |  |
+| `FORMATIONS.friant.track["7"].obj` | data.js:266 | Press east across the Goldbach | interpretation (by class) |  |
+| `FORMATIONS.bourcier.track["3"].obj` | data.js:280 | Cover the right of the Goldbach line | interpretation (by class) |  |
+| `FORMATIONS.caffarelli.track["0"].obj` | data.js:300 | Hold south of the highway; do not press | interpretation (by class) |  |
+| `FORMATIONS.caffarelli.track["5"].obj` | data.js:302 | Advance on Blasowitz | interpretation (by class) |  |
+| `FORMATIONS.caffarelli.track["7"].obj` | data.js:304 | Attack Bagration's left at Krug and Holubitz | interpretation (by class) |  |
+| `FORMATIONS.caffarelli.track["8"].obj` | data.js:305 | Follow Bagration toward Rausnitz | interpretation (by class) |  |
+| `FORMATIONS.suchet.track["0"].obj` | data.js:316 | Hold the highway on the Santon's flank | interpretation (by class) |  |
+| `FORMATIONS.santon.track["0"].obj` | data.js:335 | Anchor the army's left; the position is not to be given up | interpretation (by class) |  |
+| `FORMATIONS.kellermann.track["0"].obj` | data.js:351 | Screen the front between Lannes and Soult | interpretation (by class) |  |
+| `FORMATIONS.nansouty.track["5"].obj` | data.js:362 | Break the Allied horse | interpretation (by class) |  |
+| `FORMATIONS.rivaud.track["0"].obj` | data.js:397 | Close up behind Vandamme | interpretation (by class) |  |
+| `FORMATIONS.drouet.track["6"].obj` | data.js:412 | Restore the line on the plateau | interpretation (by class) |  |
+| `FORMATIONS.guard_inf.track["0"].obj` | data.js:427 | Remain in hand near the Zuran | interpretation (by class) |  |
+| `FORMATIONS.guard_cav.track["6"].obj` | data.js:440 | Break the Russian Guard | interpretation (by class) |  |
+| `FORMATIONS.c_gren.track["0"].obj` | data.js:450 | Remain in general reserve | interpretation (by class) |  |
+| `FORMATIONS.c_gren.track["7"].obj` | data.js:456 | Support the wheel south | interpretation (by class) |  |
+| `FORMATIONS.ahq.track["0"].obj` | data.js:469 | Execute Weyrother's dispositions | interpretation (by class) |  |
+| `FORMATIONS.buxhowden.track["2"].obj` | data.js:487 | Turn the French right and cut the Vienna road | interpretation (by class) |  |
+| `FORMATIONS.kienmayer.track["0"].obj` | data.js:499 | Take Telnitz and turn the French right | interpretation (by class) |  |
+| `FORMATIONS.kienmayer.track["1"].obj` | data.js:500 | Take Telnitz | interpretation (by class) |  |
+| `FORMATIONS.kienmayer.track["8"].obj` | data.js:506 | Keep the dam between the meres open | interpretation (by class) |  |
+| `FORMATIONS.dok.track["0"].obj` | data.js:518 | Follow Kienmayer through Telnitz and wheel north | interpretation (by class) |  |
+| `FORMATIONS.dok.track["2"].obj` | data.js:521 | Force the crossing at Telnitz | interpretation (by class) |  |
+| `FORMATIONS.lang.track["0"].obj` | data.js:537 | Pass the brook | fact | materialien1806.p102-103.columns-bagration; kutuzov1951.p262.buxhowden-letter |
+| `FORMATIONS.lang.track["2"].obj` | data.js:540 | Take Sokolnitz village | interpretation (by class) |  |
+| `FORMATIONS.kamensky.track["2"].obj` | data.js:559 | Follow the II Column to Sokolnitz | interpretation (by class) |  |
+| `FORMATIONS.kamensky.track["3"].obj` | data.js:562 | Retake the Pratzeberg | interpretation (by class) |  |
+| `FORMATIONS.kamensky.track["4"].obj` | data.js:567 | Drive Saint-Hilaire off the crest | interpretation (by class) |  |
+| `FORMATIONS.prz.track["0"].obj` | data.js:582 | Take the Sokolnitz castle and pheasantry | interpretation (by class) |  |
+| `FORMATIONS.prz.track["2"].obj` | data.js:587 | Take the castle and pheasantry | interpretation (by class) |  |
+| `FORMATIONS.prz.track["7"].obj` | data.js:589 | Break out toward Kobelnitz | interpretation (by class) |  |
+| `FORMATIONS.milo.track["0"].obj` | data.js:612 | Advance on Kobelnitz | interpretation (by class) |  |
+| `FORMATIONS.milo.track["2"].obj` | data.js:614 | Advance on Kobelnitz | interpretation (by class) |  |
+| `FORMATIONS.kollo.track["0"].obj` | data.js:628 | Follow the Russian wing toward Kobelnitz | interpretation (by class) |  |
+| `FORMATIONS.kollo.track["4"].obj` | data.js:632 | Retake the Pratzeberg | interpretation (by class) |  |
+| `FORMATIONS.lich.track["0"].obj` | data.js:644 | Join the Allied right beyond Blasowitz | interpretation (by class) |  |
+| `FORMATIONS.lich.track["2"].obj` | data.js:645 | Reach the right wing | interpretation (by class) |  |
+| `FORMATIONS.lich.track["5"].obj` | data.js:647 | Break the French cavalry screen | interpretation (by class) |  |
+| `FORMATIONS.bag.track["0"].obj` | data.js:658 | Hold the highway and cover the Allied right | interpretation (by class) |  |
+| `FORMATIONS.bag.track["5"].obj` | data.js:660 | Drive Lannes back on Brünn | interpretation (by class) |  |
+| `FORMATIONS.rg_inf.track["0"].obj` | data.js:686 | Take post at daybreak behind Blasowitz and Kruh | interpretation (by class) |  |
+| `FORMATIONS.rg_inf.track["6"].obj` | data.js:691 | Retake the plateau | interpretation (by class) |  |
+| `FORMATIONS.rg_cav.track["6"].obj` | data.js:703 | Break the French line on the plateau | interpretation (by class) |  |
 
 ## track act
 
 | ref | where | statement | claim | readings |
 |---|---|---|---|---|
-| `FORMATIONS.gqg.track["0"].act` | data.js:161 | On the height of his bivouac, taken here to be the Zuran: 'la butte' of the orders of 1 December, 'the barrow by Schlapanitz' in Mikhailovs… | attributed | corr11.p441.butte-reread; md1844.p177.kurgan-sun; corr11.p443.seven-thirty-reread; sokolov2006.p41 |
-| `FORMATIONS.gqg.track["3"].act` | data.js:162 | Releases Soult against the heights; a memoir anecdote, as Thiébault tells it, has him wait a further quarter of an hour first | unchecked |  |
-| `FORMATIONS.gqg.track["6"].act` | data.js:164 | Moves forward from the Zuran to the plateau | fact | segur1873.p467-468.midi-bernadotte |
-| `FORMATIONS.gqg.track["7"].act` | data.js:165 | Orders the centre to wheel south onto Buxhowden's rear | unchecked |  |
-| `FORMATIONS.gqg.track["8"].act` | data.js:166 | At the chapel of St Anthony above Augezd, having come from the Pratzen with the Guard cavalry and artillery (Schönhals; a note of 1806, by … | attributed | schoen.p167.kapelle; stutfr2.p115-116.chapel-note11; md1844.p203-204.guard-artillery; thiebault3_1894.p506.napoleon-annotated-stutterheim |
-| `FORMATIONS.heightguns.track["7"].act` | data.js:183 | Unlimbers on the southern shoulder of the plateau as the centre wheels | unchecked |  |
-| `FORMATIONS.heightguns.track["8"].act` | data.js:186 | Artillery of IV Corps and of the Guard, brought onto the height above Augezd (Schönhals), fires down onto the causeway and the frozen mere;… | attributed | schoen.p168.artillery-iv-garde; md1844.p203-204.guard-artillery |
-| `FORMATIONS.heightguns.track["9"].act` | data.js:187 | Ceases fire at nightfall | unchecked |  |
-| `FORMATIONS.sthilaire.track["0"].act` | data.js:195 | In the valley by Puntowitz or Kobelnitz, in the fog; Ségur has it burst out to attack | attributed | segur1873.p466.huit-heures; schoenhals1873.p158.soult-puntowitz; thieb.p448.date-29; thiebault3_1894.p455-456.kobelnitz-assembly |
-| `FORMATIONS.sthilaire.track["2"].act` | data.js:196 | Forms in the Goldbach valley for the attack | unchecked |  |
-| `FORMATIONS.sthilaire.track["3"].act` | data.js:198 | Climbs the western slope; Thiébault clears Pratzen village, the 10e Légère pushes for the summit | unchecked |  |
-| `FORMATIONS.sthilaire.track["4"].act` | data.js:199 | Fights off Kamensky's brigade, then Jurczek's Austrians; as Thiébault tells it, Saint-Hilaire proposed falling back before Colonel Pouzet o… | attributed | thiebault3_1894.p475-476.pouzet |
-| `FORMATIONS.sthilaire.track["5"].act` | data.js:200 | Consolidating on the summit with Levasseur's brigade attached | unchecked |  |
-| `FORMATIONS.sthilaire.track["6"].act` | data.js:201 | Faces east while Vandamme is attacked to the north | unchecked |  |
-| `FORMATIONS.sthilaire.track["7"].act` | data.js:203 | Wheels south off the heights toward Sokolnitz and Telnitz | unchecked |  |
-| `FORMATIONS.sthilaire.track["8"].act` | data.js:204 | Closes on Sokolnitz from the east while Davout presses from the west | unchecked |  |
-| `FORMATIONS.sthilaire.track["9"].act` | data.js:205 | Holds the ground between Telnitz and Augezd | unchecked |  |
-| `FORMATIONS.vandamme.track["0"].act` | data.js:213 | In the Goldbach valley between Puntowitz and Girzikowitz, on Saint-Hilaire's left, hidden by the fog. Where it stood is disputed: Stutterhe… | disputed | stut.p55-56.crossing (in the valley by Kobelnitz); mikhailovsky1844.p172.night-move (already across the brook); corr11_1863.p449-450.line-legrand-sokolnitz; stut.p41.centre; schoenhals1873.p158.line; schoenhals1873.p158.soult-puntowitz |
-| `FORMATIONS.vandamme.track["2"].act` | data.js:214 | Forms in the Goldbach valley | unchecked |  |
-| `FORMATIONS.vandamme.track["3"].act` | data.js:216 | Climbs toward Stare Vinohrady, the 'old vineyards' (whether vines stood there in 1805 is not established) | unchecked |  |
-| `FORMATIONS.vandamme.track["4"].act` | data.js:217 | Consolidates on the Old Vineyards, facing east | unchecked |  |
-| `FORMATIONS.vandamme.track["6"].act` | data.js:218 | Struck by the Russian Imperial Guard; two battalions broken, and the eagle of the 4th Line taken by the Guard cavalry | unchecked |  |
-| `FORMATIONS.vandamme.track["7"].act` | data.js:220 | Turns south with Saint-Hilaire toward the Allied rear | unchecked |  |
-| `FORMATIONS.vandamme.track["8"].act` | data.js:221 | Takes the height by the chapel above Augezd and then the village, closing the way south past it (Stutterheim; Schönhals) | attributed | stut.p74-75.kapelle-teich; schoenhals1873.p168.kienmayer-carneville |
-| `FORMATIONS.vandamme.track["9"].act` | data.js:222 | Holds the Augezd defile | unchecked |  |
-| `FORMATIONS.legrand.track["0"].act` | data.js:230 | Strung out along the stream; skirmishing through the night | unchecked |  |
-| `FORMATIONS.legrand.track["1"].act` | data.js:231 | Holds Telnitz and Sokolnitz with strong detachments (Stutterheim); at Telnitz the 3e de Ligne meets the attack (Davout) | attributed | stutterheim1806de.p41-42.soult-line; davout1885.no123.p192-193.plus-belle-resistance |
-| `FORMATIONS.legrand.track["2"].act` | data.js:232 | Fights for Sokolnitz village and the castle | fact | corr11_1863.p449-450.line-legrand-sokolnitz; davout1885.no127.p203.margaron-legrand; davout1885.no127.p204-205.legrand-behind-sokolnitz |
-| `FORMATIONS.legrand.track["4"].act` | data.js:233 | Behind Sokolnitz, on the left of Davout's line (Davout's report); Levasseur's brigade marches up onto the Pratzeberg from the Kobelnitz sid… | attributed | schoenhals1873.p161.levasseur; davout1885.no127.p204-205.legrand-behind-sokolnitz; thiebault3_1894.p473.levasseur-reserve-hidden |
-| `FORMATIONS.legrand.track["7"].act` | data.js:238 | Presses east to the stream at Sokolnitz as the trap closes | unchecked |  |
-| `FORMATIONS.legrand.track["8"].act` | data.js:243 | Closes on Telnitz | interpretation | bigarre1893.p177-178.telnitz-augezd-lake; ducasse1870.p154-156.vandamme-division |
-| `FORMATIONS.friant.track["0"].act` | data.js:259 | At Raigern since the night of 1 December, 8 km south-west of Telnitz and just beyond the map edge, after about 115 km from Vienna in under … | attributed | sokolov2006.p19-61; thiers1845.p296.marche-etonnante |
-| `FORMATIONS.friant.track["1"].act` | data.js:261 | Marching from Raigern toward Telnitz | unchecked |  |
-| `FORMATIONS.friant.track["3"].act` | data.js:263 | Heudelet's brigade retakes Telnitz, then loses it again: in Davout's report a French regiment, not recognising it in the fog, fired on it, … | attributed | davout1885.no127.p202-204; davout1885.p202-204.report-26dec |
-| `FORMATIONS.friant.track["5"].act` | data.js:264 | Lochet's and Kister's brigades take and retake Sokolnitz against Langeron's and Przybyszewski's columns, Heudelet's brigade before Telnitz … | attributed | davout1885.no123.p192-193.plus-belle-resistance; davout1885.no126.p199-200.sokolnitz-menitz; davout1885.no130.p214-215.friant-heudelet-sokolnitz |
-| `FORMATIONS.friant.track["7"].act` | data.js:265 | Resumes the offensive at about 12:30 as the trap closes | unchecked |  |
-| `FORMATIONS.friant.track["8"].act` | data.js:266 | At Sokolnitz: the 48e holds nearly the whole village, the rest on the height before it, the Russians still in the castle and its park (Davo… | attributed | davout1885.no129.p212-213.half-past-two-sokolnitz; davout1885.no129.p212-213.sokolnitz-half-past-two |
-| `FORMATIONS.friant.track["9"].act` | data.js:267 | Where it stood at nightfall is disputed: Davout's report takes his divisions through Menitz to a league beyond on the Neuhof road, beyond t… | disputed | davout1885.no127.p204-206.sokolnitz-menitz-neuhof (through Menitz to a league beyond on the Neuhof road); md1844.p205-206.dusk (Davout at Telnitz and Sokolnitz) |
-| `FORMATIONS.bourcier.track["3"].act` | data.js:279 | Up from Raigern with Friant's division, as Mikhailovsky-Danilevsky has Davout come; the screen south of Telnitz is this map's | attributed | md1844.p178-179.davout-telnitz; davout1885.no127.p203-206.bourcier-right-friant-menitz |
-| `FORMATIONS.bourcier.track["8"].act` | data.js:281 | On Davout's right before Telnitz, covered by a brook; its first line charges there, two regiments sent to a defile on Friant's left (Davout… | attributed | davout1885.no126.p199-201.bourcier-friant-afternoon; davout1885.no127.p203-206.bourcier-right-friant-menitz; davout1885.no131.p219-224.bourcier-defile-melnitz |
-| `FORMATIONS.bourcier.track["9"].act` | data.js:282 | Its place at nightfall is this map's: Davout's report takes his divisions through Menitz to a league beyond, and Sokolov has Bourcier move … | attributed | davout1885.no127.p203-206.bourcier-right-friant-menitz; sokolov2006.p71.friant-bourcier-menitz |
-| `FORMATIONS.caffarelli.track["0"].act` | data.js:299 | Forward, to the right of the road and level with the Santon, by the order of 1 December | attributed | corr11.p441.butte-reread |
-| `FORMATIONS.caffarelli.track["5"].act` | data.js:301 | Sent toward Blasowitz, to cut Bagration off from the centre (Mikhailovsky-Danilevsky) | attributed | mikhailovsky1844.p190.caffarelli-kellermann-blasowitz |
-| `FORMATIONS.caffarelli.track["7"].act` | data.js:303 | Back with Lannes, attacks Bagration's left; the jägers holding Krug and Holubitz are driven out (Stutterheim; Mikhailovsky-Danilevsky; Schö… | attributed | stutterheim1806de.p70-71.lannes-krug-holubitz; mikhailovsky1844.p195-197.lannes-krug-holubitz; schoenhals1873.p163-165.blaziowitz-kruch-caffarelli |
-| `FORMATIONS.caffarelli.track["8"].act` | data.js:304 | Follows Bagration's withdrawal toward Rausnitz with Suchet (Schönhals; Mikhailovsky-Danilevsky); the Allied report has a French line from t… | attributed | schoenhals1873.p166.posthaus-suchet; md1844.p198.bagration; mat.p118-119.report-evening |
-| `FORMATIONS.caffarelli.track["9"].act` | data.js:305 | Its place at nightfall is this map's: no reading places the division then | unchecked |  |
-| `FORMATIONS.suchet.track["0"].act` | data.js:315 | Formed south of the road, on its right as ordered the evening before, level with the fortified hill | attributed | corr11.p441.butte-reread |
-| `FORMATIONS.suchet.track["5"].act` | data.js:317 | Advances astride the highway toward the post house | unchecked |  |
-| `FORMATIONS.santon.track["0"].act` | data.js:334 | Holding the fortified hill north of the highway with eighteen guns | unchecked |  |
-| `FORMATIONS.santon.track["5"].act` | data.js:336 | Its battery enfilades Bagration's attacks along the road | unchecked |  |
-| `FORMATIONS.santon.track["9"].act` | data.js:337 | Held the hill from first light to last without being taken | unchecked |  |
-| `FORMATIONS.kellermann.track["0"].act` | data.js:350 | Forward of the infantry on the open ground | unchecked |  |
-| `FORMATIONS.kellermann.track["5"].act` | data.js:351 | First into the cavalry melee; falls back through the infantry to reform | unchecked |  |
-| `FORMATIONS.nansouty.track["5"].act` | data.js:361 | Charges Liechtenstein's and Uvarov's cavalry | unchecked |  |
-| `FORMATIONS.dhautpoul.track["5"].act` | data.js:371 | Charges horse in Thiers, foot in Schönhals | disputed | thiers1847.p318-320.santon-lannes-orders-cuirassiers (with Nansouty against the Allied horse (Thiers)); schoenhals1873.p165-166.bagration (against Bagration's infantry (Schönhals)); sokolov2006.p58-61.north-afternoon (beside the infantry's attack, against Bagration (Sokolov)) |
-| `FORMATIONS.rivaud.track["0"].act` | data.js:396 | Behind Girzikowitz on I Corps' left (Stutterheim; the 30th Bulletin for the left); the place drawn, west of the village, is this map's | attributed | stut.p41.centre; corr11_1863.p449.centre |
-| `FORMATIONS.rivaud.track["3"].act` | data.js:398 | Crosses the brook by Girzikowitz with Soult's attack, toward the heights by Blasowitz (Stutterheim); Mikhailovsky-Danilevsky has part of th… | disputed | stut.p55-56.crossing (by Girzikowitz toward the Blasowitz heights); mikhailovsky1846.p255.rivaud-pratzen (part of the division sent ahead to Pratzen) |
-| `FORMATIONS.rivaud.track["6"].act` | data.js:399 | Near Blasowitz the Russian Guard runs at once into its skirmishers and Kellermann's light cavalry (Stutterheim); Schönhals has the Guard's … | disputed | stutterheim1806de.p56.rivaud-skirmishers (its skirmishers meet the Russian Guard near Blasowitz); schoenhals1873.p164.guard-blasowitz; thiebault3_1894.p466.second-reading (I Corps' 2nd division took no part) |
-| `FORMATIONS.drouet.track["0"].act` | data.js:408 | Where I Corps stood at dawn is disputed: in the second line behind Soult on 1 December (Savary), behind Girzikowitz (Stutterheim), in the G… | disputed | savary1828.p200-201.placement (in the second line behind Soult on 1 December); stut.p41.centre (behind Girzikowitz); marbot1891.p260.centre-ravine (in the Goldbach ravine with Soult's troops); mikhailovsky1844.p172.night-move (across the brook since the evening before) |
-| `FORMATIONS.drouet.track["6"].act` | data.js:411 | Meets the Russian Guard: Drouet's own memoir, as Sokolov quotes it, has his division called up to support the centre; Thiébault counts I Co… | disputed | sokolov2006.p53.guard-drouet (his division called up to support the centre (Drouet's memoir)); thiebault3_1894.p466.second-reading (I Corps' 2nd division took no part) |
-| `FORMATIONS.drouet.track["7"].act` | data.js:412 | Takes Vandamme's place on the plateau as Vandamme wheels toward Augezd (Schönhals; Ségur has Bernadotte left on the plateau); Savary has on… | disputed | schoenhals1873.p162.drouet-replaces-vandamme (takes Vandamme's place on the plateau); savary1828.p205-208.bernadotte-division (one of Bernadotte's divisions, unnamed, breaks the Guard infantry and goes back to its morning place); segur1873.p470-472.guard-bernadotte (Bernadotte left on the plateau) |
-| `FORMATIONS.guard_inf.track["0"].act` | data.js:426 | Formed in reserve around Napoleon's command post | unchecked |  |
-| `FORMATIONS.guard_inf.track["6"].act` | data.js:427 | Moves up onto the plateau behind the Guard cavalry; not engaged in the 30th Bulletin and Thiébault; Coignet, a grenadier of the foot Guard,… | disputed | schoenhals1873.p169.guard-infantry-not-engaged (not engaged); thiebault3_1894.p466.second-reading (took no part); coignet1909.p122.second-line (the Guard broke the Russian second line in the attack on the Pratzen (Coignet)); coignet1909.p121-123.guard-followed (not engaged against the Russian Guard (Coignet)); corr11_1863.p451.guard-centre-reserve (the reserve not engaged) |
-| `FORMATIONS.guard_inf.track["9"].act` | data.js:430 | At dusk in Soult's second line near Augezd, with the grenadiers, in Mikhailovsky-Danilevsky. Coignet, in its ranks, has it sleep on the pos… | disputed | md1844.p205-206.dusk (in Soult's second line near Augezd); coignet1909.p121-123.guard-followed (on the position the Russian Guard had held in the morning); segur1873.p470-472.guard-bernadotte (left on the plateau with Bernadotte) |
-| `FORMATIONS.guard_cav.track["6"].act` | data.js:439 | Rapp's counter-charge shatters the Chevalier Guard; Prince Repnin taken prisoner (the hour is disputed: about 13:00 or after in Rapp's own … | disputed | rapp1823.p60-62.une-heure (about one); corr11.9541.p451.guard-one (before one, by the order of the Bulletin's narrative (an inference)); corr11.9541.p452.rapp-repnin |
-| `FORMATIONS.c_gren.track["0"].act` | data.js:449 | Formed near the Zuran with the Guard | unchecked |  |
-| `FORMATIONS.c_gren.track["6"].act` | data.js:451 | Led about noon to a rise behind the brook and the plateau, by the Emperor's order (Ségur, who led them); Savary has part of them sent up be… | attributed | segur1873.p467-468.midi-bernadotte; savary1828.p205-208.bernadotte-division |
-| `FORMATIONS.c_gren.track["7"].act` | data.js:455 | Crosses the brook; whom it supported is disputed | interpretation | stutfr2.p115-116.chapel-note11; thiebault3_1894.p504.second-reading; segur1873.p469.grenadiers-duroc |
-| `FORMATIONS.c_gren.track["8"].act` | data.js:456 | Comes down toward the meres in support; whether the grenadiers fought is disputed: Schönhals has a brigade bar the Kobelnitz pond, but also… | disputed | schoenhals1873.p167-169.oudinot (a brigade bars the Kobelnitz pond; not in action); corr11_1863.p451.guard-centre-reserve (the reserve not engaged); thieb.p465-466.three-pm (not in action (Thiébault)) |
-| `FORMATIONS.ahq.track["0"].act` | data.js:468 | Kutuzov's headquarters at Krzenowitz, where the dispositions were read overnight. The emperors join the 4th Column on the plateau about 08:… | unchecked |  |
-| `FORMATIONS.ahq.track["3"].act` | data.js:469 | The Tsar has just ridden up and ordered the 4th Column forward (about 08:45; Russian Biographical Dictionary, 1903). Soult appears on the h… | attributed | stutterheim1806fr.p85-86.faire-face; rbs1903.p653.tsar-orders-iv-column; berg1871.p186.kutuzov-not-my-attack |
-| `FORMATIONS.ahq.track["4"].act` | data.js:470 | Kutuzov wounded in the cheek | unchecked |  |
-| `FORMATIONS.ahq.track["6"].act` | data.js:471 | Kutuzov, cut off from Austerlitz, goes down toward Hostieradek into the Littawa valley with Kamensky's two regiments (Mikhailovsky-Danilevs… | attributed | mikhailovsky1846.p253.order-to-retire; mat.p112.halb-vier; kutuzov1951.p266-267.ryazhsk-from-start; kutuzov1951.p267.lieven-two-hours |
-| `FORMATIONS.ahq.track["9"].act` | data.js:473 | At dusk on the way to the road to Hungary with the two regiments (Mikhailovsky-Danilevsky). How far they had come is this map's | attributed | mikhailovsky1844.p205.kutuzov-hungary-road |
-| `FORMATIONS.buxhowden.track["2"].act` | data.js:486 | Feeding all three columns into the Goldbach villages | unchecked |  |
-| `FORMATIONS.buxhowden.track["7"].act` | data.js:487 | Only now learns the plateau is lost | unchecked |  |
-| `FORMATIONS.buxhowden.track["8"].act` | data.js:488 | At the head of the left wing, gets past Augezd with the leading battalions (Schönhals; two of them in Mikhailovsky-Danilevsky) | attributed | schoenhals1873.p168.kienmayer-carneville; mikhailovsky1844.p204-205.kienmayer-augezd-dusk |
-| `FORMATIONS.buxhowden.track["9"].act` | data.js:489 | At dusk, with Langeron and two battalions, over the Litava and along its left bank toward Austerlitz (Mikhailovsky-Danilevsky). How far the… | attributed | mikhailovsky1844.p204-205.kienmayer-augezd-dusk |
-| `FORMATIONS.kienmayer.track["0"].act` | data.js:498 | Formed near Augezd before first light | unchecked |  |
-| `FORMATIONS.kienmayer.track["1"].act` | data.js:499 | Attacks the height in front of Telnitz, to open the defile for the I Column (Stutterheim) | attributed | stut1806de.p49-52.telnitz; stutterheim1806de.p50.kienmayer-telnitz-height |
-| `FORMATIONS.kienmayer.track["7"].act` | data.js:501 | Its cavalry formed beyond the Telnitz defile, west of the Goldbach, its battalions and guns in Telnitz (Stutterheim; Schönhals), until the … | attributed | stutterheim1806de.p53.cavalry-beyond-defile; schoenhals1873.p160.cavalry-through-telnitz; schoenhals1873.p168.kienmayer-carneville |
-| `FORMATIONS.kienmayer.track["8"].act` | data.js:506 | Kienmayer goes ahead with the Hessen-Homburg hussars to the heights between Satschan and Ottnitz, to keep open the one way of retreat left,… | attributed | stutterheim1806de.p75-77.kienmayer-ottnitz; schoenhals1873.p168.kienmayer-carneville; mikhailovsky1844.p204-205.kienmayer-augezd-dusk |
-| `FORMATIONS.kienmayer.track["9"].act` | data.js:508 | The Austrian cavalry is the rearguard of the retreat, which goes on through the night over Boschowitz; the French stay on the dam (Stutterh… | attributed | stutterheim1806de.p79.neuhof-boschowitz |
-| `FORMATIONS.dok.track["0"].act` | data.js:517 | At the southern end of the Pratzen plateau | unchecked |  |
-| `FORMATIONS.dok.track["1"].act` | data.js:519 | Leaves its camp at seven, as the disposition ordered, and descends toward the Goldbach (Buxhowden's report) | attributed | kutuzov1951.p241-242.buxhowden; kutuzov1951.p255-258.relation; mat1806.p101-106.disposition |
-| `FORMATIONS.dok.track["2"].act` | data.js:520 | Pushes into Telnitz behind Kienmayer | unchecked |  |
-| `FORMATIONS.dok.track["7"].act` | data.js:521 | Attacked from the west by Friant and from the rear off the heights | unchecked |  |
-| `FORMATIONS.dok.track["8"].act` | data.js:523 | Turned back from Augezd, which the French hold, it gathers on the plain between Telnitz and the Satschan mere, covered by the Austrian cava… | attributed | stutterheim1806de.p75-77.kienmayer-ottnitz; schoenhals1873.p168.kienmayer-carneville |
-| `FORMATIONS.dok.track["9"].act` | data.js:525 | Falls back over the height between Telnitz and Menitz and by the narrow dam between the two meres to Satschan, part of it over the ice, whi… | attributed | stutterheim1806de.p75-77.kienmayer-ottnitz; md1844.p203-204.guard-artillery; mikhailovsky1844.p204-205.kienmayer-augezd-dusk; stutterheim1806de.p79.neuhof-boschowitz |
-| `FORMATIONS.lang.track["0"].act` | data.js:536 | Formed on the plateau behind Dokhturov | unchecked |  |
-| `FORMATIONS.lang.track["2"].act` | data.js:539 | Storms Sokolnitz; Kamensky's brigade marches at the rear of the column | unchecked |  |
-| `FORMATIONS.lang.track["4"].act` | data.js:545 | Langeron rides back and sends reinforcements up the slope toward Kamensky. The accounts name the Kursk regiment: Mikhailovsky-Danilevsky ha… | disputed | md1844.p188-189.kamensky-kursk (up to 1,600 men lost); sokolov2006.p62.kursk-two-battalions (two battalions); schoenhals1873.p167.chapel-kamensky-kursk (left in reserve behind Sokolnitz); kutuzov1951.p235-236.return-killed-missing (1,276 killed and missing (the army's return)) |
-| `FORMATIONS.lang.track["7"].act` | data.js:546 | Driven back toward Sokolnitz; that Davout did it, about 12:30, is this map's reading | interpretation | kamensky1913.p33.langeron-remains-driven-in; md1844.p196.one-oclock |
-| `FORMATIONS.lang.track["9"].act` | data.js:549 | What is left of it goes back with Dokhturov by the dam between the meres (Schönhals); Langeron himself is with Buxhowden beyond Augezd (Mik… | attributed | schoenhals1873.p168.kienmayer-carneville; mikhailovsky1844.p204-205.kienmayer-augezd-dusk |
-| `FORMATIONS.kamensky.track["2"].act` | data.js:558 | Marching at the rear of Langeron's column | unchecked |  |
-| `FORMATIONS.kamensky.track["3"].act` | data.js:559 | Kamensky sees the French climbing behind him, sends word to Langeron and turns his brigade about, in Mikhailovsky-Danilevsky's account citi… | disputed | md1844.p186-187.kamensky~C1.10 (Kamensky on his own judgement); schoenhals1873.p161.kamensky-langeron (Langeron sent the brigade); kutuzov1951.p262.buxhowden-letter (Langeron sent the brigade); kutuzov1951.p255-258.relation (Kutuzov ordered it) |
-| `FORMATIONS.kamensky.track["4"].act` | data.js:562 | Attacks up to the crest; in Thiébault the 10e Légère, alone, faces the whole brigade | attributed | thieb.p469-472.kollowrath |
-| `FORMATIONS.kamensky.track["5"].act` | data.js:563 | Gives up the crest and goes down the slope | fact | md1844.p188-189.kamensky-kursk |
-| `FORMATIONS.kamensky.track["6"].act` | data.js:564 | Yielding to superior numbers, it comes down to the foot of the heights with Kutuzov and stands there facing the French until half past thre… | disputed | mat.p112.halb-vier (at the foot of the heights); kutuzov1951.p266-267.ryazhsk-from-start (at the foot of the heights); schoenhals1873.p162-163.two-hours (back over Augezd) |
-| `FORMATIONS.kamensky.track["9"].act` | data.js:566 | At dusk on the way to the road to Hungary with Kutuzov (Mikhailovsky-Danilevsky). How far it had come is this map's | attributed | mikhailovsky1844.p205.kutuzov-hungary-road |
-| `FORMATIONS.prz.track["0"].act` | data.js:577 | Camped by Pratzen, on the heights to the right of the village (Stutterheim; its commander's report has the camp by the village). How far fr… | attributed | stutterheim1806de.p38.iii-iv-columns-1dec; kutuzov1951.p269-270.przybyszewski |
-| `FORMATIONS.prz.track["1"].act` | data.js:580 | Leaves its camp at seven and passes through Pratzen, then goes over ploughland cut by ditches, not by the road (its commander's report) | attributed | kutuzov1951.p269-270.przybyszewski; schoenhals1873.p160.half-past-seven |
-| `FORMATIONS.prz.track["2"].act` | data.js:582 | Storms the castle grounds and the pheasantry | unchecked |  |
-| `FORMATIONS.prz.track["7"].act` | data.js:584 | Cut off by Soult from the east and Davout from the west | unchecked |  |
-| `FORMATIONS.prz.track["8"].act` | data.js:585 | Attempts to break out north toward Kobelnitz; the column disintegrates | attributed | kamensky1912.p63-64.state-council-place; kamensky1913.p36.all-the-testimony |
-| `FORMATIONS.prz.track["9"].act` | data.js:592 | Broken near Kobelnitz, most of it lost. Przybyszewski was later court-martialled. | interpretation | mikhailovsky1844.p200-201.kobelnitz-surrender; kamensky1913.p36.all-the-testimony; davout1885.no129.p212-213.sokolnitz-half-past-two; kamensky1913.p106.sentence-1810 |
-| `FORMATIONS.milo.track["0"].act` | data.js:607 | In two lines behind the III Column, which camped on the heights by Pratzen (Stutterheim; Schönhals); its distance from the village is this … | attributed | stutterheim1806de.p38.iii-iv-columns-1dec; schoenhals1873.p154.columns-1dec |
-| `FORMATIONS.milo.track["2"].act` | data.js:609 | Held up while Liechtenstein's cavalry crosses its front from left to right | unchecked |  |
-| `FORMATIONS.milo.track["3"].act` | data.js:610 | Arrives on the ground where the III Column had camped as the French are seen in a hollow before Pratzen (Stutterheim) | attributed | stut.p60-61.nine-pratzen |
-| `FORMATIONS.milo.track["4"].act` | data.js:611 | Rallied by Kutuzov, fights by Pratzen and is pushed back | fact | kutuzov1951.p230.miloradovich-eight; kutuzov1951.p231.miloradovich-into-austerlitz |
-| `FORMATIONS.milo.track["8"].act` | data.js:613 | Back across the brook, withdrawing on Austerlitz, where the Tsar orders Miloradovich to hold the town (his report; Mikhailovsky-Danilevsky)… | attributed | kutuzov1951.p231.miloradovich-into-austerlitz; mikhailovsky1844.p184-185.milo-austerlitz |
-| `FORMATIONS.kollo.track["2"].act` | data.js:624 | Waiting for Liechtenstein's cavalry to clear its front | unchecked |  |
-| `FORMATIONS.kollo.track["4"].act` | data.js:627 | Jurczek attacks the summit with Rottermund in support; the two sides briefly mistake each other's nationality | unchecked |  |
-| `FORMATIONS.kollo.track["5"].act` | data.js:628 | Fighting for the crest by the Pratzeberg; where each brigade stood no account read says. The accounts differ: Schönhals has the Austrians a… | disputed | schoenhals1873.p162.erstiegen (the height climbed in a second attack); thieb.p469-472.kollowrath (dispersed by the French guns) |
-| `FORMATIONS.kollo.track["6"].act` | data.js:629 | Both brigades fall back east off the plateau | fact | stutterheim1806fr.p93; stutterheim1806de.p66.iv-column-hodiegitz; schoenhals1873.p162-163.two-hours |
-| `FORMATIONS.lich.track["0"].act` | data.js:639 | Camped behind the 3rd Column; must ride north-west across the army's line of march | fact | mat1806.p101-106.disposition; stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann |
-| `FORMATIONS.lich.track["2"].act` | data.js:640 | Crosses the infantry's path; who waited is disputed | interpretation | stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann; md1844.p181.ninth-hour; mikhailovsky1844.p190.liechtenstein-third-column |
-| `FORMATIONS.lich.track["5"].act` | data.js:642 | Its Uhlans charge Kellermann's light horse through the French infantry and are met by the cavalry behind it, between Caffarelli's line and … | attributed | stutterheim1806de.p57-58.kellermann-caffarelli-line |
-| `FORMATIONS.bag.track["0"].act` | data.js:653 | Astride the Olmütz highway by the Posoritz post house, from which Stutterheim has him advance; his line reaches south toward Holubitz, held… | attributed | stutterheim1806de.p58.p70.posthaus |
-| `FORMATIONS.bag.track["5"].act` | data.js:655 | Seeks to occupy the heights by Bosenitz, north of the highway (Stutterheim); cannot get past the Santon battery | attributed | stutterheim1806de.p58.p70.posthaus |
-| `FORMATIONS.bag.track["6"].act` | data.js:657 | Falls back fighting as Blasowitz is lost (this map's sequence; Schönhals has its line broken later) | unchecked |  |
-| `FORMATIONS.bag.track["8"].act` | data.js:659 | On the height toward Rausnitz, covering the Allied right (Schönhals); he is behind Austerlitz at six in Stutterheim, the hour Schönhals has… | attributed | schoenhals1873.p165-166.bagration; stut.p71.bagration-six |
-| `FORMATIONS.rg_inf.track["0"].act` | data.js:680 | In camp on the height between Austerlitz and Krzenowitz (the official report; Stutterheim; Schönhals). The disposition orders it at daybrea… | attributed | materialien1806.p114.guard-camp-into-line; stutterheim1806de.p39.guard-camp-1dec; schoenhals1873.p154.guard-camp-1dec; kutuzov1951.p226.disposition-guard; materialien1806.p106.reserve-guard-retreat |
-| `FORMATIONS.rg_inf.track["5"].act` | data.js:681 | Where it stood is divided: on the heights by Blasowitz and Krug, its jägers in Blasowitz, in Stutterheim, Schönhals and the official report… | disputed | materialien1806.p114.guard-camp-into-line (on the heights by Blasowitz and Krug, its jägers in Blasowitz); stutterheim1806de.p56.reserve-blasowitz (on the heights by Blasowitz and Krug, its jägers in Blasowitz); mikhailovsky1844.p190-192.guard-walkmuehle-blasowitz (across the brook at the Walk-Mühle, about a verst beyond); sokolov2006.p49.guard-walkmuehle (across the brook at the Walk-Mühle, about a verst beyond) |
-| `FORMATIONS.rg_inf.track["6"].act` | data.js:685 | Attacks Vandamme and overthrows the first two French columns with the bayonet (Mikhailovsky-Danilevsky); the Life Guard Horse cuts down a b… | attributed | mikhailovsky1846.p259.guard-columns (the Guard infantry overthrew the first two French columns with the bayonet); schoenhals1873.p164.guard-blasowitz; mat1806.p114-118.guardreport |
-| `FORMATIONS.rg_inf.track["7"].act` | data.js:688 | Driven off the plateau by the French Guard cavalry; Ségur has Bernadotte about to complete its defeat, and Savary one of his divisions brea… | attributed | segur1873.p470-472.guard-bernadotte (Bernadotte about to complete its defeat); savary1828.p205-208.bernadotte-division; schoenhals1873.p164.guard-blasowitz |
-| `FORMATIONS.rg_cav.track["0"].act` | data.js:696 | In camp with the Guard infantry on the height between Austerlitz and Krzenowitz. The Chevalier Guard, with the Life Grenadiers in Maliutin'… | attributed | materialien1806.p114.guard-camp-into-line; sokolov2006.p56.chevalier-guard-walkmuehle |
-| `FORMATIONS.rg_cav.track["6"].act` | data.js:697 | The Guard cavalry takes the eagle of the 4th Line (the Life Guard Horse in Stutterheim and an Allied report of 1806, the Chevalier Guards i… | disputed | stutterheim1806de.p69.adler-rueckzug (the Life Guard Horse took the eagle); marbot1891.p260.eagle (the Chevalier Guards took it); materialien1806.p118-119.einzige-trophaee (the Life Guard Horse took the eagle (an Allied report of 1806)) |
+| `FORMATIONS.gqg.track["0"].act` | data.js:162 | On the height of his bivouac, taken here to be the Zuran: 'la butte' of the orders of 1 December, 'the barrow by Schlapanitz' in Mikhailovs… | attributed | corr11.p441.butte-reread; md1844.p177.kurgan-sun; corr11.p443.seven-thirty-reread; sokolov2006.p41 |
+| `FORMATIONS.gqg.track["3"].act` | data.js:163 | Releases Soult against the heights; a memoir anecdote, as Thiébault tells it, has him wait a further quarter of an hour first | unchecked |  |
+| `FORMATIONS.gqg.track["6"].act` | data.js:165 | Moves forward from the Zuran to the plateau | fact | segur1873.p467-468.midi-bernadotte |
+| `FORMATIONS.gqg.track["7"].act` | data.js:166 | Orders the centre to wheel south onto Buxhowden's rear | unchecked |  |
+| `FORMATIONS.gqg.track["8"].act` | data.js:167 | At the chapel of St Anthony above Augezd, having come from the Pratzen with the Guard cavalry and artillery (Schönhals; a note of 1806, by … | attributed | schoen.p167.kapelle; stutfr2.p115-116.chapel-note11; md1844.p203-204.guard-artillery; thiebault3_1894.p506.napoleon-annotated-stutterheim |
+| `FORMATIONS.heightguns.track["7"].act` | data.js:184 | Unlimbers on the southern shoulder of the plateau as the centre wheels | unchecked |  |
+| `FORMATIONS.heightguns.track["8"].act` | data.js:187 | Artillery of IV Corps and of the Guard, brought onto the height above Augezd (Schönhals), fires down onto the causeway and the frozen mere;… | attributed | schoen.p168.artillery-iv-garde; md1844.p203-204.guard-artillery |
+| `FORMATIONS.heightguns.track["9"].act` | data.js:188 | Ceases fire at nightfall | unchecked |  |
+| `FORMATIONS.sthilaire.track["0"].act` | data.js:196 | In the valley by Puntowitz or Kobelnitz, in the fog; Ségur has it burst out to attack | attributed | segur1873.p466.huit-heures; schoenhals1873.p158.soult-puntowitz; thieb.p448.date-29; thiebault3_1894.p455-456.kobelnitz-assembly |
+| `FORMATIONS.sthilaire.track["2"].act` | data.js:197 | Forms in the Goldbach valley for the attack | unchecked |  |
+| `FORMATIONS.sthilaire.track["3"].act` | data.js:199 | Climbs the western slope; Thiébault clears Pratzen village, the 10e Légère pushes for the summit | unchecked |  |
+| `FORMATIONS.sthilaire.track["4"].act` | data.js:200 | Fights off Kamensky's brigade, then Jurczek's Austrians; as Thiébault tells it, Saint-Hilaire proposed falling back before Colonel Pouzet o… | attributed | thiebault3_1894.p475-476.pouzet |
+| `FORMATIONS.sthilaire.track["5"].act` | data.js:201 | Consolidating on the summit with Levasseur's brigade attached | unchecked |  |
+| `FORMATIONS.sthilaire.track["6"].act` | data.js:202 | Faces east while Vandamme is attacked to the north | unchecked |  |
+| `FORMATIONS.sthilaire.track["7"].act` | data.js:204 | Wheels south off the heights toward Sokolnitz and Telnitz | unchecked |  |
+| `FORMATIONS.sthilaire.track["8"].act` | data.js:205 | Closes on Sokolnitz from the east while Davout presses from the west | unchecked |  |
+| `FORMATIONS.sthilaire.track["9"].act` | data.js:206 | Holds the ground between Telnitz and Augezd | unchecked |  |
+| `FORMATIONS.vandamme.track["0"].act` | data.js:214 | In the Goldbach valley between Puntowitz and Girzikowitz, on Saint-Hilaire's left, hidden by the fog. Where it stood is disputed: Stutterhe… | disputed | stut.p55-56.crossing (in the valley by Kobelnitz); mikhailovsky1844.p172.night-move (already across the brook); corr11_1863.p449-450.line-legrand-sokolnitz; stut.p41.centre; schoenhals1873.p158.line; schoenhals1873.p158.soult-puntowitz |
+| `FORMATIONS.vandamme.track["2"].act` | data.js:215 | Forms in the Goldbach valley | unchecked |  |
+| `FORMATIONS.vandamme.track["3"].act` | data.js:217 | Climbs toward Stare Vinohrady, the 'old vineyards' (whether vines stood there in 1805 is not established) | unchecked |  |
+| `FORMATIONS.vandamme.track["4"].act` | data.js:218 | Consolidates on the Old Vineyards, facing east | unchecked |  |
+| `FORMATIONS.vandamme.track["6"].act` | data.js:219 | Struck by the Russian Imperial Guard; two battalions broken, and the eagle of the 4th Line taken by the Guard cavalry | unchecked |  |
+| `FORMATIONS.vandamme.track["7"].act` | data.js:221 | Turns south with Saint-Hilaire toward the Allied rear | unchecked |  |
+| `FORMATIONS.vandamme.track["8"].act` | data.js:222 | Takes the height by the chapel above Augezd and then the village, closing the way south past it (Stutterheim; Schönhals) | attributed | stut.p74-75.kapelle-teich; schoenhals1873.p168.kienmayer-carneville |
+| `FORMATIONS.vandamme.track["9"].act` | data.js:223 | Holds the Augezd defile | unchecked |  |
+| `FORMATIONS.legrand.track["0"].act` | data.js:231 | Strung out along the stream; skirmishing through the night | unchecked |  |
+| `FORMATIONS.legrand.track["1"].act` | data.js:232 | Holds Telnitz and Sokolnitz with strong detachments (Stutterheim); at Telnitz the 3e de Ligne meets the attack (Davout) | attributed | stutterheim1806de.p41-42.soult-line; davout1885.no123.p192-193.plus-belle-resistance |
+| `FORMATIONS.legrand.track["2"].act` | data.js:233 | Fights for Sokolnitz village and the castle | fact | corr11_1863.p449-450.line-legrand-sokolnitz; davout1885.no127.p203.margaron-legrand; davout1885.no127.p204-205.legrand-behind-sokolnitz |
+| `FORMATIONS.legrand.track["4"].act` | data.js:234 | Behind Sokolnitz, on the left of Davout's line (Davout's report); Levasseur's brigade marches up onto the Pratzeberg from the Kobelnitz sid… | attributed | schoenhals1873.p161.levasseur; davout1885.no127.p204-205.legrand-behind-sokolnitz; thiebault3_1894.p473.levasseur-reserve-hidden |
+| `FORMATIONS.legrand.track["7"].act` | data.js:239 | Presses east to the stream at Sokolnitz as the trap closes | unchecked |  |
+| `FORMATIONS.legrand.track["8"].act` | data.js:244 | Closes on Telnitz | interpretation | bigarre1893.p177-178.telnitz-augezd-lake; ducasse1870.p154-156.vandamme-division |
+| `FORMATIONS.friant.track["0"].act` | data.js:260 | At Raigern since the night of 1 December, 8 km south-west of Telnitz and just beyond the map edge, after about 115 km from Vienna in under … | attributed | sokolov2006.p19-61; thiers1845.p296.marche-etonnante |
+| `FORMATIONS.friant.track["1"].act` | data.js:262 | Marching from Raigern toward Telnitz | unchecked |  |
+| `FORMATIONS.friant.track["3"].act` | data.js:264 | Heudelet's brigade retakes Telnitz, then loses it again: in Davout's report a French regiment, not recognising it in the fog, fired on it, … | attributed | davout1885.no127.p202-204; davout1885.p202-204.report-26dec |
+| `FORMATIONS.friant.track["5"].act` | data.js:265 | Lochet's and Kister's brigades take and retake Sokolnitz against Langeron's and Przybyszewski's columns, Heudelet's brigade before Telnitz … | attributed | davout1885.no123.p192-193.plus-belle-resistance; davout1885.no126.p199-200.sokolnitz-menitz; davout1885.no130.p214-215.friant-heudelet-sokolnitz |
+| `FORMATIONS.friant.track["7"].act` | data.js:266 | Resumes the offensive at about 12:30 as the trap closes | unchecked |  |
+| `FORMATIONS.friant.track["8"].act` | data.js:267 | At Sokolnitz: the 48e holds nearly the whole village, the rest on the height before it, the Russians still in the castle and its park (Davo… | attributed | davout1885.no129.p212-213.half-past-two-sokolnitz; davout1885.no129.p212-213.sokolnitz-half-past-two |
+| `FORMATIONS.friant.track["9"].act` | data.js:268 | Where it stood at nightfall is disputed: Davout's report takes his divisions through Menitz to a league beyond on the Neuhof road, beyond t… | disputed | davout1885.no127.p204-206.sokolnitz-menitz-neuhof (through Menitz to a league beyond on the Neuhof road); md1844.p205-206.dusk (Davout at Telnitz and Sokolnitz) |
+| `FORMATIONS.bourcier.track["3"].act` | data.js:280 | Up from Raigern with Friant's division, as Mikhailovsky-Danilevsky has Davout come; the screen south of Telnitz is this map's | attributed | md1844.p178-179.davout-telnitz; davout1885.no127.p203-206.bourcier-right-friant-menitz |
+| `FORMATIONS.bourcier.track["8"].act` | data.js:282 | On Davout's right before Telnitz, covered by a brook; its first line charges there, two regiments sent to a defile on Friant's left (Davout… | attributed | davout1885.no126.p199-201.bourcier-friant-afternoon; davout1885.no127.p203-206.bourcier-right-friant-menitz; davout1885.no131.p219-224.bourcier-defile-melnitz |
+| `FORMATIONS.bourcier.track["9"].act` | data.js:283 | Its place at nightfall is this map's: Davout's report takes his divisions through Menitz to a league beyond, and Sokolov has Bourcier move … | attributed | davout1885.no127.p203-206.bourcier-right-friant-menitz; sokolov2006.p71.friant-bourcier-menitz |
+| `FORMATIONS.caffarelli.track["0"].act` | data.js:300 | Forward, to the right of the road and level with the Santon, by the order of 1 December | attributed | corr11.p441.butte-reread |
+| `FORMATIONS.caffarelli.track["5"].act` | data.js:302 | Sent toward Blasowitz, to cut Bagration off from the centre (Mikhailovsky-Danilevsky) | attributed | mikhailovsky1844.p190.caffarelli-kellermann-blasowitz |
+| `FORMATIONS.caffarelli.track["7"].act` | data.js:304 | Back with Lannes, attacks Bagration's left; the jägers holding Krug and Holubitz are driven out (Stutterheim; Mikhailovsky-Danilevsky; Schö… | attributed | stutterheim1806de.p70-71.lannes-krug-holubitz; mikhailovsky1844.p195-197.lannes-krug-holubitz; schoenhals1873.p163-165.blaziowitz-kruch-caffarelli |
+| `FORMATIONS.caffarelli.track["8"].act` | data.js:305 | Follows Bagration's withdrawal toward Rausnitz with Suchet (Schönhals; Mikhailovsky-Danilevsky); the Allied report has a French line from t… | attributed | schoenhals1873.p166.posthaus-suchet; md1844.p198.bagration; mat.p118-119.report-evening |
+| `FORMATIONS.caffarelli.track["9"].act` | data.js:306 | Its place at nightfall is this map's: no reading places the division then | unchecked |  |
+| `FORMATIONS.suchet.track["0"].act` | data.js:316 | Formed south of the road, on its right as ordered the evening before, level with the fortified hill | attributed | corr11.p441.butte-reread |
+| `FORMATIONS.suchet.track["5"].act` | data.js:318 | Advances astride the highway toward the post house | unchecked |  |
+| `FORMATIONS.santon.track["0"].act` | data.js:335 | Holding the fortified hill north of the highway with eighteen guns | unchecked |  |
+| `FORMATIONS.santon.track["5"].act` | data.js:337 | Its battery enfilades Bagration's attacks along the road | unchecked |  |
+| `FORMATIONS.santon.track["9"].act` | data.js:338 | Held the hill from first light to last without being taken | unchecked |  |
+| `FORMATIONS.kellermann.track["0"].act` | data.js:351 | Forward of the infantry on the open ground | unchecked |  |
+| `FORMATIONS.kellermann.track["5"].act` | data.js:352 | First into the cavalry melee; falls back through the infantry to reform | unchecked |  |
+| `FORMATIONS.nansouty.track["5"].act` | data.js:362 | Charges Liechtenstein's and Uvarov's cavalry | unchecked |  |
+| `FORMATIONS.dhautpoul.track["5"].act` | data.js:372 | Charges horse in Thiers, foot in Schönhals | disputed | thiers1847.p318-320.santon-lannes-orders-cuirassiers (with Nansouty against the Allied horse (Thiers)); schoenhals1873.p165-166.bagration (against Bagration's infantry (Schönhals)); sokolov2006.p58-61.north-afternoon (beside the infantry's attack, against Bagration (Sokolov)) |
+| `FORMATIONS.rivaud.track["0"].act` | data.js:397 | Behind Girzikowitz on I Corps' left (Stutterheim; the 30th Bulletin for the left); the place drawn, west of the village, is this map's | attributed | stut.p41.centre; corr11_1863.p449.centre |
+| `FORMATIONS.rivaud.track["3"].act` | data.js:399 | Crosses the brook by Girzikowitz with Soult's attack, toward the heights by Blasowitz (Stutterheim); Mikhailovsky-Danilevsky has part of th… | disputed | stut.p55-56.crossing (by Girzikowitz toward the Blasowitz heights); mikhailovsky1846.p255.rivaud-pratzen (part of the division sent ahead to Pratzen) |
+| `FORMATIONS.rivaud.track["6"].act` | data.js:400 | Near Blasowitz the Russian Guard runs at once into its skirmishers and Kellermann's light cavalry (Stutterheim); Schönhals has the Guard's … | disputed | stutterheim1806de.p56.rivaud-skirmishers (its skirmishers meet the Russian Guard near Blasowitz); schoenhals1873.p164.guard-blasowitz; thiebault3_1894.p466.second-reading (I Corps' 2nd division took no part) |
+| `FORMATIONS.drouet.track["0"].act` | data.js:409 | Where I Corps stood at dawn is disputed: in the second line behind Soult on 1 December (Savary), behind Girzikowitz (Stutterheim), in the G… | disputed | savary1828.p200-201.placement (in the second line behind Soult on 1 December); stut.p41.centre (behind Girzikowitz); marbot1891.p260.centre-ravine (in the Goldbach ravine with Soult's troops); mikhailovsky1844.p172.night-move (across the brook since the evening before) |
+| `FORMATIONS.drouet.track["6"].act` | data.js:412 | Meets the Russian Guard: Drouet's own memoir, as Sokolov quotes it, has his division called up to support the centre; Thiébault counts I Co… | disputed | sokolov2006.p53.guard-drouet (his division called up to support the centre (Drouet's memoir)); thiebault3_1894.p466.second-reading (I Corps' 2nd division took no part) |
+| `FORMATIONS.drouet.track["7"].act` | data.js:413 | Takes Vandamme's place on the plateau as Vandamme wheels toward Augezd (Schönhals; Ségur has Bernadotte left on the plateau); Savary has on… | disputed | schoenhals1873.p162.drouet-replaces-vandamme (takes Vandamme's place on the plateau); savary1828.p205-208.bernadotte-division (one of Bernadotte's divisions, unnamed, breaks the Guard infantry and goes back to its morning place); segur1873.p470-472.guard-bernadotte (Bernadotte left on the plateau) |
+| `FORMATIONS.guard_inf.track["0"].act` | data.js:427 | Formed in reserve around Napoleon's command post | unchecked |  |
+| `FORMATIONS.guard_inf.track["6"].act` | data.js:428 | Moves up onto the plateau behind the Guard cavalry; not engaged in the 30th Bulletin and Thiébault; Coignet, a grenadier of the foot Guard,… | disputed | schoenhals1873.p169.guard-infantry-not-engaged (not engaged); thiebault3_1894.p466.second-reading (took no part); coignet1909.p122.second-line (the Guard broke the Russian second line in the attack on the Pratzen (Coignet)); coignet1909.p121-123.guard-followed (not engaged against the Russian Guard (Coignet)); corr11_1863.p451.guard-centre-reserve (the reserve not engaged) |
+| `FORMATIONS.guard_inf.track["9"].act` | data.js:431 | At dusk in Soult's second line near Augezd, with the grenadiers, in Mikhailovsky-Danilevsky. Coignet, in its ranks, has it sleep on the pos… | disputed | md1844.p205-206.dusk (in Soult's second line near Augezd); coignet1909.p121-123.guard-followed (on the position the Russian Guard had held in the morning); segur1873.p470-472.guard-bernadotte (left on the plateau with Bernadotte) |
+| `FORMATIONS.guard_cav.track["6"].act` | data.js:440 | Rapp's counter-charge shatters the Chevalier Guard; Prince Repnin taken prisoner (the hour is disputed: about 13:00 or after in Rapp's own … | disputed | rapp1823.p60-62.une-heure (about one); corr11.9541.p451.guard-one (before one, by the order of the Bulletin's narrative (an inference)); corr11.9541.p452.rapp-repnin |
+| `FORMATIONS.c_gren.track["0"].act` | data.js:450 | Formed near the Zuran with the Guard | unchecked |  |
+| `FORMATIONS.c_gren.track["6"].act` | data.js:452 | Led about noon to a rise behind the brook and the plateau, by the Emperor's order (Ségur, who led them); Savary has part of them sent up be… | attributed | segur1873.p467-468.midi-bernadotte; savary1828.p205-208.bernadotte-division |
+| `FORMATIONS.c_gren.track["7"].act` | data.js:456 | Crosses the brook; whom it supported is disputed | interpretation | stutfr2.p115-116.chapel-note11; thiebault3_1894.p504.second-reading; segur1873.p469.grenadiers-duroc |
+| `FORMATIONS.c_gren.track["8"].act` | data.js:457 | Comes down toward the meres in support; whether the grenadiers fought is disputed: Schönhals has a brigade bar the Kobelnitz pond, but also… | disputed | schoenhals1873.p167-169.oudinot (a brigade bars the Kobelnitz pond; not in action); corr11_1863.p451.guard-centre-reserve (the reserve not engaged); thieb.p465-466.three-pm (not in action (Thiébault)) |
+| `FORMATIONS.ahq.track["0"].act` | data.js:469 | Kutuzov's headquarters at Krzenowitz, where the dispositions were read overnight. The emperors join the 4th Column on the plateau about 08:… | unchecked |  |
+| `FORMATIONS.ahq.track["3"].act` | data.js:470 | The Tsar has just ridden up and ordered the 4th Column forward (about 08:45; Russian Biographical Dictionary, 1903). Soult appears on the h… | attributed | stutterheim1806fr.p85-86.faire-face; rbs1903.p653.tsar-orders-iv-column; berg1871.p186.kutuzov-not-my-attack |
+| `FORMATIONS.ahq.track["4"].act` | data.js:471 | Kutuzov wounded in the cheek | unchecked |  |
+| `FORMATIONS.ahq.track["6"].act` | data.js:472 | Kutuzov, cut off from Austerlitz, goes down toward Hostieradek into the Littawa valley with Kamensky's two regiments (Mikhailovsky-Danilevs… | attributed | mikhailovsky1846.p253.order-to-retire; mat.p112.halb-vier; kutuzov1951.p266-267.ryazhsk-from-start; kutuzov1951.p267.lieven-two-hours |
+| `FORMATIONS.ahq.track["9"].act` | data.js:474 | At dusk on the way to the road to Hungary with the two regiments (Mikhailovsky-Danilevsky). How far they had come is this map's | attributed | mikhailovsky1844.p205.kutuzov-hungary-road |
+| `FORMATIONS.buxhowden.track["2"].act` | data.js:487 | Feeding all three columns into the Goldbach villages | unchecked |  |
+| `FORMATIONS.buxhowden.track["7"].act` | data.js:488 | Only now learns the plateau is lost | unchecked |  |
+| `FORMATIONS.buxhowden.track["8"].act` | data.js:489 | At the head of the left wing, gets past Augezd with the leading battalions (Schönhals; two of them in Mikhailovsky-Danilevsky) | attributed | schoenhals1873.p168.kienmayer-carneville; mikhailovsky1844.p204-205.kienmayer-augezd-dusk |
+| `FORMATIONS.buxhowden.track["9"].act` | data.js:490 | At dusk, with Langeron and two battalions, over the Litava and along its left bank toward Austerlitz (Mikhailovsky-Danilevsky). How far the… | attributed | mikhailovsky1844.p204-205.kienmayer-augezd-dusk |
+| `FORMATIONS.kienmayer.track["0"].act` | data.js:499 | Formed near Augezd before first light | unchecked |  |
+| `FORMATIONS.kienmayer.track["1"].act` | data.js:500 | Attacks the height in front of Telnitz, to open the defile for the I Column (Stutterheim) | attributed | stut1806de.p49-52.telnitz; stutterheim1806de.p50.kienmayer-telnitz-height |
+| `FORMATIONS.kienmayer.track["7"].act` | data.js:502 | Its cavalry formed beyond the Telnitz defile, west of the Goldbach, its battalions and guns in Telnitz (Stutterheim; Schönhals), until the … | attributed | stutterheim1806de.p53.cavalry-beyond-defile; schoenhals1873.p160.cavalry-through-telnitz; schoenhals1873.p168.kienmayer-carneville |
+| `FORMATIONS.kienmayer.track["8"].act` | data.js:507 | Kienmayer goes ahead with the Hessen-Homburg hussars to the heights between Satschan and Ottnitz, to keep open the one way of retreat left,… | attributed | stutterheim1806de.p75-77.kienmayer-ottnitz; schoenhals1873.p168.kienmayer-carneville; mikhailovsky1844.p204-205.kienmayer-augezd-dusk |
+| `FORMATIONS.kienmayer.track["9"].act` | data.js:509 | The Austrian cavalry is the rearguard of the retreat, which goes on through the night over Boschowitz; the French stay on the dam (Stutterh… | attributed | stutterheim1806de.p79.neuhof-boschowitz |
+| `FORMATIONS.dok.track["0"].act` | data.js:518 | At the southern end of the Pratzen plateau | unchecked |  |
+| `FORMATIONS.dok.track["1"].act` | data.js:520 | Leaves its camp at seven, as the disposition ordered, and descends toward the Goldbach (Buxhowden's report) | attributed | kutuzov1951.p241-242.buxhowden; kutuzov1951.p255-258.relation; mat1806.p101-106.disposition |
+| `FORMATIONS.dok.track["2"].act` | data.js:521 | Pushes into Telnitz behind Kienmayer | unchecked |  |
+| `FORMATIONS.dok.track["7"].act` | data.js:522 | Attacked from the west by Friant and from the rear off the heights | unchecked |  |
+| `FORMATIONS.dok.track["8"].act` | data.js:524 | Turned back from Augezd, which the French hold, it gathers on the plain between Telnitz and the Satschan mere, covered by the Austrian cava… | attributed | stutterheim1806de.p75-77.kienmayer-ottnitz; schoenhals1873.p168.kienmayer-carneville |
+| `FORMATIONS.dok.track["9"].act` | data.js:526 | Falls back over the height between Telnitz and Menitz and by the narrow dam between the two meres to Satschan, part of it over the ice, whi… | attributed | stutterheim1806de.p75-77.kienmayer-ottnitz; md1844.p203-204.guard-artillery; mikhailovsky1844.p204-205.kienmayer-augezd-dusk; stutterheim1806de.p79.neuhof-boschowitz |
+| `FORMATIONS.lang.track["0"].act` | data.js:537 | Formed on the plateau behind Dokhturov | unchecked |  |
+| `FORMATIONS.lang.track["2"].act` | data.js:540 | Storms Sokolnitz; Kamensky's brigade marches at the rear of the column | unchecked |  |
+| `FORMATIONS.lang.track["4"].act` | data.js:546 | Langeron rides back and sends reinforcements up the slope toward Kamensky. The accounts name the Kursk regiment: Mikhailovsky-Danilevsky ha… | disputed | md1844.p188-189.kamensky-kursk (up to 1,600 men lost); sokolov2006.p62.kursk-two-battalions (two battalions); schoenhals1873.p167.chapel-kamensky-kursk (left in reserve behind Sokolnitz); kutuzov1951.p235-236.return-killed-missing (1,276 killed and missing (the army's return)) |
+| `FORMATIONS.lang.track["7"].act` | data.js:547 | Driven back toward Sokolnitz; that Davout did it, about 12:30, is this map's reading | interpretation | kamensky1913.p33.langeron-remains-driven-in; md1844.p196.one-oclock |
+| `FORMATIONS.lang.track["9"].act` | data.js:550 | What is left of it goes back with Dokhturov by the dam between the meres (Schönhals); Langeron himself is with Buxhowden beyond Augezd (Mik… | attributed | schoenhals1873.p168.kienmayer-carneville; mikhailovsky1844.p204-205.kienmayer-augezd-dusk |
+| `FORMATIONS.kamensky.track["2"].act` | data.js:559 | Marching at the rear of Langeron's column | unchecked |  |
+| `FORMATIONS.kamensky.track["3"].act` | data.js:562 | Kamensky sees the French climbing behind him, sends word to Langeron and turns his brigade about, in Mikhailovsky-Danilevsky's account citi… | disputed | md1844.p186-187.kamensky~C1.10 (Kamensky on his own judgement); schoenhals1873.p161.kamensky-langeron (Langeron sent the brigade); kutuzov1951.p262.buxhowden-letter (Langeron sent the brigade); kutuzov1951.p255-258.relation (Kutuzov ordered it) |
+| `FORMATIONS.kamensky.track["4"].act` | data.js:567 | Attacks up to the crest; in Thiébault the 10e Légère, alone, faces the whole brigade | attributed | thieb.p469-472.kollowrath |
+| `FORMATIONS.kamensky.track["5"].act` | data.js:568 | Gives up the crest and goes down the slope | fact | md1844.p188-189.kamensky-kursk |
+| `FORMATIONS.kamensky.track["6"].act` | data.js:569 | Yielding to superior numbers, it comes down to the foot of the heights with Kutuzov and stands there facing the French until half past thre… | disputed | mat.p112.halb-vier (at the foot of the heights); kutuzov1951.p266-267.ryazhsk-from-start (at the foot of the heights); schoenhals1873.p162-163.two-hours (back over Augezd) |
+| `FORMATIONS.kamensky.track["9"].act` | data.js:571 | At dusk on the way to the road to Hungary with Kutuzov (Mikhailovsky-Danilevsky). How far it had come is this map's | attributed | mikhailovsky1844.p205.kutuzov-hungary-road |
+| `FORMATIONS.prz.track["0"].act` | data.js:582 | Camped by Pratzen, on the heights to the right of the village (Stutterheim; its commander's report has the camp by the village). How far fr… | attributed | stutterheim1806de.p38.iii-iv-columns-1dec; kutuzov1951.p269-270.przybyszewski |
+| `FORMATIONS.prz.track["1"].act` | data.js:585 | Leaves its camp at seven and passes through Pratzen, then goes over ploughland cut by ditches, not by the road (its commander's report) | attributed | kutuzov1951.p269-270.przybyszewski; schoenhals1873.p160.half-past-seven |
+| `FORMATIONS.prz.track["2"].act` | data.js:587 | Storms the castle grounds and the pheasantry | unchecked |  |
+| `FORMATIONS.prz.track["7"].act` | data.js:589 | Cut off by Soult from the east and Davout from the west | unchecked |  |
+| `FORMATIONS.prz.track["8"].act` | data.js:590 | Attempts to break out north toward Kobelnitz; the column disintegrates | attributed | kamensky1912.p63-64.state-council-place; kamensky1913.p36.all-the-testimony |
+| `FORMATIONS.prz.track["9"].act` | data.js:597 | Broken near Kobelnitz, most of it lost. Przybyszewski was later court-martialled. | interpretation | mikhailovsky1844.p200-201.kobelnitz-surrender; kamensky1913.p36.all-the-testimony; davout1885.no129.p212-213.sokolnitz-half-past-two; kamensky1913.p106.sentence-1810 |
+| `FORMATIONS.milo.track["0"].act` | data.js:612 | In two lines behind the III Column, which camped on the heights by Pratzen (Stutterheim; Schönhals); its distance from the village is this … | attributed | stutterheim1806de.p38.iii-iv-columns-1dec; schoenhals1873.p154.columns-1dec |
+| `FORMATIONS.milo.track["2"].act` | data.js:614 | Held up while Liechtenstein's cavalry crosses its front from left to right | unchecked |  |
+| `FORMATIONS.milo.track["3"].act` | data.js:615 | Arrives on the ground where the III Column had camped as the French are seen in a hollow before Pratzen (Stutterheim) | attributed | stut.p60-61.nine-pratzen |
+| `FORMATIONS.milo.track["4"].act` | data.js:616 | Rallied by Kutuzov, fights by Pratzen and is pushed back | fact | kutuzov1951.p230.miloradovich-eight; kutuzov1951.p231.miloradovich-into-austerlitz |
+| `FORMATIONS.milo.track["8"].act` | data.js:618 | Back across the brook, withdrawing on Austerlitz, where the Tsar orders Miloradovich to hold the town (his report; Mikhailovsky-Danilevsky)… | attributed | kutuzov1951.p231.miloradovich-into-austerlitz; mikhailovsky1844.p184-185.milo-austerlitz |
+| `FORMATIONS.kollo.track["2"].act` | data.js:629 | Waiting for Liechtenstein's cavalry to clear its front | unchecked |  |
+| `FORMATIONS.kollo.track["4"].act` | data.js:632 | Jurczek attacks the summit with Rottermund in support; the two sides briefly mistake each other's nationality | unchecked |  |
+| `FORMATIONS.kollo.track["5"].act` | data.js:633 | Fighting for the crest by the Pratzeberg; where each brigade stood no account read says. The accounts differ: Schönhals has the Austrians a… | disputed | schoenhals1873.p162.erstiegen (the height climbed in a second attack); thieb.p469-472.kollowrath (dispersed by the French guns) |
+| `FORMATIONS.kollo.track["6"].act` | data.js:634 | Both brigades fall back east off the plateau | fact | stutterheim1806fr.p93; stutterheim1806de.p66.iv-column-hodiegitz; schoenhals1873.p162-163.two-hours |
+| `FORMATIONS.lich.track["0"].act` | data.js:644 | Camped behind the 3rd Column; must ride north-west across the army's line of march | fact | mat1806.p101-106.disposition; stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann |
+| `FORMATIONS.lich.track["2"].act` | data.js:645 | Crosses the infantry's path; who waited is disputed | interpretation | stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann; md1844.p181.ninth-hour; mikhailovsky1844.p190.liechtenstein-third-column |
+| `FORMATIONS.lich.track["5"].act` | data.js:647 | Its Uhlans charge Kellermann's light horse through the French infantry and are met by the cavalry behind it, between Caffarelli's line and … | attributed | stutterheim1806de.p57-58.kellermann-caffarelli-line |
+| `FORMATIONS.bag.track["0"].act` | data.js:658 | Astride the Olmütz highway by the Posoritz post house, from which Stutterheim has him advance; his line reaches south toward Holubitz, held… | attributed | stutterheim1806de.p58.p70.posthaus |
+| `FORMATIONS.bag.track["5"].act` | data.js:660 | Seeks to occupy the heights by Bosenitz, north of the highway (Stutterheim); cannot get past the Santon battery | attributed | stutterheim1806de.p58.p70.posthaus |
+| `FORMATIONS.bag.track["6"].act` | data.js:661 | Falls back fighting after Blasowitz is lost (this map's sequence; Schönhals has its line broken later) | unchecked |  |
+| `FORMATIONS.bag.track["8"].act` | data.js:665 | On the height toward Rausnitz, covering the Allied right (Schönhals); he is behind Austerlitz at six in Stutterheim, the hour Schönhals has… | attributed | schoenhals1873.p165-166.bagration; stut.p71.bagration-six |
+| `FORMATIONS.rg_inf.track["0"].act` | data.js:686 | In camp on the height between Austerlitz and Krzenowitz (the official report; Stutterheim; Schönhals). The disposition orders it at daybrea… | attributed | materialien1806.p114.guard-camp-into-line; stutterheim1806de.p39.guard-camp-1dec; schoenhals1873.p154.guard-camp-1dec; kutuzov1951.p226.disposition-guard; materialien1806.p106.reserve-guard-retreat |
+| `FORMATIONS.rg_inf.track["5"].act` | data.js:687 | Where it stood is divided: on the heights by Blasowitz and Krug, its jägers in Blasowitz, in Stutterheim, Schönhals and the official report… | disputed | materialien1806.p114.guard-camp-into-line (on the heights by Blasowitz and Krug, its jägers in Blasowitz); stutterheim1806de.p56.reserve-blasowitz (on the heights by Blasowitz and Krug, its jägers in Blasowitz); mikhailovsky1844.p190-192.guard-walkmuehle-blasowitz (across the brook at the Walk-Mühle, about a verst beyond); sokolov2006.p49.guard-walkmuehle (across the brook at the Walk-Mühle, about a verst beyond); mat.p114-116.report-blasowitz |
+| `FORMATIONS.rg_inf.track["6"].act` | data.js:691 | Attacks Vandamme and overthrows the first two French columns with the bayonet (Mikhailovsky-Danilevsky); the Life Guard Horse cuts down a b… | attributed | mikhailovsky1846.p259.guard-columns (the Guard infantry overthrew the first two French columns with the bayonet); schoenhals1873.p164.guard-blasowitz; mat1806.p114-118.guardreport |
+| `FORMATIONS.rg_inf.track["7"].act` | data.js:694 | Driven off the plateau by the French Guard cavalry; Ségur has Bernadotte about to complete its defeat, and Savary one of his divisions brea… | attributed | segur1873.p470-472.guard-bernadotte (Bernadotte about to complete its defeat); savary1828.p205-208.bernadotte-division; schoenhals1873.p164.guard-blasowitz |
+| `FORMATIONS.rg_cav.track["0"].act` | data.js:702 | In camp with the Guard infantry on the height between Austerlitz and Krzenowitz. The Chevalier Guard, with the Life Grenadiers in Maliutin'… | attributed | materialien1806.p114.guard-camp-into-line; sokolov2006.p56.chevalier-guard-walkmuehle |
+| `FORMATIONS.rg_cav.track["6"].act` | data.js:703 | The Guard cavalry takes the eagle of the 4th Line (the Life Guard Horse in Stutterheim and an Allied report of 1806, the Chevalier Guards i… | disputed | stutterheim1806de.p69.adler-rueckzug (the Life Guard Horse took the eagle); marbot1891.p260.eagle (the Chevalier Guards took it); materialien1806.p118-119.einzige-trophaee (the Life Guard Horse took the eagle (an Allied report of 1806)) |
 
 ## timing note
 
 | ref | where | statement | claim | readings |
 |---|---|---|---|---|
-| `FORMATIONS.gqg.track["6"].tm.note` | data.js:163 | dated c. 12:00, and the Zuran is vacated about noon: a departure. The arrival follows 40 minutes later, this map's time for a headquarters'… | unchecked |  |
-| `FORMATIONS.sthilaire.track["3"].tm.note` | data.js:197 | the climb begins c. 08:45 on this map, inside the sources' range (about eight in Ségur, the aide's report at half past eight in Thiébault, … | unchecked |  |
-| `FORMATIONS.sthilaire.track["7"].tm.note` | data.js:202 | the wheel is dated as a range, and the move is shown across all of it | unchecked |  |
-| `FORMATIONS.vandamme.track["3"].tm.note` | data.js:215 | the climb begins c. 08:45 on this map, inside the sources' range (about eight in Ségur, the aide's report at half past eight in Thiébault, … | unchecked |  |
-| `FORMATIONS.vandamme.track["7"].tm.note` | data.js:219 | the wheel begins c. 13:00. Its end, c. 14:00, cannot be the arrival here: the next plotted position, the height above Augezd c. 14:30, is 3… | unchecked |  |
-| `FORMATIONS.legrand.track["7"].tm.note` | data.js:237 | the act ties the move to the trap closing, dated 13:00-14:00 | unchecked |  |
-| `FORMATIONS.legrand.track["8"].tm.note` | data.js:242 | Telnitz changed hands until about 15:00; the closing on it is timed by that | unchecked |  |
-| `FORMATIONS.friant.track["1"].tm.note` | data.js:260 | the departure from Raigern at five in Davout's report of 2 December (no. 123), between half past five and six in his report of 26 December … | unchecked |  |
-| `FORMATIONS.friant.track["3"].tm.note` | data.js:262 | Telnitz in French hands at half past nine in Davout's report of 26 December (no. 127, p. 204), then lost again. | unchecked |  |
-| `FORMATIONS.bourcier.track["3"].tm.note` | data.js:278 | Mikhailovsky-Danilevsky has Davout come from Raigern with Friant's infantry and Bourcier's cavalry (1844, pp. 178-179); the departure is Da… | attributed | md1844.p178-179.davout-telnitz; davout1885.no123.p192-193; davout1885.no127.p202-204; davout1885.no127.p203-206.bourcier-right-friant-menitz |
-| `FORMATIONS.caffarelli.track["5"].tm.note` | data.js:300 | Lannes's advance is dated c. 09:30; before it the division holds | unchecked |  |
-| `FORMATIONS.suchet.track["5"].tm.note` | data.js:316 | Lannes's advance is dated c. 09:30; before it the division holds | unchecked |  |
-| `FORMATIONS.rivaud.track["3"].tm.note` | data.js:397 | with Soult's attack (Stutterheim), c. 08:45 on this map; the arrival is derived | unchecked |  |
-| `FORMATIONS.drouet.track["3"].tm.note` | data.js:409 | this map holds the division at its dawn position until Soult's advance. Stutterheim (1806), an Austrian officer present at the battle, has … | unchecked |  |
-| `FORMATIONS.guard_inf.track["7"].tm.note` | data.js:428 | the wheel names the Guard in support; shown across the range. Savary has the grenadiers and the Guard's foot division support the wheel; Sé… | unchecked |  |
-| `FORMATIONS.c_gren.track["6"].tm.note` | data.js:450 | Ségur came back to the Emperor on the plateau about noon, from leading the grenadiers there (Histoire et mémoires, t. II, p. 467): the arri… | unchecked |  |
-| `FORMATIONS.c_gren.track["7"].tm.note` | data.js:454 | the wheel names the grenadier division in support. Ségur and Mikhailovsky-Danilevsky set the grenadiers moving toward the lakes about one; … | unchecked |  |
-| `FORMATIONS.ahq.track["9"].tm.note` | data.js:472 | Kutuzov's report has the two regiments stand at the foot of the hill until half past three (Materialien 1806, p. 112; Kutuzov, documents, 1… | unchecked |  |
-| `FORMATIONS.kienmayer.track["8"].tm.note` | data.js:504 | goes ahead once the French hold Augezd (Stutterheim; Schönhals), c. 14:30 on this map; the arrival is derived | unchecked |  |
-| `FORMATIONS.dok.track["1"].tm.note` | data.js:518 | the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Buxhowden's and Kutuzov's reports give it (Kutuzov,… | unchecked |  |
-| `FORMATIONS.dok.track["8"].tm.note` | data.js:522 | turned back once the French hold Augezd, c. 14:30, and on the plain when the ice is fired on, c. 15:00; shown across that range | unchecked |  |
-| `FORMATIONS.lang.track["1"].tm.note` | data.js:537 | the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106); Schönhals has the II and III Columns leave at half past s… | unchecked |  |
-| `FORMATIONS.lang.track["4"].tm.note` | data.js:544 | c. 10:30 on this map; no source read gives the hour (the Kursk regiment's episode in Mikhailovsky-Danilevsky, Langeron's journal and Schönh… | unchecked |  |
-| `FORMATIONS.kamensky.track["9"].tm.note` | data.js:565 | Kutuzov's report has the two regiments stand at the foot of the hill until half past three (Materialien 1806, p. 112; Kutuzov, documents, 1… | unchecked |  |
-| `FORMATIONS.prz.track["1"].tm.note` | data.js:579 | the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Przybyszewski's report gives it (Kutuzov, documents… | disputed | mat1806.p101-106.disposition (the march at seven, as ordered); kutuzov1951.p269-270.przybyszewski (the III Column off at seven (its commander's report)); schoenhals1873.p160.half-past-seven (the II and III Columns off at half past seven); stut1806de.p60-61.ninehours (the III Column only just off the height by Pratzen at about nine); kamensky1913.p102-103.selekhov-beside-kamensky (the order to march at seven (a regiment's chief)) |
-| `FORMATIONS.kollo.track["4"].tm.note` | data.js:626 | the attack on the summit, c. 10:15 on this map, is the arrival at this plotted position; no source read gives the hour, and the sources tie… | unchecked |  |
-| `FORMATIONS.bag.track["5"].tm.note` | data.js:654 | Bagration's counter-attack is dated c. 09:30; before it he holds | unchecked |  |
-| `FORMATIONS.bag.track["6"].tm.note` | data.js:656 | the falling back begins with Blasowitz's fall, c. 11:15 on this map; no source read gives either hour, and Schönhals has Bagration fight on… | unchecked |  |
+| `FORMATIONS.gqg.track["6"].tm.note` | data.js:164 | dated c. 12:00, and the Zuran is vacated about noon: a departure. The arrival follows 40 minutes later, this map's time for a headquarters'… | unchecked |  |
+| `FORMATIONS.sthilaire.track["3"].tm.note` | data.js:198 | the climb begins c. 08:45 on this map, inside the sources' range (about eight in Ségur, the aide's report at half past eight in Thiébault, … | unchecked |  |
+| `FORMATIONS.sthilaire.track["7"].tm.note` | data.js:203 | the wheel is dated as a range, and the move is shown across all of it | unchecked |  |
+| `FORMATIONS.vandamme.track["3"].tm.note` | data.js:216 | the climb begins c. 08:45 on this map, inside the sources' range (about eight in Ségur, the aide's report at half past eight in Thiébault, … | unchecked |  |
+| `FORMATIONS.vandamme.track["7"].tm.note` | data.js:220 | the wheel begins c. 13:00. Its end, c. 14:00, cannot be the arrival here: the next plotted position, the height above Augezd c. 14:30, is 3… | unchecked |  |
+| `FORMATIONS.legrand.track["7"].tm.note` | data.js:238 | the act ties the move to the trap closing, dated 13:00-14:00 | unchecked |  |
+| `FORMATIONS.legrand.track["8"].tm.note` | data.js:243 | Telnitz changed hands until about 15:00; the closing on it is timed by that | unchecked |  |
+| `FORMATIONS.friant.track["1"].tm.note` | data.js:261 | the departure from Raigern at five in Davout's report of 2 December (no. 123), between half past five and six in his report of 26 December … | unchecked |  |
+| `FORMATIONS.friant.track["3"].tm.note` | data.js:263 | Telnitz in French hands at half past nine in Davout's report of 26 December (no. 127, p. 204), then lost again. | unchecked |  |
+| `FORMATIONS.bourcier.track["3"].tm.note` | data.js:279 | Mikhailovsky-Danilevsky has Davout come from Raigern with Friant's infantry and Bourcier's cavalry (1844, pp. 178-179); the departure is Da… | attributed | md1844.p178-179.davout-telnitz; davout1885.no123.p192-193; davout1885.no127.p202-204; davout1885.no127.p203-206.bourcier-right-friant-menitz |
+| `FORMATIONS.caffarelli.track["5"].tm.note` | data.js:301 | Lannes's advance is dated c. 09:30; before it the division holds | unchecked |  |
+| `FORMATIONS.suchet.track["5"].tm.note` | data.js:317 | Lannes's advance is dated c. 09:30; before it the division holds | unchecked |  |
+| `FORMATIONS.rivaud.track["3"].tm.note` | data.js:398 | with Soult's attack (Stutterheim), c. 08:45 on this map; the arrival is derived | unchecked |  |
+| `FORMATIONS.drouet.track["3"].tm.note` | data.js:410 | this map holds the division at its dawn position until Soult's advance. Stutterheim (1806), an Austrian officer present at the battle, has … | unchecked |  |
+| `FORMATIONS.guard_inf.track["7"].tm.note` | data.js:429 | the wheel names the Guard in support; shown across the range. Savary has the grenadiers and the Guard's foot division support the wheel; Sé… | unchecked |  |
+| `FORMATIONS.c_gren.track["6"].tm.note` | data.js:451 | Ségur came back to the Emperor on the plateau about noon, from leading the grenadiers there (Histoire et mémoires, t. II, p. 467): the arri… | unchecked |  |
+| `FORMATIONS.c_gren.track["7"].tm.note` | data.js:455 | the wheel names the grenadier division in support. Ségur and Mikhailovsky-Danilevsky set the grenadiers moving toward the lakes about one; … | unchecked |  |
+| `FORMATIONS.ahq.track["9"].tm.note` | data.js:473 | Kutuzov's report has the two regiments stand at the foot of the hill until half past three (Materialien 1806, p. 112; Kutuzov, documents, 1… | unchecked |  |
+| `FORMATIONS.kienmayer.track["8"].tm.note` | data.js:505 | goes ahead once the French hold Augezd (Stutterheim; Schönhals), c. 14:30 on this map; the arrival is derived | unchecked |  |
+| `FORMATIONS.dok.track["1"].tm.note` | data.js:519 | the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Buxhowden's and Kutuzov's reports give it (Kutuzov,… | unchecked |  |
+| `FORMATIONS.dok.track["8"].tm.note` | data.js:523 | turned back once the French hold Augezd, c. 14:30, and on the plain when the ice is fired on, c. 15:00; shown across that range | unchecked |  |
+| `FORMATIONS.lang.track["1"].tm.note` | data.js:538 | the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106); Schönhals has the II and III Columns leave at half past s… | unchecked |  |
+| `FORMATIONS.lang.track["4"].tm.note` | data.js:545 | c. 10:30 on this map; no source read gives the hour (the Kursk regiment's episode in Mikhailovsky-Danilevsky, Langeron's journal and Schönh… | unchecked |  |
+| `FORMATIONS.kamensky.track["3"].tm.note` | data.js:561 | no account read gives the hour of the turn; this map begins it as its climb ends, 09:15, which a Russian digest of 1912 fits: it has the ne… | unchecked |  |
+| `FORMATIONS.kamensky.track["4"].tm.note` | data.js:566 | the attack reaches the crest at 09:45, this map's hour; until then the brigade halts and forms, as Mikhailovsky-Danilevsky has it (1844, p.… | unchecked |  |
+| `FORMATIONS.kamensky.track["9"].tm.note` | data.js:570 | Kutuzov's report has the two regiments stand at the foot of the hill until half past three (Materialien 1806, p. 112; Kutuzov, documents, 1… | unchecked |  |
+| `FORMATIONS.prz.track["1"].tm.note` | data.js:584 | the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Przybyszewski's report gives it (Kutuzov, documents… | disputed | mat1806.p101-106.disposition (the march at seven, as ordered); kutuzov1951.p269-270.przybyszewski (the III Column off at seven (its commander's report)); schoenhals1873.p160.half-past-seven (the II and III Columns off at half past seven); stut1806de.p60-61.ninehours (the III Column only just off the height by Pratzen at about nine); kamensky1913.p102-103.selekhov-beside-kamensky (the order to march at seven (a regiment's chief)) |
+| `FORMATIONS.kollo.track["4"].tm.note` | data.js:631 | the attack on the summit, c. 10:15 on this map, is the arrival at this plotted position; no source read gives the hour, and the sources tie… | unchecked |  |
+| `FORMATIONS.bag.track["5"].tm.note` | data.js:659 | Bagration's counter-attack is dated c. 09:30; before it he holds | unchecked |  |
 
 ## place
 
 | ref | where | statement | claim | readings |
 |---|---|---|---|---|
-| `FEATURES[#pratzen].sub` | data.js:706 | Dominant central plateau: a crest about 3 km long from Stare Vinohrady to the Pratzeberg | unchecked |  |
-| `FEATURES[#pratzen].story` | data.js:711 | Napoleon's army had stood west of it since 29 November; on 1 December his outposts let it go. When the Allies marched off it in the morning… | interpretation | stutterheim1806fr2.p52-53.army-29nov; stutterheim1806fr.p53; schoenhals1873.p153-156.french-line-outposts; thieb.p448.date-29; materialien1806.p97.soult-in-haste; thiebault3_1894.p449-458.trap-refused-right |
-| `FEATURES[#vinohrady].sub` | data.js:714 | The Old Vineyards — northern high point of the plateau | unchecked |  |
-| `FEATURES[#vinohrady].story` | data.js:718 | The Russian Guard's attack near here broke two of Vandamme's battalions, and its cavalry took the eagle of the 4th Line, credited to the Li… | disputed | stutterheim1806de.p69.adler-rueckzug (the Life Guard Horse took the eagle); schoenhals1873.p164.p166.adler-verlust (the Life Guard Horse took the eagle); kavalergard1851.p58-59.horse-guard-eagle-depreradovich (the Life Guard Horse took the eagle); marbot1891.p260.eagle (the Chevalier Guards and the Grand Duke's cuirassiers took it); materialien1806.p118-119.einzige-trophaee; thiers1847.p312-313.stari-winobradi; thiers1847.p322-323.vines-guard; annenkov1849.p58.charter-1807; petiet1844.p23-30.trap-torches-pratzen (Grand Duke Constantine took it (Pétiet)) |
-| `FEATURES[#pratzeberg].sub` | data.js:721 | Southern summit of the plateau, above Pratzen village | unchecked |  |
-| `FEATURES[#pratzeberg].story` | data.js:724 | Saint-Hilaire's brigades of Morand and Thiébault fought Kamensky's brigade here. As Thiébault tells it, Saint-Hilaire proposed falling back… | attributed | thiebault3_1894.p475-476.pouzet; thieb.p469.morand; thieb.p474.reinforced; schoenhals1873.p161.levasseur |
-| `FEATURES[#santon].sub` | data.js:727 | Fortified hill north of the Brünn–Olmütz highway | unchecked |  |
-| `FEATURES[#santon].story` | data.js:731 | Veterans of Egypt named it the Santon, Marbot says, because the small chapel on its top had a roof like a minaret; Ségur reports it was sai… | disputed | marbot1891.p258.santon-name (named by veterans of Egypt for the minaret-like chapel on its top); segur1877.p452.santon-tomb (named, it was said, for a tomb the Turks had left there) |
-| `FEATURES[#zuran].sub` | data.js:734 | Low prehistoric barrow west of the Goldbach | unchecked |  |
-| `FEATURES[#zuran].story` | data.js:737 | Mikhailovsky-Danilevsky has Napoleon, on the barrow by Schlapanitz with his marshals, see the heights being stripped of troops when the sun… | attributed | md1844.p177.kurgan-sun; thieb.p456-458.twenty-minutes |
-| `FEATURES[#goldbach].sub` | data.js:740 | Small stream in its valley, the armies' dividing line | unchecked |  |
-| `FEATURES[#goldbach].story` | data.js:744 | The Allies spent the morning forcing crossings that led nowhere while the battle was decided on the high ground behind them. | unchecked |  |
-| `FEATURES[#litava].sub` | data.js:747 | Also Littawa — flows west from Austerlitz past the southern edge of the plateau | unchecked |  |
-| `FEATURES[#telnitz].sub` | data.js:753 | Southernmost village on the Goldbach | unchecked |  |
-| `FEATURES[#telnitz].story` | data.js:757 | Mikhailovsky-Danilevsky has Kienmayer's Austrians twice break into the village and fail to hold it, then take it with Lewis once Dokhturov'… | attributed | mikhailovsky1844.p177-178.eighth-hour-telnitz; davout1885.no123.p192-193.plus-belle-resistance; stutterheim1806de.p50-51.telnitz-moerderisch; marbot.p259.trap |
-| `FEATURES[#sokolnitz].sub` | data.js:760 | Village with a castle and a pheasantry | unchecked |  |
-| `FEATURES[#sokolnitz].story` | data.js:763 | Przybyszewski's column was surrounded here in the afternoon and tried to break out north toward Kobelnitz. It came apart, and most of it wa… | fact | mikhailovsky1844.p200-201.kobelnitz-surrender; kutuzov1951.p269-270.przybyszewski; kamensky1913.p36.all-the-testimony |
-| `FEATURES[#kobelnitz].sub` | data.js:766 | Village on the Goldbach north of Sokolnitz | unchecked |  |
-| `FEATURES[#kobelnitz].story` | data.js:769 | Kollowrat and Miloradovich were ordered here from the Pratzen. They were still on the plateau when Soult arrived: held up by Liechtenstein'… | unchecked |  |
-| `FEATURES[#pratzenv].sub` | data.js:772 | Village on the western side of the plateau, north of the Pratzeberg, in a hollow at about 245 m | unchecked |  |
-| `FEATURES[#puntowitz].sub` | data.js:778 | Goldbach village behind which Saint-Hilaire formed | unchecked |  |
-| `FEATURES[#girzikowitz].sub` | data.js:783 | Goldbach village behind which Bernadotte's corps stood | attributed | stut.p41.centre; schoenhals1873.p158.line |
-| `FEATURES[#blasowitz].sub` | data.js:788 | Village between the plateau and the Olmütz road | unchecked |  |
-| `FEATURES[#augezd].sub` | data.js:793 | Village on the Littawa, just above the Satschan mere | unchecked |  |
-| `FEATURES[#augezd].story` | data.js:797 | The chapel of St Anthony on the hill above the village - where Schönhals has Napoleon come with the Guard cavalry and artillery at the end … | attributed | schoen.p167.kapelle |
-| `FEATURES[#satschan].sub` | data.js:800 | Large shallow fishpond, frozen on 2 December | unchecked |  |
-| `FEATURES[#satschan].story` | data.js:804 | French gunners did fire on the ice, and some men died there. The mass drowning is the 30th Bulletin's claim, twenty thousand; Marbot's memo… | disputed | materialien1806.p121.zusatz15 (twenty thousand (the 30th Bulletin, quoted)); thieb.p466.ice (three to four thousand); lejeune.p39-40.augezd-ice (more than six thousand); stut.p74-75.kapelle-teich (some); schoen.p169-170.tellnitz-pfarrer (sixty to at most a hundred); marbot.p262-263.ice (thousands); sokolov.p71.suchet-drain (three bodies (Suchet)); corr11_1863.p479.bulletin36-lake-drained (a great quantity of corpses (the 36th Bulletin)) |
-| `FEATURES[#menitz].sub` | data.js:807 | The western of the two meres | unchecked |  |
-| `FEATURES[#austerlitz].sub` | data.js:812 | Slavkov u Brna — the town that named the battle | unchecked |  |
-| `FEATURES[#austerlitz].story` | data.js:815 | On 4 December Napoleon met Emperor Francis at Napoleon's bivouac by the outposts, by a mill in Savary's account, and the two agreed on an a… | attributed | corr11_1863.p457.bulletin31-meeting; savary1828.p213.meeting-mill; corr11_1863.p462.bulletin32-armistice; martens8_1835.p386-387.armistice |
-| `FEATURES[#krzenowitz].sub` | data.js:818 | Allied headquarters on the night of 1–2 December | unchecked |  |
-| `FEATURES[#krzenowitz].story` | data.js:821 | The orders were read in German to an audience of largely Russian commanders, late; copies came toward morning or later. | fact | md1844.p175.seven-sixth; mat1806.p109.delivery; thiers1847.p301-303.langeron-council; kutuzov1951.p226-227.note7-ermolov-copies |
-| `FEATURES[#olmutzroad].sub` | data.js:824 | The road across the northern battlefield: east-north-east from Brünn past the Santon to the Posoritz post house and Rausnitz | unchecked |  |
-| `FEATURES[#viennaroad].sub` | data.js:829 | Rajhrad (Raigern), on the Brünn-Vienna road, lies about 1.6 km beyond this corner of the map and 8 km from Telnitz | unchecked |  |
-| `FEATURES[#viennaroad].story` | data.js:832 | Thiers (1847) wrote of Friant's division that no troops on foot had made so astonishing a march: by his count, thirty-six leagues from Vien… | attributed | thiers1845.p296.marche-etonnante |
-| `FEATURES[#chapel].sub` | data.js:834 | On the hill at the northern edge of Augezd (Újezd u Brna); position approximate | unchecked |  |
-| `FEATURES[#posthouse].sub` | data.js:838 | Post station on the Olmütz highway north-east of Holubitz, named after Posoritz, whose parish included Holubitz and Kruh; drawn where the m… | attributed | corr11_1863.p443.9536-pozoritzer-post; stutterheim1806de.p58.p70.posthaus; wolny1836.p158-159.holubitz-kruh |
-| `FEATURES[#rausnitz].sub` | data.js:842 | Rousínov (Rausnitz) lies about 2 km beyond this edge of the map on the Olmütz highway | unchecked |  |
+| `FEATURES[#pratzen].sub` | data.js:712 | Dominant central plateau: a crest about 3 km long from Stare Vinohrady to the Pratzeberg | unchecked |  |
+| `FEATURES[#pratzen].story` | data.js:717 | Napoleon's army had stood west of it since 29 November; on 1 December his outposts let it go. When the Allies marched off it in the morning… | interpretation | stutterheim1806fr2.p52-53.army-29nov; stutterheim1806fr.p53; schoenhals1873.p153-156.french-line-outposts; thieb.p448.date-29; materialien1806.p97.soult-in-haste; thiebault3_1894.p449-458.trap-refused-right |
+| `FEATURES[#vinohrady].sub` | data.js:720 | The Old Vineyards — northern high point of the plateau | unchecked |  |
+| `FEATURES[#vinohrady].story` | data.js:724 | The Russian Guard's attack near here broke two of Vandamme's battalions, and its cavalry took the eagle of the 4th Line, credited to the Li… | disputed | stutterheim1806de.p69.adler-rueckzug (the Life Guard Horse took the eagle); schoenhals1873.p164.p166.adler-verlust (the Life Guard Horse took the eagle); kavalergard1851.p58-59.horse-guard-eagle-depreradovich (the Life Guard Horse took the eagle); marbot1891.p260.eagle (the Chevalier Guards and the Grand Duke's cuirassiers took it); materialien1806.p118-119.einzige-trophaee; thiers1847.p312-313.stari-winobradi; thiers1847.p322-323.vines-guard; annenkov1849.p58.charter-1807; petiet1844.p23-30.trap-torches-pratzen (Grand Duke Constantine took it (Pétiet)) |
+| `FEATURES[#pratzeberg].sub` | data.js:727 | Southern summit of the plateau, above Pratzen village | unchecked |  |
+| `FEATURES[#pratzeberg].story` | data.js:730 | Saint-Hilaire's brigades of Morand and Thiébault fought Kamensky's brigade here. As Thiébault tells it, Saint-Hilaire proposed falling back… | attributed | thiebault3_1894.p475-476.pouzet; thieb.p469.morand; thieb.p474.reinforced; schoenhals1873.p161.levasseur |
+| `FEATURES[#santon].sub` | data.js:733 | Fortified hill north of the Brünn–Olmütz highway | unchecked |  |
+| `FEATURES[#santon].story` | data.js:737 | Veterans of Egypt named it the Santon, Marbot says, because the small chapel on its top had a roof like a minaret; Ségur reports it was sai… | disputed | marbot1891.p258.santon-name (named by veterans of Egypt for the minaret-like chapel on its top); segur1877.p452.santon-tomb (named, it was said, for a tomb the Turks had left there) |
+| `FEATURES[#zuran].sub` | data.js:740 | Low prehistoric barrow west of the Goldbach | unchecked |  |
+| `FEATURES[#zuran].story` | data.js:743 | Mikhailovsky-Danilevsky has Napoleon, on the barrow by Schlapanitz with his marshals, see the heights being stripped of troops when the sun… | attributed | md1844.p177.kurgan-sun; thieb.p456-458.twenty-minutes |
+| `FEATURES[#goldbach].sub` | data.js:746 | Small stream in its valley, the armies' dividing line | unchecked |  |
+| `FEATURES[#goldbach].story` | data.js:750 | The Allies spent the morning forcing crossings that led nowhere while the battle was decided on the high ground behind them. | unchecked |  |
+| `FEATURES[#litava].sub` | data.js:753 | Also Littawa — flows west from Austerlitz past the southern edge of the plateau | unchecked |  |
+| `FEATURES[#telnitz].sub` | data.js:759 | Southernmost village on the Goldbach | unchecked |  |
+| `FEATURES[#telnitz].story` | data.js:763 | Mikhailovsky-Danilevsky has Kienmayer's Austrians twice break into the village and fail to hold it, then take it with Lewis once Dokhturov'… | attributed | mikhailovsky1844.p177-178.eighth-hour-telnitz; davout1885.no123.p192-193.plus-belle-resistance; stutterheim1806de.p50-51.telnitz-moerderisch; marbot.p259.trap |
+| `FEATURES[#sokolnitz].sub` | data.js:766 | Village with a castle and a pheasantry | unchecked |  |
+| `FEATURES[#sokolnitz].story` | data.js:769 | Przybyszewski's column was surrounded here in the afternoon and tried to break out north toward Kobelnitz. It came apart, and most of it wa… | fact | mikhailovsky1844.p200-201.kobelnitz-surrender; kutuzov1951.p269-270.przybyszewski; kamensky1913.p36.all-the-testimony |
+| `FEATURES[#kobelnitz].sub` | data.js:772 | Village on the Goldbach north of Sokolnitz | unchecked |  |
+| `FEATURES[#kobelnitz].story` | data.js:775 | Kollowrat and Miloradovich were ordered here from the Pratzen. They were still on the plateau when Soult arrived: held up by Liechtenstein'… | unchecked |  |
+| `FEATURES[#pratzenv].sub` | data.js:778 | Village on the western side of the plateau, north of the Pratzeberg, in a hollow at about 245 m | unchecked |  |
+| `FEATURES[#puntowitz].sub` | data.js:784 | Goldbach village behind which Saint-Hilaire formed | unchecked |  |
+| `FEATURES[#girzikowitz].sub` | data.js:789 | Goldbach village behind which Bernadotte's corps stood | attributed | stut.p41.centre; schoenhals1873.p158.line |
+| `FEATURES[#blasowitz].sub` | data.js:794 | Village between the plateau and the Olmütz road | unchecked |  |
+| `FEATURES[#augezd].sub` | data.js:799 | Village on the Littawa, just above the Satschan mere | unchecked |  |
+| `FEATURES[#augezd].story` | data.js:803 | The chapel of St Anthony on the hill above the village - where Schönhals has Napoleon come with the Guard cavalry and artillery at the end … | attributed | schoen.p167.kapelle |
+| `FEATURES[#satschan].sub` | data.js:806 | Large shallow fishpond, frozen on 2 December | unchecked |  |
+| `FEATURES[#satschan].story` | data.js:810 | French gunners did fire on the ice, and some men died there. The mass drowning is the 30th Bulletin's claim, twenty thousand; Marbot's memo… | disputed | materialien1806.p121.zusatz15 (twenty thousand (the 30th Bulletin, quoted)); thieb.p466.ice (three to four thousand); lejeune.p39-40.augezd-ice (more than six thousand); stut.p74-75.kapelle-teich (some); schoen.p169-170.tellnitz-pfarrer (sixty to at most a hundred); marbot.p262-263.ice (thousands); sokolov.p71.suchet-drain (three bodies (Suchet)); corr11_1863.p479.bulletin36-lake-drained (a great quantity of corpses (the 36th Bulletin)) |
+| `FEATURES[#menitz].sub` | data.js:813 | The western of the two meres | unchecked |  |
+| `FEATURES[#austerlitz].sub` | data.js:818 | Slavkov u Brna — the town that named the battle | unchecked |  |
+| `FEATURES[#austerlitz].story` | data.js:821 | On 4 December Napoleon met Emperor Francis at Napoleon's bivouac by the outposts, by a mill in Savary's account, and the two agreed on an a… | attributed | corr11_1863.p457.bulletin31-meeting; savary1828.p213.meeting-mill; corr11_1863.p462.bulletin32-armistice; martens8_1835.p386-387.armistice |
+| `FEATURES[#krzenowitz].sub` | data.js:824 | Allied headquarters on the night of 1–2 December | unchecked |  |
+| `FEATURES[#krzenowitz].story` | data.js:827 | The orders were read in German to an audience of largely Russian commanders, late; copies came toward morning or later. | fact | md1844.p175.seven-sixth; mat1806.p109.delivery; thiers1847.p301-303.langeron-council; kutuzov1951.p226-227.note7-ermolov-copies |
+| `FEATURES[#olmutzroad].sub` | data.js:830 | The road across the northern battlefield: east-north-east from Brünn past the Santon to the Posoritz post house and Rausnitz | unchecked |  |
+| `FEATURES[#viennaroad].sub` | data.js:835 | Rajhrad (Raigern), on the Brünn-Vienna road, lies about 1.6 km beyond this corner of the map and 8 km from Telnitz | unchecked |  |
+| `FEATURES[#viennaroad].story` | data.js:838 | Thiers (1847) wrote of Friant's division that no troops on foot had made so astonishing a march: by his count, thirty-six leagues from Vien… | attributed | thiers1845.p296.marche-etonnante |
+| `FEATURES[#chapel].sub` | data.js:840 | On the hill at the northern edge of Augezd (Újezd u Brna); position approximate | unchecked |  |
+| `FEATURES[#posthouse].sub` | data.js:844 | Post station on the Olmütz highway north-east of Holubitz, named after Posoritz, whose parish included Holubitz and Kruh; drawn where the m… | attributed | corr11_1863.p443.9536-pozoritzer-post; stutterheim1806de.p58.p70.posthaus; wolny1836.p158-159.holubitz-kruh |
+| `FEATURES[#rausnitz].sub` | data.js:848 | Rousínov (Rausnitz) lies about 2 km beyond this edge of the map on the Olmütz highway | unchecked |  |
 
 ## place fact
 
 | ref | where | statement | claim | readings |
 |---|---|---|---|---|
-| `FEATURES[#pratzen].facts[0]` | data.js:707 | Relief / Summit about 115 m above the Goldbach (324 m against 207-211 m); Pratzen village lies in a hollow at 245 m | unchecked |  |
-| `FEATURES[#pratzen].facts[1]` | data.js:707 | Extent / Runs north–south between Blasowitz and the Litava | unchecked |  |
-| `FEATURES[#pratzen].facts[2]` | data.js:707 | Held at dawn by / Allied 4th Column and the departing I–III Columns | unchecked |  |
-| `FEATURES[#vinohrady].facts[0]` | data.js:715 | Taken by / Vandamme's division in the course of the morning; the plateau was French from end to end by about 11:00 | unchecked |  |
-| `FEATURES[#vinohrady].facts[1]` | data.js:715 | Contested by / Russian Imperial Guard, after about 11:00 (the hour is not established) | unchecked |  |
-| `FEATURES[#vinohrady].facts[2]` | data.js:715 | Also / Napoleon's second post, by this map's placing | interpretation | segur1873.p467-468.midi-bernadotte |
-| `FEATURES[#pratzeberg].facts[0]` | data.js:722 | Taken by / Saint-Hilaire's division | unchecked |  |
-| `FEATURES[#pratzeberg].facts[1]` | data.js:722 | Counterattacked by / Kamensky's brigade, then Jurczek's Austrians | unchecked |  |
-| `FEATURES[#pratzeberg].facts[2]` | data.js:722 | Secure by / About 11:00 | unchecked |  |
-| `FEATURES[#santon].facts[0]` | data.js:728 | Garrison / Claparède's 17e Légère with eighteen guns | unchecked |  |
-| `FEATURES[#santon].facts[1]` | data.js:728 | Preparation / Foot scarped on the enemy's side before the battle (Ségur); crest entrenched | attributed | segur1877.p444; corr11.p441-449.santon-17e |
-| `FEATURES[#santon].facts[2]` | data.js:728 | Result / Never taken | unchecked |  |
-| `FEATURES[#zuran].facts[0]` | data.js:735 | Occupied by / Napoleon and Berthier on the morning of the battle, by identification: the orders of 1 December send headquarters to 'la butt… | attributed | corr11.p441.butte-reread; md1844.p177.kurgan-sun; thieb.p456.before-day-reread; sokolov2006.p41 |
-| `FEATURES[#zuran].facts[1]` | data.js:735 | Vacated / About noon, for the plateau | fact | segur1873.p467-468.midi-bernadotte |
-| `FEATURES[#goldbach].facts[0]` | data.js:741 | Course / North to south past Puntowitz, Kobelnitz, Sokolnitz and Telnitz | unchecked |  |
-| `FEATURES[#goldbach].facts[1]` | data.js:741 | Obstacle value / Trivial for infantry, difficult for guns and horse in December mud | unchecked |  |
-| `FEATURES[#litava].facts[0]` | data.js:748 | Joins / The Goldbach amongst the meres in the south | unchecked |  |
-| `FEATURES[#telnitz].facts[0]` | data.js:754 | Attacked by / Kienmayer, then Dokhturov | unchecked |  |
-| `FEATURES[#telnitz].facts[1]` | data.js:754 | Defended by / Colonel Schobert's 3e de Ligne and the Tirailleurs du Pô (Legrand); later Friant | unchecked |  |
-| `FEATURES[#telnitz].facts[2]` | data.js:754 | Changed hands / Several times between 07:00 and 15:00 | unchecked |  |
-| `FEATURES[#sokolnitz].facts[0]` | data.js:761 | Attacked by / Langeron (village) and Przybyszewski (castle and pheasantry) | unchecked |  |
-| `FEATURES[#sokolnitz].facts[1]` | data.js:761 | Defended by / Legrand, then Friant | unchecked |  |
-| `FEATURES[#sokolnitz].facts[2]` | data.js:761 | Fell finally / Afternoon, to the converging attack | interpretation | davout1885.no129.p212-213.half-past-two-sokolnitz; kutuzov1951.p269-270.przybyszewski; sokolov2006.p65-66.breakout-kobelnitz |
-| `FEATURES[#kobelnitz].facts[0]` | data.js:767 | Objective of / The Allied 4th Column, which never reached it | unchecked |  |
-| `FEATURES[#pratzenv].facts[0]` | data.js:773 | Cleared by / Thiébault's brigade, about 09:00 | unchecked |  |
-| `FEATURES[#puntowitz].facts[0]` | data.js:779 | Occupied by / Saint-Hilaire's division before dawn | unchecked |  |
-| `FEATURES[#girzikowitz].facts[0]` | data.js:784 | Occupied by / Strongly held at dawn, Bernadotte's I Corps behind it (Stutterheim; Schönhals) | attributed | stut.p41.centre; schoenhals1873.p158.line |
-| `FEATURES[#blasowitz].facts[0]` | data.js:789 | Contested by / The Russian Guard held it in Stutterheim, Schönhals, Mikhailovsky-Danilevsky and Thiers, and in Thiébault the Grand Duke's r… | unchecked |  |
-| `FEATURES[#blasowitz].facts[1]` | data.js:789 | Fell / About 11:00-11:15; the hour is not established | unchecked |  |
-| `FEATURES[#augezd].facts[0]` | data.js:794 | Height above it / Taken by Vandamme in the afternoon | unchecked |  |
-| `FEATURES[#augezd].facts[1]` | data.js:794 | Function / A way out for the Allied left; according to the disposition the left was to retire, if the attack failed, by the Turas wood, Kob… | attributed | materialien1806.p105.retraite-kobelnitz; materialien1806.p106.reserve-guard-retreat |
-| `FEATURES[#satschan].facts[0]` | data.js:801 | The claim / The 30th Bulletin: twenty thousand Russians drowned | unchecked |  |
-| `FEATURES[#satschan].facts[1]` | data.js:801 | Recovered when drained / 36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and … | disputed | sokolov.p71.suchet-drain (36 guns and three bodies (Suchet)); corr11_1863.p479.bulletin36-lake-drained (forty guns and a great quantity of corpses (the 36th Bulletin)) |
-| `FEATURES[#satschan].facts[2]` | data.js:802 | The dam / The road from Telnitz to Satschan crosses between this mere and the Menitz mere on a narrow dam, two men wide in Stutterheim's ac… | attributed | stutterheim1806de.p75-77.kienmayer-ottnitz; schoenhals1873.p168.kienmayer-carneville; mikhailovsky1844.p204-205.kienmayer-augezd-dusk |
-| `FEATURES[#menitz].facts[0]` | data.js:808 | Crossed by / Part of Dokhturov's column in the retreat | unchecked |  |
-| `FEATURES[#austerlitz].facts[0]` | data.js:813 | Role / Allied rear area; the Guard withdrew on it | unchecked |  |
-| `FEATURES[#austerlitz].facts[1]` | data.js:813 | Note / Almost no fighting took place in the town itself | unchecked |  |
-| `FEATURES[#krzenowitz].facts[0]` | data.js:819 | Role / Where Weyrother read out the dispositions after midnight | unchecked |  |
-| `FEATURES[#olmutzroad].facts[0]` | data.js:825 | Held by / Lannes' V Corps and Murat's cavalry against Bagration | unchecked |  |
-| `FEATURES[#viennaroad].facts[0]` | data.js:830 | Used by / Friant's division, which reached Raigern overnight on 1-2 December | unchecked |  |
-| `FEATURES[#viennaroad].facts[1]` | data.js:830 | Distance covered / About 115 km from Vienna in under two days (Sokolov); thirty-six leagues in forty-eight hours (Thiers) | disputed | sokolov2006.p19-61 (about 115 km in under two days); thiers1845.p296.marche-etonnante (thirty-six leagues in forty-eight hours) |
-| `FEATURES[#chapel].facts[0]` | data.js:835 | In 1805 / Napoleon came here at the end from the Pratzen with the Guard cavalry and artillery, and artillery of IV Corps and the Guard fire… | attributed | schoen.p167.kapelle; schoen.p168.artillery-iv-garde; stutfr2.p115-116.chapel-note11; thiebault3_1894.p506.napoleon-annotated-stutterheim |
-| `FEATURES[#chapel].facts[1]` | data.js:835 | The chapel / Completed in May 1703, closed in 1785, it lost its roof about the time of the battle and was in ruins by 1814, reconsecrated o… | disputed | ujezd2025.kaple (lost its roof about the time of the battle, in ruins by 1814); turistika.kaple (burned in 1805); austerlitzorg.p36.first-shot (the first cannon shot fired from it (a tradition)) |
-| `FEATURES[#posthouse].facts[0]` | data.js:839 | Role / The Allied right's line of retreat ran past it toward Rausnitz | unchecked |  |
-| `FEATURES[#rausnitz].facts[0]` | data.js:843 | Role / Bagration's line of withdrawal | unchecked |  |
+| `FEATURES[#pratzen].facts[0]` | data.js:713 | Relief / Summit about 115 m above the Goldbach (324 m against 207-211 m); Pratzen village lies in a hollow at 245 m | unchecked |  |
+| `FEATURES[#pratzen].facts[1]` | data.js:713 | Extent / Runs north–south between Blasowitz and the Litava | unchecked |  |
+| `FEATURES[#pratzen].facts[2]` | data.js:713 | Held at dawn by / Allied 4th Column and the departing I–III Columns | unchecked |  |
+| `FEATURES[#vinohrady].facts[0]` | data.js:721 | Taken by / Vandamme's division in the course of the morning; the plateau was French from end to end by about 11:00 | unchecked |  |
+| `FEATURES[#vinohrady].facts[1]` | data.js:721 | Contested by / Russian Imperial Guard, after about 11:00 (the hour is not established) | unchecked |  |
+| `FEATURES[#vinohrady].facts[2]` | data.js:721 | Also / Napoleon's second post, by this map's placing | interpretation | segur1873.p467-468.midi-bernadotte |
+| `FEATURES[#pratzeberg].facts[0]` | data.js:728 | Taken by / Saint-Hilaire's division | unchecked |  |
+| `FEATURES[#pratzeberg].facts[1]` | data.js:728 | Counterattacked by / Kamensky's brigade, then Jurczek's Austrians | unchecked |  |
+| `FEATURES[#pratzeberg].facts[2]` | data.js:728 | Secure by / About 11:00 | unchecked |  |
+| `FEATURES[#santon].facts[0]` | data.js:734 | Garrison / Claparède's 17e Légère with eighteen guns | unchecked |  |
+| `FEATURES[#santon].facts[1]` | data.js:734 | Preparation / Foot scarped on the enemy's side before the battle (Ségur); crest entrenched | attributed | segur1877.p444; corr11.p441-449.santon-17e |
+| `FEATURES[#santon].facts[2]` | data.js:734 | Result / Never taken | unchecked |  |
+| `FEATURES[#zuran].facts[0]` | data.js:741 | Occupied by / Napoleon and Berthier on the morning of the battle, by identification: the orders of 1 December send headquarters to 'la butt… | attributed | corr11.p441.butte-reread; md1844.p177.kurgan-sun; thieb.p456.before-day-reread; sokolov2006.p41 |
+| `FEATURES[#zuran].facts[1]` | data.js:741 | Vacated / About noon, for the plateau | fact | segur1873.p467-468.midi-bernadotte |
+| `FEATURES[#goldbach].facts[0]` | data.js:747 | Course / North to south past Puntowitz, Kobelnitz, Sokolnitz and Telnitz | unchecked |  |
+| `FEATURES[#goldbach].facts[1]` | data.js:747 | Obstacle value / Trivial for infantry, difficult for guns and horse in December mud | unchecked |  |
+| `FEATURES[#litava].facts[0]` | data.js:754 | Joins / The Goldbach amongst the meres in the south | unchecked |  |
+| `FEATURES[#telnitz].facts[0]` | data.js:760 | Attacked by / Kienmayer, then Dokhturov | unchecked |  |
+| `FEATURES[#telnitz].facts[1]` | data.js:760 | Defended by / Colonel Schobert's 3e de Ligne and the Tirailleurs du Pô (Legrand); later Friant | unchecked |  |
+| `FEATURES[#telnitz].facts[2]` | data.js:760 | Changed hands / Several times between 07:00 and 15:00 | unchecked |  |
+| `FEATURES[#sokolnitz].facts[0]` | data.js:767 | Attacked by / Langeron (village) and Przybyszewski (castle and pheasantry) | unchecked |  |
+| `FEATURES[#sokolnitz].facts[1]` | data.js:767 | Defended by / Legrand, then Friant | unchecked |  |
+| `FEATURES[#sokolnitz].facts[2]` | data.js:767 | Fell finally / Afternoon, to the converging attack | interpretation | davout1885.no129.p212-213.half-past-two-sokolnitz; kutuzov1951.p269-270.przybyszewski; sokolov2006.p65-66.breakout-kobelnitz |
+| `FEATURES[#kobelnitz].facts[0]` | data.js:773 | Objective of / The Allied 4th Column, which never reached it | unchecked |  |
+| `FEATURES[#pratzenv].facts[0]` | data.js:779 | Cleared by / Thiébault's brigade, about 09:00 | unchecked |  |
+| `FEATURES[#puntowitz].facts[0]` | data.js:785 | Occupied by / Saint-Hilaire's division before dawn | unchecked |  |
+| `FEATURES[#girzikowitz].facts[0]` | data.js:790 | Occupied by / Strongly held at dawn, Bernadotte's I Corps behind it (Stutterheim; Schönhals) | attributed | stut.p41.centre; schoenhals1873.p158.line |
+| `FEATURES[#blasowitz].facts[0]` | data.js:795 | Contested by / The Russian Guard held it in Stutterheim, Schönhals, Mikhailovsky-Danilevsky and Thiers, and in Thiébault the Grand Duke's r… | unchecked |  |
+| `FEATURES[#blasowitz].facts[1]` | data.js:795 | Fell / About 10:30, an inference; the hour is not established | interpretation | mat.p114-116.report-blasowitz; mikhailovsky1844.p190-192.guard-walkmuehle-blasowitz; sokolov2006.p48-58.blasowitz-headings |
+| `FEATURES[#augezd].facts[0]` | data.js:800 | Height above it / Taken by Vandamme in the afternoon | unchecked |  |
+| `FEATURES[#augezd].facts[1]` | data.js:800 | Function / A way out for the Allied left; according to the disposition the left was to retire, if the attack failed, by the Turas wood, Kob… | attributed | materialien1806.p105.retraite-kobelnitz; materialien1806.p106.reserve-guard-retreat |
+| `FEATURES[#satschan].facts[0]` | data.js:807 | The claim / The 30th Bulletin: twenty thousand Russians drowned | unchecked |  |
+| `FEATURES[#satschan].facts[1]` | data.js:807 | Recovered when drained / 36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and … | disputed | sokolov.p71.suchet-drain (36 guns and three bodies (Suchet)); corr11_1863.p479.bulletin36-lake-drained (forty guns and a great quantity of corpses (the 36th Bulletin)) |
+| `FEATURES[#satschan].facts[2]` | data.js:808 | The dam / The road from Telnitz to Satschan crosses between this mere and the Menitz mere on a narrow dam, two men wide in Stutterheim's ac… | attributed | stutterheim1806de.p75-77.kienmayer-ottnitz; schoenhals1873.p168.kienmayer-carneville; mikhailovsky1844.p204-205.kienmayer-augezd-dusk |
+| `FEATURES[#menitz].facts[0]` | data.js:814 | Crossed by / Part of Dokhturov's column in the retreat | unchecked |  |
+| `FEATURES[#austerlitz].facts[0]` | data.js:819 | Role / Allied rear area; the Guard withdrew on it | unchecked |  |
+| `FEATURES[#austerlitz].facts[1]` | data.js:819 | Note / Almost no fighting took place in the town itself | unchecked |  |
+| `FEATURES[#krzenowitz].facts[0]` | data.js:825 | Role / Where Weyrother read out the dispositions after midnight | unchecked |  |
+| `FEATURES[#olmutzroad].facts[0]` | data.js:831 | Held by / Lannes' V Corps and Murat's cavalry against Bagration | unchecked |  |
+| `FEATURES[#viennaroad].facts[0]` | data.js:836 | Used by / Friant's division, which reached Raigern overnight on 1-2 December | unchecked |  |
+| `FEATURES[#viennaroad].facts[1]` | data.js:836 | Distance covered / About 115 km from Vienna in under two days (Sokolov); thirty-six leagues in forty-eight hours (Thiers) | disputed | sokolov2006.p19-61 (about 115 km in under two days); thiers1845.p296.marche-etonnante (thirty-six leagues in forty-eight hours) |
+| `FEATURES[#chapel].facts[0]` | data.js:841 | In 1805 / Napoleon came here at the end from the Pratzen with the Guard cavalry and artillery, and artillery of IV Corps and the Guard fire… | attributed | schoen.p167.kapelle; schoen.p168.artillery-iv-garde; stutfr2.p115-116.chapel-note11; thiebault3_1894.p506.napoleon-annotated-stutterheim |
+| `FEATURES[#chapel].facts[1]` | data.js:841 | The chapel / Completed in May 1703, closed in 1785, it lost its roof about the time of the battle and was in ruins by 1814, reconsecrated o… | disputed | ujezd2025.kaple (lost its roof about the time of the battle, in ruins by 1814); turistika.kaple (burned in 1805); austerlitzorg.p36.first-shot (the first cannon shot fired from it (a tradition)) |
+| `FEATURES[#posthouse].facts[0]` | data.js:845 | Role / The Allied right's line of retreat ran past it toward Rausnitz | unchecked |  |
+| `FEATURES[#rausnitz].facts[0]` | data.js:849 | Role / Bagration's line of withdrawal | unchecked |  |
 
 ## place why
 
 | ref | where | statement | claim | readings |
 |---|---|---|---|---|
-| `FEATURES[#pratzen].why[0]` | data.js:708 | The dominant ground of the central battlefield, well above the Goldbach crossings | unchecked |  |
-| `FEATURES[#pratzen].why[1]` | data.js:709 | Whoever holds it holds the centre, and can come down into the rear of anything fighting in the valley | unchecked |  |
-| `FEATURES[#pratzen].why[2]` | data.js:710 | The Allied plan required vacating it in order to attack the French right | unchecked |  |
-| `FEATURES[#vinohrady].why[0]` | data.js:716 | Northern shoulder of the plateau, linking the centre to the Olmütz road sector | unchecked |  |
-| `FEATURES[#vinohrady].why[1]` | data.js:717 | In this map's interpretation, a counterfactual: losing it would have reopened the Allied army's severed halves | unchecked |  |
-| `FEATURES[#pratzeberg].why[0]` | data.js:723 | This map reads it as the hinge of the French plan: Mikhailovsky-Danilevsky has Napoleon order Bernadotte and Soult to seize the Pratzen hei… | interpretation | mikhailovsky1844.p177.orders; marbot1891.p259-260.blasiowitz-aigle-clef |
-| `FEATURES[#santon].why[0]` | data.js:729 | Anchors the extreme French left and enfilades the highway | unchecked |  |
-| `FEATURES[#santon].why[1]` | data.js:730 | This map reads the fortified Santon as anchoring the northern flank, freeing Lannes to attack | interpretation |  |
-| `FEATURES[#zuran].why[0]` | data.js:736 | In this model's terrain, a view across the French front and the western face of the plateau | unchecked |  |
-| `FEATURES[#goldbach].why[0]` | data.js:742 | Its valley held the fog that hid Soult's two divisions until they stepped onto the plateau | unchecked |  |
-| `FEATURES[#goldbach].why[1]` | data.js:743 | Its villages hold the crossings for guns and formed cavalry; this map reads the southern battle as a fight for those crossings | interpretation |  |
-| `FEATURES[#litava].why[0]` | data.js:749 | Frames the south-eastern edge of the battlefield and funnels the Allied retreat | unchecked |  |
-| `FEATURES[#telnitz].why[0]` | data.js:755 | The southern hinge of the French line and the road to the Vienna highway | unchecked |  |
-| `FEATURES[#telnitz].why[1]` | data.js:756 | The I Column's first objective in Weyrother's disposition, which has it take the village and then cover its left beyond the defile | attributed | materialien1806.p102-103.disposition-turas |
-| `FEATURES[#sokolnitz].why[0]` | data.js:762 | A castle and a pheasantry stand beside the village on the lower Goldbach; Davout reported the village taken and retaken several times | attributed | davout1885.no123.p192-193.plus-belle-resistance; davout1885.no129.p213.park-walls |
-| `FEATURES[#kobelnitz].why[0]` | data.js:768 | The link between Legrand's thin southern line and Soult's assault divisions | unchecked |  |
-| `FEATURES[#pratzenv].why[0]` | data.js:774 | Sits between the two summits and covers the approach from Krzenowitz | unchecked |  |
-| `FEATURES[#puntowitz].why[0]` | data.js:780 | One of the two crossing points from which the assault on the plateau was launched | unchecked |  |
-| `FEATURES[#girzikowitz].why[0]` | data.js:785 | The northern launch point for the assault on Stare Vinohrady | unchecked |  |
-| `FEATURES[#blasowitz].why[0]` | data.js:790 | This map reads it as the hinge of the Allied right onto the centre; in Thiers its loss is followed by Lannes parting Bagration's infantry f… | interpretation | thiers1845.p317-318.blaziowitz-levered; schoenhals1873.p165-166.bagration; schoenhals1873.p166.posthaus-suchet |
-| `FEATURES[#augezd].why[0]` | data.js:795 | This map reads it as the defile over which part of the Allied left escaped, under the French guns | interpretation | schoen.p168.artillery-iv-garde |
-| `FEATURES[#augezd].why[1]` | data.js:796 | Schönhals has the guns of IV Corps and of the Guard, brought onto the height, fire on the retreating column | attributed | schoen.p168.artillery-iv-garde |
-| `FEATURES[#satschan].why[0]` | data.js:803 | Narrows the way south to a dam and the defile at Augezd | interpretation | mikhailovsky1844.p204 |
-| `FEATURES[#menitz].why[0]` | data.js:809 | Between it and the Satschan mere only a dam is left | interpretation | mikhailovsky1844.p204 |
-| `FEATURES[#austerlitz].why[0]` | data.js:814 | The Allied line of retreat and supply toward Hungary | unchecked |  |
-| `FEATURES[#krzenowitz].why[0]` | data.js:820 | The Allied command centre and the Guard's assembly area | unchecked |  |
-| `FEATURES[#olmutzroad].why[0]` | data.js:826 | The Allied line of advance from Olmütz and the axis of the northern battle | unchecked |  |
-| `FEATURES[#viennaroad].why[0]` | data.js:831 | This map reads Friant's arrival as what kept the French right from giving way | unchecked |  |
-| `FEATURES[#chapel].why[0]` | data.js:836 | The view from here covers the defile and the meres the Allied left had to cross | unchecked |  |
-| `FEATURES[#posthouse].why[0]` | data.js:840 | Marks where the highway leaves the field for Rausnitz and Olmütz | unchecked |  |
+| `FEATURES[#pratzen].why[0]` | data.js:714 | The dominant ground of the central battlefield, well above the Goldbach crossings | unchecked |  |
+| `FEATURES[#pratzen].why[1]` | data.js:715 | Whoever holds it holds the centre, and can come down into the rear of anything fighting in the valley | unchecked |  |
+| `FEATURES[#pratzen].why[2]` | data.js:716 | The Allied plan required vacating it in order to attack the French right | unchecked |  |
+| `FEATURES[#vinohrady].why[0]` | data.js:722 | Northern shoulder of the plateau, linking the centre to the Olmütz road sector | unchecked |  |
+| `FEATURES[#vinohrady].why[1]` | data.js:723 | In this map's interpretation, a counterfactual: losing it would have reopened the Allied army's severed halves | unchecked |  |
+| `FEATURES[#pratzeberg].why[0]` | data.js:729 | This map reads it as the hinge of the French plan: Mikhailovsky-Danilevsky has Napoleon order Bernadotte and Soult to seize the Pratzen hei… | interpretation | mikhailovsky1844.p177.orders; marbot1891.p259-260.blasiowitz-aigle-clef |
+| `FEATURES[#santon].why[0]` | data.js:735 | Anchors the extreme French left and enfilades the highway | unchecked |  |
+| `FEATURES[#santon].why[1]` | data.js:736 | This map reads the fortified Santon as anchoring the northern flank, freeing Lannes to attack | interpretation |  |
+| `FEATURES[#zuran].why[0]` | data.js:742 | In this model's terrain, a view across the French front and the western face of the plateau | unchecked |  |
+| `FEATURES[#goldbach].why[0]` | data.js:748 | Its valley held the fog that hid Soult's two divisions until they stepped onto the plateau | unchecked |  |
+| `FEATURES[#goldbach].why[1]` | data.js:749 | Its villages hold the crossings for guns and formed cavalry; this map reads the southern battle as a fight for those crossings | interpretation |  |
+| `FEATURES[#litava].why[0]` | data.js:755 | Frames the south-eastern edge of the battlefield and funnels the Allied retreat | unchecked |  |
+| `FEATURES[#telnitz].why[0]` | data.js:761 | The southern hinge of the French line and the road to the Vienna highway | unchecked |  |
+| `FEATURES[#telnitz].why[1]` | data.js:762 | The I Column's first objective in Weyrother's disposition, which has it take the village and then cover its left beyond the defile | attributed | materialien1806.p102-103.disposition-turas |
+| `FEATURES[#sokolnitz].why[0]` | data.js:768 | A castle and a pheasantry stand beside the village on the lower Goldbach; Davout reported the village taken and retaken several times | attributed | davout1885.no123.p192-193.plus-belle-resistance; davout1885.no129.p213.park-walls |
+| `FEATURES[#kobelnitz].why[0]` | data.js:774 | The link between Legrand's thin southern line and Soult's assault divisions | unchecked |  |
+| `FEATURES[#pratzenv].why[0]` | data.js:780 | Sits between the two summits and covers the approach from Krzenowitz | unchecked |  |
+| `FEATURES[#puntowitz].why[0]` | data.js:786 | One of the two crossing points from which the assault on the plateau was launched | unchecked |  |
+| `FEATURES[#girzikowitz].why[0]` | data.js:791 | The northern launch point for the assault on Stare Vinohrady | unchecked |  |
+| `FEATURES[#blasowitz].why[0]` | data.js:796 | This map reads it as the hinge of the Allied right onto the centre; in Thiers its loss is followed by Lannes parting Bagration's infantry f… | interpretation | thiers1845.p317-318.blaziowitz-levered; schoenhals1873.p165-166.bagration; schoenhals1873.p166.posthaus-suchet |
+| `FEATURES[#augezd].why[0]` | data.js:801 | This map reads it as the defile over which part of the Allied left escaped, under the French guns | interpretation | schoen.p168.artillery-iv-garde |
+| `FEATURES[#augezd].why[1]` | data.js:802 | Schönhals has the guns of IV Corps and of the Guard, brought onto the height, fire on the retreating column | attributed | schoen.p168.artillery-iv-garde |
+| `FEATURES[#satschan].why[0]` | data.js:809 | Narrows the way south to a dam and the defile at Augezd | interpretation | mikhailovsky1844.p204 |
+| `FEATURES[#menitz].why[0]` | data.js:815 | Between it and the Satschan mere only a dam is left | interpretation | mikhailovsky1844.p204 |
+| `FEATURES[#austerlitz].why[0]` | data.js:820 | The Allied line of retreat and supply toward Hungary | unchecked |  |
+| `FEATURES[#krzenowitz].why[0]` | data.js:826 | The Allied command centre and the Guard's assembly area | unchecked |  |
+| `FEATURES[#olmutzroad].why[0]` | data.js:832 | The Allied line of advance from Olmütz and the axis of the northern battle | unchecked |  |
+| `FEATURES[#viennaroad].why[0]` | data.js:837 | This map reads Friant's arrival as what kept the French right from giving way | unchecked |  |
+| `FEATURES[#chapel].why[0]` | data.js:842 | The view from here covers the defile and the meres the Allied left had to cross | unchecked |  |
+| `FEATURES[#posthouse].why[0]` | data.js:846 | Marks where the highway leaves the field for Rausnitz and Olmütz | unchecked |  |
 
 ## method
 
 | ref | where | statement | claim | readings |
 |---|---|---|---|---|
-| `SOURCE_NOTE.body[0]` | data.js:849 | Positions here are reconstructed from standard accounts of the battle. Village-level locations and the sequence of attacks follow the accou… | unchecked |  |
-| `SOURCE_NOTE.body[1]` | data.js:850 | Every formation marker therefore carries a confidence grade. A means the position is documented; B means the sector is documented but the f… | unchecked |  |
-| `SOURCE_NOTE.body[2]` | data.js:851 | Strengths are the hardest figures of all. The Allied column organisation split and intermingled regiments, and reputable orders of battle d… | unchecked |  |
-| `SOURCE_NOTE.body[3]` | data.js:852 | Terrain relief is exaggerated about {EXAG} times: one map unit is {M_PER_UNIT} m on the ground, and heights follow a separate vertical scal… | unchecked |  |
-| `SOURCE_NOTE.body[4]` | data.js:853 | Villages are placed from the Czech municipality register; Turas, which it does not list, at the Czech address register's point for Tuřany, … | unchecked |  |
-| `SOURCE_NOTE.body[5]` | data.js:854 | Open questions, left unresolved rather than guessed: the pattern of Russian infantry flags; whether Grenz infantry wore brown in 1805; whet… | uncertain | mat1806.p101-106.disposition; kutuzov1951.p241-242.buxhowden; kutuzov1951.p255-258.relation; schoenhals1873.p157-159.departure; md1844.p177.eighth-hour; schoenhals1873.p160.half-past-seven; kutuzov1951.p269-270.przybyszewski; stut1806de.p60-61.ninehours; davout1885.no129.p213.park-walls |
-| `SOURCE_NOTE.body[6]` | data.js:855 | Two figures on the situation line are computed from the plotted reconstruction rather than taken from a source. The holding on the heights … | unchecked |  |
-| `SOURCE_NOTE.layers[0]` | data.js:857 | Historical record / What the sources attest: who was there, roughly how many, which villages were attacked and when. Marked as fact in an e… | unchecked |  |
-| `SOURCE_NOTE.layers[1]` | data.js:858 | Reconstruction / How this map represents the record: a plotted position, a route between plotted positions, a frontage. Graded A, B or C fo… | unchecked |  |
-| `SOURCE_NOTE.layers[2]` | data.js:859 | Derived reading / What the engine computes from the plot, such as the holding on the heights or the centre-separation test. Never a source … | unchecked |  |
-| `SOURCE_NOTE.refs[0]` | data.js:860 | Order-of-battle figures are this map's working figures, many first from Duffy (1977, pp. 179-185) and Smith (1998, not read); where a forma… | design |  |
-| `SOURCE_NOTE.refs[1]` | data.js:861 | Narrative of the fight for the Pratzeberg draws on Thiébault's memoirs, with Mikhailovsky-Danilevsky and Schönhals, whose French side is th… | attributed | schoenhals1873.p5.bulletins; schoenhals1822.p245.papers; duffy1977.p179-185.oob |
-| `SOURCE_NOTE.refs[2]` | data.js:862 | Figures for the meres: General Suchet's report of 16 December 1805, as Sokolov quotes it (2006, t. II, pp. 70-71, his note 88 citing Alombe… | attributed | sokolov.p71.suchet-drain; corr11_1863.p479.bulletin36-lake-drained |
-| `SOURCE_NOTE.refs[3]` | data.js:863 | Soult's 'less than twenty minutes' and Napoleon's further quarter of an hour stand in a French relation of about 1810, probably official (p… | attributed | thieb.p456-458.twenty-minutes; thiebault3_1894.p504.half-past-eight; segur1873.p466.dix-minutes; relation1831.p206.twenty-minutes-half-past-eight; relation1831.p174.p230-231.what-it-is; thiebault3_1894.p443.emperors-relation |
-| `SOURCE_NOTE.refs[4]` | data.js:864 | Marbot's and Thiébault's memoirs tell of thousands drowned when the Guard's guns broke the ice of the Satschan mere (Marbot, vol. I, pp. 26… | disputed | marbot.p262-263.ice (thousands); thieb.p466.ice (three to four thousand); lejeune.p39-40.augezd-ice (more than six thousand); stut.p74-75.kapelle-teich (some); materialien1806.p121.zusatz15; schoen.p169-170.tellnitz-pfarrer (sixty to at most a hundred) |
-| `SOURCE_NOTE.refs[5]` | data.js:865 | 'The sun of Austerlitz' is a phrase the memoirs use: Thiébault puts it in quotation marks for the rising sun, which in his telling greets t… | attributed | thieb.p461.sun; marbot.p260.centre-sun; thieb.p456-458.twenty-minutes; lejeune1851.p87.eight |
+| `SOURCE_NOTE.body[0]` | data.js:855 | Positions here are reconstructed from standard accounts of the battle. Village-level locations and the sequence of attacks follow the accou… | unchecked |  |
+| `SOURCE_NOTE.body[1]` | data.js:856 | Every formation marker therefore carries a confidence grade. A means the position is documented; B means the sector is documented but the f… | unchecked |  |
+| `SOURCE_NOTE.body[2]` | data.js:857 | Strengths are the hardest figures of all. The Allied column organisation split and intermingled regiments, and reputable orders of battle d… | unchecked |  |
+| `SOURCE_NOTE.body[3]` | data.js:858 | Terrain relief is exaggerated about {EXAG} times: one map unit is {M_PER_UNIT} m on the ground, and heights follow a separate vertical scal… | unchecked |  |
+| `SOURCE_NOTE.body[4]` | data.js:859 | Villages are placed from the Czech municipality register; Turas, which it does not list, at the Czech address register's point for Tuřany, … | unchecked |  |
+| `SOURCE_NOTE.body[5]` | data.js:860 | Open questions, left unresolved rather than guessed: the pattern of Russian infantry flags; whether Grenz infantry wore brown in 1805; whet… | uncertain | mat1806.p101-106.disposition; kutuzov1951.p241-242.buxhowden; kutuzov1951.p255-258.relation; schoenhals1873.p157-159.departure; md1844.p177.eighth-hour; schoenhals1873.p160.half-past-seven; kutuzov1951.p269-270.przybyszewski; stut1806de.p60-61.ninehours; davout1885.no129.p213.park-walls |
+| `SOURCE_NOTE.body[6]` | data.js:861 | Two figures on the situation line are computed from the plotted reconstruction rather than taken from a source. The holding on the heights … | unchecked |  |
+| `SOURCE_NOTE.layers[0]` | data.js:863 | Historical record / What the sources attest: who was there, roughly how many, which villages were attacked and when. Marked as fact in an e… | unchecked |  |
+| `SOURCE_NOTE.layers[1]` | data.js:864 | Reconstruction / How this map represents the record: a plotted position, a route between plotted positions, a frontage. Graded A, B or C fo… | unchecked |  |
+| `SOURCE_NOTE.layers[2]` | data.js:865 | Derived reading / What the engine computes from the plot, such as the holding on the heights or the centre-separation test. Never a source … | unchecked |  |
+| `SOURCE_NOTE.refs[0]` | data.js:866 | Order-of-battle figures are this map's working figures, many first from Duffy (1977, pp. 179-185) and Smith (1998, not read); where a forma… | design |  |
+| `SOURCE_NOTE.refs[1]` | data.js:867 | Narrative of the fight for the Pratzeberg draws on Thiébault's memoirs, with Mikhailovsky-Danilevsky and Schönhals, whose French side is th… | attributed | schoenhals1873.p5.bulletins; schoenhals1822.p245.papers; duffy1977.p179-185.oob |
+| `SOURCE_NOTE.refs[2]` | data.js:868 | Figures for the meres: General Suchet's report of 16 December 1805, as Sokolov quotes it (2006, t. II, pp. 70-71, his note 88 citing Alombe… | attributed | sokolov.p71.suchet-drain; corr11_1863.p479.bulletin36-lake-drained |
+| `SOURCE_NOTE.refs[3]` | data.js:869 | Soult's 'less than twenty minutes' and Napoleon's further quarter of an hour stand in a French relation of about 1810, probably official (p… | attributed | thieb.p456-458.twenty-minutes; thiebault3_1894.p504.half-past-eight; segur1873.p466.dix-minutes; relation1831.p206.twenty-minutes-half-past-eight; relation1831.p174.p230-231.what-it-is; thiebault3_1894.p443.emperors-relation |
+| `SOURCE_NOTE.refs[4]` | data.js:870 | Marbot's and Thiébault's memoirs tell of thousands drowned when the Guard's guns broke the ice of the Satschan mere (Marbot, vol. I, pp. 26… | disputed | marbot.p262-263.ice (thousands); thieb.p466.ice (three to four thousand); lejeune.p39-40.augezd-ice (more than six thousand); stut.p74-75.kapelle-teich (some); materialien1806.p121.zusatz15; schoen.p169-170.tellnitz-pfarrer (sixty to at most a hundred) |
+| `SOURCE_NOTE.refs[5]` | data.js:871 | 'The sun of Austerlitz' is a phrase the memoirs use: Thiébault puts it in quotation marks for the rising sun, which in his telling greets t… | attributed | thieb.p461.sun; marbot.p260.centre-sun; thieb.p456-458.twenty-minutes; lejeune1851.p87.eight |
 
 ## theme
 
@@ -810,18 +812,19 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | `EVENTS[#face-about].n` | analysis.js:295 | Kutuzov orders the 4th Column to face Soult | fact | stutterheim1806fr.p85-86.faire-face; schoenhals1873.p161.iv-column-march; schoenhals1822.p280-281.links-schwenkte |
 | `EVENTS[#kamensky].n` | analysis.js:299 | Kamensky turns his brigade about and attacks the French on the crest | interpretation | md1844.p186-187.kamensky~C1.10; stutterheim1806fr.p89-92.plia-un-instant; thiebault3_1894.p475-476.pouzet; md1844.p188-189.kamensky-kursk; sokolov2006.p46; kutuzov1951.p255-258.relation |
 | `EVENTS[#kursk].n` | analysis.js:304 | Langeron's reinforcements come too late for the crest | attributed | mikhailovsky1844.p189; sokolov2006.p62.kursk-two-battalions; schoenhals1822.p293-294.kursk-after-the-height |
-| `EVENTS[#pratzeberg].n` | analysis.js:308 | The Pratzeberg is firmly in French hands | fact | segur1873.p467-469.noon-one; thiebault3_1894.p476.irrevocablement-maitres; kutuzov1951.p516.first-hour-after-noon |
-| `EVENTS[#blasowitz].n` | analysis.js:313 | The French take Blasowitz from the Russian Guard | fact | mat.p114-116.report-blasowitz; stutterheim1806fr.p95-97.guard-line; mikhailovsky1844.p190-192.guard-walkmuehle-blasowitz; thiebault3_1894.p462.lannes-bagration-blazowitz; thiers1845.p317-318.blaziowitz-levered |
-| `EVENTS[#guard-attack].n` | analysis.js:317 | The Russian Guard takes the eagle of the 4th Line | fact | mat1806.p114-118.guardreport; stutterheim1806fr.p95-97.guard-line; savary1828.p204-207; marbot1891.p260.eagle |
-| `EVENTS[#guard-broken].n` | analysis.js:322 | Rapp's charge meets the Chevalier Guard | interpretation | rapp1823.p60-61.guard-charge; coignet1909.p121-123.guard-followed; sokolov2006.p53.guard-drouet; stutterheim1806fr.p95-97.guard-line; schoenhals1873.p164.guard-blasowitz |
-| `EVENTS[#hq-forward].n` | analysis.js:327 | Napoleon moves forward onto the plateau | fact | segur1873.p467-468.midi-bernadotte |
-| `EVENTS[#buxhowden-blind].n` | analysis.js:331 | Buxhowden does not yet know the centre is gone | fact | kutuzov1951.p241-242.buxhowden; sokolov2006.p62.langeron-warns-buxhowden; materialien1806.p120.zusatz14-tsar-order |
-| `EVENTS[#davout-resumes].n` | analysis.js:335 | Davout resumes the offensive | fact | mikhailovsky1844.p199; md1844.p196.one-oclock; lejeune1851.p90.davout-already; davout1885.no130.p216.coup-decisif |
-| `EVENTS[#wheel].n` | analysis.js:340 | The French centre turns south | fact | savary1828.p206-207.half-circle; segur1873.p467-469.noon-one; stutterheim1806fr.p102-109.left-attacked; thiers1847.p324-326.turn-right |
-| `EVENTS[#sokolnitz-falls].n` | analysis.js:344 | Przybyszewski's column is surrounded at Sokolnitz | fact | kutuzov1951.p269-270.przybyszewski; kamensky1913.p36.all-the-testimony; mikhailovsky1844.p200-201.kobelnitz-surrender |
-| `EVENTS[#augezd].n` | analysis.js:349 | Vandamme takes the height above the Augezd defile | fact | stutterheim1806fr.p106.vandamme-chapel; schoenhals1822.p295-296.height-guns; thieb.p508.augezd-two |
-| `EVENTS[#ice].n` | analysis.js:354 | French guns fire on the retreat over the Satschan ice | fact | stutterheim1806fr.p106.vandamme-chapel; stut.p74-75.kapelle-teich; schoen.p169.ice-few; marbot.p262-263.ice |
-| `EVENTS[#end].n` | analysis.js:359 | Organised resistance ends | interpretation | sokolov2006.p19-61; segur1877.p474-475.four-ten; kutuzov1951.p229.bagration-night; md1844.p205-206.dusk |
+| `EVENTS[#blasowitz].n` | analysis.js:308 | The French take Blasowitz from the Russian Guard | fact | mat.p114-116.report-blasowitz; stutterheim1806fr.p95-97.guard-line; mikhailovsky1844.p190-192.guard-walkmuehle-blasowitz; thiebault3_1894.p462.lannes-bagration-blazowitz; thiers1845.p317-318.blaziowitz-levered |
+| `EVENTS[#pratzeberg].n` | analysis.js:313 | The Pratzeberg is firmly in French hands | fact | segur1873.p467-469.noon-one; thiebault3_1894.p476.irrevocablement-maitres; kutuzov1951.p516.first-hour-after-noon |
+| `EVENTS[#guard-attack].n` | analysis.js:318 | The Russian Guard takes the eagle of the 4th Line | fact | mat1806.p114-118.guardreport; stutterheim1806fr.p95-97.guard-line; savary1828.p204-207; marbot1891.p260.eagle |
+| `EVENTS[#guard-broken].n` | analysis.js:323 | Rapp's charge meets the Chevalier Guard | interpretation | rapp1823.p60-61.guard-charge; coignet1909.p121-123.guard-followed; sokolov2006.p53.guard-drouet; stutterheim1806fr.p95-97.guard-line; schoenhals1873.p164.guard-blasowitz |
+| `EVENTS[#hq-forward].n` | analysis.js:328 | Napoleon moves forward onto the plateau | fact | segur1873.p467-468.midi-bernadotte |
+| `EVENTS[#buxhowden-blind].n` | analysis.js:332 | Buxhowden does not yet know the centre is gone | fact | kutuzov1951.p241-242.buxhowden; sokolov2006.p62.langeron-warns-buxhowden; materialien1806.p120.zusatz14-tsar-order |
+| `EVENTS[#davout-resumes].n` | analysis.js:336 | Davout resumes the offensive | fact | mikhailovsky1844.p199; md1844.p196.one-oclock; lejeune1851.p90.davout-already; davout1885.no130.p216.coup-decisif |
+| `EVENTS[#wheel].n` | analysis.js:341 | The French centre turns south | fact | savary1828.p206-207.half-circle; segur1873.p467-469.noon-one; stutterheim1806fr.p102-109.left-attacked; thiers1847.p324-326.turn-right |
+| `EVENTS[#sokolnitz-falls].n` | analysis.js:345 | Przybyszewski's column is surrounded at Sokolnitz | fact | kutuzov1951.p269-270.przybyszewski; kamensky1913.p36.all-the-testimony; mikhailovsky1844.p200-201.kobelnitz-surrender |
+| `EVENTS[#augezd].n` | analysis.js:350 | Vandamme takes the height above the Augezd defile | fact | stutterheim1806fr.p106.vandamme-chapel; schoenhals1822.p295-296.height-guns; thieb.p508.augezd-two |
+| `EVENTS[#ice].n` | analysis.js:355 | French guns fire on the retreat over the Satschan ice | fact | stutterheim1806fr.p106.vandamme-chapel; stut.p74-75.kapelle-teich; schoen.p169.ice-few; marbot.p262-263.ice |
+| `EVENTS[#end].n` | analysis.js:360 | Organised resistance ends | interpretation | sokolov2006.p19-61; segur1877.p474-475.four-ten; kutuzov1951.p229.bagration-night; md1844.p205-206.dusk |
+| `EVENTS[#bagration-withdraws].n` | analysis.js:365 | Bagration withdraws on Austerlitz | fact | stut.p71.bagration-six; schoenhals1873.p165-166.bagration; kutuzov1951.p229.bagration-night; md1844.p208.late-evening |
 
 ## event why
 
@@ -840,18 +843,19 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | `EVENTS[#face-about].why` | analysis.js:297 | The Allied commander, riding with the column, orders the enemy faced and the height occupied (Stutterheim). Which orders turned its troops … | disputed | schoenhals1873.p162-163.two-hours (Kutuzov ordered the Austrian brigades to take the height); stut.p63-64.jurczeck (Kollowrath, ordered to hold the enemy, sent the Austrian brigades forward); md1844.p186-187.kamensky~C1.10 (Kamensky turned his brigade on his own); kutuzov1951.p255-258.relation (Kutuzov ordered Kamensky's regiments onto the ridge (his official report)); kutuzov1951.p265.private-relation (no order of Kutuzov's (his private relation)); stutterheim1806fr.p85-86.faire-face (Kutuzov ordered the enemy faced and the height occupied) |
 | `EVENTS[#kamensky].why` | analysis.js:301 | Allied initiative on the plateau, but whose is disputed: Mikhailovsky-Danilevsky, citing Langeron's report, has Kamensky see the French cli… | disputed | md1844.p186-187.kamensky~C1.10 (Kamensky on his own judgement); schoenhals1873.p161.kamensky-langeron (Langeron sent the brigade); kutuzov1951.p262.buxhowden-letter (Langeron sent the brigade); kutuzov1951.p255-258.relation (Kutuzov ordered it (his official report)); kutuzov1951.p265.private-relation (no order of Kutuzov's (his private relation)); stutterheim1806de.p64.kamensky-order (the regiments came on the commander-in-chief's order) |
 | `EVENTS[#kursk].why` | analysis.js:306 | Langeron rode back and sent troops up toward Kamensky. The accounts name the Kursk regiment: Mikhailovsky-Danilevsky has Langeron bring it … | disputed | md1844.p188-189.kamensky-kursk (the Kursk regiment, up to 1,600 men lost); sokolov2006.p62.kursk-two-battalions (two battalions of it (Langeron's journal)); schoenhals1873.p167.chapel-kamensky-kursk (left in reserve behind Sokolnitz, mostly taken); kutuzov1951.p235-236.return-killed-missing (1,276 killed and missing (the army's return)) |
-| `EVENTS[#pratzeberg].why` | analysis.js:310 | From here the French centre holds the high ground above the Goldbach valley and, in time, comes down into the back of the Allied columns fi… | fact | savary1828.p206.attaquer-en-queue; schoenhals1822.p293-294.kursk-after-the-height; stut.p66.two-hours |
-| `EVENTS[#blasowitz].why` | analysis.js:315 | The Russian Guard's jägers held the village in Stutterheim, Schönhals and Mikhailovsky-Danilevsky; the Chevalier Guard's history instead ha… | disputed | stutterheim1806de.p68.blasowitz-hartnaeckig (Bernadotte's corps took it); thiebault3_1894.p462.lannes-bagration-blazowitz (the 1st division of V Corps contested it and broke the Grand Duke's reserve); sokolov2006.p49.blasowitz-caffarelli (Caffarelli's 13e Légère took it); kavalergard1851.p56-57.malutin-blazovits (the French occupied it without hindrance); schoenhals1873.p165-166.bagration; schoenhals1873.p164.guard-blasowitz (the Guard jäger battalion held it and was thrown out); md1846.p256-257.blasowitz-guard (the Guard's jäger battalion ordered into it); mikhailovsky1846.p255.rivaud-pratzen (part of Rivaud's division ordered onto it); stutterheim1806de.p56.reserve-blasowitz; marbot1891.p259-260.blasiowitz-aigle-clef (Lannes threw the Russians back as far as Blasiowitz) |
-| `EVENTS[#guard-attack].why` | analysis.js:319 | The Guard, which Stutterheim calls the reserve of the Allied right, takes the eagle of the 4th Line, which an Allied official report, first… | attributed | materialien1806.p118-119.einzige-trophaee; stutterheim1806de.p56.reserve-blasowitz |
-| `EVENTS[#guard-broken].why` | analysis.js:324 | Prince Repnin is taken prisoner, by Rapp's charge in the 30th Bulletin. With the reserve spent, nothing remains to retake the plateau. | attributed | corr11.9541.p452.rapp-repnin |
-| `EVENTS[#hq-forward].why` | analysis.js:329 | He directs the centre from the plateau; that he stood on Stare Vinohrady is this map's placing. The Allied left fights on along the Goldbac… | attributed | segur1873.p467-468.midi-bernadotte; schoen.p167.kapelle; lejeune.p39-40.augezd-ice |
-| `EVENTS[#buxhowden-blind].why` | analysis.js:333 | Buxhowden's report has the news reach him between one and two; Mikhailovsky-Danilevsky has him fight on after an order to retire. The inter… | attributed | kutuzov1951.p241-242.buxhowden; mikhailovsky1844.p202.retreat-through-telnitz; mikhailovsky1846.p253.order-to-retire; kutuzov1951.p242-243.buxhowden-retreat; sokolov2006.p62.langeron-warns-buxhowden |
-| `EVENTS[#davout-resumes].why` | analysis.js:337 | The anvil becomes a hammer. That Langeron is pushed back onto Sokolnitz from the west is this map's reading; no account read says so. | interpretation | mikhailovsky1844.p199; davout1885.no129.p213.park-walls; kamensky1913.p33.langeron-remains-driven-in |
-| `EVENTS[#wheel].why` | analysis.js:342 | Off the heights, to the right, into the rear of Buxhowden's three columns. | attributed | md1844.p196.one-oclock; segur1873.p472-473.three-sides; savary1828.p206-207.half-circle; stutterheim1806fr.p102-109.left-attacked; thiers1847.p324-326.turn-right |
-| `EVENTS[#sokolnitz-falls].why` | analysis.js:346 | The column tries to break out toward Kobelnitz, comes apart, and most of it is lost. | fact | mikhailovsky1844.p200-201.kobelnitz-surrender; kutuzov1951.p269-270.przybyszewski; kamensky1913.p36.all-the-testimony; davout1885.no129.p212-213.sokolnitz-half-past-two |
-| `EVENTS[#augezd].why` | analysis.js:351 | A way out for the Allied left over the Augezd defile now lies under French guns; this map reads the retreat the disposition ordered for the… | interpretation | materialien1806.p105.retraite-kobelnitz; materialien1806.p106.reserve-guard-retreat; schoen.p168.artillery-iv-garde; stut.p55-56.crossing; md1846.p229.night-crossing |
-| `EVENTS[#ice].why` | analysis.js:357 | The 30th Bulletin claimed twenty thousand drowned; Schönhals calls the mass drowning a French exaggeration and, on the Telnitz priest's wor… | disputed | materialien1806.p121.zusatz15 (twenty thousand drowned (the 30th Bulletin, quoted)); schoen.p169-170.tellnitz-pfarrer (sixty to at most a hundred); schoenhals1873.p169.drowning-exaggeration; sokolov.p71.suchet-drain (three bodies (Suchet)); corr11_1863.p479.bulletin36-lake-drained (forty guns and a great quantity of corpses (the 36th Bulletin)) |
-| `EVENTS[#end].why` | analysis.js:361 | Bagration holds the height toward Rausnitz, then withdraws on Austerlitz, the Guard on Austerlitz; of the broken left some 8,000 men retrea… | fact | stutterheim1806fr.p111; stutterheim1806fr.p106.vandamme-chapel; stutterheim1806fr.p98-100.bagration-dwaroschna; kutuzov1951.p259.guard-austerlitz-height; schoenhals1822.p297-299.evening-positions |
+| `EVENTS[#blasowitz].why` | analysis.js:310 | The Russian Guard's jägers held the village in Stutterheim, Schönhals and Mikhailovsky-Danilevsky; the Chevalier Guard's history instead ha… | disputed | stutterheim1806de.p68.blasowitz-hartnaeckig (Bernadotte's corps took it); thiebault3_1894.p462.lannes-bagration-blazowitz (the 1st division of V Corps contested it and broke the Grand Duke's reserve); sokolov2006.p49.blasowitz-caffarelli (Caffarelli's 13e Légère took it); kavalergard1851.p56-57.malutin-blazovits (the French occupied it without hindrance); schoenhals1873.p165-166.bagration; schoenhals1873.p164.guard-blasowitz (the Guard jäger battalion held it and was thrown out); md1846.p256-257.blasowitz-guard (the Guard's jäger battalion ordered into it); mikhailovsky1846.p255.rivaud-pratzen (part of Rivaud's division ordered onto it); stutterheim1806de.p56.reserve-blasowitz; marbot1891.p259-260.blasiowitz-aigle-clef (Lannes threw the Russians back as far as Blasiowitz) |
+| `EVENTS[#pratzeberg].why` | analysis.js:315 | From here the French centre holds the high ground above the Goldbach valley and, in time, comes down into the back of the Allied columns fi… | fact | savary1828.p206.attaquer-en-queue; schoenhals1822.p293-294.kursk-after-the-height; stut.p66.two-hours |
+| `EVENTS[#guard-attack].why` | analysis.js:320 | The Guard, which Stutterheim calls the reserve of the Allied right, takes the eagle of the 4th Line, which an Allied official report, first… | attributed | materialien1806.p118-119.einzige-trophaee; stutterheim1806de.p56.reserve-blasowitz |
+| `EVENTS[#guard-broken].why` | analysis.js:325 | Prince Repnin is taken prisoner, by Rapp's charge in the 30th Bulletin. With the reserve spent, nothing remains to retake the plateau. | attributed | corr11.9541.p452.rapp-repnin |
+| `EVENTS[#hq-forward].why` | analysis.js:330 | He directs the centre from the plateau; that he stood on Stare Vinohrady is this map's placing. The Allied left fights on along the Goldbac… | attributed | segur1873.p467-468.midi-bernadotte; schoen.p167.kapelle; lejeune.p39-40.augezd-ice |
+| `EVENTS[#buxhowden-blind].why` | analysis.js:334 | Buxhowden's report has the news reach him between one and two; Mikhailovsky-Danilevsky has him fight on after an order to retire. The inter… | attributed | kutuzov1951.p241-242.buxhowden; mikhailovsky1844.p202.retreat-through-telnitz; mikhailovsky1846.p253.order-to-retire; kutuzov1951.p242-243.buxhowden-retreat; sokolov2006.p62.langeron-warns-buxhowden |
+| `EVENTS[#davout-resumes].why` | analysis.js:338 | The anvil becomes a hammer. That Langeron is pushed back onto Sokolnitz from the west is this map's reading; no account read says so. | interpretation | mikhailovsky1844.p199; davout1885.no129.p213.park-walls; kamensky1913.p33.langeron-remains-driven-in |
+| `EVENTS[#wheel].why` | analysis.js:343 | Off the heights, to the right, into the rear of Buxhowden's three columns. | attributed | md1844.p196.one-oclock; segur1873.p472-473.three-sides; savary1828.p206-207.half-circle; stutterheim1806fr.p102-109.left-attacked; thiers1847.p324-326.turn-right |
+| `EVENTS[#sokolnitz-falls].why` | analysis.js:347 | The column tries to break out toward Kobelnitz, comes apart, and most of it is lost. | fact | mikhailovsky1844.p200-201.kobelnitz-surrender; kutuzov1951.p269-270.przybyszewski; kamensky1913.p36.all-the-testimony; davout1885.no129.p212-213.sokolnitz-half-past-two |
+| `EVENTS[#augezd].why` | analysis.js:352 | A way out for the Allied left over the Augezd defile now lies under French guns; this map reads the retreat the disposition ordered for the… | interpretation | materialien1806.p105.retraite-kobelnitz; materialien1806.p106.reserve-guard-retreat; schoen.p168.artillery-iv-garde; stut.p55-56.crossing; md1846.p229.night-crossing |
+| `EVENTS[#ice].why` | analysis.js:358 | The 30th Bulletin claimed twenty thousand drowned; Schönhals calls the mass drowning a French exaggeration and, on the Telnitz priest's wor… | disputed | materialien1806.p121.zusatz15 (twenty thousand drowned (the 30th Bulletin, quoted)); schoen.p169-170.tellnitz-pfarrer (sixty to at most a hundred); schoenhals1873.p169.drowning-exaggeration; sokolov.p71.suchet-drain (three bodies (Suchet)); corr11_1863.p479.bulletin36-lake-drained (forty guns and a great quantity of corpses (the 36th Bulletin)) |
+| `EVENTS[#end].why` | analysis.js:362 | Bagration holds the height toward Rausnitz, then withdraws on Austerlitz, the Guard on Austerlitz; of the broken left some 8,000 men retrea… | fact | stutterheim1806fr.p111; stutterheim1806fr.p106.vandamme-chapel; stutterheim1806fr.p98-100.bagration-dwaroschna; kutuzov1951.p259.guard-austerlitz-height; schoenhals1822.p297-299.evening-positions |
+| `EVENTS[#bagration-withdraws].why` | analysis.js:367 | His retreat uncovers the road to Wischau, where most of the army's baggage is taken (Stutterheim; Schönhals). | attributed | stutterheim1806de.p71.wischau-baggage; schoenhals1873.p166.wischau-baggage |
 
 ## event dispute
 
@@ -864,26 +868,28 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | `EVENTS[#decision].dispute` | analysis.js:284 | When Napoleon released Soult: 08:25-08:45 on this map; Ségur has the divisions appear at 08:00, Thiébault the aide's report at 08:30, and S… | disputed | segur1873.p466.dix-minutes (the divisions appear at eight); thiebault3_1894.p504.half-past-eight (the aide's report at half past eight); stut.p60-61.nine-pratzen (the French columns move about nine); schoenhals1873.p159-161.nine (the order to attack about nine) |
 | `EVENTS[#soult].dispute` | analysis.js:289 | When the two divisions climbed: 08:45-09:15 on this map; Ségur has them appear at 08:00, Thiébault the signal given on an aide's report at … | disputed | segur1873.p466.dix-minutes (the divisions appear at eight); thiebault3_1894.p504.half-past-eight (the signal on an aide's report at half past eight); stut.p60-61.nine-pratzen (the French columns move about nine); schoenhals1873.p159-161.nine (the order to attack about nine) |
 | `EVENTS[#kamensky].dispute` | analysis.js:302 | When Kamensky turned his brigade about: no account read gives the hour, only a sequence, after the French began to climb the heights and be… | uncertain | stut1806de.p63.kamensky; md1844.p186-187.kamensky~C1.10; schoenhals1873.p161.kamensky-langeron; kutuzov1951.p255-258.relation; kamensky1912.p44-45.langeron-half-past-nine |
-| `EVENTS[#pratzeberg].dispute` | analysis.js:311 | When the Pratzeberg was firmly French: 11:00 on this map, Ségur's 'towards eleven'; Stutterheim (so Schönhals) has the plateau fight last a… | disputed | segur1873.p467-469.noon-one (the Russian centre pierced towards eleven); stut.p66.two-hours (the plateau fight about two hours); schoenhals1873.p162-163.two-hours (the plateau fight about two hours); thieb.p469.trois-heures (the plateau fight three hours) |
-| `EVENTS[#guard-attack].dispute` | analysis.js:320 | When the Guard's attack was spent: 13:00 on this map, the end of its window, as Rapp and Ségur put the Guard's last effort about 13:00; Sch… | disputed | rapp1823.p60-62.une-heure (the Guard's last effort about one (Rapp)); segur1873.p467-469.une-heure (the Guard's last effort about one (Ségur)); schoenhals1873.p164-165.guard-noon (the fight over by about noon) |
-| `EVENTS[#guard-broken].dispute` | analysis.js:325 | When Rapp's charge went in: before one by the order of the narrative in the 30th Bulletin and in Mikhailovsky-Danilevsky (an inference: nei… | disputed | corr11.9541.p451.guard-one (before one, by the order of the Bulletin's narrative (an inference)); md1844.p194-196.guard (before one, by the order of his narrative (an inference)); schoenhals1873.p164-165.guard-noon (by about noon); rapp1823.p60-62.une-heure (about one); segur1873.p467-469.une-heure (about one) |
-| `EVENTS[#davout-resumes].dispute` | analysis.js:338 | When Davout resumed the offensive: 12:30 on this map; Mikhailovsky-Danilevsky has Napoleon order Davout against the first three columns at … | disputed | md1844.p196.one-oclock (Napoleon's order to Davout at one in the afternoon); stut.p77-79.two-four (the fight on the rest of the line decided about two) |
-| `EVENTS[#sokolnitz-falls].dispute` | analysis.js:347 | When Sokolnitz fell: 14:00 on this map, which no account read dates; Przybyszewski's report has his men fighting until 16:00, Thiébault is … | disputed | kutuzov1951.p269-270.przybyszewski (the III Column fighting until four); thieb.p465-466.three-pm (Thiébault beyond the castle about three); stut.p77-79.two-four (the fight decided about two); kamensky1913.p36.all-the-testimony (the III Column fighting until four or in the hour after (the court's summary)); kamensky1913.p105.letter-three-oclock (its men taken at three (an unsigned letter)) |
-| `EVENTS[#augezd].dispute` | analysis.js:352 | When Vandamme took the height above Augezd: 14:30 on this map; his division was entering Augezd towards 14:00 by his aide Vincent, as Thiéb… | disputed | thieb.p508.augezd-two (Vandamme's division entering Augezd towards two (Vincent)); stut.p77-79.two-four (the fight decided about two, Vandamme's division finishing it) |
-| `EVENTS[#ice].dispute` | analysis.js:356 | When the guns fired on the ice: 15:00 on this map; Schönhals has the whole left wing past the Satschan dam by 14:30, and Thiébault puts the… | disputed | schoen.p169.ice-few (the whole left wing past the Satschan dam by half past two); thieb.p466.ice (the drowning in the last half hour of the firing); thieb.p465-466.three-pm (the firing over about half an hour after three) |
-| `EVENTS[#end].dispute` | analysis.js:362 | When the fighting ended: this map puts the end of organised resistance at 16:30, after Sokolov's end of the firing in the north; an Allied … | disputed | sokolov2006.p19-61 (the firing in the north ended about 16:30 (Sokolov)); mat.p118-119.report-evening (the northern front quiet from three (an Allied report)); thieb.p465-466.three-pm (the firing over about half an hour after three); md1844.p205-206.dusk (the last shots between five and six); corr11.9541.p451.instant (the victory decided at one (the 30th Bulletin)); schoenhals1873.p165-166.bagration; stut.p71.bagration-six |
+| `EVENTS[#blasowitz].dispute` | analysis.js:311 | When Blasowitz fell: 10:30 on this map, an inference, since no account near the event gives an hour. The Allied report printed in 1806, Mik… | disputed | mat.p114-116.report-blasowitz (the village lost before the uhlans' charge); mikhailovsky1844.p190-192.guard-walkmuehle-blasowitz (the village lost before the uhlans' charge); kavalergard1851.p58.constantine-no-orders (the village lost before the uhlans' charge); sokolov2006.p48-58.blasowitz-headings (the village lost before the uhlans' charge); sokolov2006.p49.blasowitz-before-uhlans (the village lost before the uhlans' charge); thiers1847.p316-317.blaziowitz-after-cavalry (taken after the cavalry fight); schoenhals1873.p163-164.blaziowitz (its loss told during the cavalry fights); stut.p56-57.blasowitz-guard; stutterheim1806de.p68.blasowitz-hartnaeckig (its loss told after the uhlans' charge) |
+| `EVENTS[#pratzeberg].dispute` | analysis.js:316 | When the Pratzeberg was firmly French: 11:00 on this map, Ségur's 'towards eleven'; Stutterheim (so Schönhals) has the plateau fight last a… | disputed | segur1873.p467-469.noon-one (the Russian centre pierced towards eleven); stut.p66.two-hours (the plateau fight about two hours); schoenhals1873.p162-163.two-hours (the plateau fight about two hours); thieb.p469.trois-heures (the plateau fight three hours) |
+| `EVENTS[#guard-attack].dispute` | analysis.js:321 | When the Guard's attack was spent: 13:00 on this map, the end of its window, as Rapp and Ségur put the Guard's last effort about 13:00; Sch… | disputed | rapp1823.p60-62.une-heure (the Guard's last effort about one (Rapp)); segur1873.p467-469.une-heure (the Guard's last effort about one (Ségur)); schoenhals1873.p164-165.guard-noon (the fight over by about noon) |
+| `EVENTS[#guard-broken].dispute` | analysis.js:326 | When Rapp's charge went in: before one by the order of the narrative in the 30th Bulletin and in Mikhailovsky-Danilevsky (an inference: nei… | disputed | corr11.9541.p451.guard-one (before one, by the order of the Bulletin's narrative (an inference)); md1844.p194-196.guard (before one, by the order of his narrative (an inference)); schoenhals1873.p164-165.guard-noon (by about noon); rapp1823.p60-62.une-heure (about one); segur1873.p467-469.une-heure (about one) |
+| `EVENTS[#davout-resumes].dispute` | analysis.js:339 | When Davout resumed the offensive: 12:30 on this map; Mikhailovsky-Danilevsky has Napoleon order Davout against the first three columns at … | disputed | md1844.p196.one-oclock (Napoleon's order to Davout at one in the afternoon); stut.p77-79.two-four (the fight on the rest of the line decided about two) |
+| `EVENTS[#sokolnitz-falls].dispute` | analysis.js:348 | When Sokolnitz fell: 14:00 on this map, which no account read dates; Przybyszewski's report has his men fighting until 16:00, Thiébault is … | disputed | kutuzov1951.p269-270.przybyszewski (the III Column fighting until four); thieb.p465-466.three-pm (Thiébault beyond the castle about three); stut.p77-79.two-four (the fight decided about two); kamensky1913.p36.all-the-testimony (the III Column fighting until four or in the hour after (the court's summary)); kamensky1913.p105.letter-three-oclock (its men taken at three (an unsigned letter)) |
+| `EVENTS[#augezd].dispute` | analysis.js:353 | When Vandamme took the height above Augezd: 14:30 on this map; his division was entering Augezd towards 14:00 by his aide Vincent, as Thiéb… | disputed | thieb.p508.augezd-two (Vandamme's division entering Augezd towards two (Vincent)); stut.p77-79.two-four (the fight decided about two, Vandamme's division finishing it) |
+| `EVENTS[#ice].dispute` | analysis.js:357 | When the guns fired on the ice: 15:00 on this map; Schönhals has the whole left wing past the Satschan dam by 14:30, and Thiébault puts the… | disputed | schoen.p169.ice-few (the whole left wing past the Satschan dam by half past two); thieb.p466.ice (the drowning in the last half hour of the firing); thieb.p465-466.three-pm (the firing over about half an hour after three) |
+| `EVENTS[#end].dispute` | analysis.js:363 | When the fighting ended: this map puts the end of organised resistance at 16:30, after Sokolov's end of the firing in the north; an Allied … | disputed | sokolov2006.p19-61 (the firing in the north ended about 16:30 (Sokolov)); mat.p118-119.report-evening (the northern front quiet from three (an Allied report)); thieb.p465-466.three-pm (the firing over about half an hour after three); md1844.p205-206.dusk (the last shots between five and six); corr11.9541.p451.instant (the victory decided at one (the 30th Bulletin)) |
+| `EVENTS[#bagration-withdraws].dispute` | analysis.js:368 | When Bagration withdrew: 18:00 on this map, about when Schönhals has him set off. Stutterheim has him behind Austerlitz by then, so on the … | disputed | schoenhals1873.p165-166.bagration (he sets off about six); stut.p71.bagration-six (he is behind Austerlitz at six); kutuzov1951.p229.bagration-night (he joins the Guard behind Austerlitz at night); md1844.p208.late-evening (he comes in late in the evening); md1844.p205-206.dusk |
 
 ## tour
 
 | ref | where | statement | claim | readings |
 |---|---|---|---|---|
-| `TOUR[0].x` | analysis.js:376 | Ten kilometres of open Moravian farmland. The French army, marked in blue, is to the west; to the east are the Russians and the Austrians, … | derived | stutterheim1806de.p39-41.krzenowitz-defiles |
-| `TOUR[1].x` | analysis.js:378 | Weyrother's orders send four of the five Allied columns south-west, off the plateau, to turn the French right. The heavy arrows are the int… | attributed | materialien1806.p102-103.columns-bagration; stutterheim1806fr.p59-61.disposition-supposed; thiers1847.p301-303.langeron-council |
-| `TOUR[2].x` | analysis.js:380 | Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division hel… | interpretation | stutterheim1806fr2.p52-53.army-29nov; stutterheim1806fr.p53; schoenhals1873.p153-156.french-line-outposts; thieb.p448.date-29 |
-| `TOUR[3].x` | analysis.js:382 | From seven o'clock the Allied left goes down into the villages and stays there. Watch the figure on the plateau outline, a reading derived … | derived | stut.p49.seven; mat1806.p101-106.disposition; stut1806de.p60-61.ninehours |
-| `TOUR[4].x` | analysis.js:384 | In this model's terrain an observer on the Pratzeberg summit can see about 47 per cent of the field, and one on the valley floor at Puntowi… | interpretation | thiebault3_1894.p449-458.trap-refused-right; segur1877.p466.fumee-des-bivouacs; marbot1891.p260.cache-par-un-epais-brouillard |
-| `TOUR[5].x` | analysis.js:386 | At about a quarter to nine Saint-Hilaire and Vandamme climb out of the fog onto a plateau the Allies are leaving. Two divisions, the Guard … | interpretation | segur1873.p466.dix-minutes (the two divisions appear at eight); thiebault3_1894.p504.half-past-eight (the signal on an aide's report at half past eight); stut1806de.p60-61.ninehours (the French columns move at about nine); schoenhals1873.p159-161.nine (the order to attack at about nine); schoenhals1873.p161.iv-column-march; corr11_1863.p450.reserve-defined; schoenhals1873.p169.guard-infantry-not-engaged |
-| `TOUR[6].x` | analysis.js:388 | With the plateau gone the Allied army is in two halves that can no longer help one another. Buxhowden's columns are still attacking westwar… | attributed | kutuzov1951.p241-242.buxhowden; mikhailovsky1844.p202.retreat-through-telnitz; mikhailovsky1846.p243.buxhowden-telnitz; mikhailovsky1846.p253.order-to-retire |
-| `TOUR[7].x` | analysis.js:390 | The French centre turns to the right and comes down off the heights into the rear of the Allied left. The ways out for them, past Augezd an… | interpretation | mikhailovsky1844.p195-197.lannes-krug-holubitz; thiebault3_1894.p462-463.augezd-sokolnitz; stut.p74-75.kapelle-teich; schoen.p168.artillery-iv-garde; materialien1806.p105.retraite-kobelnitz; stutterheim1806de.p75-77.kienmayer-ottnitz; mikhailovsky1844.p204-205.kienmayer-augezd-dusk |
-| `TOUR[8].x` | analysis.js:392 | The accounts put the Allied losses anywhere from about eleven thousand to forty-five thousand; the French reports count near nine thousand,… | disputed | md1844.p209-210.losses (more than twenty-five thousand (the Russians and the Austrians together, derived)); materialien1806.p114-119.official-report-losses (about eleven thousand at the least (derived)); sokolov2006.p75-78.losses-trophies (the French reports: 1,305 killed, 6,940 wounded, 573 taken); sokolov2006.p79.french-killed (nine to nine and a half thousand (Sokolov)); corr11_1863.p463-464.bulletin33-losses (45,000 Russians (the 33rd Bulletin)); sokolov2006.p77-78.allied-estimate (thirty to thirty-five thousand (Sokolov)) |
+| `TOUR[0].x` | analysis.js:382 | Ten kilometres of open Moravian farmland. The French army, marked in blue, is to the west; to the east are the Russians and the Austrians, … | derived | stutterheim1806de.p39-41.krzenowitz-defiles |
+| `TOUR[1].x` | analysis.js:384 | Weyrother's orders send four of the five Allied columns south-west, off the plateau, to turn the French right. The heavy arrows are the int… | attributed | materialien1806.p102-103.columns-bagration; stutterheim1806fr.p59-61.disposition-supposed; thiers1847.p301-303.langeron-council |
+| `TOUR[2].x` | analysis.js:386 | Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division hel… | interpretation | stutterheim1806fr2.p52-53.army-29nov; stutterheim1806fr.p53; schoenhals1873.p153-156.french-line-outposts; thieb.p448.date-29 |
+| `TOUR[3].x` | analysis.js:388 | From seven o'clock the Allied left goes down into the villages and stays there. Watch the figure on the plateau outline, a reading derived … | derived | stut.p49.seven; mat1806.p101-106.disposition; stut1806de.p60-61.ninehours |
+| `TOUR[4].x` | analysis.js:390 | In this model's terrain an observer on the Pratzeberg summit can see about 47 per cent of the field, and one on the valley floor at Puntowi… | interpretation | thiebault3_1894.p449-458.trap-refused-right; segur1877.p466.fumee-des-bivouacs; marbot1891.p260.cache-par-un-epais-brouillard |
+| `TOUR[5].x` | analysis.js:392 | At about a quarter to nine Saint-Hilaire and Vandamme climb out of the fog onto a plateau the Allies are leaving. Two divisions, the Guard … | interpretation | segur1873.p466.dix-minutes (the two divisions appear at eight); thiebault3_1894.p504.half-past-eight (the signal on an aide's report at half past eight); stut1806de.p60-61.ninehours (the French columns move at about nine); schoenhals1873.p159-161.nine (the order to attack at about nine); schoenhals1873.p161.iv-column-march; corr11_1863.p450.reserve-defined; schoenhals1873.p169.guard-infantry-not-engaged |
+| `TOUR[6].x` | analysis.js:394 | With the plateau gone the Allied army is in two halves that can no longer help one another. Buxhowden's columns are still attacking westwar… | attributed | kutuzov1951.p241-242.buxhowden; mikhailovsky1844.p202.retreat-through-telnitz; mikhailovsky1846.p243.buxhowden-telnitz; mikhailovsky1846.p253.order-to-retire |
+| `TOUR[7].x` | analysis.js:396 | The French centre turns to the right and comes down off the heights into the rear of the Allied left. The ways out for them, past Augezd an… | interpretation | mikhailovsky1844.p195-197.lannes-krug-holubitz; thiebault3_1894.p462-463.augezd-sokolnitz; stut.p74-75.kapelle-teich; schoen.p168.artillery-iv-garde; materialien1806.p105.retraite-kobelnitz; stutterheim1806de.p75-77.kienmayer-ottnitz; mikhailovsky1844.p204-205.kienmayer-augezd-dusk |
+| `TOUR[8].x` | analysis.js:398 | The accounts put the Allied losses anywhere from about eleven thousand to forty-five thousand; the French reports count near nine thousand,… | disputed | md1844.p209-210.losses (more than twenty-five thousand (the Russians and the Austrians together, derived)); materialien1806.p114-119.official-report-losses (about eleven thousand at the least (derived)); sokolov2006.p75-78.losses-trophies (the French reports: 1,305 killed, 6,940 wounded, 573 taken); sokolov2006.p79.french-killed (nine to nine and a half thousand (Sokolov)); corr11_1863.p463-464.bulletin33-losses (45,000 Russians (the 33rd Bulletin)); sokolov2006.p77-78.allied-estimate (thirty to thirty-five thousand (Sokolov)) |
 

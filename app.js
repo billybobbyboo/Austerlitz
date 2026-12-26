@@ -60,8 +60,7 @@ var OVERLAYS = {
     obj:[[285,289,"Pratzeberg"],[313,205,"Stare Vinohrady"]]},
 
 4:{ arrows:[
-     {pts:[[259,316],[270,300],[280,291]],kind:"counter",side:"al",label:"Kamensky turns about",
-      interp:"unsettled: no account read gives the hour of the turn; the phase-4 timeline dates it c. 09:45, his own record and the track in phase 3 (the Kamensky conflict, kamensky@3 and kamensky@4)"},
+     {leg:["kamensky",3,4],kind:"counter",side:"al",label:"Kamensky turns about"},   /* derived since 26 December 2026 (the history audit, question 5): his record and his event agree. Until then drawn by hand as unsettled */
      {pts:[[324,233],[280,239],[289,273]],kind:"counter",side:"al",label:"Jurczek's Austrians",interp:"unmodelled: Jurczek's brigade has no track of its own"},
      {pts:[[213,299],[233,307],[246,307]],kind:"move",side:"fr",label:"Levasseur up the Goldbach",interp:"unmodelled: Levasseur's brigade has no track of its own"},
      {leg:["caffarelli",0,5],kind:"attack",side:"fr",label:"Caffarelli"},
@@ -3363,7 +3362,7 @@ function fmtClock(t){
    THE DECLARED HOLD (the final audits' Stage 4; owner decisions 285 (a), 286 (a)). An anchor with hold:true and no tm.dep departs as its
    own phase opens, exactly as a dated departure at PHASES[ph].t0 would, so its leg runs inside its own phase under its own status: a
    retreat after an attack (285 (a): every undated leg from an offensive status into a retreat status declares it; sim-test.js holds the
-   rule) and Kamensky's turn on seeing the French (286 (a)). It narrows decision 45 (undated moves spread over their interval) for those
+   rule), Bagration's falling back since 26 December 2026 and, until that day, Kamensky's turn (286 (a), a dated departure now). It narrows decision 45 (undated moves spread over their interval) for those
    legs alone. Its arrival is derived by the rules below; the hold is a design rule and dates nothing.
    THE TACTICAL RATE (owner, 2C precondition; docs/STAGE2_SPEC.md section M.13, "(b) where it fits, otherwise (c),
    flagged"). A derived arrival (dated departure, no dated arrival) of a formation in battle order during the leg
@@ -4127,11 +4126,11 @@ var PHASE_LEAD=[
   {lead:["decision","sokolnitz"]},                                  /* 08:00 Sokolnitz, the castle and the pheasantry */
   {lead:["face-about","pratzen-village","soult"], cast:["sthilaire","vandamme","milo","kollo","kamensky"]},   /* 08:45 Soult storms the heights */
   {lead:["kamensky","telnitz-retaken","kursk"]},                    /* 09:30 The crisis on the Pratzeberg */
-  {lead:["pratzeberg","kursk"], cast:["sthilaire","vandamme","legrand","friant","milo","kollo","kamensky","rg_inf","rg_cav","buxhowden","dok","lang","prz"]},   /* 10:30 The northern battle decided */
+  {lead:["pratzeberg","blasowitz","kursk"], cast:["sthilaire","vandamme","legrand","friant","milo","kollo","kamensky","rg_inf","rg_cav","buxhowden","dok","lang","prz"]},   /* 10:30 The northern battle decided */
   {lead:["guard-attack","guard-broken"]},                           /* 11:15 The Russian Guard's attack */
   {lead:["sokolnitz-falls","wheel","guard-broken"]},                /* 12:45 The centre turns south */
   {lead:["end","ice","augezd"], cast:["vandamme","sthilaire","heightguns","legrand","friant","buxhowden","kienmayer","dok","lang","prz"]},   /* 14:30 Augezd, the ponds and the ice */
-  {lead:[]}                                                         /* 17:00 The reckoning */
+  {lead:["bagration-withdraws"]}                                    /* 17:00 The reckoning */
 ];
 function leadEvent(t,view){
   if(view===undefined) view=commandView;
@@ -6694,6 +6693,9 @@ function posAtT(id,t){
    kept facing an enemy that had since moved on, and some stood with their backs to an adjacent one. Now it is taken again every FACING.STEP clock
    minutes after that, and turned when the nearest enemy's bearing has moved more than FACING.TURN from the facing held (a material change, not
    every drift): a function of the clock alone (S-5), walked from faceClock in its steps, so a clock shows one facing however it was reached.
+   Since 26 December 2026 the clock's own whole minute is looked at besides: an enemy found behind the block there (more than twice FACING.TURN from
+   the facing held, a quarter-turn to either side) is turned to at once, not up to a step later. Kamensky's brigade, whose plotted path crosses
+   Saint-Hilaire's, had its back to them for five minutes, and the build before had 23 such minutes in the day, eight units', between its check's samples.
    Design values */
 var FACING={STEP:10, TURN:Math.PI/4};
 function enemyBearing(id,tc){
@@ -6733,6 +6735,8 @@ function enemyFacing(id){
     if(r===null){ r=b; continue; }
     var d=b-r; while(d>Math.PI) d-=Math.PI*2; while(d<-Math.PI) d+=Math.PI*2;
     if(Math.abs(d)>FACING.TURN) r=b; }
+  var m=Math.floor(clock+1e-9), bm=m>t0&&r!==null?enemyBearing(id,m):null;
+  if(bm!==null){ var dm=bm-r; while(dm>Math.PI) dm-=Math.PI*2; while(dm<-Math.PI) dm+=Math.PI*2; if(Math.abs(dm)>2*FACING.TURN) r=bm; }
   _efT[id]=clock; _efV[id]=r; return r;
 }
 /* Different arms carry different mass, so they wheel at different rates. */
@@ -10141,15 +10145,16 @@ function standardNotes(){
       (gn.length?"; where neither a cloth size nor a painting is read ("+list(gn)+"), one generic proportion, a design value":"")+". The dip of a broken, captured, encircled or repulsed formation's standards is kept."
   ];
 }
-function arrowNotes(){
-  var n=0, d=0, k={}, uns=[];
-  Object.keys(OVERLAYS).forEach(function(ph){ (OVERLAYS[ph].arrows||[]).forEach(function(a){ n++;
+/* ov: the phases' overlays, OVERLAYS (the tests give their own). The note on the unsettled arrows only while one is drawn (none since 26 December 2026) */
+function arrowNotes(ov){
+  var n=0, d=0, k={}, uns=[]; ov=ov||OVERLAYS;
+  Object.keys(ov).forEach(function(ph){ (ov[ph].arrows||[]).forEach(function(a){ n++;
     if(a.leg){ d++; return; } var kind=String(a.interp).split(":")[0]; k[kind]=(k[kind]||0)+1;
     if(kind==="unsettled") uns.push(a.label+" ("+PHASES[ph].clock+")"); }); });
   return ["An arrow drawn for a phase shows the movement the model makes during that phase. "+d+" of the "+n+" arrows are drawn from the formation's own modelled route, so their ends are its modelled positions; they move with the model.",
     "The others are interpretive and marked as such in the data: "+(k.route||0)+" ordered routes (dashed), "+(k.objective||0)+" that point at a place or objective rather than a modelled position, "+
-      (k.group||0)+" that stand for several formations, "+(k.unmodelled||0)+" for bodies the map does not track, and "+(k.halt||0)+" halt bar, a column stopped short of its objective.",
-    "Hand-authored, because the hour is not settled: the accounts read give none, or disagree with each other or with this map's timing, which it keeps; each label carries the mark ("+LABELS.arrow.unsettled+"): "+uns.join("; ")+"."];
+      (k.group||0)+" that stand for several formations, "+(k.unmodelled||0)+" for bodies the map does not track, and "+(k.halt||0)+" halt bar, a column stopped short of its objective."].concat(uns.length?[
+    "Hand-authored, because the hour is not settled: the accounts read give none, or disagree with each other or with this map's timing, which it keeps; each label carries the mark ("+LABELS.arrow.unsettled+"): "+uns.join("; ")+"."]:[]);
 }
 /* Stage 4B (docs/STAGE4_SPEC.md section A.5; decisions 68-71): how the light is drawn, a presentation note of the sources sheet
    (not SOURCE_NOTE): derived from astronomy and the app's clock, with what it is not */
@@ -10517,10 +10522,11 @@ function dwellAdvance(dt,v){
   }
   return c;
 }
-/* the length of the day's play in real seconds from t0 at speed x, with the dwells as built (the self-test's reference) */
+/* the length of the day's play in real seconds from t0 at speed x, with the dwells as built (the self-test's reference). An event that starts at the day's end
+   (Bagration's withdrawal, 18:00, since 26 December 2026) is eased into and not held: Play stops there, a dwellReach's time later than at speed */
 function dwellDayLength(t0,x){
   var v=MIN_PER_SEC*x, S=dwellStarts(), L=(T_MAX-t0)/v;
-  if(DWELL.on) for(var i=0;i<S.length;i++) if(S[i]>t0+1e-9&&S[i]<T_MAX) L+=DWELL.HOLD+2*dwellReach(i,v)/v;
+  if(DWELL.on) for(var i=0;i<S.length;i++) if(S[i]>t0+1e-9&&S[i]<=T_MAX) L+=S[i]<T_MAX?DWELL.HOLD+2*dwellReach(i,v)/v:dwellReach(i,v)/v;
   return L;
 }
 /* ---- Stage 4D: Follow while the clock plays (docs/STAGE4_SPEC.md sections D.2 and D.3, item 3; owner decision 78); since UI/UX roadmap
@@ -14556,9 +14562,12 @@ var AUSTERLITZ_DEBUG=(function(){
       Object.keys(OVERLAYS).forEach(function(ph){ (OVERLAYS[ph].arrows||[]).forEach(function(a){ if(!/^unsettled:/.test(a.interp||"")) return; nA++;
         rebuildOverlays(+ph,true);
         if(!ovText.some(function(t){ return t.text===a.label+" ("+LABELS.arrow.unsettled+")"; })) c6.push("the arrow '"+a.label+"' (phase "+ph+"): no mark on its label"); }); });
+      /* no arrow of the data is unsettled since 26 December 2026 (Kamensky's, the last, is derived): the mark is read on one of the self-test's own too, drawn by the app and taken away */
+      { var smp={pts:[[259,316],[270,300],[280,291]],kind:"counter",side:"al",label:"self-test arrow",interp:"unsettled: the self-test's own"}; nA++; rebuildOverlays(curPhase,true); buildReadArrow(smp);
+        if(!ovText.some(function(t){ return t.text===smp.label+" ("+LABELS.arrow.unsettled+")"; })) c6.push("an unsettled arrow of the self-test's own: no mark on its label"); }
       rebuildOverlays(curPhase,true);
       ck("events: a disputed hour, an interval or a reconstruction named with its note by its marker and a formation's dossier, and tagged in the caption inside its box; a disputed event's dossier its pill and both hours; an unsettled arrow's label its mark (decision 125, H-1, H-15)",
-        !c6.length&&nN>0&&nD>0&&nA>0&&nCT>0&&nFN>0&&nS>0, nN+" events with a note, "+nD+" disputed, "+nA+" unsettled arrows; the caption read at "+nC+" starts ("+nCT+" with a tag; the tags read: "+Object.keys(read6).join(", ")+"; the ellipsis "+ell6.toFixed(1)+" px), a formation's dossier at "+nF+" ("+nFN+" linking the event with its note), the selection chip naming "+nS+" with its note"+(c6.length?"; "+c6.slice(0,4).join("; "):""));
+        !c6.length&&nN>0&&nD>0&&nA>0&&nCT>0&&nFN>0&&nS>0, nN+" events with a note, "+nD+" disputed, "+nA+" unsettled arrows (one the self-test's own); the caption read at "+nC+" starts ("+nCT+" with a tag; the tags read: "+Object.keys(read6).join(", ")+"; the ellipsis "+ell6.toFixed(1)+" px), a formation's dossier at "+nF+" ("+nFN+" linking the event with its note), the selection chip naming "+nS+" with its note"+(c6.length?"; "+c6.slice(0,4).join("; "):""));
       if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
       document.body.classList.remove("st-still"); if(pl0) togglePlay();
     })();
