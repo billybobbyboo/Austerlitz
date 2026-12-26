@@ -1252,6 +1252,19 @@ if(cerrs) process.exitCode=1;
   console.log("the phase's message under a layout's change and the far plate's token (8I): "+(ierr.length?ierr.length+" wrong":"placed again by every layout's change while seen, its 3.4 s untouched; the far plate's token 0.64 by sym.plate's rule, drawn by nothing since the tiers (decision 263 superseded, UI/UX step 2)"));
   if(ierr.length) process.exitCode=1;
 }
+/* PR 6, part 3 (MA-13): no formation stands out and no camera moves for an event the reading hides */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
+  has(/if\(!\(evWeight\(e,clock\)>MLT\.LIVE\)\) continue;\n    if\(eventHidden\(e\)\) continue;/,"app.js: the Landscape's tiers name a formation for a hidden event");
+  has(/\(commandView!=="none"&&!\(e\.side===commandView&&evWindow\(e\)\[0\]<=clock\)\)\) return;/,"app.js: a phone's counter named for an event of the other side");
+  has(/eventMarks\.forEach\(function\(k\)\{ if\(!k\.labelOn\|\|!k\.e\.forms\) return;/,"app.js: Play's rise does not ask for the event's label, which a hidden event has not");
+  has(/function liveKnown\(t\)\{ return liveEvents\(t\)\.filter\(function\(x\)\{ return !eventHidden\(x\.e\); \}\); \}/,"app.js: liveKnown keeps a hidden event");
+  const fg=/function followGoal\(\)\{[\s\S]*?\n\}/.exec(app); if(!fg||/liveEvents\(/.test(fg[0])||(fg[0].match(/liveKnown\(/g)||[]).length!==2) e.push("app.js: Follow's goal reads liveEvents, hidden events among them");
+  has(/if\(j>j0&&!EVENTS\.some\(/,"app.js: under reduced motion Follow moves at a hidden event's start");
+  has(/if\(!eventHidden\(e\)\) centreOnMap\(e\.p,96\);/,"app.js: \"Go to this moment\" centres on a hidden event");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("names and moves that follow an event (PR 6): "+(e.length?e.length+" wrong":"none for a hidden one: the tiers, the phone's plates, Play's rise, Follow, \"Go to this moment\""));
+  if(e.length) process.exitCode=1;
+}
 /* the December 2026 roadmap's PR 5, part 2 (MA-20, UA-14): a phone's counters without their names but by the rule, nothing of it on a desktop's window. The behaviour is
    tools/visual/phonemap.js's */
 { const rd=f=>require("fs").readFileSync(__dirname+"/"+f,"utf8"), app=rd("app.js"), sym=rd("symbols.js"), css=rd("style.css"), e=[], has=(s,r,m)=>{ if(!r.test(s)) e.push(m); };

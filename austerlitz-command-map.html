@@ -14709,6 +14709,7 @@ function mlTierPrep(){
   MLT.on=(mode==="terrain"); MLT.calm=MLT.on&&presentation==="watch"&&!!playing; MLT.live={}; MLT.ev={};
   if(!MLT.on||!eventGroup||!eventGroup.visible) return;
   for(var i=0;i<EVENTS.length;i++){ var e=EVENTS[i]; if(!(evWeight(e,clock)>MLT.LIVE)) continue;
+    if(eventHidden(e)) continue;   /* PR 6 (MA-13): no formation stands out for an event the reading hides */
     MLT.live[e.id]=1;
     (e.forms||[]).forEach(function(id){ for(var x=id,g=0;x&&FORMATIONS[x]&&g<6;x=FORMATIONS[x].parent,g++) MLT.ev[x]=1; }); }
 }
@@ -18785,7 +18786,7 @@ function dossierEvent(eid){
     (exact||e.dispute?"":" Shown as an interval rather than a timestamp: a process, or an hour this map does not fix to the minute.")));
   var act=el("div","dact");
   var b1=el("button","t","Go to this moment");
-  b1.addEventListener("click",function(){ stopPlay(); setClock(evClock(e),{camera:false}); centreOnMap(e.p,96); });   /* UI/UX step 3: the clock a seek's, the eye the centring's alone */
+  b1.addEventListener("click",function(){ stopPlay(); setClock(evClock(e),{camera:false}); if(!eventHidden(e)) centreOnMap(e.p,96); });   /* UI/UX step 3: the clock a seek's, the eye the centring's alone; PR 6: no centring on an event the reading hides then, as focusOn */
   act.appendChild(b1);
   wrap.appendChild(act);
   Array.prototype.push.apply(srcRefs,claimRefsEnd(cr0));
@@ -19426,6 +19427,8 @@ var FOLLOW={TAU:1.5, CAP:150, FLOW:150, ELEV:52, DMIN:200, DMAX:400, MARGIN:0.12
   T:null, dist:0, dir:null, ev:null};
 function followProfile(){ var w=renderer.domElement.clientWidth||innerWidth; return (PHONE&&viewH()>w)?FOLLOW.P:null; }
 var _fq=new THREE.Vector3(), _fr=new THREE.Vector3(), _fu=new THREE.Vector3(), _fg=new THREE.Vector3(), _fU=new THREE.Vector3(0,1,0);
+/* liveEvents at t (the clock's now, or LEAD ahead) without those the reading hides at the clock's own minute (PR 6) */
+function liveKnown(t){ return liveEvents(t).filter(function(x){ return !eventHidden(x.e); }); }
 function followGoal(){
   var P0=followProfile(), el=(P0&&P0.ELEV!==undefined?P0.ELEV:FOLLOW.ELEV)*Math.PI/180, DMIN=P0&&P0.DMIN!==undefined?P0.DMIN:FOLLOW.DMIN, DMAX=P0&&P0.DMAX!==undefined?P0.DMAX:FOLLOW.DMAX,
     MG=P0&&P0.MARGIN!==undefined?P0.MARGIN:FOLLOW.MARGIN, c=presetFrame(PHASES[curPhase].cam), az=(P0&&P0.AZABS!==undefined)?P0.AZABS*Math.PI/180:Math.atan2(c[0]-c[3],c[2]-c[5])+((P0&&P0.AZ)||0)*Math.PI/180;
@@ -19433,8 +19436,8 @@ function followGoal(){
   /* the events as the clock has them, and as it will have them LEAD clock minutes on: an event about to begin is framed as it grows, before its
      weight reaches 0.3 (the pan cap holds the target back: at 200 units 150 px a second is about 22 units, and an event 50 units off needed
      2.5 s, half the time an instant event qualifies in at half speed) */
-  var L=liveEvents(clock), sw=0, cx=0, cz=0;
-  if(FOLLOW.LEAD>0){ var ahead=liveEvents(clock+FOLLOW.LEAD), by={}; L.forEach(function(o){ by[o.e.id]=o; });
+  var L=liveKnown(clock), sw=0, cx=0, cz=0;   /* PR 6 (MA-13): of the events the reading does not hide */
+  if(FOLLOW.LEAD>0){ var ahead=liveKnown(clock+FOLLOW.LEAD), by={}; L.forEach(function(o){ by[o.e.id]=o; });
     ahead.forEach(function(o){ var q=by[o.e.id]; if(!q) L.push(o); else if(o.w>q.w) by[o.e.id]={e:q.e,w:Math.max(q.w,o.w)}; });
     L=L.map(function(o){ return by[o.e.id]||o; }); }
   L.forEach(function(o){ var w=W(o.e.p[0],o.e.p[1]); cx+=w[0]*o.w; cz+=w[1]*o.w; sw+=o.w; });
@@ -19496,7 +19499,10 @@ function followStep(dtMs){
     var S=dwellStarts(), j=-1; for(var i=0;i<S.length;i++) if(S[i]<=clock+1e-9) j=i;
     if(FOLLOW.ev===null){ FOLLOW.ev=j; return false; }
     if(j===FOLLOW.ev) return false;
-    FOLLOW.ev=j; if(g.T){ FOLLOW.T.copy(g.T); FOLLOW.dist=g.dist; } FOLLOW.dir.copy(g.dir); mlReset("at once");   /* Stage 8, 8C: a jump (MLS) */
+    var j0=FOLLOW.ev; FOLLOW.ev=j;
+    /* PR 6 (MA-13): not at a start whose every event the reading hides */
+    if(j>j0&&!EVENTS.some(function(e){ var t=evWindow(e)[0]; return t<=S[j]&&(j0<0||t>S[j0])&&!eventHidden(e); })) return false;
+    if(g.T){ FOLLOW.T.copy(g.T); FOLLOW.dist=g.dist; } FOLLOW.dir.copy(g.dir); mlReset("at once");   /* Stage 8, 8C: a jump (MLS) */
   } else {
     /* the eased step: the target toward the goal (its move over the ground held to CAP at the free centre, as in Stage 4D), the distance, and
        the direction by its azimuth and elevation apart (the shorter way round), so that a turn of the azimuth keeps the elevation (a lerp of the
