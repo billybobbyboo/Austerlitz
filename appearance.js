@@ -159,7 +159,10 @@ var APPEARANCE_SOURCES = {
   berg1871: {au:"G. von Berg", ti:"Leben von Gregor von Berg", pub:"Dresden, E. Blochmann & Sohn", d:1871, kind:"primary-text", url:"https://archive.org/details/bub_gb_3ohTAAAAcAAJ", ia:"bub_gb_3ohTAAAAcAAJ"},
   annenkov1849: {au:"Анненков", ti:"История лейб-гвардии Конного полка, 1731-1848, ч. II", pub:"Санкт-Петербург, типография Имп. Академии наук", d:1849, kind:"specialist", url:"https://runivers.ru/books/56965/0001.gif"},
   rbs1903: {au:"А. А. Половцов (ed.); the article Кутузов by П. А. Гейсман", ti:"Русский биографический словарь, [т. 9]: Кнаппе - Кюхельбекер", pub:"Санкт-Петербург", d:1903, kind:"specialist", url:"https://archive.org/details/russkijbiograficheskijslovart9knap39", ia:"russkijbiograficheskijslovart9knap39"},
-  kamensky1913: {au:"Е. Каменский", ti:"Аустерлицкое сражение. Материалы к составлению описания его. Дело о Генерал-Лейтенанте Пршибышевском (the trial papers), in Военно-исторический вестник, 1913", pub:"Киев", d:1913, kind:"primary-text", url:"https://archive.org/details/vyv1-2", ia:"vyv1-2"}
+  kamensky1913: {au:"Е. Каменский", ti:"Аустерлицкое сражение. Материалы к составлению описания его. Дело о Генерал-Лейтенанте Пршибышевском (the trial papers), in Военно-исторический вестник, 1913", pub:"Киев", d:1913, kind:"primary-text", url:"https://archive.org/details/vyv1-2", ia:"vyv1-2"},
+  /* the history audit, part 2 (26 December 2026): the works its claims add (docs/step4-evidence/readings.md, section S11) */
+  martens8_1835: {au:"G. F. de Martens (2e éd. by Ch. de Martens)", ti:"Recueil des principaux traités d'alliance, de paix, de trêve [...] conclus par les puissances de l'Europe, t. VIII, 1803-1808", pub:"Gottingue, Librairie de Dieterich", d:1835, kind:"primary-text", url:"https://archive.org/details/bub_gb_SK-qPgn2lKIC", ia:"bub_gb_SK-qPgn2lKIC"},
+  kamensky1912: {au:"Е. Каменский", ti:"Аустерлицкое сражение. Материалы к составлению описания его. Дело о Генерал-Лейтенанте Пршибышевском (the trial papers), in Военно-исторический вестник, 1912", pub:"Киев", d:1912, kind:"primary-text", url:"https://archive.org/details/vyv1-2", ia:"vyv1-2"},
 };
 
 /* dress classes: one per kind of dress the sources describe for a class of troops present. nation and arm as data.js

@@ -5316,3 +5316,501 @@ The works added to `APPEARANCE_SOURCES` for these claims, each title page opened
 - **does not settle**: Which columns; an hour; where the cavalry had camped.
 - **bears on**: `FORMATIONS.lich.role`.
 - **status**: read on the page image by a machine reader, 25 December 2026, for this task; not in the audit's own register. Not read by a person.
+
+## S11: the history audit, part 2 (26 December 2026)
+
+The readings that the claims of the data task "history audit, part 2" rest on (`docs/history-audit-2026-12/PROPOSALS.md`, groups 7 to 10, and the owner's question 1; `CHANGELOG.md`):
+43 entries, 41 of them from the audit's own register (`docs/history-audit-2026-12/READINGS.md`, whose ids are kept) and two made for this task (`schoenhals1873.p5.bulletins`,
+`schoenhals1822.p245.papers`: what Schönhals says of his own sources). The same rules as section S10: before a claim cited one, its page was opened again and the quotation compared with it; a correction by the audit's
+second reader stands on its own line, the first reader's value beside it; the audit's "attributed" stands here as "fact (what the source says ...)", its "disputed" and "inference" are kept. Of the
+works still in copyright, or possibly so, only a few words are quoted, and no page image is kept in the repository.
+
+Every reader was a machine reader: nothing here was read by a person.
+
+The pages of these readings, registered before, were opened again too on 26 December 2026 (some of them on the day before, for section S10, and viewed again from those images), and have the words
+quoted: `kamensky1913.p36.all-the-testimony`, `kutuzov1951.p228-229.bagration-report`, `relation1831.p206.twenty-minutes-half-past-eight`, `sokolov2006.p41`, `stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann`, `stutterheim1806fr.p98-100.bagration-dwaroschna`, `corr11.9541.p451.guard-one`, `corr11.9541.p451.instant`, `corr11.p441-449.santon-17e`, `corr11_1863.p442.dispositions-ic`, `corr11_1863.p463-464.bulletin33-losses`, `davout1885.no123.p192-193`, `davout1885.no127.p202-204`, `davout1885.no127.p203-206.bourcier-right-friant-menitz`, `davout1885.no130.p214-215.friant-heudelet-sokolnitz`, `davout1885.p220.raigern-3300`, `kutuzov1951.p235-236.return-killed-missing`, `kutuzov1951.p241-242.buxhowden`, `kutuzov1951.p269-270.przybyszewski`, `kutuzov1951.p516.first-hour-after-noon`, `marbot1891.p260.eagle`, `mat.p114-116.report-blasowitz`, `mat1806.p101-106.disposition`, `mat1806.p114-118.guardreport`, `materialien1806.p118-119.einzige-trophaee`, `md1844.p177.half-hour`, `md1844.p178-179.davout-telnitz`, `md1844.p196.one-oclock`, `md1844.p205-206.dusk`, `mikhailovsky1844.p173-177.plan-known-retreat`, `mikhailovsky1844.p177-178.eighth-hour-telnitz`, `mikhailovsky1844.p180.castle-wimpffen-reserve`, `mikhailovsky1844.p190-192.guard-walkmuehle-blasowitz`, `mikhailovsky1844.p199`, `rapp1823.p60-61.guard-charge`, `savary1828.p204-205.seven-davout`, `savary1828.p204-207`, `savary1828.p206-207.half-circle`, `schoenhals1822.p293-294.kursk-after-the-height`, `schoenhals1822.p295-296.height-guns`, `schoenhals1873.p159-161.nine`, `schoenhals1873.p162-163.two-hours`, `schoenhals1873.p165-166.bagration`, `schoenhals1873.p177.kienmayer`, `schoenhals1873.p178.guard-kollowrizow`, `schoenhals1873.p178.lich-bagration-recap`, `segur1873.p466.dix-minutes`, `segur1873.p467-469.noon-one`, `segur1877.p466.fumee-des-bivouacs`, `sokolov2006.p19-61`, `sokolov2006.p193.guard-totals-source`, `sokolov2006.p194.kienmayer`, `sokolov2006.p195-197.columns`, `sokolov2006.p199-200.guard-columns`, `sokolov2006.p58-61.north-afternoon`, `sokolov2006.p62.langeron-warns-buxhowden`, `stut.p66.two-hours`, `stut1806de.p49-52.telnitz`, `stutterheim1806fr.p102-109.left-attacked`, `stutterheim1806fr.p106.vandamme-chapel`, `stutterheim1806fr.p53`, `stutterheim1806fr.p83-84.eight-to-give-time`, `stutterheim1806fr.p95-97.guard-line`, `thieb.p448.date-29`, `thieb.p469-472.kollowrath`, `thieb.p508.augezd-two`, `thiebault3_1894.p449-458.trap-refused-right`, `thiebault3_1894.p455-456.kobelnitz-assembly`, `thiebault3_1894.p462.lannes-bagration-blazowitz`, `thiers1845.p317-318.blaziowitz-levered`, `thiers1847.p301-303.langeron-council`, `thiers1847.p318-320.santon-lannes-orders-cuirassiers`, `thiers1847.p324-326.turn-right`, `materialien1806.p102-103.columns-bagration`, `mikhailovsky1846.p216-217.route-de-vienne`, `sokolov2006.p183-184.v-corps-17e`, `sokolov2006.p200.allied-totals`, `sokolov2006.p35.armies-on-the-day`. Two of them were not: `duffy1977.p179-185.oob` and `duffy1977.p184-185.guard-oob` were read on the owner's photographs, which are not kept in the repository, and are cited here as they were entered then.
+
+Two capitals and a number (HE.5, HG.1) name an entry of the audit's register.
+
+The works added to `APPEARANCE_SOURCES` for these claims:
+
+| key | the work, and what its title page does not say |
+|---|---|
+| `martens8_1835` | the title page has everything the row says (leaf n4); the texts are French, taken by the editor from the Moniteur |
+| `kamensky1912` | a journal's first book of 1912; the cover (leaf n6) and the contents (leaf n8) give the journal, Kiev and the year; the same series as `kamensky1913` |
+
+### S11.1 `mikhailovsky1844.p197.lannes-on-the-defensive`
+
+- **source**: `mikhailovsky1844`, pp. 196-197 (leaves n207, n208; the quotation is on p. 197); images: https://archive.org/download/1805-.-bmk-brz/page/n207.jpg, https://archive.org/download/1805-.-bmk-brz/page/n208.jpg.
+- **quote** (read on: page image): «имѣлъ приказаніе въ началѣ сраженія дѣйствовать оборонительно. По мѣрѣ удачи Наполеона у Працена, Ланнъ подвигался впередъ»
+- **translation**: "(Lannes) had orders at the start of the battle to act on the defensive. As Napoleon succeeded at Pratzen, Lannes moved forward"
+- **grade**: B (from the archives; for the French side from printed accounts). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: a source for "a holding action that Lannes turned into an advance"; the order to attack in earnest comes at one o'clock (p. 196).
+- **does not settle**: a French document for that order.
+- **bears on**: `ANALYSIS[#north].text`.
+- **status**: read on the page image by one machine reader for the history audit (HB in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.2 `segur1877.p444`
+
+- **source**: `segur1877`, p. 444 (leaf n465); image: https://archive.org/download/histoireetmmoir06sggoog/page/n465.jpg
+- **quote** (read on: page image): "Il ordonna d'en creuser le pied du côté de l'ennemi, pour en augmenter l'escarpement"
+- **translation**: "He ordered its foot to be dug away on the enemy's side, to make it steeper"
+- **grade**: B. **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: For "scarped".
+- **does not settle**: Which side is the enemy's (the page names no quarter: that it is the east is an inference); the day of the order.
+- **bears on**: `ANALYSIS[#north].text`; `FORMATIONS.santon.role`; `FEATURES[#santon].facts[1]`.
+- **status**: read on the page image by one machine reader for the history audit (HS in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.3 `sokolov2006.p48-58.blasowitz-headings`
+
+- **source**: `sokolov2006`, t. II, headings on pp. 48 and 58, with pp. 48-49 (n47, n48, n57); images: https://archive.org/download/1799-1805-.-ii/page/n47.jpg, https://archive.org/download/1799-1805-.-ii/page/n48.jpg, https://archive.org/download/1799-1805-.-ii/page/n57.jpg
+- **quote** (read on: page image): p. 48: «ОТ САНТОНА ДО БЛАЗОВИЦА, 7.30-10.30»; p. 58: «ОТ ПОЗОРЖИЦА ДО БЛАЗОВИЦА, 10.30-16.30 [...] После атаки улан цесаревича и взятия французами Блазовица бой на северном крыле продолжался»
+- **translation**: "From the Santon to Blasowitz, 7.30-10.30"; "From Pozorzitz to Blasowitz, 10.30-16.30 [...] After the attack of the Tsarevich's Uhlans and the French capture of Blasowitz the fight on the northern wing went on"
+- **grade**: C (a modern author, in copyright; no note for the hours). **label**: inference (the hour follows from the two headings).
+- **settles**: That a work read does bracket the fall of Blasowitz, before 10:30 by its headings; the map has 11:15 and says "no source read gives the hour". Lannes attacks when Bernadotte comes near, after about ten.
+- **does not settle**: The hour: Sokolov names no source, and states no clock time in the text. The project had read p. 58's heading (S7.19) without drawing this.
+- **bears on**: `ANALYSIS[#north].text`.
+- **status**: read on the page image by one machine reader for the history audit (HG in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.4 `schoenhals1822.p289-292.bagration-advances`
+
+- **source**: `schoenhals1822`, Streffleur's journal, 1822, pp. 289-292 (leaves n346, n347, n348, n349); images: https://archive.org/download/streffleursmili07unkngoog/page/n346.jpg, https://archive.org/download/streffleursmili07unkngoog/page/n347.jpg, https://archive.org/download/streffleursmili07unkngoog/page/n348.jpg, https://archive.org/download/streffleursmili07unkngoog/page/n349.jpg.
+- **quote** (read on: page image): (p. 289) „als Fürst Bagration, überdrüssig, ein müßiger Zuschauer [...] zu bleiben, eine allgemeine Vorrückung seines Korps befahl. Kaum hatte diese Bewegung begonnen, als man die feindliche Front sich ebenfalls vorwärts bewegen sah.“ [...] (p. 290) „drangen bis nach Dwaroschna vor“ [...] (p. 292) „trat Abends gegen sechs Uhr seinen Rückzug [...] über Alt-Rausnitz gegen Austerlitz an“
+- **translation**: "when Prince Bagration, weary of remaining an idle spectator, ordered a general advance of his corps. Hardly had this movement begun when the enemy's front too was seen to move forward." [...] (two battalions of the 5th Jäger) "pressed on as far as Dwaroschna" [...] "began his retreat in the evening toward six, by Alt-Rausnitz toward Austerlitz"
+- **grade**: B (from the archives; no presence claimed). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: that in Schönhals Bagration moves first, of his own will, and Lannes at almost the same moment; the jägers' push to Dwaroschna; the retreat by Rausnitz on Austerlitz.
+- **does not settle**: the hour of the advance. It contradicts Bagration's own report (HB.1), which has him attacked.
+- **bears on**: `PHASES[#4].events[0]`.
+- **status**: read on the page image by one machine reader for the history audit (HB in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.5 `thiers1847.p315-316.kellermann-reforms`
+
+- **source**: `thiers1847`, pp. 315-316 (leaves n324, n325); images: https://archive.org/download/histoireduconsul06thieuoft/page/n324.jpg, https://archive.org/download/histoireduconsul06thieuoft/page/n325.jpg.
+- **quote** (read on: page image): (p. 315) « Lannes s'ébranla dès qu'il entendit le canon de Pratzen » [...] (p. 316) « replie ses escadrons, et les faisant passer par les intervalles des bataillons de Caffarelli, s'en va les reformer à gauche »
+- **translation**: "Lannes set off as soon as he heard the guns of Pratzen" [...] "(Kellermann) folds back his squadrons and, passing them through the intervals of Caffarelli's battalions, goes to re-form them on the left"
+- **grade**: C (a later history; its papers are not named here). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: that Thiers has Kellermann re-form and charge again, before Blasowitz is attacked (p. 317).
+- **does not settle**: any hour; the division's own report is read only in Sokolov (HB.12).
+- **bears on**: `PHASES[#4].events[0]`; `PHASES[#5].events[0]`.
+- **status**: read on the page image by one machine reader for the history audit (HB in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.6 `alombert4.p765`
+
+- **source**: `alombert4_1908`, t. IV, p. 765 (leaf n769); image: https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n769.jpg
+- **quote** (read on: page image): «Division aux ordres de M. le général Suchet. [...] Présents prêts à combattre [...] 17e rég. d'inf. légère 55 1,402 [...] Totaux 279 6,698»
+- **translation**: "Division under the orders of General Suchet. [...] Present, fit to fight [...] 17th light infantry 55 [officers] 1,402 [men] [...] Totals 279 6,698"
+- **grade**: A. **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: Suchet's division on 15 brumaire (6 November 1805): 279 officers and 6,698 men fit to fight, 6,977 in all (derived), the 17th light among them; besides them 1,166 detached to the rear and 1,079 in hospital.
+- **does not settle**: The division's strength on 2 December.
+- **bears on**: `FORMATIONS.suchet.strengthNote`.
+- **status**: read on the page image by one machine reader for the history audit (HS in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.7 `sokolov2006.p198.bagration-10500`
+
+- **source**: `sokolov2006`, t. II, p. 198 (n197); image: https://archive.org/download/1799-1805-.-ii/page/n197.jpg
+- **quote** (read on: page image): Всего: 12 б-нов, 30 эск., 42 орудия (затем после полудня — 54 […]) 3 казачьих п., 8 000 пех., 2 500 кав.
+- **translation**: In all: 12 battalions, 30 squadrons, 42 guns (54 after midday), 3 Cossack regiments, 8,000 foot, 2,500 horse
+- **grade**: C (a modern specialist's table). **label**: fact (what he prints).
+- **settles**: Bagration at 10,500 (derived), against 13,000 and 13,700 on the map.
+- **does not settle**: His own rows, five regiments of three battalions, make fifteen battalions, not twelve.
+- **bears on**: `FORMATIONS.bag.strengthNote`.
+- **status**: read on the page image by one machine reader for the history audit (HC in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.8 `sokolov2006.p29`
+
+- **source**: `sokolov2006`, p. 29 (leaf n28); image: https://archive.org/download/1799-1805-.-ii/page/n28.jpg
+- **quote** (read on: page image): "«авангард» Багратиона (около 11 тыс. человек при 24 орудиях)"
+- **translation**: "Bagration's 'advance guard' (about 11 thousand men with 24 guns)"
+- **grade**: C. **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: Sokolov elsewhere in the same volume gives Bagration about 11,000 men with 24 guns, against the 10,500 with 42 of his own table (p. 198).
+- **does not settle**: Which of his two figures he holds; the source of either.
+- **bears on**: `FORMATIONS.bag.strengthNote`.
+- **status**: read on the page image by one machine reader for the history audit (HS in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.9 `schoenhals1822.p267.strengths`
+
+- **source**: `schoenhals1822`, p. 267 (n324); image: https://archive.org/download/streffleursmili07unkngoog/page/n324.jpg
+- **quote** (read on: page image): Jene der Franzosen ist nicht genau bekannt; nach ihren Berichten soll sie nur 65,000 Mann betragen haben. Die der Verbündeten zeigt die Kolonneneintheilung mit 83,645 Mann.
+- **translation**: That of the French is not exactly known; by their reports it is said to have been only 65,000 men. That of the Allies the division into columns shows as 83,645 men.
+- **grade**: C. **label**: fact (what he says).
+- **settles**: His earlier Allied total, 83,645, against 82,575 in the book's table.
+- **does not settle**: The true totals.
+- **bears on**: `FORMATIONS.ahq.army.men`; `FORMATIONS.ahq.army.src`.
+- **status**: read on the page image by one machine reader for the history audit (HC in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person. The figure was looked at enlarged: its second digit, taken at first sight for a 5, is this printer's flat-topped 3, the same as in „3000 Mann“ (p. 292) and „30. November“ (p. 261) and unlike the fives of 65,000 and 645: 83,645 stands.
+
+### S11.10 `marbot1891.p263.totals`
+
+- **source**: `marbot1891`, p. 263 (n282); image: https://archive.org/download/mmoiresdugn01marbuoft/page/n282.jpg
+- **quote** (read on: page image): Le nombre des combattants dont l'Empereur disposait à cette bataille était de soixante-huit mille hommes; celui des Austro-Russes s'élevait à quatre-vingt-douze mille hommes. Notre perte en tués ou blessés fut d'environ huit mille hommes; [...] quatorze mille. Nous leur avions fait dix-huit mille prisonniers, enlevé cent cinquante canons
+- **translation**: The number of fighting men the Emperor had at this battle was sixty-eight thousand; that of the Austro-Russians rose to ninety-two thousand. Our loss in killed or wounded was about eight thousand men; [the enemy's] fourteen thousand. We had taken eighteen thousand prisoners from them and a hundred and fifty guns
+- **grade**: B (a participant's memoir, published 1891). **label**: fact (what he says).
+- **settles**: Totals and losses as a French memoir has them.
+- **does not settle**: Where he took them.
+- **bears on**: `FORMATIONS.ahq.army.men`.
+- **status**: read on the page image by one machine reader for the history audit (HC in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.11 `schoenhals1873.p5.bulletins`
+
+- **source**: `schoenhals1873` (archive.org `derkriegindeuts00schgoog`), foreword, p. V (leaf n9); image: https://archive.org/download/derkriegindeuts00schgoog/page/n9.jpg.
+- **quote** (read on: page image): „Alles, was auf die Operationen des französischen Heeres Bezug hat, ist aus den vorhandenen Bulletins dieser Armee geschöpft; allein es ist weltkundig, dass die Franzosen hierin stets wenig Treue und viel Leichtsinn hatten“
+- **translation**: "Everything that concerns the operations of the French army is drawn from the bulletins of that army that exist; but all the world knows that the French were always of little faithfulness and much carelessness in this"
+- **grade**: A for what it says of the book's own sources (the author's word). **label**: fact (what the author says of his sources).
+- **settles**: Schönhals's account of the French side rests on the French bulletins, by his own word: where he and the Bulletin agree on the French, they are one source.
+- **does not settle**: Which statement comes from which bulletin; his sources for the Allied side; whether the lines he shares with Stutterheim were taken from Stutterheim.
+- **bears on**: `SOURCE_NOTE.refs[1]`; `FORMATIONS.c_gren.strengthNote`; `FORMATIONS.c_gd.strengthNote`.
+- **status**: read on the page image by a machine reader, 26 December 2026, for this task; not in the audit's own register. Not read by a person.
+
+### S11.12 `schoenhals1822.p245.papers`
+
+- **source**: `schoenhals1822` (archive.org `streffleursmili07unkngoog`), p. 245 (leaf n292) and p. 276, note (leaf n333, its number cut to "76" in the scan); images: https://archive.org/download/streffleursmili07unkngoog/page/n292.jpg, https://archive.org/download/streffleursmili07unkngoog/page/n333.jpg.
+- **quote** (read on: page image): (p. 245) „Nächst den dem Verfasser zu Gebote gestandenen Originalquellen über diese Schlacht, hat er benützt, was ihm von gedruckten Bemerkungen darüber bekannt war. [...] denn Bulletinsberichten können wir diese Eigenschaft nicht einräumen.“ (p. 276, note, to the 4,000 men with whom Davout reinforced the French toward nine) „Diese Zahl geben die Franzosen selbst an, deren Angaben wir, was ihre Stärke und Stellung betrifft, überhaupt gefolgt sind.“
+- **translation**: (p. 245) "Besides the original sources on this battle that were at the author's disposal, he has used what printed remarks on it were known to him. [...] for we cannot grant that quality [thoroughness] to the reports of the bulletins." (p. 276) "This number the French give themselves, whose statements we have followed throughout for their strength and position."
+- **grade**: A for what it says of the article's own sources (the author's word). **label**: fact (what the author says of his sources).
+- **settles**: In 1822 Schönhals used original papers and the printed remarks known to him, and for the strength and the position of the French followed the French statements throughout.
+- **does not settle**: Which papers he had; which printed works (he names none here); what in his account of the Allied side is his own.
+- **bears on**: `SOURCE_NOTE.refs[1]`.
+- **status**: read on the page image by a machine reader, 26 December 2026, for this task; not in the audit's own register. Not read by a person.
+
+### S11.13 `davout1885.no129.p213.park-walls`
+
+- **source**: `davout1885`, t. I, no. 129, Neubourg, 13 March 1806, p. 213 (leaf n278); left margin cut in the scan; the page of S7.18 and S7.63; image: https://archive.org/download/correspondanced03davogoog/page/n278.jpg
+- **quote** (read on: page image): «[...]elques instants auparavant, les Russes qui étaient dans [...]ine et qui combattaient les 15e d'infanterie légère, 33e, et 111e de ligne» [...] «culbutés contre les murs du parc»
+- **translation**: "[A f]ew moments before, the Russians who were in [the plain] and who were fighting the 15th light, 33rd and 111th of the line" [...] "thrown back against the walls of the park".
+- **grade**: B (a note three months later, from Friant and officers of the 48e). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: Friant's other regiments threw some Russians back onto the park at Sokolnitz shortly before the surrender.
+- **does not settle**: Which column they belonged to; an hour of its own (it follows "half past two" on the page).
+- **bears on**: `SOURCE_NOTE.body[5]`; `PHASES[#6].events[4]`; `EVENTS[#davout-resumes].why`; `FEATURES[#sokolnitz].why[0]`.
+- **status**: read on the page image by one machine reader for the history audit (HA in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.14 `relation1831.p174.p230-231.what-it-is`
+
+- **source**: `relation1831` (archive.org `journaldesscien143unkngoog`), "Relation de la bataille d'Austerlitz", Journal des sciences militaires, vol. XXII, Paris 1831, p. 174 (leaf n179), p. 230 (leaf n235), p. 231 (leaf n236); image: https://archive.org/download/journaldesscien143unkngoog/page/n179.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n235.jpg and https://archive.org/download/journaldesscien143unkngoog/page/n236.jpg.
+- **quote** (read on: page image): (p. 174, editor's note) «cette relation de la bataille d'Austerlitz, faite par Saint-George en 1810. Elle est très rare aujourd'hui, et avait été approuvée par Napoléon, comme on le verra par les lettres qui suivent la relation. [...] Un atlas de neuf à dix planches paraît devoir accompagner le texte; il n'était pas joint à l'épreuve qui nous a été communiquée»; (p. 230) «Renvoyé au prince de Neufchâtel; il faudra donner à Bessière le titre de duc d'Istrie, lui ôter le titre de capitaine et y substituer celui de commandant des guides, et donner les titres de comte et de baron aux officiers qui le sont. Du reste cette relation (celle de Saint-Georges) me paraît bien. Me la remettre avec les planches.»; (p. 231) «la bataille (de Saint-Georges) réimprimée ainsi qu'elle me l'a ordonné»; «la bataille dArcole (de Saint-Georges) et autres batailles des campagnes d'Italie et d'Allemagne».
+- **translation**: "this relation of the battle of Austerlitz, made by Saint-George in 1810. It is very rare today, and had been approved by Napoleon, as will be seen from the letters that follow the relation. [...] An atlas of nine to ten plates seems to have been meant to go with the text; it was not joined to the proof communicated to us"; "Returned to the Prince of Neuchâtel; Bessières must be given the title of Duke of Istria, that of captain taken from him and that of commander of the guides put in its place, and the titles of count and baron given to the officers who have them. For the rest this relation (that of Saint-Georges) seems good to me. Return it to me with the plates.".
+- **grade**: C. **label**: fact (what the source says; "attributed" in the audit's own form) (to the editor of 1831).
+- **settles**: That a printed proof of an official relation, with plates, existed and was reprinted in 1831. The text calls Davout prince d'Eckmühl, Berthier prince de Neufchâtel et de Wagram and Bernadotte prince de Ponte-Corvo, titles held together only from August 1809 to August 1810 (this reader's dating, an inference). It answers to the "work done in his study and several times retouched" that Thiébault speaks of (HG.2), as a candidate.
+- **does not settle**: That Napoleon approved THIS text. The letters printed as proof speak of Bessières as "capitaine" and "commandant des guides" and of "the battle of Saint-Georges" beside Arcole: they seem to concern the relation of the fight of Saint-Georges in Italy in 1796, and the editor to have taken its name for an author's (this reader's inference). The author stays unknown.
+- **bears on**: `SOURCE_NOTE.refs[3]`.
+- **status**: read on the page image by one machine reader for the history audit (HI in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. A proof reprinted in 1831: yes. "Official" is not shown: the only evidence on these pages is the letters, which the entry itself sets aside. The dating can be narrower: the text calls Oudinot duc de Reggio (p. 215), a title of April 1810 by this reader's knowledge, so this state is later than letters of February 1810. That strengthens the doubt about the approval. **To be read as**: Say: a printed proof of a French relation, probably official (inference), printed 1831; this state is of about April to August 1810 by its titles (Reggio, Ponte-Corvo; inference, the dates of the titles not read here), so later than the February letters. Link to Thiébault p. 443 note 2: he knew three versions of the Emperor's relation, the third calling Murat «le roi de Naples», as this text does.
+
+### S11.15 `thiebault3_1894.p443.emperors-relation`
+
+- **source**: `thiebault3_1894`, p. 443 with notes 1 and 2 (n454); image: https://archive.org/download/mmoires03thieuoft/page/n454.jpg
+- **quote** (read on: page image): "enfin par l'Empereur lui-même, en un travail fait dans son cabinet et plusieurs fois retouché par lui (2)"; note 1: "La bataille d'Austerlitz, par le général Stutterheim, 3e édition, avec des notes par un officier français. Paris, chez Fain, Debray, Mongis et Delaunay, octobre 1806."
+- **translation**: "lastly by the Emperor himself, in a work done in his study and several times retouched by him"; "The battle of Austerlitz, by General Stutterheim, 3rd edition, with notes by a French officer. Paris [...] October 1806."
+- **grade**: B. **label**: fact (what Thiébault says).
+- **settles**: That a relation came from Napoleon's own study and was several times retouched by him, by Thiébault's word; his note 2 tells its versions apart by Murat's title in them (prince Murat, grand-duc de Berg, roi de Naples). French accounts that agree with it may depend on it.
+- **does not settle**: Which later accounts used it; the Relation itself was not found on the Internet Archive.
+- **bears on**: `SOURCE_NOTE.refs[3]`.
+- **status**: read on the page image by one machine reader for the history audit (HG in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.16 `thiebault3_1894.p506.napoleon-annotated-stutterheim`
+
+- **source**: `thiebault3_1894`, p. 506 (n519) and p. 448, note 1 (n459); images: https://archive.org/download/mmoires03thieuoft/page/n519.jpg, https://archive.org/download/mmoires03thieuoft/page/n459.jpg
+- **quote** (read on: page image): p. 506: "celle du major Stutterheim est l'œuvre d'un homme d'honneur, bien que, en ce qui concerne nos mouvements, elle renferme d'inévitables erreurs. Napoléon lui fit l'honneur de l'annoter". p. 448: "Dans la 5e note de l'Empereur, page 42 de la Relation du général Stutterheim, il dit : Le corps du maréchal Soult avait évacué Austerlitz à trois heures du matin [...] Il y a là deux erreurs. Nous ne sommes partis d'Austerlitz qu'au grand jour, et le quatrième corps n'a jamais eu un homme derrière Schlapanitz."
+- **translation**: "that of Major Stutterheim is the work of a man of honour, although, on our movements, it holds inevitable errors. Napoleon did it the honour of annotating it." "In the Emperor's 5th note, page 42 of General Stutterheim's Relation, he says: Marshal Soult's corps had left Austerlitz at three in the morning [...] There are two errors there. We left Austerlitz only in full daylight, and the Fourth Corps never had a man behind Schlapanitz."
+- **grade**: B (a participant's memoir, written some thirty years later). **label**: fact (what Thiébault says).
+- **settles**: That Thiébault takes the "French officer" of the 1806 notes to `stutterheim1806fr2` for Napoleon himself; the sentence he quotes is that edition's note 5.
+- **does not settle**: Whether he knew it or had it from others. No other work read here says it.
+- **bears on**: `FORMATIONS.gqg.track["8"].act`; `FEATURES[#chapel].facts[0]`.
+- **status**: read on the page image by one machine reader for the history audit (HG in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.17 `kamensky1913.p33.langeron-remains-driven-in`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 33 (leaf n42): Przybyszewski's answer XI; image: https://archive.org/download/vyv1-2/vyv-1913/page/n42.jpg.
+- **quote** (read on: page image): «въ то же почти время остальные разныхъ полковъ люди колонны Ген. Лейт. графа Ланжерона, а также Австрійская конная артиллерія ретируясь къ селенію Сокольницъ по большой дорогѣ нанесли не токмо безпорядокъ но и непріятеля съ той стороны съ собой повели. Передъ симъ временемъ Ген. Лейт. Вимпфенъ былъ атакованъ, разбитъ, раненъ и взятъ въ плѣнъ»
+- **translation**: "almost at the same time the remaining men of various regiments of the column of Lieutenant-General Count Langeron, and also Austrian horse artillery, retreating on the village of Sokolnitz by the great road, brought on not only disorder but also the enemy with them from that side. Before this time Lieutenant-General Wimpffen had been attacked, beaten, wounded and taken prisoner."
+- **grade**: B (the commander's own answer). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: Part of Langeron's column was thrown back on Sokolnitz, bringing the French with it; Wimpffen's reserve had been destroyed before that.
+- **does not settle**: The hour. Who pushed Langeron's men, Davout from the west or Soult from the east: "from that side" is not explained.
+- **bears on**: `PHASES[#6].events[4]`; `FORMATIONS.lang.track["7"].act`; `EVENTS[#davout-resumes].why`.
+- **status**: read on the page image by one machine reader for the history audit (HJ in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.18 `lejeune1851.p90.davout-already`
+
+- **source**: `lejeune1851`, p. 90 (leaf n149); image: https://archive.org/download/souvenirsdunoff00jeungoog/page/n149.jpg
+- **quote** (read on: page image): «le maréchal avait déjà pris l'initiative, et combattait depuis une heure dans le village de Ménitz»
+- **translation**: "the marshal had already taken the initiative, and had been fighting for an hour in the village of Menitz" (Lejeune was bringing him the order to advance in support of Soult).
+- **grade**: B (memoir of an officer who says he carried the order). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: An order to Davout to advance with Soult existed, by this witness, and Davout had begun before it came.
+- **does not settle**: The hour; the village: Sokolov p. 65 takes "Ménitz" to be an error for Sokolnitz.
+- **bears on**: `PHASES[#7].events[0]`; `EVENTS[#davout-resumes].n`.
+- **status**: read on the page image by one machine reader for the history audit (HA in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.19 `davout1885.no130.p216.coup-decisif`
+
+- **source**: `davout1885`, t. I, no. 130, Friant's report, 3 December 1805, pp. 215-216 (leaf n280, n281); follows the pages of S7.64; image: https://archive.org/download/correspondanced03davogoog/page/n280.jpg, https://archive.org/download/correspondanced03davogoog/page/n281.jpg
+- **quote** (read on: page image): «Je crus qu'il fallait alors frapper un coup décisif» [...] «Il se sauve dans le plus grand désordre du côté du lac. Le village, les hauteurs sont emportés.»
+- **translation**: "I thought that a decisive blow had then to be struck"; "He flees in the greatest disorder towards the lake. The village, the heights are carried."
+- **grade**: B (the division commander, the day after). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: Friant tells his last attack as his own decision and has the enemy flee towards the lake.
+- **does not settle**: An hour; an order from Napoleon or Davout.
+- **bears on**: `EVENTS[#davout-resumes].n`.
+- **status**: read on the page image by one machine reader for the history audit (HA in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.20 `materialien1806.p120.zusatz14-tsar-order`
+
+- **source**: `materialien1806`, p. 120, Zusatz 14 (leaf n129); image: https://archive.org/download/10807964bsb/page/n129.jpg
+- **quote** (read on: page image): „erhielt im Augenblicke, wo seine Colonne das Defilé bei Tellnitz etwa zur Hälfte passirt war, von seinem Kaiser den Befehl, mit der ganzen Colonne so schleunig als möglich umzukehren und auf Pratzen vorzurücken, weil der Feind im Centro durchgebrochen sey, die dort befindlichen Colonnen geworfen habe, und bereits mit der Reserve im Kampfe begriffen wäre“
+- **translation**: "[Buxhowden] received, at the moment when about half his column had passed the defile at Telnitz, from his Emperor the order to turn back with the whole column as fast as possible and advance on Pratzen, because the enemy had broken through in the centre, had thrown back the columns there, and was already engaged with the reserve".
+- **grade**: B (an unsigned addition of 1806). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: One account of 1806 has Buxhowden told of the broken centre, by the Tsar's order, when the Allied reserve was already fighting; he obeyed at once, against Stutterheim's advice (same page).
+- **does not settle**: An hour (it may be the news Buxhowden dates between one and two); the writer's name.
+- **bears on**: `EVENTS[#buxhowden-blind].n`.
+- **status**: read on the page image by one machine reader for the history audit (HA in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.21 `sokolov2006.p53.bessieres-report`
+
+- **source**: `sokolov2006`, p. 53 (leaves n52); images: https://archive.org/download/1799-1805-.-ii/page/n52.jpg.
+- **quote** (read on: page image): «Император отдал мне приказ двинуться вперед с кавалерией»
+- **translation**: "The Emperor gave me the order to move forward with the cavalry" (to support the 4th line and the 24th light: Bessières's own report, as quoted)
+- **grade**: C (a modern history that quotes the French archives). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: a second witness, beside the 30th Bulletin, for the order to Bessières. The page is registered (`sokolov2006.p53.guard-drouet`); this points to the sentence.
+- **does not settle**: the hour; the report was not read in the original.
+- **bears on**: `COMMAND.fr["6"][1]`.
+- **status**: read on the page image by one machine reader for the history audit (HB in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.22 `schoenhals1822.p286-288.guard-chevaliers`
+
+- **source**: `schoenhals1822`, Streffleur's journal, 1822 (a key new to the registers; the same man and mostly the same words as `schoenhals1873`; p. 287 is misprinted 187), pp. 286-288 (leaves n343, n344, n345); images: https://archive.org/download/streffleursmili07unkngoog/page/n343.jpg, https://archive.org/download/streffleursmili07unkngoog/page/n344.jpg, https://archive.org/download/streffleursmili07unkngoog/page/n345.jpg.
+- **quote** (read on: page image): (p. 287) „das Garde-Jägerbataillon, welches es vertheidigte, herausgeworfen“ [...] „Der Großfürst rückte von der Höhe herab, dem Feinde entgegen“ [...] „hieb ein Bataillon des 4. Regiments zusammen, und nahm dessen Adler“ [...] (p. 288) „die russische Rittergarde empfing die französischen Gardegrenadiere zu Pferd, an deren Spitze General Rapp [...] mit so ritterlichem Muthe, daß der Feind jenseits Blasowitz stehen blieb“
+- **translation**: "threw out the Guard jäger battalion that defended it" [...] "The Grand Duke came down from the height to meet the enemy" [...] "cut down a battalion of the 4th regiment and took its eagle" [...] "the Russian Chevalier Guard received the French Guard's horse grenadiers, with General Rapp at their head [...] with such knightly courage that the enemy stopped beyond Blasowitz"
+- **grade**: B (from the archives; no presence claimed). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: that Schönhals wrote already in 1822 that the Chevalier Guard brought the French to a stop.
+- **does not settle**: any hour; independence from Stutterheim, whose order of events it follows.
+- **bears on**: `COMMAND.fr["6"][1]`.
+- **status**: read on the page image by one machine reader for the history audit (HB in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.23 `stutterheim1806fr2.p42.note4-a-fifth`
+
+- **source**: `stutterheim1806fr2`, p. 42 and the French officer's note (4), n45; image: https://archive.org/download/bub_gb_bLCe2qyA_D8C/page/n45.jpg
+- **quote** (read on: page image): Av.-Garde du Prince Bagration. 12 Bt. — Cp. 40 Esc. dont 15 de Cos. 12000 hom. [...] 82040 hom. (4) [...] (4) On voit que l'auteur de la relation diminue d'un cinquième la force de l'armée combinée.
+- **translation**: Prince Bagration's advance guard: 12 battalions, 40 squadrons, 15 of them Cossack, 12,000 men [...] 82,040 men (4) [...] (4) One sees that the author of the account lowers the strength of the combined army by a fifth.
+- **grade**: A for 27 November (printed 1806 by an officer present); the note B (an unnamed French officer). **label**: fact; the note disputed.
+- **settles**: That the Allied total was contested in print within the year.
+- **does not settle**: The strength on 2 December.
+- **bears on**: `FORMATIONS.constantine.strengthNote`.
+- **status**: read on the page image by one machine reader for the history audit (HC in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.24 `martens8_1835.p388-395.treaty-pressburg`
+
+- **source**: `martens8_1835`, Martens, Recueil des principaux traités, 2e éd. par Ch. de Martens, t. VIII (1803-1808), Göttingen, Dieterich, 1835 (title page n4 read; a new source key), pp. 388-395 (leaves n392-n399; pp. 392-393 not read); images: https://archive.org/download/bub_gb_SK-qPgn2lKIC/page/n393.jpg, https://archive.org/download/bub_gb_SK-qPgn2lKIC/page/n394.jpg, https://archive.org/download/bub_gb_SK-qPgn2lKIC/page/n398.jpg, https://archive.org/download/bub_gb_SK-qPgn2lKIC/page/n399.jpg.
+- **quote** (read on: page image): (p. 389, art. IV) «renonce [...] à la partie des états de la république de Vénise, à lui cedée par les traités de Campo-Formio et de Luueville» (p. 390, art. VIII) «Cède et abandonne, à S. M. le roi de Bavière, le margraviat de Burgau [...] le comté de Tyrol, y compris les principautés de Brixen et de Trente; les sept seigneuries des Vorarlberg avec leurs enclaves» (p. 394, art. XXIII) «L'Istrie et la Dalmatie Vénitiennes, les Bouches du Cataro» (p. 395) «Fait et signé à Presbourg, le 26 Décembre 1805. (15 Nivôse an 14.)»
+- **translation**: [The emperor] renounces the part of the states of the Venetian republic ceded to him by Campo Formio and Lunéville; cedes to the King of Bavaria the margraviate of Burgau, the county of Tyrol with Brixen and Trent, the seven lordships of the Vorarlberg; Venetian Istria and Dalmatia, the Bocche di Cattaro; done and signed at Pressburg, 26 December 1805.
+- **grade**: A (the treaty's own text in a standard collection, from the Moniteur 1806 no. 15). **label**: fact.
+- **settles**: The date and place of signature, and that Austria gave up its Venetian lands (Istria and Dalmatia among them), the Tyrol and Vorarlberg. Ratified by Napoleon at Schönbrunn on 27 December (p. 395), which may explain the "27." of Schönhals 1822, p. 299 (an inference).
+- **does not settle**: The list is not complete: art. VIII also cedes lands to Bavaria, Württemberg and Baden (Burgau, Eichstädt, Lindau, the Breisgau, the Ortenau, Constance). Istria is Venetian Istria only. "15 Nivôse" on p. 395 is a misprint: the preamble (p. 388) has "5 Nivôse".
+- **bears on**: `PHASES[#9].events[1]`; `PHASES[#9].lede`.
+- **status**: read on the page image by one machine reader for the history audit (HD in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.25 `martens8_1835.p497-498.abdication`
+
+- **source**: `martens8_1835`, Martens, Recueil des principaux traités, 2e éd. par Ch. de Martens, t. VIII (1803-1808), Göttingen, Dieterich, 1835 (title page n4 read; a new source key), pp. 497-498 (leaves n501-n502); images: https://archive.org/download/bub_gb_SK-qPgn2lKIC/page/n501.jpg, https://archive.org/download/bub_gb_SK-qPgn2lKIC/page/n502.jpg.
+- **quote** (read on: page image): (p. 497) «Acte d'abdication de la couronne impériale d'Allemagne par l'empereur; en date de Vienne, le 6 Août 1806. [...] Nous, François II, etc.» (p. 498) «que nous considérons comme éteinte par la confédération des états du Rhin, la charge de chef de l'empire [...] en déposant la couronne impériale et le gouvernement impérial. [...] Vienne, le 6 Août 1806. Signé: François.»
+- **translation**: Act of abdication of the imperial crown of Germany by the emperor, dated Vienna, 6 August 1806. We, Francis II [...] that we consider the office of head of the empire extinguished by the confederation of the states of the Rhine [...] in laying down the imperial crown and the imperial government.
+- **grade**: A (the act; a French text, from the Moniteur 1806 no. 226). **label**: fact.
+- **settles**: The date, the act and who signed it.
+- **does not settle**: The German wording (Martens points to Halem and Runde, A. II, p. 71; not opened).
+- **bears on**: `PHASES[#9].events[2]`; `PHASES[#9].lede`.
+- **status**: read on the page image by one machine reader for the history audit (HD in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.26 `segur1877.p474-475.four-ten`
+
+- **source**: `segur1877`, t. II, pp. 474-475 (leaves n495-n496); images: https://archive.org/download/histoireetmmoir06sggoog/page/n495.jpg, https://archive.org/download/histoireetmmoir06sggoog/page/n496.jpg.
+- **quote** (read on: page image): (p. 474) «Vers quatre heures la bataille était finie; il n'y avait plus qu'à poursuivre et à ramasser des débris» (p. 475) «Enfin, vers dix heures du soir [...] il y passa la nuit dans la pauvre maison de poste de Posorsitz.»
+- **translation**: Towards four the battle was over; there was nothing left but to pursue and gather up wreckage [...] At last, towards ten in the evening [...] he spent the night there in the poor post-house of Posoritz.
+- **grade**: B (participant, written much later). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: Ségur's end of the battle and Napoleon's arrival at the post-house.
+- **does not settle**: The north: Ségur was by the ponds.
+- **bears on**: `EVENTS[#end].n`.
+- **status**: read on the page image by one machine reader for the history audit (HD in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.27 `kutuzov1951.p229.bagration-night`
+
+- **source**: `kutuzov1951`, no. 236, Bagration to Kutuzov, Senitz, 28 November 1805 [O.S.], p. 229 (leaf n257); image: https://archive.org/download/20250102_20250102_1833/page/n257.jpg.
+- **quote** (read on: page image): «меняя три раза линии, но всегда стройно. [...] и в ночь соединился с гвардиею за Аустерлицем. Тогда и неприятель оставил меня преследовать.»
+- **translation**: changing lines three times, but always in good order. [...] and at night I joined the Guard behind Austerlitz. Then the enemy too left off pursuing me.
+- **grade**: A (the commander's own report, original, eight days after). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: Bagration was ordered back, retired in order, was followed, and joined the Guard behind Austerlitz at night.
+- **does not settle**: A clock hour. It is against Schönhals's Bagration "no longer attacked".
+- **bears on**: `EVENTS[#end].n`.
+- **status**: read on the page image by one machine reader for the history audit (HD in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.28 `stutterheim1806fr.p76-p114.left-draws-away`
+
+- **source**: `stutterheim1806fr`, pp. 76 and 114 (leaves n82, n120); images: https://archive.org/download/labatailledaust00stutgoog/page/n82.jpg; https://archive.org/download/labatailledaust00stutgoog/page/n120.jpg
+- **quote** (read on: page image): (p. 76) « qui voyoit que la gauche par le grand circuit qu'elle devoit faire s'éloignoit du centre à mesure qu'elle avançoit, fit marcher contre ce centre les masses qu'il tenoit réunies » (p. 114) « le mauvais plan d'attaque qu'ils suivirent, supposant celle-ci retranchée dans une position qu'elle n'occupoit pas [...] la grande distance qu'il y avoit entre les colonnes, lorsqu'elles quittèrent les hauteurs de Pratzen »
+- **translation**: "[Napoleon], who saw that the left, by the long circuit it had to make, drew away from the centre as it advanced, sent against this centre the masses he held together"; "the bad plan of attack they followed, supposing the French army entrenched in a position it did not occupy [...] the great distance there was between the columns when they left the heights of Pratzen"
+- **grade**: A (printed 1806 by an officer present). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: Stutterheim's judgement: the plan supposed the French where they were not, and the left's march opened the centre.
+- **does not settle**: What Napoleon intended beforehand.
+- **bears on**: `COMMAND.fr["2"][0]`; `EVENTS[#columns-move].why`.
+- **status**: read on the page image by one machine reader for the history audit (HE in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.29 `czartoryski1887.p405.whole-page`
+
+- **source**: `czartoryski1887`, t. I, p. 405 (leaf n434), the whole page on the image (the register's czartoryski1887.p405.retreat was read partly on the text layer); image: https://archive.org/download/mmoiresduprincea01czar/page/n434.jpg
+- **quote** (read on: page image): « Tout annonçait, dans l'armée française, la résolution de battre en retraite. Un mouvement en avant fut donc résolu pour profiter de cette disposition de l'ennemi. Bien que l'on ne s'attendît pas à rencontrer de la résistance, cependant on résolut, à tout hasard, de déterminer la marche de chaque corps d'armée. [...] Je n'assistai pas à ces délibérations [...]. Je ne sais si le général Kutusow y fut admis, mais, assurément, il n'y fut pas écouté. »
+- **translation**: "Everything in the French army announced the resolve to retreat. A forward movement was therefore resolved on, to profit by this disposition of the enemy. Although no resistance was expected, it was decided all the same, against any chance, to fix the march of each army corps. [...] I was not present at these deliberations [...]. I do not know whether General Kutuzov was admitted to them, but assuredly he was not listened to."
+- **grade**: B (a participant's memoir printed later; not at the council). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: The Tsar's minister has headquarters expect a French retreat and no resistance.
+- **does not settle**: What the disposition supposes; what was said at the council.
+- **bears on**: `COMMAND.al["0"][4]`.
+- **status**: read on the page image by one machine reader for the history audit (HE in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.30 `stutterheim1806fr2.p62-63.note6`
+
+- **source**: `stutterheim1806fr2`, pp. 62-63, note 6 of the French officer (leaves n65-n66); images: https://archive.org/download/bub_gb_bLCe2qyA_D8C/page/n65.jpg; https://archive.org/download/bub_gb_bLCe2qyA_D8C/page/n66.jpg
+- **quote** (read on: page image): « L'Empereur, ayant eu pour but dans toute la campagne de la Moravie de ne point laisser tourner sa gauche et d'abandonner sa droite, vouloit, par cela même, appuyer sa gauche à une position non pas défensive, mais offensive »
+- **translation**: "The Emperor, having had for his aim in the whole campaign of Moravia not to let his left be turned and to abandon his right, wished for that very reason to rest his left on a position not defensive but offensive"
+- **grade**: B (printed 1806; the officer unnamed, the notes written after the victory). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: The earliest paper read that says the right was left open on purpose (August 1806).
+- **does not settle**: That any order before the battle says it; who the officer was (Thiébault gives the notes to the Emperor himself, HG.1; if so this is Napoleon's own word after the victory).
+- **bears on**: `EVENTS[#columns-move].why`.
+- **status**: read on the page image by one machine reader for the history audit (HE in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.31 `thiebault3_1894.p467-468.chasser-du-village`
+
+- **source**: `thiebault3_1894` (archive.org `mmoires03thieuoft`), Thiébault, Mémoires, t. III, pp. 467, 468 (leaves n478, n479); images: https://archive.org/download/mmoires03thieuoft/page/n478.jpg, https://archive.org/download/mmoires03thieuoft/page/n479.jpg.
+- **quote** (read on: page image): (p. 467) «et moi de chasser l'ennemi du village de Pratzen, puis de rejoindre notre avant-garde sur le plateau»; (p. 468) «j'abordai les Russes à la baïonnette et je les mis en déroute»
+- **translation**: (p. 467) "and I [was ordered] to drive the enemy from the village of Pratzen, then to rejoin our advance guard on the plateau"; (p. 468) "I met the Russians with the bayonet and put them to rout."
+- **grade**: B (memoir of the brigade's commander). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: Thiébault's own claim that his brigade cleared the village, after a check to one of its battalions.
+- **does not settle**: An hour; who else fought there.
+- **bears on**: `PHASES[#3].events[2]`; `EVENTS[#pratzen-village].n`.
+- **status**: read on the page image by one machine reader for the history audit (HF in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.32 `stutterheim1806fr.p67-68`
+
+- **source**: `stutterheim1806fr`, pp. 67-68 (leaves n73, n74); image: https://archive.org/download/labatailledaust00stutgoog/page/n73.jpg
+- **quote** (read on: page image): "Chacune des quatre colonnes d'infanterie pouvoit être observée par l'ennemi"
+- **translation**: "Each of the four infantry columns could be observed by the enemy"
+- **grade**: A. **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: Stutterheim: the French could watch each of the four columns as they left the heights.
+- **does not settle**: That anyone did watch them, or from where; an hour for it.
+- **bears on**: `ANALYSIS[#commitment].text`; `EVENTS[#columns-move].n`.
+- **status**: read on the page image by one machine reader for the history audit (HS in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.33 `kutuzov1951.p225.to-the-high-road`
+
+- **source**: `kutuzov1951` (archive.org `20250102_20250102_1833`), M. I. Kutuzov. Dokumenty, t. II, 1951, p. 225 (leaf n253); image: https://archive.org/download/20250102_20250102_1833/page/n253.jpg. The same document's hour, p. 226, is registered as `kutuzov1951.p226.disposition-seven`.
+- **quote** (read on: page image): «Естьли 4-м пехотным колоннам удастся подвинуться до большой дороги между Латейном и Беловицем, принудив неприятеля оставить помянутые две деревни»
+- **translation**: "If the four infantry columns succeed in advancing to the high road between Latein and Bellowitz, having forced the enemy to leave those two villages [...]"
+- **grade**: A (the disposition for the day, a copy). **label**: fact (an order).
+- **settles**: The ordered direction of the infantry columns: across the Goldbach and on to the high road, that is northward.
+- **does not settle**: That a fresh order was given in the morning.
+- **bears on**: `COMMAND.al["1"][1]`.
+- **status**: read on the page image by one machine reader for the history audit (HF in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.34 `mikhailovsky1844.p184.faces`
+
+- **source**: `mikhailovsky1844` (archive.org `1805-.-bmk-brz`), Mikhailovsky-Danilevsky, St Petersburg 1844, p. 184 (leaf n195); image: https://archive.org/download/1805-.-bmk-brz/page/n195.jpg.
+- **quote** (read on: page image): «Непріятели были такъ близко, что Кутузовъ могъ видѣть лица ихъ.»
+- **translation**: "The enemy were so near that Kutuzov could see their faces."
+- **grade**: B (official history from archives). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: Kutuzov, with the 4th Column, had the French infantry before him at close range.
+- **does not settle**: The spot: the page has the column attacked near Pratzen, not at the summit.
+- **bears on**: `COMMAND.al["3"][0]`.
+- **status**: read on the page image by one machine reader for the history audit (HF in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.35 `stutterheim1806fr.p73`
+
+- **source**: `stutterheim1806fr`, p. 73 (leaf n79); image: https://archive.org/download/labatailledaust00stutgoog/page/n79.jpg
+- **quote** (read on: page image): «L'ennemi reçut vers neuf heures un renfort de quatre mille hommes, du corps d'armée du Maréchal Davoust. Ces troupes accoururent du couvent de Reygern; les Français, profitant alors d'un brouillard très-épais, qui tout-à-coup obscurcit cette vallée, s'emparèrent de nouveau du village, et vinrent jusque sur la hauteur en deçà.»
+- **translation**: "About nine the enemy received a reinforcement of four thousand men from Marshal Davout's corps. These troops hastened up from the convent of Raigern; the French, profiting then by a very thick fog, which all at once darkened this valley, took the village again, and came as far as the height on this side."
+- **grade**: A. **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: Stutterheim, who was at Telnitz: Davout's reinforcement up about nine, by Raigern, and the village taken again in a sudden fog.
+- **does not settle**: The hour of the retaking itself; which regiments they were; the source of the four thousand.
+- **bears on**: `EVENTS[#davout].n`; `EVENTS[#telnitz-retaken].n`.
+- **status**: read on the page image by one machine reader for the history audit (HS in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.36 `thiebault3_1894.p476.irrevocablement-maitres`
+
+- **source**: `thiebault3_1894` (archive.org `mmoires03thieuoft`), Thiébault, Mémoires, t. III, p. 476 (leaf n487); image: https://archive.org/download/mmoires03thieuoft/page/n487.jpg. Continues `thiebault3_1894.p475-476.pouzet`.
+- **quote** (read on: page image): «nous rendit irrévocablement maîtres de cette partie des hauteurs de Pratzen»
+- **translation**: "made us irrevocably masters of that part of the Pratzen heights."
+- **grade**: B (memoir of a brigade commander there). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: That one last charge decided the height, in Thiébault.
+- **does not settle**: Its hour: none is given.
+- **bears on**: `EVENTS[#pratzeberg].n`.
+- **status**: read on the page image by one machine reader for the history audit (HF in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.37 `savary1828.p206.attaquer-en-queue`
+
+- **source**: `savary1828` (archive.org `mmoiresduducder04savagoog`), Savary, Mémoires, t. II, p. 206 (leaf n217); image: https://archive.org/download/mmoiresduducder04savagoog/page/n217.jpg.
+- **quote** (read on: page image): «descendirent du Pratzer pour attaquer en queue toutes les troupes qui étaient opposées au général Legrand»
+- **translation**: "[the two divisions] came down from the Pratzer to attack in the rear all the troops opposed to General Legrand."
+- **grade**: B (memoir of Napoleon's aide). **label**: fact.
+- **settles**: The French of the centre came down from the height onto the rear of the Allied columns in the valley.
+- **does not settle**: An hour.
+- **bears on**: `EVENTS[#pratzeberg].why`.
+- **status**: read on the page image by one machine reader for the history audit (HF in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.38 `marbot1891.p260.cache-par-un-epais-brouillard`
+
+- **source**: `marbot1891` (archive.org `mmoiresdugn01marbuoft`), Marbot, Mémoires, t. I, p. 260 (leaf n279); image: https://archive.org/download/mmoiresdugn01marbuoft/page/n279.jpg.
+- **quote** (read on: page image): «placé par l'Empereur au fond du ravin de Goldbach où il était caché par un épais brouillard, s'élançait vers le coteau sur lequel est situé le village de Pratzen»
+- **translation**: "placed by the Emperor at the bottom of the Goldbach ravine, where it was hidden by a thick fog, [the centre] sprang toward the hill on which the village of Pratzen stands."
+- **grade**: B (a late memoir). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: The fog hid the French centre in the Goldbach valley.
+- **does not settle**: An hour.
+- **bears on**: `TOUR[4].x`.
+- **status**: read on the page image by one machine reader for the history audit (HF in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.39 `kamensky1912.p63-64.state-council-place`
+
+- **source**: `kamensky1912`, E. Kamensky (sender), "Аустерлицкое сраженіе. Матеріалы къ составленію описанія его. Дѣло о Генералъ-Лейтенантѣ Пршибышевскомъ", Военно-историческій вѣстникъ, Kiev, 1912, pp. 63-64 (leaves n476, n477): the State Council's paper on the case; images: https://archive.org/download/vyv1-2/vyv-1912/page/n476.jpg; https://archive.org/download/vyv1-2/vyv-1912/page/n477.jpg.
+- **quote** (read on: page image): «сіе происшествіе совершилось въ разстояніи отъ Сокольницы въ полторы или двухъ верстахъ, при самой плотинѣ и прудѣ того селенія куда ретировались, то по плану сраженія доставленнаго отъ Генералъ-Адъютанта князя Волконскаго [...] явствуетъ [...] что сія здача долженствовала послѣдовать между селеніями Сокольницъ и Кобельницъ, ибо при семъ послѣднемъ имѣются пруды»
+- **translation**: "this event took place at a distance of one and a half or two versts from Sokolnitz, right by the dam and pond of the village to which they were retreating; so by the plan of the battle supplied by Adjutant-General Prince Volkonsky [...] it appears [...] that this surrender must have followed between the villages of Sokolnitz and Kobelnitz, for it is by this last that there are ponds"
+- **grade**: B (an official finding of 1810 from the testimony and a plan). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: The place of the surrender: between Sokolnitz and Kobelnitz, by the dam and pond, 1.6 to 2.1 km from Sokolnitz. The witnesses' own word for the village is "Slapanitz"; the Council corrects it.
+- **does not settle**: Whether the Council's correction is right: it is drawn from a plan, not from a witness.
+- **bears on**: `FORMATIONS.prz.track["8"].act`.
+- **status**: read on the page image by one machine reader for the history audit (HJ in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The distance and the dam and pond come from the witnesses; Kobelnitz is the Council's inference from two plans. The Council does not settle it: it says "вѣроятно" (probably), and then "at whichever of the named places the event happened", he retreated the wrong way. **To be read as**: Settles: the witnesses put the surrender 1.5 to 2 versts from Sokolnitz, at the dam and pond of the village they were making for. The Council inferred, as probable, that this was Kobelnitz, and left the point open. Call the place an inference of the court, not a finding. Two plans were used, not Volkonsky's alone. Not every witness said Slapanitz: some gave no name (HJ.13).
+
+### S11.40 `kamensky1913.p105.letter-three-oclock`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, p. 105 (leaf n290): an unsigned letter to Count Lieven, 24 January 1806; image: https://archive.org/download/vyv1-2/vyv-1913/page/n290.jpg.
+- **quote** (read on: page image): «по полудни въ 3 часа загналъ непріятель толпу въ болото, гдѣ насъ взяли въ плѣнъ»
+- **translation**: "in the afternoon at 3 o'clock the enemy drove the crowd into a marsh, where they took us prisoner"
+- **grade**: C (unsigned, though within two months). **label**: disputed (three here, four in Przybyszewski and Selekhov).
+- **settles**: A second hour for the surrender, an hour earlier.
+- **does not settle**: Who wrote it.
+- **bears on**: `EVENTS[#sokolnitz-falls].dispute`.
+- **status**: read on the page image by one machine reader for the history audit (HJ in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.41 `kamensky1913.p102-103.selekhov-beside-kamensky`
+
+- **source**: `kamensky1913`, the same series, Военно-историческій вѣстникъ, Kiev, 1913, pp. 102-103 (leaves n287, n288): Selekhov's petition to the Emperor, 20 December 1807; images: https://archive.org/download/vyv1-2/vyv-1913/page/n287.jpg; https://archive.org/download/vyv1-2/vyv-1913/page/n288.jpg.
+- **quote** (read on: page image): (p. 102) «20 ноября 1805 года въ 7 часовъ по утру Г.-Л. Пршибышевскій, 3 колонны ком-ръ, призвавъ меня къ себѣ [...] объявилъ мнѣ, что есть при повелѣніи диспозиція къ атакѣ непріятеля и что онъ самъ мало ее еще читалъ» (p. 103) «показался непріятель въ колоннахъ на высотѣ на мѣстѣ, гдѣ прежде проходила вторая колонна [...] выстроилъ фронтъ на обѣ стороны, какъ казалось противъ Г.-Л. гр. Каменскаго, а другой противъ меня, и вышелъ прежде въ дѣло съ нимъ [...] Г.-Л. гр. Каменскій уже началъ ретироваться совсѣмъ отъ несоразмѣрныхъ силъ»
+- **translation**: (p. 102) "on 20 November 1805 at 7 in the morning Lieutenant-General Przybyszewski, commander of the 3rd Column, called me to him [...] and told me that with the order there was a disposition for the attack on the enemy and that he himself had as yet read little of it" (p. 103) "the enemy showed himself in columns on the height, at the place where the second column had passed before [...] he formed front on both sides, as it seemed one against Lieutenant-General Count Kamensky and the other against me, and came into action first with him [...] Count Kamensky already began to retreat altogether before disproportionate forces"
+- **grade**: B (a witness's own petition, two years after, in his own defence). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: The French on the height engaged Kamensky first, then the III Column's reserve, which was sent up the height to help him and was broken by artillery. The map has no part of the III Column fighting back up the slope.
+- **does not settle**: The hour of the fight; who ordered Kamensky. (He does give seven for the order to set out at once: a further witness for the column's departure at seven.).
+- **bears on**: `FORMATIONS.prz.track["1"].tm.note`.
+- **status**: read on the page image by one machine reader for the history audit (HJ in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S11.42 `kamensky1912.p44-45.langeron-half-past-nine`
+
+- **source**: `kamensky1912`, E. Kamensky (sender), "Аустерлицкое сраженіе. Матеріалы къ составленію описанія его. Дѣло о Генералъ-Лейтенантѣ Пршибышевскомъ", Военно-историческій вѣстникъ, Kiev, 1912, pp. 44-45 (leaves n457, n458); images: https://archive.org/download/vyv1-2/vyv-1912/page/n457.jpg; https://archive.org/download/vyv1-2/vyv-1912/page/n458.jpg. The page's own note 2 names its source: "Воен. Сборн. 1900 г.".
+- **quote** (read on: page image): (p. 44) «Не было еще и 9 ч. утра, говоритъ гр. Ланжеронъ въ своихъ запискахъ ²), и съ нашей стороны все шло благополучно, или, по крайней мѣрѣ, мы такъ думали; три колонны выполнили свою диспозицію и разсчитывали развернуться въ равнинѣ Тураса. Въ 9½ ч. утра, подполковникъ С.-Петербургскаго драгун- (p. 45) скаго полка Балкъ, командовавшій двумя эскадронами, присланными въ колонну гр. Ланжерона, донесъ начальнику 2-й колонны, что имъ обнаружены французскія колонны, взбирающіяся на Праценскія высоты, а затѣмъ, минуту спустя, бывшій въ хвостѣ 2-й колонны съ своей бригадой гр. Каменскій донесъ, что онъ атакованъ французами. Послѣ упорнаго сопротивленія Фанагорійскій и Ряжскій полки были разбиты, и прибывшіе имъ на помощь 2 баталіона Курскаго полка почти всѣ уничтожены.»
+- **translation**: "It was not yet nine in the morning, says Count Langeron in his memoirs, and on our side all was going well, or at least we thought so; the three columns had carried out their disposition and reckoned to deploy in the plain of Turas. At half past nine Lieutenant-Colonel Balk of the St Petersburg Dragoons, who commanded two squadrons sent to Count Langeron's column, reported to the chief of the 2nd Column that he had discovered French columns climbing the Pratzen heights, and then, a minute later, Count Kamensky, who was at the tail of the 2nd Column with his brigade, reported that he was attacked by the French. After a stubborn resistance the Fanagoria and Ryazhsk regiments were broken, and the 2 battalions of the Kursk regiment that came to help them almost all destroyed."
+- **grade**: C (a digest of 1912 that cites Langeron's memoirs as printed in 1900; the 1900 printing itself was not found). **label**: fact (what the source says; "attributed" in the audit's own form) (Langeron, at second hand).
+- **settles**: An account does give an hour for the news of Kamensky's fight: about half past nine, when Langeron was told. In it Balk's dragoons bring the first report, and Kamensky says he is attacked. Two Kursk battalions went up and were almost destroyed.
+- **does not settle**: The hour at which Kamensky turned about (only when Langeron heard); how many of these words are Langeron's own: the page has no quotation marks, and only the first sentence says "says Count Langeron". The 1900 text must be read before it is quoted as his.
+- **bears on**: `EVENTS[#kamensky].dispute`.
+- **status**: read on the page image by one machine reader for the history audit (HJ in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+- **second reader** (a machine reader, the page image opened again): the entry stands in part. The page gives 9½ for Balk's report and Kamensky's a minute later. But it does not show that the hour is Langeron's: the reference and the "we" belong to the sentence before. The next sentence names Langeron in the third person, so it is the 1912 writer's wording. A second-hand digest, not a witness. **To be read as**: Where Langeron ends: only one sentence is certainly his (in Russian, no quotation marks), from "Не было еще и 9 ч. утра" to "въ равнинѣ Тураса": it carries "говоритъ гр. Ланжеронъ", note 2 and "мы такъ думали". From "Въ 9½ ч. утра, подполковникъ" the writer of 1912 speaks ("въ колонну гр. Ланжерона", "начальнику 2-й колонны"). He may still be paraphrasing Langeron up to "почти всѣ уничтожены"; the page does not say. The next paragraph, "Между тѣмъ, 1-я колонна", is plainly the writer's. So say: "a Russian digest of 1912, which cites Langeron's memoirs just before, puts the reports at half past nine"; not "Langeron says half past nine".
+
+### S11.43 `martens8_1835.p386-387.armistice`
+
+- **source**: `martens8_1835`, Martens, Recueil des principaux traités, 2e éd. par Ch. de Martens, t. VIII (1803-1808), Göttingen, Dieterich, 1835 (title page n4 read; a new source key), pp. 386-387 (leaves n390-n391); images: https://archive.org/download/bub_gb_SK-qPgn2lKIC/page/n390.jpg, https://archive.org/download/bub_gb_SK-qPgn2lKIC/page/n391.jpg.
+- **quote** (read on: page image): (p. 387, art. II) «L'armée russe évacuera les états d'Autriche, ainsi que la Pologne autrichienne; savoir: la Moravie et la Hongrie, dans l'espace de quinze jours, et la Gallicie dans l'espace d'un mois. [...] A Austerlitz, le 15 Frimaire an 14. (6 Déc. 1805.)»
+- **translation**: The Russian army shall evacuate the states of Austria, and Austrian Poland: Moravia and Hungary within fifteen days, Galicia within a month. At Austerlitz, 6 December 1805.
+- **grade**: A (the armistice; from the Moniteur an XIV no. 86). **label**: fact.
+- **settles**: When the Russian army's withdrawal from Austria was agreed: 6 December, between France and Austria.
+- **does not settle**: When the Russian army itself started home.
+- **bears on**: `FEATURES[#austerlitz].story`.
+- **status**: read on the page image by one machine reader for the history audit (HD in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
