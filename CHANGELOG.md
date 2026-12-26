@@ -1,8 +1,77 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · The history audit's three open questions: Blasowitz, the evening, Kamensky's turn (a data task)
+
+**Status: on `claude/awesome-ptolemy-v2n58a`, a draft pull request into `main`, for review, not merged.** It starts from `main` with part 2 merged (#126, `bfc1b32`). It applies questions 3, 4 and 5 of `docs/history-audit-2026-12/QUESTIONS.md` as recommended there, on the owner's word of 26 December 2026: "Go with your recommendations/ideals for all three."
+Unlike parts 1 and 2 it changes hours, one march and the list of events, and only those named here; no position, grade or strength changes.
+
+- **Question 3: Blasowitz falls at 10:30, not 11:15.** Three printed accounts have the village lost before Liechtenstein's uhlans charge: the Allied report in the *Materialien* (1806, p. 116), Mikhailovsky-Danilevsky (1844, p. 192) and the Chevalier Guard's history (1851, p. 58, which largely follows him); Sokolov has the same order (2006, t. II, p. 49), and his chapter headings put the fall before 10:30 (pp. 48, 58).
+  Thiers has it taken after the cavalry fight (t. VI, pp. 316-317), Schönhals during the cavalry fights, and Stutterheim tells of its loss after them. **No account near the event gives an hour: 10:30 is this map's inference from the order**, and the event says so and is now marked "disputed", with both sides. The cavalry fight stays at 10:40, so the village now falls first.
+  Bagration's falling back was dated "with Blasowitz's fall"; it keeps its own minute, 11:15, and nothing dates it now.
+- **Question 4: an event after 16:30.** "Bagration withdraws on Austerlitz", at 18:00, the last minute of the map's clock, at the place where he is drawn. The audit proposed the name "Bagration comes in behind Austerlitz"; only Stutterheim has him there by six (p. 71), while Schönhals has him set off about six (1873, p. 166), his own report has him join the Guard behind Austerlitz at night (Kutuzov 1951, p. 229) and Mikhailovsky-Danilevsky late in the evening (p. 208).
+  So the event names what all four tell, the withdrawal, and gives the hours as disputed. **His march on Austerlitz is not drawn**: his track stays by the Rausnitz road, where Mikhailovsky-Danilevsky has him at dusk (p. 205). The sentence on him leaves the event "Organised resistance ends", whose hour it did not concern.
+- **Question 5: Kamensky turns once the French are up.** His brigade began to turn at 08:45, before any Frenchman was on the crest he is said to see (the December 2026 audit's MA-07), while the event said 09:45. Now it turns from 09:15, when the climb ends on this map, stands and forms (Mikhailovsky-Danilevsky, p. 187), and reaches the crest at 09:45, the event's hour, where it had been there at 09:30.
+  **Both hours are this map's; no account read gives one.** A Russian digest of 1912 (pp. 44-45) has the news of his fight reach Langeron at half past nine, which fits a turn at 09:15; that the hour is Langeron's own is not shown. Between 08:00 and 09:15 the brigade now stands where it had marched to with the II Column. The arrow "Kamensky turns about", drawn by hand because the two disagreed, is now "Kamensky's counter-attack", drawn from the march itself.
+- **Readings**: five new entries, `docs/step4-evidence/readings.md` section S12, which also names the fifteen readings opened again. **Every reader was a machine reader; no person has read these pages.**
+- **Claims**: 384 of 742 statements have a claim of their own (378 of 736 before), 73 have one by class, 285 are unchecked.
+- **The headline** (`PHASE_LEAD`): in the 10:30 phase, "The northern battle decided", Blasowitz's fall leads the caption and the Now tab from 10:30 until the Pratzeberg's event takes over at 10:56, where Langeron's reinforcements led; the last phase's row names the new event.
+- **`check:chronology`**: every row that these hours touch was read again. The named conflicts are two, not four: `kamensky@3` and `kamensky@4` are settled, since the record and the event now agree; `bag@6` and `guard_cav@6` stay. `caffarelli@6` and `suchet@6` follow Blasowitz's new hour, `lich@6` and `bag@7`, which were judged by the old one, are judged by the cavalry fight and by Schönhals's "toward noon".
+- **Tests changed, none loosened**: `runtime-test.js`'s table of headlines has the two new rows, and its count of the "next event" key's stops counts the day's end once where an event starts there; `binding-test.js` names no arrow as unsettled any more; `redteam.js`'s acknowledged infantry mean march is 1.57 km/h (1.54), Kamensky's attack being a short, fast leg after his halt.
+- **Measurements on GitHub's browser are pending**; no limit has been moved.
+- **Two faults that the changes would have brought in, found by the tests and mended** (`app.js`): the sources sheet's sentence on hand-drawn arrows with a disputed hour would have ended in an empty list, since no arrow is one any more (it now stands only while there is one; both checks of the mark read it on a sample arrow besides); and the computed length of a full Play did not count the quarter of a second by which the clock now eases into an event at the day's end.
+- **Declarations changed: eight** (PHASES, FORMATIONS, FEATURES, SOURCE_NOTE, ANALYSIS, EVENTS, OVERLAYS, STATEMENT_CLAIMS); the other 135 identical.
+- **Left out, and why**: Bagration's march to Austerlitz as a track, for want of a route or a place behind the town in any page read; the Arkhangelogorod regiment's history (p. 256: at Austerlitz "only toward midnight"), a later work that names no source and is not among the map's; the cavalry fight's own hour, 10:40, which no question asked about.
+- **What stays uncertain**: the hour Blasowitz fell, and whether it fell before the uhlans' charge at all; who took it; every hour of Kamensky's; the hour Bagration set off.
+- **`check:data`'s reference** moved: was `archive/history2-2fa8cb87.html`; is `archive/history3-9f067819.html`.
+- **Build**: `austerlitz-command-map.html` 3,424,082 bytes, md5 `9f067819da7c41d7b228d6d68d4666e3` (was 3,416,670, `2fa8cb87...`); `check:baseline`'s recorded hash moved to it.
+- **Verified** (here on Chromium 159; GitHub's is 141, on which the browser checks and their limits were set): `npm test`, nine suites, the height guard and the dead-code check, exit 0; `check:chronology`, 0 errors, two named conflicts; `check:data`, 143 declarations identical to the new reference, and against the last one the eight named above; `check:baseline`.
+- **Not verified**: no person has read the pages or looked at the map; no phone or other device was used.
+
+**Every changed statement: what it was, what it is, its claim, and the pages.** In a long text only the changed passages stand here, "[...]" between them; the rest is as it was. The pages are those of the works in `docs/step4-evidence/readings.md` (section S12 and before), by author; "M-D" is Mikhailovsky-Danilevsky 1844; "as before" means that the claim's readings are the ones it had. Where a phase's line changed only its number, that is said and its words are untouched.
+Not statements, and so not in the table: `EVENTS[#blasowitz]`'s hour (675 to 630, that is 11:15 to 10:30) and claim ("est" to "disputed"), its declared tolerance taken out (Caffarelli's point is 0.8 km from the village at the new hour, inside the ordinary 1 km); `bag@6`'s dated departure, now a declared hold at the same minute; `kamensky@3`'s and `kamensky@4`'s hours; and the timing quotations (`tm.ev`) of these anchors.
+
+**Question 3: when Blasowitz fell**
+
+| statement | was | is | claim | page |
+|---|---|---|---|---|
+| `EVENTS[#blasowitz].dispute` | (none) | When Blasowitz fell: 10:30 on this map, an inference, since no account near the event gives an hour. The Allied report printed in 1806, Mikhailovsky-Danilevsky, the Chevalier Guard's history and Sokolov, whose headings put it before 10:30, have it lost before Liechtenstein's uhlans charge; Thiers has it taken after the cavalry fight, about 10:40 on this map, and Schönhals during the cavalry fights; Stutterheim tells of its loss after them. | new: disputed | Materialien p. 116; M-D p. 192; Chevalier Guards p. 58; Sokolov t. II, pp. 48-49, 58; Thiers t. VI, pp. 316-317; Schönhals 1873 pp. 163-164; Stutterheim pp. 56-57, 68 |
+| `PHASES[#5].events[0]` | c. 11:15, the last line of the phase: Blasowitz falls; no source read gives the hour, and the accounts differ on its order: the Allied report printed in 1806 has it fall before Liechtenstein sent in the uhlans, and Schönhals tells of it after the uhlans' charge, during the cavalry fights. | c. 10:30, the first line of the phase: Blasowitz falls. No source near the event gives the hour, and the order is disputed: before Liechtenstein's uhlans charge in the Allied report printed in 1806 and in Mikhailovsky-Danilevsky, during the cavalry fights in Schönhals, after them in Thiers. | uncertain to disputed | Materialien p. 116; M-D p. 192; Schönhals 1873 pp. 163-164; Thiers t. VI, pp. 316-317 |
+| `PHASES[#5].events[1]` | (its number was 0) | its words untouched | interpretation, as before | as before; its note now names Blasowitz's place in the order as this map's |
+| `PHASES[#5].events[2]` | (its number was 1) | its words untouched | interpretation, as before | as before |
+| `PHASES[#5].lede` | Liechtenstein's and Uvarov's horse charge [...] hold the flank, Blasowitz falls; in Thiers | Blasowitz falls. Liechtenstein's and Uvarov's horse charge [...] hold the flank; in Thiers | disputed, as before | as before |
+| `FEATURES[#blasowitz].facts[1]` | About 11:00-11:15; the hour is not established | About 10:30, an inference; the hour is not established | unchecked to interpretation | Materialien p. 116; M-D p. 192; Sokolov t. II, pp. 48, 58 |
+| `ANALYSIS[#north].text` | Blasowitz fell, about 11:15 by this map's reckoning | Blasowitz fell, about 10:30 by this map's reckoning | attributed, as before | as before |
+| `FORMATIONS.rg_inf.track["5"].act` | Blasowitz falls before Liechtenstein's uhlans charge; this map draws its fall after the charge | Blasowitz falls before Liechtenstein's uhlans charge, as on this map | disputed, as before | as before, with Materialien p. 116 |
+| `FORMATIONS.bag.track["6"].act` | Falls back fighting as Blasowitz is lost | Falls back fighting after Blasowitz is lost | unchecked | (this map's sequence, as it says) |
+| `FORMATIONS.bag.track["6"].tm.note` | the falling back begins with Blasowitz's fall, c. 11:15 on this map; no source read gives either hour, and Schönhals has Bagration fight on toward noon before d'Hautpoul's charge throws his battalions back; the arrival is derived | (taken out: nothing dates the move now; it begins as the phase opens, 11:15, as before) | unchecked | (none) |
+| `SOURCE_NOTE.body[5]` | (with Blasowitz's fall on the map, 11:15; [...] | (11:15 on the map; [...] | uncertain, as before | as before |
+
+**Question 4: Bagration in the evening**
+
+| statement | was | is | claim | page |
+|---|---|---|---|---|
+| `EVENTS[#bagration-withdraws].n` | (a new event, 18:00) | Bagration withdraws on Austerlitz | new: fact | Stutterheim p. 71 (French, p. 100); Schönhals 1873 p. 166; Kutuzov 1951 p. 229; M-D p. 208 |
+| `EVENTS[#bagration-withdraws].why` | (none) | His retreat uncovers the road to Wischau, where most of the army's baggage is taken (Stutterheim; Schönhals). | new: attributed | Stutterheim p. 71; Schönhals 1873 p. 166 |
+| `EVENTS[#bagration-withdraws].dispute` | (none) | When Bagration withdrew: 18:00 on this map, about when Schönhals has him set off. Stutterheim has him behind Austerlitz by then, so on the road by about 17:00 (derived); his own report has him join the Guard there at night, and Mikhailovsky-Danilevsky late in the evening. The march is not drawn. | new: disputed | Schönhals 1873 p. 166; Stutterheim p. 71; Kutuzov 1951 p. 229; M-D pp. 205, 208 |
+| `EVENTS[#end].dispute` | the 30th Bulletin has the victory decided at one. Stutterheim has Bagration behind Austerlitz at 18:00; Schönhals has him, no longer attacked, set off then. | the 30th Bulletin has the victory decided at one. | disputed, as before | as before, without the two on Bagration |
+| `PHASES[#9].events[0]` | (a new line, c. 18:00) | Bagration withdraws on Austerlitz (Schönhals); Stutterheim has him behind the town by then. | new: disputed | Schönhals 1873 p. 166; Stutterheim p. 71 |
+| `PHASES[#9].events[1]` | (its number was 0) | its words untouched | fact, as before | as before |
+| `PHASES[#9].events[2]` | (its number was 1) | its words untouched | fact, as before | as before |
+| `PHASES[#9].events[3]` | (its number was 2) | its words untouched | fact, as before | as before |
+
+**Question 5: Kamensky's turn**
+
+| statement | was | is | claim | page |
+|---|---|---|---|---|
+| `EVENTS[#kamensky].dispute` | This event puts the turn at 09:45; his brigade's record on this map turns it in the 08:45 phase, whose timing the map keeps. | This map begins it at 09:15, once the French are up, and has him on the crest at 09:45; a Russian digest of 1912 has the news of his fight reach Langeron at 09:30. | uncertain, as before | as before (the digest, 1912, pp. 44-45, among them) |
+| `PHASES[#4].events[1]` | his brigade's record on this map puts it in the 08:45 phase. | this map begins it at 09:15, once the French are up. | uncertain, as before | as before |
+| `SOURCE_NOTE.body[5]` | at 09:45 in the event, in the 08:45 phase in his brigade's record [...] The map keeps its timing for Kamensky's turn, Rapp's charge and Bagration's corps. | from 09:15 on the map, on the crest at 09:45 [...] The map keeps its timing for Rapp's charge and Bagration's corps. | uncertain, as before | as before |
+| `FORMATIONS.kamensky.track["3"].tm.note` | (none: a declared hold) | no account read gives the hour of the turn; this map begins it as its climb ends, 09:15, which a Russian digest of 1912 fits: it has the news that he was attacked reach Langeron at half past nine; the arrival is derived | new: unchecked | (the digest, 1912, pp. 44-45) |
+| `FORMATIONS.kamensky.track["4"].tm.note` | (none) | the attack reaches the crest at 09:45, this map's hour; until then the brigade halts and forms, as Mikhailovsky-Danilevsky has it (1844, p. 187) | new: unchecked | M-D p. 187 |
+
 ## 2026-12 · The history audit, part 2 (a data task)
 
-**Status: on `claude/awesome-ptolemy-v2n58a`, a draft pull request into `main`, for review, not merged.** It starts from `main` with part 1 merged (#125, `10e7e0b`). It applies groups 7, 7b, 8, 9 and 10 of `docs/history-audit-2026-12/PROPOSALS.md` and question 1 of its `QUESTIONS.md` (the strengths),
+**Status: merged into `main` by the owner (#126, `bfc1b32`).** It starts from `main` with part 1 merged (#125, `10e7e0b`). It applies groups 7, 7b, 8, 9 and 10 of `docs/history-audit-2026-12/PROPOSALS.md` and question 1 of its `QUESTIONS.md` (the strengths),
 as recommended there, on the owner's earlier "Go with your own ideas/recommendations" and "Commence the second stage" (26 December 2026).
 
 - **What it does.** 120 statements: 62 have new words, 58 keep their words and have a new or a better claim. No text is longer than it was. **No position, grade, hour or event is changed**; every changed value of the data, compared field by field with `main`, is a sentence or a name,

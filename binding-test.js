@@ -16,9 +16,7 @@ const errors=[]; let checks=0;
 function ok(cond,msg){ checks++; if(!cond) errors.push(msg); }
 
 /* the arrows that stay hand-authored (decision 37: they cannot be settled); each has its CHANGELOG.md entry */
-const UNSETTLED=[
-  {ph:4,label:"Kamensky turns about",why:"the unresolved Kamensky conflict (kamensky@3, kamensky@4)"}
-];
+const UNSETTLED=[];   /* none since 26 December 2026: "Kamensky turns about" (phase 4) was drawn by hand while his record and his event disagreed; it is derived now, "Kamensky's counter-attack" (CHANGELOG.md) */
 const KINDS=["route","objective","group","unmodelled","halt","unsettled"];
 const changelog=fs.readFileSync(path.join(__dirname,"CHANGELOG.md"),"utf8");
 const entry2c=changelog.slice(0,changelog.indexOf("## 2026-09 · Stage 2C precondition"));   /* the 2C entry sits above it */

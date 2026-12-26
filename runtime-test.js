@@ -347,8 +347,8 @@ try{
      yet to begin while one of the row has begun; the table a row a phase, each id an event live in its phase; (3) under each headquarters' reading
      only an event of its own side that has begun leads, in the dwell's names too, else the caption names none and the Now tab gives the act's line */
   { const H=[[240,"raigern"],[255,"counter-march"],[420,"telnitz"],[446,"columns-move"],[480,"sokolnitz"],[505,"decision"],[525,"soult"],[540,"pratzen-village"],[555,"face-about"],
-      [570,"telnitz-retaken"],[585,"kamensky"],[611,null],[617,"kursk"],[656,"pratzeberg"],[675,"guard-attack"],[765,"guard-broken"],[780,"wheel"],[840,"sokolnitz-falls"],
-      [866,"augezd"],[896,"ice"],[926,null],[977,"end"],[1016,null]], bad=[]; let n5=0, nOwn=0, nView=0, nNone=0;
+      [570,"telnitz-retaken"],[585,"kamensky"],[611,null],[617,"kursk"],[630,"blasowitz"],[656,"pratzeberg"],[675,"guard-attack"],[765,"guard-broken"],[780,"wheel"],[840,"sokolnitz-falls"],
+      [866,"augezd"],[896,"ice"],[926,null],[977,"end"],[1016,null],[1066,"bagration-withdraws"]], bad=[]; let n5=0, nOwn=0, nView=0, nNone=0;
     const want=t=>{ let id=null; H.forEach(h=>{ if(t>=h[0]) id=h[1]; }); return id; }, idOf=e=>e?e.id:null, side={fr:"fr",al:"al"};
     const at=t=>{ clock=t; curPhase=phaseAt(t); };   /* paintSituation reads the clock, its phase and the reading alone: no whole seek, which here takes a third of a second */
     const shownAs=(t,e)=>{ at(t); _sitKey=""; paintSituation(); const cap=document.getElementById("tb-cap").innerHTML, host=document.getElementById("situation").innerHTML;
@@ -447,8 +447,9 @@ try{
   let hops=0, last=-1;
   for(let i=0;i<60;i++){ jumpEvent(1); if(clock===last) break; last=clock; hops++; }
   /* Stage 5C (decision 89): an event's clock is its start, and events can share one (as the dwell counts them): the forward jumps
-     stop at every distinct start after the day's first minute, then at the day's end, each once */
-  const stops=new Set(EVENTS.map(evClock).filter(t=>t>T_MIN+1.5)).size+1;
+     stop at every distinct start after the day's first minute, then at the day's end, each once; the end is one stop with an event that
+     starts there (Bagration's withdrawal at 18:00, since 26 December 2026), where until then no event did and the count was the starts and one */
+  const stops=new Set(EVENTS.map(evClock).filter(t=>t>T_MIN+1.5).concat(T_MAX)).size;
   if(hops!==stops) throw new Error("forward event jump: "+hops+" hops, want "+stops+" (every distinct start, then the end)");
   for(let i=0;i<60;i++){ jumpEvent(-1); if(clock<=T_MIN+1) break; }
   if(clock>T_MIN+1) throw new Error("backward event jump did not reach the start");
@@ -562,8 +563,16 @@ try{
       uns.forEach(a=>{ nA++; if(!ovText.some(q=>q.text===a.label+MARK)) throw new Error("unsettled arrow \""+a.label+"\": its label lacks its mark"); });
       const marked=ovText.filter(q=>q.text.endsWith(MARK)).length;
       if(marked!==uns.length) throw new Error("phase "+ph+": "+marked+" map labels carry the mark"+MARK+", but "+uns.length+" arrows are unsettled"); });
+    /* no arrow of the data is unsettled since 26 December 2026 (the history audit, question 5: Kamensky's, the last, is derived), so the rule is
+       read on one of the test's own as well, drawn by the app's builder: marked with its interp, unmarked without; and the sources sheet's note stands
+       exactly while the data has such an arrow, naming it (an empty list until then would have ended the sentence) */
+    { const own=x=>Object.assign({pts:[[259,316],[270,300],[280,291]],kind:"counter",side:"al",label:"a test arrow"},x), uns=own({interp:"unsettled: the test's own"}), set=own({interp:"group: the test's own"});
+      rebuildOverlays(curPhase,true); buildReadArrow(uns); if(ovText[ovText.length-1].text!==uns.label+MARK) throw new Error("an unsettled arrow of the test's own lacks its mark"); nA++;
+      buildReadArrow(set); if(ovText[ovText.length-1].text!==set.label) throw new Error("a settled arrow of the test's own carries a mark");
+      const inData=Object.keys(OVERLAYS).some(ph=>(OVERLAYS[ph].arrows||[]).some(a=>/^unsettled:/.test(a.interp||""))), N=arrowNotes(), S=arrowNotes({4:{arrows:[uns,set]}});
+      if(N.length!==(inData?3:2)||N.some(t=>/: \.$/.test(t))) throw new Error("the sources sheet's arrow notes: "+N.length+(inData?", an unsettled arrow in the data":", none unsettled in the data"));
+      if(S.length!==3||S[2].indexOf("each label carries the mark"+MARK+": "+uns.label+" (")<0) throw new Error("the sources sheet's arrow note does not name the mark"+MARK+" and the arrow"); }
     rebuildOverlays(curPhase,true);
-    if(arrowNotes()[2].indexOf("each label carries the mark"+MARK+":")<0) throw new Error("the sources sheet's arrow note does not name the mark"+MARK);
     const mk=document.createElement; let made=[], nD=0, nDI=0, nI=0;
     try{
       document.createElement=t=>{ const x=mk(t); made.push(x); return x; };
@@ -578,7 +587,7 @@ try{
         if(dis){ nD++; if(iv) nDI++; } else if(iv) nI++; });
     } finally { document.createElement=mk; }
     if(!nA||!nD||!nDI||!nI) throw new Error("the disputed hours: "+nA+" unsettled arrows, "+nD+" disputed events ("+nDI+" intervals), "+nI+" other intervals (the check reads nothing)");
-    console.log("the disputed hours: "+nA+" unsettled arrows carry their mark, no other arrow in "+nPh+" phases; "+nD+" events graded disputed show it after "+
+    console.log("the disputed hours: "+nA+" unsettled arrows (one the test's own) carry their mark, no other arrow in "+nPh+" phases; "+nD+" events graded disputed show it after "+
       "their clock with their dispute, the interval sentence on none of them ("+nDI+" an interval) and on the "+nI+" other intervals OK"); }
 
   /* owner decision 126 (docs/FINAL_AUDIT.md H-3): the plateau's map label is a derived reading marked so, in its words and its name, drawn
