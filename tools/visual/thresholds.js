@@ -273,9 +273,13 @@ PHONE.reachAllow["zoom-320x256-explore"]=Object.assign({},TWO); PHONE.reachAllow
 /* The December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the two small windows in Study at 09:00 (cases.js small-800x450, small-1024x600), new cases, their limits as
    the build that adds them measures them on GitHub's browser, Chromium 141 (rounded down to 0.1 point; the drops as measured), accepted by the owner on 25 December 2026: unobstructed
    0.6814 and 0.7600, and 0.6291 once each page is resized to 1280 x 720; drops 16 and 10; the map's share of the window 0.5319 and 0.6404 (measure.js mapShare; on the build before 0.180
-   and 0.314; the owner's bar 0.45). Until GitHub's first run 15 drops and 0.630 twice, Chromium 159's, and 0.532, a rounding error */
+   and 0.314; the owner's bar 0.45). Until GitHub's first run 15 drops and 0.630 twice, Chromium 159's, and 0.532, a rounding error.
+   small-1024x600's drops 10 to 11 on the owner's word of 26 December 2026 ("You may. Go for it."; the history audit, part 2, question 1): with Sokolov's strengths drawn (Suchet
+   7,000, Caffarelli 6,500, Lannes 13,800) the counters rank otherwise and the place name "Goldbach" finds no room there.
+   small-800x450's drops 16 to 17 on the owner's word of the same day ("Change whatever it is you need to.", asked with this number named: 17 as GitHub's browser counts them): with
+   the same strengths Walther's name finds no room there; no other limit moved */
 UNOBSTRUCTED["small-800x450"]=[0.681,0.629]; UNOBSTRUCTED["small-1024x600"]=[0.760,0.629];
-DROP_LIMIT["small-800x450"]=16; DROP_LIMIT["small-1024x600"]=10;
+DROP_LIMIT["small-800x450"]=17; DROP_LIMIT["small-1024x600"]=11;
 const MAP_SHARE={"small-800x450":0.531, "small-1024x600":0.640}; module.exports.MAP_SHARE=MAP_SHARE;
 module.exports.PHONE=PHONE;
 /* Stage 4B (docs/STAGE4_SPEC.md section A.6): the Stage 0 darkness limit, and the views the harness renders through the day without
@@ -438,19 +442,26 @@ const MOTION={JUMPS:256, POPS:1049, FLICKER:12, LOD:183, REAL_TOL:{abs:6, rel:0.
      Over the 16: jumps 238 to 256, JUMPS 251 to 256; switches 108 to 183, LOD 130 to 183. GitHub's counts on 9fa9c99 and fba6ddf (Chromium 141), the
      same in three runs of the self-test but for the glide's drawn, 645, 645 and 646. "paper-play" and "paper-play+al" hold (drawn 1,624 and 1,208);
      POPS 1,049 and FLICKER 12 hold (954 and 9); every other baseline unchanged */
+  /* the history audit, part 2 (question 1; CHANGELOG.md): three lines and two twins moved, on the owner's word of 26 December 2026 ("Change whatever
+     it is you need to.", asked with each number named). With Sokolov's strengths drawn (Suchet 7,000, Caffarelli 6,500, Lannes 13,800) the counters
+     rank otherwise: "hybrid-orbit" and "hybrid-orbit+point" [1520,2548,1833] to [1520,2548,2200] (a formation hidden 2.2 s; drawn 1,526); "land-play"
+     [2918,3236,667] to [2904,3236,667]; "hybrid-zoom" and "hybrid-zoom+point" [1242,2203,2133] to [1241,2203,2133]. Over the 16 slightly more is
+     drawn, 22,178 formation-frames against 22,136. GitHub's counts on eedc941 and ba25126 (Chromium 141), the same in three runs of the self-test;
+     "hybrid-zoom+point", run by check:visual alone, hovers nothing and so equals its 16's run. JUMPS 256, POPS 1,049, FLICKER 12 and LOD 183 hold (256,
+     952, 11 and 183); every other baseline unchanged */
   /* the December 2026 roadmap's PR 6, what a headquarters' reading hides (docs/pr6-whose-eyes/README.md section 6): one count moved, on the owner's word of
      26 December 2026. "paper-play+al" [1171,1331,667] to [1160,1331,667]: under the Allied reading the fading mark of "Napoleon releases Soult against the
      heights" is no longer drawn at 09:00, the counters no longer keep clear of it at the Zuran, and Liechtenstein's counter is hidden for moments while the
      clock plays. GitHub's count (Chromium 141), the same in three runs of the self-test on 22618e0 (main's 1,208). First recorded as 1,166 ("Go with your
      recommendations"), Chromium 159's count, by mistake; then 1,160 ("Go for it", asked with both numbers named). Every other baseline, ceiling and limit
      unchanged */
-  VIS:{"hybrid-pan":[1436,2189,3033], "hybrid-zoom":[1242,2203,2133], "hybrid-orbit":[1520,2548,1833], "hybrid-glide":[1153,1786,1700],
+  VIS:{"hybrid-pan":[1436,2189,3033], "hybrid-zoom":[1241,2203,2133], "hybrid-orbit":[1520,2548,2200], "hybrid-glide":[1153,1786,1700],
     "hybrid-play":[2073,3388,4033], "paper-pan":[1108,1241,667], "paper-zoom":[815,1436,667], "paper-glide":[645,820,667],
     "paper-play":[1533,1694,667], "land-pan":[1783,2038,667], "land-zoom":[1649,2207,667], "land-orbit":[1749,2366,1167],
-    "land-play":[2918,3236,667], "low-pan":[806,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
+    "land-play":[2904,3236,667], "low-pan":[806,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
     "paper-zoom+sel":[809,1436,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1160,1331,667],
     "phone-pan+touch":[257,696,1367],
-    "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,1833], "hybrid-zoom+point":[1242,2203,2133], "paper-zoom+point":[815,1436,667]}};
+    "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,2200], "hybrid-zoom+point":[1241,2203,2133], "paper-zoom+point":[815,1436,667]}};
 /* the final audits' Stage 5, WP-07 (CL-TEST-02, CL-TEST-14; owner decision 299 (D), 8 November 2026): the long Play runs (tools/visual/motion.js
    LONG, runBlock's MV.long), judged by an absolute bar, not the build's own counts: in each run every formation in view for at least MIN_FRAMES of
    Play (2 s) hidden by the layout for at most GAP_MIN battle minutes (the measured worst under the rule 26.7, ChatGPT's 3,600 frames); in the runs

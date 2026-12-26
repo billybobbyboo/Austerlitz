@@ -2,7 +2,7 @@
 
 ## 2026-12 · "Whose eyes?" keeps the enemy's secrets (the December 2026 roadmap's PR 6)
 
-**Status: on `claude/beautiful-goldberg-ik45bf`, a draft pull request into `main`, for review, not merged.** It starts from `main` with #125 merged (`10e7e0b`); the history audit's part 2 (#126) merges first, then this build is made again. Fixes MA-13. Presentation only: every guarded declaration is identical (`check:data`).
+**Status: on `claude/beautiful-goldberg-ik45bf`, a draft pull request into `main`, for review, not merged.** It starts from `main` with #125 merged (`10e7e0b`); the history audit's part 2 (#126, `bfc1b32`) was merged into it on 26 December 2026 and the build made again. Fixes MA-13. Presentation only: every guarded declaration is identical (`check:data`).
 The evidence is in `docs/pr6-whose-eyes/README.md`.
 
 - **1. The map.** Under a headquarters' reading, an enemy event whose every named formation that headquarters does not know at the clock's minute has no label and no glyph: not drawn, not in the keyboard's order, not found by hover or tap. One test, `eventHidden`, asks the existing one (`readHidden`) of each formation.
@@ -33,15 +33,206 @@ The evidence is in `docs/pr6-whose-eyes/README.md`.
   GitHub's (Chromium 141), the same in three runs; it was first put to the owner as 1,166, this machine's (Chromium 159), and asked again with both numbers named ("Go for it"). No other limit, baseline or ceiling moved.
 - **What stays uncertain, or still tells something**: the names on the groups' arrows and lines, which decision 312 (a) keeps: under the Allied reading they name Legrand at 75 of 169 clocks ("Soult's assault · Legrand" from 04:00), under the French Langeron's or Buxhowden's columns at 66 (put to the owner and kept); Play still holds the clock a moment at the start of a hidden event, naming nothing; the smoke of a known formation is a little fuller at 9 of 338 clocks for a hidden event.
   Nothing was looked at on a real phone.
-- **Build**: `austerlitz-command-map.html` 3,386,038 bytes, md5 `7b4c4eaef1dec68c8deec4297955d118` (was 3,380,878, `bc32dc1c...`); `check:baseline`'s recorded hash moved to it. `check:data`'s reference does not move.
+- **Build**: `austerlitz-command-map.html` 3,421,830 bytes, md5 `ed9e9fcb8a83f02168371920cba53fe7` (`main` with #126: 3,416,670, `2fa8cb87...`); `check:baseline`'s recorded hash moved to it. `check:data`'s reference is #126's. Before #126 was merged in, this pull request's build was 3,386,038 bytes, md5 `7b4c4eae...`, against `main`'s 3,380,878, `bc32dc1c...`.
 - **Verified here** (Chromium 159; GitHub's is 141): `npm test`, nine suites and the two guards, exit 0; `check:data`, 143 declarations identical; `check:chronology`, 0 errors; `check:baseline`; the live block `eyes`, which fails on `main`'s page. Each of the five parts reverts alone without a conflict.
 - **Verified on GitHub** (Chromium 141, this same page): `checks`, `check:contrast` and `check:selftest` pass on `22bc620`, the self-test in both runs. The full `check:visual` ran to its end on `22618e0` (run 51882936462, 4 h 15 min): 43 views, 367 of 367 in-app checks and
   every live block pass; its one failing line was the count above, against the 1,166 recorded then, and judged again with 1,160 (`check:report`) its report raises no failure of its own.
 - **The self-test's time limit on GitHub is 120 minutes, was 90**, on the owner's word of 26 December 2026: its jobs took 67 to 84 minutes on this pull request's commits, and up to 84 before it. It changes how long GitHub waits, not what is tested; `check:contrast` keeps 90.
+## 2026-12 · The history audit, part 2 (a data task)
+
+**Status: merged into `main` by the owner (#126, `bfc1b32`).** It starts from `main` with part 1 merged (#125, `10e7e0b`). It applies groups 7, 7b, 8, 9 and 10 of `docs/history-audit-2026-12/PROPOSALS.md` and question 1 of its `QUESTIONS.md` (the strengths),
+as recommended there, on the owner's earlier "Go with your own ideas/recommendations" and "Commence the second stage" (26 December 2026).
+
+- **What it does.** 120 statements: 62 have new words, 58 keep their words and have a new or a better claim. No text is longer than it was. **No position, grade, hour or event is changed**; every changed value of the data, compared field by field with `main`, is a sentence or a name,
+  but for three formations' strengths and the rows of two new sources.
+- **Question 1, the strengths**: Suchet 6,000 to 7,000, Caffarelli 6,700 to 6,500 and Lannes 12,700 to 13,800 are Sokolov's estimates for the day (t. II, pp. 183-184), named as his and drawn; the Allied total is "about 83,600", from Schönhals's 83,645 (1822, p. 267), where 85,400 stood in no source read.
+- **Limits moved, on the owner's word of 26 December 2026** (`thresholds.js`), because a drawn strength decides which counter gives way:
+  - "You may. Go for it.": `check:visual`'s drop limit for `small-1024x600` (Study in a 1024 x 600 window at 09:00), 10 to 11: the place name "Goldbach" finds no room there.
+  - "Change whatever it is you need to." (asked with each number named): `small-800x450`'s drop limit (Study in an 800 x 450 window at 09:00), 16 to 17, as GitHub's browser counts them: Walther's name finds no room there. And three lines of the motion block's `MOTION.VIS` and two twins with the pointer. `hybrid-orbit` and its twin, a formation hidden 1,833 ms to 2,200 ms at the longest; `land-play`, drawn in 2,918 to 2,904 of 3,236 formation-frames; `hybrid-zoom` and its twin, 1,242 to 1,241 of 2,203.
+    GitHub's counts (Chromium 141), the same in five runs of the self-test and in the full visual run. Over the 16 motions slightly more is drawn than on the build before, 22,178 formation-frames against 22,136; the ceilings hold (jumps 256 of 256, pops 952 of 1,049, flickers 11 of 12, level-of-detail switches 183 of 183).
+  - The 43 fixed views on GitHub's browser: only these two small windows drop anything they did not on the build of its last full run (PR 5's), one label each; every other view drops the same labels. Here (Chromium 159) `small-800x450` drops 16 (15 before), and every view is inside its limits (`first-run` and `opening-2` without their key-press and wheel steps).
+- **One source shown as two** (groups 7b and 8). Schönhals says himself that his French side is from the French bulletins (1873, p. V) and that he followed the French statements throughout for their strength and position (1822, p. 276); his hours and losses for the plateau are Stutterheim's.
+  So he no longer stands as a second witness beside the Bulletin or Stutterheim; the same for the Moniteur's remarks beside Stutterheim, for Kutuzov's report on the I Column's hour beside Buxhowden's, and for Sokolov where he follows an account already named. The texts say "so Schönhals" or leave him out.
+- **What the pages settle that the map left open**: the Santon's foot was dug away on the enemy's side (Ségur, p. 444); the park of Sokolnitz had walls (Davout, p. 213); vines at Telnitz (Stutterheim); Soult's "less than twenty minutes" stands in a French relation of about 1810 (printed 1831, p. 206) from which Thiébault draws;
+  the armistice and the treaty are read in Martens (t. VIII); d'Hautpoul's charge is on horse in Thiers and on foot in Schönhals; Sokolov's headings have Blasowitz fallen before 10:30. **The map's own 11:15 is not moved**: that is question 3.
+- **The III Column** (group 10): five statements gain the papers of Przybyszewski's trial (Kiev 1912-1913), among them the court's guess that the last dam was at Kobelnitz.
+- **Every page was opened again before its claim went in**: `docs/step4-evidence/readings.md`, section S11, has 43 new entries (41 from the audit, 2 found here, on what Schönhals says of his own sources) with the second readers' corrections, and names the registered readings opened again. No statement had to be left for want of its page.
+  Two are new to `APPEARANCE_SOURCES`: Martens's *Recueil*, t. VIII, and the 1912 volume of the trial papers. **Every reader was a machine reader; no person has read these pages.**
+- **Claims**: 378 of 736 statements have a claim of their own (320 before), 73 have one by class, 285 are unchecked (343).
+- **`check:chronology`**: the rows of every reworded timed text were read again before the rehash. No hour moved and no verdict changed; the four named conflicts are the same four. Six rows' reasons now say "one report, not three" or name the new words; one hour is allowed by name (Sokolov's 10:30 for Blasowitz). Four timing quotations follow the new words.
+- **Where this is not what the audit proposed**, and why:
+  - `FORMATIONS.gqg.army.men` ("about 73,000") is "attributed", not "fact": the audit's own finding is that it stands as one named author's word (Sokolov, t. II, pp. 35, 193).
+  - `FORMATIONS.bag.strengthNote`: its note drops "The page of Duffy was read on a text layer": the page was read since, on photographs.
+  - `COMMAND.al["3"][1]` had its claim in part 1.
+- **In none of the groups, done here because the same pages change them**: eight sentences part 1's entry named as still saying the old thing (three objectives on Stare Vinohrady, Kamensky's line, the ice's line, Telnitz's story, Legrand's timing note, the centre's order), the word "bait" in the French plan (`PLANS.fr.cost` and the name of its first column, now "The right - Legrand and Davout"),
+  `FORMATIONS.lang.track["7"].act`, and the claims of three more statements (Bourcier's screen, the armistice, the park walls).
+- **Declarations changed: ten** (PHASES, FORMATIONS, FEATURES, SOURCE_NOTE, ANALYSIS, COMMAND, PLANS, EVENTS, APPEARANCE_SOURCES, STATEMENT_CLAIMS); the other 133 identical.
+- **Left out, and why**: question 3 (when Blasowitz fell), question 4 (an event after 16:30) and Kamensky's track in question 5: each moves an hour or a point or adds an event, and the owner has not answered them.
+- **What stays uncertain**: which Kollowrat it was; what Schönhals had of his own for the Allied side; the losses, where no account agrees with another. Duffy is cited as read on the owner's photographs; Smith was not read.
+- **`check:data`'s reference** moved: was `archive/history1-bc32dc1c.html`; is `archive/history2-2fa8cb87.html`.
+- **Build**: `austerlitz-command-map.html` 3,416,670 bytes, md5 `2fa8cb87882d9d573458d8159c8a1fe0` (was 3,380,878, `bc32dc1c...`); `check:baseline`'s recorded hash moved to it.
+- **Verified** (here on Chromium 159; GitHub's is 141, on which the browser checks and their limits were set): `npm test`, nine suites, the height guard and the dead-code check, exit 0; `check:chronology`, 0 errors; `check:data`, 143 declarations identical to the new reference, and against the last one the ten named above; `check:baseline`. On GitHub: `check:contrast` passes; `check:selftest` passes on this build with the motion lines as they are now (two runs, 367 of 367 in-app checks and every live block; five runs before them had failed on those lines alone). The full `check:visual` (run 51880300652, 4 h 18 min) was made on this build before the last limits moved: its 43 views, the self-test (367 of 367) and every live block passed but for two things, `small-800x450`'s 17 labels against 16 and the motion lines above; judged again with the limits as they are now, its numbers fail nothing.
+- **Not verified**: no person has read the pages or looked at the map; no phone or other device was used.
+
+**Every changed statement: what it was, what it is, its claim, and the pages.** In a long text only the changed passages stand here, "[...]" between them; the rest is as it was. The pages are those of the works in `docs/step4-evidence/readings.md` (section S11 and before), by author, as in part 1's table; "trial papers" are Kiev 1913, "(1912)" the volume before it; "as before" means that the claim's readings are the ones it had.
+Not statements, and so not in the table: three strengths, `FORMATIONS.suchet` 6,000 to 7,000, `caffarelli` 6,700 to 6,500 and `c_v` 12,700 to 13,800; the name of the French plan's first column, "The bait - Legrand, then Davout" to "The right - Legrand and Davout"; and four timing quotations (`tm.ev`) of `caffarelli`, `suchet` and `bag` in phase 5 and `dok` in phase 8, which repeat the new words of `PHASES[#4].events[0]` and `PHASES[#8].events[1]`.
+
+**Group 7: the north, the strengths, the sources sheet**
+
+| statement | was | is | claim | page |
+|---|---|---|---|---|
+| `ANALYSIS[#north].text` | When Liechtenstein's and Uvarov's horse charged, Murat answered with Nansouty's and d'Hautpoul's cuirassiers. [...] (no source read gives the hour) | Nansouty's cuirassiers met Liechtenstein's and Uvarov's horse; d'Hautpoul's charged Bagration's foot (Schönhals). [...] (Sokolov's: before 10:30) | unchecked to attributed | M-D 1844 p. 197; Ségur t. II, p. 444; Sokolov t. II, pp. 58-61; Sokolov t. II, pp. 48, 58; Thiers t. VI, pp. 318-320; Thiers t. VI, pp. 317-318; Schönhals 1873 pp. 165-166 |
+| `PHASES[#4].events[0]` | Lannes advances along the highway. Bagration counter-attacks. The two battles now run in parallel. | Lannes advances along the highway and meets Bagration. The two battles now run in parallel. | unchecked to interpretation | Kutuzov docs pp. 228-229; Stutterheim pp. 98-100; Schönhals 1822 pp. 289-292; Thiers t. VI, pp. 315-316 |
+| `FORMATIONS.dhautpoul.track["5"].act` | Supports Nansouty against the Allied cavalry | Charges horse in Thiers, foot in Schönhals | unchecked to disputed | Thiers t. VI, pp. 318-320; Schönhals 1873 pp. 165-166; Sokolov t. II, pp. 58-61 |
+| `FORMATIONS.caffarelli.track["8"].act` | The route drawn, east toward Krzenowitz, is this map's: no reading gives it | The route drawn, along the highway, is this map's: no reading gives it | attributed | as before: Schönhals 1873 p. 166; M-D 1844 p. 198 |
+| `FORMATIONS.santon.role` | The anchor of the French left. Its slopes were scarped and the crest entrenched before the battle; which face was scarped is not established in the sources checked. | The anchor of the French left. Its slopes were scarped on the enemy's side (Ségur) and the crest entrenched before the battle. | unchecked to attributed | Ségur t. II, p. 444; Correspondance XI pp. 441, 449 |
+| `FEATURES[#santon].facts[1]` | Slopes scarped and crest entrenched before the battle; which face is not established | Foot scarped on the enemy's side before the battle (Ségur); crest entrenched | unchecked to attributed | Ségur t. II, p. 444; Correspondance XI pp. 441, 449 |
+| `FEATURES[#zuran].facts[0]` | no source read names the Zuran, | Sokolov names it the Zuran, | attributed | Sokolov t. II, p. 41 |
+| `FORMATIONS.sthilaire.track["0"].act` | In the valley behind Puntowitz, wrapped in the fog; Ségur has it burst out of it to attack | In the valley by Puntowitz or Kobelnitz, in the fog; Ségur has it burst out to attack | attributed | Thiébault t. III, p. 448; Thiébault t. III, pp. 455-456 |
+| `FORMATIONS.bourcier.track["3"].tm.note` | the dragoons' own hour or place. | the dragoons' own hour. | unchecked to attributed | M-D 1844 pp. 178-179; Davout t. I, no. 123, pp. 192-193; Davout t. I, no. 127, p. 204; Davout t. I, no. 127, pp. 203-206 |
+| `FORMATIONS.bag.strengthNote` | about 13,000 to 14,000 with 42 guns: 13,000 in Schönhals's table (1873, p. 178), 13,700 with 42 pieces in Duffy's order of battle (1977, p. 184) | about 13,000 to 14,000: 13,000 in Schönhals (1873, p. 178), 13,700 with 42 guns in Duffy (1977, p. 184); 10,500 with 42 in Sokolov (II, p. 198) | unchecked to disputed | Schönhals 1873 p. 178; Duffy pp. 179-185; Sokolov t. II, p. 198; Sokolov t. II, p. 29 |
+| `FORMATIONS.c_iv.strengthNote` | No gun count for 2 December is read; at the Rhine crossing Sokolov's tables give the corps 36 guns | Guns: 35 in Duffy's list, a nominal figure; 36 in Sokolov's tables at the Rhine crossing | attributed | Duffy pp. 179-185 |
+| `FORMATIONS.heightguns.strengthNote` | ; no source read gives either on 2 December | ; Duffy's list has 35 and 24, nominal | disputed | Duffy pp. 179-185 |
+| `SOURCE_NOTE.refs[0]` | many first taken from Duffy (1977) and Smith (1998), cited and not read | many first from Duffy (1977, pp. 179-185) and Smith (1998, not read) | unchecked to design | none: the sheet says it of itself |
+| `SOURCE_NOTE.refs[1]` | with Schönhals and Mikhailovsky-Danilevsky where the statements name them; Duffy (1977), on which it earlier drew, was not read. | with Mikhailovsky-Danilevsky and Schönhals, whose French side is the Bulletins'; of Duffy only the order of battle was read. | unchecked to attributed | Schönhals 1873 p. V; Schönhals 1822 p. 245; Duffy pp. 179-185 |
+| `SOURCE_NOTE.body[5]` | Duffy (1977) and Smith (1998), cited here for strengths, were not read. [...] whether the Sokolnitz castle's grounds were walled and the pheasantry enclosed (neither is drawn) [...] whether vines stood at Telnitz and at Stare Vinohrady in 1805 [...] as in Stutterheim and the Moniteur's remarks of 1806 [...] the I Column at seven in Buxhowden's and Kutuzov's reports | Of Duffy (1977) only pp. 179-185 were read; Smith (1998) was not. [...] whether the pheasantry at Sokolnitz was enclosed (the park had walls, in Davout; none is drawn) [...] whether vines stood at Stare Vinohrady in 1805 (they did at Telnitz, in Stutterheim) [...] as in Stutterheim, echoed by the Moniteur's remarks [...] the I Column at seven in Buxhowden's report | uncertain | Davout t. I, no. 129, p. 213 |
+| `FORMATIONS.legrand.staff` | Duffy and Smith (cited, not read) were | Duffy and Smith (Smith not read) were | attributed | Duffy pp. 179-185 |
+
+**Question 1: the strengths**
+
+| statement | was | is | claim | page |
+|---|---|---|---|---|
+| `FORMATIONS.suchet.strengthNote` | about 6,000, including the detachment on the Santon: the 17e Légère, of this division (numbered there the 3rd of V Corps) in the French situation of 28 October 1805 (Alombert and Colin, t. IV, p. 732) | about 7,000: Sokolov's estimate for the day, from 6,827 on 22 November (t. II, p. 183); 6,977 fit to fight on 6 November (Alombert and Colin, t. IV, p. 765); its 17e Légère is on the Santon | unchecked to attributed | Sokolov t. II, pp. 183-184; Alombert and Colin t. IV, p. 765 |
+| `FORMATIONS.caffarelli.strengthNote` | about 6,700 | about 6,500 | unchecked to attributed | Sokolov t. II, pp. 183-184 |
+| `FORMATIONS.c_v.strengthNote` | about 12,700 with 20 guns, as Duffy's order of battle prints them (1977, p. 181); Sokolov presumes 13,800 for Lannes on 2 December (13,673 on 22 November) | about 13,800: Sokolov's estimate for Lannes on 2 December, from 13,673 on 22 November; Duffy's order of battle has 12,700 with 20 guns (1977, p. 181) | unchecked to attributed | Sokolov t. II, p. 193; Sokolov t. II, pp. 183-184; Duffy pp. 179-185 |
+| `FORMATIONS.ahq.army.men` | about 85,400 | about 83,600 | unchecked to attributed | Schönhals 1822 p. 267; Schönhals 1873 p. 178; Sokolov t. II, p. 200; Marbot t. I, p. 263 |
+| `FORMATIONS.ahq.army.src` | this map's working figure; Duffy 1977, 80,000-87,000 with 278 pieces | Schönhals 1822, 83,645; Duffy 1977, 80,000-87,000 with 278 pieces | unchecked to attributed | Schönhals 1822 p. 267; Sokolov t. II, p. 200; Schönhals 1873 p. 178 |
+
+**Group 7b: one source shown as two (the hours, Friant, the guns)**
+
+| statement | was | is | claim | page |
+|---|---|---|---|---|
+| `SOURCE_NOTE.refs[3]` | Soult's 'twenty minutes at most' and Napoleon's further quarter of an hour are a memoir anecdote, told here as Thiébault's memoirs tell it (vol. III, 1894, pp. 456-458), who sets it 'au jour naissant' and has the signal follow an aide's report at half past eight (p. 504); Ségur tells the same exchange with ten minutes and has the divisions appear at eight (vol. II, 1877, p. 466); Savary has Napoleon hold the marshals until the attack on his right had become serious. The hour this map gives it is its own. | Soult's 'less than twenty minutes' and Napoleon's further quarter of an hour stand in a French relation of about 1810, probably official (printed 1831, p. 206), and in Thiébault's memoirs (vol. III, 1894, pp. 456-458), which draw on such a relation; both have the signal follow an aide's report at half past eight. Ségur tells the exchange with ten minutes and has the divisions appear at eight (vol. II, 1877, p. 466). The hour this map gives it is its own. | attributed | Relation 1831 p. 206; Relation 1831 pp. 174, 230-231; Thiébault t. III, p. 443 |
+| `EVENTS[#pratzeberg].dispute` | Stutterheim and Schönhals have the plateau fight | Stutterheim (so Schönhals) has the plateau fight | disputed | as before: Ségur t. II, pp. 467-469; Stutterheim (Ger.) p. 66 |
+| `ANALYSIS[#pratzen].text` | The fight for the two summits [...] in Stutterheim and Schönhals, three | The fight for both summits [...] in Stutterheim (so Schönhals), three | disputed | as before: Materialien pp. 101-106; Stutterheim (Ger.) pp. 60-61 |
+| `PHASES[#2].events[1]` | about nine in the Austrian accounts | about nine in Stutterheim | disputed | as before: Thiébault t. III, pp. 456-458; Ségur t. II, p. 466 |
+| `EVENTS[#decision].dispute` | and the Austrian accounts the French columns moving about 09:00 (Stutterheim) and the order to attack about 09:00 (Schönhals) | and Stutterheim the French columns moving about 09:00, the hour Schönhals gives the order | disputed | as before: Ségur t. II, p. 466; Thiébault t. III, p. 504 |
+| `EVENTS[#soult].dispute` | Stutterheim the French columns moving and Schönhals the order to attack about 09:00 | Stutterheim the French columns moving about 09:00 (Schönhals the order) | disputed | as before: Ségur t. II, p. 466; Thiébault t. III, p. 504 |
+| `EVENTS[#davout].why` | in Stutterheim and in the Moniteur's remarks of 1806, attacking about nine in Schönhals, after | in Stutterheim, in words the Moniteur's remarks of 1806 share and Schönhals repeats, after | attributed | as before: Stutterheim (Ger.) p. 52; Materialien pp. 109-110 |
+| `PHASES[#3].events[1]` | in Stutterheim and the Moniteur's remarks of 1806, attacking about nine in Schönhals, after | in Stutterheim, in words the Moniteur's remarks of 1806 share and Schönhals repeats, after | attributed | as before: Stutterheim (Ger.) p. 52; Materialien pp. 109-110 |
+| `EVENTS[#telnitz-retaken].why` | Schönhals has Friant attack the village anew about nine, and Stutterheim Davout's reinforcement up about nine. | Stutterheim has Davout's reinforcement up about nine, and Schönhals, in the same details, attacking then. | attributed | as before: Davout t. I, no. 127, pp. 202-204; Davout t. I, no. 127, p. 204 |
+| `FORMATIONS.c_gren.strengthNote` | Schönhals has Oudinot's ten grenadier battalions with forty guns; the 30th Bulletin has forty guns in the reserve served by the Guard's gunners | the 30th Bulletin has forty guns in the reserve served by the Guard's gunners; Schönhals, from it, gives them to Oudinot's ten battalions | disputed to attributed | Schönhals 1873 p. V |
+| `FORMATIONS.c_gd.strengthNote` | puts forty guns served by the Guard's gunners in the reserve, Schönhals forty with the grenadiers, | puts forty guns served by the Guard's gunners in the reserve (so Schönhals, with the grenadiers), | disputed to attributed | Schönhals 1873 p. V |
+| `FORMATIONS.guard_inf.track["6"].act` | not engaged in the 30th Bulletin, Schönhals and Thiébault | not engaged in the 30th Bulletin and Thiébault | disputed | as before: Schönhals 1873 p. 169; Thiébault t. III, p. 466 |
+
+**Group 8: one source shown as two (the smaller cases)**
+
+| statement | was | is | claim | page |
+|---|---|---|---|---|
+| `FORMATIONS.c_gren.track["8"].act` | but also has them not in action, as the 30th Bulletin and Thiébault do | but also, after the 30th Bulletin, not in action, as in Thiébault | disputed | as before: Schönhals 1873 pp. 167-169; Correspondance XI no. 9541, p. 451 |
+| `FORMATIONS.c_gd.role` | not engaged in the Bulletin and Schönhals | not engaged in the Bulletin | disputed | as before: Correspondance XI no. 9541, p. 450; Schönhals 1873 p. 169 |
+| `COMMAND.fr["3"][1]` | (the 30th Bulletin; Schönhals) | (the 30th Bulletin) | interpretation | as before: Correspondance XI no. 9541, p. 450; Schönhals 1873 p. 169 |
+| `FORMATIONS.rg_cav.strengthNote` | the same four as the Allied order of battle in Schönhals (1873, p. 178) | rows of Schönhals's table (1873, p. 178), not a second count | attributed | as before: Sokolov t. II, p. 199; Schönhals 1873 p. 178 |
+| `FORMATIONS.rg_inf.strengthNote` | the Izmailovsky 1,000, the Semenovsky 1,400 and the Preobrazhensky 1,500, two battalions each, and the Guard jägers' one battalion 530 (1977, pp. 184-185) | the Izmailovsky 1,000, Semenovsky 1,400 and Preobrazhensky 1,500, two battalions each, the Guard jägers 530 (1977, pp. 184-185; Schönhals's rows, 1873) | attributed | Schönhals 1873 p. 178 |
+| `FORMATIONS.lang.strengthNote` | Schönhals's table and Sokolov give 10,840 infantry, Sokolov with 300 cavalry and 30 guns | Schönhals's table gives 10,840 infantry, and so Sokolov, with 300 cavalry and 30 guns | disputed | as before: Duffy pp. 179-185; Schönhals 1873 pp. 177-178 |
+| `FORMATIONS.rg_inf.track["5"].act` | in Mikhailovsky-Danilevsky and Sokolov | in Mikhailovsky-Danilevsky | disputed | as before: Materialien p. 114; Stutterheim (Ger.) p. 56 |
+| `FORMATIONS.gqg.track["8"].act` | a French officer's note of 1806 has him come down to the chapel with the Guard cavalry | a note of 1806, by Thiébault's word Napoleon's own, names only the Guard cavalry | attributed | Thiébault t. III, p. 506 |
+| `FEATURES[#chapel].facts[0]` | a French officer's note of 1806 has him come down to the chapel with the Guard cavalry | a note of 1806, by Thiébault's word Napoleon's own, names only the Guard cavalry | attributed | Thiébault t. III, p. 506 |
+| `EVENTS[#raigern].why` | (his report of 2 December) or between 05:30 and 06:00 (his report of 26 December), Sokolov about six; | (2 December) or between 05:30 and 06:00 (26 December, and so Sokolov, about six); | disputed | as before: Davout t. I, no. 123, pp. 192-193; Davout t. I, no. 127, p. 202 |
+| `EVENTS[#columns-move].dispute` | (Buxhowden's and Kutuzov's reports) | (Buxhowden's report) | disputed | as before: Materialien pp. 101-106; Kutuzov docs pp. 241-242 |
+| `FORMATIONS.dok.track["1"].act` | (Buxhowden's and Kutuzov's reports) | (Buxhowden's report) | attributed | as before: Kutuzov docs pp. 241-242; Kutuzov docs pp. 255-258 |
+| `EVENTS[#end].dispute` | Schönhals has Bagration, no longer attacked, retreat on Austerlitz about 18:00, and Stutterheim behind Austerlitz at 18:00. | Stutterheim has Bagration behind Austerlitz at 18:00; Schönhals has him, no longer attacked, set off then. | disputed | as before: Sokolov t. II, pp. 19-61; Materialien pp. 118-119 |
+| `FORMATIONS.bag.track["8"].act` | he retreats on Austerlitz about six in Schönhals, and is behind it by six in Stutterheim | he is behind Austerlitz at six in Stutterheim, the hour Schönhals has him set off | attributed | as before: Schönhals 1873 pp. 165-166; Stutterheim (Ger.) p. 71 |
+| `FORMATIONS.rg_cav.track["6"].act` | (credited to the Life Guard Horse by Stutterheim and Schönhals, to the Chevalier Guards by Marbot) | (the Life Guard Horse in Stutterheim and an Allied report of 1806, the Chevalier Guards in Marbot) | disputed | Materialien pp. 118-119 |
+| `FORMATIONS.c_gren.role` | in the 30th Bulletin, Stutterheim and Schönhals; | in the 30th Bulletin; | attributed | as before: Correspondance XI no. 9541, p. 450; Correspondance XI no. 9535, p. 442 |
+| `FORMATIONS.c_i.role` | in the 30th Bulletin, Stutterheim, Schönhals and Marbot | in the 30th Bulletin, Stutterheim and Marbot | disputed | as before: Correspondance XI no. 9541, p. 449; Stutterheim (Ger.) p. 41 |
+| `EVENTS[#soult].why` | (Stutterheim; Schönhals; Thiébault) | (Stutterheim; Thiébault) | attributed | as before: Thiébault t. III, p. 457; Stutterheim (Ger.) pp. 60-61 |
+
+**Group 9: the claims (here only the statements whose words moved too)**
+
+| statement | was | is | claim | page |
+|---|---|---|---|---|
+| `PHASES[#6].events[4]` | Langeron is forced back toward Sokolnitz, in this map's reading, which no account read gives. | Langeron is forced back toward Sokolnitz, by Davout only in this map's reading. | unchecked to interpretation | M-D 1844 p. 196; M-D 1844 p. 199; Davout t. I, no. 129, p. 213; trial papers p. 33 |
+
+**In none of the groups: sentences left by part 1, and what the same pages change elsewhere**
+
+| statement | was | is | claim | page |
+|---|---|---|---|---|
+| `FORMATIONS.lang.track["7"].act` | Driven back toward Sokolnitz by Davout at about 12:30 (this map's reading; no account read gives it) | Driven back toward Sokolnitz; that Davout did it, about 12:30, is this map's reading | unchecked to interpretation | trial papers p. 33; M-D 1844 p. 196 |
+| `FORMATIONS.rg_inf.track["6"].obj` | Retake Stare Vinohrady | Retake the plateau | by class | none: the words of part 1, carried over |
+| `FORMATIONS.vandamme.track["6"].obj` | Hold Stare Vinohrady | Hold the plateau | by class | none: the words of part 1, carried over |
+| `FORMATIONS.drouet.track["6"].obj` | Restore the line at Stare Vinohrady | Restore the line on the plateau | by class | none: the words of part 1, carried over |
+| `FORMATIONS.legrand.track["8"].tm.note` | Telnitz changed hands until about 15:00; taking it for good is the last change | Telnitz changed hands until about 15:00; the closing on it is timed by that | unchecked | none: the words of part 1, carried over |
+| `PHASES[#4].events[1]` | drives the 10e Légère off the crest | attacks the French on the crest | uncertain | as before: Stutterheim (Ger.) pp. 60-64; M-D 1844 pp. 185-189 |
+| `PHASES[#8].events[1]` | French artillery fires on the ice of the Satschan mere. | French guns fire on the retreat over the Satschan ice. | disputed | as before: Schönhals 1873 p. 169; Thiébault t. III, p. 466 |
+| `FEATURES[#telnitz].story` | This map reads the flank as one Napoleon meant to give ground slowly; Marbot calls | Marbot calls | attributed | as before: M-D 1844 pp. 177-178; Davout t. I, no. 123, pp. 192-193 |
+| `PLANS.fr.cols[1].ord` | take the Pratzeberg and Stare Vinohrady. | take the heights of Pratzen. | unchecked | none: the words of part 1, carried over |
+| `PLANS.fr.cost` | the bait would have been swallowed | the wing would have been swallowed | unchecked | none: the words of part 1, carried over |
+
+**The words stay, the claim is new or changed**
+
+- `PHASES[#5].events[0]`: unchecked to interpretation; Stutterheim pp. 78-81; Thiers t. VI, pp. 315-316; Thiers t. VI, pp. 317-318; Materialien pp. 114-116; M-D 1844 pp. 190-192.
+- `EVENTS[#blasowitz].n`: unchecked to fact; Materialien pp. 114-116; Stutterheim pp. 95-97; M-D 1844 pp. 190-192; Thiébault t. III, p. 462; Thiers t. VI, pp. 317-318.
+- `FORMATIONS.gqg.track["0"].act`: attributed; Sokolov t. II, p. 41.
+- `FORMATIONS.bourcier.track["3"].act`: attributed; Davout t. I, no. 127, pp. 203-206.
+- `FORMATIONS.gqg.army.men`: unchecked to attributed; Sokolov t. II, p. 35; Sokolov t. II, p. 193.
+- `EVENTS[#decision].why`: disputed; Relation 1831 p. 206.
+- `FORMATIONS.col4.strengthNote`: disputed; as before: Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-197.
+- `FORMATIONS.dok.strengthNote`: disputed; as before: Sokolov t. II, pp. 195-197; Schönhals 1873 pp. 177-178.
+- `ACTS[#strike].line`: interpretation; as before: Stutterheim (Ger.) pp. 60-61; Schönhals 1873 p. 161.
+- `PHASES[#7].events[0]`: unchecked to fact; M-D 1844 p. 196; M-D 1844 p. 199; Thiers t. VI, pp. 324-326; Ségur t. II, pp. 467-469; Lejeune 1851 p. 90.
+- `COMMAND.al["4"][1]`: unchecked to fact; Kutuzov docs pp. 241-242; Sokolov t. II, pp. 61-62.
+- `COMMAND.al["7"][0]`: unchecked to fact; Kutuzov docs pp. 241-242; Ségur t. II, pp. 467-469.
+- `EVENTS[#wheel].n`: unchecked to fact; Savary t. II, pp. 206-207; Ségur t. II, pp. 467-469; Stutterheim pp. 102-103, 108-109; Thiers t. VI, pp. 324-326.
+- `EVENTS[#davout-resumes].n`: unchecked to fact; M-D 1844 p. 199; M-D 1844 p. 196; Lejeune 1851 p. 90; Davout t. I, no. 130, p. 216.
+- `EVENTS[#davout-resumes].why`: unchecked to interpretation; M-D 1844 p. 199; Davout t. I, no. 129, p. 213; trial papers p. 33.
+- `EVENTS[#buxhowden-blind].n`: unchecked to fact; Kutuzov docs pp. 241-242; Sokolov t. II, pp. 61-62; Materialien p. 120.
+- `COMMAND.fr["5"][0]`: unchecked to interpretation; Sokolov t. II, p. 41.
+- `COMMAND.fr["6"][1]`: unchecked to fact; Correspondance XI no. 9541, p. 451; Sokolov t. II, p. 53; Rapp pp. 60-61; Schönhals 1822 pp. 286-288.
+- `EVENTS[#guard-attack].n`: unchecked to fact; Materialien pp. 114-118; Stutterheim pp. 95-97; Savary t. II, pp. 204-207; Marbot t. I, p. 260.
+- `FORMATIONS.buxhowden.strengthNote`: unchecked to interpretation; Schönhals 1873 p. 177; Schönhals 1873 p. 178; Sokolov t. II, p. 194; Sokolov t. II, pp. 195-197; Correspondance XI no. 9550, pp. 463-464.
+- `FORMATIONS.constantine.strengthNote`: unchecked to attributed; Duffy p. 184; Schönhals 1873 p. 178; Sokolov t. II, pp. 199-200; Stutterheim, 2nd ed. p. 42.
+- `EVENTS[#kursk].why`: disputed; Kutuzov docs pp. 235-236.
+- `PHASES[#4].events[3]`: disputed; Kutuzov docs pp. 235-236.
+- `FORMATIONS.lang.track["4"].act`: disputed; Kutuzov docs pp. 235-236.
+- `PHASES[#9].events[1]`: unchecked to fact; Martens t. VIII, pp. 388-395.
+- `PHASES[#9].events[2]`: unchecked to fact; Martens t. VIII, pp. 497-498.
+- `PHASES[#9].lede`: disputed; Martens t. VIII, pp. 388-395; Martens t. VIII, pp. 497-498.
+- `EVENTS[#augezd].n`: unchecked to fact; Stutterheim pp. 105-106; Schönhals 1822 pp. 295-296; Thiébault t. III, p. 508.
+- `EVENTS[#end].n`: unchecked to interpretation; Sokolov t. II, pp. 19-61; Ségur t. II, pp. 474-475; Kutuzov docs p. 229; M-D 1844 pp. 205-206.
+- `COMMAND.fr["1"][1]`: unchecked to fact; Correspondance XI no. 9535, p. 442; Davout t. I, no. 131, p. 220.
+- `COMMAND.fr["2"][0]`: unchecked to fact; M-D 1844 pp. 173, 177; Stutterheim pp. 76, 114.
+- `COMMAND.al["0"][0]`: unchecked to fact; Materialien pp. 101-106; Stutterheim p. 53.
+- `COMMAND.al["0"][3]`: unchecked to fact; Materialien pp. 101-106; Materialien pp. 102-103.
+- `COMMAND.al["0"][4]`: unchecked to interpretation; M-D 1844 pp. 173, 177; Czartoryski t. I, p. 405; M-D 1846 pp. 216-217; Thiers t. VI, pp. 301-303.
+- `EVENTS[#decision].n`: unchecked to fact; M-D 1844 p. 177; Correspondance XI no. 9541, p. 451; Savary t. II, pp. 204-205.
+- `EVENTS[#columns-move].why`: unchecked to interpretation; Stutterheim pp. 76, 114; Stutterheim, 2nd ed. pp. 62-63, note 6.
+- `PHASES[#3].events[2]`: unchecked to attributed; Thiébault t. III, pp. 467-468; Thiébault t. III, pp. 469-472.
+- `ANALYSIS[#commitment].text`: unchecked to interpretation; Stutterheim pp. 67-68; Stutterheim pp. 83-84; Schönhals 1873 p. 162; Ségur t. II, p. 466.
+- `COMMAND.al["1"][1]`: unchecked to fact; Materialien pp. 101-106; Kutuzov docs p. 225.
+- `COMMAND.al["3"][0]`: unchecked to fact; M-D 1844 p. 184; Stutterheim pp. 83-84.
+- `EVENTS[#columns-move].n`: unchecked to fact; Stutterheim pp. 67-68; Kutuzov docs pp. 241-242.
+- `EVENTS[#telnitz].n`: unchecked to fact; Stutterheim (Ger.) pp. 49-52; M-D 1844 pp. 177-178.
+- `EVENTS[#raigern].n`: unchecked to fact; Davout t. I, no. 131, p. 220; Davout t. I, no. 123, pp. 192-193.
+- `EVENTS[#davout].n`: unchecked to fact; Stutterheim p. 73; Davout t. I, no. 130, pp. 214-215.
+- `EVENTS[#sokolnitz].n`: unchecked to fact; M-D 1844 p. 180; Kutuzov docs pp. 269-270.
+- `EVENTS[#telnitz-retaken].n`: unchecked to fact; Davout t. I, no. 123, pp. 192-193; Davout t. I, no. 127, p. 204; Stutterheim p. 73.
+- `EVENTS[#soult].n`: unchecked to fact; Correspondance XI no. 9541, p. 451; Ségur t. II, p. 466; Schönhals 1873 pp. 159-161.
+- `EVENTS[#pratzen-village].n`: unchecked to attributed; Thiébault t. III, pp. 467-468.
+- `EVENTS[#pratzeberg].n`: unchecked to fact; Ségur t. II, pp. 467-469; Thiébault t. III, p. 476; Kutuzov docs p. 516.
+- `EVENTS[#pratzeberg].why`: unchecked to fact; Savary t. II, p. 206; Schönhals 1822 pp. 293-294; Stutterheim (Ger.) p. 66.
+- `TOUR[4].x`: unchecked to interpretation; Thiébault t. III, pp. 449, 453, 457-458; Ségur t. II, p. 466; Marbot t. I, p. 260.
+- `FORMATIONS.prz.track["8"].act`: unchecked to attributed; trial papers (1912) pp. 63-64; trial papers p. 36.
+- `EVENTS[#sokolnitz].dispute`: disputed; trial papers p. 36.
+- `EVENTS[#sokolnitz-falls].dispute`: disputed; trial papers p. 36; trial papers p. 105.
+- `FORMATIONS.prz.track["1"].tm.note`: disputed; trial papers pp. 102-103.
+- `EVENTS[#kamensky].dispute`: uncertain; trial papers (1912) pp. 44-45.
+- `FEATURES[#austerlitz].story`: attributed; Martens t. VIII, pp. 386-387.
+- `FEATURES[#sokolnitz].why[0]`: attributed; Davout t. I, no. 129, p. 213.
 
 ## 2026-12 · The history audit, part 1 (a data task)
 
-**Status: on `claude/awesome-ptolemy-v2n58a`, a draft pull request into `main`, for review, not merged.** It starts from `main` with #123 and #124 merged (`0a7128e`). It applies groups 1 to 6 of `docs/history-audit-2026-12/PROPOSALS.md` and questions 2, 6, 7, 8 and 9 of its `QUESTIONS.md`.
+**Status: merged into `main` by the owner (#125, `10e7e0b`).** It starts from `main` with #123 and #124 merged (`0a7128e`). It applies groups 1 to 6 of `docs/history-audit-2026-12/PROPOSALS.md` and questions 2, 6, 7, 8 and 9 of its `QUESTIONS.md`.
 **The owner's answers came as placeholders ("1: ...", "2: ...") with "Go with your own ideas/recommendations"**, so the *Recommendation* of each question is taken as its answer. If an answer was meant otherwise, that part has to be put back.
 
 - **What it does.** 115 statements: 110 have new words, 5 keep their words and have a claim. No text is longer than it was. **No position, grade, hour, strength or event is changed**; every changed value of the data but the ten new sources' rows is a sentence, a title or a name (compared field by field with `main`).
