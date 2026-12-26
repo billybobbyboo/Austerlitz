@@ -60,7 +60,7 @@ var OVERLAYS = {
     obj:[[285,289,"Pratzeberg"],[313,205,"Stare Vinohrady"]]},
 
 4:{ arrows:[
-     {leg:["kamensky",3,4],kind:"counter",side:"al",label:"Kamensky's counter-attack"},   /* derived since 26 December 2026 (the history audit, question 5): his record and his event agree. Until then drawn by hand as unsettled */
+     {leg:["kamensky",3,4],kind:"counter",side:"al",label:"Kamensky turns about"},   /* derived since 26 December 2026 (the history audit, question 5): his record and his event agree. Until then drawn by hand as unsettled */
      {pts:[[324,233],[280,239],[289,273]],kind:"counter",side:"al",label:"Jurczek's Austrians",interp:"unmodelled: Jurczek's brigade has no track of its own"},
      {pts:[[213,299],[233,307],[246,307]],kind:"move",side:"fr",label:"Levasseur up the Goldbach",interp:"unmodelled: Levasseur's brigade has no track of its own"},
      {leg:["caffarelli",0,5],kind:"attack",side:"fr",label:"Caffarelli"},
