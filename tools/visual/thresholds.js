@@ -268,6 +268,12 @@ UNOBSTRUCTED["zoom-320x256-explore"]=[0.453,null]; UNOBSTRUCTED["zoom-400x225-ex
 DROP_LIMIT["zoom-320x256-explore"]=4; DROP_LIMIT["zoom-400x225-explore"]=6;
 PHONE.timeline["zoom-320x256-explore"]=141; PHONE.timeline["zoom-400x225-explore"]=141;
 PHONE.framing["zoom-320x256-explore"]=1; PHONE.framing["zoom-400x225-explore"]=0;
+/* the history audit's open questions (a data task; the owner's word of 26 December 2026, "Yes", the two numbers named), at the counts of CI's check:visual on
+   5ee15b4 (run 51942984438; the same on 46f292b, and here on both builds: main 5 of 5 and 6 of 6): at 09:30 Kamensky's brigade is still climbing (it
+   turns at 09:15 and is on the crest at 09:45, question 5), so it stands lower on the screen: with the dossier open its name is under the sheet, 4 of
+   the layer's 4 items inside the free rectangle; at 402 x 714 it is drawn across the rectangle's foot, 5 of 6 inside */
+PHONE.framing["phone-390-dossier"]=4;   /* was 5 */
+PHONE.framing["phone-402x714-explore"]=5;   /* was 6 */
 PHONE.cutAllow["zoom-320x256-explore"]=[]; PHONE.cutAllow["zoom-400x225-explore"]=[];
 PHONE.reachAllow["zoom-320x256-explore"]=Object.assign({},TWO); PHONE.reachAllow["zoom-400x225-explore"]=Object.assign({},TWO);
 /* The December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the two small windows in Study at 09:00 (cases.js small-800x450, small-1024x600), new cases, their limits as
