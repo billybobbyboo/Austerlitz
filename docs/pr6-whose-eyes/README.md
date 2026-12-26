@@ -124,18 +124,19 @@ The seven pictures at 1440 x 900 differ in 0 pixels.
 - **`runtime-test.js`**: a dry run over the day under both readings and none, held against `knowledgeOf` and the tracks. **`css-test.js`**: five rules, one a part.
 - **Negative controls** (`tools/post-audit/eyes-mutate.js`): 50 broken copies, 22 of the page, 15 for `css-test.js`, 13 for the dry run; each fails the check it should, and the build as it is passes all three ([`records/negative-controls.txt`](records/negative-controls.txt)).
 
-**One recorded count moved, on the owner's word of 26 December 2026** ("Go with your recommendations"): the motion block's Play on the paper map under the Allied reading, from 09:00 (`MOTION.VIS` `paper-play+al`, `tools/visual/thresholds.js`), 1,171 to 1,166. No other limit, baseline or ceiling moved.
+**One recorded count moved, on the owner's word of 26 December 2026**: the motion block's Play on the paper map under the Allied reading, from 09:00 (`MOTION.VIS` `paper-play+al`, `tools/visual/thresholds.js`), 1,171 to 1,160. No other limit, baseline or ceiling moved. It was first put to the owner, and recorded, as 1,166 ("Go with your recommendations"),
+the count of the browser of this work's machine (Chromium 159); the project records GitHub's (Chromium 141), which is 1,160, the same in three runs of the self-test on `22618e0`. Asked again with both numbers named, the owner said "Go for it".
 
-| `paper-play+al`, Chromium 159 | Formation-frames drawn | In view | Longest hidden |
-|---|---|---|---|
-| The recorded baseline, before | at least 1,171 | 1,331 | at most 667 ms |
-| `main` | 1,208 | 1,331 | 667 ms |
-| This build | **1,166** | 1,331 | 667 ms |
-| This build without part 2 | 1,208 | 1,331 | 667 ms |
+| `paper-play+al` | Drawn, Chromium 141 (GitHub) | Drawn, Chromium 159 | In view | Longest hidden |
+|---|---|---|---|---|
+| The recorded baseline, before | at least 1,171 | | 1,331 | at most 667 ms |
+| `main` | 1,208 | 1,208 | 1,331 | 667 ms |
+| This build | **1,160** | 1,166 | 1,331 | 667 ms |
+| This build without part 2 | not run | 1,208 | 1,331 | 667 ms |
 
-All 42 are Liechtenstein's counter. At 09:00 `main` still drew the fading mark of "Napoleon releases Soult against the heights" at the Zuran, and the counters kept clear of it. Without the mark Napoleon's counter stands closer to its place,
-V Corps' on its other side, and Liechtenstein's finds no steady room while the clock plays: it is hidden three times, for 17 frames at most (0.57 s; the baseline allows 667 ms). The other two runs under a reading: `hybrid-pan+fr` 1,378 to 1,515, `hybrid-pan+al`
-1,016 on both. With the clock standing nothing is lost: over the 169 clocks and both readings the two builds draw the same formations on the Landscape and the paper map, and 8 more with counters under the Allied reading
+On Chromium 159 the difference is 42 formation-frames, all Liechtenstein's counter; on GitHub's it is 48, with 11 disappearances over the run against `main`'s 8 (whose they are is not in its report). At 09:00 `main` still drew the fading mark of "Napoleon releases Soult against the heights" at the Zuran, and the counters kept clear of it. Without the mark Napoleon's counter stands closer to its place,
+V Corps' on its other side, and Liechtenstein's finds no steady room while the clock plays: it is hidden three times, for 17 frames at most (0.57 s; the baseline allows 667 ms). The other two runs under a reading: `hybrid-pan+fr` 1,378 to 1,515 (GitHub 1,387 to 1,515), `hybrid-pan+al`
+1,016 on both (GitHub 1,010). With the clock standing nothing is lost: over the 169 clocks and both readings the two builds draw the same formations on the Landscape and the paper map, and 8 more with counters under the Allied reading
 ([`records/drawn-formations.json`](records/drawn-formations.json)).
 
 ## 7. Taking a part out
