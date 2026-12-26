@@ -13512,6 +13512,13 @@ function readHidden(id){
   return f.track?drawnKnow(id)==="unknown":!aggReading(id).p;
 }
 function readUnknown(){ return LABELS.reading.unknown.replace("%r",EYES.LABEL[commandView]).replace("%c",fmtClock(clock)); }
+/* the December 2026 roadmap's PR 6 (docs/audit-2026-12/AUDIT.md MA-13): an event of the other side that the reading does not know: one that names formations
+   and every one of them hidden (readHidden, at the clock's own minute: no second rule for who knows what). An event that names none ("The Allied army leaves
+   the field") tells of no formation, and stays. Everyone's reading: no event is hidden */
+function eventHidden(e){
+  if(commandView==="none"||!e||e.side===commandView) return false;
+  return e.forms.length>0&&e.forms.every(readHidden);
+}
 /* the dossier's reading pill under a reading (roadmap step 5, S-4 and question 170 (c); the review of 22c77ac): {kn, why}, as drawn. A
    formation: drawnKnow, with knowReason's reason, or "no line of sight from the eye level" where the eye level turns "seen" into reported
    only. A corps or column: its formations' reading (aggReading), with their count as the reason ("1 of its 3 formations on the field
