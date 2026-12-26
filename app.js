@@ -3651,7 +3651,7 @@ function setClock(t,opts){
     if(selection) paintDrawer();
     if(PHASES[ph].flash && !opts.instant) flash(PHASES[ph].flash);
   }
-  else if(selection&&(selection.kind==="f"||selection.kind==="t")){ var dk=drawerKey();   /* a delayed move begins or ends; Stage 8, 8A: or the reading withdraws a place */
+  else if(selection&&(selection.kind==="f"||selection.kind==="t"||selection.kind==="e")){ var dk=drawerKey();   /* a delayed move begins or ends; Stage 8, 8A: or the reading withdraws a place */
     /* WP-05 (CL-SIM-01): and at each clock minute; while Play advances the clock, a change of the minute alone is painted at most every
        DRAWER_PLAY_MS (at 4x a frame is 0.64 minutes: a full dossier rebuilt every frame cost 2 ms a frame, docs/final-stage3-evidence/play-cost.json);
        every other change, a seek and the clock's stop (stopPlay) at once */
@@ -4279,9 +4279,11 @@ function updateEventLayer(){
   for(var i=0;i<eventMarks.length;i++){
     var k=eventMarks[i], w=evWeight(k.e,clock);
     var sel=(selection&&selection.kind==="e"&&selection.id===k.e.id);
-    var a=sel?1:w;
+    /* the December 2026 roadmap's PR 6 (MA-13): an event the reading does not know has no glyph and no label (so no press, no hover and no stop of the
+       keyboard's: each asks sp.visible or labelOn), also one a visitor opened from the timeline: its dossier says why (dossierEvent) */
+    var a=eventHidden(k.e)?0:sel?1:w;
     k.m.opacity=a*0.95;
-    k.sp.visible=a>0.02; k.labelOn=(a>0.45||sel);   /* the map layer draws the label of a live event */
+    k.sp.visible=a>0.02; k.labelOn=(a>0.45);   /* the map layer draws the label of a live event, and of the selected one (a is 1) */
   }
 }
 function cleanViewHidesEvents(){ return presentation==="map"; }
@@ -5687,7 +5689,7 @@ function mlInit(){
 function mlShortName(it){
   var p=it&&it.pick, n=null;
   if(p&&p.kind==="f"&&FORMATIONS[p.id]) n=FORMATIONS[p.id].name;
-  else if(p&&p.kind==="e"){ var e=EVENTS.filter(function(x){ return x.id===p.id; })[0]; if(e) n=e.n; }
+  else if(p&&p.kind==="e"){ var e=eventById(p.id); if(e) n=e.n; }
   else if(p&&p.kind==="t"){ var t=FEATURES.filter(function(x){ return x.id===p.id; })[0]; if(t) n=t.name; }
   else if(p&&p.kind==="a") n=p.id;
   return n||String(it.el.getAttribute("aria-label")||it.el.textContent||"").split(",")[0].trim();
@@ -5820,7 +5822,9 @@ function mlTierPrep(){
 /* PR 5, part 3 (UA-14): a phone draws one event's words at a time, on every map: the event that leads the caption (leadEvent, PHASE_LEAD), or, while a visitor has
    an event open, that one. Null where none leads (under a reading, an event that headquarters does not know). The others keep their glyph, which a tap
    opens (pickAt), and their marker on the timeline */
-function mlPhoneEvent(){ if(selection&&selection.kind==="e") return selection.id; var e=leadEvent(clock); return e?e.id:null; }
+function mlPhoneEvent(){ var s=selection&&selection.kind==="e"?eventById(selection.id):null; if(s&&!eventHidden(s)) return s.id;   /* PR 6: an opened event the reading hides has no words to draw */
+  var e=leadEvent(clock); return e?e.id:null; }
+function eventById(id){ return EVENTS.filter(function(x){ return x.id===id; })[0]||null; }
 /* the opening's step in place of the clock's: its cast tier 2, tier 3 not drawn (after mlTierPrep, which stays as it was for every other view) */
 function mlCast(){ MLT.cast=MLT.on?openingCast():null; if(MLT.cast){ MLT.calm=true; MLT.ev=MLT.cast; } }
 /* the surface a drawn item stands on, by its tier ("" as before step 2, "1" the accent plate, "2" the plate, "q" none); prot: the keyboard's
@@ -6457,7 +6461,8 @@ function mlLayout(){
   if(lostFocus){ var nxt=fo.filter(function(it){ return it.base>=lostFocus.base; })[0]||fo[0];
     if(nxt&&nxt.el.focus) nxt.el.focus({preventScroll:true}); else if(ML.root.focus) ML.root.focus({preventScroll:true});
     /* roadmap step 5 (question 172): said, politely, in a region of its own (the phase announcement's is the clock's) */
-    var lm=document.getElementById("live-map"), nm=mlShortName;
+    /* PR 6 (MA-13): what left because the reading lost it is not named ("An item has left the view") */
+    var lm=document.getElementById("live-map"), nm=function(it){ var p=it.pick; return p&&(p.kind==="f"?readHidden(p.id):p.kind==="e"&&eventHidden(eventById(p.id)))?null:mlShortName(it); };
     if(lm) lm.textContent=LABELS.mapLeft.replace("%n",nm(lostFocus)||"An item").replace("%m",nxt?nm(nxt):LABELS.mapLeftLayer); }
   st.ms=performance.now()-t0;
   /* nodes drawn now: the layer, its lines and every item displayed (a hidden item is display:none and inert) */
@@ -7576,6 +7581,7 @@ var LABELS={
      does not know (readUnknown), and an aggregate's midpoint of its known formations; interface words around the reading's own (EYES.LABEL,
      the clock): %r the headquarters, %c the clock, %u the first sentence, %k and %n the formations known and on the field */
   reading:{unknown:"Not known to %r at %c", noCentre:"%u (a model reading): the map does not centre on it.",
+    noEvent:"%u (a model reading): the map does not show it.",   /* the December 2026 roadmap's PR 6 (MA-13): an event opened from the timeline */
     known:"the mean of the %k of its %n formations on the field known to %r; it need not be where any of them stands",
     known1:"the one of its %n formations on the field known to %r",
     noDay:"Its day is not shown: not known to %r at %c (a model reading).", noDays:"the days of %k of them are not shown: not known to %r at %c (a model reading)",
@@ -8380,7 +8386,7 @@ function syncSelChip(){
   if(selection.kind==="f"&&FORMATIONS[selection.id]){
     n=FORMATIONS[selection.id].name; var s1=liveStatus(selection.id,curPhase); st=(s1&&STATUS[s1])?STATUS[s1].label:"";
     if(highlight) k="Selected, with its chain of command";
-  } else if(selection.kind==="e"){ k="Event"; EVENTS.forEach(function(e){ if(e.id===selection.id) n=e.n+evNote(e); }); }   /* roadmap step 2 (H-15): with its note */
+  } else if(selection.kind==="e"){ k="Event"; var se=eventById(selection.id); if(se){ n=se.n+evNote(se); if(eventHidden(se)) st=readUnknown(); } }   /* roadmap step 2 (H-15): with its note; PR 6: and why the map does not show it */
   else if(selection.kind==="t"){ k="Place"; FEATURES.forEach(function(x){ if(x.id===selection.id) n=x.name; }); }
   else { k="Terrain"; n=selection.id; }
   chip.querySelector(".sc-k").textContent=k;
@@ -9041,6 +9047,8 @@ var TIMING_TEXT={A:"Timing dated in a cited source.",
 function drawerKey(){
   if(selection&&selection.kind==="t"){   /* Stage 8, 8A: a place's "Formations nearby now" under a reading follows it; WP-05: under every reading */
     var ft=null; FEATURES.forEach(function(x){ if(x.id===selection.id) ft=x; }); return ft?"t|"+commandView+"|"+placeNearby(ft).join(","):""; }
+  /* PR 6 (MA-13): an event's under a headquarters' reading: whether the reading hides it, and then the clock its sentence gives */
+  if(selection&&selection.kind==="e"){ if(commandView==="none") return ""; var he=eventHidden(eventById(selection.id)); return "e|"+commandView+"|"+(he?"h|"+Math.floor(clock+1e-9):"-|"); }
   if(!selection||selection.kind!=="f") return "";
   /* Stage 8, implementation PR 8A (decision 251): and, under a reading, whether each of its formations is hidden by it (the reading follows the
      clock, decision 92: a formation may become known or unknown within a phase), so the dossier never keeps a place the reading has withdrawn */
@@ -9851,6 +9859,8 @@ function dossierEvent(eid){
     claimPill(e.claim)+
     timingPill(e.cf)+   /* the final audits' Stage 6 (decision 310): the grade with its scale's word */
     (exact?'':'<span class="pill ghost">Interval, not a timestamp</span>')));
+  /* PR 6 (MA-13): opened from the timeline (the map's own account) under a reading that does not know it, the map draws nothing: the reading's sentence says why */
+  if(eventHidden(e)) wrap.appendChild(el("p","hh read-note",esc(LABELS.reading.noEvent.replace("%u",readUnknown()))));
   var srcRefs=[]; wrap.appendChild(srcButton(srcRefs,true));   /* Stage 8, 8A (decision 251): the sources at the head */
   var s2=el("div","sect");
   s2.innerHTML='<h3>Why it matters</h3><p class="ev-why">'+esc(e.why)+claimTag("EVENTS[#"+e.id+"].why")+'</p>';

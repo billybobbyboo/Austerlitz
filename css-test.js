@@ -1334,12 +1334,23 @@ if(cerrs) process.exitCode=1;
 { const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
   has(/var ph=mlPhone\(\), one=ph\?mlPhoneEvent\(\):null;/,"app.js: one event's words on another window than a phone's");
   has(/if\(!k\.labelOn\|\|\(ph&&k\.e\.id!==one\)\) return;/,"app.js: more than one event's words on a phone");
-  has(/function mlPhoneEvent\(\)\{ if\(selection&&selection\.kind==="e"\) return selection\.id; var e=leadEvent\(clock\); return e\?e\.id:null; \}/,"app.js: a phone's event not the one that leads the caption (or the one opened)");
+  has(/function mlPhoneEvent\(\)\{ var s=selection&&selection\.kind==="e"\?eventById\(selection\.id\):null; if\(s&&!eventHidden\(s\)\) return s\.id;[^\n]*\n  var e=leadEvent\(clock\); return e\?e\.id:null; \}/,"app.js: a phone's event not the one that leads the caption (or the one opened, unless the reading hides it: PR 6)");
   const mp=/var SYM_MIN_PHONE=(\d+);/.exec(app); if(!mp||!(+mp[1]>=24&&+mp[1]<=40)) e.push("app.js: SYM_MIN_PHONE "+(mp&&mp[1])+", a mark under 24 px or over 40");
   has(/var ph=mlPhone\(\), dp=ph&&mode==="staff";/,"app.js: the marks' deep tone elsewhere than on a phone's paper map");
   has(/if\(!mlPhone\(\)\|\|!eventGroup\|\|!eventGroup\.visible\) return \[\];/,"app.js: a tap on an event's mark by the phone's rule off a phone");
   e.forEach(x=>console.log("  ! "+x));
   console.log("a phone's events (PR 5): "+(e.length?e.length+" wrong":"one event's words, the one that leads the caption or the one opened; the marks at least "+mp[1]+" px, deep on the paper map"));
+  if(e.length) process.exitCode=1;
+}
+/* the December 2026 roadmap's PR 6, part 1 (MA-13): an event the reading does not know has no glyph, label, press or named message, opened or not; one test, readHidden's */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
+  has(/function eventHidden\(e\)\{\n  if\(commandView==="none"\|\|!e\|\|e\.side===commandView\) return false;/,"app.js: eventHidden hides something with nobody's eyes chosen, or an event of the observer's own side");
+  has(/return e\.forms\.length>0&&e\.forms\.every\(readHidden\);/,"app.js: eventHidden does not ask readHidden of every formation the event names");
+  has(/var a=eventHidden\(k\.e\)\?0:sel\?1:w;\n    k\.m\.opacity=a\*0\.95;\n    k\.sp\.visible=a>0\.02; k\.labelOn=\(a>0\.45\);/,"app.js: an event's glyph and label do not follow eventHidden first, the selection after");
+  has(/nm=function\(it\)\{ var p=it\.pick; return p&&\(p\.kind==="f"\?readHidden\(p\.id\):p\.kind==="e"&&eventHidden\(eventById\(p\.id\)\)\)\?null:mlShortName\(it\); \};/,"app.js: the message for an item that left the map names what the reading lost");
+  has(/if\(eventHidden\(e\)\) wrap\.appendChild\(el\("p","hh read-note",esc\(LABELS\.reading\.noEvent\.replace\("%u",readUnknown\(\)\)\)\)\);/,"app.js: a hidden event's dossier does not say why the map shows nothing");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("a hidden event on the map (PR 6): "+(e.length?e.length+" wrong":"no glyph and no label, also when opened; the message names nothing; its dossier says why"));
   if(e.length) process.exitCode=1;
 }
 /* UI/UX roadmap step 5 (docs/UX_ART_AUDIT.md UA-08, Direction B on the paper map): the paper plate. Its colours are the paper theme's variables and
