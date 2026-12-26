@@ -1281,6 +1281,16 @@ if(cerrs) process.exitCode=1;
   console.log("a phone's counters (PR 5): "+(e.length?e.length+" wrong":"a name by the rule, whole on two lines, the status on the frame; the desktop's as they were"));
   if(e.length) process.exitCode=1;
 }
+/* PR 6, part 4 (MA-13): "What changed" under a reading: the sentence once for all it does not know, no name, no nation's colour, at the clock's own minute */
+{ const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), e=[], has=(r,m)=>{ if(!r.test(app)) e.push(m); };
+  has(/var known=items\.filter\(function\(it\)\{ return !readHidden\(it\.id\); \}\);/,"app.js: the rows are not asked of readHidden");
+  has(/\.join\(""\)\+\(known\.length<items\.length\?'<li><i><\/i><span>'\+esc\(readUnknown\(\)\)\+'<\/span><\/li>':""\)\+'<\/ul>';/,"app.js: the sentence does not stand once, without a name or a colour");
+  has(/function changesKey\(\)\{ return commandView==="none"\?"none":commandView\+"\|"\+Math\.floor\(clock\+1e-9\); \}/,"app.js: the list is painted again with nobody's eyes chosen, or not at each minute of a reading");
+  if((app.match(/changesFollow\(\);/g)||[]).length!==2) e.push("app.js: the list does not follow both the clock (setClock) and the control (setCommandView)");
+  e.forEach(x=>console.log("  ! "+x));
+  console.log("What changed under a reading (PR 6): "+(e.length?e.length+" wrong":"the rows it knows, then its sentence once; followed at each minute and each change of the reading"));
+  if(e.length) process.exitCode=1;
+}
 /* UI/UX roadmap step 2 (docs/UX_ART_AUDIT.md UA-01, UA-15, Direction A; the owner's decision of 15 November 2026, which supersedes decisions 284 (b)
    and 263 (a) where this needs it): the Landscape's label tiers as decided. In the source:
    - MLT's values (LIVE 0.3, the audit's; PRI 1.5; GROW 2); the tiers on the Landscape alone (mode "terrain"), a live event by evWeight above

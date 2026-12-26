@@ -12548,6 +12548,7 @@ function setClock(t,opts){
   applyLight(false);   /* Stage 4B: the light is the clock's */
   drawOnArrows();      /* Stage 4D: derived arrows drawn to the clock */
   ovReadSync();        /* WP-05 (CL-SIM-02): the arrows of formations the reading does not know at this minute */
+  changesFollow();     /* PR 6 (MA-13): "What changed", as the reading of this minute knows it */
   paintTimeline();
 }
 function setPhase(n,instant){
@@ -13442,6 +13443,7 @@ function setCommandView(v){
   paintCommand();
   eyesSync();   /* Stage 5E */
   ovReadSync();   /* WP-05 (CL-SIM-02) */
+  changesFollow();   /* PR 6 (MA-13) */
   _sitKey=""; paintSituation();   /* WP-05 (CL-SIM-02): the caption's and the Now tab's derived readings are the reading's */
   if(selection&&drawerKey()!==_drawerKey) paintDrawer();   /* Stage 8, 8A (decision 251): an open dossier follows the reading */
 }
@@ -17856,7 +17858,14 @@ function paintTimeline(){
   var stepsT=document.querySelectorAll("#phases .step");
   for(var q4=0;q4<stepsT.length;q4++){ var on4=!!phIn[q4]; if(stepsT[q4].classList.contains("inth")!==on4) stepsT[q4].classList.toggle("inth",on4); }
 }
+/* the December 2026 roadmap's PR 6 (docs/audit-2026-12/AUDIT.md MA-13): under a headquarters' reading the rows about formations it does not know (readHidden, at
+   the clock's own minute) give way to the reading's sentence, once, naming no one and in no nation's colour. The list is the phase's; under a reading it is
+   painted again at each new minute and when the reading changes (changesFollow). With nobody's eyes chosen: as before, once a phase */
+var _chgKey="";
+function changesKey(){ return commandView==="none"?"none":commandView+"|"+Math.floor(clock+1e-9); }
+function changesFollow(){ if(changesKey()!==_chgKey) paintChanges(curPhase); }
 function paintChanges(phIdx){
+  _chgKey=changesKey();
   var host=document.getElementById("d-changes");
   if(!host) return;
   var items=[];
@@ -17873,12 +17882,13 @@ function paintChanges(phIdx){
   if(!items.length){ host.innerHTML=""; return; }
   items.sort(function(a,b){ return a.rank-b.rank; });
   items=items.slice(0,7);
+  var known=items.filter(function(it){ return !readHidden(it.id); });
   host.innerHTML='<h3>WHAT CHANGED AT '+esc(PHASES[phIdx].clock.split(" ")[0])+'</h3><ul>'+   /* Stage 8, 8H (A-6): an h3 under the dispatch's h2 (an h4 until 8H, a skipped level) */
     ''+
-    items.map(function(it){
+    known.map(function(it){
       return '<li><i style="background:'+NATION[FORMATIONS[it.id].nation].fill+'"></i>'+
              '<span>'+esc(it.txt)+'</span></li>';
-    }).join("")+'</ul>';
+    }).join("")+(known.length<items.length?'<li><i></i><span>'+esc(readUnknown())+'</span></li>':"")+'</ul>';
 }
 function paintDispatch(ph){
   document.getElementById("d-clock").textContent=ph.clock;
