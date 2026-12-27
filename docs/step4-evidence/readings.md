@@ -5882,3 +5882,754 @@ was opened again too and is not cited: its work is not among the map's sources.
 - **does not settle**: independence from Stutterheim.
 - **bears on**: `EVENTS[#bagration-withdraws].why`.
 - **status**: read on the page image by a machine reader, 26 December 2026, for this task. Not read by a person.
+
+## S13: the units' details (27 December 2026)
+
+The readings that the claims on the units' details rest on: the names, commanders, staffs, designations, parts and notes of the 111 statements of class "formation" that had no claim (`CHANGELOG.md`): 67 entries.
+Georges Six's dictionary (1934) and Sokolov (2006) are or may be in copyright: only the words needed are quoted, and no page image is kept in the repository. The page numbers of the scans were checked on the
+images (Alombert and Colin's "Situations": leaf = page + 8; Six: t. I page + 13, t. II page + 7; the index of Kutuzov's documents: page + 32; Sokolov: page - 1).
+
+Every reader was a machine reader: nothing here was read by a person.
+
+Looked for and not found: the Santon's 1,600 men, which the map drew until 27 December 2026 (now 1,450, `sokolov2006.p183-184.v-corps-17e`, on the owner's word) and credited to a "Tvarožná municipal history" (the municipality's page on 1805, https://www.tvarozna.cz/obec/historie-obce/udalosti-roku-1805-ve-vztahu-k-tvarozne/,
+opened 27 December 2026, gives the 17e légère under Claparède with eighteen heavy guns and no number of men; its other pages on its history give none either); the article "WarHistory" once named for fourteen Russian battalions
+in the IV Column; a source for the range "73,000-89,000 with 278-334 guns".
+
+Registered before and cited by these claims too: `alo.p69.caffarelli`, `alo.p716-717.i-corps`, `alo.p762.i-corps`, `alombert4_1908.p732.suchet-17e`, `corr11.9541.p449`, `corr11.9541.p452.rapp-repnin`, `corr11.p441-449.santon-17e`, `corr11_1863.p442.dispositions-ic`, `corr11_1863.p449-450.line-legrand-sokolnitz`, `corr11_1863.p449.centre`, `corr11_1863.p450.reserve-defined`, `corr11_1863.p451.guard-centre-reserve`, `davout1885.no123.p192-193`, `davout1885.no127.p203-206.bourcier-right-friant-menitz`, `ducasse1870.p154-156.vandamme-division`, `duffy1977.p179-185.oob`, `duffy1977.textlayer.oob`, `kutuzov1951.p269-270.przybyszewski`, `marbot.p260.centre-sun`, `marbot1891.p260.centre-ravine`, `martens8_1835.p497-498.abdication`, `mat.p100-101.santon`, `mat.p99.ryazan`, `materialien1806.heading.french-officer`, `materialien1806.p102-103.columns-bagration`, `materialien1806.p93.note-l`, `materialien1806.p98.kutusof-command`, `md1844.p171.french-90000`, `md1844.p181.fourth-column`, `md1844.p186-187.kamensky~C1.10`, `md1844.p203-204.guard-artillery`, `md1844.p256-257.tolstoy-corps`, `md1846.p238-239.eight`, `mikhailovsky1844.p197.lannes-on-the-defensive`, `mikhailovsky1846.p239.orders-2`, `rapp1823.p60-61.guard-charge`, `rbs1903.p653.tsar-orders-iv-column`, `savary1828.p205-208.bernadotte-division`, `schoen.p168.artillery-iv-garde`, `schoenhals1873.p156.french-strength`, `schoenhals1873.p177.iv-column`, `schoenhals1873.p177.kienmayer`, `schoenhals1873.p178.lich-bagration-recap`, `segur1873.p469.grenadiers-duroc`, `sokolov2006.p183-184.v-corps-17e`, `sokolov2006.p183-185.v-and-i-corps`, `sokolov2006.p193.guard-totals-source`, `sokolov2006.p194.kienmayer`, `sokolov2006.p195-197.columns`, `sokolov2006.p199-200.guard-columns`, `sokolov2006.p199.kologrivov`, `sokolov2006.p200.allied-totals`, `sokolov2006.p36.allies-and-orders`, `sokolov2006.p65-66.breakout-kobelnitz`, `stut.p41.centre`, `stut.p64.rhiasky`, `stut.p78.guard-light-artillery`, `stut1806de.p49-52.telnitz`, `stutterheim1806de.p68-69.guard-line`, `stutterheim1806fr.p77.oudinot-retabli`, `stutterheim1806fr.p83-84.eight-to-give-time`, `thieb.p467.pointe-du-jour`, `thieb.p474.reinforced`, `thiebault3_1894.p462-463.augezd-sokolnitz`, `thiebault3_1894.p463-464.second-reading`, `thiebault3_1894.p466.second-reading`, `thiebault3_1894.p504.second-reading`, `thiers1847.p312-313.stari-winobradi`.
+
+### S13.1 `alombert4_1908.p711-714.headquarters`
+
+- **source**: `alombert4_1908`, t. IV, "Situations", pp. 711, 714 (leaves n719, n722); images: https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n719.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n722.jpg.
+- **quote** (read on: page image): (p. 711) «GRANDE ARMÉE À L'ÉPOQUE DU 6 BRUMAIRE AN XIV. [...] Sa Majesté l'Empereur et Roi, commandant en personne. / Le Ministre de la guerre, major général [...] / S. A. S. le prince Murat, lieutenant de l'Empereur [...] commande en chef la réserve des carabiniers, cuirassiers et dragons quand Sa Majesté est à l'armée. / État-major général. Major général: Le maréchal Berthier»; (p. 714) «Le général Songis, 1er inspecteur général de l'artillerie»
+- **translation**: (p. 711) "The Grande Armée as at 6 brumaire year XIV. His Majesty the Emperor and King, commanding in person. The Minister of War, major-general [chief of staff]. H.S.H. Prince Murat, the Emperor's lieutenant [...] commands in chief the reserve of carabiniers, cuirassiers and dragoons when His Majesty is with the army. General staff. Major-general: Marshal Berthier"; (p. 714) "General Songis, first inspector-general of the artillery"
+- **grade**: A for its own date, 28 October 1805; B for 2 December (a return printed in 1908 by the army's historical section). **label**: fact (what the source says).
+- **settles**: the heading and so the date of the whole situation, read on the image; the Emperor in command in person, Berthier the chief of staff, Songis at the head of the artillery, Murat over the cavalry reserve.
+- **does not settle**: their places on 2 December.
+- **bears on**: `FORMATIONS.gqg.commander`; `FORMATIONS.gqg.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.2 `alombert4_1908.p715-717.first-corps-generals`
+
+- **source**: `alombert4_1908`, t. IV, "Situations", pp. 715-717 (leaves n723, n724, n725); images: https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n723.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n724.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n725.jpg.
+- **quote** (read on: page image): (p. 715) «1er corps d'armée. Commandant en chef. Le maréchal Bernadotte»; (p. 716) «1re division du 1er corps. Général de division... Drouet»; (p. 717) «2e division du 1er corps. Général de division... Rivaud» [...] «Division de cavalerie du 1er corps. Général de division... Kellermann»
+- **translation**: "I Corps. Commander-in-chief Marshal Bernadotte"; "1st division of I Corps, general of division Drouet"; "2nd division of I Corps, general of division Rivaud"; "Cavalry division of I Corps, general of division Kellermann"
+- **grade**: A for its own date, 28 October 1805; B for 2 December (a return printed in 1908 by the army's historical section). **label**: fact (what the source says).
+- **settles**: the corps' commander and its generals of division; on 28 October Kellermann's cavalry is I Corps' own (Drouet's and Rivaud's numbers, with their regiments: `alo.p716-717.i-corps`).
+- **does not settle**: the numbers on 2 December.
+- **bears on**: `FORMATIONS.c_cav.note`; `FORMATIONS.kellermann.desig`; `FORMATIONS.kellermann.commander`; `FORMATIONS.c_i.desig`; `FORMATIONS.c_i.commander`; `FORMATIONS.rivaud.commander`; `FORMATIONS.drouet.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.3 `alombert4_1908.p722-724.third-corps-generals`
+
+- **source**: `alombert4_1908`, t. IV, "Situations", pp. 722-724 (leaves n730, n731, n732); images: https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n730.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n731.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n732.jpg.
+- **quote** (read on: page image): (p. 722) «3e corps d'armée. Commandant en chef. Le maréchal Davout»; (p. 723) «1re division du 3e corps. Général de division... Bisson»; (p. 724) «2e division du 3e corps. Général de division... Friant. [...] Généraux de brigade.. Heudelet; [...] Lochet; [...] Grandeau» [...] «3e division du 3e corps. Général de division... Gudin. [...] Petit; [...] Gauthier; [...] Kister»
+- **translation**: "III Corps. Commander-in-chief Marshal Davout"; "1st division of III Corps, general of division Bisson"; "2nd division, general of division Friant; generals of brigade Heudelet, Lochet, Grandeau"; "3rd division, general of division Gudin; Petit, Gauthier, Kister"
+- **grade**: A for its own date, 28 October 1805; B for 2 December (a return printed in 1908 by the army's historical section). **label**: fact (what the source says).
+- **settles**: III Corps' commander and its divisions' numbers; Friant's is the 2nd, with Heudelet and Lochet; on 28 October Kister is still in Gudin's division and Grandeau in Friant's.
+- **does not settle**: who led Friant's third brigade on 2 December (Kister in Sokolov and Six).
+- **bears on**: `FORMATIONS.c_iii.desig`; `FORMATIONS.c_iii.commander`; `FORMATIONS.c_iii.note`; `FORMATIONS.friant.desig`; `FORMATIONS.friant.commander`; `FORMATIONS.friant.staff`; `FORMATIONS.caffarelli.desig`; `FORMATIONS.caffarelli.note`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.4 `alombert4_1908.p726-728.fourth-corps-generals`
+
+- **source**: `alombert4_1908`, t. IV, "Situations", pp. 726-728 (leaves n734, n735, n736); images: https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n734.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n735.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n736.jpg.
+- **quote** (read on: page image): (p. 726) «4e corps d'armée. Commandant en chef. Maréchal Soult»; (p. 727) «1re division du 4e corps. Général de division... Saint-Hilaire. [...] Généraux de brigade: Thiébault; [...] Morand; [...] Waré; [...] Troupes. 10e légère (2 bataillons); 14e de ligne (2 bataillons); 36e de ligne (2 bataillons); 43e de ligne (2 bataillons); 55e de ligne (2 bataillons)»; (p. 728) «2e division du 4e corps. Général de division... Vandamme» [...] «3e division du 4e corps. Général de division... Legrand»
+- **translation**: "IV Corps. Commander-in-chief Marshal Soult"; "1st division of IV Corps, general of division Saint-Hilaire; generals of brigade Thiébault, Morand, Waré [Varé]; troops the 10th light, the 14th, 36th, 43rd and 55th of the line"; "2nd division, general of division Vandamme"; "3rd division, general of division Legrand"
+- **grade**: A for its own date, 28 October 1805; B for 2 December (a return printed in 1908 by the army's historical section). **label**: fact (what the source says).
+- **settles**: IV Corps' commander, its three divisions' numbers and generals, Saint-Hilaire's three brigadiers and five regiments, the 43e and 55e among them.
+- **does not settle**: which division the 43e and 55e fought with on 2 December.
+- **bears on**: `FORMATIONS.c_iv.desig`; `FORMATIONS.c_iv.commander`; `FORMATIONS.sthilaire.desig`; `FORMATIONS.sthilaire.commander`; `FORMATIONS.sthilaire.staff`; `FORMATIONS.vandamme.desig`; `FORMATIONS.vandamme.commander`; `FORMATIONS.legrand.desig`; `FORMATIONS.legrand.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.5 `alombert4_1908.p730-732.fifth-corps-generals`
+
+- **source**: `alombert4_1908`, t. IV, "Situations", pp. 730, 732 (leaves n738, n740); images: https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n738.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n740.jpg.
+- **quote** (read on: page image): (p. 730) «5e corps d'armée. Commandant en chef. Maréchal Lannes» [...] «1re division du 5e corps. Général de division... Oudinot»; (p. 732) «3e division du 5e corps. Général de division... Suchet. [...] Claparède [...] 17e légère»
+- **translation**: "V Corps. Commander-in-chief Marshal Lannes"; "1st division of V Corps, general of division Oudinot"; "3rd division of V Corps, general of division Suchet [...] Claparède [...] the 17th light"
+- **grade**: A for its own date, 28 October 1805; B for 2 December (a return printed in 1908 by the army's historical section). **label**: fact (what the source says).
+- **settles**: V Corps' commander, Oudinot at the head of its 1st division (the grenadiers), Suchet's the 3rd, Claparède and the 17e légère in it.
+- **does not settle**: the grenadiers' commander on 2 December.
+- **bears on**: `FORMATIONS.c_v.desig`; `FORMATIONS.c_v.commander`; `FORMATIONS.suchet.desig`; `FORMATIONS.suchet.commander`; `FORMATIONS.santon.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.6 `alombert4_1908.p739-743.cavalry-reserve-generals`
+
+- **source**: `alombert4_1908`, t. IV, "Situations", pp. 739-743 (leaves n747, n748, n749, n750, n751); images: https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n747.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n748.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n749.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n750.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n751.jpg.
+- **quote** (read on: page image): (p. 739) «Réserve de cavalerie. Commandant en chef. S. A. S. le prince Murat, lieutenant de Sa Majesté»; (p. 740) «1re division de grosse cavalerie [...] Nansouty»; (p. 741) «2e division de grosse cavalerie [...] d'Hautpoul»; (p. 742) «2e division de dragons à cheval [...] Walther»; (p. 743) «3e division de dragons à cheval [...] Beaumont» [...] «4e division de dragons à cheval [...] Bourcier»
+- **translation**: "Cavalry reserve. Commander-in-chief H.S.H. Prince Murat, His Majesty's lieutenant"; "1st division of heavy cavalry, Nansouty"; "2nd division of heavy cavalry, d'Hautpoul"; "2nd division of mounted dragoons, Walther"; "3rd, Beaumont"; "4th, Bourcier"
+- **grade**: A for its own date, 28 October 1805; B for 2 December (a return printed in 1908 by the army's historical section). **label**: fact (what the source says).
+- **settles**: the reserve's name, its commander and its divisions' numbers and generals; the heavy divisions are "grosse cavalerie" here.
+- **does not settle**: their attachments on 2 December.
+- **bears on**: `FORMATIONS.bourcier.desig`; `FORMATIONS.bourcier.commander`; `FORMATIONS.c_cav.desig`; `FORMATIONS.c_cav.commander`; `FORMATIONS.nansouty.desig`; `FORMATIONS.nansouty.commander`; `FORMATIONS.dhautpoul.desig`; `FORMATIONS.dhautpoul.commander`; `FORMATIONS.walther.desig`; `FORMATIONS.walther.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.7 `alombert4_1908.p744-745.imperial-guard`
+
+- **source**: `alombert4_1908`, t. IV, "Situations", pp. 744-745 (leaves n752, n753); images: https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n752.jpg, https://archive.org/download/la-campagne-de-1805-en-allemagne-vol.-4/page/n753.jpg.
+- **quote** (read on: page image): (p. 744) «Division de la Garde impériale. Commandant en chef. Maréchal Bessières»; (p. 745) «Troupes: Grenadiers à pied; Chasseurs à pied; Garde royale; Grenadiers à cheval; Chasseurs à cheval; Mamelucks; Gendarmes d'élite; Artillerie»
+- **translation**: "Division of the Imperial Guard. Commander-in-chief Marshal Bessières"; "Troops: foot grenadiers; foot chasseurs; Royal Guard; horse grenadiers; horse chasseurs; Mamelukes; elite gendarmes; artillery"
+- **grade**: A for its own date, 28 October 1805; B for 2 December (a return printed in 1908 by the army's historical section). **label**: fact (what the source says).
+- **settles**: the Guard's commander and its units, foot and horse.
+- **does not settle**: who led the Guard's foot (no name on these pages).
+- **bears on**: `FORMATIONS.c_gd.desig`; `FORMATIONS.c_gd.commander`; `FORMATIONS.guard_inf.desig`; `FORMATIONS.guard_inf.staff`; `FORMATIONS.guard_cav.desig`; `FORMATIONS.guard_cav.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.8 `sokolov2006.p182.headquarters-generals`
+
+- **source**: `sokolov2006`, t. II, p. 182 (leaf n181); image: https://archive.org/download/1799-1805-.-ii/page/n181.jpg.
+- **quote** (read on: page image): «ВЕЛИКАЯ АРМИЯ ПОД КОМАНДОВАНИЕМ ЛИЧНО ИМПЕРАТОРА НАПОЛЕОНА I, МАРШАЛ МЮРАТ - ЗАМЕСТИТЕЛЬ ГЛАВНОКОМАНДУЮЩЕГО И МАРШАЛ БЕРТЬЕ - НАЧАЛЬНИК ГЛАВНОГО ШТАБА»; «Главный инспектор по артиллерии (дивизионный генерал Сонжи)»
+- **translation**: "The Grande Armée under the personal command of the Emperor Napoleon I, Marshal Murat deputy commander-in-chief and Marshal Berthier chief of the general staff"; "chief inspector of artillery (general of division Songis)"
+- **grade**: B (a modern specialist's order of battle for 2 December, compiled from the returns of 22 November; `sokolov2006.p193.guard-totals-source`). **label**: fact (what the source says).
+- **settles**: Napoleon, Berthier and Songis in their places in a table headed for 2 December.
+- **does not settle**: a French document of 2 December.
+- **bears on**: `FORMATIONS.gqg.commander`; `FORMATIONS.gqg.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.9 `sokolov2006.p183-185.lannes-bernadotte-generals`
+
+- **source**: `sokolov2006`, t. II, pp. 183-185 (leaves n182, n183, n184); images: https://archive.org/download/1799-1805-.-ii/page/n182.jpg, https://archive.org/download/1799-1805-.-ii/page/n183.jpg, https://archive.org/download/1799-1805-.-ii/page/n184.jpg.
+- **quote** (read on: page image): (p. 183) «ВОЙСКА, ДЕЙСТВУЮЩИЕ ПОД КОМАНДОВАНИЕМ МАРШАЛА ЛАННА, КОМАНДУЮЩЕГО 5-м КОРПУСОМ» [...] «3-я пехотная дивизия 5-го корпуса / Дивизионный генерал Сюше» [...] «1-я пехотная дивизия 3го корпуса, приписанная к 5-му корпусу / Дивизионный генерал Кафарелли»; (p. 184) «ВОЙСКА ПОД КОМАНДОВАНИЕМ МАРШАЛА БЕРНАДОТТА, КОМАНДУЮЩЕГО 1-м КОРПУСОМ»; (p. 185) «1-я пехотная дивизия 1-го корпуса / Дивизионный генерал Риво» [...] «2-я пехотная дивизия 1-го корпуса / Дивизионный генерал Друэ»
+- **translation**: "Troops acting under Marshal Lannes, commanding V Corps": Suchet's 3rd infantry division of V Corps; Caffarelli's "1st infantry division of III Corps, attached to V Corps"; "Troops under Marshal Bernadotte, commanding I Corps": Rivaud's 1st and Drouet's 2nd infantry divisions of I Corps
+- **grade**: B (a modern specialist's order of battle for 2 December, compiled from the returns of 22 November; `sokolov2006.p193.guard-totals-source`). **label**: fact (what the source says).
+- **settles**: the two corps' commanders and generals of division, Caffarelli's division of III Corps attached to V Corps, Rivaud the 1st and Drouet the 2nd of I Corps.
+- **does not settle**: a French document of 2 December.
+- **bears on**: `FORMATIONS.c_iii.note`; `FORMATIONS.c_v.desig`; `FORMATIONS.c_v.commander`; `FORMATIONS.caffarelli.desig`; `FORMATIONS.caffarelli.commander`; `FORMATIONS.caffarelli.staff`; `FORMATIONS.caffarelli.note`; `FORMATIONS.suchet.desig`; `FORMATIONS.suchet.commander`; `FORMATIONS.c_i.desig`; `FORMATIONS.c_i.commander`; `FORMATIONS.rivaud.desig`; `FORMATIONS.rivaud.commander`; `FORMATIONS.drouet.desig`; `FORMATIONS.drouet.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.10 `sokolov2006.p186-188.soult-davout-generals`
+
+- **source**: `sokolov2006`, t. II, pp. 186-188 (leaves n185, n186, n187); images: https://archive.org/download/1799-1805-.-ii/page/n185.jpg, https://archive.org/download/1799-1805-.-ii/page/n186.jpg, https://archive.org/download/1799-1805-.-ii/page/n187.jpg.
+- **quote** (read on: page image): (p. 186) «ВОЙСКА ПОД КОМАНДОВАНИЕМ МАРШАЛА СУЛЬТА, КОМАНДУЮЩЕГО 4-м КОРПУСОМ» [...] «Дивизионный генерал Леблон де Сент-Илер» (Моран, Тьебо, Варе) [...] «Дивизионный генерал Вандамм»; (p. 187) «3-я пехотная дивизия 4-го корпуса / Дивизионный генерал Легран»; (p. 188) «ВОЙСКА ПОД КОМАНДОВАНИЕМ МАРШАЛА ДАВУ, КОМАНДУЮЩЕГО 3-м КОРПУСОМ» [...] «2-я пехотная дивизия 3-го корпуса / Дивизионный генерал Фриан» (Геделе, Кистер, Лоше) [...] «4-я драгунская дивизия / Дивизионный генерал Бурсье»
+- **translation**: "Troops under Marshal Soult, commanding IV Corps": general of division Le Blond de Saint-Hilaire (brigades Morand, Thiébault, Varé), the 1st; Vandamme, the 2nd; Legrand, the 3rd; "troops under Marshal Davout, commanding III Corps": Friant's 2nd infantry division of III Corps (Heudelet, Kister, Lochet); Bourcier's 4th dragoon division
+- **grade**: B (a modern specialist's order of battle for 2 December, compiled from the returns of 22 November; `sokolov2006.p193.guard-totals-source`). **label**: fact (what the source says).
+- **settles**: both corps' commanders, their divisions' numbers and generals, Saint-Hilaire's and Friant's three brigades.
+- **does not settle**: a French document of 2 December.
+- **bears on**: `FORMATIONS.c_iv.desig`; `FORMATIONS.c_iv.commander`; `FORMATIONS.sthilaire.desig`; `FORMATIONS.sthilaire.commander`; `FORMATIONS.sthilaire.staff`; `FORMATIONS.vandamme.desig`; `FORMATIONS.vandamme.commander`; `FORMATIONS.legrand.desig`; `FORMATIONS.legrand.commander`; `FORMATIONS.c_iii.desig`; `FORMATIONS.c_iii.commander`; `FORMATIONS.friant.desig`; `FORMATIONS.friant.commander`; `FORMATIONS.friant.staff`; `FORMATIONS.bourcier.desig`; `FORMATIONS.bourcier.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.11 `sokolov2006.p189-193.murat-guard-generals`
+
+- **source**: `sokolov2006`, t. II, pp. 189-193 (leaves n188, n189, n190, n191, n192); images: https://archive.org/download/1799-1805-.-ii/page/n188.jpg, https://archive.org/download/1799-1805-.-ii/page/n189.jpg, https://archive.org/download/1799-1805-.-ii/page/n190.jpg, https://archive.org/download/1799-1805-.-ii/page/n191.jpg, https://archive.org/download/1799-1805-.-ii/page/n192.jpg.
+- **quote** (read on: page image): (p. 189) «КАВАЛЕРИЯ, ДЕЙСТВУЮЩАЯ ПОД КОМАНДОВАНИЕМ МАРШАЛА МЮРАТА, КОМАНДУЮЩЕГО КАВАЛЕРИЙСКИМ РЕЗЕРВОМ» [...] «1-я дивизия тяжелой кавалерии / Дивизионный генерал Нансути»; (p. 190) «2-я дивизия тяжелой кавалерии / Дивизионный генерал д'Опуль» [...] «2-я драгунская дивизия / Дивизионный генерал Вальтер» [...] «3-я драгунская дивизия состояла под командованием генерала Буайе по причине болезни генерала Бомона»; (p. 191) «Дивизия легкой кавалерии 1-го корпуса Великой Армии / Дивизионный генерал Келлерманн»; (p. 192) «Сводно-гренадерская дивизия (1-я пехотная дивизия 5-го корпуса) / Дивизионный генерал Удино»; (p. 193) «ИМПЕРАТОРСКАЯ ГВАРДИЯ ПОД КОМАНДОВАНИЕМ МАРШАЛА БЕССЬЕРА» [...] «Командующий пехотой — бригадный генерал Сулее / Командующий кавалерией — бригадный генерал Орденер» [...] Пешие егеря; Пешие гренадеры; Итальянская королевская гвардия; Конные егеря; Мамелюки; Конные гренадеры
+- **translation**: "Cavalry acting under Marshal Murat, commanding the cavalry reserve": Nansouty, 1st division of heavy cavalry; d'Hautpoul, the 2nd; Walther, 2nd dragoon division; "the 3rd dragoon division was under General Boyé because of General Beaumont's illness"; "light cavalry division of I Corps of the Grande Armée", Kellermann; "combined grenadier division (1st infantry division of V Corps)", Oudinot; "Imperial Guard under Marshal Bessières": "commanding the infantry, general of brigade Soulès; commanding the cavalry, general of brigade Ordener"; foot chasseurs, foot grenadiers, the Italian Royal Guard, horse chasseurs, Mamelukes, horse grenadiers
+- **grade**: B (a modern specialist's order of battle for 2 December, compiled from the returns of 22 November; `sokolov2006.p193.guard-totals-source`). **label**: fact (what the source says).
+- **settles**: the reserve's and the Guard's commanders and generals; Kellermann's division, listed with Murat's cavalry, is I Corps' own; Soulès named over the Guard's foot and Ordener over its horse.
+- **does not settle**: a French document of 2 December; whether Soulès commanded more than the chasseurs (`six1934.t2.p470.soules`).
+- **bears on**: `FORMATIONS.c_cav.desig`; `FORMATIONS.c_cav.commander`; `FORMATIONS.c_cav.note`; `FORMATIONS.kellermann.desig`; `FORMATIONS.kellermann.commander`; `FORMATIONS.nansouty.desig`; `FORMATIONS.nansouty.commander`; `FORMATIONS.dhautpoul.desig`; `FORMATIONS.dhautpoul.commander`; `FORMATIONS.walther.desig`; `FORMATIONS.walther.commander`; `FORMATIONS.c_gd.desig`; `FORMATIONS.c_gd.commander`; `FORMATIONS.guard_inf.desig`; `FORMATIONS.guard_inf.commander`; `FORMATIONS.guard_inf.staff`; `FORMATIONS.guard_cav.desig`; `FORMATIONS.guard_cav.commander`; `FORMATIONS.guard_cav.staff`; `FORMATIONS.c_gren.desig`; `FORMATIONS.c_gren.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.12 `sokolov2006.p194-195.allied-headquarters-left`
+
+- **source**: `sokolov2006`, t. II, pp. 194-195 (leaves n193, n194); images: https://archive.org/download/1799-1805-.-ii/page/n193.jpg, https://archive.org/download/1799-1805-.-ii/page/n194.jpg.
+- **quote** (read on: page image): (p. 194) «Русский император Александр I (фактический главнокомандующий)»; «Император Священной Римской империи германской нации Франц II (находился при штабе)»; «Командующий союзной армией (формальный) [...] генерал-от-инфантерии Кутузов»; «Генерал-квартирмейстеры — фельдвахтмейстер, или генерал-майор, Вейротер» [...] «Левое крыло. Генерал-от-инфантерии граф Буксгевден. Авангард. Фельдмаршал-лейтенант барон Кинмайер» [...] 1-й Шеклерский пограничный (№ 14), 1-й Шеклерский пограничный (№ 15), Пограничный Бродера (№ 7) [...] Шеволежерский О'Релли [...] Гусарский [...] Донской казачий; (p. 195) «1-я КОЛОННА / Генерал-лейтенант Дохтуров» [...] «2-я КОЛОННА / Генерал-лейтенант граф Ланжерон» [...] «Г-м Каменский 1-й, шеф Фанагорийского грен, полка | Ряжский мушк. полк [...] 3 б-на | Фанагорийский грен, полк [...] 3 б-на»
+- **translation**: "The Russian Emperor Alexander I (commander-in-chief in fact)"; "Francis II, Emperor of the Holy Roman Empire (was with the staff)"; "commander of the allied army (formal) [...] general of infantry Kutuzov"; "quartermasters-general: major-general Weyrother"; "Left wing: general of infantry Count Buxhowden. Advance guard: Feldmarschall-Leutnant Baron Kienmayer" (Szekler frontier regiments nos. 14 and 15, Broder frontier regiment no. 7, O'Reilly's chevau-legers, hussars, Don Cossacks); "1st column: lieutenant-general Dokhturov"; "2nd column: lieutenant-general Count Langeron"; "major-general Kamensky 1st, chief of the Fanagoria grenadiers: Ryazhsk musketeers 3 battalions, Fanagoria grenadiers 3"
+- **grade**: B (a modern specialist's order of battle for 2 December; its sources are not named on these pages). **label**: fact (what the source says).
+- **settles**: the Allied headquarters and the left wing's commanders; Kutuzov commander "formally" and the Tsar "in fact"; Kienmayer the left wing's advance guard; its frontier regiments' numbers; Kamensky's two regiments.
+- **does not settle**: its source; both Szekler regiments are printed "1st".
+- **bears on**: `FORMATIONS.ahq.commander`; `FORMATIONS.ahq.staff`; `FORMATIONS.buxhowden.desig`; `FORMATIONS.kienmayer.desig`; `FORMATIONS.kienmayer.commander`; `FORMATIONS.kienmayer.staff`; `FORMATIONS.dok.desig`; `FORMATIONS.dok.commander`; `FORMATIONS.lang.desig`; `FORMATIONS.kamensky.desig`; `FORMATIONS.kamensky.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.13 `sokolov2006.p195-199.allied-columns-generals`
+
+- **source**: `sokolov2006`, t. II, pp. 195-199 (leaves n194, n195, n196, n197, n198); images: https://archive.org/download/1799-1805-.-ii/page/n194.jpg, https://archive.org/download/1799-1805-.-ii/page/n195.jpg, https://archive.org/download/1799-1805-.-ii/page/n196.jpg, https://archive.org/download/1799-1805-.-ii/page/n197.jpg, https://archive.org/download/1799-1805-.-ii/page/n198.jpg.
+- **quote** (read on: page image): (p. 195) «1-я КОЛОННА [...] 2-я КОЛОННА»; (p. 196) «3-я КОЛОННА / Генерал-лейтенант Пржибышевский» [...] «4-я КОЛОННА РУССКИЕ ВОЙСКА / Генерал-лейтенант Милорадович»; (p. 197) «АВСТРИЙСКИЕ ВОЙСКА / Фельдмаршал-лейтенант граф Колловрат» (Г-м Роттермунд, Г-м Юрчек) [...] «5-я КОЛОННА Фельдмаршал-лейтенант князь Иоанн Лихтенштейн»; (p. 198) «ПРАВОЕ КРЫЛО / Генерал-лейтенант князь Багратион»; (p. 199) «Цесаревич и Великий князь Константин Павлович [...] командующий всей Российской гвардией» [...] «ПЕХОТА» [...] «КАВАЛЕРИЯ»
+- **translation**: "3rd column: lieutenant-general Przybyszewski"; "4th column, Russian troops: lieutenant-general Miloradovich; Austrian troops: Feldmarschall-Leutnant Count Kollowrat" (major-generals Rottermund, Jurczek); "5th column: Feldmarschall-Leutnant Prince Johann Liechtenstein"; "Right wing: lieutenant-general Prince Bagration"; "the Tsesarevich and Grand Duke Constantine Pavlovich, commanding the whole Russian Guard; infantry; cavalry"
+- **grade**: B (a modern specialist's order of battle for 2 December; its sources are not named on these pages). **label**: fact (what the source says).
+- **settles**: the columns' numbers and commanders; the 4th in a Russian and an Austrian part, the Austrians in Rottermund's and Jurczek's brigades; the Russian Guard in infantry and cavalry under Constantine.
+- **does not settle**: its source; Bagration's troops are the "right wing" here, not an advance guard.
+- **bears on**: `FORMATIONS.prz.desig`; `FORMATIONS.prz.commander`; `FORMATIONS.col4.desig`; `FORMATIONS.col4.mixedNote`; `FORMATIONS.milo.desig`; `FORMATIONS.milo.commander`; `FORMATIONS.kollo.desig`; `FORMATIONS.kollo.staff`; `FORMATIONS.lich.desig`; `FORMATIONS.lich.commander`; `FORMATIONS.bag.desig`; `FORMATIONS.bag.commander`; `FORMATIONS.constantine.desig`; `FORMATIONS.constantine.commander`; `FORMATIONS.rg_inf.desig`; `FORMATIONS.rg_cav.desig`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.14 `schoenhals1873.p177-178.commands`
+
+- **source**: `schoenhals1873`, pp. 177-178 (leaves n181, n182); images: https://archive.org/download/derkriegindeuts00schgoog/page/n181.jpg, https://archive.org/download/derkriegindeuts00schgoog/page/n182.jpg.
+- **quote** (read on: page image): (p. 177) «Commandirender en Chef General Graf Kutusow»; under „Flügel oder Corps“ «General der Infanterie Graf Buxhövden»; «Avantgarde | FML. Baron Kienmayer»; «1. | GL. Doctorov»; «2. | GL. Langeron» (GM. Alsusiew, GM. Kamenskay); «3. | GL. Przybyczewsky»; «4. | FML. Graf Collowrath, GL. Miloradovitz»; (p. 178) «Cavallerie-Corps oder 5. Colonne | FML. Fürst Liechtenstein»; «Corps am rechten Flügel | GL. Fürst Bagration»; «K. russische Garden | Grossfürst Constantin»
+- **translation**: "Commanding in chief, General Count Kutuzov"; under "Wing or corps" "General of Infantry Count Buxhowden"; "Advance guard, FML Baron Kienmayer"; "1st [column], Lt.-Gen. Dokhturov"; "2nd, Lt.-Gen. Langeron (Maj.-Gens. Olsuvev, Kamensky)"; "3rd, Lt.-Gen. Przybyszewski"; "4th, FML Count Kollowrat, Lt.-Gen. Miloradovich"; "Cavalry corps or 5th column, FML Prince Liechtenstein"; "Corps on the right wing, Lt.-Gen. Prince Bagration"; "Imperial Russian Guard, Grand Duke Constantine"
+- **grade**: B (Schönhals's undated table, `schoenhals1873.p156.beilage-undated`; the same table as C5.1, C5.2 and S6.3, read here for the commands). **label**: fact (what the source says).
+- **settles**: the Allied commanders and the columns' numbers in an Austrian general's table.
+- **does not settle**: the table's own source and date.
+- **bears on**: `FORMATIONS.buxhowden.commander`; `FORMATIONS.kienmayer.desig`; `FORMATIONS.kienmayer.commander`; `FORMATIONS.dok.desig`; `FORMATIONS.dok.commander`; `FORMATIONS.lang.desig`; `FORMATIONS.lang.commander`; `FORMATIONS.kamensky.desig`; `FORMATIONS.kamensky.commander`; `FORMATIONS.prz.desig`; `FORMATIONS.prz.commander`; `FORMATIONS.col4.desig`; `FORMATIONS.milo.commander`; `FORMATIONS.lich.desig`; `FORMATIONS.lich.commander`; `FORMATIONS.bag.desig`; `FORMATIONS.bag.commander`; `FORMATIONS.constantine.desig`; `FORMATIONS.constantine.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.15 `stutterheim1806fr.p50-52.columns-1dec`
+
+- **source**: `stutterheim1806fr`, pp. 50-52 (leaves n56, n57, n58); images: https://archive.org/download/labatailledaust00stutgoog/page/n56.jpg, https://archive.org/download/labatailledaust00stutgoog/page/n57.jpg, https://archive.org/download/labatailledaust00stutgoog/page/n58.jpg.
+- **quote** (read on: page image): (p. 50) «L'armée combinée, dont la gauche fut commandée par le général Buxhoevden et le centre par le général en chef»; «1.re Colonne, sous le Lieut. Général Dochtorow, composée de 24 Bat. russes»; (p. 51) «2.me Col., commandée par le Lieut. Général Langeron, composée de 18 Bat. russes»; «3.me Col., commandée par le Lieut. Général Przybyszewsky, composée de 18 Bat. russes»; «4.me Colonne, commandée par le Lieutenant-Général autrichien Kollowrath, étoit composée de douze bataillons russes, sous le Lieutenant-Général Miloradowitsch et de quinze autrichiens»; (p. 52) «5.me Colonne de cavalerie, sous les ordres du Lieutenant-Général Prince Jean de Liechtenstein»; «Le Corps de réserve du Grand-Duc Constantin»
+- **translation**: "The combined army, whose left was commanded by General Buxhowden and whose centre by the commander-in-chief"; "1st column, under Lieutenant-General Dokhturov, of 24 Russian battalions"; "2nd, under Lieutenant-General Langeron, 18 Russian battalions"; "3rd, under Lieutenant-General Przybyszewski, 18 Russian battalions"; "4th column, commanded by the Austrian Lieutenant-General Kollowrat, was made up of twelve Russian battalions under Lieutenant-General Miloradovich and of fifteen Austrian"; "5th column, of cavalry, under Lieutenant-General Prince Johann Liechtenstein"; "the reserve corps of the Grand Duke Constantine"
+- **grade**: A (an officer present on the Allied side, printed 1806). **label**: fact (what the source says).
+- **settles**: the columns as they marched on 1 December and their commanders; the IV Column's twelve Russian and fifteen Austrian battalions.
+- **does not settle**: their strength in men; the battalions of 2 December, if they had changed.
+- **bears on**: `FORMATIONS.buxhowden.desig`; `FORMATIONS.buxhowden.commander`; `FORMATIONS.dok.desig`; `FORMATIONS.dok.commander`; `FORMATIONS.dok.role`; `FORMATIONS.lang.desig`; `FORMATIONS.lang.commander`; `FORMATIONS.prz.desig`; `FORMATIONS.prz.commander`; `FORMATIONS.col4.desig`; `FORMATIONS.col4.mixedNote`; `FORMATIONS.milo.desig`; `FORMATIONS.milo.commander`; `FORMATIONS.kollo.desig`; `FORMATIONS.lich.desig`; `FORMATIONS.lich.commander`; `FORMATIONS.constantine.desig`; `FORMATIONS.constantine.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.16 `corr11_1863.p442.murat-between`
+
+- **source**: `corr11_1863`, no. 9535, p. 442 (leaf n451); image: https://archive.org/download/correspondancede11napouoft/page/n451.jpg.
+- **quote** (read on: page image): «S. A. le prince Murat donnera des ordres à la cavalerie du général Kellermann, à celle des généraux Walther, Beaumont, Nansouty et d'Hautpoul, pour que les divisions soient placées, à sept heures du matin, entre la gauche du maréchal Soult et la droite du maréchal Lannes, de manière à occuper le moins d'espace possible, et pour qu'au moment où le maréchal Soult se mettra en marche, toute cette cavalerie, aux ordres du prince Murat, passe le ruisseau et se trouve placée au centre de l'armée.»
+- **translation**: "H.H. Prince Murat will give orders to General Kellermann's cavalry, and to that of Generals Walther, Beaumont, Nansouty and d'Hautpoul, that the divisions be placed at seven in the morning between Marshal Soult's left and Marshal Lannes's right, so as to take up the least room possible, and that when Marshal Soult sets out all this cavalry, under Prince Murat's orders, cross the stream and be placed at the centre of the army."
+- **grade**: A (the order of 1 December 1805). **label**: fact (what the source says).
+- **settles**: the ordered place of the cavalry, between Soult and Lannes; the five divisions under Murat, Kellermann's and Beaumont's among them.
+- **does not settle**: that the order was carried out so (the Bulletin has I Corps, the centre, at Murat's right).
+- **bears on**: `FORMATIONS.c_cav.role`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.17 `corr11_1863.p449.cavalry-divisions`
+
+- **source**: `corr11_1863`, no. 9541, p. 449 (leaf n458); image: https://archive.org/download/correspondancede11napouoft/page/n458.jpg.
+- **quote** (read on: page image): «la cavalerie du prince Murat; celle-ci avait devant elle les hussards et chasseurs, sous les ordres du général Kellermann, et les divisions de dragons Walther et Beaumont, et, en réserve, les divisions de cuirassiers des généraux Nansouty et d'Hautpoul, avec vingt-quatre pièces d'artillerie légère»
+- **translation**: "Prince Murat's cavalry; it had before it the hussars and chasseurs under General Kellermann and the dragoon divisions of Walther and Beaumont, and in reserve the cuirassier divisions of Generals Nansouty and d'Hautpoul, with twenty-four pieces of light artillery"
+- **grade**: A (the 30th Bulletin, dated 3 December 1805). **label**: fact (what the source says).
+- **settles**: Beaumont's dragoons and Kellermann's light cavalry with Murat on the day; Nansouty's and d'Hautpoul's divisions called cuirassiers.
+- **does not settle**: where each stood; who led Beaumont's division (Boyé in Sokolov, `sokolov2006.p189-193.murat-guard-generals`).
+- **bears on**: `FORMATIONS.c_cav.role`; `FORMATIONS.c_cav.note`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.18 `corr11_1863.p452.allies-105000`
+
+- **source**: `corr11_1863`, no. 9541, p. 452 (leaf n461); image: https://archive.org/download/correspondancede11napouoft/page/n461.jpg.
+- **quote** (read on: page image): «L'armée française, quoique nombreuse et belle, était moins nombreuse que l'armée ennemie, qui était forte de 105,000 hommes, dont 80,000 Russes et 25,000 Autrichiens.»
+- **translation**: "The French army, though numerous and fine, was less numerous than the enemy's, which was 105,000 strong, 80,000 Russians and 25,000 Austrians."
+- **grade**: A for what the French published (the 30th Bulletin, 3 December 1805); the figure is the victor's claim. **label**: fact (what the source says).
+- **settles**: the Bulletin's figure for the Allied army and its Austrians.
+- **does not settle**: the Allied strength: every table read is lower (`schoenhals1873.p178.lich-bagration-recap`, `sokolov2006.p200.allied-totals`).
+- **bears on**: `FORMATIONS.ahq.note`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.19 `relation1831.p212-221.vare-regiments`
+
+- **source**: `relation1831`, pp. 212-213, 220-221 (leaves n217, n218, n225, n226); images: https://archive.org/download/journaldesscien143unkngoog/page/n217.jpg, https://archive.org/download/journaldesscien143unkngoog/page/n218.jpg, https://archive.org/download/journaldesscien143unkngoog/page/n225.jpg, https://archive.org/download/journaldesscien143unkngoog/page/n226.jpg.
+- **quote** (read on: page image): (p. 212) «le plateau de Prazen qu'occupaient les 10e, 14e, 36e et 43e régimens»; (p. 213) «le comte d'Unsbourg avec sa division, et le général Varé avec le 55e, achevaient de chasser l'ennemi de ses positions»; (p. 220) «le comte Morand, avec le 10e d'infanterie légère et le 43 de ligne, se portait de l'autre côté du village»
+- **translation**: "the plateau of Pratzen that the 10th, 14th, 36th and 43rd regiments held"; "Count Unsbourg [Vandamme] with his division, and General Varé with the 55th, were finishing driving the enemy from his positions"; "Count Morand, with the 10th light infantry and the 43rd of the line, moved to the other side of the village"
+- **grade**: C (a relation printed in 1831, its author not established; not a witness: `relation1831.p174.p230-231.what-it-is`). **label**: fact (what the source says).
+- **settles**: that a relation divides Varé's brigade: the 43e with Saint-Hilaire (again under Morand in the afternoon), the 55e with Vandamme.
+- **does not settle**: which is right: Thiébault, of the same division, has the whole brigade follow Vandamme (`thieb.p467.pointe-du-jour`, `thiebault3_1894.p462-463.augezd-sokolnitz`). The audit's own entry (HI.6 in `docs/history-audit-2026-12/READINGS.md`), with its second reader's correction, reads the same pages 212-213.
+- **bears on**: `FORMATIONS.vandamme.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.20 `six1934.t1.p67-68.beaumont`
+
+- **source**: `six1_1934`, t. I, pp. 67-68 (leaves n80, n81); images: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n80.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n81.jpg.
+- **quote** (read on: page image): «commandant la 3e division de dragons à la réserve de cavalerie [...] sous Murat, 26 août 1805 [...] à Austerlitz, 2 décembre»
+- **translation**: "commanding the 3rd dragoon division in the cavalry reserve, under Murat, 26 August 1805; at Austerlitz, 2 December"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: Six has Beaumont himself at Austerlitz with the 3rd dragoon division.
+- **does not settle**: whether he led it that day: Sokolov has Boyé command it, Beaumont being ill.
+- **bears on**: `FORMATIONS.c_cav.note`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.21 `six1934.t1.p81-82.bernadotte`
+
+- **source**: `six1_1934`, t. I, pp. 81-82 (leaves n94, n95); images: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n94.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n95.jpg.
+- **quote** (read on: page image): (Jean-Baptiste-Jules) «commandant le 1er Corps de la Grande Armée, 30 août 1805 [...] commanda la réserve au centre à Austerlitz»
+- **translation**: "commanding I Corps of the Grande Armée, 30 August 1805; commanded the reserve in the centre at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name and command; Six calls his troops "the reserve in the centre".
+- **does not settle**: that a source of 1805 calls I Corps the reserve (none read does).
+- **bears on**: `FORMATIONS.c_i.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.22 `six1934.t1.p87-88.berthier`
+
+- **source**: `six1_1934`, t. I, pp. 87-88 (leaves n100, n101); images: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n100.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n101.jpg.
+- **quote** (read on: page image): (Louis-Alexandre) «major général de la Grande Armée, 30 août 1805»
+- **translation**: "chief of staff of the Grande Armée, 30 August 1805"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his post.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.gqg.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.23 `six1934.t1.p94.bessieres`
+
+- **source**: `six1_1934`, t. I, p. 94 (leaf n107); image: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n107.jpg.
+- **quote** (read on: page image): (Jean-Baptiste) «commandant la cavalerie de la garde impériale à la Grande Armée, 30 août 1805; chargea les Russes en avant de Brunn, puis à Austerlitz»
+- **translation**: "commanding the cavalry of the Imperial Guard with the Grande Armée, 30 August 1805; charged the Russians before Brünn, then at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name; his command of the Guard's cavalry and his charge at Austerlitz.
+- **does not settle**: his command of the whole Guard (the return of 28 October and Sokolov).
+- **bears on**: `FORMATIONS.c_gd.commander`; `FORMATIONS.guard_cav.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.24 `six1934.t1.p141.bourcier`
+
+- **source**: `six1_1934`, t. I, p. 141 (leaf n154); image: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n154.jpg.
+- **quote** (read on: page image): (François-Antoine-Louis) «commandant la 4e division de dragons à la Grande Armée, 26 août 1805; servit à [...] Austerlitz»
+- **translation**: "commanding the 4th dragoon division of the Grande Armée, 26 August 1805; served at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name, his division's number, his presence.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.bourcier.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.25 `six1934.t1.p178.caffarelli`
+
+- **source**: `six1_1934`, t. I, p. 178 (leaf n191); image: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n191.jpg.
+- **quote** (read on: page image): (Marie-François-Auguste) «remplaça le général Bisson blessé, à la tête de la 1re division du 3e Corps sous Davout, 1er novembre 1805-4 février 1806; servit à Austerlitz»
+- **translation**: "replaced the wounded General Bisson at the head of the 1st division of III Corps under Davout, 1 November 1805 to 4 February 1806; served at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name, and the division: the 1st of III Corps.
+- **does not settle**: its attachment to Lannes on the day (Sokolov and the Bulletin).
+- **bears on**: `FORMATIONS.c_iii.note`; `FORMATIONS.caffarelli.desig`; `FORMATIONS.caffarelli.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.26 `six1934.t1.p240.claparede`
+
+- **source**: `six1_1934`, t. I, p. 240 (leaf n253); image: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n253.jpg.
+- **quote** (read on: page image): (Michel-Marie) «chargé de commander l'avant-garde (1re brigade) de cette division formée du 17e léger [...] défendit avec le 17e léger le mamelon dit du Santon à la bataille d'Austerlitz»
+- **translation**: "charged with the command of the advance guard (1st brigade) of this division, formed of the 17th light; with the 17th light defended the knoll called the Santon at the battle of Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: Claparède, general of brigade, on the Santon with the 17e légère.
+- **does not settle**: his strength there.
+- **bears on**: `FORMATIONS.santon.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.27 `six1934.t1.p296-297.davout`
+
+- **source**: `six1_1934`, t. I, pp. 296-297 (leaves n309, n310); images: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n309.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n310.jpg.
+- **quote** (read on: page image): (Louis-Nicolas) «commandant en chef le 3e Corps [...] Austerlitz où il commandait la droite»
+- **translation**: "commanding III Corps in chief; Austerlitz, where he commanded the right"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name and command.
+- **does not settle**: anything beyond these words.
+- **bears on**: `FORMATIONS.c_iii.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.28 `six1934.t1.p372-373.drouet`
+
+- **source**: `six1_1934`, t. I, pp. 372-373 (leaves n385, n386); images: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n385.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n386.jpg.
+- **quote** (read on: page image): (Drouet, comte d'Erlon, Jean-Baptiste) «puis la 1re division du 1er Corps de la Grande Armée, 29 août 1805; la 2e division, même Corps, 17 septembre [...] servit à Austerlitz»
+- **translation**: "then the 1st division of I Corps of the Grande Armée, 29 August 1805; the 2nd division, same corps, 17 September; served at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name; his division the 2nd of I Corps from 17 September.
+- **does not settle**: why the return of 28 October still has it the 1st.
+- **bears on**: `FORMATIONS.drouet.desig`; `FORMATIONS.drouet.commander`; `FORMATIONS.drouet.note`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.29 `six1934.t1.p411.duroc`
+
+- **source**: `six1_1934`, t. I, p. 411 (leaf n424); image: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n424.jpg.
+- **quote** (read on: page image): (entry of General Duroc) «remplaça Oudinot blessé comme commandant la division des grenadiers réunis, 17 novembre 1805, et servit en cette qualité à Austerlitz, 2 décembre»
+- **translation**: "replaced the wounded Oudinot as commander of the division of united grenadiers, 17 November 1805, and served in that capacity at Austerlitz, 2 December"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: in Six it is Duroc who commands the grenadiers at Austerlitz.
+- **does not settle**: how Oudinot, whom the Bulletin and Stutterheim name with them, shared the command.
+- **bears on**: `FORMATIONS.c_gren.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.30 `six1934.t1.p471.friant`
+
+- **source**: `six1_1934`, t. I, p. 471 (leaf n484); image: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n484.jpg.
+- **quote** (read on: page image): (Louis) «commandant la 2e division du 3e Corps (Davout) [...] se signala à Austerlitz»
+- **translation**: "commanding the 2nd division of III Corps (Davout); distinguished himself at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name, his division's number, his presence.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.friant.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.31 `six1934.t1.p563-564.hautpoul`
+
+- **source**: `six1_1934`, t. I, pp. 563-564 (leaves n576, n577); images: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n576.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n577.jpg.
+- **quote** (read on: page image): (Jean-Joseph) «commandant la 2e division de cuirassiers à la réserve de cavalerie [...] sous Murat, 24 août 1805»
+- **translation**: "commanding the 2nd cuirassier division in the cavalry reserve, under Murat, 24 August 1805"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name; his division is the 2nd "de cuirassiers" here.
+- **does not settle**: anything beyond these words.
+- **bears on**: `FORMATIONS.dhautpoul.desig`; `FORMATIONS.dhautpoul.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.32 `six1934.t1.p573.heudelet`
+
+- **source**: `six1_1934`, t. I, p. 573 (leaf n586); image: https://archive.org/download/dictionnaire-biographique-des-generaux-et-t-1/page/n586.jpg.
+- **quote** (read on: page image): (Étienne) «2e brigade, division Friant, 30 août 1805 [...] combattit à Austerlitz»
+- **translation**: "2nd brigade, Friant's division, 30 August 1805; fought at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: Heudelet a brigadier of Friant's at Austerlitz.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.friant.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.33 `six1934.t2.p2-3.kellermann`
+
+- **source**: `six2_1934`, t. II, pp. 2-3 (leaves n9, n10); images: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n9.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n10.jpg.
+- **quote** (read on: page image): (François-Étienne) «commandant la 3e division (cavalerie légère) au 1er Corps [...] sous Bernadotte, 17 septembre 1805 [...] blessé à Austerlitz»
+- **translation**: "commanding the 3rd division (light cavalry) in I Corps, under Bernadotte, 17 September 1805; wounded at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name; his light cavalry division belongs to I Corps.
+- **does not settle**: under whom it fought on the day (Murat in the orders, the Bulletin and Sokolov).
+- **bears on**: `FORMATIONS.c_cav.note`; `FORMATIONS.kellermann.desig`; `FORMATIONS.kellermann.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.34 `six1934.t2.p9.kister`
+
+- **source**: `six2_1934`, t. II, p. 9 (leaf n16); image: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n16.jpg.
+- **quote** (read on: page image): (Georges) «commandant la 1re brigade de la 2e division (Friant) à Austerlitz»
+- **translation**: "commanding the 1st brigade of the 2nd division (Friant) at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: Kister a brigadier of Friant's at Austerlitz.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.friant.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.35 `six1934.t2.p53-54.lannes`
+
+- **source**: `six2_1934`, t. II, pp. 53-54 (leaves n60, n61); images: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n60.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n61.jpg.
+- **quote** (read on: page image): (Jean) «puis le 5e corps [...] commanda l'aile gauche à Austerlitz»
+- **translation**: "then V Corps; commanded the left wing at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name and command.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.c_v.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.36 `six1934.t2.p98.legrand`
+
+- **source**: `six2_1934`, t. II, p. 98 (leaf n105); image: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n105.jpg.
+- **quote** (read on: page image): (Claude-Juste-Alexandre) «la 3e division [...] au 4e Corps [...] soutint l'effort de l'aile gauche russe à Austerlitz»
+- **translation**: "the 3rd division in IV Corps; bore the effort of the Russian left wing at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name, his division's number, his presence.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.legrand.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.37 `six1934.t2.p128.lochet`
+
+- **source**: `six2_1934`, t. II, p. 128 (leaf n135); image: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n135.jpg.
+- **quote** (read on: page image): (Pierre-Charles) «1re brigade de la 2e division (Friant) du 3e Corps de la Grande Armée, 29 août 1805; [...] à Austerlitz, 2 décembre 1805»
+- **translation**: "1st brigade of the 2nd division (Friant) of III Corps of the Grande Armée, 29 August 1805; at Austerlitz, 2 December 1805"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: Lochet a brigadier of Friant's at Austerlitz.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.friant.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.38 `six1934.t2.p223-224.morand`
+
+- **source**: `six2_1934`, t. II, pp. 223-224 (leaves n230, n231); images: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n230.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n231.jpg.
+- **quote** (read on: page image): (Charles-Antoine-Louis-Alexis) «commandant la 1re brigade de la 1re division (Saint-Hilaire) du 4e Corps de la Grande Armée, 30 août 1805; blessé d'un coup de feu à Austerlitz»
+- **translation**: "commanding the 1st brigade of the 1st division (Saint-Hilaire) of IV Corps of the Grande Armée, 30 August 1805; wounded by a shot at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: Morand a brigadier of Saint-Hilaire's at Austerlitz.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.sthilaire.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.39 `six1934.t2.p242-243.murat`
+
+- **source**: `six2_1934`, t. II, pp. 242-243 (leaves n249, n250); images: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n249.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n250.jpg.
+- **quote** (read on: page image): (Joachim) «commandant en chef la réserve de cavalerie de la Grande Armée [...] servit à Austerlitz»
+- **translation**: "commanding in chief the cavalry reserve of the Grande Armée; served at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name and command.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.c_cav.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.40 `six1934.t2.p249.nansouty`
+
+- **source**: `six2_1934`, t. II, p. 249 (leaf n256); image: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n256.jpg.
+- **quote** (read on: page image): (Étienne-Marie-Antoine Champion) «la 1re division des cuirassiers et carabiniers sous Murat [...] à Austerlitz»
+- **translation**: "the 1st division of cuirassiers and carabiniers under Murat; at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name; his division the 1st, of cuirassiers and carabiniers.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.nansouty.desig`; `FORMATIONS.nansouty.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.41 `six1934.t2.p267.ordener`
+
+- **source**: `six2_1934`, t. II, p. 267 (leaf n274); image: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n274.jpg.
+- **quote** (read on: page image): (Michel) «commanda la cavalerie de la garde à la Grande Armée, 28 août 1805; grièvement blessé à Austerlitz»
+- **translation**: "commanded the cavalry of the Guard with the Grande Armée, 28 August 1805; badly wounded at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: Ordener too is given the Guard's cavalry, as in Sokolov.
+- **does not settle**: how the command was shared with Bessières.
+- **bears on**: `FORMATIONS.guard_cav.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.42 `six1934.t2.p275-276.oudinot`
+
+- **source**: `six2_1934`, t. II, pp. 275-276 (leaves n282, n283); images: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n282.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n283.jpg.
+- **quote** (read on: page image): (Nicolas-Charles) «commandant la 1re division (grenadiers réunis) du 5e Corps [...] sous Lannes, 29 août [...] eut la cuisse traversée par une balle à Hollabrunn et fut remplacé dans son commandement par Duroc, 16 novembre 1805»
+- **translation**: "commanding the 1st division (united grenadiers) of V Corps, under Lannes, 29 August; had his thigh pierced by a ball at Hollabrunn and was replaced in his command by Duroc, 16 November 1805"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name; the grenadiers' division; that Duroc replaced him from 16 November. The entry does not name Austerlitz for him.
+- **does not settle**: whether he took the command again (Stutterheim, `stutterheim1806fr.p77.oudinot-retabli`; the Bulletin, `corr11_1863.p450.reserve-defined`).
+- **bears on**: `FORMATIONS.c_gren.desig`; `FORMATIONS.c_gren.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.43 `six1934.t2.p347.rapp`
+
+- **source**: `six2_1934`, t. II, p. 347 (leaf n354); image: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n354.jpg.
+- **quote** (read on: page image): (Jean) «culbuta la garde impériale russe, fit prisonnier le prince Repnin et fut blessé à Austerlitz»
+- **translation**: "overthrew the Russian Imperial Guard, took Prince Repnin prisoner and was wounded at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: Rapp's charge at Austerlitz.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.guard_cav.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.44 `six1934.t2.p373-374.rivaud`
+
+- **source**: `six2_1934`, t. II, pp. 373-374 (leaves n380, n381); images: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n380.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n381.jpg.
+- **quote** (read on: page image): (Rivaud de la Raffinière, Olivier Macoux) «commandant la 2e division du 1er Corps sous Bernadotte [...], 30 août 1805; commandant la 1re division (8e, 45e et 54e de ligne) au même corps d'armée, 17 septembre; servit [...] Austerlitz»
+- **translation**: "commanding the 2nd division of I Corps under Bernadotte, 30 August 1805; commanding the 1st division (8th, 45th and 54th of the line) in the same corps, 17 September; served at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name; his division the 1st of I Corps from 17 September, of the 8e, 45e and 54e.
+- **does not settle**: why the return of 28 October still has it the 2nd.
+- **bears on**: `FORMATIONS.rivaud.desig`; `FORMATIONS.rivaud.commander`; `FORMATIONS.rivaud.note`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.45 `six1934.t2.p413-414.saint-hilaire`
+
+- **source**: `six2_1934`, t. II, pp. 413-414 (leaves n420, n421); images: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n420.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n421.jpg.
+- **quote** (read on: page image): (Louis-Vincent-Joseph Le Blond) «du 4e Corps de la Grande Armée sous Soult, 29 août 1805; se signala à la prise du plateau de Pratzen près d'Austerlitz et y fut blessé»
+- **translation**: "of IV Corps of the Grande Armée under Soult, 29 August 1805; distinguished himself at the taking of the plateau of Pratzen near Austerlitz and was wounded there"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name; his division of IV Corps; its part in taking the plateau.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.sthilaire.commander`; `FORMATIONS.sthilaire.role`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.46 `six1934.t2.p465-466.songis`
+
+- **source**: `six2_1934`, t. II, pp. 465-466 (leaves n472, n473); images: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n472.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n473.jpg.
+- **quote** (read on: page image): (Nicolas-Marie) «premier inspecteur général de l'artillerie [...] commandant en chef l'artillerie [...] de la Grande Armée, 30 août 1805»
+- **translation**: "first inspector-general of the artillery; commanding in chief the artillery of the Grande Armée, 30 August 1805"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his post.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.gqg.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.47 `six1934.t2.p470.soules`
+
+- **source**: `six2_1934`, t. II, p. 470 (leaf n477); image: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n477.jpg.
+- **quote** (read on: page image): (Jérôme) «général de brigade commandant le régiment des chasseurs à pied de la garde impériale, 17 octobre 1804; servit à la Grande Armée, 1805-1807»
+- **translation**: "general of brigade commanding the regiment of foot chasseurs of the Imperial Guard, 17 October 1804; served with the Grande Armée, 1805-1807"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name, and his command of the Guard's foot chasseurs.
+- **does not settle**: that he commanded all the Guard's foot at Austerlitz (Sokolov has it so); Austerlitz is not named here.
+- **bears on**: `FORMATIONS.guard_inf.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.48 `six1934.t2.p471-472.soult`
+
+- **source**: `six2_1934`, t. II, pp. 471-472 (leaves n478, n479); images: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n478.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n479.jpg.
+- **quote** (read on: page image): (Nicolas-Jean de Dieu) «commandant le 4e Corps de la Grande Armée, 26 août [...] commanda le centre à Austerlitz et s'empara du plateau de Pratzen, 2 décembre»
+- **translation**: "commanding IV Corps of the Grande Armée, 26 August; commanded the centre at Austerlitz and took the plateau of Pratzen, 2 December"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name and command; Six has him command the centre.
+- **does not settle**: whose word "the centre" is: the Bulletin gives Soult the right and Bernadotte the centre (`corr11.9541.p449`).
+- **bears on**: `FORMATIONS.c_iv.commander`; `FORMATIONS.c_iv.role`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.49 `six1934.t2.p481-482.suchet`
+
+- **source**: `six2_1934`, t. II, pp. 481-482 (leaves n488, n489); images: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n488.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n489.jpg.
+- **quote** (read on: page image): (Louis-Gabriel) «devenue 3e division du 5e Corps sous Lannes, 10 octobre; servit à Ulm, Hollabrunn, Austerlitz»
+- **translation**: "become the 3rd division of V Corps under Lannes, 10 October; served at Ulm, Hollabrunn, Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name, his division's number, his presence.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.suchet.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.50 `six1934.t2.p493.thiebault`
+
+- **source**: `six2_1934`, t. II, p. 493 (leaf n500); image: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n500.jpg.
+- **quote** (read on: page image): «commandant la 2e brigade de la division Saint-Hilaire à la place de D'Aultanne, 25 septembre; blessé [...] à Austerlitz»
+- **translation**: "commanding the 2nd brigade of Saint-Hilaire's division in D'Aultanne's place, 25 September; wounded at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: Thiébault a brigadier of Saint-Hilaire's at Austerlitz.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.sthilaire.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.51 `six1934.t2.p528.vandamme`
+
+- **source**: `six2_1934`, t. II, p. 528 (leaf n535); image: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n535.jpg.
+- **quote** (read on: page image): (Dominique-Joseph-René) «la 2e division du 4e Corps de la Grande Armée sous Soult, 23 août 1805; [...] enleva le plateau de Pratzen à la bataille d'Austerlitz»
+- **translation**: "the 2nd division of IV Corps of the Grande Armée under Soult, 23 August 1805; carried the plateau of Pratzen at the battle of Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name, his division's number, its part in taking the plateau.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.vandamme.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.52 `six1934.t2.p532.vare`
+
+- **source**: `six2_1934`, t. II, p. 532 (leaf n539); image: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n539.jpg.
+- **quote** (read on: page image): (Louis-Prix) «commandant la 3e brigade de la division Saint-Hilaire au 4e Corps de la Grande Armée, 12 septembre 1805; servit à Austerlitz»
+- **translation**: "commanding the 3rd brigade of Saint-Hilaire's division in IV Corps of the Grande Armée, 12 September 1805; served at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: Varé a brigadier of Saint-Hilaire's at Austerlitz.
+- **does not settle**: with which division he fought.
+- **bears on**: `FORMATIONS.sthilaire.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.53 `six1934.t2.p564-565.walther`
+
+- **source**: `six2_1934`, t. II, pp. 564-565 (leaves n571, n572); images: https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n571.jpg, https://archive.org/download/dictionnaire-biographique-des-generaux-t-2-images/page/n572.jpg.
+- **quote** (read on: page image): (Frédéric-Henri) «commandant la 2e division de dragons à la réserve de cavalerie de la Grande Armée, 26 août 1805; [...] blessé à Austerlitz»
+- **translation**: "commanding the 2nd dragoon division in the cavalry reserve of the Grande Armée, 26 August 1805; wounded at Austerlitz"
+- **grade**: C (a later biographical dictionary; its sources for the entry are not on the page). **label**: fact (what the source says).
+- **settles**: his name, his division's number, his presence.
+- **does not settle**: What he did on the day beyond these words; the entry names no source for them.
+- **bears on**: `FORMATIONS.walther.desig`; `FORMATIONS.walther.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.54 `kutuzov1951.p542.index-bagration`
+
+- **source**: `kutuzov1951`, p. 542 (index of names) (leaf n574); image: https://archive.org/download/20250102_20250102_1833/page/n574.jpg.
+- **quote** (read on: page image): «Багратион, Петр Иванович (1765—1812), князь [...] с ноября 1805 г. генерал-лейтенант»
+- **translation**: "Bagration, Pyotr Ivanovich (1765-1812), prince; from November 1805 lieutenant-general"
+- **grade**: C (the editors' index of names, 1951; not a document of 1805). **label**: fact (what the source says).
+- **settles**: his name and rank.
+- **does not settle**: What he did on the day beyond these words; whose hand the entry is, the editors' of 1951.
+- **bears on**: `FORMATIONS.bag.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.55 `kutuzov1951.p544.index-buxhowden`
+
+- **source**: `kutuzov1951`, p. 544 (index of names) (leaf n576); image: https://archive.org/download/20250102_20250102_1833/page/n576.jpg.
+- **quote** (read on: page image): «Буксгевден, Федор Федорович (1750—1811), граф — генерал от инфантерии; [...] при Аустерлице командовал левым крылом Соединенной армии»
+- **translation**: "Buxhowden, Fyodor Fyodorovich (1750-1811), count, general of infantry; at Austerlitz commanded the left wing of the combined army"
+- **grade**: C (the editors' index of names, 1951; not a document of 1805). **label**: fact (what the source says).
+- **settles**: his rank and command.
+- **does not settle**: his German forenames (`hennerhyn1892.p31.buxhowden`).
+- **bears on**: `FORMATIONS.buxhowden.desig`; `FORMATIONS.buxhowden.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.56 `kutuzov1951.p545.index-weyrother`
+
+- **source**: `kutuzov1951`, p. 545 (index of names) (leaf n577); image: https://archive.org/download/20250102_20250102_1833/page/n577.jpg.
+- **quote** (read on: page image): «Вейротер фон (Вейнротер, Вайнрот), Франц (1755—1806) — генерал-майор австрийской армии; [...] в ноябре 1805 г. выполнял обязанности генерал-квартирмейстера Соединенной русско-австрийской армии»
+- **translation**: "Weyrother, Franz von (1755-1806), major-general of the Austrian army; in November 1805 acted as quartermaster-general of the combined Russo-Austrian army"
+- **grade**: C (the editors' index of names, 1951; not a document of 1805). **label**: fact (what the source says).
+- **settles**: his name, rank and post.
+- **does not settle**: that the plan was his (`sokolov2006.p36.allies-and-orders`).
+- **bears on**: `FORMATIONS.ahq.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.57 `kutuzov1951.p549.index-dokhturov`
+
+- **source**: `kutuzov1951`, p. 549 (index of names) (leaf n581); image: https://archive.org/download/20250102_20250102_1833/page/n581.jpg.
+- **quote** (read on: page image): «Дохтуров (Докторов), Дмитрий Сергеевич (1756—1816) [...] в 1805 г. генерал-лейтенант»
+- **translation**: "Dokhturov, Dmitry Sergeyevich (1756-1816); in 1805 lieutenant-general"
+- **grade**: C (the editors' index of names, 1951; not a document of 1805). **label**: fact (what the source says).
+- **settles**: his name and rank.
+- **does not settle**: What he did on the day beyond these words; whose hand the entry is, the editors' of 1951.
+- **bears on**: `FORMATIONS.dok.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.58 `kutuzov1951.p551.index-kamensky`
+
+- **source**: `kutuzov1951`, p. 551 (index of names) (leaf n583); image: https://archive.org/download/20250102_20250102_1833/page/n583.jpg.
+- **quote** (read on: page image): «Каменский 1-й, Сергей Михайлович (1771—1835), граф [...] в 1805 г. генерал-майор, шеф Фанагорийского гренадерского полка»
+- **translation**: "Kamensky 1st, Sergey Mikhailovich (1771-1835), count; in 1805 major-general, chief of the Fanagoria grenadier regiment"
+- **grade**: C (the editors' index of names, 1951; not a document of 1805). **label**: fact (what the source says).
+- **settles**: his name and rank.
+- **does not settle**: What he did on the day beyond these words; whose hand the entry is, the editors' of 1951.
+- **bears on**: `FORMATIONS.kamensky.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.59 `kutuzov1951.p552.index-kienmayer`
+
+- **source**: `kutuzov1951`, p. 552 (index of names) (leaf n584); image: https://archive.org/download/20250102_20250102_1833/page/n584.jpg.
+- **quote** (read on: page image): «Кинмейер, Михаэль (1755—1828) [...] в 1805 г. фельдмаршал-лейтенант»
+- **translation**: "Kienmayer, Michael (1755-1828); in 1805 Feldmarschall-Leutnant"
+- **grade**: C (the editors' index of names, 1951; not a document of 1805). **label**: fact (what the source says).
+- **settles**: his name and rank.
+- **does not settle**: What he did on the day beyond these words; whose hand the entry is, the editors' of 1951.
+- **bears on**: `FORMATIONS.kienmayer.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.60 `kutuzov1951.p553.index-constantine`
+
+- **source**: `kutuzov1951`, p. 553 (index of names) (leaf n585); image: https://archive.org/download/20250102_20250102_1833/page/n585.jpg.
+- **quote** (read on: page image): «Константин Павлович (1779—1831), цесаревич, великий князь [...] в войнах с Францией в 1805—1807 гг. командовал гвардией»
+- **translation**: "Constantine Pavlovich (1779-1831), Tsesarevich, grand duke; in the wars with France of 1805-1807 commanded the Guard"
+- **grade**: C (the editors' index of names, 1951; not a document of 1805). **label**: fact (what the source says).
+- **settles**: his name and command.
+- **does not settle**: What he did on the day beyond these words; whose hand the entry is, the editors' of 1951.
+- **bears on**: `FORMATIONS.constantine.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.61 `kutuzov1951.p554.index-langeron`
+
+- **source**: `kutuzov1951`, p. 554 (index of names) (leaf n586); image: https://archive.org/download/20250102_20250102_1833/page/n586.jpg.
+- **quote** (read on: page image): «Ланжерон, Александр Федорович (1763—1831), граф [...] с 1800 г. по 1806 г. в чине генерал-лейтенанта [...] шеф Ряжского мушкетерского полка; в войне 1805 г. командовал колонной в корпусе Ф. Ф. Буксгевдена»
+- **translation**: "Langeron, Alexander Fyodorovich (1763-1831), count; from 1800 to 1806 in the rank of lieutenant-general, chief of the Ryazhsk musketeer regiment; in the war of 1805 commanded a column in Buxhowden's corps"
+- **grade**: C (the editors' index of names, 1951; not a document of 1805). **label**: fact (what the source says).
+- **settles**: his rank and command; he was chief of the Ryazhsk regiment.
+- **does not settle**: his French forenames and birth (`rbs1914.p60-61.langeron`).
+- **bears on**: `FORMATIONS.lang.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.62 `kutuzov1951.p555.index-liechtenstein`
+
+- **source**: `kutuzov1951`, p. 555 (index of names) (leaf n587); image: https://archive.org/download/20250102_20250102_1833/page/n587.jpg.
+- **quote** (read on: page image): «Лихтенштейн, Иоганн (1760—1836), князь [...] в 1805 г. фельдмаршал-лейтенант [...]; под Аустерлицем командовал 5-й кавалерийской сводной колонной»
+- **translation**: "Liechtenstein, Johann (1760-1836), prince; in 1805 Feldmarschall-Leutnant; at Austerlitz commanded the 5th, combined cavalry, column"
+- **grade**: C (the editors' index of names, 1951; not a document of 1805). **label**: fact (what the source says).
+- **settles**: his name, rank and command.
+- **does not settle**: What he did on the day beyond these words; whose hand the entry is, the editors' of 1951.
+- **bears on**: `FORMATIONS.lich.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.63 `kutuzov1951.p557.index-miloradovich`
+
+- **source**: `kutuzov1951`, p. 557 (index of names) (leaf n589); image: https://archive.org/download/20250102_20250102_1833/page/n589.jpg.
+- **quote** (read on: page image): «Милорадович, Михаил Андреевич (1771—1825), граф [...] с ноября 1805 г. генерал-лейтенант»
+- **translation**: "Miloradovich, Mikhail Andreyevich (1771-1825), count; from November 1805 lieutenant-general"
+- **grade**: C (the editors' index of names, 1951; not a document of 1805). **label**: fact (what the source says).
+- **settles**: his name and rank.
+- **does not settle**: What he did on the day beyond these words; whose hand the entry is, the editors' of 1951.
+- **bears on**: `FORMATIONS.milo.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.64 `kutuzov1951.p560.index-przybyszewski`
+
+- **source**: `kutuzov1951`, p. 560 (index of names) (leaf n592); image: https://archive.org/download/20250102_20250102_1833/page/n592.jpg.
+- **quote** (read on: page image): «Пржибышевский (Пршибышевский), Игнатий Яковлевич (род. в 1755 г.) — генерал-лейтенант; [...] при Аустерлице командовал 3-й колонной»
+- **translation**: "Przybyszewski, Ignaty Yakovlevich (born 1755), lieutenant-general; at Austerlitz commanded the 3rd column"
+- **grade**: C (the editors' index of names, 1951; not a document of 1805). **label**: fact (what the source says).
+- **settles**: his name, rank and command.
+- **does not settle**: What he did on the day beyond these words; whose hand the entry is, the editors' of 1951.
+- **bears on**: `FORMATIONS.prz.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.65 `rbs1908.p449-450.buxhowden`
+
+- **source**: `rbs1908`, pp. 449-450 (leaves n456, n457); images: https://archive.org/download/russkijbiograficheskijslovart3beta44/page/n456.jpg, https://archive.org/download/russkijbiograficheskijslovart3beta44/page/n457.jpg.
+- **quote** (read on: page image): (p. 449) «Буксгевденъ, Ѳеодоръ Ѳеодоровичъ, впослѣдствіи графъ, генералъ отъ-инфантеріи, род. 2 сентября 1750 г. [...] ум. 23 августа 1811 г.»; (p. 450) «Здѣсь Буксгевденъ командовалъ лѣвымъ флангомъ арміи»
+- **translation**: "Buxhowden, Fyodor Fyodorovich, later count, general of infantry, born 2 September 1750, died 23 August 1811"; "here [at Austerlitz] Buxhowden commanded the left flank of the army"
+- **grade**: C (a later national biography). **label**: fact (what the source says).
+- **settles**: his rank, his dates and his command of the left.
+- **does not settle**: his German forenames.
+- **bears on**: `FORMATIONS.buxhowden.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.66 `rbs1914.p60-61.langeron`
+
+- **source**: `rbs1914`, pp. 60-61 (leaves n65, n66); images: https://archive.org/download/russkijbiograficheskijslovart10lab53/page/n65.jpg, https://archive.org/download/russkijbiograficheskijslovart10lab53/page/n66.jpg.
+- **quote** (read on: page image): (p. 60) «Ланжеронъ, Людовикъ-Александръ-Андро (Louis Alexandre Andrault chevalier comte de Langéron [...]), графъ, генералъ-отъ-инфантеріи, род. въ Парижѣ 13 января 1763 г. [...] Наступившая во Франціи революція побудила Ланжерона [...] покинуть родину и искать убѣжища въ чужихъ государствахъ [...] въ 1790 г. поступилъ на службу императрицы Екатерины II»
+- **translation**: "Langeron, Louis Alexandre Andrault, chevalier, count of; general of infantry, born in Paris 13 January 1763. The revolution in France moved Langeron to leave his country and seek refuge in foreign states; in 1790 he entered the service of the Empress Catherine II" (p. 61: lieutenant-general from 28 November 1798; in 1805 he commanded the 2nd column in Buxhowden's army)
+- **grade**: C (a later national biography). **label**: fact (what the source says).
+- **settles**: his French name and birth, his leaving France at the revolution and his Russian service; his rank and the 2nd column in 1805.
+- **does not settle**: anything beyond these words.
+- **bears on**: `FORMATIONS.lang.commander`; `FORMATIONS.lang.staff`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S13.67 `hennerhyn1892.p31.buxhowden`
+
+- **source**: `hennerhyn1892`, p. 31 (leaf n30); image: https://archive.org/download/12018418bsb/page/n30.jpg.
+- **quote** (read on: page image): «Buxhöwden, Friedrich Wilhelm, Graf von, russ. General (g. 14./9. 1750, † 23./8. 1811)»
+- **translation**: "Buxhöwden, Friedrich Wilhelm, Count von, Russian general (born 14 September 1750, died 23 August 1811)"
+- **grade**: C (the name index of a general history, 1892). **label**: fact (what the source says).
+- **settles**: his German forenames; the same man as the Russian dictionary's Fyodor Fyodorovich by the year of birth and the day of death.
+- **does not settle**: his command.
+- **bears on**: `FORMATIONS.buxhowden.commander`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.

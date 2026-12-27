@@ -818,6 +818,8 @@ Read on the page images (IIIF, k = the hOCR page index); the hOCR text layer was
 - **status**: read on the page images. Second-read on its page image by a machine reader, 14 October 2026 (roadmap step 4, `second-reading.md`): agrees; adjudicated: record needs correction.
 
 ### 6.6 `md1844.p256-257.tolstoy-corps`: the Ryazan regiment with Tolstoy's corps in Swedish Pomerania (pp. 256-257, k = 269-270)
+- **source**: `mikhailovsky1844`, pp. 256-257; images: https://iiif.archive.org/iiif/1805-.-bmk-brz$269/full/1100,/0/default.jpg, https://iiif.archive.org/iiif/1805-.-bmk-brz$270/full/1100,/0/default.jpg
+  (the line added, and both page images opened again, 27 December 2026).
 - **quote**: (p. 256) "корпусъ Графа Толстаго отправился моремъ изъ Кронштата и Ревеля въ Шведскую Померанію. Въ составѣ его были полки
   Лейбъ-кирасирскій Его Величества, Курляндскій драгунскій, / (p. 257) Изюмскій гусарскій, два казачьи, Лейбъ-казачья Уральская сотня,
   Павловскій и Санктъ-Петербургскій гренадерскіе, Бѣлозерскій, Рязанскій и Кексгольмскій мушкетерскіе, 3-й морской, 1-й и 20-й егерскіе,

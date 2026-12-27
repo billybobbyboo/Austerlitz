@@ -1,5 +1,161 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · The units' details checked against the pages (a data task)
+
+**Status: #130.** It starts from `main` with the history audit's three open questions merged (#128, `0dac70d`); PR 0 of the December 2026 plan (#129, `f2dde76`), which changed no part of the build, was merged into it. The owner asked for it on 27 December 2026: "yes, start on the formations once #128 is merged".
+The task: the 111 statements in the units' details that no source had been checked for (`docs/step4-evidence/inventory.json`, class "formation": commanders, staffs, designations, each unit's part in the battle, and the notes). **No position, grade or hour changes, and no event is added. One strength changes, on the owner's word of the same day ("santon can go to 1,450"): the Santon's, 1,600 to 1,450.**
+
+- **All 111 now have a claim** (every one is in the table below): 82 fact, 13 attributed, 9 disputed, 4 interpretation, 3 design. None is left unchecked. 495 of 742 statements have a claim of their own now (384 before), 73 have one by class, 174 are unchecked.
+- **Seven texts are corrected**, because the pages do not say what they said (was and is in the first table):
+  - *The Guard infantry's commander.* The field named its two regiments, not a person. It now names General Soulès, whom Sokolov has in command of the Guard's foot; Six gives him the foot chasseurs only, so it is "attributed". The regiments move to the staff line.
+  - *The Santon's strength, and its note.* The note credited 1,600 men to a "Tvarožná municipal history". The municipality's pages on 1805 and its history give no number, and no page read gives 1,600. The map now draws 1,450, the 17e Légère's men under arms on 22 November (Sokolov, t. II, p. 183), and the note says that this is no return of 2 December. Suchet's division stays at 7,000, which includes the regiment, so its battalions off the hill count 5,550 (5,400 until now, derived). The first commit of this pull request kept 1,600 and put the question to the owner. The words on Stutterheim are only shortened.
+  - *The Allied army's note.* Its range, "73,000–89,000 with 278–334 guns", is in no source read. It now gives each author's own figure: Schönhals 82,575, Sokolov about 80,000 with 318 guns and later 330, Duffy 80,000-87,000 with 278.
+  - *Bernadotte's corps.* "No source read calls the corps the general reserve" was no longer true: Six's dictionary (1934) has him command "la réserve au centre". It now says that no account of the time does.
+  - *Przybyszewski's part.* He attacks the Sokolnitz castle; no account read names the pheasantry as his. (The phase line on it was corrected in the same way on 25 December 2026.)
+  - *The IV Column's mixture.* "or fourteen Russian (WarHistory)" is taken out: a web article that was never read and cannot be found now, against twelve battalions in Stutterheim, Schönhals and Sokolov alike. The appearance table's note on Miloradovich's battalions, which rested on it too, now cites Sokolov's rows; how the battalions are drawn does not change.
+- **Nine are disputed**, each with its sides: whether Soult had the centre or the right (`c_iv.role`); which of Varé's regiments went with Vandamme (`vandamme.staff`); whom the Russian Guard struck (`vandamme.role`); the numbers of Rivaud's and Drouet's divisions, which the return of 28 October gives the other way round from Sokolov and Six (`rivaud.desig`, `drouet.desig`); Oudinot or Duroc at the head of the grenadiers (`c_gren.commander`); how far Kutuzov commanded (`ahq.commander`); Kamensky's second regiment (`kamensky.strengthNote`); what held up the IV Column (`col4.note`).
+- **Readings**: 67 new entries, `docs/step4-evidence/readings.md` section S13, which also names the earlier entries cited. Five works added to the sources: Six's dictionary of French generals (two volumes, 1934), two volumes of the Russian biographical dictionary (1908, 1914) and Henne am Rhyn's register (1892). Six and Sokolov are or may be in copyright, so only the words needed are quoted and no page image is kept here. One earlier entry (Mikhailovsky-Danilevsky, pp. 256-257) had no line giving its page addresses; its pages were opened again and the line added.
+  **Every reader was a machine reader; no person has read these pages.** The 67 new quotations were compared by script with each scan's own text layer, and those that differed by more than the scan's misreadings were read again on the page image.
+- **Left as it is, and why**: the 174 statements still unchecked are not the units' (24 on places, 32 of their facts, 20 of their reasons, 14 on the plans, 48 on the tracks' acts, 27 timing notes, 9 on method). The strength notes of the IV Column and of Miloradovich still list "WarHistory" among other counts; their claims already say that those figures were not read.
+- **What it does to the map**: the Guard infantry's commander and the Santon's strength are all that the map layer can show. The 16 label motions of `tools/stage8/label-motion.js` give the same counts, and the three maps at every full hour the same labels in the same places (`tools/post-audit/desktop-same.js`, 1440 x 900; only the two words in the order of battle differ), on `main`'s build and this one. The Santon detachment and Suchet's division are drawn with as many battalions as before. No limit was touched.
+- **Declarations changed: four** (FORMATIONS, APPEARANCE_SOURCES, COMPOSITION's one note, STATEMENT_CLAIMS); the other 139 identical. No statement with an hour in it changed, so `check:chronology`'s rows stand as reviewed.
+- **Longer texts**: three, by 13, 6 and 2 characters (Bernadotte's corps, the Guard infantry's staff, the Allied army's note); four are shorter.
+- **What stays uncertain**: the Santon's number on the day; Soulès's command beyond the chasseurs; each of the nine disputes; what the French generals' posts of 28 October, the date of the one army return read, had become by 2 December, where no later source names them.
+- **`check:data`'s reference** moved: was `archive/history3-44abc7a3.html`; is `archive/details-bb24b4fb.html`, this build.
+- **Build**: `austerlitz-command-map.html` 3,489,594 bytes, md5 `bb24b4fbb7be32c2c6cc28349e395b82` (`main`: 3,429,896, `9718efbc...`); `check:baseline`'s recorded hash moved to it.
+- **Verified** (here on Chromium 159; GitHub's is 141, on which the browser checks and their limits were set): `npm test`, nine suites, the height guard and the dead-code check, exit 0 on the committed build; `check:chronology`, 0 errors, two named conflicts as before; `check:data`, 143 declarations identical to the new reference, and against the last one the four named above; `check:baseline`; every changed statement compared word for word with `main`'s text; the label motions and the hourly views on both builds, as above.
+- **Not verified**: no person has read the pages or looked at the map; no phone or other device was used. The browser checks and the full visual check are GitHub's to decide.
+
+**The seven corrected texts, the one strength, and one note of the appearance table.** Only the changed passages stand here; the rest of each is as it was.
+
+| statement | was | is | claim | page |
+|---|---|---|---|---|
+| `FORMATIONS.guard_inf.commander` | Grenadiers and Chasseurs à pied | Gen. de brigade Jérôme Soulès | attributed | Sokolov t. II, p. 193; Six t. II, p. 470 |
+| `FORMATIONS.guard_inf.staff` | With the Grenadiers of the Italian Royal Guard | Grenadiers and Chasseurs à pied; Italian Royal Guard | fact | Alombert & Colin t. IV, "Situations", pp. 744-745; Sokolov t. II, p. 193 |
+| `FORMATIONS.santon.strengthNote` | about 1,600 infantry of the 17e Légère with 18 guns, this map's working figure (Tvarožná municipal history); Duffy's order of battle names the 17e Légère on the Santon without its strength or guns (1977, p. 181), and Sokolov gives its 18 guns, taken from the Austrian arsenals (t. II, p. 184). Stutterheim (1806), an officer of the Allied army present on the day, names the 27th | 1,450 infantry of the 17e Légère, under arms on 22 November (Sokolov, t. II, p. 183), with 18 guns taken from the Austrian arsenals (p. 184); no return of 2 December is read. Duffy's order of battle names the 17e Légère on the Santon without its strength or guns (1977, p. 181). Stutterheim (1806), present in the Allied army, names the 27th | attributed | Sokolov t. II, pp. 183-184; the municipality's page: register section S13 |
+| `FORMATIONS.santon.strength` (not a statement) | 1600 | 1450 | - | Sokolov t. II, p. 183 |
+| `FORMATIONS.c_i.note` | No source read calls the corps the general reserve. | No account of the time read calls the corps the general reserve. | attributed | Six t. I, pp. 81-82; the rest as in the last table |
+| `FORMATIONS.ahq.note` | Allied strength is variously given as 73,000–89,000 with 278–334 guns: Schönhals's table sums to 82,575, and Duffy gives 80,000-87,000 with 278 pieces (read on his text layer) | Allied strength is variously given: Schönhals's table sums to 82,575, Sokolov has about 80,000 with 318 guns, then 330, and Duffy 80,000-87,000 with 278 (read on his text layer) | attributed | Sokolov t. II, p. 200; Schönhals 1873 p. 178; Correspondance t. XI, p. 452; Duffy (text layer) |
+| `FORMATIONS.prz.role` | Attacks the Sokolnitz castle and pheasantry; surrounded and destroyed as a formation. | Attacks the Sokolnitz castle; surrounded and destroyed as a formation. | attributed | Kutuzov 1951 pp. 269-270; Sokolov t. II, pp. 65-66 |
+| `FORMATIONS.col4.mixedNote` | fifteen Austrian battalions and twelve Russian (Stutterheim 1806; Schönhals 1873), or fourteen Russian (WarHistory) | fifteen Austrian battalions and twelve Russian (Stutterheim 1806; Schönhals 1873) | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 p. 177; Sokolov t. II, pp. 195-199 |
+| `COMPOSITION.milo.note` (not a statement) | as Stutterheim's 'douze bataillons russes' (stutterheim1806fr, p. 51); this reconstruction keeps WarHistory's fourteen beside them: the count is disputed | as Stutterheim's 'douze bataillons russes' (stutterheim1806fr, p. 51) and Sokolov's rows (sokolov2006, t. II, p. 196; the sum derived) | - | Sokolov t. II, p. 196 |
+
+**Every statement that gained a claim (111), with its pages.** Long texts are cut at "[...]"; the full words are in `data.js`. In quotation marks, the side each work takes in a dispute. "M-D" is Mikhailovsky-Danilevsky, "RBS" the Russian biographical dictionary.
+
+| unit | statement | its words | claim | pages |
+|---|---|---|---|---|
+| `gqg` | designation | G.Q.G. | design | (none needed) |
+| `gqg` | commander | Emperor Napoleon I | fact | Alombert & Colin t. IV, 'Situations', pp. 711, 714; Sokolov t. II, p. 182 |
+| `gqg` | staff | Marshal Berthier, chief of staff. Gen. Songis commanding the artillery. | fact | Alombert & Colin t. IV, 'Situations', pp. 711, 714; Sokolov t. II, p. 182; Six t. I, pp. 87-88; Six t. II, pp. 465-466 |
+| `gqg` | source of the army's strength | Duffy 1977, nominal; Sokolov 2006, 72,500 | attributed | Sokolov t. II, p. 193; Duffy pp. 179-185 and the narrative (text layer) |
+| `gqg` | note | About 73,000 French of all arms with 139 guns: an army total, not the headquarters' own. Duffy (1977) gives a [...] | attributed | Sokolov t. II, p. 193; Schönhals 1873 p. 156; M-D 1844 p. 171; Duffy pp. 179-185 and the narrative (text layer) |
+| `c_iv` | designation | IV Corps | fact | Alombert & Colin t. IV, 'Situations', pp. 726-728; Sokolov t. II, pp. 186-188 |
+| `c_iv` | commander | Marshal Nicolas Soult | fact | Alombert & Colin t. IV, 'Situations', pp. 726-728; Sokolov t. II, pp. 186-188; Six t. II, pp. 471-472 |
+| `c_iv` | part in the battle | The centre assault. Two divisions storm the Pratzen; the third holds the lower Goldbach. | disputed | Six t. II, pp. 471-472 ("Soult commanded the centre"); Correspondance t. XI no. 9541, p. 449 ("Soult had the right; the centre was Bernadotte's"); Marbot t. I, p. 260 ("the centre was Soult's and Bernadotte's troops together"); Correspondance t. XI no. 9541, pp. 449-450 |
+| `heightguns` | designation | Batteries on the plateau | design | (none needed) |
+| `heightguns` | commander | Corps and Guard artillery | fact | Schönhals 1873 p. 168; M-D 1844 pp. 203-204 |
+| `heightguns` | part in the battle | Fires from the captured plateau into the rear of the Allied left, and later onto the Augezd defile and the [...] | interpretation | Schönhals 1873 p. 168; M-D 1844 pp. 203-204; Stutterheim (German) p. 78 |
+| `sthilaire` | designation | 1re Div., IV Corps | fact | Alombert & Colin t. IV, 'Situations', pp. 726-728; Sokolov t. II, pp. 186-188 |
+| `sthilaire` | commander | Gen. de division Louis Vincent de Saint-Hilaire | fact | Alombert & Colin t. IV, 'Situations', pp. 726-728; Sokolov t. II, pp. 186-188; Six t. II, pp. 413-414 |
+| `sthilaire` | staff | Brigades: Morand · Thiébault · Varé | fact | Alombert & Colin t. IV, 'Situations', pp. 726-728; Sokolov t. II, pp. 186-188; Six t. II, pp. 223-224; Six t. II, p. 493; Six t. II, p. 532 |
+| `sthilaire` | part in the battle | Right-hand assault division against the Pratzeberg; later the hinge of the wheel south. | interpretation | Thiébault t. III, p. 467; Thiébault t. III, pp. 462-463; Six t. II, pp. 413-414 |
+| `vandamme` | designation | 2e Div., IV Corps | fact | Alombert & Colin t. IV, 'Situations', pp. 726-728; Sokolov t. II, pp. 186-188 |
+| `vandamme` | commander | Gen. de division Dominique Vandamme | fact | Alombert & Colin t. IV, 'Situations', pp. 726-728; Sokolov t. II, pp. 186-188; Six t. II, p. 528 |
+| `vandamme` | staff | 43e and 55e de Ligne attached from Saint-Hilaire | disputed | Thiébault t. III, p. 467 ("Varé's whole brigade was to follow Vandamme"); Thiébault t. III, pp. 462-463 ("Varé's whole brigade was to follow Vandamme"); Relation 1831 pp. 212-213, 220-221 ("the 55e alone; the 43e stayed with Saint-Hilaire"); Du Casse t. II, pp. 154-156 |
+| `vandamme` | part in the battle | Left-hand assault division against Stare Vinohrady; receives the Russian Guard counterattack. | disputed | Ségur t. II, p. 469 ("the Russian Guard's cavalry struck Vandamme's men"); Stutterheim (German) pp. 68-69 ("it struck a French line near Blasowitz, after Bernadotte's corps took the village"); Thiers t. VI t. VI, pp. 312-313 |
+| `legrand` | designation | 3e Div., IV Corps | fact | Alombert & Colin t. IV, 'Situations', pp. 726-728; Sokolov t. II, pp. 186-188 |
+| `legrand` | commander | Gen. de division Claude Legrand | fact | Alombert & Colin t. IV, 'Situations', pp. 726-728; Sokolov t. II, pp. 186-188; Six t. II, p. 98 |
+| `c_iii` | designation | III Corps | fact | Alombert & Colin t. IV, 'Situations', pp. 722-724; Sokolov t. II, pp. 186-188 |
+| `c_iii` | commander | Marshal Louis-Nicolas Davout | fact | Alombert & Colin t. IV, 'Situations', pp. 722-724; Sokolov t. II, pp. 186-188; Six t. I, pp. 296-297 |
+| `c_iii` | note | Caffarelli's division, normally of III Corps, fought under Lannes on the opposite flank. | fact | Alombert & Colin t. IV, 'Situations', pp. 722-724; Sokolov t. II, pp. 183-185; Correspondance t. XI no. 9541, p. 449; Six t. I, p. 178 |
+| `friant` | designation | 2e Div., III Corps | fact | Alombert & Colin t. IV, 'Situations', pp. 722-724; Sokolov t. II, pp. 186-188 |
+| `friant` | commander | Gen. de division Louis Friant | fact | Alombert & Colin t. IV, 'Situations', pp. 722-724; Sokolov t. II, pp. 186-188; Six t. I, p. 471 |
+| `friant` | staff | Brigades: Kister · Lochet · Heudelet | fact | Sokolov t. II, pp. 186-188; Six t. II, p. 9; Six t. II, p. 128; Six t. I, p. 573; Alombert & Colin t. IV, 'Situations', pp. 722-724 |
+| `friant` | part in the battle | Arrives straight from the march and counterattacks without resting. | attributed | Davout 1885 t. I, no. 123, pp. 192-193 |
+| `bourcier` | designation | 4e Div. Dragons | fact | Alombert & Colin t. IV, 'Situations', pp. 739-743; Sokolov t. II, pp. 186-188 |
+| `bourcier` | commander | Gen. de division François Bourcier | fact | Alombert & Colin t. IV, 'Situations', pp. 739-743; Sokolov t. II, pp. 186-188; Six t. I, p. 141 |
+| `bourcier` | part in the battle | Covers Davout's open southern flank and the Vienna road. | interpretation | Davout 1885 t. I, no. 127, pp. 203-206 |
+| `c_v` | designation | V Corps | fact | Alombert & Colin t. IV, 'Situations', pp. 730, 732; Sokolov t. II, pp. 183-185 |
+| `c_v` | commander | Marshal Jean Lannes | fact | Alombert & Colin t. IV, 'Situations', pp. 730, 732; Sokolov t. II, pp. 183-185; Six t. II, pp. 53-54 |
+| `c_v` | part in the battle | Holds and then advances along the Brünn–Olmütz highway; forbidden to press too hard early. | attributed | M-D 1844 p. 197; M-D 1846 p. 239 |
+| `caffarelli` | designation | 1re Div., III Corps, with V Corps | fact | Sokolov t. II, pp. 183-185; Alombert & Colin t. IV, 'Situations', pp. 722-724; Six t. I, p. 178 |
+| `caffarelli` | commander | Gen. de division Marie-François de Caffarelli du Falga | fact | Sokolov t. II, pp. 183-185; Alombert & Colin t. IV, p. 69; Six t. I, p. 178 |
+| `caffarelli` | staff | Attached from III Corps for the battle | fact | Sokolov t. II, pp. 183-185; Correspondance t. XI no. 9541, p. 449 |
+| `caffarelli` | note | Its number: the 1st division of III Corps in the situation of 28 October 1805, then under Bisson (Alombert [...] | attributed | Alombert & Colin t. IV, 'Situations', pp. 722-724; Alombert & Colin t. IV, p. 69; Sokolov t. II, pp. 183-185 |
+| `suchet` | designation | 3e Div., V Corps | fact | Alombert & Colin t. IV, 'Situations', pp. 730, 732; Sokolov t. II, pp. 183-185 |
+| `suchet` | commander | Gen. de division Louis-Gabriel Suchet | fact | Alombert & Colin t. IV, 'Situations', pp. 730, 732; Sokolov t. II, pp. 183-185; Six t. II, pp. 481-482 |
+| `santon` | designation | 17e Légère with the Santon battery | fact | Correspondance t. XI pp. 441, 449; Sokolov t. II, pp. 183-184 |
+| `santon` | commander | Gen. de brigade Michel Claparède | fact | Six t. I, p. 240; Alombert & Colin t. IV, 'Situations', pp. 730, 732; Sokolov t. II, pp. 183-184 |
+| `santon` | note on its strength | 1,450 infantry of the 17e Légère, under arms on 22 November (Sokolov, t. II, p. 183), with 18 guns taken from [...] | attributed | Sokolov t. II, pp. 183-184; Duffy pp. 179-185; Alombert & Colin t. IV, p. 732; Materialien pp. 100-101 |
+| `c_cav` | designation | Réserve de cavalerie | fact | Alombert & Colin t. IV, 'Situations', pp. 739-743; Sokolov t. II, pp. 189-193 |
+| `c_cav` | commander | Marshal Joachim Murat | fact | Alombert & Colin t. IV, 'Situations', pp. 739-743; Sokolov t. II, pp. 189-193; Six t. II, pp. 242-243 |
+| `c_cav` | part in the battle | Operates between Lannes and Soult; fights the cavalry battle in the north. | fact | Correspondance t. XI no. 9535, p. 442; Correspondance t. XI no. 9541, p. 449 |
+| `c_cav` | note | Beaumont's dragoon division was also with the reserve but is not plotted separately, because no position for [...] | attributed | Correspondance t. XI no. 9541, p. 449; Sokolov t. II, pp. 189-193; Alombert & Colin t. IV, 'Situations', pp. 715-717; Six t. II, pp. 2-3; Six t. I, pp. 67-68 |
+| `kellermann` | designation | Div. Cavalerie Légère | fact | Sokolov t. II, pp. 189-193; Alombert & Colin t. IV, 'Situations', pp. 715-717; Six t. II, pp. 2-3 |
+| `kellermann` | commander | Gen. de division François Étienne Kellermann | fact | Alombert & Colin t. IV, 'Situations', pp. 715-717; Sokolov t. II, pp. 189-193; Six t. II, pp. 2-3 |
+| `nansouty` | designation | 1re Div. Cuirassiers | fact | Alombert & Colin t. IV, 'Situations', pp. 739-743; Sokolov t. II, pp. 189-193; Six t. II, p. 249 |
+| `nansouty` | commander | Gen. de division Étienne de Nansouty | fact | Alombert & Colin t. IV, 'Situations', pp. 739-743; Sokolov t. II, pp. 189-193; Six t. II, p. 249 |
+| `dhautpoul` | designation | 2e Div. Cuirassiers | fact | Alombert & Colin t. IV, 'Situations', pp. 739-743; Sokolov t. II, pp. 189-193; Six t. I, pp. 563-564 |
+| `dhautpoul` | commander | Gen. de division Jean-Joseph d'Hautpoul | fact | Alombert & Colin t. IV, 'Situations', pp. 739-743; Sokolov t. II, pp. 189-193; Six t. I, pp. 563-564 |
+| `walther` | designation | Div. Dragons | fact | Alombert & Colin t. IV, 'Situations', pp. 739-743; Sokolov t. II, pp. 189-193; Six t. II, pp. 564-565 |
+| `walther` | commander | Gen. de division Frédéric Walther | fact | Alombert & Colin t. IV, 'Situations', pp. 739-743; Sokolov t. II, pp. 189-193; Six t. II, pp. 564-565 |
+| `c_i` | designation | I Corps | fact | Alombert & Colin t. IV, 'Situations', pp. 715-717; Sokolov t. II, pp. 183-185 |
+| `c_i` | commander | Marshal Jean-Baptiste Bernadotte | fact | Alombert & Colin t. IV, 'Situations', pp. 715-717; Sokolov t. II, pp. 183-185; Six t. I, pp. 81-82 |
+| `c_i` | note | No account of the time read calls the corps the general reserve. The 30th Bulletin gives Bernadotte the [...] | attributed | Correspondance t. XI no. 9541, p. 449; Stutterheim (German) p. 41; M-D 1846 pp. 238-239; Marbot t. I, p. 260; Thiébault t. III, p. 466; Thiébault t. III, p. 504; Materialien p. 93; Materialien heading of part I and note a; Savary t. II, pp. 205-208 |
+| `rivaud` | designation | 1re or 2e Div., I Corps | disputed | Alombert & Colin t. IV, pp. 716-717 ("the 2nd, in the return of 28 October"); Sokolov t. II, pp. 183-185 ("the 1st, for the day of the battle"); Six t. II, pp. 373-374 ("the 1st, since 17 September") |
+| `rivaud` | commander | Gen. de division Olivier Rivaud | fact | Alombert & Colin t. IV, 'Situations', pp. 715-717; Sokolov t. II, pp. 183-185; Six t. II, pp. 373-374 |
+| `rivaud` | note | Its number in I Corps differs between two French returns of October 1805, neither of 2 December: the [...] | attributed | Alombert & Colin t. IV, pp. 716-717; Alombert & Colin t. IV, p. 762; Sokolov t. II, pp. 183-185; Thiébault t. III, pp. 463-464; Thiébault t. III, p. 466; Six t. II, pp. 373-374 |
+| `drouet` | designation | 2e or 1re Div., I Corps | disputed | Sokolov t. II, pp. 183-185 ("the 2nd, for the day of the battle"); Six t. I, pp. 372-373 ("the 2nd, since 17 September"); Alombert & Colin t. IV, pp. 716-717 ("the 1st, in the return of 28 October") |
+| `drouet` | commander | Gen. de division Jean-Baptiste Drouet d'Erlon | fact | Alombert & Colin t. IV, 'Situations', pp. 715-717; Sokolov t. II, pp. 183-185; Six t. I, pp. 372-373 |
+| `drouet` | note | Its number in I Corps differs between two French returns of October 1805, neither of 2 December: the 2nd [...] | attributed | Alombert & Colin t. IV, p. 762; Alombert & Colin t. IV, pp. 716-717; Sokolov t. II, pp. 183-185; Thiébault t. III, pp. 463-464; Thiébault t. III, p. 466; Six t. I, pp. 372-373 |
+| `c_gd` | designation | Garde impériale | fact | Alombert & Colin t. IV, 'Situations', pp. 744-745; Sokolov t. II, pp. 189-193 |
+| `c_gd` | commander | Marshal Jean-Baptiste Bessières | fact | Alombert & Colin t. IV, 'Situations', pp. 744-745; Sokolov t. II, pp. 189-193; Six t. I, p. 94 |
+| `guard_inf` | designation | Infanterie de la Garde | fact | Sokolov t. II, pp. 189-193; Alombert & Colin t. IV, 'Situations', pp. 744-745 |
+| `guard_inf` | commander | Gen. de brigade Jérôme Soulès | attributed | Sokolov t. II, pp. 189-193; Six t. II, p. 470 |
+| `guard_inf` | staff | Grenadiers and Chasseurs à pied; Italian Royal Guard | fact | Alombert & Colin t. IV, 'Situations', pp. 744-745; Sokolov t. II, pp. 189-193 |
+| `guard_cav` | designation | Cavalerie de la Garde | fact | Alombert & Colin t. IV, 'Situations', pp. 744-745; Sokolov t. II, pp. 189-193 |
+| `guard_cav` | commander | Marshal Bessières; charge led by Gen. Rapp | fact | Correspondance t. XI no. 9541, p. 451; Correspondance t. XI no. 9541, p. 452; Rapp pp. 60-61; Six t. I, p. 94; Six t. II, p. 347; Six t. II, p. 267; Sokolov t. II, pp. 189-193 |
+| `guard_cav` | staff | Horse Grenadiers, Chasseurs à cheval, Mamelukes | fact | Alombert & Colin t. IV, 'Situations', pp. 744-745; Sokolov t. II, pp. 189-193 |
+| `c_gren` | designation | Div. de Grenadiers | fact | Correspondance t. XI no. 9535, p. 442; Sokolov t. II, pp. 189-193; Six t. II, pp. 275-276 |
+| `c_gren` | commander | Gen. de division Nicolas Oudinot | disputed | Stutterheim (French) p. 77 ("Oudinot, recovered from his wound, had taken the command again"); Six t. I, p. 411 ("Duroc, who had replaced the wounded Oudinot"); Six t. II, pp. 275-276 ("Duroc, who had replaced the wounded Oudinot"); Correspondance t. XI no. 9541, p. 450 ("Oudinot's grenadiers, part of them under Duroc"); Sokolov t. II, pp. 189-193 ("Oudinot") |
+| `ahq` | designation | Allied H.Q. | design | (none needed) |
+| `ahq` | commander | Gen. Mikhail Kutuzov (commander-in-chief in name) | disputed | Sokolov t. II, pp. 194-195 ("commander formally, the Tsar in fact"); Materialien p. 98 ("commander over the whole army, not guided by the Tsar") |
+| `ahq` | staff | Tsar Alexander I and Emperor Francis II (Francis I of Austria) present; plan by Gen. Franz von Weyrother | fact | Sokolov t. II, pp. 194-195; M-D 1844 p. 181; Sokolov t. II, p. 36; Kutuzov 1951 p. 545 (index of names); Martens t. VIII t. VIII, pp. 497-498 |
+| `ahq` | note | Allied strength is variously given: Schönhals's table sums to 82,575, Sokolov has about 80,000 with 318 guns, [...] | attributed | Schönhals 1873 p. 178; Sokolov t. II, p. 200; Correspondance t. XI no. 9541, p. 452; Duffy pp. 179-185 and the narrative (text layer) |
+| `buxhowden` | designation | Left Wing | fact | Sokolov t. II, pp. 194-195; Stutterheim (French) pp. 50-52; Kutuzov 1951 p. 544 (index of names) |
+| `buxhowden` | commander | Gen. Friedrich Wilhelm von Buxhowden | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 pp. 177-178; Kutuzov 1951 p. 544 (index of names); RBS 1908 pp. 449-450; Henne am Rhyn 1892 p. 31 |
+| `kienmayer` | designation | Advance Guard, I Column | fact | Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 194-195; Duffy pp. 179-185 |
+| `kienmayer` | commander | Feldmarschall-Leutnant Michael von Kienmayer | fact | Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 194-195; Kutuzov 1951 p. 552 (index of names) |
+| `kienmayer` | staff | Grenz infantry (Broder Nr. 7, 1st and 2nd Szekler Nr. 14 and 15) with chevau-legers, hussars and Cossacks | fact | Schönhals 1873 p. 177; Sokolov t. II, pp. 194-195; Sokolov t. II, p. 194 |
+| `kienmayer` | part in the battle | Opens the battle. The Allied extreme left. | fact | Stutterheim (German) pp. 49-52 |
+| `dok` | designation | I Column | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 194-195 |
+| `dok` | commander | Lt.-Gen. Dmitry Dokhturov | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 194-195; Kutuzov 1951 p. 549 (index of names) |
+| `dok` | part in the battle | Main weight of the attack on Telnitz. | interpretation | Stutterheim (German) pp. 49-52; Stutterheim (French) pp. 50-52; Sokolov t. II, pp. 195-197 |
+| `lang` | designation | II Column | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 194-195 |
+| `lang` | commander | Lt.-Gen. Louis de Langeron | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 pp. 177-178; Kutuzov 1951 p. 554 (index of names); RBS 1914 pp. 60-61 |
+| `lang` | staff | A French émigré in Russian service | fact | RBS 1914 pp. 60-61 |
+| `kamensky` | designation | Brigade, II Column | fact | Sokolov t. II, pp. 194-195; Schönhals 1873 pp. 177-178 |
+| `kamensky` | commander | Maj.-Gen. Sergey Kamensky | fact | Sokolov t. II, pp. 194-195; Schönhals 1873 pp. 177-178; Kutuzov 1951 p. 551 (index of names) |
+| `kamensky` | note on its strength | the Fanagoria Grenadier and Ryazhsk Musketeer regiments, as Mikhailovsky-Danilevsky names them (1844, pp. [...] | disputed | M-D 1844 pp. 186-187 ("the Ryazhsk regiment, one of the brigade's own two"); M-D 1844 pp. 256-257 ("the Ryazhsk regiment, one of the brigade's own two"); Materialien p. 99 ("the Ryazan regiment"); Duffy pp. 179-185 ("the Ryazan regiment"); Stutterheim (German) p. 64 ("two regiments sent to reinforce the brigade"); Thiébault t. III, p. 474 ("two regiments sent to reinforce the brigade"); Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-197 |
+| `prz` | designation | III Column | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-199 |
+| `prz` | commander | Lt.-Gen. Ignacy Przybyszewski | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-199; Kutuzov 1951 p. 560 (index of names) |
+| `prz` | part in the battle | Attacks the Sokolnitz castle; surrounded and destroyed as a formation. | attributed | Kutuzov 1951 pp. 269-270; Sokolov t. II, pp. 65-66 |
+| `col4` | designation | IV Column | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-199 |
+| `col4` | note on its mixture | Austrian and Russian: fifteen Austrian battalions and twelve Russian (Stutterheim 1806; Schönhals 1873) | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-199 |
+| `col4` | note | Its objective was Kobelnitz. Liechtenstein's cavalry, misplaced on the left, crossed its line of march riding [...] | disputed | M-D 1844 p. 181 ("held up by the cavalry, then by Kutuzov"); RBS 1903 vol. 9, p. 653 ("held up by the cavalry, then by Kutuzov"); Stutterheim (French) pp. 83-84 ("ordered to start late, to give the left wing time") |
+| `milo` | designation | Russian wing, IV Column | fact | Stutterheim (French) pp. 50-52; Sokolov t. II, pp. 195-199 |
+| `milo` | commander | Lt.-Gen. Mikhail Miloradovich | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-199; Kutuzov 1951 p. 557 (index of names) |
+| `kollo` | designation | Austrian wing, IV Column | fact | Stutterheim (French) pp. 50-52; Sokolov t. II, pp. 195-199 |
+| `kollo` | staff | Brigades: Jurczek · Rottermund | fact | Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-199 |
+| `lich` | designation | V Column | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-199 |
+| `lich` | commander | FML Prince Johann von Liechtenstein | fact | Stutterheim (French) pp. 50-52; Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-199; Kutuzov 1951 p. 555 (index of names) |
+| `bag` | designation | Advance Guard | fact | Materialien pp. 102-103; Sokolov t. II, pp. 195-199; Schönhals 1873 pp. 177-178 |
+| `bag` | commander | Lt.-Gen. Prince Pyotr Bagration | fact | Materialien pp. 102-103; Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-199; Kutuzov 1951 p. 542 (index of names) |
+| `constantine` | designation | Imperial Guard | fact | Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-199; Stutterheim (French) pp. 50-52 |
+| `constantine` | commander | Grand Duke Constantine Pavlovich | fact | Schönhals 1873 pp. 177-178; Sokolov t. II, pp. 195-199; Stutterheim (French) pp. 50-52; Kutuzov 1951 p. 553 (index of names) |
+| `rg_inf` | designation | Guard Infantry | fact | Sokolov t. II, pp. 195-199; Sokolov t. II, pp. 199-200 |
+| `rg_cav` | designation | Guard Cavalry | fact | Sokolov t. II, pp. 195-199; Sokolov t. II, p. 199 |
+
 ## 2026-12 · A short CLAUDE.md, true labels and the map at the public address (the December 2026 plan's PR 0)
 
 **Status: pull request #129, built on `claude/modest-davinci-d1208y` from `main` at `0dac70d` (#128 merged).** Records and housekeeping: findings MA-30 and part of MA-31, and the owner's decision D5 (27 December 2026: split `CLAUDE.md`). D6, the licence, stays open: none is added.

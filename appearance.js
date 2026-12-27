@@ -163,6 +163,12 @@ var APPEARANCE_SOURCES = {
   /* the history audit, part 2 (26 December 2026): the works its claims add (docs/step4-evidence/readings.md, section S11) */
   martens8_1835: {au:"G. F. de Martens (2e éd. by Ch. de Martens)", ti:"Recueil des principaux traités d'alliance, de paix, de trêve [...] conclus par les puissances de l'Europe, t. VIII, 1803-1808", pub:"Gottingue, Librairie de Dieterich", d:1835, kind:"primary-text", url:"https://archive.org/details/bub_gb_SK-qPgn2lKIC", ia:"bub_gb_SK-qPgn2lKIC"},
   kamensky1912: {au:"Е. Каменский", ti:"Аустерлицкое сражение. Материалы к составлению описания его. Дело о Генерал-Лейтенанте Пршибышевском (the trial papers), in Военно-исторический вестник, 1912", pub:"Киев", d:1912, kind:"primary-text", url:"https://archive.org/details/vyv1-2", ia:"vyv1-2"},
+  /* the units' details (27 December 2026): the works its claims add (docs/step4-evidence/readings.md, section S13); each title page read on its image */
+  six1_1934: {au:"G. Six", ti:"Dictionnaire biographique des généraux et amiraux français de la Révolution et de l'Empire (1792-1814), t. I, A-J", pub:"Paris, Georges Saffroy (read in the offset reprint of 1989)", d:1934, kind:"specialist", url:"https://archive.org/details/dictionnaire-biographique-des-generaux-et-t-1", ia:"dictionnaire-biographique-des-generaux-et-t-1"},
+  six2_1934: {au:"G. Six", ti:"Dictionnaire biographique des généraux et amiraux français de la Révolution et de l'Empire (1792-1814), t. II, K-Z", pub:"Paris, Georges Saffroy (read in the offset reprint of 1989)", d:1934, kind:"specialist", url:"https://archive.org/details/dictionnaire-biographique-des-generaux-t-2-images", ia:"dictionnaire-biographique-des-generaux-t-2-images"},
+  rbs1908: {au:"(ed. by the Imperial Russian Historical Society)", ti:"Русский биографический словарь, [т. 3]: Бетанкур - Бякстер", pub:"Санкт-Петербург", d:1908, kind:"specialist", url:"https://archive.org/details/russkijbiograficheskijslovart3beta44", ia:"russkijbiograficheskijslovart3beta44"},
+  rbs1914: {au:"(ed. by the Imperial Russian Historical Society)", ti:"Русский биографический словарь, [т. 10]: Лабзина - Ляшенко", pub:"Санкт-Петербург", d:1914, kind:"specialist", url:"https://archive.org/details/russkijbiograficheskijslovart10lab53", ia:"russkijbiograficheskijslovart10lab53"},
+  hennerhyn1892: {au:"O. Henne am Rhyn", ti:"Namen- und Sach-Register zur Allgemeinen Geschichte in Einzeldarstellungen, IV. Hauptabteilung", pub:"Berlin, G. Grote", d:1892, kind:"specialist", url:"https://archive.org/details/12018418bsb", ia:"12018418bsb"},
 };
 
 /* dress classes: one per kind of dress the sources describe for a class of troops present. nation and arm as data.js
@@ -650,7 +656,7 @@ var COMPOSITION = {
     parts:[
       {dress:"ru_jager", n:1, unit:"bn", v:"8. Jäger-Regiment ... 1 — — 1300", src:"schoenhals1873", at:"p. 177", gr:"B", lab:"fact", q:"8. Jäger-Regiment"},
       {dress:"ru_musk", n:15, unit:"bn", v:"Gallizi ... 3; Budiersky ... 3; Podolsky ... 3; Norwa ... 3; Asow ... 3", src:"schoenhals1873", at:"p. 177", gr:"B", lab:"fact", q:"Gallizi"}]},
-  milo: {note:"Schönhals's Russian total is 12 battalions (Smolensk printed without figures: 3, derived), as Stutterheim's 'douze bataillons russes' (stutterheim1806fr, p. 51); this reconstruction keeps WarHistory's fourteen beside them: the count is disputed",
+  milo: {note:"Schönhals's Russian total is 12 battalions (Smolensk printed without figures: 3, derived), as Stutterheim's 'douze bataillons russes' (stutterheim1806fr, p. 51) and Sokolov's rows (sokolov2006, t. II, p. 196; the sum derived)",
     others:[{dress:"at_gen_cav", n:2, unit:"sqn", v:"Erzherzog Johann-Dragoner ... — — 2 125", src:"schoenhals1873", at:"p. 177", gr:"B", lab:"fact", q:"Erzherzog Johann-Dragoner"}],
     parts:[
       {dress:"ru_musk", n:9, unit:"bn", v:"Novogrolsky ... 3; Apscheronsky ... 3; Sonolenskoy", src:"schoenhals1873", at:"p. 177", gr:"B", lab:"derived", q:"Apscheronsky"},
