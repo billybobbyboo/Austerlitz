@@ -268,6 +268,12 @@ UNOBSTRUCTED["zoom-320x256-explore"]=[0.453,null]; UNOBSTRUCTED["zoom-400x225-ex
 DROP_LIMIT["zoom-320x256-explore"]=4; DROP_LIMIT["zoom-400x225-explore"]=6;
 PHONE.timeline["zoom-320x256-explore"]=141; PHONE.timeline["zoom-400x225-explore"]=141;
 PHONE.framing["zoom-320x256-explore"]=1; PHONE.framing["zoom-400x225-explore"]=0;
+/* the history audit's open questions (a data task; the owner's word of 26 December 2026, "Yes", the two numbers named), at the counts of CI's check:visual on
+   5ee15b4 (run 51942984438; the same on 46f292b, and here on both builds: main 5 of 5 and 6 of 6): at 09:30 Kamensky's brigade is still climbing (it
+   turns at 09:15 and is on the crest at 09:45, question 5), so it stands lower on the screen: with the dossier open its name is under the sheet, 4 of
+   the layer's 4 items inside the free rectangle; at 402 x 714 it is drawn across the rectangle's foot, 5 of 6 inside */
+PHONE.framing["phone-390-dossier"]=4;   /* was 5 */
+PHONE.framing["phone-402x714-explore"]=5;   /* was 6 */
 PHONE.cutAllow["zoom-320x256-explore"]=[]; PHONE.cutAllow["zoom-400x225-explore"]=[];
 PHONE.reachAllow["zoom-320x256-explore"]=Object.assign({},TWO); PHONE.reachAllow["zoom-400x225-explore"]=Object.assign({},TWO);
 /* The December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the two small windows in Study at 09:00 (cases.js small-800x450, small-1024x600), new cases, their limits as
@@ -455,10 +461,14 @@ const MOTION={JUMPS:256, POPS:1049, FLICKER:12, LOD:183, REAL_TOL:{abs:6, rel:0.
      clock plays. GitHub's count (Chromium 141), the same in three runs of the self-test on 22618e0 (main's 1,208). First recorded as 1,166 ("Go with your
      recommendations"), Chromium 159's count, by mistake; then 1,160 ("Go for it", asked with both numbers named). Every other baseline, ceiling and limit
      unchanged */
+  /* the history audit's open questions (question 5; CHANGELOG.md): one line moved, on the owner's word of 26 December 2026 ("Yes.", asked with the number
+     named). Kamensky's brigade reaches the crest at 09:45, not 09:30: in the low view at 09:50 its name is hidden while the view pans past the crest.
+     "low-pan" [806,861,533] to [795,861,533]. GitHub's count on cc74135 (Chromium 141), the same in two runs of the self-test. JUMPS 256, POPS 1,049,
+     FLICKER 12 and LOD 183 hold (253, 950, 11 and 183); every other baseline unchanged. Over the 16, 22,260 to 22,265 formation-frames drawn, 22,177 before */
   VIS:{"hybrid-pan":[1436,2189,3033], "hybrid-zoom":[1241,2203,2133], "hybrid-orbit":[1520,2548,2200], "hybrid-glide":[1153,1786,1700],
     "hybrid-play":[2073,3388,4033], "paper-pan":[1108,1241,667], "paper-zoom":[815,1436,667], "paper-glide":[645,820,667],
     "paper-play":[1533,1694,667], "land-pan":[1783,2038,667], "land-zoom":[1649,2207,667], "land-orbit":[1749,2366,1167],
-    "land-play":[2904,3236,667], "low-pan":[806,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
+    "land-play":[2904,3236,667], "low-pan":[795,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
     "paper-zoom+sel":[809,1436,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1160,1331,667],
     "phone-pan+touch":[257,696,1367],
     "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,2200], "hybrid-zoom+point":[1241,2203,2133], "paper-zoom+point":[815,1436,667]}};

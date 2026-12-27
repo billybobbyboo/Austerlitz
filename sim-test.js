@@ -118,8 +118,8 @@ if(!(low<start*0.55)) errs.push("the Allied centre never visibly empties before 
 /* roadmap step 4b (question 176): the II and III Columns march at the disposition's seven, and the centre still empties before Soult
    attacks (above); and, as Thiébault has it at half past eight (1894, t. III, p. 504, reading thiebault3_1894.p504.half-past-eight),
    the 4th Column is still on the heights then. Thiébault has Kamensky's brigade there too; the map has it march at the rear of the II
-   Column off the plateau (kamensky@2, from 08:00) and turn back up in the 08:45 phase, a named conflict (kamensky@3), so it is not
-   asserted here (the review of 117d53f: at 08:30 it stands inside the outline only by a minute of that early turn) */
+   Column off the plateau (kamensky@2, from 08:00) and turn back up from 09:15, once the French are up (kamensky@3; in the 08:45 phase, a
+   named conflict, until 26 December 2026), so it is not asserted here */
 clock=510;
 ["milo","kollo"].forEach(id=>{ const p=posNow(id); if(!(p&&onPlateau(p))) errs.push(id+" is not on the plateau at 08:30, where Thiébault has the 4th Column still entire"); });
 /* 24 December 2026, on what GitHub's visual check found: a formation whose own text puts it at the foot of the heights stands off them, or the

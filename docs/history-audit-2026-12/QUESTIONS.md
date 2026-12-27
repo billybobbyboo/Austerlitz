@@ -1,6 +1,6 @@
 # Questions for you
 
-**Since: 2, 6, 7, 8, 9 and 10 are applied as recommended, on the owner's "Go with your own ideas/recommendations" (25 December 2026, `CHANGELOG.md`). 1 is applied too (26 December 2026, "The history audit, part 2"). 3, 4 and the track in 5 are open. The text below is as the audit left it.**
+**Since: 2, 6, 7, 8, 9 and 10 are applied as recommended, on the owner's "Go with your own ideas/recommendations" (25 December 2026, `CHANGELOG.md`). 1 is applied too (26 December 2026, "The history audit, part 2"). 3, 4 and the track in 5 are applied on the owner's "Go with your recommendations/ideals for all three" (26 December 2026, "The history audit's three open questions"): 3 with the hour, about 10:30; 4 as "Bagration withdraws on Austerlitz", since only Stutterheim has him there by six. No question is open. The text below is as the audit left it.**
 
 Ten decisions, each with what I recommend. Nothing here has been done.
 

@@ -5814,3 +5814,71 @@ The works added to `APPEARANCE_SOURCES` for these claims:
 - **does not settle**: When the Russian army itself started home.
 - **bears on**: `FEATURES[#austerlitz].story`.
 - **status**: read on the page image by one machine reader for the history audit (HD in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+## S12: the history audit, questions 3, 4 and 5 (26 December 2026)
+
+The five readings that the data task "the history audit's three open questions" adds (`docs/history-audit-2026-12/QUESTIONS.md`, 3 to 5; `CHANGELOG.md`): one from the audit's own register, whose id is kept,
+and four made for this task from pages opened for it. The same rules as sections S10 and S11. Of the work in copyright (Sokolov) only a few words are quoted, and no page image is kept in the repository.
+
+Every reader was a machine reader: nothing here was read by a person.
+
+The pages of these readings, registered before, were opened again too on 26 December 2026, and have the words quoted: `mat.p114-116.report-blasowitz` (pp. 115-116), `mikhailovsky1844.p190-192.guard-walkmuehle-blasowitz`
+(pp. 191-192), `kavalergard1851.p56-57.malutin-blazovits` (p. 57), `stut.p56-57.blasowitz-guard`, `stutterheim1806de.p68.blasowitz-hartnaeckig`, `sokolov2006.p48-58.blasowitz-headings`, `schoenhals1873.p163-164.blaziowitz` (p. 163),
+`stut.p71.bagration-six`, `schoenhals1822.p289-292.bagration-advances` (p. 292), `schoenhals1873.p165-166.bagration` (p. 166), `kutuzov1951.p229.bagration-night`, `md1844.p205-206.dusk` (p. 205), `md1844.p208.late-evening`,
+`kamensky1912.p44-45.langeron-half-past-nine` and `md1844.p186-187.kamensky~C1.10`. The audit's `arkhangelogorod.p255-256.midnight` (Bagration at Austerlitz "only toward midnight", a later regimental history, no source named)
+was opened again too and is not cited: its work is not among the map's sources.
+
+### S12.1 `kavalergard1851.p58.constantine-no-orders`
+
+- **source**: `kavalergard1851`, p. 58 (leaf n68); image: https://archive.org/download/istorijakavalergardovikavalergardskogoee45/page/n68.jpg.
+- **quote** (read on: page image): «Первымъ дѣломъ Его Высочества было послать Гвардейскій Егерскій баталіонъ, а потомъ одинъ изъ баталіоновъ Измайловскихъ, для занятія Блазовица; но они были вытѣснены и принуждены отступить къ прочей Гвардіи, противъ которой Французы открыли сильный огонь изъ орудій. Въ это только время подошелъ Лихтенштейнъ.»
+- **translation**: "His Highness's first act was to send the Guard jäger battalion, and then one of the Izmailovsky battalions, to occupy Blasowitz; but they were driven out and forced to fall back to the rest of the Guard, on which the French opened a heavy fire of guns. Only at this time did Liechtenstein come up."
+- **grade**: B (a regimental history; much of it repeats Mikhailovsky-Danilevsky, 1844). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: the order: Blasowitz is lost before Liechtenstein comes up, and so before his uhlans charge.
+- **does not settle**: an hour; its independence from Mikhailovsky-Danilevsky (it has an Izmailovsky battalion where he has a Semenovsky one). Its p. 57 has the French occupy the gap, Blasowitz in it, without hindrance.
+- **bears on**: `EVENTS[#blasowitz].dispute`.
+- **status**: read on the page image by one machine reader for the history audit (HB in its `READINGS.md`), and the page opened again and the quotation compared by another machine reader, 26 December 2026. Not read by a person.
+
+### S12.2 `thiers1847.p316-317.blaziowitz-after-cavalry`
+
+- **source**: `thiers1847`, t. VI, pp. 316-317 (leaves n325, n326); images: https://archive.org/download/histoireduconsul06thieuoft/page/n325.jpg, https://archive.org/download/histoireduconsul06thieuoft/page/n326.jpg.
+- **quote** (read on: page image): (p. 316) « Arrivé enfin, il aperçoit le mouvement du corps de Lannes, et lance les uhlans du grand-duc Constantin sur la division Caffarelli. » [...] (p. 317) « Cette nuée de cavaliers se dissipe enfin » [...] « On marche ensuite sur le village de Blaziowitz »
+- **translation**: "Having come up at last, he (Liechtenstein) sees Lannes's corps move and throws the Grand Duke Constantine's uhlans at Caffarelli's division." [...] "This cloud of horsemen clears at last" [...] "They march next on the village of Blaziowitz"
+- **grade**: C (a later history; its papers are not named here). **label**: disputed (the other order: `mat.p114-116.report-blasowitz`, `mikhailovsky1844.p190-192.guard-walkmuehle-blasowitz`).
+- **settles**: the order in Thiers: the uhlans' charge and the cavalry fight, then a cannonade, then the attack on Blasowitz.
+- **does not settle**: an hour.
+- **bears on**: `PHASES[#5].events[0]`; `EVENTS[#blasowitz].dispute`.
+- **status**: read on the page image by a machine reader, 26 December 2026, for this task. Not read by a person.
+
+### S12.3 `sokolov2006.p49.blasowitz-before-uhlans`
+
+- **source**: `sokolov2006`, t. II, p. 49 (n48); image: https://archive.org/download/1799-1805-.-ii/page/n48.jpg.
+- **quote** (read on: page image): «деревня была взята» [...] «В этот момент слева от русских гвардейцев появились кавалерийские полки 5-й колонны»
+- **translation**: "the village was taken" [...] "At this moment, on the left of the Russian guardsmen, the cavalry regiments of the 5th Column appeared"
+- **grade**: C (a modern author, in copyright: a few words only; no note for the order). **label**: fact (what the source says).
+- **settles**: the order in Sokolov: Blasowitz falls, then Liechtenstein's cavalry comes up and its uhlans charge.
+- **does not settle**: an hour (his chapter headings bound it, before 10:30: `sokolov2006.p48-58.blasowitz-headings`); its source.
+- **bears on**: `EVENTS[#blasowitz].dispute`.
+- **status**: read on the page image by a machine reader, 26 December 2026, for this task. Not read by a person.
+
+### S12.4 `stutterheim1806de.p71.wischau-baggage`
+
+- **source**: `stutterheim1806de`, p. 71 (leaf n74); French reprint, p. 100 (`labatailledaust00stutgoog` n106); images: https://archive.org/download/11344011bsb/page/n74.jpg, https://archive.org/download/labatailledaust00stutgoog/page/n106.jpg.
+- **quote** (read on: page image): „und Abends erhielt er Befehl, nach Austerlitz zu marschiren, wodurch die Straße nach Wischau gänzlich bloßgegeben wurde, und wo auch in der Folge der größte Theil des Gepäckes der Armee von dem Feinde ist genommen worden.“
+- **translation**: "and in the evening he (Bagration) was ordered to march to Austerlitz, by which the road to Wischau was wholly laid open, and there too the greatest part of the army's baggage was afterwards taken by the enemy."
+- **grade**: A (an officer present; printed 1806). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: what followed from Bagration's march on Austerlitz: the road to Wischau uncovered, and most of the baggage lost on it.
+- **does not settle**: when the baggage was taken ("in der Folge", afterwards).
+- **bears on**: `EVENTS[#bagration-withdraws].why`.
+- **status**: read on the page image by a machine reader, 26 December 2026, for this task. Not read by a person.
+
+### S12.5 `schoenhals1873.p166.wischau-baggage`
+
+- **source**: `schoenhals1873`, p. 166 (leaf n170); image: https://archive.org/download/derkriegindeuts00schgoog/page/n170.jpg.
+- **quote** (read on: page image): „Durch diesen Rückzug ward die Strasse von Wischau entblösst, und der grösste Theil des Gepäckes der Armee fiel hier in die Hände des Feindes“
+- **translation**: "By this retreat the Wischau road was uncovered, and the greatest part of the army's baggage fell here into the enemy's hands"
+- **grade**: B (an Austrian account written from papers and from Stutterheim). **label**: fact (what the source says; "attributed" in the audit's own form).
+- **settles**: the same as Stutterheim, whom he probably follows here.
+- **does not settle**: independence from Stutterheim.
+- **bears on**: `EVENTS[#bagration-withdraws].why`.
+- **status**: read on the page image by a machine reader, 26 December 2026, for this task. Not read by a person.
