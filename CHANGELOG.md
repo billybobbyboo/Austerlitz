@@ -1,5 +1,21 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · A short CLAUDE.md, true labels and the map at the public address (the December 2026 plan's PR 0)
+
+**Status: pull request #129, built on `claude/modest-davinci-d1208y` from `main` at `0dac70d` (#128 merged).** Records and housekeeping: findings MA-30 and part of MA-31, and the owner's decision D5 (27 December 2026: split `CLAUDE.md`). D6, the licence, stays open: none is added.
+**Nothing in the product changes**: `austerlitz-command-map.html` is byte for byte `main`'s (3,429,896 bytes, md5 `9718efbca4069d822f894b16dcc2690e`), and so is every file it is built from. The measures, before and after, are in `docs/pr0-records/README.md`.
+
+- **The history moved.** The old `CLAUDE.md` (201,559 bytes, loaded by every session) stands word for word in `docs/HISTORY.md` under one heading line (`cmp`: identical), but for the labels below.
+- **A short `CLAUDE.md`, 18,107 bytes** (at most 20,000): the priorities, one line a file or folder, the rules, the checks with what each proves and how long it takes, how a task is finished, what is open, where to look for the rest. Every instruction of the old file is in `docs/pr0-records/rules.md` with its place now: 114 instructions and 52 passages on what the checks hold the build to. Four no longer apply as written, each with its reason there.
+- **Labels.** 15 places in this file's status paragraphs and 15 in `docs/HISTORY.md` called a merged pull request a draft, "for review" or "not merged"; each was read from GitHub and corrected (`docs/pr0-records/labels.md`). From now on a status line gives the pull request's number and does not say "draft" or "not merged": GitHub holds that. One sentence in the body of an entry (Stage 8's PR 8A, on #66) is left, since an entry's words are not changed.
+- **Numbers that cannot go stale.** `tools/readme-numbers.js` writes the self-test's count, the number of fixed views and `check:data`'s reference build into `README.md` from the files that hold them; `npm test` runs it with `--check`, which fails if `README.md` disagrees or `CLAUDE.md` is over 20,000 bytes. `README.md` had named an older reference build and 41 views (43). Its other stale lines are corrected, the current plan among them.
+- **The public address opens the map.** A small `index.html` at the root replaces itself with `austerlitz-command-map.html` by a relative link, with a refresh and a plain link for a browser that runs no scripts. The map keeps its address.
+- **One check run for each commit.** `.github/workflows/checks.yml` runs on pull requests and on pushes to `main`, and installs with `npm ci`. One push to a branch with an open pull request had started two runs of the same commit. Every job, step and time limit stays, and so does the manual run with "visual".
+
+**Verified:** `npm run build` (the md5 above), `npm test` (the nine suites, the height guard, dead code, the new check), `check:data`, `check:chronology` and `check:baseline` pass. The new check fails on copies with a wrong count, a wrong number of views, another reference build, a longer `CLAUDE.md` and a missing place. `index.html`, served under `/Austerlitz/` at desktop and phone size, opens the map, and Back leaves to the page before. A fresh agent that had never seen the old file answered the owner's seven questions correctly from the new one (`docs/pr0-records/README.md`). `check:visual` was not run: the page is the same byte for byte.
+
+**Not verified:** the public address itself, which changes only once this is on `main`; the Pages settings, which this session may not read.
+
 ## 2026-12 · The history audit's three open questions: Blasowitz, the evening, Kamensky's turn (a data task)
 
 **Status: merged into `main` (#128, `0dac70d`); built on `claude/awesome-ptolemy-v2n58a`.** It starts from `main` with part 2 merged (#126, `bfc1b32`); the December 2026 roadmap's PR 6 (#127, `3b43cf6`) was merged into it on 26 December 2026 and the build made again. It applies questions 3, 4 and 5 of `docs/history-audit-2026-12/QUESTIONS.md` as recommended there, on the owner's word of 26 December 2026: "Go with your recommendations/ideals for all three."
