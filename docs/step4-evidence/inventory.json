@@ -25,14 +25,14 @@
  },
  "byClaim": {
   "interpretation (by class)": 73,
-  "interpretation": 64,
-  "attributed": 174,
-  "disputed": 101,
-  "uncertain": 6,
-  "fact": 143,
+  "interpretation": 90,
+  "attributed": 195,
+  "disputed": 103,
+  "uncertain": 7,
+  "fact": 164,
   "design": 4,
-  "unchecked": 174,
-  "derived": 3
+  "unchecked": 83,
+  "derived": 23
  },
  "rows": [
   {
@@ -282,7 +282,7 @@
    "file": "data.js",
    "line": 67,
    "label": null,
-   "text": "Sokolnitz, the castle and the pheasantry",
+   "text": "Sokolnitz and the castle",
    "claim": "interpretation (by class)",
    "by": []
   },
@@ -292,7 +292,7 @@
    "file": "data.js",
    "line": 68,
    "label": null,
-   "text": "Langeron and Przybyszewski attack Sokolnitz village, its castle and the pheasantry beyond. On the plateau the 4th Column, ordered to follow the others down, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
+   "text": "Langeron and Przybyszewski attack Sokolnitz village and its castle. On the plateau the 4th Column, ordered to follow the others down, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
    "claim": "interpretation",
    "by": [
     {
@@ -2947,7 +2947,7 @@
    "file": "data.js",
    "line": 229,
    "label": null,
-   "text": "Two brigades, one in reserve by a French note of 1806, cover roughly five kilometres of the lower Goldbach.",
+   "text": "Two brigades, one in reserve by a French note of 1806, cover roughly four kilometres of the lower Goldbach.",
    "claim": "attributed",
    "by": [
     {
@@ -7954,7 +7954,7 @@
    "file": "data.js",
    "line": 582,
    "label": null,
-   "text": "Take the Sokolnitz castle and pheasantry",
+   "text": "Take the Sokolnitz castle",
    "claim": "interpretation (by class)",
    "by": []
   },
@@ -8047,7 +8047,7 @@
    "file": "data.js",
    "line": 587,
    "label": null,
-   "text": "Take the castle and pheasantry",
+   "text": "Take the castle",
    "claim": "interpretation (by class)",
    "by": []
   },
@@ -8057,9 +8057,20 @@
    "file": "data.js",
    "line": 587,
    "label": null,
-   "text": "Storms the castle grounds and the pheasantry",
-   "claim": "unchecked",
-   "by": []
+   "text": "Storms the castle grounds",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 180",
+     "rd": "mikhailovsky1844.p180.castle-wimpffen-reserve"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 37",
+     "rd": "sokolov2006.p37.sokolnitz-26e-leger"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.prz.track[\"7\"].obj",
@@ -9640,7 +9651,7 @@
    "line": 712,
    "label": null,
    "text": "Dominant central plateau: a crest about 3 km long from Stare Vinohrady to the Pratzeberg",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -9650,7 +9661,7 @@
    "line": 713,
    "label": "Relief",
    "text": "Summit about 115 m above the Goldbach (324 m against 207-211 m); Pratzen village lies in a hollow at 245 m",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -9660,8 +9671,14 @@
    "line": 713,
    "label": "Extent",
    "text": "Runs north–south between Blasowitz and the Litava",
-   "claim": "unchecked",
-   "by": []
+   "claim": "derived",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 155",
+     "rd": "schoenhals1873.p155.ground"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#pratzen].facts[2]",
@@ -9670,8 +9687,24 @@
    "line": 713,
    "label": "Held at dawn by",
    "text": "Allied 4th Column and the departing I–III Columns",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 37-38",
+     "rd": "stutterheim1806de.p37-38.first-column-1dec"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 38",
+     "rd": "stutterheim1806de.p38.iii-iv-columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 154",
+     "rd": "schoenhals1873.p154.columns-1dec"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#pratzen].why[0]",
@@ -9680,8 +9713,14 @@
    "line": 714,
    "label": null,
    "text": "The dominant ground of the central battlefield, well above the Goldbach crossings",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "marbot1891",
+     "at": "t. I, pp. 259-260",
+     "rd": "marbot1891.p259-260.blasiowitz-aigle-clef"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#pratzen].why[1]",
@@ -9690,8 +9729,19 @@
    "line": 715,
    "label": null,
    "text": "Whoever holds it holds the centre, and can come down into the rear of anything fighting in the valley",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "marbot1891",
+     "at": "t. I, pp. 259-260",
+     "rd": "marbot1891.p259-260.blasiowitz-aigle-clef"
+    },
+    {
+     "src": "stutterheim1806fr2",
+     "at": "pp. 68-69, note 7",
+     "rd": "stutfr2.p68-69.centre-pratzen"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#pratzen].why[2]",
@@ -9700,8 +9750,19 @@
    "line": 716,
    "label": null,
    "text": "The Allied plan required vacating it in order to attack the French right",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 103-105",
+     "rd": "materialien1806.p103-105.success-left-wing"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#pratzen].story",
@@ -9751,8 +9812,14 @@
    "line": 720,
    "label": null,
    "text": "The Old Vineyards — northern high point of the plateau",
-   "claim": "unchecked",
-   "by": []
+   "claim": "derived",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 312-313",
+     "rd": "thiers1847.p312-313.stari-winobradi"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#vinohrady].facts[0]",
@@ -9761,8 +9828,24 @@
    "line": 721,
    "label": "Taken by",
    "text": "Vandamme's division in the course of the morning; the plateau was French from end to end by about 11:00",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 312-313",
+     "rd": "thiers1847.p312-313.stari-winobradi"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 66",
+     "rd": "stut.p66.two-hours"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-469",
+     "rd": "segur1873.p467-469.noon-one"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#vinohrady].facts[1]",
@@ -9771,8 +9854,29 @@
    "line": 721,
    "label": "Contested by",
    "text": "Russian Imperial Guard, after about 11:00 (the hour is not established)",
-   "claim": "unchecked",
-   "by": []
+   "claim": "uncertain",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 312-313",
+     "rd": "thiers1847.p312-313.stari-winobradi"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-469",
+     "rd": "segur1873.p467-469.une-heure"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 164-165",
+     "rd": "schoenhals1873.p164-165.guard-noon"
+    },
+    {
+     "src": "rapp1823",
+     "at": "pp. 60-62",
+     "rd": "rapp1823.p60-62.une-heure"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#vinohrady].facts[2]",
@@ -9797,7 +9901,7 @@
    "line": 722,
    "label": null,
    "text": "Northern shoulder of the plateau, linking the centre to the Olmütz road sector",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -9807,7 +9911,7 @@
    "line": 723,
    "label": null,
    "text": "In this map's interpretation, a counterfactual: losing it would have reopened the Allied army's severed halves",
-   "claim": "unchecked",
+   "claim": "interpretation",
    "by": []
   },
   {
@@ -9878,7 +9982,7 @@
    "line": 727,
    "label": null,
    "text": "Southern summit of the plateau, above Pratzen village",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -9888,8 +9992,19 @@
    "line": 728,
    "label": "Taken by",
    "text": "Saint-Hilaire's division",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "savary1828",
+     "at": "t. II, p. 205",
+     "rd": "savary1828.p205.two-hours"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 413-414",
+     "rd": "six1934.t2.p413-414.saint-hilaire"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#pratzeberg].facts[1]",
@@ -9898,8 +10013,26 @@
    "line": 728,
    "label": "Counterattacked by",
    "text": "Kamensky's brigade, then Jurczek's Austrians",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 469-472",
+     "rd": "thieb.p469-472.kollowrath",
+     "side": "Kamensky's brigade first, then Kollowrat's Austrian regiments"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 162-163",
+     "rd": "schoenhals1873.p162-163.jurschek",
+     "side": "the two attacks at the same time"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 63-64",
+     "rd": "stut.p63-64.jurczeck"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#pratzeberg].facts[2]",
@@ -9908,8 +10041,24 @@
    "line": 728,
    "label": "Secure by",
    "text": "About 11:00",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 66",
+     "rd": "stut.p66.two-hours"
+    },
+    {
+     "src": "savary1828",
+     "at": "t. II, p. 205",
+     "rd": "savary1828.p205.two-hours"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-469",
+     "rd": "segur1873.p467-469.noon-one"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#pratzeberg].why[0]",
@@ -9970,8 +10119,19 @@
    "line": 733,
    "label": null,
    "text": "Fortified hill north of the Brünn–Olmütz highway",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "pp. 441, 449",
+     "rd": "corr11.p441-449.santon-17e"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 155",
+     "rd": "schoenhals1873.p155.ground"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#santon].facts[0]",
@@ -9980,8 +10140,24 @@
    "line": 734,
    "label": "Garrison",
    "text": "Claparède's 17e Légère with eighteen guns",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "pp. 441, 449",
+     "rd": "corr11.p441-449.santon-17e"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 158",
+     "rd": "schoenhals1873.p158.lannes-murat-line"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, p. 240",
+     "rd": "six1934.t1.p240.claparede"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#santon].facts[1]",
@@ -10011,8 +10187,19 @@
    "line": 734,
    "label": "Result",
    "text": "Never taken",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "marbot1891",
+     "at": "t. I, pp. 259-260",
+     "rd": "marbot1891.p259-260.blasiowitz-aigle-clef"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 318-320",
+     "rd": "thiers1847.p318-320.santon-lannes-orders-cuirassiers"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#santon].why[0]",
@@ -10021,8 +10208,19 @@
    "line": 735,
    "label": null,
    "text": "Anchors the extreme French left and enfilades the highway",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "pp. 441, 449",
+     "rd": "corr11.p441-449.santon-17e"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 155",
+     "rd": "schoenhals1873.p155.ground"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#santon].why[1]",
@@ -10063,9 +10261,20 @@
    "file": "data.js",
    "line": 740,
    "label": null,
-   "text": "Low prehistoric barrow west of the Goldbach",
-   "claim": "unchecked",
-   "by": []
+   "text": "Ancient barrow west of the Goldbach",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 177",
+     "rd": "md1844.p177.kurgan-sun"
+    },
+    {
+     "src": "aiscr_zuran",
+     "at": "record M-N0100213",
+     "rd": "aiscr_m_n0100213.zuran"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#zuran].facts[0]",
@@ -10121,7 +10330,7 @@
    "line": 742,
    "label": null,
    "text": "In this model's terrain, a view across the French front and the western face of the plateau",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -10152,8 +10361,19 @@
    "line": 746,
    "label": null,
    "text": "Small stream in its valley, the armies' dividing line",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 154",
+     "rd": "schoenhals1873.p154.marshy-brook"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 292-293",
+     "rd": "thiers1847.p292-293.goldbach-position"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#goldbach].facts[0]",
@@ -10162,8 +10382,14 @@
    "line": 747,
    "label": "Course",
    "text": "North to south past Puntowitz, Kobelnitz, Sokolnitz and Telnitz",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 292-293",
+     "rd": "thiers1847.p292-293.goldbach-position"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#goldbach].facts[1]",
@@ -10171,9 +10397,20 @@
    "file": "data.js",
    "line": 747,
    "label": "Obstacle value",
-   "text": "Trivial for infantry, difficult for guns and horse in December mud",
-   "claim": "unchecked",
-   "by": []
+   "text": "Marshy in places and hard for columns to cross (Schönhals)",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 155",
+     "rd": "schoenhals1873.p155.ground"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 292-293",
+     "rd": "thiers1847.p292-293.goldbach-position"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#goldbach].why[0]",
@@ -10182,8 +10419,24 @@
    "line": 748,
    "label": null,
    "text": "Its valley held the fog that hid Soult's two divisions until they stepped onto the plateau",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "marbot1891",
+     "at": "t. I, p. 260",
+     "rd": "marbot1891.p260.cache-par-un-epais-brouillard"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 466",
+     "rd": "segur1873.p466.dix-minutes"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 457",
+     "rd": "thieb.p457.fog"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#goldbach].why[1]",
@@ -10202,8 +10455,14 @@
    "line": 750,
    "label": null,
    "text": "The Allies spent the morning forcing crossings that led nowhere while the battle was decided on the high ground behind them.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 66",
+     "rd": "stut.p66.two-hours"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#litava].sub",
@@ -10211,9 +10470,15 @@
    "file": "data.js",
    "line": 753,
    "label": null,
-   "text": "Also Littawa — flows west from Austerlitz past the southern edge of the plateau",
-   "claim": "unchecked",
-   "by": []
+   "text": "Also Littawa — flows south-west from Austerlitz past the plateau to the meres",
+   "claim": "derived",
+   "by": [
+    {
+     "src": "wolny1836",
+     "at": "p. 148",
+     "rd": "wolny1836.p148.littawa"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#litava].facts[0]",
@@ -10222,8 +10487,24 @@
    "line": 754,
    "label": "Joins",
    "text": "The Goldbach amongst the meres in the south",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "wolny1836",
+     "at": "p. 148",
+     "rd": "wolny1836.p148.littawa"
+    },
+    {
+     "src": "wolny1837",
+     "at": "p. 234",
+     "rd": "wolny1837.p234.littawa-mouth"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 292-293",
+     "rd": "thiers1847.p292-293.goldbach-position"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#litava].why[0]",
@@ -10232,7 +10513,7 @@
    "line": 755,
    "label": null,
    "text": "Frames the south-eastern edge of the battlefield and funnels the Allied retreat",
-   "claim": "unchecked",
+   "claim": "interpretation",
    "by": []
   },
   {
@@ -10242,8 +10523,14 @@
    "line": 759,
    "label": null,
    "text": "Southernmost village on the Goldbach",
-   "claim": "unchecked",
-   "by": []
+   "claim": "derived",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 292-293",
+     "rd": "thiers1847.p292-293.goldbach-position"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#telnitz].facts[0]",
@@ -10252,8 +10539,19 @@
    "line": 760,
    "label": "Attacked by",
    "text": "Kienmayer, then Dokhturov",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 49-52",
+     "rd": "stut1806de.p49-52.telnitz"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 179",
+     "rd": "md1844.p179.half-past-eight~C1.c4"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#telnitz].facts[1]",
@@ -10262,8 +10560,34 @@
    "line": 760,
    "label": "Defended by",
    "text": "Colonel Schobert's 3e de Ligne and the Tirailleurs du Pô (Legrand); later Friant",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 36",
+     "rd": "sokolov2006.p36.telnitz-hill"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-187",
+     "rd": "sokolov2006.p186-187.iv-corps"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 123, pp. 192-193",
+     "rd": "davout1885.no123.p192-193.plus-belle-resistance"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 460",
+     "rd": "thieb.p460.friant-legrand"
+    },
+    {
+     "src": "duffy1977",
+     "at": "pp. 179-185",
+     "rd": "duffy1977.p179-185.oob"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#telnitz].facts[2]",
@@ -10272,8 +10596,24 @@
    "line": 760,
    "label": "Changed hands",
    "text": "Several times between 07:00 and 15:00",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 49-52",
+     "rd": "stut1806de.p49-52.telnitz"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 123, pp. 192-193",
+     "rd": "davout1885.no123.p192-193.plus-belle-resistance"
+    },
+    {
+     "src": "ducasse1870",
+     "at": "t. II, pp. 154-156",
+     "rd": "ducasse1870.p154-156.vandamme-division"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#telnitz].why[0]",
@@ -10282,8 +10622,14 @@
    "line": 761,
    "label": null,
    "text": "The southern hinge of the French line and the road to the Vienna highway",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 292-293",
+     "rd": "thiers1847.p292-293.goldbach-position"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#telnitz].why[1]",
@@ -10339,8 +10685,19 @@
    "line": 766,
    "label": null,
    "text": "Village with a castle and a pheasantry",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "wolny1837",
+     "at": "pp. 462, 464",
+     "rd": "wolny1837.p462-464.sokolnitz"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 129, p. 213",
+     "rd": "davout1885.no129.p213.park-walls"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#sokolnitz].facts[0]",
@@ -10348,9 +10705,25 @@
    "file": "data.js",
    "line": 767,
    "label": "Attacked by",
-   "text": "Langeron (village) and Przybyszewski (castle and pheasantry)",
-   "claim": "unchecked",
-   "by": []
+   "text": "Langeron (village) and Przybyszewski (castle)",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 180",
+     "rd": "mikhailovsky1844.p180.castle-wimpffen-reserve"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 160",
+     "rd": "schoenhals1873.p160.sokolnitz-jaeger"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 37",
+     "rd": "sokolov2006.p37.sokolnitz-26e-leger"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#sokolnitz].facts[1]",
@@ -10359,8 +10732,24 @@
    "line": 767,
    "label": "Defended by",
    "text": "Legrand, then Friant",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 37",
+     "rd": "sokolov2006.p37.sokolnitz-26e-leger"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 123, pp. 192-193",
+     "rd": "davout1885.no123.p192-193.plus-belle-resistance"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, pp. 204-205",
+     "rd": "davout1885.no127.p204-205.legrand-behind-sokolnitz"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#sokolnitz].facts[2]",
@@ -10442,8 +10831,14 @@
    "line": 772,
    "label": null,
    "text": "Village on the Goldbach north of Sokolnitz",
-   "claim": "unchecked",
-   "by": []
+   "claim": "derived",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 292-293",
+     "rd": "thiers1847.p292-293.goldbach-position"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#kobelnitz].facts[0]",
@@ -10452,8 +10847,19 @@
    "line": 773,
    "label": "Objective of",
    "text": "The Allied 4th Column, which never reached it",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 181",
+     "rd": "md1844.p181.ninth-hour"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 60-61",
+     "rd": "stut.p60-61.nine-pratzen"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#kobelnitz].why[0]",
@@ -10462,8 +10868,14 @@
    "line": 774,
    "label": null,
    "text": "The link between Legrand's thin southern line and Soult's assault divisions",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 158",
+     "rd": "schoenhals1873.p158.soult-puntowitz"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#kobelnitz].story",
@@ -10472,8 +10884,19 @@
    "line": 775,
    "label": null,
    "text": "Kollowrat and Miloradovich were ordered here from the Pratzen. They were still on the plateau when Soult arrived: held up by Liechtenstein's cavalry crossing their line of march and, in the Russian Biographical Dictionary's account (1903), chiefly by Kutuzov's reluctance to leave the heights.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 181",
+     "rd": "md1844.p181.ninth-hour"
+    },
+    {
+     "src": "rbs1903",
+     "at": "vol. 9, p. 653",
+     "rd": "rbs1903.p653.tsar-orders-iv-column"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#pratzenv].sub",
@@ -10482,7 +10905,7 @@
    "line": 778,
    "label": null,
    "text": "Village on the western side of the plateau, north of the Pratzeberg, in a hollow at about 245 m",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -10492,8 +10915,19 @@
    "line": 779,
    "label": "Cleared by",
    "text": "Thiébault's brigade, about 09:00",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 467-468",
+     "rd": "thiebault3_1894.p467-468.chasser-du-village"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 60-61",
+     "rd": "stut.p60-61.nine-pratzen"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#pratzenv].why[0]",
@@ -10502,8 +10936,14 @@
    "line": 780,
    "label": null,
    "text": "Sits between the two summits and covers the approach from Krzenowitz",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 154",
+     "rd": "schoenhals1873.p154.columns-1dec"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#puntowitz].sub",
@@ -10512,8 +10952,24 @@
    "line": 784,
    "label": null,
    "text": "Goldbach village behind which Saint-Hilaire formed",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 158",
+     "rd": "schoenhals1873.p158.soult-puntowitz"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "p. 229",
+     "rd": "md1846.p229.night-crossing"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9535, p. 442",
+     "rd": "corr11.p442.soult-0730"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#puntowitz].facts[0]",
@@ -10522,8 +10978,14 @@
    "line": 785,
    "label": "Occupied by",
    "text": "Saint-Hilaire's division before dawn",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 158",
+     "rd": "schoenhals1873.p158.soult-puntowitz"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#puntowitz].why[0]",
@@ -10532,8 +10994,24 @@
    "line": 786,
    "label": null,
    "text": "One of the two crossing points from which the assault on the plateau was launched",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 158",
+     "rd": "schoenhals1873.p158.soult-puntowitz"
+    },
+    {
+     "src": "ducasse1870",
+     "at": "t. II, pp. 154-156",
+     "rd": "ducasse1870.p154-156.vandamme-division"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 55-56",
+     "rd": "stut.p55-56.crossing"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#girzikowitz].sub",
@@ -10584,8 +11062,19 @@
    "line": 791,
    "label": null,
    "text": "The northern launch point for the assault on Stare Vinohrady",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "ducasse1870",
+     "at": "t. II, pp. 154-156",
+     "rd": "ducasse1870.p154-156.vandamme-division"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 312-313",
+     "rd": "thiers1847.p312-313.stari-winobradi"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#blasowitz].sub",
@@ -10594,7 +11083,7 @@
    "line": 794,
    "label": null,
    "text": "Village between the plateau and the Olmütz road",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -10604,8 +11093,57 @@
    "line": 795,
    "label": "Contested by",
    "text": "The Russian Guard held it in Stutterheim, Schönhals, Mikhailovsky-Danilevsky and Thiers, and in Thiébault the Grand Duke's reserve contests it, while the Chevalier Guard's history has the French occupy it without hindrance; its attackers are disputed: Lannes's V Corps in Thiébault's memoirs (vol. III, p. 462), Bernadotte's I Corps in Stutterheim (1806, p. 68), troops of both ordered onto it in Mikhailovsky-Danilevsky (1846, p. 255). Liechtenstein's part is disputed too: his cavalry arrives as the Guard occupies the village in Stutterheim (p. 56), only once the village is lost in Mikhailovsky-Danilevsky (p. 257)",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 56-57",
+     "rd": "stut.p56-57.blasowitz-guard",
+     "side": "the Guard's jägers occupied it"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 68",
+     "rd": "stutterheim1806de.p68.blasowitz-hartnaeckig",
+     "side": "Bernadotte's corps took it"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 164",
+     "rd": "schoenhals1873.p164.guard-blasowitz",
+     "side": "the Guard jäger battalion held it and was thrown out"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "pp. 256-257",
+     "rd": "md1846.p256-257.blasowitz-guard",
+     "side": "the Guard's jäger battalion ordered into it; Liechtenstein only once it was lost"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "p. 255",
+     "rd": "mikhailovsky1846.p255.rivaud-pratzen",
+     "side": "troops of Bernadotte and Lannes ordered onto it"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 317-318",
+     "rd": "thiers1845.p317-318.blaziowitz-levered",
+     "side": "Lannes's troops took it from the Guard"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 462",
+     "rd": "thiebault3_1894.p462.lannes-bagration-blazowitz",
+     "side": "V Corps contested it with the Grand Duke's reserve"
+    },
+    {
+     "src": "kavalergard1851",
+     "at": "pp. 56-57",
+     "rd": "kavalergard1851.p56-57.malutin-blazovits",
+     "side": "the French occupied it without hindrance"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#blasowitz].facts[1]",
@@ -10666,8 +11204,14 @@
    "line": 799,
    "label": null,
    "text": "Village on the Littawa, just above the Satschan mere",
-   "claim": "unchecked",
-   "by": []
+   "claim": "derived",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 37-38",
+     "rd": "stutterheim1806de.p37-38.first-column-1dec"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#augezd].facts[0]",
@@ -10676,8 +11220,19 @@
    "line": 800,
    "label": "Height above it",
    "text": "Taken by Vandamme in the afternoon",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 105-106",
+     "rd": "stutterheim1806fr.p106.vandamme-chapel"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 74-75",
+     "rd": "stut.p74-75.kapelle-teich"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#augezd].facts[1]",
@@ -10755,8 +11310,19 @@
    "line": 806,
    "label": null,
    "text": "Large shallow fishpond, frozen on 2 December",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 70",
+     "rd": "sokolov.p70.fishpond"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 74-75",
+     "rd": "stut.p74-75.kapelle-teich"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#satschan].facts[0]",
@@ -10765,8 +11331,19 @@
    "line": 807,
    "label": "The claim",
    "text": "The 30th Bulletin: twenty thousand Russians drowned",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "p. 121",
+     "rd": "materialien1806.p121.zusatz15"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, pp. 451-452",
+     "rd": "corr11.9541.p452"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#satschan].facts[1]",
@@ -10774,7 +11351,7 @@
    "file": "data.js",
    "line": 807,
    "label": "Recovered when drained",
-   "text": "36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and 'a great quantity of corpses' in Napoleon's 36th Bulletin, 14 December",
+   "text": "36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and 'a great quantity of corpses' in Napoleon's 36th Bulletin, 14 December; neither guns nor dead in Wolny (1836)",
    "claim": "disputed",
    "by": [
     {
@@ -10788,6 +11365,12 @@
      "at": "no. 9574, p. 479",
      "rd": "corr11_1863.p479.bulletin36-lake-drained",
      "side": "forty guns and a great quantity of corpses (the 36th Bulletin)"
+    },
+    {
+     "src": "wolny1836",
+     "at": "p. 155, note",
+     "rd": "wolny1836.p155.retreat-ponds",
+     "side": "neither dead men nor guns (Wolny)"
     }
    ]
   },
@@ -10899,7 +11482,7 @@
    "line": 813,
    "label": null,
    "text": "The western of the two meres",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -10909,8 +11492,14 @@
    "line": 814,
    "label": "Crossed by",
    "text": "Part of Dokhturov's column in the retreat",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 72",
+     "rd": "sokolov2006.p72.menitz-ice"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#menitz].why[0]",
@@ -10935,8 +11524,14 @@
    "line": 818,
    "label": null,
    "text": "Slavkov u Brna — the town that named the battle",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "wolny1836",
+     "at": "pp. 150-151",
+     "rd": "wolny1836.p150-151.post-roads"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#austerlitz].facts[0]",
@@ -10945,8 +11540,19 @@
    "line": 819,
    "label": "Role",
    "text": "Allied rear area; the Guard withdrew on it",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "p. 259",
+     "rd": "kutuzov1951.p259.guard-austerlitz-height"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 154",
+     "rd": "schoenhals1873.p154.columns-1dec"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#austerlitz].facts[1]",
@@ -10955,8 +11561,14 @@
    "line": 819,
    "label": "Note",
    "text": "Almost no fighting took place in the town itself",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 118-120",
+     "rd": "stutterheim1806fr.p118-120.road-to-hungary"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#austerlitz].why[0]",
@@ -10964,9 +11576,30 @@
    "file": "data.js",
    "line": 820,
    "label": null,
-   "text": "The Allied line of retreat and supply toward Hungary",
-   "claim": "unchecked",
-   "by": []
+   "text": "On the road to Hungary, the Allied line of retreat",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "wolny1836",
+     "at": "pp. 150-151",
+     "rd": "wolny1836.p150-151.post-roads"
+    },
+    {
+     "src": "wolny1836",
+     "at": "p. 155, note",
+     "rd": "wolny1836.p155.retreat-ponds"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 118-120",
+     "rd": "stutterheim1806fr.p118-120.road-to-hungary"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 259",
+     "rd": "kutuzov1951.p259.guard-austerlitz-height"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#austerlitz].story",
@@ -11006,8 +11639,19 @@
    "line": 824,
    "label": null,
    "text": "Allied headquarters on the night of 1–2 December",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 39-41",
+     "rd": "stutterheim1806de.p39-41.krzenowitz-defiles"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 154",
+     "rd": "schoenhals1873.p154.marshy-brook"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#krzenowitz].facts[0]",
@@ -11016,8 +11660,19 @@
    "line": 825,
    "label": "Role",
    "text": "Where Weyrother read out the dispositions after midnight",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 301-303",
+     "rd": "thiers1847.p301-303.langeron-council"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 59-61",
+     "rd": "stutterheim1806fr.p59-61.disposition-supposed"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#krzenowitz].why[0]",
@@ -11026,8 +11681,19 @@
    "line": 826,
    "label": null,
    "text": "The Allied command centre and the Guard's assembly area",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 39-41",
+     "rd": "stutterheim1806de.p39-41.krzenowitz-defiles"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 154",
+     "rd": "schoenhals1873.p154.guard-camp-1dec"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#krzenowitz].story",
@@ -11067,8 +11733,14 @@
    "line": 830,
    "label": null,
    "text": "The road across the northern battlefield: east-north-east from Brünn past the Santon to the Posoritz post house and Rausnitz",
-   "claim": "unchecked",
-   "by": []
+   "claim": "derived",
+   "by": [
+    {
+     "src": "wolny1836",
+     "at": "pp. 150-151",
+     "rd": "wolny1836.p150-151.post-roads"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#olmutzroad].facts[0]",
@@ -11077,8 +11749,19 @@
    "line": 831,
    "label": "Held by",
    "text": "Lannes' V Corps and Murat's cavalry against Bagration",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, pp. 449-450",
+     "rd": "corr11_1863.p449-450.line-legrand-sokolnitz"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 158",
+     "rd": "schoenhals1873.p158.lannes-murat-line"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#olmutzroad].why[0]",
@@ -11087,8 +11770,14 @@
    "line": 832,
    "label": null,
    "text": "The Allied line of advance from Olmütz and the axis of the northern battle",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1846",
+     "at": "pp. 216-217",
+     "rd": "mikhailovsky1846.p216-217.route-de-vienne"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#viennaroad].sub",
@@ -11097,7 +11786,7 @@
    "line": 835,
    "label": null,
    "text": "Rajhrad (Raigern), on the Brünn-Vienna road, lies about 1.6 km beyond this corner of the map and 8 km from Telnitz",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -11106,9 +11795,15 @@
    "file": "data.js",
    "line": 836,
    "label": "Used by",
-   "text": "Friant's division, which reached Raigern overnight on 1-2 December",
-   "claim": "unchecked",
-   "by": []
+   "text": "Friant's division, which reached Raigern on the night of 1 December",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 131, p. 220",
+     "rd": "davout1885.p220.raigern-3300"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#viennaroad].facts[1]",
@@ -11140,8 +11835,19 @@
    "line": 837,
    "label": null,
    "text": "This map reads Friant's arrival as what kept the French right from giving way",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 123, pp. 192-193",
+     "rd": "davout1885.no123.p192-193.plus-belle-resistance"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, pp. 202-204",
+     "rd": "davout1885.p202-204.report-26dec"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#viennaroad].story",
@@ -11166,8 +11872,19 @@
    "line": 840,
    "label": null,
    "text": "On the hill at the northern edge of Augezd (Újezd u Brna); position approximate",
-   "claim": "unchecked",
-   "by": []
+   "claim": "derived",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 105-106",
+     "rd": "stutterheim1806fr.p106.vandamme-chapel"
+    },
+    {
+     "src": "ujezd2025",
+     "at": "the stop's text",
+     "rd": "ujezd2025.kaple"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#chapel].facts[0]",
@@ -11235,8 +11952,8 @@
    "file": "data.js",
    "line": 842,
    "label": null,
-   "text": "The view from here covers the defile and the meres the Allied left had to cross",
-   "claim": "unchecked",
+   "text": "The view from here covers the defile and the mere the Allied left had to cross",
+   "claim": "derived",
    "by": []
   },
   {
@@ -11272,8 +11989,24 @@
    "line": 845,
    "label": "Role",
    "text": "The Allied right's line of retreat ran past it toward Rausnitz",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 165-166",
+     "rd": "schoenhals1873.p165-166.bagration"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 71",
+     "rd": "stut.p71.bagration-six"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 198",
+     "rd": "md1844.p198.bagration"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#posthouse].why[0]",
@@ -11282,8 +12015,14 @@
    "line": 846,
    "label": null,
    "text": "Marks where the highway leaves the field for Rausnitz and Olmütz",
-   "claim": "unchecked",
-   "by": []
+   "claim": "derived",
+   "by": [
+    {
+     "src": "wolny1836",
+     "at": "pp. 150-151",
+     "rd": "wolny1836.p150-151.post-roads"
+    }
+   ]
   },
   {
    "ref": "FEATURES[#rausnitz].sub",
@@ -11292,7 +12031,7 @@
    "line": 848,
    "label": null,
    "text": "Rousínov (Rausnitz) lies about 2 km beyond this edge of the map on the Olmütz highway",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -11302,8 +12041,24 @@
    "line": 849,
    "label": "Role",
    "text": "Bagration's line of withdrawal",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 198",
+     "rd": "md1844.p198.bagration"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 71",
+     "rd": "stut.p71.bagration-six"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 165-166",
+     "rd": "schoenhals1873.p165-166.bagration"
+    }
+   ]
   },
   {
    "ref": "SOURCE_NOTE.body[0]",
@@ -13212,8 +13967,39 @@
    "line": 157,
    "label": null,
    "text": "Turn the French right with overwhelming weight, force the Goldbach at the southern villages, then wheel the left wing north-west to envelop the French as they fall back toward Brünn - severing their line to Vienna - and roll them up against the hills. The centre is to follow the attack, not hold the plateau.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 103-105",
+     "rd": "materialien1806.p103-105.success-left-wing"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.first-three-columns"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 59-61",
+     "rd": "stutterheim1806fr.p59-61.disposition-supposed"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 301-303",
+     "rd": "thiers1847.p301-303.langeron-council"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "pp. 216-217",
+     "rd": "mikhailovsky1846.p216-217.route-de-vienne"
+    }
+   ]
   },
   {
    "ref": "PLANS.al.assumed[0]",
@@ -13253,8 +14039,19 @@
    "line": 160,
    "label": null,
    "text": "That the Pratzen plateau could safely be vacated because the decisive ground was the French right.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 103-105",
+     "rd": "materialien1806.p103-105.success-left-wing"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    }
+   ]
   },
   {
    "ref": "PLANS.al.assumed[2]",
@@ -13262,9 +14059,25 @@
    "file": "analysis.js",
    "line": 161,
    "label": null,
-   "text": "That five columns could cross one another's lines of march in darkness and arrive in order.",
-   "claim": "unchecked",
-   "by": []
+   "text": "That five columns could set off together, cross one another's paths and arrive in order.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 103-104, 106",
+     "rd": "materialien1806.p103-104.fourth-column-cavalry-guns"
+    },
+    {
+     "src": "rbs1903",
+     "at": "vol. 9, p. 653",
+     "rd": "rbs1903.p653.tsar-orders-iv-column"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 181",
+     "rd": "md1844.p181.ninth-hour"
+    }
+   ]
   },
   {
    "ref": "PLANS.al.cost",
@@ -13312,9 +14125,25 @@
    "file": "analysis.js",
    "line": 172,
    "label": null,
-   "text": "Precede the 1st Column, seize Telnitz at first light, then screen the outer flank toward Menitz.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Precede the 1st Column, open the Telnitz defile to it, then cover the outer flank toward Menitz.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 49-52",
+     "rd": "stut1806de.p49-52.telnitz"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 104",
+     "rd": "materialien1806.p104.kienmayer-menitz"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "no. 233, pp. 224-225",
+     "rd": "kutuzov1951.p224-225.disposition-ru"
+    }
+   ]
   },
   {
    "ref": "PLANS.al.cols[1].ord",
@@ -13323,8 +14152,19 @@
    "line": 174,
    "label": null,
    "text": "Descend from the southern plateau, force the crossing at Telnitz, then wheel north-west toward the Turas wood (the disposition's name for it).",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.first-three-columns"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.disposition-turas"
+    }
+   ]
   },
   {
    "ref": "PLANS.al.cols[2].ord",
@@ -13353,9 +14193,20 @@
    "file": "analysis.js",
    "line": 178,
    "label": null,
-   "text": "Take the Sokolnitz castle and the pheasantry, cross, and link the attack to the centre.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Pass by the Sokolnitz castle, between the Sokolnitz and Kobelnitz ponds, into the line.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.first-three-columns"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "no. 233, pp. 224-225",
+     "rd": "kutuzov1951.p224-225.disposition-ru"
+    }
+   ]
   },
   {
    "ref": "PLANS.al.cols[4].ord",
@@ -13405,9 +14256,25 @@
    "file": "analysis.js",
    "line": 184,
    "label": null,
-   "text": "Hold the Olmütz highway, pin the French left, and link to Liechtenstein.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Hold his ground; when the left comes up, attack and join the columns.",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 105",
+     "rd": "materialien1806.p105.bagration-join"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "no. 233, pp. 224-225",
+     "rd": "kutuzov1951.p224-225.disposition-ru"
+    }
+   ]
   },
   {
    "ref": "PLANS.al.cols[7].ord",
@@ -13507,8 +14374,19 @@
    "line": 195,
    "label": null,
    "text": "That the Allies would read the abandoned plateau and the withdrawn outposts as weakness.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9533, pp. 440-441",
+     "rd": "corr11.p441.proclamation"
+    },
+    {
+     "src": "stutterheim1806fr2",
+     "at": "pp. 62-63, note 6",
+     "rd": "stutterheim1806fr2.p62-63.note6"
+    }
+   ]
   },
   {
    "ref": "PLANS.fr.assumed[1]",
@@ -13517,8 +14395,19 @@
    "line": 196,
    "label": null,
    "text": "That Davout could reach the lower Goldbach from Vienna in time to keep the right alive.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9535, p. 442",
+     "rd": "corr11_1863.p442.dispositions-ic"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 131, p. 220",
+     "rd": "davout1885.p220.raigern-3300"
+    }
+   ]
   },
   {
    "ref": "PLANS.fr.assumed[2]",
@@ -13526,9 +14415,15 @@
    "file": "analysis.js",
    "line": 197,
    "label": null,
-   "text": "That Legrand could hold roughly five kilometres of stream on his own for several hours.",
-   "claim": "unchecked",
-   "by": []
+   "text": "That Legrand could hold roughly four kilometres of stream on his own for several hours.",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 158",
+     "rd": "schoenhals1873.p158.soult-puntowitz"
+    }
+   ]
   },
   {
    "ref": "PLANS.fr.cost",
@@ -13537,8 +14432,14 @@
    "line": 198,
    "label": null,
    "text": "The risk was carried entirely on the right. In this map's interpretation, a counterfactual: if Davout had not arrived, or if Legrand had broken before nine o'clock, the wing would have been swallowed with the army behind it.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 123, pp. 192-193",
+     "rd": "davout1885.no123.p192-193.plus-belle-resistance"
+    }
+   ]
   },
   {
    "ref": "PLANS.fr.cols[0].ord",
@@ -13573,8 +14474,29 @@
    "line": 210,
    "label": null,
    "text": "Saint-Hilaire behind Puntowitz, Vandamme on his left toward Girzikowitz, out of sight in the valley. On the signal, take the heights of Pratzen.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 158",
+     "rd": "schoenhals1873.p158.soult-puntowitz"
+    },
+    {
+     "src": "ducasse1870",
+     "at": "t. II, pp. 154-156",
+     "rd": "ducasse1870.p154-156.vandamme-division"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9535, p. 442",
+     "rd": "corr11.p442.soult-0730"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "p. 229",
+     "rd": "md1846.p229.night-crossing"
+    }
+   ]
   },
   {
    "ref": "PLANS.fr.cols[2].ord",
@@ -13583,8 +14505,19 @@
    "line": 212,
    "label": null,
    "text": "Climb the northern shoulder of the plateau and take the Old Vineyards, linking the assault to Lannes.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 312-313",
+     "rd": "thiers1847.p312-313.stari-winobradi"
+    },
+    {
+     "src": "ducasse1870",
+     "at": "t. II, pp. 154-156",
+     "rd": "ducasse1870.p154-156.vandamme-division"
+    }
+   ]
   },
   {
    "ref": "PLANS.fr.cols[3].ord",
@@ -13593,8 +14526,29 @@
    "line": 214,
    "label": null,
    "text": "Hold the Olmütz highway with the Santon fortified and entrenched. Advance only when the centre has gone in.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 197",
+     "rd": "mikhailovsky1844.p197.lannes-on-the-defensive"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 195-197",
+     "rd": "mikhailovsky1844.p195-197.lannes-krug-holubitz"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "pp. 441, 449",
+     "rd": "corr11.p441-449.santon-17e"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 444",
+     "rd": "segur1877.p444"
+    }
+   ]
   },
   {
    "ref": "PLANS.fr.cols[4].ord",
@@ -14208,7 +15162,7 @@
    "file": "analysis.js",
    "line": 274,
    "label": null,
-   "text": "The fight for the village, the castle and the pheasantry absorbs two columns; Davout reported the village taken and retaken several times.",
+   "text": "The fight for the village and the castle absorbs two columns; Davout reported the village taken and retaken several times.",
    "claim": "attributed",
    "by": [
     {
@@ -16015,7 +16969,7 @@
    "file": "analysis.js",
    "line": 386,
    "label": null,
-   "text": "Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division held five kilometres of stream. This map reads that weakness as real.",
+   "text": "Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division held four kilometres of stream. This map reads that weakness as real.",
    "claim": "interpretation",
    "by": [
     {

@@ -158,7 +158,7 @@ al:{
   assumed:[
    "That the French were retreating and would not stand.",
    "That the Pratzen plateau could safely be vacated because the decisive ground was the French right.",
-   "That five columns could cross one another's lines of march in darkness and arrive in order."],
+   "That five columns could set off together, cross one another's paths and arrive in order."],
   cost:"All three assumptions were wrong. Execution compounded them: the 4th Column, ordered off only toward eight in Stutterheim and leaving half an hour after the first three in Schönhals, was held up by the cavalry column's counter-march and then by Kutuzov standing still (Mikhailovsky-Danilevsky), and was still on the plateau when Soult arrived.",
   staging:[
    {n:"Columns I-III on the plateau", c:[288,298], rx:62, ry:80},   /* the III Column's camp by Pratzen inside it since 24 December 2026; "southern plateau", c [288,308], ry 70 until then */
@@ -169,19 +169,19 @@ al:{
    {n:"Telnitz", p:[212,408]},{n:"Sokolnitz", p:[208,365]},
    {n:"Kobelnitz", p:[205,277]},{n:"Envelop toward Brünn", p:[138,334]}],
   cols:[
-   {n:"Advance Guard - Kienmayer", forms:["kienmayer"], obj:[212,408], ord:"Precede the 1st Column, seize Telnitz at first light, then screen the outer flank toward Menitz.",
+   {n:"Advance Guard - Kienmayer", forms:["kienmayer"], obj:[212,408], ord:"Precede the 1st Column, open the Telnitz defile to it, then cover the outer flank toward Menitz.",
     route:[[291,367],[247,397],[218,409],[200,402]]},
    {n:"1st Column - Dokhturov", forms:["dok"], obj:[171,372], ord:"Descend from the southern plateau, force the crossing at Telnitz, then wheel north-west toward the Turas wood (the disposition's name for it).",
     route:[[291,332],[269,362],[234,395],[198,395],[171,372]]},
    {n:"2nd Column - Langeron", forms:["lang"], obj:[190,354], ord:"Cross between Sokolnitz and Telnitz, on Dokhturov's right.",
     route:[[291,308],[265,325],[227,356],[190,354]]},
-   {n:"3rd Column - Przybyszewski", forms:["prz"], obj:[196,332], ord:"Take the Sokolnitz castle and the pheasantry, cross, and link the attack to the centre.",
+   {n:"3rd Column - Przybyszewski", forms:["prz"], obj:[196,332], ord:"Pass by the Sokolnitz castle, between the Sokolnitz and Kobelnitz ponds, into the line.",
     route:[[284,228],[276,243],[234,332],[196,332]]},   /* from the camp by Pratzen, through the village (its commander's report), since 24 December 2026; [290,282],[264,301] until then */
    {n:"4th Column - Kollowrat and Miloradovich", forms:["milo", "kollo"], obj:[205,277], ord:"Cross by the Kobelnitz ponds, level with the others; its vanguard to Schlapanitz.",
     route:[[335,229],[293,245],[256,265],[207,277]]},
    {n:"5th Column - Liechtenstein", forms:["lich"], obj:[288,145], ord:"Cavalry. Stand between Blasowitz and Krug, then on both sides of the high road.",
     route:[[296,243],[316,218],[308,177],[288,145]]},
-   {n:"Advance Guard of the Right - Bagration", forms:["bag"], obj:[266,85], ord:"Hold the Olmütz highway, pin the French left, and link to Liechtenstein.",
+   {n:"Advance Guard of the Right - Bagration", forms:["bag"], obj:[266,85], ord:"Hold his ground; when the left comes up, attack and join the columns.",
     route:[[351,60],[309,74],[288,79],[266,85]]},   /* Stage 8, the follow-up 8K: on the highway as corrected, from Bagration's place at dawn
     to 1.2 km along it from the Santon's foot, as the correction pass's rule had it on its own road ([315,41] to [253,73] until 8K) */
    {n:"Reserve - Constantine", forms:["rg_inf", "rg_cav"], obj:[404,198], ord:"The Imperial Guard to occupy at daybreak the position behind Blasowitz and Kruh, in support of Liechtenstein's cavalry and of Bagration's left.",
@@ -194,7 +194,7 @@ fr:{
   assumed:[
    "That the Allies would read the abandoned plateau and the withdrawn outposts as weakness.",
    "That Davout could reach the lower Goldbach from Vienna in time to keep the right alive.",
-   "That Legrand could hold roughly five kilometres of stream on his own for several hours."],
+   "That Legrand could hold roughly four kilometres of stream on his own for several hours."],
   cost:"The risk was carried entirely on the right. In this map's interpretation, a counterfactual: if Davout had not arrived, or if Legrand had broken before nine o'clock, the wing would have been swallowed with the army behind it.",
   staging:[
    {n:"Soult concealed in the Goldbach valley", c:[210,205], rx:40, ry:66},
@@ -271,7 +271,7 @@ var EVENTS = [
 
 {id:"sokolnitz", t:480, n:"Langeron and Przybyszewski attack Sokolnitz", side:"al", kind:"attack",
  p:[208,365], forms:["lang","prz","legrand"], cf:"B", claim:"disputed",
- why:"The fight for the village, the castle and the pheasantry absorbs two columns; Davout reported the village taken and retaken several times.",
+ why:"The fight for the village and the castle absorbs two columns; Davout reported the village taken and retaken several times.",
  dispute:"When the attack on Sokolnitz began: 08:00 on this map, with Przybyszewski's report (his column in action from eight) and Buxhowden's (the II Column coming down at eight); Davout's report has Sokolnitz not yet attacked about 08:00, Mikhailovsky-Danilevsky Langeron engaging at 08:30, and Schönhals the III Column at Sokolnitz only after the attack on the Pratzen began, about 09:00."},
 
 {id:"telnitz-retaken", t:570, n:"Friant retakes Telnitz, then loses it again", side:"fr", kind:"attack",
@@ -383,7 +383,7 @@ var TOUR = [
 {n:"The Allied plan", at:"ph:0", plan:"al", cam:[-27,262,41,-27,0,9],
  x:"Weyrother's orders send four of the five Allied columns south-west, off the plateau, to turn the French right. The heavy arrows are the intended lines of march. Note what they all have in common: they lead away from the centre."},
 {n:"The French deception", at:"ph:0", chapter:"deception",
- x:"Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division held five kilometres of stream. This map reads that weakness as real."},
+ x:"Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division held four kilometres of stream. This map reads that weakness as real."},
 {n:"The Allied advance", at:"ph:1", t:445, chapter:"commitment",
  x:"From seven o'clock the Allied left goes down into the villages and stays there. Watch the figure on the plateau outline, a reading derived from the plotted positions with every man counted once: the Allied strength on the heights falls from about 41,000 at 04:00 to about 21,500 by 07:25, on this map's timing, about half of it gone before a shot is fired at the plateau."},
 {n:"Why the Pratzen matters", at:"ph:2", feature:"pratzen", cam:[-136,46,31,-6,8,-3],

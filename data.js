@@ -64,8 +64,8 @@ var PHASES = [
     ["c. 07:00","Dokhturov's I Column leaves its camp as the disposition ordered; Kutuzov's report has it force the enemy back to Telnitz about eight, and Mikhailovsky-Danilevsky has Dokhturov begin the attack on Telnitz at half past eight."]],
   cam:[-167,62,162,-55,4,62], mist:0.98 },
 
-{ id:2, t0:480, t1:525, clock:"08:00 - 08:45", label:"Sokolnitz", title:"Sokolnitz, the castle and the pheasantry",
-  lede:"Langeron and Przybyszewski attack Sokolnitz village, its castle and the pheasantry beyond. On the plateau the 4th Column, ordered to follow the others down, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
+{ id:2, t0:480, t1:525, clock:"08:00 - 08:45", label:"Sokolnitz", title:"Sokolnitz and the castle",
+  lede:"Langeron and Przybyszewski attack Sokolnitz village and its castle. On the plateau the 4th Column, ordered to follow the others down, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
   events:[
     ["c. 08:00","Langeron attacks Sokolnitz; Przybyszewski goes for the castle."],
     ["c. 08:30","Napoleon asks Soult how long he needs to reach the heights. Twenty minutes at most, Soult answers in Thiébault's memoirs (ten in Ségur's), and Napoleon waits a further quarter of an hour. The hour is disputed: about eight in Ségur, the aide's report at half past eight in Thiébault, about nine in Stutterheim."]],
@@ -226,7 +226,7 @@ legrand:{ ech:"div", nation:"fr", arm:"inf", desig:"3e Div., IV Corps",
   name:"Legrand's Division", commander:"Gen. de division Claude Legrand",
   staff:"Brigades: Merle · Levasseur (Sokolov, 22 November); the situation of 28 October gives Levasseur, Merle and Brouard. Duffy and Smith (Smith not read) were transcribed here with Féry, who is Vandamme's brigadier in both. Colonel Schobert's 3e de Ligne and the Tirailleurs du Pô in Telnitz", parent:"c_iv",
   strength:7000, strengthNote:"about 7,000, this map's working figure, not from a source read; 7,361 present on 22 November (Sokolov); 5,000 to 6,000 in Stutterheim (1806)",
-  role:"Two brigades, one in reserve by a French note of 1806, cover roughly five kilometres of the lower Goldbach.",
+  role:"Two brigades, one in reserve by a French note of 1806, cover roughly four kilometres of the lower Goldbach.",
   track:{
     0:{p:[208,312],st:"holding",cf:"B",obj:"Hold the lower Goldbach from Kobelnitz to Telnitz",act:"Strung out along the stream; skirmishing through the night"},
     1:{p:[211,379],st:"engaged",cf:"B",obj:"Hold Telnitz",act:"Holds Telnitz and Sokolnitz with strong detachments (Stutterheim); at Telnitz the 3e de Ligne meets the attack (Davout)"},
@@ -579,17 +579,17 @@ prz:{ ech:"div", nation:"ru", arm:"inf", desig:"III Column",
   strength:7700, strengthNote:"7,700, this map's working figure, with 30 guns: Schönhals's table gives 8,570 with 500 horse, Sokolov 8,000 infantry with 30 guns, and Duffy's order of battle 7,770 (1977, p. 183)",
   role:"Attacks the Sokolnitz castle; surrounded and destroyed as a formation.",
   track:{
-    0:{p:[284,228],st:"forming",cf:"B",obj:"Take the Sokolnitz castle and pheasantry",act:"Camped by Pratzen, on the heights to the right of the village (Stutterheim; its commander's report has the camp by the village). How far from it no account says: the place drawn, to the north-east, is this map's"},   /* the data task on the A
+    0:{p:[284,228],st:"forming",cf:"B",obj:"Take the Sokolnitz castle",act:"Camped by Pratzen, on the heights to the right of the village (Stutterheim; its commander's report has the camp by the village). How far from it no account says: the place drawn, to the north-east, is this map's"},   /* the data task on the A
        grades' second part (24 December 2026, the owner's word): until then on the Pratzeberg, [290,282] (C), 1.3 km south of the village */
     1:{tm:{dep:420,gr:"B",basis:"source",ev:["the disposition ordered all the columns to march at 07:00","as did the III Column in Przybyszewski's report","the II and III Columns at 07:30"],note:"the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Przybyszewski's report gives it (Kutuzov, documents, 1951, pp. 269-270); Schönhals has the II and III Columns leave at half past seven (1873, p. 160), and Stutterheim has the III Column only just off the height by Pratzen at about nine (1806, p. 60): grade B; the arrival is derived."},
        p:[276,243],cf:"B",st:"advancing",act:"Leaves its camp at seven and passes through Pratzen, then goes over ploughland cut by ditches, not by the road (its commander's report)"},   /* the village it passes through; until 24 December 2026 a waypoint
        of this map's off that route, [266,296] (C) */
-    2:{p:[215,341],st:"attacking",cf:"B",obj:"Take the castle and pheasantry",act:"Storms the castle grounds and the pheasantry"},
+    2:{p:[215,341],st:"attacking",cf:"B",obj:"Take the castle",act:"Storms the castle grounds"},
     4:{p:[215,341],st:"engaged"},
     7:{p:[215,341],st:"encircled",cf:"B",obj:"Break out toward Kobelnitz",act:"Cut off by Soult from the east and Davout from the west"},
     8:{p:[227,309],st:"broken",cf:"B",moveMin:20,act:"Attempts to break out north toward Kobelnitz; the column disintegrates"}   /* timing inferred: holds at Sokolnitz until it is surrounded (~14:00, the file's own event), then breaks out */
     /* Stage 8, the follow-up 8J (decision 259 (a)): phases 2, 4 and 7 re-plotted at the castle and the pheasantry as corrected (LANDMARK_SITES.castle,
-       WOODS[0]), where the acts put the column ("Storms the castle grounds and the pheasantry", until the final audits' WP-01 "the walled castle grounds and the pheasant enclosure"; the objective arrow's words that the
+       WOODS[0]), where the acts put the column ("Storms the castle grounds", with "and the pheasantry" until 27 December 2026, no account read naming a fight for it; until the final audits' WP-01 "the walled castle grounds and the pheasant enclosure"; the objective arrow's words that the
        model has the column there from phase 2 on, "Cut off by Soult from the east and Davout from the west"; Schönhals 1873, p. 160: its head "rückte
        in Sokolnitz ein"): one place for the three, the column holding at Sokolnitz until it is surrounded (the correction pass's inference), graded B: the
        sector documented, the frontage an approximation, the castle's and the pheasantry's sites in 1805 the 1825 sketch's carried back. Until 8J
@@ -737,20 +737,20 @@ var FEATURES = [
  story:"Veterans of Egypt named it the Santon, Marbot says, because the small chapel on its top had a roof like a minaret; Ségur reports it was said to be named for a tomb the Turks had left there. Bagration could not get past it, which is a large part of why the northern battle stayed a holding action."},
 
 {id:"zuran", p:[177,134], kind:"height", name:"Zuran mound",
- sub:"Low prehistoric barrow west of the Goldbach",
+ sub:"Ancient barrow west of the Goldbach",
  facts:[["Occupied by","Napoleon and Berthier on the morning of the battle, by identification: the orders of 1 December send headquarters to 'la butte', and Mikhailovsky-Danilevsky has Napoleon on 'the barrow by Schlapanitz'; Sokolov names it the Zuran, and the hour they took post is not established"],["Vacated","About noon, for the plateau"]],
  why:["In this model's terrain, a view across the French front and the western face of the plateau"],
  story:"Mikhailovsky-Danilevsky has Napoleon, on the barrow by Schlapanitz with his marshals, see the heights being stripped of troops when the sun lit the hilltops, and give his final orders, the attack to begin half an hour after them; a memoir anecdote, as Thiébault tells it, has him wait a further quarter of an hour after Soult said he needed twenty minutes at most."},
 
 {id:"goldbach", p:[201,273], kind:"water", name:"Goldbach stream",
  sub:"Small stream in its valley, the armies' dividing line",
- facts:[["Course","North to south past Puntowitz, Kobelnitz, Sokolnitz and Telnitz"],["Obstacle value","Trivial for infantry, difficult for guns and horse in December mud"]],
+ facts:[["Course","North to south past Puntowitz, Kobelnitz, Sokolnitz and Telnitz"],["Obstacle value","Marshy in places and hard for columns to cross (Schönhals)"]],
  why:["Its valley held the fog that hid Soult's two divisions until they stepped onto the plateau",
       "Its villages hold the crossings for guns and formed cavalry; this map reads the southern battle as a fight for those crossings"],
  story:"The Allies spent the morning forcing crossings that led nowhere while the battle was decided on the high ground behind them."},
 
 {id:"litava", p:[439,217], kind:"water", name:"Litava river",
- sub:"Also Littawa — flows west from Austerlitz past the southern edge of the plateau",
+ sub:"Also Littawa — flows south-west from Austerlitz past the plateau to the meres",
  facts:[["Joins","The Goldbach amongst the meres in the south"]],
  why:["Frames the south-eastern edge of the battlefield and funnels the Allied retreat"],
  story:""},
@@ -764,7 +764,7 @@ var FEATURES = [
 
 {id:"sokolnitz", p:[208,365], kind:"village", name:"Sokolnitz",
  sub:"Village with a castle and a pheasantry",
- facts:[["Attacked by","Langeron (village) and Przybyszewski (castle and pheasantry)"],["Defended by","Legrand, then Friant"],["Fell finally","Afternoon, to the converging attack"]],
+ facts:[["Attacked by","Langeron (village) and Przybyszewski (castle)"],["Defended by","Legrand, then Friant"],["Fell finally","Afternoon, to the converging attack"]],
  why:["A castle and a pheasantry stand beside the village on the lower Goldbach; Davout reported the village taken and retaken several times"],
  story:"Przybyszewski's column was surrounded here in the afternoon and tried to break out north toward Kobelnitz. It came apart, and most of it was lost."},
 
@@ -804,7 +804,7 @@ var FEATURES = [
 
 {id:"satschan", p:[268,421], kind:"water", name:"Satschan mere",
  sub:"Large shallow fishpond, frozen on 2 December",
- facts:[["The claim","The 30th Bulletin: twenty thousand Russians drowned"],["Recovered when drained","36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and 'a great quantity of corpses' in Napoleon's 36th Bulletin, 14 December"],
+ facts:[["The claim","The 30th Bulletin: twenty thousand Russians drowned"],["Recovered when drained","36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and 'a great quantity of corpses' in Napoleon's 36th Bulletin, 14 December; neither guns nor dead in Wolny (1836)"],
         ["The dam","The road from Telnitz to Satschan crosses between this mere and the Menitz mere on a narrow dam, two men wide in Stutterheim's account, the last way of retreat left to the I Column. It is drawn where the military survey of 1836-52 has it; that it ran so in 1805 is an inference"]],
  why:["Narrows the way south to a dam and the defile at Augezd"],
  story:"French gunners did fire on the ice, and some men died there. The mass drowning is the 30th Bulletin's claim, twenty thousand; Marbot's memoirs tell of thousands drowned, Thiébault's of three to four thousand and Lejeune's of more than six thousand; Stutterheim (1806) has some die in the pond, and Schönhals, on the Telnitz priest's word, sixty to at most a hundred, calling the mass drowning a French exaggeration. Suchet's count from the drained pond, three bodies, is by inference a minimum; the 36th Bulletin has 'a great quantity'. This map reads the Bulletin's figure as propaganda and the catastrophe as encirclement rather than drowning: an interpretation."},
@@ -817,7 +817,7 @@ var FEATURES = [
 {id:"austerlitz", p:[507,126], kind:"town", name:"Austerlitz",
  sub:"Slavkov u Brna — the town that named the battle",
  facts:[["Role","Allied rear area; the Guard withdrew on it"],["Note","Almost no fighting took place in the town itself"]],
- why:["The Allied line of retreat and supply toward Hungary"],
+ why:["On the road to Hungary, the Allied line of retreat"],
  story:"On 4 December Napoleon met Emperor Francis at Napoleon's bivouac by the outposts, by a mill in Savary's account, and the two agreed on an armistice (the 31st Bulletin); the 32nd Bulletin, dated 6 December, has Prince Johann of Liechtenstein come to the Emperor at the castle here and conclude it with Marshal Berthier."},
 
 {id:"krzenowitz", p:[415,196], kind:"village", name:"Krzenowitz",
@@ -833,13 +833,13 @@ var FEATURES = [
 
 {id:"viennaroad", p:[18,500], kind:"road", name:"To Raigern and the Vienna road",
  sub:"Rajhrad (Raigern), on the Brünn-Vienna road, lies about 1.6 km beyond this corner of the map and 8 km from Telnitz",
- facts:[["Used by","Friant's division, which reached Raigern overnight on 1-2 December"],["Distance covered","About 115 km from Vienna in under two days (Sokolov); thirty-six leagues in forty-eight hours (Thiers)"]],
+ facts:[["Used by","Friant's division, which reached Raigern on the night of 1 December"],["Distance covered","About 115 km from Vienna in under two days (Sokolov); thirty-six leagues in forty-eight hours (Thiers)"]],
  why:["This map reads Friant's arrival as what kept the French right from giving way"],
  story:"Thiers (1847) wrote of Friant's division that no troops on foot had made so astonishing a march: by his count, thirty-six leagues from Vienna to Gross-Raigern in forty-eight hours, one of the figures that vary between the sources."},
 {id:"chapel", p:[291,354], kind:"landmark", name:"Chapel of St Anthony",
  sub:"On the hill at the northern edge of Augezd (Újezd u Brna); position approximate",
  facts:[["In 1805","Napoleon came here at the end from the Pratzen with the Guard cavalry and artillery, and artillery of IV Corps and the Guard fired from the height (Schönhals); a note of 1806, by Thiébault's word Napoleon's own, names only the Guard cavalry"],["The chapel","Completed in May 1703, closed in 1785, it lost its roof about the time of the battle and was in ruins by 1814, reconsecrated on 5 July 1863 (the town's account, a modern web text); a tourist website says it burned in 1805, and local tradition has the first cannon shot fired from it"]],
- why:["The view from here covers the defile and the meres the Allied left had to cross"], story:""},
+ why:["The view from here covers the defile and the mere the Allied left had to cross"], story:""},
 {id:"posthouse", p:[363,54], kind:"landmark", name:"Posoritz post house",
  sub:"Post station on the Olmütz highway north-east of Holubitz, named after Posoritz, whose parish included Holubitz and Kruh; drawn where the maps of 1826-52 show the post",
  facts:[["Role","The Allied right's line of retreat ran past it toward Rausnitz"]],

@@ -169,6 +169,8 @@ var APPEARANCE_SOURCES = {
   rbs1908: {au:"(ed. by the Imperial Russian Historical Society)", ti:"Русский биографический словарь, [т. 3]: Бетанкур - Бякстер", pub:"Санкт-Петербург", d:1908, kind:"specialist", url:"https://archive.org/details/russkijbiograficheskijslovart3beta44", ia:"russkijbiograficheskijslovart3beta44"},
   rbs1914: {au:"(ed. by the Imperial Russian Historical Society)", ti:"Русский биографический словарь, [т. 10]: Лабзина - Ляшенко", pub:"Санкт-Петербург", d:1914, kind:"specialist", url:"https://archive.org/details/russkijbiograficheskijslovart10lab53", ia:"russkijbiograficheskijslovart10lab53"},
   hennerhyn1892: {au:"O. Henne am Rhyn", ti:"Namen- und Sach-Register zur Allgemeinen Geschichte in Einzeldarstellungen, IV. Hauptabteilung", pub:"Berlin, G. Grote", d:1892, kind:"specialist", url:"https://archive.org/details/12018418bsb", ia:"12018418bsb"},
+  /* the places and the plans (27 December 2026): the work its claims add (docs/step4-evidence/readings.md, section S14) */
+  aiscr_zuran: {au:"Archeologická mapa České republiky (AIS CR)", ti:"Record M-N0100213: Podolí u Brna - mohylník 1 - Žuráň", pub:"digital archive of the archaeological institutes in Prague and Brno, read 27 December 2026", d:2026, kind:"modern-web-specialist", url:"https://doi.org/10.71928/M-N0100213"}
 };
 
 /* dress classes: one per kind of dress the sources describe for a class of troops present. nation and arm as data.js
