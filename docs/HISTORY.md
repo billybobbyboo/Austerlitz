@@ -1,4 +1,4 @@
-# History: CLAUDE.md as it stood on 27 December 2026 (main at 0dac70d), copied word for word
+# History: CLAUDE.md as it stood on 27 December 2026 (main at 0dac70d), copied word for word; only its pull requests' labels corrected since (docs/pr0-records/labels.md)
 # CLAUDE.md: Austerlitz command map
 
 A historically grounded, interactive reconstruction of the Battle of Austerlitz (2 December 1805).
@@ -730,14 +730,14 @@ the timeline's rail at 24 px, a focused map item always drawn, corps counters un
 162-175, decided as recommended on 11 October 2026 and applied after the answers, `docs/ROADMAP.md`) is merged (#51); its screen-reader
 session (`docs/step3-evidence/sr-session.md`) is recorded complete on the owner's word (decision 175; 14 October 2026; no item results were
 given, so none is recorded), and step 3 is done. Roadmap step 4 (the sourcing stage: H-6, H-17; decisions 125 (b), 128 (b), 130, 136, and
-what steps 2 and 3 handed on) is done on `claude/nice-dijkstra-mdyu2w` (draft PR #52, for review): the inventory of the 696 narrative
+what steps 2 and 3 handed on) is done on `claude/nice-dijkstra-mdyu2w` (PR #52, merged, `1e53e81`): the inventory of the 696 narrative
 statements and their claims (`narrative.js`, guarded; 134 claimed, 562 unchecked); the register of 273 entries, its 210 readings challenged by a
 source skeptic on fresh page images (the 7 read on the text layer, on it; the 63 counter-readings by no other reader; `docs/step4-evidence/`); the step-2 register and the appearance quotes read a second time by machine readers
 (H-17); the interpolated position's pill (decision 128 (b)); the disputed hours from the published accounts (125 (b): dok@1 settled, eight
 named conflicts); what steps 2 and 3 handed on settled from the readings or kept disputed with both sides, but for what step 4 hands on (`docs/ROADMAP.md`); gqg@0 and drouet@6 graded B;
 the `check:data` reference and the baseline moved to its build. The owner decided questions 176-197 as recommended on 15 October 2026 (`docs/step4-evidence/questions.md`,
 `docs/ROADMAP.md`), to be implemented later. Roadmap step 4b part A (decisions 176, 177, 180, 181, 182, 184, 190, 191, 193, 195 and 197) is
-done on `claude/adoring-gauss-ubfas9` (draft PR #53, for review): each applied as its recommendation reads, its measurement first
+done on `claude/adoring-gauss-ubfas9` (PR #53, merged, `4039a74`): each applied as its recommendation reads, its measurement first
 (`harness.js --only` against a full step-4 reference run): 176 (b) (the II and III Columns from 07:00; sim-test's mechanism assertion kept,
 a 4th Column check added), 180 (b), 181, 184 (Kienmayer 6,340), 190 (a), 191 (Turas at Tuřany, `GEOREF.GT.turas`), 193 (b) (the events then at
 A lowered), 195 (the 1805 page read: the Szekler hussars dark blue) and 197 (b); 182 measured past a limit, so its fallback (c); 177 measured
@@ -772,7 +772,7 @@ word); the `check:data` reference and the baseline moved to its build (PR #58). 
 decision 138 stated in advance, and the phone screens and three prototype layouts measured (decision 137). The owner decided questions 215-230
 as recommended on 21 October 2026 ("Go with your recommendations for all"; `docs/STEP6_SPEC.md` §0.3, `docs/ROADMAP.md`): item 1 first (the
 owner hosts a copy and runs the route five times; the reports decide 138 by §3.4's rule), then 2 or its retirement, then 3, whose Part B may
-begin meanwhile. Roadmap step 6 item 3 Part B (the phone layout, decisions 223-229; begun on the owner's word of 21 October 2026; draft PR #60
+begin meanwhile. Roadmap step 6 item 3 Part B (the phone layout, decisions 223-229; begun on the owner's word of 21 October 2026; PR #60, merged,
 with the decisions' record): below 720 px wide the compact timeline, the phases listed in the dispatch sheet, the sheets at the foot, the tools
 behind a Menu, the views framed into the freed area (`PORTRAIT_FIT.t` 0.25, measured); held landscape today's layout with its faults fixed; the
 phone checks of decision 228 (`docs/STEP6_SPEC.md` §9). The owner decided questions 231-234 as recommended on 22 October 2026 (§10.1): the words as
@@ -810,14 +810,14 @@ by the owner with 8C's brief on 25 October 2026). The owner decided questions 25
 §16.1): 255 (a), the far step as built, (d) a prototype task of its own, the low views' wall of formation names left open; 256 (a), the inherited
 unobstructed baselines re-measured on CI's browser; 257 (b), the motion block's ceilings at its own counts with each run's formations' visibility
 held; 258 (a) provisionally, (b) commissioned as a measured follow-up, the two-pass rule kept. Implementation PR 8D (`docs/STAGE8_SPEC.md` §16) is
-built on `claude/kind-darwin-ewmlwu` (draft PR #69 into `main`, for review): the prerequisites first, each in a commit of its own (a protected
+built on `claude/kind-darwin-ewmlwu` (PR #69 into `main`, merged): the prerequisites first, each in a commit of its own (a protected
 map item drawn at full opacity at once, the audit of 8C's finding; decision 257 (b); the motion driver's wait after a resize; decision 256 (a)),
 then decisions 249 (a) and 250 (b): every instanced mesh of every block culled by bounds of its own instances in both passes, each with its own
 frustum, nothing hidden; the kit's part attribute and one vertex hook on its material and its depth material, inert, for 8E; the render census a
 harness measure with section 8.3's desktop budget and the 10% target in the low Pratzen view; the frame with culling the frame without it, pixel for pixel. Device
 acceptance is pending (the route and both builds prepared for the owner). Follow-ups commissioned, not built: decision 258 (b) and decision 255 (d).
 Implementation PR 8D was merged into `main` by the owner (#69, `2f41819`). Implementation PR 8E (`docs/STAGE8_SPEC.md` §17) is built on
-`claude/optimistic-thompson-4e5hsn` (draft PR #70 into `main`, for review): first, in commits of their own, the audit of 8D's two findings (culling's
+`claude/optimistic-thompson-4e5hsn` (PR #70 into `main`, merged): first, in commits of their own, the audit of 8D's two findings (culling's
 animation allowance follows the geometry drawn and the animation's definition, `2af8ed9`; culling's static comparison requires zero differences,
 located, `1c6b54e`) and the artillery's data task (`ORDNANCE`, every claim with its scope, `d95bfe0`; `check:data`'s reference moved); then decisions
 242 (a), 243 (a), 244 (a) and 245 (a): the kit at two levels of detail switched per block by a man's size on screen through the camera, no facings;
@@ -830,7 +830,7 @@ figure the rich kit at most 1.21 times 8D's; the frame's triangles at most +8.0%
 while the eye moves; the self-test 295 of 295; every mutation of the self-test's 8D and 8E blocks and of `css-test.js`'s failing them;
 `check:visual` on CI passing on `62f5cd2` and `a99eb7b` (198 and 169 minutes; on a slower runner the final build's run reached the job's limit of 240 minutes with its 39 cases passing, so the visual job's limit is now 350). Device acceptance is pending (the routes, with a gait bracket, and both builds
 prepared for the owner; the phone route's run required before merging, its two Overview views over the phone's triangle budget as before 8D). Implementation PR 8E was merged into `main` by the owner (#70, `94d6e46`). Implementation PR 8F (`docs/STAGE8_SPEC.md` §18) is built on
-`claude/loving-cerf-xmk1wu` (draft PR #71 into `main`, for review): first, in commits of their own, the audit of 8E's two findings (a paused clock
+`claude/loving-cerf-xmk1wu` (PR #71 into `main`, merged): first, in commits of their own, the audit of 8E's two findings (a paused clock
 holds the gait drawn and a seek shows the clock's own pose, `5f59c10`; the feet on the ground judged each instance against itself, the simple kit's
 own soles planted and the chords taken from the man's middle, the cases left kept open with a proposed bound and their number held, each foot's own
 profile measured over the animation's budget and put to the owner, `0c4ce62`, `3a074c5`); then decisions 246 (a) and 247 (a) (`e618e5e`): the
@@ -851,7 +851,7 @@ task (the texts and the stable cadastre's sketches of 1825-1826 read on their pa
 `APPEARANCE_SOURCES` changed; `check:data`'s reference moved) and the buildings (the villages on the sketches' street-and-yard pattern, an inference
 for 1805; the roofs a design convention; the churches standing in 1805; the Sokolnitz castle, the Austerlitz château; the dossiers naming the claims);
 the geographic corrections its research proposed identified, not made; its record and part of its evidence missing at its merge. Implementation PR 8H
-(`docs/STAGE8_SPEC.md` §20) is built on `claude/sharp-faraday-g2uy8o` (draft PR #73 into `main`, for review): the final integration, polish and
+(`docs/STAGE8_SPEC.md` §20) is built on `claude/sharp-faraday-g2uy8o` (PR #73 into `main`, merged): the final integration, polish and
 verification pass: 8G's records written and its evidence added from CI's runs or reconstructed (said which); the buildings' acceptance (the
 château held to an octant of its bearing, the dossiers' farmsteads counted as drawn; Satschan's five of seven put to the owner); the geographic
 review made again from fresh fetches (8G's Table A reproduced, the frame sound, the 1825-52 maps read) with a correction proposal and its
@@ -861,12 +861,12 @@ crowns closing near the eye; decisions 258 (b) and 255 (d) prototyped and measur
 with the ground measured, kept. Stage 8 is not complete: device acceptance for 8E-8H is pending (the builds, routes and protocol prepared,
 `docs/STAGE8_SPEC.md` §20.12), and the owner's questions 259-265 are open (§20.14). PR #73 was merged into `main` by the owner (`b7fb67a`). The owner
 decided questions 259-265 on 30 October 2026 (`docs/STAGE8_SPEC.md` §21, `docs/ROADMAP.md`) and asked for a bounded follow-up before the final combined
-audit, built as three stacked draft pull requests from `main` at `b7fb67a`, for review, not merged: **8I** (`claude/tender-einstein-gwrsij`: the
+audit, built as three stacked pull requests from `main` at `b7fb67a`, all merged since: **8I** (`claude/tender-einstein-gwrsij`: the
 phase's message placed again under a layout's change, the far names' lighter plate of decision 263 (a), the census in both frames with section
 20.12's maxima corrected, decisions 261, 262, 264 and 265 recorded), **8J** (`claude/tender-einstein-gwrsij-sokolnitz`: decision 259 (a), a data
 task) and **8K** (`claude/tender-einstein-gwrsij-highway`: decision 260 (a), a data task). PR #74 (8I) was merged into `main` by the owner
 (`72c7e1b`); PR #75 (8J) and PR #76 (8K) were merged into their stacked feature branches (`c7de7a2`, `c706c96`), not into `main`. The integration
-pass **8L** (31 October 2026; `docs/STAGE8_SPEC.md` §22; `claude/charming-dijkstra-srj84w`, draft PR #77 into `main`, for review, not
+pass **8L** (31 October 2026; `docs/STAGE8_SPEC.md` §22; `claude/charming-dijkstra-srj84w`, PR #77 into `main`,
 merged) brings both into `main` (its tree 8K's own, its build 8K's, `f10fe585...`), records decision 266 (a) (the Sokolnitz castle kept at its
 corrected site at about 96 by 73 m) and answers question 267 by the bounded presentation-repair approach: the paper map's zoom by real input was
 an invalid comparison (its pointer hovered a counter the 16's run never hovers), now held to a twin with the pointer; `plans-overview`'s limit 13
@@ -876,7 +876,7 @@ required check passes but that one line in `check:selftest` and `check:visual`; 
 audit once the owner settles question 267's remaining trade-off (the pass recommends re-baselining the two ceilings at 248 and 998). The final
 audit checklist is §22.6. PR #77 was merged into `main` by the owner (`141f890`). The owner decided question 267 (a) on 1 November 2026
 (`docs/STAGE8_SPEC.md` §23): the corrected geography's benchmark totals accepted, `MOTION.JUMPS` 245 to 248 and `MOTION.POPS` 985 to 998, every
-other safeguard kept, the build unchanged (`f10fe585...`); built on `claude/optimistic-cori-p5dh4e` (a draft PR into `main`, for review, not
+other safeguard kept, the build unchanged (`f10fe585...`); built on `claude/optimistic-cori-p5dh4e` (PR #78 into `main`,
 merged). It accepts the benchmark's results, not every label-visibility issue in motion as resolved. Next: the owner's phone and desktop runs
 (device acceptance for 8E-8K, pending), then the final combined audit (its checklist §22.6, carried in §23.4). PR #78 was merged into `main` by
 the owner (`c2adefe`). The owner's desktop runs (1 November 2026, the accepted build; `docs/STAGE8_SPEC.md` §24, the reports in
@@ -897,7 +897,7 @@ the castle's own ground; Krug at the Kruh tract; the streams labelled schematic;
 and 293 (a), the motion block and the gait's kept-open counts at its own counts, 294 (a), phone-390-first's framing floor 17 to 16, and 295 (a), two gait cases in motion)
 is merged (#87, `c1222e3`; its `check:visual` passing on `10ad665`, run 42352158836, 3 h 22 min). WP-15's first batch, alongside and changing no data,
 is merged (#85, `ca50cfe`). Stage 4 is done; its build is WP-04b's, `cdca9984...`.
-Stage 5 (WP-07, WP-08; owner decisions 296-304 of 8 November 2026) was built as three draft PRs from `main`: **5a**, WP-07, the map layer in motion
+Stage 5 (WP-07, WP-08; owner decisions 296-304 of 8 November 2026) was built as three PRs from `main`: **5a**, WP-07, the map layer in motion
 (`claude/jolly-carson-yz0yqo-layer`, PR #89, merged, `d56764f`: aging and the event-named rise during Play, decision 299 (D), its cost on the phone
 accepted as measured, decision 304 (a); the corps/division band, decisions 300 and 301 (a); the long Play runs and their bar in the motion block,
 `MOTION.LONG`; five visibility baselines on the owner's word; presentation only); **5c**, WP-08's lettering and landmarks (`claude/jolly-carson-yz0yqo-lettering`,
@@ -935,7 +935,7 @@ in `docs/final-stage7-evidence/device/` and read in `docs/STAGE8_SPEC.md` sectio
 decision 268 (a)'s excess gone on that desktop; the owner's iPhone runs of the same morning in section 27.2: the phone budget within, the frames a
 second P5's like for like, section 8.5's long-frame clause failing in phase 8's Overview orbiting, accepted as measured by decision 324 (a) and carried into the closing pass; an integrated GPU still to run), the stage's last pass, is merged (#108, `a8720b9`).
 The closing re-verification pass (13-14 November 2026; `docs/CLOSING_REVERIFICATION.md`, with `docs/closing-evidence/` and `tools/closing/`; no build, source or
-data changed) is on `claude/admiring-dirac-m1syqs`, a draft PR: of the 158 findings, 103 fixed, 19 kept and 36 carried, each with its evidence.
+data changed) is merged (#109, `5382a60`): of the 158 findings, 103 fixed, 19 kept and 36 carried, each with its evidence.
 The independent UI/UX, cartographic and art-direction audit (`docs/UX_ART_AUDIT.md`, with `docs/ux-art-audit/`; no build changed) is merged (#110,
 `98e15bc`). UI/UX roadmap step 1 (its section 6, PR 1: UA-05, UA-06, UA-12, UA-13, UA-17; presentation only) is on `claude/austerlitz-ux-step-1-4cxrhk`,
 merged (#111, `72cc626`): "Show the key" shows the key on every layout, a marker's press captures the pointer, the touch layouts' scrub lane and marker row, the
@@ -961,15 +961,15 @@ live block `ux3` (`tools/visual/ux3.js`, `checkUx3`) and `tools/ux-step3/`; `che
 recommended on 16 November 2026, the build unchanged: one motion baseline moved (`land-play`), the phone's 360-600 units, Watch nearer in proportion to
 its free map, the ground's 150 px/s cap, the Follow button, PageUp/PageDown and Play at the day's end as built. The device runs, on two pinned copies
 (`docs/ux-step3-evidence/device/PROTOCOL.md`, `builds/`): the owner's desktop's four of 16 November 2026 filed verbatim and read by
-`tools/ux-step3/device-runs.js` (`device/README.md`, `reading.txt`; a draft PR, records only): section 8.3's budget, section 8.5's rule and the CPU line
+`tools/ux-step3/device-runs.js` (`device/README.md`, `reading.txt`; PR #114, merged, records only): section 8.3's budget, section 8.5's rule and the CPU line
 hold, Step 3's heaviest frame 829 calls and 2,300,331 triangles (Step 2's 843 and 2,317,629), every median at the 144 Hz refresh on both builds; the
 phone's four of the same day: section 8.3's phone budget holds, section 8.5's rule fails in three segments of Step 3's runs (two drawing the same frames
 on both builds, inside Stage 7's history there; the third half-speed Play, 0% and 11.7% long against 1.1% and 1.1%, unsettled by two runs a build); put
 to the owner, who chose (17 November 2026) to accept it as measured: section 8.5's three failures recorded as the phone's run-to-run spread, half-speed
 Play carried as unsettled, the targeted re-run (`PROTOCOL.md`) not made. Step 3 is closed with that records PR's merge.
 UI/UX roadmap step 4 (its section 6, PR 4: UA-03 and UA-04; presentation only; the owner's decisions of 17 November 2026, "Your recommendations for
-both": decision 71's night light lifted, N3; decision 113 superseded while the card stands, W1t) is on `claude/great-hopper-fsyck2`, draft PR #115 into
-`main`, for review, not merged (the owner answered its three questions the same day, "Your recommendations for all": 1366 x 768 accepted as
+both": decision 71's night light lifted, N3; decision 113 superseded while the card stands, W1t) is on `claude/great-hopper-fsyck2`, PR #115 into
+`main`, merged, `78ba837` (the owner answered its three questions the same day, "Your recommendations for all": 1366 x 768 accepted as
 measured at 0.6875, the light kept at N3, the three raised baselines accepted; the build unchanged): the key's position grades one row each in `CONF_TEXT`'s words (the "?" row its own, under a reading); the welcome three
 rows with samples (the sides, the grades with `CONF_TEXT`'s lines, the plateau), the two actions, then "Every symbol: the key"; from 1080 px in the
 rail's column with the tools and the view switch standing down, on a phone a sheet no taller than before; the predawn light sun 0.60, hemisphere 1.25,
@@ -1025,6 +1025,6 @@ and its questions 2, 6, 7, 8 and 9, taken as recommended on the owner's word ("G
 hour, strength or event changed. Napoleon's army behind the Goldbach since 29 November; the "trap" and the "bait" told after the battle; some 8,000 of the Allied left in retreat; Stutterheim credited with Kutuzov's order on the heights (decision 201 reopened); "FML Graf Kollowrat" without a first name (`test.js`'s check changed with it).
 Its part 2 (a data task, 26 December 2026; `CHANGELOG.md`) is merged into `main` by the owner (#126, `bfc1b32`): groups 7 to 10 of its `PROPOSALS.md` and question 1: 62 texts reworded, 58 more statements with a claim, 43 readings registered (register section S11), two works added; no position, grade, hour or event
 changed. Schönhals no longer stands as a second witness beside the Bulletins or Stutterheim. Suchet 7,000, Caffarelli 6,500 and Lannes 13,800, Sokolov's estimates for the day, are drawn, and the Allied army is about 83,600, Schönhals's; with them, on the owner's word of 26 December 2026, `small-1024x600`'s drop limit went from 10 to 11, `small-800x450`'s from 16 to 17, and three lines of `MOTION.VIS` (`hybrid-orbit`, `land-play`, `hybrid-zoom`, two with their twins) moved to GitHub's counts; every ceiling holds.
-Its three open questions (a data task, 26 December 2026, on the owner's "Go with your recommendations/ideals for all three."; `CHANGELOG.md`) are on `claude/awesome-ptolemy-v2n58a`, a draft PR into `main` (#128), for review, not merged; the December 2026 roadmap's PR 6 (#127) is merged into it: Blasowitz falls at 10:30 (11:15 until then), an inference from the order most accounts give, marked disputed;
+Its three open questions (a data task, 26 December 2026, on the owner's "Go with your recommendations/ideals for all three."; `CHANGELOG.md`) are merged into `main` (#128, `0dac70d`); the December 2026 roadmap's PR 6 (#127) is merged into it: Blasowitz falls at 10:30 (11:15 until then), an inference from the order most accounts give, marked disputed;
 an event at 18:00, "Bagration withdraws on Austerlitz", his march not drawn; Kamensky's brigade turns from 09:15, once the French are up, and is on the crest at 09:45, so two named conflicts are left (`bag@6`, `guard_cav@6`) and no arrow is unsettled; five readings registered (register section S12); a unit that finds its nearest enemy behind it at the clock's own minute now faces it at once (`enemyFacing`, held every minute by `runtime-test.js`; the self-test looks every tenth). Two phone framing floors moved with it on the owner's word of the same day (`phone-390-dossier` 5 to 4, `phone-402x714-explore` 6 to 5).
 The December 2026 roadmap's PR 6, "Whose eyes?" keeps the enemy's secrets (MA-13; presentation only; `docs/pr6-whose-eyes/`), is merged into `main` by the owner (#127, `3b43cf6`). One recorded count moved, on the owner's word of 26 December 2026: `MOTION.VIS`'s `paper-play+al`, 1,171 to 1,160, GitHub's count; the names on the groups' arrows kept under a reading (decision 312 (a)).
