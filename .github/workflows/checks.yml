@@ -1,19 +1,23 @@
-# Automated checks on every push and pull request (docs/HANDOFF.md, task 4): build, the committed HTML
+# Automated checks (docs/HANDOFF.md, task 4) on every push to a pull request and every push to main: build, the committed HTML
 # matches that build, the regression suite
 # (tools/run-all.sh exits non-zero if any suite fails), the data-invariance proof and the chronology regression.
+# One run for each commit: until the December 2026 plan's PR 0 a push to a branch with an open pull request started two of the same commit,
+# one for the push and one for the pull request. A branch without a pull request starts none; a draft starts them like any other.
 # Since roadmap step 1 (owner decision 132, docs/FINAL_AUDIT.md section 6.0): check:contrast and the one-page in-app self-test
-# (npm run check:selftest) run in a browser job on every push, in parallel with the checks job (contrast about 15 minutes, the self-test about 20-45 minutes since Stage 8, of software
-# rendering on the runner); the full visual harness (npm run check:visual, 39 views and its live blocks, about three to four hours since
-# Stage 8's implementation PR 8E) runs only on demand: Actions,
+# (npm run check:selftest) run in a browser job, in parallel with the checks job (7 to 11 minutes): contrast 15 to 23 minutes, the self-test 42 to
+# 84, of software rendering on the runner (26-27 December 2026). The full visual harness (npm run check:visual, the fixed views of
+# tools/visual/cases.js and its live blocks, about two and a half to four and a half hours) runs only on demand: Actions,
 # "checks", "Run workflow", with "visual" ticked. The type is embedded in the file (decision 141), so the runner's fonts do not matter.
+# main's ruleset requires the job named "checks" before a merge: keep its name.
 name: checks
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
       visual:
-        description: "Also run the full visual harness (npm run check:visual, about three to four hours)"
+        description: "Also run the full visual harness (npm run check:visual, about two and a half to four and a half hours)"
         type: boolean
         default: false
 permissions:
@@ -29,7 +33,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci
       - run: npm run build
       # the committed product must be exactly what the sources build (rebuild and commit it with any source change)
       - run: git diff --exit-code --stat austerlitz-command-map.html
@@ -38,7 +42,7 @@ jobs:
       # the chronology regression: every live timed statement cited or allowed by name, the named conflicts, the arrival rules, the
       # movement audit (roadmap step 1, D-1)
       - run: npm run check:chronology
-  # decision 132: the two browser checks a push can afford, in parallel (headless Chromium from Playwright, software WebGL); 60 minutes since
+  # decision 132: the two browser checks every commit can afford, in parallel (headless Chromium from Playwright, software WebGL); 60 minutes since
   # Stage 8's implementation PR 8D: its culling checks add about two minutes to the in-app self-test on the runner (682-1,183 s before them,
   # 779-1,189 s with them), whose step has taken 16-31 minutes, and one stalled install try takes ten minutes of the limit; since 8E (the
   # richer kit and the gait) the step has taken 19-38 minutes in eleven runs, the job at most 44; 90 minutes since UI/UX roadmap step 2: on
@@ -49,7 +53,7 @@ jobs:
   browser:
     runs-on: ubuntu-24.04
     # the self-test's own limit is 120 minutes since the December 2026 roadmap's PR 6 (the owner's word, 26 December 2026): its jobs took 83 and
-    # 84 minutes there, up to 84 before it; contrast keeps 90 (about 20)
+    # 84 minutes there, up to 84 before it; contrast keeps 90 (it takes 15 to 23)
     timeout-minutes: ${{ matrix.check == 'selftest' && 120 || 90 }}
     strategy:
       fail-fast: false
@@ -60,7 +64,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
       # the install's apt step can stall on the runner's package mirror (once for 45 minutes, 7 October 2026): each try is bounded
@@ -87,7 +91,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
       # the install's apt step can stall on the runner's package mirror (once for 45 minutes, 7 October 2026): each try is bounded
