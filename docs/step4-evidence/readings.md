@@ -6638,7 +6638,7 @@ Registered before and cited by these claims too: `alo.p69.caffarelli`, `alo.p716
 
 ## S14: the places and the plans (27 December 2026)
 
-The readings that the claims on the places and the two plans rest on: the 90 statements of the classes "place", "place fact", "place why", "plan" and "plan order" that had no claim (`CHANGELOG.md`): 15 entries.
+The readings that the claims on the places and the two plans rest on: the 90 statements of the classes "place", "place fact", "place why", "plan" and "plan order" that had no claim, and one act of the III Column's whose text changed with them (`CHANGELOG.md`): 15 entries.
 Sokolov (2006) is or may be in copyright: only the words needed are quoted, and no page image is kept in the repository. The page numbers of the scans were checked on the images (Materialien: leaf = page + 9;
 Kutuzov's documents: page + 28; Schönhals: page + 4; Thiers t. VI: page + 9; Wolny 1836: page + 67; Wolny 1837: page + 5, its title page read on leaf n4; Sokolov: page - 1).
 
@@ -6770,8 +6770,8 @@ Registered before and cited by these claims too: `corr11.9541.p452`, `corr11.p44
 - **translation**: "[the Austrian corps] which, though it was mostly made up of freshly raised troops, none the less coolly covered the retreat of the scattered army on the road by Austerlitz to Hungary" [...] "such lying tirades are, if not malicious, at least very ridiculous. The truth is that when the ponds were drained soon after the battle neither dead men nor guns were found in them"
 - **grade**: B (a Moravian topographer thirty years later; he names the book of 1806 and the Vienna military journal of 1822 for the battle, none for the drained ponds). **label**: fact (what the source says).
 - **settles**: the army's retreat by Austerlitz toward Hungary; that a local writer denied that anything was found in the drained ponds.
-- **does not settle**: the denial against the counts printed at the time (Suchet's and the 36th Bulletin's, `sokolov.p71.suchet-drain`, `corr11_1863.p479.bulletin36-lake-drained`): they are not reconciled here, and the claimed statement on the Satschan mere is left as it was.
-- **bears on**: `FEATURES[#austerlitz].why[0]`.
+- **does not settle**: the denial against the counts printed at the time (Suchet's and the 36th Bulletin's, `sokolov.p71.suchet-drain`, `corr11_1863.p479.bulletin36-lake-drained`): they are not reconciled here, and the statement on the Satschan mere gives all three.
+- **bears on**: `FEATURES[#austerlitz].why[0]`; `FEATURES[#satschan].facts[1]`.
 - **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
 
 ### S14.12 `wolny1837.p234.littawa-mouth`

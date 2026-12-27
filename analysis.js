@@ -194,7 +194,7 @@ fr:{
   assumed:[
    "That the Allies would read the abandoned plateau and the withdrawn outposts as weakness.",
    "That Davout could reach the lower Goldbach from Vienna in time to keep the right alive.",
-   "That Legrand could hold roughly five kilometres of stream on his own for several hours."],
+   "That Legrand could hold roughly four kilometres of stream on his own for several hours."],
   cost:"The risk was carried entirely on the right. In this map's interpretation, a counterfactual: if Davout had not arrived, or if Legrand had broken before nine o'clock, the wing would have been swallowed with the army behind it.",
   staging:[
    {n:"Soult concealed in the Goldbach valley", c:[210,205], rx:40, ry:66},
@@ -271,7 +271,7 @@ var EVENTS = [
 
 {id:"sokolnitz", t:480, n:"Langeron and Przybyszewski attack Sokolnitz", side:"al", kind:"attack",
  p:[208,365], forms:["lang","prz","legrand"], cf:"B", claim:"disputed",
- why:"The fight for the village, the castle and the pheasantry absorbs two columns; Davout reported the village taken and retaken several times.",
+ why:"The fight for the village and the castle absorbs two columns; Davout reported the village taken and retaken several times.",
  dispute:"When the attack on Sokolnitz began: 08:00 on this map, with Przybyszewski's report (his column in action from eight) and Buxhowden's (the II Column coming down at eight); Davout's report has Sokolnitz not yet attacked about 08:00, Mikhailovsky-Danilevsky Langeron engaging at 08:30, and Schönhals the III Column at Sokolnitz only after the attack on the Pratzen began, about 09:00."},
 
 {id:"telnitz-retaken", t:570, n:"Friant retakes Telnitz, then loses it again", side:"fr", kind:"attack",
@@ -383,7 +383,7 @@ var TOUR = [
 {n:"The Allied plan", at:"ph:0", plan:"al", cam:[-27,262,41,-27,0,9],
  x:"Weyrother's orders send four of the five Allied columns south-west, off the plateau, to turn the French right. The heavy arrows are the intended lines of march. Note what they all have in common: they lead away from the centre."},
 {n:"The French deception", at:"ph:0", chapter:"deception",
- x:"Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division held five kilometres of stream. This map reads that weakness as real."},
+ x:"Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division held four kilometres of stream. This map reads that weakness as real."},
 {n:"The Allied advance", at:"ph:1", t:445, chapter:"commitment",
  x:"From seven o'clock the Allied left goes down into the villages and stays there. Watch the figure on the plateau outline, a reading derived from the plotted positions with every man counted once: the Allied strength on the heights falls from about 41,000 at 04:00 to about 21,500 by 07:25, on this map's timing, about half of it gone before a shot is fired at the plateau."},
 {n:"Why the Pratzen matters", at:"ph:2", feature:"pratzen", cam:[-136,46,31,-6,8,-3],

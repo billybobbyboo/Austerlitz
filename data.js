@@ -64,8 +64,8 @@ var PHASES = [
     ["c. 07:00","Dokhturov's I Column leaves its camp as the disposition ordered; Kutuzov's report has it force the enemy back to Telnitz about eight, and Mikhailovsky-Danilevsky has Dokhturov begin the attack on Telnitz at half past eight."]],
   cam:[-167,62,162,-55,4,62], mist:0.98 },
 
-{ id:2, t0:480, t1:525, clock:"08:00 - 08:45", label:"Sokolnitz", title:"Sokolnitz, the castle and the pheasantry",
-  lede:"Langeron and Przybyszewski attack Sokolnitz village, its castle and the pheasantry beyond. On the plateau the 4th Column, ordered to follow the others down, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
+{ id:2, t0:480, t1:525, clock:"08:00 - 08:45", label:"Sokolnitz", title:"Sokolnitz and the castle",
+  lede:"Langeron and Przybyszewski attack Sokolnitz village and its castle. On the plateau the 4th Column, ordered to follow the others down, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
   events:[
     ["c. 08:00","Langeron attacks Sokolnitz; Przybyszewski goes for the castle."],
     ["c. 08:30","Napoleon asks Soult how long he needs to reach the heights. Twenty minutes at most, Soult answers in Thiébault's memoirs (ten in Ségur's), and Napoleon waits a further quarter of an hour. The hour is disputed: about eight in Ségur, the aide's report at half past eight in Thiébault, about nine in Stutterheim."]],
@@ -226,7 +226,7 @@ legrand:{ ech:"div", nation:"fr", arm:"inf", desig:"3e Div., IV Corps",
   name:"Legrand's Division", commander:"Gen. de division Claude Legrand",
   staff:"Brigades: Merle · Levasseur (Sokolov, 22 November); the situation of 28 October gives Levasseur, Merle and Brouard. Duffy and Smith (Smith not read) were transcribed here with Féry, who is Vandamme's brigadier in both. Colonel Schobert's 3e de Ligne and the Tirailleurs du Pô in Telnitz", parent:"c_iv",
   strength:7000, strengthNote:"about 7,000, this map's working figure, not from a source read; 7,361 present on 22 November (Sokolov); 5,000 to 6,000 in Stutterheim (1806)",
-  role:"Two brigades, one in reserve by a French note of 1806, cover roughly five kilometres of the lower Goldbach.",
+  role:"Two brigades, one in reserve by a French note of 1806, cover roughly four kilometres of the lower Goldbach.",
   track:{
     0:{p:[208,312],st:"holding",cf:"B",obj:"Hold the lower Goldbach from Kobelnitz to Telnitz",act:"Strung out along the stream; skirmishing through the night"},
     1:{p:[211,379],st:"engaged",cf:"B",obj:"Hold Telnitz",act:"Holds Telnitz and Sokolnitz with strong detachments (Stutterheim); at Telnitz the 3e de Ligne meets the attack (Davout)"},
@@ -579,17 +579,17 @@ prz:{ ech:"div", nation:"ru", arm:"inf", desig:"III Column",
   strength:7700, strengthNote:"7,700, this map's working figure, with 30 guns: Schönhals's table gives 8,570 with 500 horse, Sokolov 8,000 infantry with 30 guns, and Duffy's order of battle 7,770 (1977, p. 183)",
   role:"Attacks the Sokolnitz castle; surrounded and destroyed as a formation.",
   track:{
-    0:{p:[284,228],st:"forming",cf:"B",obj:"Take the Sokolnitz castle and pheasantry",act:"Camped by Pratzen, on the heights to the right of the village (Stutterheim; its commander's report has the camp by the village). How far from it no account says: the place drawn, to the north-east, is this map's"},   /* the data task on the A
+    0:{p:[284,228],st:"forming",cf:"B",obj:"Take the Sokolnitz castle",act:"Camped by Pratzen, on the heights to the right of the village (Stutterheim; its commander's report has the camp by the village). How far from it no account says: the place drawn, to the north-east, is this map's"},   /* the data task on the A
        grades' second part (24 December 2026, the owner's word): until then on the Pratzeberg, [290,282] (C), 1.3 km south of the village */
     1:{tm:{dep:420,gr:"B",basis:"source",ev:["the disposition ordered all the columns to march at 07:00","as did the III Column in Przybyszewski's report","the II and III Columns at 07:30"],note:"the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Przybyszewski's report gives it (Kutuzov, documents, 1951, pp. 269-270); Schönhals has the II and III Columns leave at half past seven (1873, p. 160), and Stutterheim has the III Column only just off the height by Pratzen at about nine (1806, p. 60): grade B; the arrival is derived."},
        p:[276,243],cf:"B",st:"advancing",act:"Leaves its camp at seven and passes through Pratzen, then goes over ploughland cut by ditches, not by the road (its commander's report)"},   /* the village it passes through; until 24 December 2026 a waypoint
        of this map's off that route, [266,296] (C) */
-    2:{p:[215,341],st:"attacking",cf:"B",obj:"Take the castle and pheasantry",act:"Storms the castle grounds and the pheasantry"},
+    2:{p:[215,341],st:"attacking",cf:"B",obj:"Take the castle",act:"Storms the castle grounds"},
     4:{p:[215,341],st:"engaged"},
     7:{p:[215,341],st:"encircled",cf:"B",obj:"Break out toward Kobelnitz",act:"Cut off by Soult from the east and Davout from the west"},
     8:{p:[227,309],st:"broken",cf:"B",moveMin:20,act:"Attempts to break out north toward Kobelnitz; the column disintegrates"}   /* timing inferred: holds at Sokolnitz until it is surrounded (~14:00, the file's own event), then breaks out */
     /* Stage 8, the follow-up 8J (decision 259 (a)): phases 2, 4 and 7 re-plotted at the castle and the pheasantry as corrected (LANDMARK_SITES.castle,
-       WOODS[0]), where the acts put the column ("Storms the castle grounds and the pheasantry", until the final audits' WP-01 "the walled castle grounds and the pheasant enclosure"; the objective arrow's words that the
+       WOODS[0]), where the acts put the column ("Storms the castle grounds", with "and the pheasantry" until 27 December 2026, no account read naming a fight for it; until the final audits' WP-01 "the walled castle grounds and the pheasant enclosure"; the objective arrow's words that the
        model has the column there from phase 2 on, "Cut off by Soult from the east and Davout from the west"; Schönhals 1873, p. 160: its head "rückte
        in Sokolnitz ein"): one place for the three, the column holding at Sokolnitz until it is surrounded (the correction pass's inference), graded B: the
        sector documented, the frontage an approximation, the castle's and the pheasantry's sites in 1805 the 1825 sketch's carried back. Until 8J
@@ -804,7 +804,7 @@ var FEATURES = [
 
 {id:"satschan", p:[268,421], kind:"water", name:"Satschan mere",
  sub:"Large shallow fishpond, frozen on 2 December",
- facts:[["The claim","The 30th Bulletin: twenty thousand Russians drowned"],["Recovered when drained","36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and 'a great quantity of corpses' in Napoleon's 36th Bulletin, 14 December"],
+ facts:[["The claim","The 30th Bulletin: twenty thousand Russians drowned"],["Recovered when drained","36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and 'a great quantity of corpses' in Napoleon's 36th Bulletin, 14 December; neither guns nor dead in Wolny (1836)"],
         ["The dam","The road from Telnitz to Satschan crosses between this mere and the Menitz mere on a narrow dam, two men wide in Stutterheim's account, the last way of retreat left to the I Column. It is drawn where the military survey of 1836-52 has it; that it ran so in 1805 is an inference"]],
  why:["Narrows the way south to a dam and the defile at Augezd"],
  story:"French gunners did fire on the ice, and some men died there. The mass drowning is the 30th Bulletin's claim, twenty thousand; Marbot's memoirs tell of thousands drowned, Thiébault's of three to four thousand and Lejeune's of more than six thousand; Stutterheim (1806) has some die in the pond, and Schönhals, on the Telnitz priest's word, sixty to at most a hundred, calling the mass drowning a French exaggeration. Suchet's count from the drained pond, three bodies, is by inference a minimum; the 36th Bulletin has 'a great quantity'. This map reads the Bulletin's figure as propaganda and the catastrophe as encirclement rather than drowning: an interpretation."},

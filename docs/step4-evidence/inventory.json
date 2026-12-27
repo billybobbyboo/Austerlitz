@@ -26,12 +26,12 @@
  "byClaim": {
   "interpretation (by class)": 73,
   "interpretation": 90,
-  "attributed": 194,
+  "attributed": 195,
   "disputed": 103,
   "uncertain": 7,
   "fact": 164,
   "design": 4,
-  "unchecked": 84,
+  "unchecked": 83,
   "derived": 23
  },
  "rows": [
@@ -282,7 +282,7 @@
    "file": "data.js",
    "line": 67,
    "label": null,
-   "text": "Sokolnitz, the castle and the pheasantry",
+   "text": "Sokolnitz and the castle",
    "claim": "interpretation (by class)",
    "by": []
   },
@@ -292,7 +292,7 @@
    "file": "data.js",
    "line": 68,
    "label": null,
-   "text": "Langeron and Przybyszewski attack Sokolnitz village, its castle and the pheasantry beyond. On the plateau the 4th Column, ordered to follow the others down, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
+   "text": "Langeron and Przybyszewski attack Sokolnitz village and its castle. On the plateau the 4th Column, ordered to follow the others down, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
    "claim": "interpretation",
    "by": [
     {
@@ -2947,7 +2947,7 @@
    "file": "data.js",
    "line": 229,
    "label": null,
-   "text": "Two brigades, one in reserve by a French note of 1806, cover roughly five kilometres of the lower Goldbach.",
+   "text": "Two brigades, one in reserve by a French note of 1806, cover roughly four kilometres of the lower Goldbach.",
    "claim": "attributed",
    "by": [
     {
@@ -7954,7 +7954,7 @@
    "file": "data.js",
    "line": 582,
    "label": null,
-   "text": "Take the Sokolnitz castle and pheasantry",
+   "text": "Take the Sokolnitz castle",
    "claim": "interpretation (by class)",
    "by": []
   },
@@ -8047,7 +8047,7 @@
    "file": "data.js",
    "line": 587,
    "label": null,
-   "text": "Take the castle and pheasantry",
+   "text": "Take the castle",
    "claim": "interpretation (by class)",
    "by": []
   },
@@ -8057,9 +8057,20 @@
    "file": "data.js",
    "line": 587,
    "label": null,
-   "text": "Storms the castle grounds and the pheasantry",
-   "claim": "unchecked",
-   "by": []
+   "text": "Storms the castle grounds",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 180",
+     "rd": "mikhailovsky1844.p180.castle-wimpffen-reserve"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 37",
+     "rd": "sokolov2006.p37.sokolnitz-26e-leger"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.prz.track[\"7\"].obj",
@@ -11340,7 +11351,7 @@
    "file": "data.js",
    "line": 807,
    "label": "Recovered when drained",
-   "text": "36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and 'a great quantity of corpses' in Napoleon's 36th Bulletin, 14 December",
+   "text": "36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and 'a great quantity of corpses' in Napoleon's 36th Bulletin, 14 December; neither guns nor dead in Wolny (1836)",
    "claim": "disputed",
    "by": [
     {
@@ -11354,6 +11365,12 @@
      "at": "no. 9574, p. 479",
      "rd": "corr11_1863.p479.bulletin36-lake-drained",
      "side": "forty guns and a great quantity of corpses (the 36th Bulletin)"
+    },
+    {
+     "src": "wolny1836",
+     "at": "p. 155, note",
+     "rd": "wolny1836.p155.retreat-ponds",
+     "side": "neither dead men nor guns (Wolny)"
     }
    ]
   },
@@ -14398,7 +14415,7 @@
    "file": "analysis.js",
    "line": 197,
    "label": null,
-   "text": "That Legrand could hold roughly five kilometres of stream on his own for several hours.",
+   "text": "That Legrand could hold roughly four kilometres of stream on his own for several hours.",
    "claim": "interpretation",
    "by": [
     {
@@ -15145,7 +15162,7 @@
    "file": "analysis.js",
    "line": 274,
    "label": null,
-   "text": "The fight for the village, the castle and the pheasantry absorbs two columns; Davout reported the village taken and retaken several times.",
+   "text": "The fight for the village and the castle absorbs two columns; Davout reported the village taken and retaken several times.",
    "claim": "attributed",
    "by": [
     {
@@ -16952,7 +16969,7 @@
    "file": "analysis.js",
    "line": 386,
    "label": null,
-   "text": "Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division held five kilometres of stream. This map reads that weakness as real.",
+   "text": "Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division held four kilometres of stream. This map reads that weakness as real.",
    "claim": "interpretation",
    "by": [
     {

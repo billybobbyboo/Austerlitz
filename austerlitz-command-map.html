@@ -2422,8 +2422,8 @@ var PHASES = [
     ["c. 07:00","Dokhturov's I Column leaves its camp as the disposition ordered; Kutuzov's report has it force the enemy back to Telnitz about eight, and Mikhailovsky-Danilevsky has Dokhturov begin the attack on Telnitz at half past eight."]],
   cam:[-167,62,162,-55,4,62], mist:0.98 },
 
-{ id:2, t0:480, t1:525, clock:"08:00 - 08:45", label:"Sokolnitz", title:"Sokolnitz, the castle and the pheasantry",
-  lede:"Langeron and Przybyszewski attack Sokolnitz village, its castle and the pheasantry beyond. On the plateau the 4th Column, ordered to follow the others down, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
+{ id:2, t0:480, t1:525, clock:"08:00 - 08:45", label:"Sokolnitz", title:"Sokolnitz and the castle",
+  lede:"Langeron and Przybyszewski attack Sokolnitz village and its castle. On the plateau the 4th Column, ordered to follow the others down, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
   events:[
     ["c. 08:00","Langeron attacks Sokolnitz; Przybyszewski goes for the castle."],
     ["c. 08:30","Napoleon asks Soult how long he needs to reach the heights. Twenty minutes at most, Soult answers in Thiébault's memoirs (ten in Ségur's), and Napoleon waits a further quarter of an hour. The hour is disputed: about eight in Ségur, the aide's report at half past eight in Thiébault, about nine in Stutterheim."]],
@@ -2584,7 +2584,7 @@ legrand:{ ech:"div", nation:"fr", arm:"inf", desig:"3e Div., IV Corps",
   name:"Legrand's Division", commander:"Gen. de division Claude Legrand",
   staff:"Brigades: Merle · Levasseur (Sokolov, 22 November); the situation of 28 October gives Levasseur, Merle and Brouard. Duffy and Smith (Smith not read) were transcribed here with Féry, who is Vandamme's brigadier in both. Colonel Schobert's 3e de Ligne and the Tirailleurs du Pô in Telnitz", parent:"c_iv",
   strength:7000, strengthNote:"about 7,000, this map's working figure, not from a source read; 7,361 present on 22 November (Sokolov); 5,000 to 6,000 in Stutterheim (1806)",
-  role:"Two brigades, one in reserve by a French note of 1806, cover roughly five kilometres of the lower Goldbach.",
+  role:"Two brigades, one in reserve by a French note of 1806, cover roughly four kilometres of the lower Goldbach.",
   track:{
     0:{p:[208,312],st:"holding",cf:"B",obj:"Hold the lower Goldbach from Kobelnitz to Telnitz",act:"Strung out along the stream; skirmishing through the night"},
     1:{p:[211,379],st:"engaged",cf:"B",obj:"Hold Telnitz",act:"Holds Telnitz and Sokolnitz with strong detachments (Stutterheim); at Telnitz the 3e de Ligne meets the attack (Davout)"},
@@ -2937,17 +2937,17 @@ prz:{ ech:"div", nation:"ru", arm:"inf", desig:"III Column",
   strength:7700, strengthNote:"7,700, this map's working figure, with 30 guns: Schönhals's table gives 8,570 with 500 horse, Sokolov 8,000 infantry with 30 guns, and Duffy's order of battle 7,770 (1977, p. 183)",
   role:"Attacks the Sokolnitz castle; surrounded and destroyed as a formation.",
   track:{
-    0:{p:[284,228],st:"forming",cf:"B",obj:"Take the Sokolnitz castle and pheasantry",act:"Camped by Pratzen, on the heights to the right of the village (Stutterheim; its commander's report has the camp by the village). How far from it no account says: the place drawn, to the north-east, is this map's"},   /* the data task on the A
+    0:{p:[284,228],st:"forming",cf:"B",obj:"Take the Sokolnitz castle",act:"Camped by Pratzen, on the heights to the right of the village (Stutterheim; its commander's report has the camp by the village). How far from it no account says: the place drawn, to the north-east, is this map's"},   /* the data task on the A
        grades' second part (24 December 2026, the owner's word): until then on the Pratzeberg, [290,282] (C), 1.3 km south of the village */
     1:{tm:{dep:420,gr:"B",basis:"source",ev:["the disposition ordered all the columns to march at 07:00","as did the III Column in Przybyszewski's report","the II and III Columns at 07:30"],note:"the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Przybyszewski's report gives it (Kutuzov, documents, 1951, pp. 269-270); Schönhals has the II and III Columns leave at half past seven (1873, p. 160), and Stutterheim has the III Column only just off the height by Pratzen at about nine (1806, p. 60): grade B; the arrival is derived."},
        p:[276,243],cf:"B",st:"advancing",act:"Leaves its camp at seven and passes through Pratzen, then goes over ploughland cut by ditches, not by the road (its commander's report)"},   /* the village it passes through; until 24 December 2026 a waypoint
        of this map's off that route, [266,296] (C) */
-    2:{p:[215,341],st:"attacking",cf:"B",obj:"Take the castle and pheasantry",act:"Storms the castle grounds and the pheasantry"},
+    2:{p:[215,341],st:"attacking",cf:"B",obj:"Take the castle",act:"Storms the castle grounds"},
     4:{p:[215,341],st:"engaged"},
     7:{p:[215,341],st:"encircled",cf:"B",obj:"Break out toward Kobelnitz",act:"Cut off by Soult from the east and Davout from the west"},
     8:{p:[227,309],st:"broken",cf:"B",moveMin:20,act:"Attempts to break out north toward Kobelnitz; the column disintegrates"}   /* timing inferred: holds at Sokolnitz until it is surrounded (~14:00, the file's own event), then breaks out */
     /* Stage 8, the follow-up 8J (decision 259 (a)): phases 2, 4 and 7 re-plotted at the castle and the pheasantry as corrected (LANDMARK_SITES.castle,
-       WOODS[0]), where the acts put the column ("Storms the castle grounds and the pheasantry", until the final audits' WP-01 "the walled castle grounds and the pheasant enclosure"; the objective arrow's words that the
+       WOODS[0]), where the acts put the column ("Storms the castle grounds", with "and the pheasantry" until 27 December 2026, no account read naming a fight for it; until the final audits' WP-01 "the walled castle grounds and the pheasant enclosure"; the objective arrow's words that the
        model has the column there from phase 2 on, "Cut off by Soult from the east and Davout from the west"; Schönhals 1873, p. 160: its head "rückte
        in Sokolnitz ein"): one place for the three, the column holding at Sokolnitz until it is surrounded (the correction pass's inference), graded B: the
        sector documented, the frontage an approximation, the castle's and the pheasantry's sites in 1805 the 1825 sketch's carried back. Until 8J
@@ -3162,7 +3162,7 @@ var FEATURES = [
 
 {id:"satschan", p:[268,421], kind:"water", name:"Satschan mere",
  sub:"Large shallow fishpond, frozen on 2 December",
- facts:[["The claim","The 30th Bulletin: twenty thousand Russians drowned"],["Recovered when drained","36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and 'a great quantity of corpses' in Napoleon's 36th Bulletin, 14 December"],
+ facts:[["The claim","The 30th Bulletin: twenty thousand Russians drowned"],["Recovered when drained","36 guns, 138 horses and three bodies in Suchet's report of 16 December 1805, as Sokolov quotes it; forty guns and 'a great quantity of corpses' in Napoleon's 36th Bulletin, 14 December; neither guns nor dead in Wolny (1836)"],
         ["The dam","The road from Telnitz to Satschan crosses between this mere and the Menitz mere on a narrow dam, two men wide in Stutterheim's account, the last way of retreat left to the I Column. It is drawn where the military survey of 1836-52 has it; that it ran so in 1805 is an inference"]],
  why:["Narrows the way south to a dam and the defile at Augezd"],
  story:"French gunners did fire on the ice, and some men died there. The mass drowning is the 30th Bulletin's claim, twenty thousand; Marbot's memoirs tell of thousands drowned, Thiébault's of three to four thousand and Lejeune's of more than six thousand; Stutterheim (1806) has some die in the pond, and Schönhals, on the Telnitz priest's word, sixty to at most a hundred, calling the mass drowning a French exaggeration. Suchet's count from the drained pond, three bodies, is by inference a minimum; the 36th Bulletin has 'a great quantity'. This map reads the Bulletin's figure as propaganda and the catastrophe as encirclement rather than drowning: an interpretation."},
@@ -4534,7 +4534,7 @@ fr:{
   assumed:[
    "That the Allies would read the abandoned plateau and the withdrawn outposts as weakness.",
    "That Davout could reach the lower Goldbach from Vienna in time to keep the right alive.",
-   "That Legrand could hold roughly five kilometres of stream on his own for several hours."],
+   "That Legrand could hold roughly four kilometres of stream on his own for several hours."],
   cost:"The risk was carried entirely on the right. In this map's interpretation, a counterfactual: if Davout had not arrived, or if Legrand had broken before nine o'clock, the wing would have been swallowed with the army behind it.",
   staging:[
    {n:"Soult concealed in the Goldbach valley", c:[210,205], rx:40, ry:66},
@@ -4611,7 +4611,7 @@ var EVENTS = [
 
 {id:"sokolnitz", t:480, n:"Langeron and Przybyszewski attack Sokolnitz", side:"al", kind:"attack",
  p:[208,365], forms:["lang","prz","legrand"], cf:"B", claim:"disputed",
- why:"The fight for the village, the castle and the pheasantry absorbs two columns; Davout reported the village taken and retaken several times.",
+ why:"The fight for the village and the castle absorbs two columns; Davout reported the village taken and retaken several times.",
  dispute:"When the attack on Sokolnitz began: 08:00 on this map, with Przybyszewski's report (his column in action from eight) and Buxhowden's (the II Column coming down at eight); Davout's report has Sokolnitz not yet attacked about 08:00, Mikhailovsky-Danilevsky Langeron engaging at 08:30, and Schönhals the III Column at Sokolnitz only after the attack on the Pratzen began, about 09:00."},
 
 {id:"telnitz-retaken", t:570, n:"Friant retakes Telnitz, then loses it again", side:"fr", kind:"attack",
@@ -4723,7 +4723,7 @@ var TOUR = [
 {n:"The Allied plan", at:"ph:0", plan:"al", cam:[-27,262,41,-27,0,9],
  x:"Weyrother's orders send four of the five Allied columns south-west, off the plateau, to turn the French right. The heavy arrows are the intended lines of march. Note what they all have in common: they lead away from the centre."},
 {n:"The French deception", at:"ph:0", chapter:"deception",
- x:"Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division held five kilometres of stream. This map reads that weakness as real."},
+ x:"Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. On his right one division held four kilometres of stream. This map reads that weakness as real."},
 {n:"The Allied advance", at:"ph:1", t:445, chapter:"commitment",
  x:"From seven o'clock the Allied left goes down into the villages and stays there. Watch the figure on the plateau outline, a reading derived from the plotted positions with every man counted once: the Allied strength on the heights falls from about 41,000 at 04:00 to about 21,500 by 07:25, on this map's timing, about half of it gone before a shot is fired at the plateau."},
 {n:"Why the Pratzen matters", at:"ph:2", feature:"pratzen", cam:[-136,46,31,-6,8,-3],
@@ -4843,7 +4843,7 @@ var STATEMENT_CLAIMS = {
   "FEATURES[#sokolnitz].why[0]": {h:"069160b1e607", cl:"attributed", by:[{src:"davout1885", at:"t. I, no. 123, pp. 192-193", rd:"davout1885.no123.p192-193.plus-belle-resistance"},
       {src:"davout1885", at:"t. I, no. 129, p. 213", rd:"davout1885.no129.p213.park-walls"}],
     note:"The castle's park had walls (Davout); whether the pheasantry was enclosed in 1805 is not settled by the sources read. The map draws neither."},
-  "EVENTS[#sokolnitz].why": {h:"021634502af6", cl:"attributed", by:[{src:"davout1885", at:"t. I, no. 123, pp. 192-193", rd:"davout1885.no123.p192-193.plus-belle-resistance"}],
+  "EVENTS[#sokolnitz].why": {h:"cd6e5c54d846", cl:"attributed", by:[{src:"davout1885", at:"t. I, no. 123, pp. 192-193", rd:"davout1885.no123.p192-193.plus-belle-resistance"}],
     note:"That two columns fought for it is this map's record, not checked here."},
   "FEATURES[#viennaroad].story": {h:"ed0495c7a1a7", cl:"attributed", by:[{src:"thiers1847", at:"t. VI, p. 296", rd:"thiers1845.p296.marche-etonnante"}]},
   "FORMATIONS.c_iii.role": {h:"4536d026f141", cl:"derived", by:[{src:"thiers1847", at:"t. VI, p. 310", rd:"thiers1845.p310.seven-eight-thousand"},
@@ -5318,9 +5318,10 @@ var STATEMENT_CLAIMS = {
       {src:"sokolov2006", at:"t. II, pp. 70-71", rd:"sokolov.p71.suchet-drain", side:"three bodies (Suchet)"},
       {src:"corr11_1863", at:"no. 9574, p. 479", rd:"corr11_1863.p479.bulletin36-lake-drained", side:"forty guns and a great quantity of corpses (the 36th Bulletin)"}],
     note:"The 36th Bulletin, of 14 December, gives no number of the dead; the reading as encirclement is this map's."},
-  "FEATURES[#satschan].facts[1]": {h:"1c72e0783d24", cl:"disputed", by:[{src:"sokolov2006", at:"t. II, pp. 70-71", rd:"sokolov.p71.suchet-drain", side:"36 guns and three bodies (Suchet)"},
-      {src:"corr11_1863", at:"no. 9574, p. 479", rd:"corr11_1863.p479.bulletin36-lake-drained", side:"forty guns and a great quantity of corpses (the 36th Bulletin)"}],
-    note:"The figures usually given, 38 guns, about 130 horses and two men, were not traced to a source; Suchet's French text was not read."},
+  "FEATURES[#satschan].facts[1]": {h:"6e2bf052f281", cl:"disputed", by:[{src:"sokolov2006", at:"t. II, pp. 70-71", rd:"sokolov.p71.suchet-drain", side:"36 guns and three bodies (Suchet)"},
+      {src:"corr11_1863", at:"no. 9574, p. 479", rd:"corr11_1863.p479.bulletin36-lake-drained", side:"forty guns and a great quantity of corpses (the 36th Bulletin)"},
+      {src:"wolny1836", at:"p. 155, note", rd:"wolny1836.p155.retreat-ponds", side:"neither dead men nor guns (Wolny)"}],
+    note:"The figures usually given, 38 guns, about 130 horses and two men, were not traced to a source; Suchet's French text was not read. Wolny wrote thirty years later and names no source for his denial."},
   "FEATURES[#satschan].facts[2]": {h:"d7dcd8ac0301", cl:"attributed", by:[{src:"stutterheim1806de", at:"pp. 75-77", rd:"stutterheim1806de.p75-77.kienmayer-ottnitz"},
       {src:"schoenhals1873", at:"p. 168", rd:"schoenhals1873.p168.kienmayer-carneville"},
       {src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk"}],
@@ -5667,7 +5668,7 @@ var STATEMENT_CLAIMS = {
       {src:"davout1885", at:"t. I, no. 123, pp. 192-193", rd:"davout1885.no123.p192-193.plus-belle-resistance"},
       {src:"stutterheim1806de", at:"pp. 41-42", rd:"stutterheim1806de.p41-42.soult-line"}],
     note:"A summary of these accounts of the fight for Telnitz. How thin the French line was, and where the vineyard bank lay, are this map's."},
-  "PHASES[#2].lede": {h:"fa399722154b", cl:"interpretation", by:[{src:"schoenhals1873", at:"p. 160", rd:"schoenhals1873.p160.sokolnitz-jaeger"},
+  "PHASES[#2].lede": {h:"2e929041c6c5", cl:"interpretation", by:[{src:"schoenhals1873", at:"p. 160", rd:"schoenhals1873.p160.sokolnitz-jaeger"},
       {src:"mikhailovsky1844", at:"p. 180", rd:"mikhailovsky1844.p180.castle-wimpffen-reserve"},
       {src:"sokolov2006", at:"t. II, p. 37", rd:"sokolov2006.p37.sokolnitz-26e-leger"},
       {src:"mikhailovsky1844", at:"p. 181", rd:"md1844.p181.ninth-hour", side:"the cavalry's crossing holds up the 4th Column"},
@@ -5774,11 +5775,11 @@ var STATEMENT_CLAIMS = {
   "FORMATIONS.lich.track[\"5\"].act": {h:"267ac8d391e0", cl:"attributed", by:[{src:"stutterheim1806de", at:"pp. 57-58", rd:"stutterheim1806de.p57-58.kellermann-caffarelli-line"}]},
   "FORMATIONS.milo.track[\"3\"].act": {h:"ac81b0075f74", cl:"attributed", by:[{src:"stutterheim1806de", at:"pp. 60-61", rd:"stut.p60-61.nine-pratzen"}]},
   /* the history audit, part 1 (25 December 2026): docs/history-audit-2026-12/PROPOSALS.md, groups 1 to 6, and its questions 2, 6, 7, 8 and 9 */
-  "TOUR[2].x": {h:"7cdd9b662c1d", cl:"interpretation", by:[{src:"stutterheim1806fr2", at:"pp. 52-53, note 5", rd:"stutterheim1806fr2.p52-53.army-29nov"},
+  "TOUR[2].x": {h:"c865a88e6738", cl:"interpretation", by:[{src:"stutterheim1806fr2", at:"pp. 52-53, note 5", rd:"stutterheim1806fr2.p52-53.army-29nov"},
       {src:"stutterheim1806fr", at:"p. 53", rd:"stutterheim1806fr.p53"},
       {src:"schoenhals1873", at:"pp. 153-156", rd:"schoenhals1873.p153-156.french-line-outposts"},
       {src:"thiebault3_1894", at:"t. III, p. 448", rd:"thieb.p448.date-29"}],
-    note:"The date is Stutterheim's, Thiébault's and Schönhals's. That the thin right was meant as a trap is said only after the battle, by the French side."},
+    note:"The date is Stutterheim's, Thiébault's and Schönhals's. That the thin right was meant as a trap is said only after the battle, by the French side. The length of stream is measured on this map's plot."},
   "FEATURES[#pratzen].story": {h:"fffcb10121dd", cl:"interpretation", by:[{src:"stutterheim1806fr2", at:"pp. 52-53, note 5", rd:"stutterheim1806fr2.p52-53.army-29nov"},
       {src:"stutterheim1806fr", at:"p. 53", rd:"stutterheim1806fr.p53"},
       {src:"schoenhals1873", at:"pp. 153-156", rd:"schoenhals1873.p153-156.french-line-outposts"},
@@ -5786,8 +5787,8 @@ var STATEMENT_CLAIMS = {
       {src:"materialien1806", at:"p. 97", rd:"materialien1806.p97.soult-in-haste"},
       {src:"thiebault3_1894", at:"t. III, pp. 449, 453, 457-458", rd:"thiebault3_1894.p449-458.trap-refused-right"}],
     note:"Thiébault has the heights left to the Allies by design. The 30th Bulletin calls the retreat of late November a ruse and does not name the heights; the editor of the Materialien (1806) has Soult's corps leave its quarters by Austerlitz in haste and disorder."},
-  "FORMATIONS.legrand.role": {h:"2289a93d1097", cl:"attributed", by:[{src:"stutterheim1806fr2", at:"pp. 111-112, note 10", rd:"stutterheim1806fr2.p112.note10-legrand"}],
-    note:"That they were a bait is said by the French side after the battle. The length of stream is this map's measure."},
+  "FORMATIONS.legrand.role": {h:"1b51fe4e768a", cl:"attributed", by:[{src:"stutterheim1806fr2", at:"pp. 111-112, note 10", rd:"stutterheim1806fr2.p112.note10-legrand"}],
+    note:"That they were a bait is said by the French side after the battle. The length of stream is this map's measure: 4.4 km between Kobelnitz and Telnitz along the brook as drawn."},
   "PLANS.fr.cols[0].ord": {h:"38d07afa2d6e", cl:"interpretation", by:[{src:"corr11_1863", at:"no. 9535, p. 442", rd:"corr11_1863.p442.dispositions-ic"},
       {src:"materialien1806", at:"p. 110", rd:"materialien1806.p110.moniteur-ordre-de-tenir"},
       {src:"thiebault3_1894", at:"t. III, p. 460", rd:"thiebault3_1894.p460"}],
@@ -6951,7 +6952,7 @@ var STATEMENT_CLAIMS = {
     note:"The proclamation expects the march round his right; that he left the right open on purpose is said only after the battle."},
   "PLANS.fr.assumed[1]": {h:"14d6618ea510", cl:"interpretation", by:[{src:"corr11_1863", at:"no. 9535, p. 442", rd:"corr11_1863.p442.dispositions-ic"},
       {src:"davout1885", at:"t. I, no. 131, p. 220", rd:"davout1885.p220.raigern-3300"}]},
-  "PLANS.fr.assumed[2]": {h:"7ed788230c2d", cl:"interpretation", by:[{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.soult-puntowitz"}],
+  "PLANS.fr.assumed[2]": {h:"e929b5d313e2", cl:"interpretation", by:[{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.soult-puntowitz"}],
     note:"The length is this map's: along the brook as drawn, Kobelnitz and Telnitz lie some 4.4 km apart."},
   "PLANS.fr.cost": {h:"63b0601d7d5d", cl:"interpretation", by:[{src:"davout1885", at:"t. I, no. 123, pp. 192-193", rd:"davout1885.no123.p192-193.plus-belle-resistance"}]},
   "PLANS.fr.cols[1].ord": {h:"79e0763875ae", cl:"attributed", by:[{src:"schoenhals1873", at:"p. 158", rd:"schoenhals1873.p158.soult-puntowitz"},
@@ -6966,7 +6967,10 @@ var STATEMENT_CLAIMS = {
       {src:"mikhailovsky1844", at:"pp. 195-197", rd:"mikhailovsky1844.p195-197.lannes-krug-holubitz"},
       {src:"corr11_1863", at:"pp. 441, 449", rd:"corr11.p441-449.santon-17e"},
       {src:"segur1877", at:"t. II, p. 444", rd:"segur1877.p444"}],
-    note:"Mikhailovsky-Danilevsky for the order; the Bulletin and Ségur for the hill."}
+    note:"Mikhailovsky-Danilevsky for the order; the Bulletin and Ségur for the hill."},
+  "FORMATIONS.prz.track[\"2\"].act": {h:"a05b582a40c1", cl:"attributed", by:[{src:"mikhailovsky1844", at:"p. 180", rd:"mikhailovsky1844.p180.castle-wimpffen-reserve"},
+      {src:"sokolov2006", at:"t. II, p. 37", rd:"sokolov2006.p37.sokolnitz-26e-leger"}],
+    note:"Mikhailovsky-Danilevsky has the French driven out of the castle; no account read names a fight for the pheasantry."}
 };
 
 /* ============================================================
@@ -9870,7 +9874,7 @@ var OVERLAYS = {
      {pts:[[268,328],[249,338],[229,356]],kind:"attack",side:"al",label:"II Column → Sokolnitz",
       interp:"objective: the attack on Sokolnitz village; the model has the column at the village from 08:00"},
      {pts:[[250,285],[234,311],[219,334]],kind:"attack",side:"al",label:"III Column → castle",   /* from Pratzen (its commander's report) since 24 December 2026; [266,296],[243,320] until then */   /* 8J: to the column's place at the castle and pheasantry as corrected ([254,316],[236,336] until 8J) */
-      interp:"objective: the attack on the castle and pheasantry; the model has the column there from 08:00"},
+      interp:"objective: the attack on the castle; the model has the column there from 08:00"},
      {leg:["lich",2,3],kind:"move",side:"al",label:"Liechtenstein crosses the front"},
      {pts:[[325,230],[301,237]],kind:"halt",side:"al",label:"IV Column halted",of:"col4",
       interp:"halt: the 4th Column held up on the plateau, not a route; a bar where it stopped, across its line of march"},
@@ -13947,7 +13951,7 @@ function liveEvents(t){
 var PHASE_LEAD=[
   {lead:["counter-march","raigern"], cast:["ahq","lich","milo","kollo","gqg","sthilaire","vandamme","legrand"]},   /* 04:00 Dispositions in the dark */
   {lead:["telnitz","columns-move"]},                                /* 07:00 The Allied left opens the battle */
-  {lead:["decision","sokolnitz"]},                                  /* 08:00 Sokolnitz, the castle and the pheasantry */
+  {lead:["decision","sokolnitz"]},                                  /* 08:00 Sokolnitz and the castle */
   {lead:["face-about","pratzen-village","soult"], cast:["sthilaire","vandamme","milo","kollo","kamensky"]},   /* 08:45 Soult storms the heights */
   {lead:["kamensky","telnitz-retaken","kursk"]},                    /* 09:30 The crisis on the Pratzeberg */
   {lead:["pratzeberg","blasowitz","kursk"], cast:["sthilaire","vandamme","legrand","friant","milo","kollo","kamensky","rg_inf","rg_cav","buxhowden","dok","lang","prz"]},   /* 10:30 The northern battle decided */

@@ -46,7 +46,7 @@ var OVERLAYS = {
      {pts:[[268,328],[249,338],[229,356]],kind:"attack",side:"al",label:"II Column → Sokolnitz",
       interp:"objective: the attack on Sokolnitz village; the model has the column at the village from 08:00"},
      {pts:[[250,285],[234,311],[219,334]],kind:"attack",side:"al",label:"III Column → castle",   /* from Pratzen (its commander's report) since 24 December 2026; [266,296],[243,320] until then */   /* 8J: to the column's place at the castle and pheasantry as corrected ([254,316],[236,336] until 8J) */
-      interp:"objective: the attack on the castle and pheasantry; the model has the column there from 08:00"},
+      interp:"objective: the attack on the castle; the model has the column there from 08:00"},
      {leg:["lich",2,3],kind:"move",side:"al",label:"Liechtenstein crosses the front"},
      {pts:[[325,230],[301,237]],kind:"halt",side:"al",label:"IV Column halted",of:"col4",
       interp:"halt: the 4th Column held up on the plateau, not a route; a bar where it stopped, across its line of march"},
@@ -4123,7 +4123,7 @@ function liveEvents(t){
 var PHASE_LEAD=[
   {lead:["counter-march","raigern"], cast:["ahq","lich","milo","kollo","gqg","sthilaire","vandamme","legrand"]},   /* 04:00 Dispositions in the dark */
   {lead:["telnitz","columns-move"]},                                /* 07:00 The Allied left opens the battle */
-  {lead:["decision","sokolnitz"]},                                  /* 08:00 Sokolnitz, the castle and the pheasantry */
+  {lead:["decision","sokolnitz"]},                                  /* 08:00 Sokolnitz and the castle */
   {lead:["face-about","pratzen-village","soult"], cast:["sthilaire","vandamme","milo","kollo","kamensky"]},   /* 08:45 Soult storms the heights */
   {lead:["kamensky","telnitz-retaken","kursk"]},                    /* 09:30 The crisis on the Pratzeberg */
   {lead:["pratzeberg","blasowitz","kursk"], cast:["sthilaire","vandamme","legrand","friant","milo","kollo","kamensky","rg_inf","rg_cav","buxhowden","dok","lang","prz"]},   /* 10:30 The northern battle decided */
