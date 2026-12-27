@@ -1,5 +1,147 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · The places and the two plans checked against the pages (a data task)
+
+**Status: #131.** It starts from `main` with the units' details merged (#130, `353d787`). The owner asked for it on 27 December 2026: "Start on places and plans now."
+The task: the 90 statements on the places and the two plans that no source had been checked for (`docs/step4-evidence/inventory.json`, classes "place" 24, "place fact" 32, "place why" 20, "plan" 7, "plan order" 7; `FEATURES` in `data.js`, `PLANS` in `analysis.js`). **No position, grade, hour or strength changes, and no event is added.**
+
+- **All 90 now have a claim** (every one is in the last table): 21 fact, 20 attributed, 20 derived (measured on the map's own plot or terrain), 26 interpretation, 2 disputed, 1 uncertain. 585 of 742 statements have a claim of their own now (495 before), 73 have one by class, 84 are unchecked.
+- **Eleven texts are corrected**, because the page, or the map's own plot, does not say what they said (was and is in the first table). None but one is longer than it was (by one character):
+  - *Four plan orders and assumptions of the Allies*, held against the disposition itself, in German (Materialien, 1806, pp. 102-105) and in Russian (Kutuzov's documents, 1951, no. 233). The III Column was not ordered to take the Sokolnitz castle and the pheasantry, but to pass close by the castle, between two ponds, into the line. Kienmayer was not told to seize Telnitz "at first light": Stutterheim, who served under him, has him open the defile for the I Column, and the disposition sends him toward Menitz after it. Bagration was to hold his ground, then attack and join the columns when the left came up; nothing in his order names Liechtenstein, the highway or "pinning". The five columns were set off together, not "in darkness".
+  - *The Littawa* flows south-west past the plateau into the meres, on the map's own plot and in Wolny (1836), not "west ... past the southern edge".
+  - *The Goldbach* as an obstacle: "trivial for infantry" has no source. Schönhals calls it marshy in places and a defile hard for columns, worst at Telnitz and Sokolnitz.
+  - *The Zuran's barrow* is not simply "prehistoric": in the Czech archaeological record the great mound is of the Migration Period, over prehistoric ones. It is now "ancient". ("Low" had no source.)
+  - *Sokolnitz*: Przybyszewski is credited with the castle only; no account read names a fight for the pheasantry.
+  - *Austerlitz* lay on the road to Hungary; "and supply" had no source.
+  - *Raigern*: Friant arrived on the night of 1 December (Davout's report), not "overnight on 1-2 December".
+  - *The chapel's view* covers one mere, the Satschan; on this map's terrain the Menitz mere is out of its sight.
+- **Two are disputed**, each with its sides: whether Kamensky's and the Austrian attack on the Pratzeberg came one after the other (Thiébault) or together (Schönhals); who held and who took Blasowitz. **One is uncertain**: when, and whether on Stare Vinohrady, the Russian Guard attacked.
+- **Readings**: 15 new entries, `docs/step4-evidence/readings.md` section S14, which also names the earlier entries cited, what was looked for and not found, and what was measured. One work is added to the sources, the Czech archaeological record of the Zuran (a web page); Wolny's second volume was in the sources already and gains its row in the register's table.
+  **Every reader was a machine reader; no person has read these pages.** Every new quotation from a printed work was compared by script with the scan's own text layer; the page images were read for each.
+- **Found on the way, and left for the owner**, because the statements it touches already have a claim or lie outside this task:
+  - *The length of Legrand's front.* Three statements give it as five kilometres (`PLANS.fr.assumed[2]`, `FORMATIONS.legrand.role`, `TOUR[2].x`). On the map's plot the brook runs 4.4 km between Kobelnitz and Telnitz, 4.15 km straight. The words stay as they are, and the new claim's note gives the figure.
+  - *The drained ponds.* Wolny, a Moravian topographer (1836, p. 155), says that neither dead men nor guns were found in them, against Suchet's 36 guns and three bodies and the 36th Bulletin's forty guns. The statement on the Satschan mere sets out those two only; the reading is registered (`wolny1836.p155.retreat-ponds`).
+  - *The pheasantry* is still named as attacked in the title and the lede of `PHASES[#2]`, in the event `sokolnitz`, and in Przybyszewski's objectives and one act: the act is unchecked, the others have a claim, their own or their class's.
+- **Left as it is, and why**: the 84 statements still unchecked are not on the places or the plans (48 track acts, 27 timing notes, 9 on method).
+- **What it does to the map**: words in the places' dossiers and in the plans' panel, and the claims in the sources sheet. Nothing is drawn differently. No limit was touched.
+- **Declarations changed: four** (FEATURES, PLANS, APPEARANCE_SOURCES, STATEMENT_CLAIMS); the other 139 identical. No statement of `check:chronology`'s rows changed, so they stand as reviewed.
+- **What stays uncertain**: how wet the brook was on the day; whether the barrow of the accounts is the Zuran (this map's inference, as before); where Soult's two divisions stood at dawn, behind the villages (Schönhals) or already beyond the brook (the order of 1 December, Mikhailovsky-Danilevsky): the notes say so.
+- **`check:data`'s reference** moved: was `archive/details-bb24b4fb.html`; is `archive/places-36d4125c.html`, this build.
+- **Build**: `austerlitz-command-map.html` 3,520,049 bytes, md5 `36d4125c8f005d86f165ac3fa748737a` (`main`: 3,489,594, `bb24b4fb...`); `check:baseline`'s recorded hash moved to it.
+- **Verified** (here on Chromium 159; GitHub's is 141, on which the browser checks and their limits were set): `npm test`, nine suites, the height guard and the dead-code check, exit 0 on the committed build; `check:chronology`, 0 errors, two named conflicts as before; `check:data`, 143 declarations identical to the new reference, and against the last one the four named above; `check:baseline`; `tools/post-audit/desktop-same.js` at 1440 x 900 on `main`'s build and this one: 46 states, 41,719 page elements, 1,051 map items and 1,242 event marks, identical.
+- **Not verified**: no person has read the pages or looked at the map; no phone or other device was used. The browser checks and the full visual check are GitHub's to decide.
+
+**The eleven corrected texts.**
+
+| statement | was | is | claim | page |
+|---|---|---|---|---|
+| `FEATURES[#litava].sub` | Also Littawa — flows west from Austerlitz past the southern edge of the plateau | Also Littawa — flows south-west from Austerlitz past the plateau to the meres | derived | Wolny 1836 p. 148 |
+| `FEATURES[#goldbach].facts[1]` | Trivial for infantry, difficult for guns and horse in December mud | Marshy in places and hard for columns to cross (Schönhals) | attributed | Schönhals 1873 p. 155; Thiers t. VI, pp. 292-293 |
+| `FEATURES[#zuran].sub` | Low prehistoric barrow west of the Goldbach | Ancient barrow west of the Goldbach | attributed | M-D 1844 p. 177; Czech archaeological record M-N0100213 |
+| `FEATURES[#sokolnitz].facts[0]` | Langeron (village) and Przybyszewski (castle and pheasantry) | Langeron (village) and Przybyszewski (castle) | fact | M-D 1844 p. 180; Schönhals 1873 p. 160; Sokolov t. II, p. 37 |
+| `FEATURES[#austerlitz].why[0]` | The Allied line of retreat and supply toward Hungary | On the road to Hungary, the Allied line of retreat | fact | Wolny 1836 pp. 150-151; Wolny 1836 p. 155, note; Stutterheim (French) pp. 118-120; Kutuzov 1951 p. 259 |
+| `FEATURES[#viennaroad].facts[0]` | Friant's division, which reached Raigern overnight on 1-2 December | Friant's division, which reached Raigern on the night of 1 December | fact | Davout 1885 t. I, no. 131, p. 220 |
+| `FEATURES[#chapel].why[0]` | The view from here covers the defile and the meres the Allied left had to cross | The view from here covers the defile and the mere the Allied left had to cross | derived | plot |
+| `PLANS.al.assumed[2]` | That five columns could cross one another's lines of march in darkness and arrive in order. | That five columns could set off together, cross one another's paths and arrive in order. | interpretation | Materialien pp. 103-104, 106; RBS 1903 vol. 9, p. 653; M-D 1844 p. 181 |
+| `PLANS.al.cols[0].ord` | Precede the 1st Column, seize Telnitz at first light, then screen the outer flank toward Menitz. | Precede the 1st Column, open the Telnitz defile to it, then cover the outer flank toward Menitz. | attributed | Stutterheim (German) pp. 49-52; Materialien p. 104; Kutuzov 1951 no. 233, pp. 224-225 |
+| `PLANS.al.cols[3].ord` | Take the Sokolnitz castle and the pheasantry, cross, and link the attack to the centre. | Pass by the Sokolnitz castle, between the Sokolnitz and Kobelnitz ponds, into the line. | fact | Materialien pp. 102-103; Kutuzov 1951 no. 233, pp. 224-225 |
+| `PLANS.al.cols[6].ord` | Hold the Olmütz highway, pin the French left, and link to Liechtenstein. | Hold his ground; when the left comes up, attack and join the columns. | fact | Materialien pp. 102-103; Materialien p. 105; Kutuzov 1951 no. 233, pp. 224-225 |
+
+**Every statement that gained a claim (90), with its pages.** Long texts are cut at "[...]"; the full words are in `data.js` and `analysis.js`. In quotation marks, the side each work takes in a dispute. "Plot" stands for a claim measured on, or read from, this map alone. "M-D" is Mikhailovsky-Danilevsky, "RBS" the Russian biographical dictionary.
+
+| statement | kind | its words | claim | pages |
+|---|---|---|---|---|
+| `FEATURES[#pratzen].sub` | what it is | Dominant central plateau: a crest about 3 km long from Stare Vinohrady to the Pratzeberg | derived | plot |
+| `FEATURES[#pratzen].facts[0]` | fact | Summit about 115 m above the Goldbach (324 m against 207-211 m); Pratzen village lies in a hollow at 245 m | derived | plot |
+| `FEATURES[#pratzen].facts[1]` | fact | Runs north–south between Blasowitz and the Litava | derived | Schönhals 1873 p. 155 |
+| `FEATURES[#pratzen].facts[2]` | fact | Allied 4th Column and the departing I–III Columns | fact | Stutterheim (German) pp. 37-38; Stutterheim (German) p. 38; Schönhals 1873 p. 154 |
+| `FEATURES[#pratzen].why[0]` | why it matters | The dominant ground of the central battlefield, well above the Goldbach crossings | interpretation | Marbot t. I, pp. 259-260 |
+| `FEATURES[#pratzen].why[1]` | why it matters | Whoever holds it holds the centre, and can come down into the rear of anything fighting in the valley | interpretation | Marbot t. I, pp. 259-260; Stutterheim (2nd French printing) pp. 68-69, note 7 |
+| `FEATURES[#pratzen].why[2]` | why it matters | The Allied plan required vacating it in order to attack the French right | interpretation | Materialien pp. 102-103; Materialien pp. 103-105 |
+| `FEATURES[#vinohrady].sub` | what it is | The Old Vineyards — northern high point of the plateau | derived | Thiers t. VI, pp. 312-313 |
+| `FEATURES[#vinohrady].facts[0]` | fact | Vandamme's division in the course of the morning; the plateau was French from end to end by about 11:00 | interpretation | Thiers t. VI, pp. 312-313; Stutterheim (German) p. 66; Ségur t. II, pp. 467-469 |
+| `FEATURES[#vinohrady].facts[1]` | fact | Russian Imperial Guard, after about 11:00 (the hour is not established) | uncertain | Thiers t. VI, pp. 312-313; Ségur t. II, pp. 467-469; Schönhals 1873 pp. 164-165; Rapp pp. 60-62 |
+| `FEATURES[#vinohrady].why[0]` | why it matters | Northern shoulder of the plateau, linking the centre to the Olmütz road sector | derived | plot |
+| `FEATURES[#vinohrady].why[1]` | why it matters | In this map's interpretation, a counterfactual: losing it would have reopened the Allied army's severed halves | interpretation | (this map's own judgement) |
+| `FEATURES[#pratzeberg].sub` | what it is | Southern summit of the plateau, above Pratzen village | derived | plot |
+| `FEATURES[#pratzeberg].facts[0]` | fact | Saint-Hilaire's division | fact | Savary t. II, p. 205; Six t. II, pp. 413-414 |
+| `FEATURES[#pratzeberg].facts[1]` | fact | Kamensky's brigade, then Jurczek's Austrians | disputed | Thiébault t. III, pp. 469-472 ("Kamensky's brigade first, then Kollowrat's Austrian regiments"); Schönhals 1873 pp. 162-163 ("the two attacks at the same time"); Stutterheim (German) pp. 63-64 |
+| `FEATURES[#pratzeberg].facts[2]` | fact | About 11:00 | interpretation | Stutterheim (German) p. 66; Savary t. II, p. 205; Ségur t. II, pp. 467-469 |
+| `FEATURES[#santon].sub` | what it is | Fortified hill north of the Brünn–Olmütz highway | fact | Correspondance t. XI pp. 441, 449; Schönhals 1873 p. 155 |
+| `FEATURES[#santon].facts[0]` | fact | Claparède's 17e Légère with eighteen guns | fact | Correspondance t. XI pp. 441, 449; Schönhals 1873 p. 158; Six t. I, p. 240 |
+| `FEATURES[#santon].facts[2]` | fact | Never taken | attributed | Marbot t. I, pp. 259-260; Thiers t. VI, pp. 318-320 |
+| `FEATURES[#santon].why[0]` | why it matters | Anchors the extreme French left and enfilades the highway | interpretation | Correspondance t. XI pp. 441, 449; Schönhals 1873 p. 155 |
+| `FEATURES[#zuran].sub` | what it is | Ancient barrow west of the Goldbach | attributed | M-D 1844 p. 177; Czech archaeological record M-N0100213 |
+| `FEATURES[#zuran].why[0]` | why it matters | In this model's terrain, a view across the French front and the western face of the plateau | derived | plot |
+| `FEATURES[#goldbach].sub` | what it is | Small stream in its valley, the armies' dividing line | fact | Schönhals 1873 p. 154; Thiers t. VI, pp. 292-293 |
+| `FEATURES[#goldbach].facts[0]` | fact | North to south past Puntowitz, Kobelnitz, Sokolnitz and Telnitz | fact | Thiers t. VI, pp. 292-293 |
+| `FEATURES[#goldbach].facts[1]` | fact | Marshy in places and hard for columns to cross (Schönhals) | attributed | Schönhals 1873 p. 155; Thiers t. VI, pp. 292-293 |
+| `FEATURES[#goldbach].why[0]` | why it matters | Its valley held the fog that hid Soult's two divisions until they stepped onto the plateau | attributed | Marbot t. I, p. 260; Ségur t. II, p. 466; Thiébault t. III, p. 457 |
+| `FEATURES[#goldbach].story` | what it is | The Allies spent the morning forcing crossings that led nowhere while the battle was decided on the high [...] | interpretation | Stutterheim (German) p. 66 |
+| `FEATURES[#litava].sub` | what it is | Also Littawa — flows south-west from Austerlitz past the plateau to the meres | derived | Wolny 1836 p. 148 |
+| `FEATURES[#litava].facts[0]` | fact | The Goldbach amongst the meres in the south | fact | Wolny 1836 p. 148; Wolny 1837 p. 234; Thiers t. VI, pp. 292-293 |
+| `FEATURES[#litava].why[0]` | why it matters | Frames the south-eastern edge of the battlefield and funnels the Allied retreat | interpretation | (this map's own judgement) |
+| `FEATURES[#telnitz].sub` | what it is | Southernmost village on the Goldbach | derived | Thiers t. VI, pp. 292-293 |
+| `FEATURES[#telnitz].facts[0]` | fact | Kienmayer, then Dokhturov | fact | Stutterheim (German) pp. 49-52; M-D 1844 p. 179 |
+| `FEATURES[#telnitz].facts[1]` | fact | Colonel Schobert's 3e de Ligne and the Tirailleurs du Pô (Legrand); later Friant | attributed | Sokolov t. II, p. 36; Sokolov t. II, pp. 186-187; Davout 1885 t. I, no. 123, pp. 192-193; Thiébault t. III, p. 460; Duffy (text layer) pp. 179-185 |
+| `FEATURES[#telnitz].facts[2]` | fact | Several times between 07:00 and 15:00 | interpretation | Stutterheim (German) pp. 49-52; Davout 1885 t. I, no. 123, pp. 192-193; Du Casse t. II, pp. 154-156 |
+| `FEATURES[#telnitz].why[0]` | why it matters | The southern hinge of the French line and the road to the Vienna highway | interpretation | Thiers t. VI, pp. 292-293 |
+| `FEATURES[#sokolnitz].sub` | what it is | Village with a castle and a pheasantry | fact | Wolny 1837 pp. 462, 464; Davout 1885 t. I, no. 129, p. 213 |
+| `FEATURES[#sokolnitz].facts[0]` | fact | Langeron (village) and Przybyszewski (castle) | fact | M-D 1844 p. 180; Schönhals 1873 p. 160; Sokolov t. II, p. 37 |
+| `FEATURES[#sokolnitz].facts[1]` | fact | Legrand, then Friant | fact | Sokolov t. II, p. 37; Davout 1885 t. I, no. 123, pp. 192-193; Davout 1885 t. I, no. 127, pp. 204-205 |
+| `FEATURES[#kobelnitz].sub` | what it is | Village on the Goldbach north of Sokolnitz | derived | Thiers t. VI, pp. 292-293 |
+| `FEATURES[#kobelnitz].facts[0]` | fact | The Allied 4th Column, which never reached it | attributed | M-D 1844 p. 181; Stutterheim (German) pp. 60-61 |
+| `FEATURES[#kobelnitz].why[0]` | why it matters | The link between Legrand's thin southern line and Soult's assault divisions | interpretation | Schönhals 1873 p. 158 |
+| `FEATURES[#kobelnitz].story` | what it is | Kollowrat and Miloradovich were ordered here from the Pratzen. They were still on the plateau when Soult [...] | attributed | M-D 1844 p. 181; RBS 1903 vol. 9, p. 653 |
+| `FEATURES[#pratzenv].sub` | what it is | Village on the western side of the plateau, north of the Pratzeberg, in a hollow at about 245 m | derived | plot |
+| `FEATURES[#pratzenv].facts[0]` | fact | Thiébault's brigade, about 09:00 | attributed | Thiébault t. III, pp. 467-468; Stutterheim (German) pp. 60-61 |
+| `FEATURES[#pratzenv].why[0]` | why it matters | Sits between the two summits and covers the approach from Krzenowitz | interpretation | Schönhals 1873 p. 154 |
+| `FEATURES[#puntowitz].sub` | what it is | Goldbach village behind which Saint-Hilaire formed | attributed | Schönhals 1873 p. 158; M-D 1846 p. 229; Correspondance t. XI no. 9535, p. 442 |
+| `FEATURES[#puntowitz].facts[0]` | fact | Saint-Hilaire's division before dawn | attributed | Schönhals 1873 p. 158 |
+| `FEATURES[#puntowitz].why[0]` | why it matters | One of the two crossing points from which the assault on the plateau was launched | interpretation | Schönhals 1873 p. 158; Du Casse t. II, pp. 154-156; Stutterheim (German) pp. 55-56 |
+| `FEATURES[#girzikowitz].why[0]` | why it matters | The northern launch point for the assault on Stare Vinohrady | interpretation | Du Casse t. II, pp. 154-156; Thiers t. VI, pp. 312-313 |
+| `FEATURES[#blasowitz].sub` | what it is | Village between the plateau and the Olmütz road | derived | plot |
+| `FEATURES[#blasowitz].facts[0]` | fact | The Russian Guard held it in Stutterheim, Schönhals, Mikhailovsky-Danilevsky and Thiers, and in Thiébault the [...] | disputed | Stutterheim (German) pp. 56-57 ("the Guard's jägers occupied it"); Stutterheim (German) p. 68 ("Bernadotte's corps took it"); Schönhals 1873 p. 164 ("the Guard jäger battalion held it and was thrown out"); M-D 1846 pp. 256-257 ("the Guard's jäger battalion ordered into it; Liechtenstein only once it was lost"); M-D 1846 p. 255 ("troops of Bernadotte and Lannes ordered onto it"); Thiers t. VI, pp. 317-318 ("Lannes's troops took it from the Guard"); Thiébault t. III, p. 462 ("V Corps contested it with the Grand Duke's reserve"); Chevalier Guard 1851 pp. 56-57 ("the French occupied it without hindrance") |
+| `FEATURES[#augezd].sub` | what it is | Village on the Littawa, just above the Satschan mere | derived | Stutterheim (German) pp. 37-38 |
+| `FEATURES[#augezd].facts[0]` | fact | Taken by Vandamme in the afternoon | fact | Stutterheim (French) pp. 105-106; Stutterheim (German) pp. 74-75 |
+| `FEATURES[#satschan].sub` | what it is | Large shallow fishpond, frozen on 2 December | attributed | Sokolov t. II, p. 70; Stutterheim (German) pp. 74-75 |
+| `FEATURES[#satschan].facts[0]` | fact | The 30th Bulletin: twenty thousand Russians drowned | attributed | Materialien p. 121; Correspondance t. XI no. 9541, pp. 451-452 |
+| `FEATURES[#menitz].sub` | what it is | The western of the two meres | derived | plot |
+| `FEATURES[#menitz].facts[0]` | fact | Part of Dokhturov's column in the retreat | attributed | Sokolov t. II, p. 72 |
+| `FEATURES[#austerlitz].sub` | what it is | Slavkov u Brna — the town that named the battle | fact | Wolny 1836 pp. 150-151 |
+| `FEATURES[#austerlitz].facts[0]` | fact | Allied rear area; the Guard withdrew on it | fact | Kutuzov 1951 p. 259; Schönhals 1873 p. 154 |
+| `FEATURES[#austerlitz].facts[1]` | fact | Almost no fighting took place in the town itself | interpretation | Stutterheim (French) pp. 118-120 |
+| `FEATURES[#austerlitz].why[0]` | why it matters | On the road to Hungary, the Allied line of retreat | fact | Wolny 1836 pp. 150-151; Wolny 1836 p. 155, note; Stutterheim (French) pp. 118-120; Kutuzov 1951 p. 259 |
+| `FEATURES[#krzenowitz].sub` | what it is | Allied headquarters on the night of 1–2 December | fact | Stutterheim (German) pp. 39-41; Schönhals 1873 p. 154 |
+| `FEATURES[#krzenowitz].facts[0]` | fact | Where Weyrother read out the dispositions after midnight | attributed | Thiers t. VI, pp. 301-303; Stutterheim (French) pp. 59-61 |
+| `FEATURES[#krzenowitz].why[0]` | why it matters | The Allied command centre and the Guard's assembly area | interpretation | Stutterheim (German) pp. 39-41; Schönhals 1873 p. 154 |
+| `FEATURES[#olmutzroad].sub` | what it is | The road across the northern battlefield: east-north-east from Brünn past the Santon to the Posoritz post [...] | derived | Wolny 1836 pp. 150-151 |
+| `FEATURES[#olmutzroad].facts[0]` | fact | Lannes' V Corps and Murat's cavalry against Bagration | fact | Correspondance t. XI no. 9541, pp. 449-450; Schönhals 1873 p. 158 |
+| `FEATURES[#olmutzroad].why[0]` | why it matters | The Allied line of advance from Olmütz and the axis of the northern battle | interpretation | M-D 1846 pp. 216-217 |
+| `FEATURES[#viennaroad].sub` | what it is | Rajhrad (Raigern), on the Brünn-Vienna road, lies about 1.6 km beyond this corner of the map and 8 km from [...] | derived | plot |
+| `FEATURES[#viennaroad].facts[0]` | fact | Friant's division, which reached Raigern on the night of 1 December | fact | Davout 1885 t. I, no. 131, p. 220 |
+| `FEATURES[#viennaroad].why[0]` | why it matters | This map reads Friant's arrival as what kept the French right from giving way | interpretation | Davout 1885 t. I, no. 123, pp. 192-193; Davout 1885 t. I, no. 127, pp. 202-204 |
+| `FEATURES[#chapel].sub` | what it is | On the hill at the northern edge of Augezd (Újezd u Brna); position approximate | derived | Stutterheim (French) pp. 105-106; Újezd's town website the stop's text |
+| `FEATURES[#chapel].why[0]` | why it matters | The view from here covers the defile and the mere the Allied left had to cross | derived | plot |
+| `FEATURES[#posthouse].facts[0]` | fact | The Allied right's line of retreat ran past it toward Rausnitz | attributed | Schönhals 1873 pp. 165-166; Stutterheim (German) p. 71; M-D 1844 p. 198 |
+| `FEATURES[#posthouse].why[0]` | why it matters | Marks where the highway leaves the field for Rausnitz and Olmütz | derived | Wolny 1836 pp. 150-151 |
+| `FEATURES[#rausnitz].sub` | what it is | Rousínov (Rausnitz) lies about 2 km beyond this edge of the map on the Olmütz highway | derived | plot |
+| `FEATURES[#rausnitz].facts[0]` | fact | Bagration's line of withdrawal | attributed | M-D 1844 p. 198; Stutterheim (German) p. 71; Schönhals 1873 pp. 165-166 |
+| `PLANS.al.intent` | plan | Turn the French right with overwhelming weight, force the Goldbach at the southern villages, then wheel the [...] | attributed | Materialien pp. 103-105; Materialien pp. 102-103; Stutterheim (French) pp. 59-61; Thiers t. VI, pp. 301-303; M-D 1846 pp. 216-217 |
+| `PLANS.al.assumed[1]` | plan | That the Pratzen plateau could safely be vacated because the decisive ground was the French right. | interpretation | Materialien pp. 103-105; Materialien pp. 102-103 |
+| `PLANS.al.assumed[2]` | plan | That five columns could set off together, cross one another's paths and arrive in order. | interpretation | Materialien pp. 103-104, 106; RBS 1903 vol. 9, p. 653; M-D 1844 p. 181 |
+| `PLANS.al.cols[0].ord` | order | Precede the 1st Column, open the Telnitz defile to it, then cover the outer flank toward Menitz. | attributed | Stutterheim (German) pp. 49-52; Materialien p. 104; Kutuzov 1951 no. 233, pp. 224-225 |
+| `PLANS.al.cols[1].ord` | order | Descend from the southern plateau, force the crossing at Telnitz, then wheel north-west toward the Turas wood [...] | fact | Materialien pp. 102-103 |
+| `PLANS.al.cols[3].ord` | order | Pass by the Sokolnitz castle, between the Sokolnitz and Kobelnitz ponds, into the line. | fact | Materialien pp. 102-103; Kutuzov 1951 no. 233, pp. 224-225 |
+| `PLANS.al.cols[6].ord` | order | Hold his ground; when the left comes up, attack and join the columns. | fact | Materialien pp. 102-103; Materialien p. 105; Kutuzov 1951 no. 233, pp. 224-225 |
+| `PLANS.fr.assumed[0]` | plan | That the Allies would read the abandoned plateau and the withdrawn outposts as weakness. | interpretation | Correspondance t. XI no. 9533, pp. 440-441; Stutterheim (2nd French printing) pp. 62-63, note 6 |
+| `PLANS.fr.assumed[1]` | plan | That Davout could reach the lower Goldbach from Vienna in time to keep the right alive. | interpretation | Correspondance t. XI no. 9535, p. 442; Davout 1885 t. I, no. 131, p. 220 |
+| `PLANS.fr.assumed[2]` | plan | That Legrand could hold roughly five kilometres of stream on his own for several hours. | interpretation | Schönhals 1873 p. 158 |
+| `PLANS.fr.cost` | plan | The risk was carried entirely on the right. In this map's interpretation, a counterfactual: if Davout had not [...] | interpretation | Davout 1885 t. I, no. 123, pp. 192-193 |
+| `PLANS.fr.cols[1].ord` | order | Saint-Hilaire behind Puntowitz, Vandamme on his left toward Girzikowitz, out of sight in the valley. On the [...] | attributed | Schönhals 1873 p. 158; Du Casse t. II, pp. 154-156; Correspondance t. XI no. 9535, p. 442; M-D 1846 p. 229 |
+| `PLANS.fr.cols[2].ord` | order | Climb the northern shoulder of the plateau and take the Old Vineyards, linking the assault to Lannes. | interpretation | Thiers t. VI, pp. 312-313; Du Casse t. II, pp. 154-156 |
+| `PLANS.fr.cols[3].ord` | order | Hold the Olmütz highway with the Santon fortified and entrenched. Advance only when the centre has gone in. | attributed | M-D 1844 p. 197; M-D 1844 pp. 195-197; Correspondance t. XI pp. 441, 449; Ségur t. II, p. 444 |
+
 ## 2026-12 · The units' details checked against the pages (a data task)
 
 **Status: #130.** It starts from `main` with the history audit's three open questions merged (#128, `0dac70d`); PR 0 of the December 2026 plan (#129, `f2dde76`), which changed no part of the build, was merged into it. The owner asked for it on 27 December 2026: "yes, start on the formations once #128 is merged".

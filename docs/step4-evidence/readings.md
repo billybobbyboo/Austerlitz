@@ -72,6 +72,8 @@
 | `ujezd2025` | Město Újezd u Brna, 'CESTA PŘÍRODOU – naučná stezka Újezd u Brna' (trail made 2025), stop 'Kaple sv. Antonína'; municipal web text, kind: modern local history, unsourced except 'freely rewritten from the chronicle of church buildings, c. 1900'. https://ujezdubrna.cz/mesto/stezka/naucna-stezka-ujezd-u-brna/bod/kaple-sv-antonina (fetched 14 Oct. 2026) |
 | `ujezd_nejstarsi` | Město Újezd u Brna, 'Nejstarší dějiny' (municipal web page, modern local history, unsourced). https://ujezdubrna.cz/mesto/nejstarsi-dejiny (fetched 14 Oct. 2026) |
 | `wolny1836` | Gregor Wolny, Die Markgrafschaft Mähren, topographisch, statistisch und historisch geschildert, Bd. II, Abth. 1 (Brünner Kreis), Brünn 1836 (archive.org metadata: '... 2,1', 1836, Wolny, Gregor; title page not read); a topography; archive.org 10011827bsb (BSB scan); leaf n = printed page + 67 for pp. 142-239 |
+| `wolny1837` | Gregor Wolny, Die Markgrafschaft Mähren, topographisch, statistisch und historisch geschildert, Bd. II, Abth. 2 (Brünner Kreis), Brünn, Selbstverlag des Verfassers, 1837 (title page read on its image, leaf n4); archive.org 10011828bsb (BSB scan); leaf n = printed page + 5 |
+| `aiscr_zuran` | Archeologická mapa České republiky (AIS CR), record M-N0100213, 'Podolí u Brna - mohylník 1 - Žuráň'; the national archaeological record, last changed 28 August 2026. https://digiarchiv.aiscr.cz/print/M-N0100213?lang=cs, https://doi.org/10.71928/M-N0100213 (read 27 December 2026) |
 
 ## C1: the three disputed hours (decision 125 (b)) and question 161
 
@@ -6633,3 +6635,185 @@ Registered before and cited by these claims too: `alo.p69.caffarelli`, `alo.p716
 - **does not settle**: his command.
 - **bears on**: `FORMATIONS.buxhowden.commander`.
 - **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+## S14: the places and the plans (27 December 2026)
+
+The readings that the claims on the places and the two plans rest on: the 90 statements of the classes "place", "place fact", "place why", "plan" and "plan order" that had no claim (`CHANGELOG.md`): 15 entries.
+Sokolov (2006) is or may be in copyright: only the words needed are quoted, and no page image is kept in the repository. The page numbers of the scans were checked on the images (Materialien: leaf = page + 9;
+Kutuzov's documents: page + 28; Schönhals: page + 4; Thiers t. VI: page + 9; Wolny 1836: page + 67; Wolny 1837: page + 5, its title page read on leaf n4; Sokolov: page - 1).
+
+Every reader was a machine reader: nothing here was read by a person.
+
+Looked for and not found: an account of a fight for the pheasantry at Sokolnitz (the accounts read name the village, the castle and its park); an account of any fighting inside Austerlitz; a source for "supply" on the road to
+Hungary, for the brook being "trivial for infantry", and for an order that the III Column take the castle or that Kienmayer seize Telnitz "at first light": those words were taken out.
+
+Measured on the map's own plot and terrain, for the claims marked derived: Stare Vinohrady to the Pratzeberg 2.8 km straight and some 3.5 km along the crest; Kobelnitz to Telnitz 4.15 km straight and 4.4 km along the brook as drawn; Raigern to Telnitz 8.4 km and
+to the map's corner 1.6 km; Rausnitz 2.0 km beyond the edge; the Littawa's bearing 239 degrees from Austerlitz to its end; from the chapel above Augezd the Satschan mere and the way past the village in sight, the Menitz mere not;
+from the Zuran the plateau's western face in sight, Sokolnitz and Telnitz not.
+
+Registered before and cited by these claims too: `corr11.9541.p452`, `corr11.p441-449.santon-17e`, `corr11.p441.proclamation`, `corr11.p442.soult-0730`, `corr11_1863.p442.dispositions-ic`, `corr11_1863.p449-450.line-legrand-sokolnitz`, `davout1885.no123.p192-193.plus-belle-resistance`, `davout1885.no127.p204-205.legrand-behind-sokolnitz`, `davout1885.no129.p213.park-walls`, `davout1885.p202-204.report-26dec`, `davout1885.p220.raigern-3300`, `ducasse1870.p154-156.vandamme-division`, `duffy1977.p179-185.oob`, `kavalergard1851.p56-57.malutin-blazovits`, `kutuzov1951.p259.guard-austerlitz-height`, `marbot1891.p259-260.blasiowitz-aigle-clef`, `marbot1891.p260.cache-par-un-epais-brouillard`, `materialien1806.p102-103.columns-bagration`, `materialien1806.p102-103.disposition-turas`, `materialien1806.p103-104.fourth-column-cavalry-guns`, `materialien1806.p121.zusatz15`, `md1844.p177.kurgan-sun`, `md1844.p179.half-past-eight~C1.c4`, `md1844.p181.ninth-hour`, `md1844.p198.bagration`, `md1846.p229.night-crossing`, `md1846.p256-257.blasowitz-guard`, `mikhailovsky1844.p180.castle-wimpffen-reserve`, `mikhailovsky1844.p195-197.lannes-krug-holubitz`, `mikhailovsky1844.p197.lannes-on-the-defensive`, `mikhailovsky1846.p216-217.route-de-vienne`, `mikhailovsky1846.p255.rivaud-pratzen`, `rapp1823.p60-62.une-heure`, `rbs1903.p653.tsar-orders-iv-column`, `savary1828.p205.two-hours`, `schoenhals1873.p154.columns-1dec`, `schoenhals1873.p154.guard-camp-1dec`, `schoenhals1873.p158.lannes-murat-line`, `schoenhals1873.p158.soult-puntowitz`, `schoenhals1873.p160.sokolnitz-jaeger`, `schoenhals1873.p162-163.jurschek`, `schoenhals1873.p164-165.guard-noon`, `schoenhals1873.p164.guard-blasowitz`, `schoenhals1873.p165-166.bagration`, `segur1873.p466.dix-minutes`, `segur1873.p467-469.noon-one`, `segur1873.p467-469.une-heure`, `segur1877.p444`, `six1934.t1.p240.claparede`, `six1934.t2.p413-414.saint-hilaire`, `sokolov.p70.fishpond`, `sokolov2006.p186-187.iv-corps`, `sokolov2006.p36.telnitz-hill`, `sokolov2006.p37.sokolnitz-26e-leger`, `stut.p55-56.crossing`, `stut.p56-57.blasowitz-guard`, `stut.p60-61.nine-pratzen`, `stut.p63-64.jurczeck`, `stut.p66.two-hours`, `stut.p71.bagration-six`, `stut.p74-75.kapelle-teich`, `stut1806de.p49-52.telnitz`, `stutfr2.p68-69.centre-pratzen`, `stutterheim1806de.p37-38.first-column-1dec`, `stutterheim1806de.p38.iii-iv-columns-1dec`, `stutterheim1806de.p39-41.krzenowitz-defiles`, `stutterheim1806de.p68.blasowitz-hartnaeckig`, `stutterheim1806fr.p106.vandamme-chapel`, `stutterheim1806fr.p118-120.road-to-hungary`, `stutterheim1806fr.p59-61.disposition-supposed`, `stutterheim1806fr2.p62-63.note6`, `thieb.p457.fog`, `thieb.p460.friant-legrand`, `thieb.p469-472.kollowrath`, `thiebault3_1894.p462.lannes-bagration-blazowitz`, `thiebault3_1894.p467-468.chasser-du-village`, `thiers1845.p317-318.blaziowitz-levered`, `thiers1847.p301-303.langeron-council`, `thiers1847.p312-313.stari-winobradi`, `thiers1847.p318-320.santon-lannes-orders-cuirassiers`, `ujezd2025.kaple`.
+
+### S14.1 `materialien1806.p102-103.first-three-columns`
+
+- **source**: `materialien1806`, pp. 102-103 (leaves n111, n112); images: https://archive.org/download/10807964bsb/page/n111.jpg, https://archive.org/download/10807964bsb/page/n112.jpg.
+- **quote** (read on: page image): (p. 102) «Die erste Colonne marschirt links ab von dem Dorfe Aujest über Tellnitz. Nachdem sie sich in den Besitz des letzteren Dorfs gesetzt hat, commandirt sie ein Bataillon ab, welches sich jenseits des Defilees zur Deckung ihres linken Flügels stellt. Die Colonne selbst marschirt rechts vor gegen die Teiche, bis die Tete der zweiten Colonne in gleicher Höhe ist»; (p. 103) «Die dritte Colonne marschirt auch links ab, nahe am Sokolnitzer Schlosse, wo die Tete derselben zwischen den Sokolnitzer und Kobelnitzer Teichen avancirt»
+- **translation**: (p. 102) "The first column marches off by the left from the village of Aujest by way of Telnitz. When it has taken possession of that village, it details a battalion to stand beyond the defile and cover its left flank. The column itself advances to the right toward the ponds until the head of the second column is level with it"; (p. 103) "The third column, too, marches off by the left, close by the Sokolnitz castle, where its head advances between the Sokolnitz and Kobelnitz ponds"
+- **grade**: A for the order itself (the disposition in German, printed in 1806); what was done is another matter. **label**: fact (what the source says).
+- **settles**: the order for the I Column at Telnitz and for the III Column: past the castle, between the two ponds. No order to take the castle, and no pheasantry, stands in it.
+- **does not settle**: which ponds of 1805 the two were; what the III Column did (it did fight for the castle).
+- **bears on**: `PLANS.al.intent`; `PLANS.al.cols[1].ord`; `PLANS.al.cols[3].ord`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.2 `materialien1806.p103-105.success-left-wing`
+
+- **source**: `materialien1806`, pp. 103-105 (leaves n112, n113, n114); images: https://archive.org/download/10807964bsb/page/n112.jpg, https://archive.org/download/10807964bsb/page/n113.jpg, https://archive.org/download/10807964bsb/page/n114.jpg.
+- **quote** (read on: page image): (p. 103) «Da der glückliche Erfolg der Schlacht von dem entschlossenen Angriffe unsers linken Flügels auf den rechten des Feindes abhängt und Fürst Bagration seiner Seits viele Schwierigkeiten finden dürfte»; (p. 104) «Wenn es den vier Infanterie-Colonnen gelingt bis zur großen Straße zwischen Latein und Bellowitz zu avanciren, und sie den Feind zwingen, obige Dörfer (p. 105) zu verlassen und ihn nach den Bergen hin zu verfolgen» [...] «Die Cavallerie des Fürsten Liechtenstein [...] avancirt nun, um die Infanterie zu decken oder dem Feinde auf der Flucht nach Brünn und Czernowitz den möglichsten Schaden zu thun»
+- **translation**: (p. 103) "Since the happy outcome of the battle depends on the resolute attack of our left wing on the enemy's right, and Prince Bagration may for his part meet with many difficulties"; (p. 104) "If the four infantry columns succeed in advancing to the high road between Latein and Bellowitz, and force the enemy (p. 105) to leave those villages and pursue him toward the hills" [...] "Prince Liechtenstein's cavalry [...] now advances to cover the infantry, or to do the enemy the greatest possible harm in his flight toward Brünn and Czernowitz"
+- **grade**: A for the order itself (the disposition in German, printed in 1806); what was done is another matter. **label**: fact (what the source says).
+- **settles**: the plan's own words for where the battle was to be decided (the French right), how far the four columns were to go (the high road between Latein and Bellowitz) and which way the enemy was to be driven (toward the hills).
+- **does not settle**: any mention of Vienna or of the French line of communication: none stands in the disposition; a compass bearing.
+- **bears on**: `FEATURES[#pratzen].why[2]`; `PLANS.al.intent`; `PLANS.al.assumed[1]`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.3 `materialien1806.p104.kienmayer-menitz`
+
+- **source**: `materialien1806`, p. 104 (leaf n113); image: https://archive.org/download/10807964bsb/page/n113.jpg.
+- **quote** (read on: page image): «Die Cavallerie des Gen. Kienmayer muß sich dann nach Menitz ziehen, wenn unsere erste Colonne durch die Defileen bei Tellnitz durchgegangen ist, und sich auf der Ebene zwischen dem oben benannten Defilee und den Teichen formiren, um dadurch alle Colonnen zu decken [...] Dann hält sich diese Cavalerie auf der Seite der ersten Colonne [...] um immer den linken Flügel der ersten Colonne zu decken»
+- **translation**: "General Kienmayer's cavalry must then move toward Menitz, when our first column has passed through the defiles at Telnitz, and form on the plain between the said defile and the ponds, so as to cover all the columns [...] Then this cavalry keeps to the side of the first column [...] always to cover the first column's left flank"
+- **grade**: A for the order itself (the disposition in German, printed in 1806); what was done is another matter. **label**: fact (what the source says).
+- **settles**: Kienmayer's cavalry toward Menitz once the I Column was through Telnitz, then on that column's outer flank.
+- **does not settle**: an order to take Telnitz (that he was to open the defile is Stutterheim's, who served under him: `stut1806de.p49-52.telnitz`); an hour.
+- **bears on**: `PLANS.al.cols[0].ord`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.4 `materialien1806.p105.bagration-join`
+
+- **source**: `materialien1806`, p. 105 (leaf n114); image: https://archive.org/download/10807964bsb/page/n114.jpg.
+- **quote** (read on: page image): «Wenn der Fürst Bagration die Annäherung unsers linken Flügels bemerkt, so muß er suchen, den feindlichen rechten Flügel zu schlagen und eine Communication mit den übrigen Colonnen herzustellen. Die Vereinigung der ganzen Armee ist vor dem Dorfe Latein»
+- **translation**: "When Prince Bagration notices the approach of our left wing, he must seek to beat the enemy's right wing and to establish a communication with the other columns. The whole army unites before the village of Latein"
+- **grade**: A for the order itself (the disposition in German, printed in 1806); what was done is another matter. **label**: fact (what the source says).
+- **settles**: Bagration's order: first to hold his position (p. 102, `materialien1806.p102-103.columns-bagration`), then, seeing the left wing come up, to attack and join the columns.
+- **does not settle**: why the text names the enemy's RIGHT wing for him, who faced the left (the Russian text has the same words).
+- **bears on**: `PLANS.al.cols[6].ord`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.5 `kutuzov1951.p224-225.disposition-ru`
+
+- **source**: `kutuzov1951`, no. 233, pp. 224-225 (leaves n252, n253); images: https://archive.org/download/20250102_20250102_1833/page/n252.jpg, https://archive.org/download/20250102_20250102_1833/page/n253.jpg.
+- **quote** (read on: page image): (p. 224) «авангард князя Багратиона должен стараться держаться в своей позиции [...] 3-я колонна идет левым флангом близ Сокольницкого замка, куда головы трех колонн между Сокольницем и влево лежащим прудом к Кобельницкому пруду подвигаются»; (p. 225) «Как успех всего сражения зависит от решительной атаки нашим левым крылом на правое неприятельское [...] Кавалерия генерала Кинмейера должна подвинуться к Меницу, в то время как первая колонна пройдет дефилею при Тельнице [...] дабы тем прикрыть тыл всех колонн [...] Когда заметит князь Багратион приближение нашего левого крыла, тогда должен стараться правое неприятельское крыло разбивать и учредить коммуникацию с другими колоннами»
+- **translation**: (p. 224) "Prince Bagration's advance guard must try to hold its position [...] The 3rd column marches by the left close by the Sokolnitz castle, where the heads of three columns, between Sokolnitz and the pond lying to the left, advance toward the Kobelnitz pond"; (p. 225) "As the success of the whole battle depends on the resolute attack by our left wing on the enemy's right [...] General Kienmayer's cavalry must move toward Menitz while the first column passes the defile at Telnitz [...] so as to cover the rear of all the columns [...] When Prince Bagration notices the approach of our left wing, he must try to beat the enemy's right wing and establish communication with the other columns"
+- **grade**: A for the order itself (the disposition in Russian, from the copies in the military archive, printed in 1951). **label**: fact (what the source says).
+- **settles**: the Russian text of the same orders agrees with the German one printed in 1806 on the III Column, Kienmayer and Bagration; one copy, a note says, adds that the enemy is to be pursued "into the hills" (p. 225, note 2).
+- **does not settle**: the date of the copy (the editors: none stands on it); what was done.
+- **bears on**: `PLANS.al.cols[0].ord`; `PLANS.al.cols[3].ord`; `PLANS.al.cols[6].ord`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.6 `schoenhals1873.p154.marshy-brook`
+
+- **source**: `schoenhals1873`, p. 154 (leaf n158); image: https://archive.org/download/derkriegindeuts00schgoog/page/n158.jpg.
+- **quote** (read on: page image): «Das Hoflager der Kaiser und das Hauptquartier kam nach Krženowitz. [...] Die Nacht über standen die österreichischen Vedetten bis an Tellnitz längs des morastigen Baches, der beide Heere trennte»
+- **translation**: "The emperors' court and the headquarters went to Krzenowitz. [...] Through the night the Austrian vedettes stood as far as Telnitz along the marshy brook that separated the two armies"
+- **grade**: B (an Austrian officer's history of the war, published in 1873; the ground described from no source he names). **label**: fact (what the source says).
+- **settles**: the brook between the armies in the night before the battle, called marshy; the emperors and the headquarters at Krzenowitz.
+- **does not settle**: the brook's name (he gives none here).
+- **bears on**: `FEATURES[#goldbach].sub`; `FEATURES[#krzenowitz].sub`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.7 `schoenhals1873.p155.ground`
+
+- **source**: `schoenhals1873`, p. 155 (leaf n159); image: https://archive.org/download/derkriegindeuts00schgoog/page/n159.jpg.
+- **quote** (read on: page image): (p. 155, of the brook by Bellowitz and Schlappanitz) «er bildet in seinem Laufe hie und da sumpfige Wiesen und ein Defilé, das besonders bei den Dörfern Schlappanitz und Bellowitz dem Übergang von Colonnen Schwierigkeiten entgegen setzt» [...] «die Fortsetzung jenes Defilé's [...], welches besonders bei den Dörfern Tellnitz und Sokolnitz schwer zu passiren ist, weil diese mit Zäunen und Gräben umgeben sind» [...] «nördlich der Strasse bei Twaroschna, erhebt sich ein steiler Hügel, der mit seinem Fusse bis an die Strasse herabreicht. Auf seinem Gipfel liegt eine Capelle, von welcher aus die Strasse nach Olmütz, mithin der Zugang zu dem Defilé von Bellowitz beherrscht wird. Bei dem Dorfe Augezd beginnt ein Höhenzug, der zuerst nördlich gegen Pratze zieht [...] Oberhalb Pratze wenden sich diese Höhen nordöstlich gegen Blaziowitz und Kruch»
+- **translation**: "in its course it forms marshy meadows here and there and a defile which, especially by the villages of Schlappanitz and Bellowitz, makes the crossing of columns difficult" [...] "the continuation of that defile [...], which is hard to pass especially by the villages of Telnitz and Sokolnitz, because these are surrounded by fences and ditches" [...] "north of the road by Twaroschna rises a steep hill whose foot comes down to the road. On its top lies a chapel, from which the road to Olmütz, and so the approach to the defile of Bellowitz, is commanded. At the village of Augezd begins a line of heights which first runs north toward Pratze [...] Above Pratze these heights turn north-east toward Blaziowitz and Kruch"
+- **grade**: B (an Austrian officer's history of the war, published in 1873; the ground described from no source he names). **label**: fact (what the source says).
+- **settles**: the brook marshy in places and a defile hard for columns to pass, at Telnitz and Sokolnitz for their fences and ditches; the chapel hill by Twaroschna (the Santon) commanding the Olmütz road; the line of the Pratzen heights from Augezd north to Pratze, then north-east toward Blasowitz.
+- **does not settle**: how wet the ground was on the day; that the brook was "trivial for infantry", which the map said until 27 December 2026.
+- **bears on**: `FEATURES[#pratzen].facts[1]`; `FEATURES[#santon].sub`; `FEATURES[#santon].why[0]`; `FEATURES[#goldbach].facts[1]`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.8 `thiers1847.p292-293.goldbach-position`
+
+- **source**: `thiers1847`, t. VI, pp. 292-293 (leaves n301, n302); images: https://archive.org/download/histoireduconsul06thieuoft/page/n301.jpg, https://archive.org/download/histoireduconsul06thieuoft/page/n302.jpg.
+- **quote** (read on: page image): (p. 293) «coule un ruisseau, qui n'a aucun nom connu en géographie, mais qui, dans une partie de son cours, est appelé Goldbach par les gens du pays. Il traverse les petits villages de Girzikowitz, Puntowitz, Kobelnitz, Sokolnitz et Telnitz, et tantôt formant des marécages, tantôt encaissé dans des canaux, s'en va finir dans les étangs, dont nous venons de parler, et qu'on appelle étangs de Satschan et de Menitz» [...] «couvrant ainsi par sa gauche la route d'Olmütz, par sa droite la route de Vienne»
+- **translation**: "runs a stream which has no known name in geography but which, in a part of its course, is called Goldbach by the people of the country. It passes the small villages of Girzikowitz, Puntowitz, Kobelnitz, Sokolnitz and Telnitz and, now forming marshes, now shut in canals, ends in the ponds we have just spoken of, called the ponds of Satschan and Menitz" [...] "covering thus with his left the road to Olmütz, with his right the road to Vienna"
+- **grade**: B (a historian writing in the 1840s; no source named on these pages). **label**: fact (what the source says).
+- **settles**: the Goldbach's course by five villages, in this order, into the ponds of Satschan and Menitz; marshy in places, canalised in others; Napoleon's left covering the road to Olmütz, his right the road to Vienna.
+- **does not settle**: the water's width or depth.
+- **bears on**: `FEATURES[#goldbach].sub`; `FEATURES[#goldbach].facts[0]`; `FEATURES[#goldbach].facts[1]`; `FEATURES[#litava].facts[0]`; `FEATURES[#telnitz].sub`; `FEATURES[#telnitz].why[0]`; `FEATURES[#kobelnitz].sub`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.9 `wolny1836.p148.littawa`
+
+- **source**: `wolny1836`, p. 148 (leaf n215); image: https://archive.org/download/10011827bsb/page/n215.jpg.
+- **quote** (read on: page image): «des Baches Littawa, welcher bei Hodegitz entspringt, und bei der Stadt Austerlitz vorbeifließend, dem Satschaner Teiche (Hft. Sokonitz) zueilt»
+- **translation**: "of the brook Littawa, which rises by Hodegitz and, flowing past the town of Austerlitz, hastens to the pond of Satschan (lordship of Sokolnitz)"
+- **grade**: B for 1805 (a topography of Moravia printed thirty years after the battle). **label**: fact (what the source says).
+- **settles**: the Littawa passes Austerlitz and runs into the Satschan pond.
+- **does not settle**: a compass bearing (on this map's plot the brook runs south-west).
+- **bears on**: `FEATURES[#litava].sub`; `FEATURES[#litava].facts[0]`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.10 `wolny1836.p150-151.post-roads`
+
+- **source**: `wolny1836`, pp. 150-151 (leaves n217, n218); images: https://archive.org/download/10011827bsb/page/n217.jpg, https://archive.org/download/10011827bsb/page/n218.jpg.
+- **quote** (read on: page image): (p. 150) «2 Poststrassen, deren eine von Brünn durch Neu-Raußnitz nach Olmütz, die andere von Posoritz aus durch Austerlitz über Czeitsch und Göding nach Ungarn führt»; (p. 151) «Die nächste Post ist in Posoritz. [...] Austerlitz (mähr. Slawkow [...]) [...] liegt 2 Meil. ö. von Brünn in einer Ebene am Bache Littawa und an der von Brünn über Göding nach Ungarn führenden Poststrasse»
+- **translation**: (p. 150) "2 post roads, one of which leads from Brünn through Neu-Raussnitz to Olmütz, the other from Posoritz through Austerlitz by Czeitsch and Göding to Hungary"; (p. 151) "The nearest post is in Posoritz. [...] Austerlitz (in Moravian Slawkow [...]) lies 2 miles east of Brünn, in a plain on the brook Littawa and on the post road that leads from Brünn by Göding to Hungary"
+- **grade**: B for 1805 (a topography of Moravia printed thirty years after the battle). **label**: fact (what the source says).
+- **settles**: the road from Brünn by Rausnitz to Olmütz, the road through Austerlitz to Hungary, and the post at Posoritz where they part; Austerlitz's Moravian name.
+- **does not settle**: the roads' state in 1805; what supplies came by either: none is named.
+- **bears on**: `FEATURES[#austerlitz].sub`; `FEATURES[#austerlitz].why[0]`; `FEATURES[#olmutzroad].sub`; `FEATURES[#posthouse].why[0]`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.11 `wolny1836.p155.retreat-ponds`
+
+- **source**: `wolny1836`, p. 155, note (leaf n222); image: https://archive.org/download/10011827bsb/page/n222.jpg.
+- **quote** (read on: page image): «das, ungeachtet es meist aus frischausgehobenen Truppen bestand [...], gleichwohl auch noch den Rückzug der zersprengten Armee auf der Strasse über Austerlitz nach Hungarn kaltblütig gedeckt hat» [...] (of Bignon's story that a corps under Buxhowden sank with 38 guns in the Satschan pond and a part of Dokhturov's in the Menitz lake) «so sind derlei lügenhafte Tiraden, wenn nicht boshaft, so doch sehr lächerlich. Die Wahrheit ist, daß, als man bald nach dem Kampfe die Teiche abließ, sich darin weder Todte noch Kanonen vorfanden»
+- **translation**: "[the Austrian corps] which, though it was mostly made up of freshly raised troops, none the less coolly covered the retreat of the scattered army on the road by Austerlitz to Hungary" [...] "such lying tirades are, if not malicious, at least very ridiculous. The truth is that when the ponds were drained soon after the battle neither dead men nor guns were found in them"
+- **grade**: B (a Moravian topographer thirty years later; he names the book of 1806 and the Vienna military journal of 1822 for the battle, none for the drained ponds). **label**: fact (what the source says).
+- **settles**: the army's retreat by Austerlitz toward Hungary; that a local writer denied that anything was found in the drained ponds.
+- **does not settle**: the denial against the counts printed at the time (Suchet's and the 36th Bulletin's, `sokolov.p71.suchet-drain`, `corr11_1863.p479.bulletin36-lake-drained`): they are not reconciled here, and the claimed statement on the Satschan mere is left as it was.
+- **bears on**: `FEATURES[#austerlitz].why[0]`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.12 `wolny1837.p234.littawa-mouth`
+
+- **source**: `wolny1837`, p. 234 (leaf n239); image: https://archive.org/download/10011828bsb/page/n239.jpg.
+- **quote** (read on: page image): «den von Butschowitz und Austerlitz herkommenden, im Frühjahre und bei anhaltendem Regen ebenfalls oft überfluthenden Bach Littawa, der sich [...] in den Satschaner Teich (Hft. Chirlitz) einmündet»
+- **translation**: "the brook Littawa, which comes from Butschowitz and Austerlitz and also often floods in spring and in lasting rain, and which [...] runs into the pond of Satschan (lordship of Chirlitz)"
+- **grade**: B for 1805 (a topography of Moravia printed thirty years after the battle). **label**: fact (what the source says).
+- **settles**: a second page of the same work for the Littawa's end in the Satschan pond.
+- **does not settle**: its course between Austerlitz and the pond.
+- **bears on**: `FEATURES[#litava].facts[0]`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.13 `wolny1837.p462-464.sokolnitz`
+
+- **source**: `wolny1837`, pp. 462, 464 (leaves n467, n469); images: https://archive.org/download/10011828bsb/page/n467.jpg, https://archive.org/download/10011828bsb/page/n469.jpg.
+- **quote** (read on: page image): (p. 462) «Das D. Girikowitz durchzieht ein nameloser Gebirgsbach [...] und fällt in den Kobelnitzer Teich. An stehendem Gewässer hat die Hschft. Sokolnitz 3 Teiche»; (p. 464) «Der mit vielen Roßkastanienbäumen besetzte obrgktl. Fasangarten beim Sokolnitzer Schloße liefert jährlich an 200 Stk. Fasanen und die Teiche wimmeln vom wilden Wassergeflügel»
+- **translation**: (p. 462) "A nameless hill brook runs through the village of Girikowitz [...] and falls into the Kobelnitz pond. Of standing water the lordship of Sokolnitz has 3 ponds"; (p. 464) "The lord's pheasantry by the Sokolnitz castle, planted with many horse chestnuts, yields some 200 pheasants a year, and the ponds teem with wild waterfowl"
+- **grade**: B for 1805 (a topography of Moravia printed thirty years after the battle). **label**: fact (what the source says).
+- **settles**: a castle and a pheasantry beside it at Sokolnitz; the brook by Girzikowitz into the Kobelnitz pond.
+- **does not settle**: the pheasantry in 1805 (the book is thirty years later; `docs/stage8-evidence/8g/places.md` has it founded in the second quarter of the eighteenth century); any fight for it: no account read names one.
+- **bears on**: `FEATURES[#sokolnitz].sub`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.14 `sokolov2006.p72.menitz-ice`
+
+- **source**: `sokolov2006`, t. II, p. 72 (leaf n71); image: https://archive.org/download/1799-1805-.-ii/page/n71.jpg.
+- **quote** (read on: page image): «часть русской пехоты не смогла выйти к плотине и бросилась по льду Меницкого пруда. Здесь, так же, как и на Зачане, лед провалился»
+- **translation**: "a part of the Russian infantry could not reach the dam and rushed over the ice of the Menitz pond. Here, as on the Satschan, the ice gave way"
+- **grade**: B (a modern specialist; no source named at the sentence). **label**: fact (what the source says).
+- **settles**: that some of the Allied left crossed the Menitz mere's ice, and that it broke.
+- **does not settle**: which regiments; how many; the witness behind it.
+- **bears on**: `FEATURES[#menitz].facts[0]`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S14.15 `aiscr_m_n0100213.zuran`
+
+- **source**: `aiscr_zuran`, record M-N0100213; https://digiarchiv.aiscr.cz/print/M-N0100213?lang=cs, https://doi.org/10.71928/M-N0100213.
+- **quote** (read on: the text of the web page): «Trať Žuráň – mohylový komplex tvoří jedna mohyla z doby stěhování národů, jedna mohyla kultury se šňůrovou keramikou a dvě mohyly podolské kultury. [...] Největší a nejmladší mohyla z doby stěhování národů překryla starší pravěké mohyly. [...] Lokalita je zároveň známá jako místo spojené s Napoleonovým pozorovacím stanovištěm před bitvou u Slavkova roku 1805»
+- **translation**: "Žuráň: the barrow complex is formed by one barrow of the Migration Period, one of the Corded Ware culture and two of the Podolí culture. [...] The largest and youngest barrow, of the Migration Period, covered older prehistoric ones. [...] The site is also known as a place connected with Napoleon's observation post before the battle of Austerlitz in 1805"
+- **grade**: B (the national archaeological record of the Czech Republic, changed last on 28 August 2026; modern). **label**: fact (what the source says).
+- **settles**: the hill bears ancient barrows; the great one is of the Migration Period (the record dates a grave in it to the early sixth century), over prehistoric ones, so that "prehistoric barrow", the map's words until 27 December 2026, was true only of what it covers.
+- **does not settle**: that Napoleon stood on it on the day (an inference of this map from `md1844.p177.kurgan-sun`).
+- **bears on**: `FEATURES[#zuran].sub`.
+- **status**: read on the web page by a machine reader, 27 December 2026, for this task. Not read by a person.

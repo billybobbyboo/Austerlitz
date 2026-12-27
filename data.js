@@ -737,20 +737,20 @@ var FEATURES = [
  story:"Veterans of Egypt named it the Santon, Marbot says, because the small chapel on its top had a roof like a minaret; Ségur reports it was said to be named for a tomb the Turks had left there. Bagration could not get past it, which is a large part of why the northern battle stayed a holding action."},
 
 {id:"zuran", p:[177,134], kind:"height", name:"Zuran mound",
- sub:"Low prehistoric barrow west of the Goldbach",
+ sub:"Ancient barrow west of the Goldbach",
  facts:[["Occupied by","Napoleon and Berthier on the morning of the battle, by identification: the orders of 1 December send headquarters to 'la butte', and Mikhailovsky-Danilevsky has Napoleon on 'the barrow by Schlapanitz'; Sokolov names it the Zuran, and the hour they took post is not established"],["Vacated","About noon, for the plateau"]],
  why:["In this model's terrain, a view across the French front and the western face of the plateau"],
  story:"Mikhailovsky-Danilevsky has Napoleon, on the barrow by Schlapanitz with his marshals, see the heights being stripped of troops when the sun lit the hilltops, and give his final orders, the attack to begin half an hour after them; a memoir anecdote, as Thiébault tells it, has him wait a further quarter of an hour after Soult said he needed twenty minutes at most."},
 
 {id:"goldbach", p:[201,273], kind:"water", name:"Goldbach stream",
  sub:"Small stream in its valley, the armies' dividing line",
- facts:[["Course","North to south past Puntowitz, Kobelnitz, Sokolnitz and Telnitz"],["Obstacle value","Trivial for infantry, difficult for guns and horse in December mud"]],
+ facts:[["Course","North to south past Puntowitz, Kobelnitz, Sokolnitz and Telnitz"],["Obstacle value","Marshy in places and hard for columns to cross (Schönhals)"]],
  why:["Its valley held the fog that hid Soult's two divisions until they stepped onto the plateau",
       "Its villages hold the crossings for guns and formed cavalry; this map reads the southern battle as a fight for those crossings"],
  story:"The Allies spent the morning forcing crossings that led nowhere while the battle was decided on the high ground behind them."},
 
 {id:"litava", p:[439,217], kind:"water", name:"Litava river",
- sub:"Also Littawa — flows west from Austerlitz past the southern edge of the plateau",
+ sub:"Also Littawa — flows south-west from Austerlitz past the plateau to the meres",
  facts:[["Joins","The Goldbach amongst the meres in the south"]],
  why:["Frames the south-eastern edge of the battlefield and funnels the Allied retreat"],
  story:""},
@@ -764,7 +764,7 @@ var FEATURES = [
 
 {id:"sokolnitz", p:[208,365], kind:"village", name:"Sokolnitz",
  sub:"Village with a castle and a pheasantry",
- facts:[["Attacked by","Langeron (village) and Przybyszewski (castle and pheasantry)"],["Defended by","Legrand, then Friant"],["Fell finally","Afternoon, to the converging attack"]],
+ facts:[["Attacked by","Langeron (village) and Przybyszewski (castle)"],["Defended by","Legrand, then Friant"],["Fell finally","Afternoon, to the converging attack"]],
  why:["A castle and a pheasantry stand beside the village on the lower Goldbach; Davout reported the village taken and retaken several times"],
  story:"Przybyszewski's column was surrounded here in the afternoon and tried to break out north toward Kobelnitz. It came apart, and most of it was lost."},
 
@@ -817,7 +817,7 @@ var FEATURES = [
 {id:"austerlitz", p:[507,126], kind:"town", name:"Austerlitz",
  sub:"Slavkov u Brna — the town that named the battle",
  facts:[["Role","Allied rear area; the Guard withdrew on it"],["Note","Almost no fighting took place in the town itself"]],
- why:["The Allied line of retreat and supply toward Hungary"],
+ why:["On the road to Hungary, the Allied line of retreat"],
  story:"On 4 December Napoleon met Emperor Francis at Napoleon's bivouac by the outposts, by a mill in Savary's account, and the two agreed on an armistice (the 31st Bulletin); the 32nd Bulletin, dated 6 December, has Prince Johann of Liechtenstein come to the Emperor at the castle here and conclude it with Marshal Berthier."},
 
 {id:"krzenowitz", p:[415,196], kind:"village", name:"Krzenowitz",
@@ -833,13 +833,13 @@ var FEATURES = [
 
 {id:"viennaroad", p:[18,500], kind:"road", name:"To Raigern and the Vienna road",
  sub:"Rajhrad (Raigern), on the Brünn-Vienna road, lies about 1.6 km beyond this corner of the map and 8 km from Telnitz",
- facts:[["Used by","Friant's division, which reached Raigern overnight on 1-2 December"],["Distance covered","About 115 km from Vienna in under two days (Sokolov); thirty-six leagues in forty-eight hours (Thiers)"]],
+ facts:[["Used by","Friant's division, which reached Raigern on the night of 1 December"],["Distance covered","About 115 km from Vienna in under two days (Sokolov); thirty-six leagues in forty-eight hours (Thiers)"]],
  why:["This map reads Friant's arrival as what kept the French right from giving way"],
  story:"Thiers (1847) wrote of Friant's division that no troops on foot had made so astonishing a march: by his count, thirty-six leagues from Vienna to Gross-Raigern in forty-eight hours, one of the figures that vary between the sources."},
 {id:"chapel", p:[291,354], kind:"landmark", name:"Chapel of St Anthony",
  sub:"On the hill at the northern edge of Augezd (Újezd u Brna); position approximate",
  facts:[["In 1805","Napoleon came here at the end from the Pratzen with the Guard cavalry and artillery, and artillery of IV Corps and the Guard fired from the height (Schönhals); a note of 1806, by Thiébault's word Napoleon's own, names only the Guard cavalry"],["The chapel","Completed in May 1703, closed in 1785, it lost its roof about the time of the battle and was in ruins by 1814, reconsecrated on 5 July 1863 (the town's account, a modern web text); a tourist website says it burned in 1805, and local tradition has the first cannon shot fired from it"]],
- why:["The view from here covers the defile and the meres the Allied left had to cross"], story:""},
+ why:["The view from here covers the defile and the mere the Allied left had to cross"], story:""},
 {id:"posthouse", p:[363,54], kind:"landmark", name:"Posoritz post house",
  sub:"Post station on the Olmütz highway north-east of Holubitz, named after Posoritz, whose parish included Holubitz and Kruh; drawn where the maps of 1826-52 show the post",
  facts:[["Role","The Allied right's line of retreat ran past it toward Rausnitz"]],

@@ -164,8 +164,8 @@ First time: `npm ci`, then `npx playwright install chromium` (skip it where a br
 
 ## Open now
 The current plan's pull requests are done: 1 to 5 and a sixth from its "Later" list (#118, #119, #120, #122, #123, #127), the data tasks on
-the position grades (#121), the history audit (#124, #125, #126, #128) and the units' details (#130) beside them, and its PR 0, which made this
-file. Decisions D1 to D4 are answered (`CHANGELOG.md`, the entry of #118), D5 too (this split). Nothing is begun after them: the owner
+the position grades (#121), the history audit (#124, #125, #126, #128), the units' details (#130) and the places and plans (#131) beside them,
+and its PR 0, which made this file. Decisions D1 to D4 are answered (`CHANGELOG.md`, the entry of #118), D5 too (this split). Nothing is begun after them: the owner
 says what comes next. For the owner:
 - **D6**, a licence: not chosen, none added. **D7**, embedding three.js or stripping the comments: not now, unless the owner says so.
 - **Device runs**: the 24-bit depth on a desktop and an iPhone (`docs/pr2-clean-ground/device/PROTOCOL.md`), any integrated GPU
