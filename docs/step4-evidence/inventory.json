@@ -25,14 +25,14 @@
  },
  "byClaim": {
   "interpretation (by class)": 73,
-  "interpretation": 60,
-  "attributed": 161,
-  "disputed": 92,
+  "interpretation": 64,
+  "attributed": 174,
+  "disputed": 101,
   "uncertain": 6,
-  "fact": 61,
-  "unchecked": 285,
-  "derived": 3,
-  "design": 1
+  "fact": 143,
+  "design": 4,
+  "unchecked": 174,
+  "derived": 3
  },
  "rows": [
   {
@@ -1637,7 +1637,7 @@
    "line": 154,
    "label": null,
    "text": "G.Q.G.",
-   "claim": "unchecked",
+   "claim": "design",
    "by": []
   },
   {
@@ -1647,8 +1647,19 @@
    "line": 155,
    "label": null,
    "text": "Emperor Napoleon I",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 711, 714",
+     "rd": "alombert4_1908.p711-714.headquarters"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 182",
+     "rd": "sokolov2006.p182.headquarters-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.gqg.staff",
@@ -1657,8 +1668,29 @@
    "line": 156,
    "label": null,
    "text": "Marshal Berthier, chief of staff. Gen. Songis commanding the artillery.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 711, 714",
+     "rd": "alombert4_1908.p711-714.headquarters"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 182",
+     "rd": "sokolov2006.p182.headquarters-generals"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, pp. 87-88",
+     "rd": "six1934.t1.p87-88.berthier"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 465-466",
+     "rd": "six1934.t2.p465-466.songis"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.gqg.army.men",
@@ -1688,8 +1720,19 @@
    "line": 158,
    "label": null,
    "text": "Duffy 1977, nominal; Sokolov 2006, 72,500",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 193",
+     "rd": "sokolov2006.p193.guard-totals-source"
+    },
+    {
+     "src": "duffy1977",
+     "at": "pp. 179-185 and the narrative (text layer)",
+     "rd": "duffy1977.textlayer.oob"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.gqg.role",
@@ -1729,8 +1772,29 @@
    "line": 160,
    "label": null,
    "text": "About 73,000 French of all arms with 139 guns: an army total, not the headquarters' own. Duffy (1977) gives a nominal 73,000-75,000 with 139 pieces and an effective force perhaps as low as 60,000 (read on his text layer); Sokolov estimates 72,500 for 2 December from the returns of 22 November; Schönhals reports the French giving 65,000, and Mikhailovsky-Danilevsky has up to 90,000. Smith (1998) is cited, not read.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 193",
+     "rd": "sokolov2006.p193.guard-totals-source"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 156",
+     "rd": "schoenhals1873.p156.french-strength"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 171",
+     "rd": "md1844.p171.french-90000"
+    },
+    {
+     "src": "duffy1977",
+     "at": "pp. 179-185 and the narrative (text layer)",
+     "rd": "duffy1977.textlayer.oob"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.gqg.track[\"0\"].obj",
@@ -1857,8 +1921,19 @@
    "line": 169,
    "label": null,
    "text": "IV Corps",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 726-728",
+     "rd": "alombert4_1908.p726-728.fourth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_iv.commander",
@@ -1867,8 +1942,24 @@
    "line": 170,
    "label": null,
    "text": "Marshal Nicolas Soult",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 726-728",
+     "rd": "alombert4_1908.p726-728.fourth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 471-472",
+     "rd": "six1934.t2.p471-472.soult"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_iv.strengthNote",
@@ -1908,8 +1999,32 @@
    "line": 172,
    "label": null,
    "text": "The centre assault. Two divisions storm the Pratzen; the third holds the lower Goldbach.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 471-472",
+     "rd": "six1934.t2.p471-472.soult",
+     "side": "Soult commanded the centre"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 449",
+     "rd": "corr11.9541.p449",
+     "side": "Soult had the right; the centre was Bernadotte's"
+    },
+    {
+     "src": "marbot1891",
+     "at": "t. I, p. 260",
+     "rd": "marbot1891.p260.centre-ravine",
+     "side": "the centre was Soult's and Bernadotte's troops together"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, pp. 449-450",
+     "rd": "corr11_1863.p449-450.line-legrand-sokolnitz"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.heightguns.desig",
@@ -1918,7 +2033,7 @@
    "line": 175,
    "label": null,
    "text": "Batteries on the plateau",
-   "claim": "unchecked",
+   "claim": "design",
    "by": []
   },
   {
@@ -1928,8 +2043,19 @@
    "line": 176,
    "label": null,
    "text": "Corps and Guard artillery",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 168",
+     "rd": "schoen.p168.artillery-iv-garde"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 203-204",
+     "rd": "md1844.p203-204.guard-artillery"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.heightguns.strengthNote",
@@ -1987,8 +2113,24 @@
    "line": 179,
    "label": null,
    "text": "Fires from the captured plateau into the rear of the Allied left, and later onto the Augezd defile and the ice.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 168",
+     "rd": "schoen.p168.artillery-iv-garde"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 203-204",
+     "rd": "md1844.p203-204.guard-artillery"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 78",
+     "rd": "stut.p78.guard-light-artillery"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.heightguns.note",
@@ -2084,8 +2226,19 @@
    "line": 190,
    "label": null,
    "text": "1re Div., IV Corps",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 726-728",
+     "rd": "alombert4_1908.p726-728.fourth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.commander",
@@ -2094,8 +2247,24 @@
    "line": 191,
    "label": null,
    "text": "Gen. de division Louis Vincent de Saint-Hilaire",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 726-728",
+     "rd": "alombert4_1908.p726-728.fourth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 413-414",
+     "rd": "six1934.t2.p413-414.saint-hilaire"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.staff",
@@ -2104,8 +2273,34 @@
    "line": 192,
    "label": null,
    "text": "Brigades: Morand · Thiébault · Varé",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 726-728",
+     "rd": "alombert4_1908.p726-728.fourth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 223-224",
+     "rd": "six1934.t2.p223-224.morand"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, p. 493",
+     "rd": "six1934.t2.p493.thiebault"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, p. 532",
+     "rd": "six1934.t2.p532.vare"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.strengthNote",
@@ -2130,8 +2325,24 @@
    "line": 194,
    "label": null,
    "text": "Right-hand assault division against the Pratzeberg; later the hinge of the wheel south.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 467",
+     "rd": "thieb.p467.pointe-du-jour"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 462-463",
+     "rd": "thiebault3_1894.p462-463.augezd-sokolnitz"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 413-414",
+     "rd": "six1934.t2.p413-414.saint-hilaire"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.track[\"0\"].obj",
@@ -2327,8 +2538,19 @@
    "line": 208,
    "label": null,
    "text": "2e Div., IV Corps",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 726-728",
+     "rd": "alombert4_1908.p726-728.fourth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.vandamme.commander",
@@ -2337,8 +2559,24 @@
    "line": 209,
    "label": null,
    "text": "Gen. de division Dominique Vandamme",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 726-728",
+     "rd": "alombert4_1908.p726-728.fourth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, p. 528",
+     "rd": "six1934.t2.p528.vandamme"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.vandamme.staff",
@@ -2347,8 +2585,32 @@
    "line": 210,
    "label": null,
    "text": "43e and 55e de Ligne attached from Saint-Hilaire",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 467",
+     "rd": "thieb.p467.pointe-du-jour",
+     "side": "Varé's whole brigade was to follow Vandamme"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 462-463",
+     "rd": "thiebault3_1894.p462-463.augezd-sokolnitz",
+     "side": "Varé's whole brigade was to follow Vandamme"
+    },
+    {
+     "src": "relation1831",
+     "at": "pp. 212-213, 220-221",
+     "rd": "relation1831.p212-221.vare-regiments",
+     "side": "the 55e alone; the 43e stayed with Saint-Hilaire"
+    },
+    {
+     "src": "ducasse1870",
+     "at": "t. II, pp. 154-156",
+     "rd": "ducasse1870.p154-156.vandamme-division"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.vandamme.strengthNote",
@@ -2373,8 +2635,26 @@
    "line": 212,
    "label": null,
    "text": "Left-hand assault division against Stare Vinohrady; receives the Russian Guard counterattack.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 469",
+     "rd": "segur1873.p469.grenadiers-duroc",
+     "side": "the Russian Guard's cavalry struck Vandamme's men"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 68-69",
+     "rd": "stutterheim1806de.p68-69.guard-line",
+     "side": "it struck a French line near Blasowitz, after Bernadotte's corps took the village"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 312-313",
+     "rd": "thiers1847.p312-313.stari-winobradi"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.vandamme.track[\"0\"].obj",
@@ -2577,8 +2857,19 @@
    "line": 225,
    "label": null,
    "text": "3e Div., IV Corps",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 726-728",
+     "rd": "alombert4_1908.p726-728.fourth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.legrand.commander",
@@ -2587,8 +2878,24 @@
    "line": 226,
    "label": null,
    "text": "Gen. de division Claude Legrand",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 726-728",
+     "rd": "alombert4_1908.p726-728.fourth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, p. 98",
+     "rd": "six1934.t2.p98.legrand"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.legrand.staff",
@@ -2821,8 +3128,19 @@
    "line": 247,
    "label": null,
    "text": "III Corps",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 722-724",
+     "rd": "alombert4_1908.p722-724.third-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_iii.commander",
@@ -2831,8 +3149,24 @@
    "line": 248,
    "label": null,
    "text": "Marshal Louis-Nicolas Davout",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 722-724",
+     "rd": "alombert4_1908.p722-724.third-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, pp. 296-297",
+     "rd": "six1934.t1.p296-297.davout"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_iii.strengthNote",
@@ -2891,8 +3225,29 @@
    "line": 252,
    "label": null,
    "text": "Caffarelli's division, normally of III Corps, fought under Lannes on the opposite flank.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 722-724",
+     "rd": "alombert4_1908.p722-724.third-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 449",
+     "rd": "corr11.9541.p449"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, p. 178",
+     "rd": "six1934.t1.p178.caffarelli"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.friant.desig",
@@ -2901,8 +3256,19 @@
    "line": 254,
    "label": null,
    "text": "2e Div., III Corps",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 722-724",
+     "rd": "alombert4_1908.p722-724.third-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.friant.commander",
@@ -2911,8 +3277,24 @@
    "line": 255,
    "label": null,
    "text": "Gen. de division Louis Friant",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 722-724",
+     "rd": "alombert4_1908.p722-724.third-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, p. 471",
+     "rd": "six1934.t1.p471.friant"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.friant.staff",
@@ -2921,8 +3303,34 @@
    "line": 256,
    "label": null,
    "text": "Brigades: Kister · Lochet · Heudelet",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, p. 9",
+     "rd": "six1934.t2.p9.kister"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, p. 128",
+     "rd": "six1934.t2.p128.lochet"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, p. 573",
+     "rd": "six1934.t1.p573.heudelet"
+    },
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 722-724",
+     "rd": "alombert4_1908.p722-724.third-corps-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.friant.strengthNote",
@@ -2960,8 +3368,14 @@
    "line": 258,
    "label": null,
    "text": "Arrives straight from the march and counterattacks without resting.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 123, pp. 192-193",
+     "rd": "davout1885.no123.p192-193"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.friant.track[\"0\"].obj",
@@ -3162,8 +3576,19 @@
    "line": 273,
    "label": null,
    "text": "4e Div. Dragons",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 739-743",
+     "rd": "alombert4_1908.p739-743.cavalry-reserve-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.bourcier.commander",
@@ -3172,8 +3597,24 @@
    "line": 274,
    "label": null,
    "text": "Gen. de division François Bourcier",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 739-743",
+     "rd": "alombert4_1908.p739-743.cavalry-reserve-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 186-188",
+     "rd": "sokolov2006.p186-188.soult-davout-generals"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, p. 141",
+     "rd": "six1934.t1.p141.bourcier"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.bourcier.strengthNote",
@@ -3205,8 +3646,14 @@
    "line": 276,
    "label": null,
    "text": "Covers Davout's open southern flank and the Vienna road.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, pp. 203-206",
+     "rd": "davout1885.no127.p203-206.bourcier-right-friant-menitz"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.bourcier.track[\"3\"].tm.note",
@@ -3324,8 +3771,19 @@
    "line": 288,
    "label": null,
    "text": "V Corps",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 730, 732",
+     "rd": "alombert4_1908.p730-732.fifth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_v.commander",
@@ -3334,8 +3792,24 @@
    "line": 289,
    "label": null,
    "text": "Marshal Jean Lannes",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 730, 732",
+     "rd": "alombert4_1908.p730-732.fifth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 53-54",
+     "rd": "six1934.t2.p53-54.lannes"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_v.strengthNote",
@@ -3370,8 +3844,19 @@
    "line": 291,
    "label": null,
    "text": "Holds and then advances along the Brünn–Olmütz highway; forbidden to press too hard early.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 197",
+     "rd": "mikhailovsky1844.p197.lannes-on-the-defensive"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "p. 239",
+     "rd": "mikhailovsky1846.p239.orders-2"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.caffarelli.desig",
@@ -3380,8 +3865,24 @@
    "line": 294,
    "label": null,
    "text": "1re Div., III Corps, with V Corps",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    },
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 722-724",
+     "rd": "alombert4_1908.p722-724.third-corps-generals"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, p. 178",
+     "rd": "six1934.t1.p178.caffarelli"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.caffarelli.commander",
@@ -3390,8 +3891,24 @@
    "line": 295,
    "label": null,
    "text": "Gen. de division Marie-François de Caffarelli du Falga",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    },
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, p. 69",
+     "rd": "alo.p69.caffarelli"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, p. 178",
+     "rd": "six1934.t1.p178.caffarelli"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.caffarelli.staff",
@@ -3400,8 +3917,19 @@
    "line": 296,
    "label": null,
    "text": "Attached from III Corps for the battle",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 449",
+     "rd": "corr11.9541.p449"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.caffarelli.note",
@@ -3410,8 +3938,24 @@
    "line": 297,
    "label": null,
    "text": "Its number: the 1st division of III Corps in the situation of 28 October 1805, then under Bisson (Alombert and Colin, t. IV, pp. 723-724); in the same work, in its account of 2 November, Caffarelli replaces the wounded Bisson and commands the division to the end of the campaign (p. 69). Neither is a return of 2 December; this map draws the division with Lannes's V Corps, as its staff line says.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 722-724",
+     "rd": "alombert4_1908.p722-724.third-corps-generals"
+    },
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, p. 69",
+     "rd": "alo.p69.caffarelli"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.caffarelli.strengthNote",
@@ -3580,8 +4124,19 @@
    "line": 310,
    "label": null,
    "text": "3e Div., V Corps",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 730, 732",
+     "rd": "alombert4_1908.p730-732.fifth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.suchet.commander",
@@ -3590,8 +4145,24 @@
    "line": 311,
    "label": null,
    "text": "Gen. de division Louis-Gabriel Suchet",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 730, 732",
+     "rd": "alombert4_1908.p730-732.fifth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 481-482",
+     "rd": "six1934.t2.p481-482.suchet"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.suchet.note",
@@ -3688,8 +4259,19 @@
    "line": 330,
    "label": null,
    "text": "17e Légère with the Santon battery",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "pp. 441, 449",
+     "rd": "corr11.p441-449.santon-17e"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-184",
+     "rd": "sokolov2006.p183-184.v-corps-17e"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.santon.commander",
@@ -3698,8 +4280,24 @@
    "line": 331,
    "label": null,
    "text": "Gen. de brigade Michel Claparède",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "six1_1934",
+     "at": "t. I, p. 240",
+     "rd": "six1934.t1.p240.claparede"
+    },
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 730, 732",
+     "rd": "alombert4_1908.p730-732.fifth-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-184",
+     "rd": "sokolov2006.p183-184.v-corps-17e"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.santon.strengthNote",
@@ -3707,9 +4305,30 @@
    "file": "data.js",
    "line": 332,
    "label": null,
-   "text": "about 1,600 infantry of the 17e Légère with 18 guns, this map's working figure (Tvarožná municipal history); Duffy's order of battle names the 17e Légère on the Santon without its strength or guns (1977, p. 181), and Sokolov gives its 18 guns, taken from the Austrian arsenals (t. II, p. 184). Stutterheim (1806), an officer of the Allied army present on the day, names the 27th; the Materialien of 1806 keep his 27th in their translation but give the 17th light infantry in an editor's note (Zusatz 6, pp. 100-101), which the French situation of 28 October lists in Suchet's division (Alombert and Colin, t. IV, p. 732)",
-   "claim": "unchecked",
-   "by": []
+   "text": "about 1,600 infantry of the 17e Légère with 18 guns, this map's working figure, found on no page read; Duffy's order of battle names the 17e Légère on the Santon without its strength or guns (1977, p. 181), and Sokolov has 1,450 under arms on 22 November and the 18 guns, taken from the Austrian arsenals (t. II, pp. 183-184). Stutterheim (1806), present in the Allied army, names the 27th; the Materialien of 1806 keep his 27th in their translation but give the 17th light infantry in an editor's note (Zusatz 6, pp. 100-101), which the French situation of 28 October lists in Suchet's division (Alombert and Colin, t. IV, p. 732)",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-184",
+     "rd": "sokolov2006.p183-184.v-corps-17e"
+    },
+    {
+     "src": "duffy1977",
+     "at": "pp. 179-185",
+     "rd": "duffy1977.p179-185.oob"
+    },
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, p. 732",
+     "rd": "alombert4_1908.p732.suchet-17e"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 100-101",
+     "rd": "mat.p100-101.santon"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.santon.role",
@@ -3779,8 +4398,19 @@
    "line": 340,
    "label": null,
    "text": "Réserve de cavalerie",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 739-743",
+     "rd": "alombert4_1908.p739-743.cavalry-reserve-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_cav.commander",
@@ -3789,8 +4419,24 @@
    "line": 341,
    "label": null,
    "text": "Marshal Joachim Murat",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 739-743",
+     "rd": "alombert4_1908.p739-743.cavalry-reserve-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 242-243",
+     "rd": "six1934.t2.p242-243.murat"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_cav.strengthNote",
@@ -3825,8 +4471,19 @@
    "line": 343,
    "label": null,
    "text": "Operates between Lannes and Soult; fights the cavalry battle in the north.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9535, p. 442",
+     "rd": "corr11_1863.p442.murat-between"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 449",
+     "rd": "corr11_1863.p449.cavalry-divisions"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_cav.note",
@@ -3835,8 +4492,34 @@
    "line": 345,
    "label": null,
    "text": "Beaumont's dragoon division was also with the reserve but is not plotted separately, because no position for it can be given with confidence. Some orders of battle attribute Kellermann's light cavalry to I Corps rather than to Murat.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 449",
+     "rd": "corr11_1863.p449.cavalry-divisions"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 715-717",
+     "rd": "alombert4_1908.p715-717.first-corps-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 2-3",
+     "rd": "six1934.t2.p2-3.kellermann"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, pp. 67-68",
+     "rd": "six1934.t1.p67-68.beaumont"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kellermann.desig",
@@ -3845,8 +4528,24 @@
    "line": 347,
    "label": null,
    "text": "Div. Cavalerie Légère",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 715-717",
+     "rd": "alombert4_1908.p715-717.first-corps-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 2-3",
+     "rd": "six1934.t2.p2-3.kellermann"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kellermann.commander",
@@ -3855,8 +4554,24 @@
    "line": 348,
    "label": null,
    "text": "Gen. de division François Étienne Kellermann",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 715-717",
+     "rd": "alombert4_1908.p715-717.first-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 2-3",
+     "rd": "six1934.t2.p2-3.kellermann"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kellermann.strengthNote",
@@ -3911,8 +4626,24 @@
    "line": 357,
    "label": null,
    "text": "1re Div. Cuirassiers",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 739-743",
+     "rd": "alombert4_1908.p739-743.cavalry-reserve-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, p. 249",
+     "rd": "six1934.t2.p249.nansouty"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.nansouty.commander",
@@ -3921,8 +4652,24 @@
    "line": 358,
    "label": null,
    "text": "Gen. de division Étienne de Nansouty",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 739-743",
+     "rd": "alombert4_1908.p739-743.cavalry-reserve-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, p. 249",
+     "rd": "six1934.t2.p249.nansouty"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.nansouty.strengthNote",
@@ -3967,8 +4714,24 @@
    "line": 367,
    "label": null,
    "text": "2e Div. Cuirassiers",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 739-743",
+     "rd": "alombert4_1908.p739-743.cavalry-reserve-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, pp. 563-564",
+     "rd": "six1934.t1.p563-564.hautpoul"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.dhautpoul.commander",
@@ -3977,8 +4740,24 @@
    "line": 368,
    "label": null,
    "text": "Gen. de division Jean-Joseph d'Hautpoul",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 739-743",
+     "rd": "alombert4_1908.p739-743.cavalry-reserve-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, pp. 563-564",
+     "rd": "six1934.t1.p563-564.hautpoul"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.dhautpoul.strengthNote",
@@ -4032,8 +4811,24 @@
    "line": 376,
    "label": null,
    "text": "Div. Dragons",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 739-743",
+     "rd": "alombert4_1908.p739-743.cavalry-reserve-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 564-565",
+     "rd": "six1934.t2.p564-565.walther"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.walther.commander",
@@ -4042,8 +4837,24 @@
    "line": 377,
    "label": null,
    "text": "Gen. de division Frédéric Walther",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 739-743",
+     "rd": "alombert4_1908.p739-743.cavalry-reserve-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 564-565",
+     "rd": "six1934.t2.p564-565.walther"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.walther.strengthNote",
@@ -4068,8 +4879,19 @@
    "line": 385,
    "label": null,
    "text": "I Corps",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 715-717",
+     "rd": "alombert4_1908.p715-717.first-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_i.commander",
@@ -4078,8 +4900,24 @@
    "line": 386,
    "label": null,
    "text": "Marshal Jean-Baptiste Bernadotte",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 715-717",
+     "rd": "alombert4_1908.p715-717.first-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, pp. 81-82",
+     "rd": "six1934.t1.p81-82.bernadotte"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_i.strengthNote",
@@ -4165,9 +5003,55 @@
    "file": "data.js",
    "line": 389,
    "label": null,
-   "text": "No source read calls the corps the general reserve. The 30th Bulletin gives Bernadotte the command of the centre, with Rivaud's division on his left and Drouet's on his right (p. 449); Stutterheim (1806), an Austrian officer present at the battle, writes that the corps formed the centre of the French army (p. 41); Mikhailovsky-Danilevsky has Napoleon order Bernadotte and Soult together to seize the heights of Pratzen (1846, pp. 238-239); Marbot's memoirs have the centre formed by the troops of Soult and Bernadotte (vol. I, p. 260). Thiébault's memoirs count the 2nd division of I Corps, with the Guard and the reserve, among the troops that took no part in the fighting (vol. III, p. 466; the reserve is the grenadiers' on p. 504, in a boast he imputes to Napoleon). A note in the Materialien of 1806, by its lettering one of an unnamed French officer's (an attribution read on the text layer only), has half of the corps' battalions fire no cartridge and the other half take little part (p. 93); Savary has one of its divisions break the Russian Guard's infantry (1828, pp. 205-208).",
-   "claim": "unchecked",
-   "by": []
+   "text": "No account of the time read calls the corps the general reserve. The 30th Bulletin gives Bernadotte the command of the centre, with Rivaud's division on his left and Drouet's on his right (p. 449); Stutterheim (1806), an Austrian officer present at the battle, writes that the corps formed the centre of the French army (p. 41); Mikhailovsky-Danilevsky has Napoleon order Bernadotte and Soult together to seize the heights of Pratzen (1846, pp. 238-239); Marbot's memoirs have the centre formed by the troops of Soult and Bernadotte (vol. I, p. 260). Thiébault's memoirs count the 2nd division of I Corps, with the Guard and the reserve, among the troops that took no part in the fighting (vol. III, p. 466; the reserve is the grenadiers' on p. 504, in a boast he imputes to Napoleon). A note in the Materialien of 1806, by its lettering one of an unnamed French officer's (an attribution read on the text layer only), has half of the corps' battalions fire no cartridge and the other half take little part (p. 93); Savary has one of its divisions break the Russian Guard's infantry (1828, pp. 205-208).",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 449",
+     "rd": "corr11_1863.p449.centre"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 41",
+     "rd": "stut.p41.centre"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "pp. 238-239",
+     "rd": "md1846.p238-239.eight"
+    },
+    {
+     "src": "marbot1891",
+     "at": "t. I, p. 260",
+     "rd": "marbot.p260.centre-sun"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 466",
+     "rd": "thiebault3_1894.p466.second-reading"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 504",
+     "rd": "thiebault3_1894.p504.second-reading"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 93",
+     "rd": "materialien1806.p93.note-l"
+    },
+    {
+     "src": "materialien1806",
+     "at": "heading of part I and note a",
+     "rd": "materialien1806.heading.french-officer"
+    },
+    {
+     "src": "savary1828",
+     "at": "t. II, pp. 205-208",
+     "rd": "savary1828.p205-208.bernadotte-division"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.rivaud.desig",
@@ -4176,8 +5060,27 @@
    "line": 392,
    "label": null,
    "text": "1re or 2e Div., I Corps",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, pp. 716-717",
+     "rd": "alo.p716-717.i-corps",
+     "side": "the 2nd, in the return of 28 October"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals",
+     "side": "the 1st, for the day of the battle"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 373-374",
+     "rd": "six1934.t2.p373-374.rivaud",
+     "side": "the 1st, since 17 September"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.rivaud.commander",
@@ -4186,8 +5089,24 @@
    "line": 393,
    "label": null,
    "text": "Gen. de division Olivier Rivaud",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 715-717",
+     "rd": "alombert4_1908.p715-717.first-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 373-374",
+     "rd": "six1934.t2.p373-374.rivaud"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.rivaud.strengthNote",
@@ -4212,8 +5131,39 @@
    "line": 395,
    "label": null,
    "text": "Its number in I Corps differs between two French returns of October 1805, neither of 2 December: the situation of 28 October numbers Rivaud's division the 2nd (Alombert and Colin, t. IV, p. 717); the force return of 26 October numbers its regiments (the 8e and 45e de ligne, the 54e detached, then under Pacthod) the 1st division, which this map reads as Rivaud's (an inference from its regiments and its brigade general). The two group the corps differently: on 26 October it also had an advance-guard division under Kellermann. Sokolov's order of battle built on the returns of 22 November has Rivaud the 1st and Drouet the 2nd (t. II, pp. 183-185). Thiébault's memoirs have I Corps' 1st division reinforce Lannes and its 2nd take no part; which of the two each is follows only from which fought, itself disputed.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, pp. 716-717",
+     "rd": "alo.p716-717.i-corps"
+    },
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, p. 762",
+     "rd": "alo.p762.i-corps"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.v-and-i-corps"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 463-464",
+     "rd": "thiebault3_1894.p463-464.second-reading"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 466",
+     "rd": "thiebault3_1894.p466.second-reading"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 373-374",
+     "rd": "six1934.t2.p373-374.rivaud"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.rivaud.track[\"0\"].obj",
@@ -4314,8 +5264,27 @@
    "line": 404,
    "label": null,
    "text": "2e or 1re Div., I Corps",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals",
+     "side": "the 2nd, for the day of the battle"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, pp. 372-373",
+     "rd": "six1934.t1.p372-373.drouet",
+     "side": "the 2nd, since 17 September"
+    },
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, pp. 716-717",
+     "rd": "alo.p716-717.i-corps",
+     "side": "the 1st, in the return of 28 October"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.drouet.commander",
@@ -4324,8 +5293,24 @@
    "line": 405,
    "label": null,
    "text": "Gen. de division Jean-Baptiste Drouet d'Erlon",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 715-717",
+     "rd": "alombert4_1908.p715-717.first-corps-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.lannes-bernadotte-generals"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, pp. 372-373",
+     "rd": "six1934.t1.p372-373.drouet"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.drouet.strengthNote",
@@ -4350,8 +5335,39 @@
    "line": 407,
    "label": null,
    "text": "Its number in I Corps differs between two French returns of October 1805, neither of 2 December: the 2nd division in the force return of 26 October (the 94e and 95e de ligne with two hussar regiments; the 27e légère then in Kellermann's advance-guard division), the 1st in the situation of 28 October (the 27e légère, 94e and 95e; Alombert and Colin, t. IV, pp. 762 and 716-717). Sokolov's order of battle built on the returns of 22 November has it the 2nd (t. II, pp. 183-185). Thiébault's memoirs have I Corps' 1st division reinforce Lannes and its 2nd take no part; which of the two each is follows only from which fought, itself disputed.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, p. 762",
+     "rd": "alo.p762.i-corps"
+    },
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, pp. 716-717",
+     "rd": "alo.p716-717.i-corps"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 183-185",
+     "rd": "sokolov2006.p183-185.v-and-i-corps"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 463-464",
+     "rd": "thiebault3_1894.p463-464.second-reading"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 466",
+     "rd": "thiebault3_1894.p466.second-reading"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, pp. 372-373",
+     "rd": "six1934.t1.p372-373.drouet"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.drouet.track[\"0\"].act",
@@ -4467,8 +5483,19 @@
    "line": 416,
    "label": null,
    "text": "Garde impériale",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 744-745",
+     "rd": "alombert4_1908.p744-745.imperial-guard"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_gd.commander",
@@ -4477,8 +5504,24 @@
    "line": 417,
    "label": null,
    "text": "Marshal Jean-Baptiste Bessières",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 744-745",
+     "rd": "alombert4_1908.p744-745.imperial-guard"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, p. 94",
+     "rd": "six1934.t1.p94.bessieres"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_gd.strengthNote",
@@ -4568,8 +5611,19 @@
    "line": 422,
    "label": null,
    "text": "Infanterie de la Garde",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 744-745",
+     "rd": "alombert4_1908.p744-745.imperial-guard"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.guard_inf.commander",
@@ -4577,9 +5631,20 @@
    "file": "data.js",
    "line": 423,
    "label": null,
-   "text": "Grenadiers and Chasseurs à pied",
-   "claim": "unchecked",
-   "by": []
+   "text": "Gen. de brigade Jérôme Soulès",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, p. 470",
+     "rd": "six1934.t2.p470.soules"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.guard_inf.staff",
@@ -4587,9 +5652,20 @@
    "file": "data.js",
    "line": 424,
    "label": null,
-   "text": "With the Grenadiers of the Italian Royal Guard",
-   "claim": "unchecked",
-   "by": []
+   "text": "Grenadiers and Chasseurs à pied; Italian Royal Guard",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 744-745",
+     "rd": "alombert4_1908.p744-745.imperial-guard"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.guard_inf.strengthNote",
@@ -4714,8 +5790,19 @@
    "line": 434,
    "label": null,
    "text": "Cavalerie de la Garde",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 744-745",
+     "rd": "alombert4_1908.p744-745.imperial-guard"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.guard_cav.commander",
@@ -4724,8 +5811,44 @@
    "line": 435,
    "label": null,
    "text": "Marshal Bessières; charge led by Gen. Rapp",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 451",
+     "rd": "corr11_1863.p451.guard-centre-reserve"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 452",
+     "rd": "corr11.9541.p452.rapp-repnin"
+    },
+    {
+     "src": "rapp1823",
+     "at": "pp. 60-61",
+     "rd": "rapp1823.p60-61.guard-charge"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, p. 94",
+     "rd": "six1934.t1.p94.bessieres"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, p. 347",
+     "rd": "six1934.t2.p347.rapp"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, p. 267",
+     "rd": "six1934.t2.p267.ordener"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.guard_cav.staff",
@@ -4734,8 +5857,19 @@
    "line": 436,
    "label": null,
    "text": "Horse Grenadiers, Chasseurs à cheval, Mamelukes",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "alombert4_1908",
+     "at": "t. IV, 'Situations', pp. 744-745",
+     "rd": "alombert4_1908.p744-745.imperial-guard"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.guard_cav.strengthNote",
@@ -4798,8 +5932,24 @@
    "line": 444,
    "label": null,
    "text": "Div. de Grenadiers",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "no. 9535, p. 442",
+     "rd": "corr11_1863.p442.dispositions-ic"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 275-276",
+     "rd": "six1934.t2.p275-276.oudinot"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_gren.commander",
@@ -4808,8 +5958,39 @@
    "line": 445,
    "label": null,
    "text": "Gen. de division Nicolas Oudinot",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "p. 77",
+     "rd": "stutterheim1806fr.p77.oudinot-retabli",
+     "side": "Oudinot, recovered from his wound, had taken the command again"
+    },
+    {
+     "src": "six1_1934",
+     "at": "t. I, p. 411",
+     "rd": "six1934.t1.p411.duroc",
+     "side": "Duroc, who had replaced the wounded Oudinot"
+    },
+    {
+     "src": "six2_1934",
+     "at": "t. II, pp. 275-276",
+     "rd": "six1934.t2.p275-276.oudinot",
+     "side": "Duroc, who had replaced the wounded Oudinot"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 450",
+     "rd": "corr11_1863.p450.reserve-defined",
+     "side": "Oudinot's grenadiers, part of them under Duroc"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 189-193",
+     "rd": "sokolov2006.p189-193.murat-guard-generals",
+     "side": "Oudinot"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_gren.staff",
@@ -5052,7 +6233,7 @@
    "line": 461,
    "label": null,
    "text": "Allied H.Q.",
-   "claim": "unchecked",
+   "claim": "design",
    "by": []
   },
   {
@@ -5062,8 +6243,21 @@
    "line": 462,
    "label": null,
    "text": "Gen. Mikhail Kutuzov (commander-in-chief in name)",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 194-195",
+     "rd": "sokolov2006.p194-195.allied-headquarters-left",
+     "side": "commander formally, the Tsar in fact"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 98",
+     "rd": "materialien1806.p98.kutusof-command",
+     "side": "commander over the whole army, not guided by the Tsar"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.ahq.staff",
@@ -5072,8 +6266,34 @@
    "line": 463,
    "label": null,
    "text": "Tsar Alexander I and Emperor Francis II (Francis I of Austria) present; plan by Gen. Franz von Weyrother",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 194-195",
+     "rd": "sokolov2006.p194-195.allied-headquarters-left"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 181",
+     "rd": "md1844.p181.fourth-column"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 36",
+     "rd": "sokolov2006.p36.allies-and-orders"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 545 (index of names)",
+     "rd": "kutuzov1951.p545.index-weyrother"
+    },
+    {
+     "src": "martens8_1835",
+     "at": "t. VIII, pp. 497-498",
+     "rd": "martens8_1835.p497-498.abdication"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.ahq.army.men",
@@ -5169,9 +6389,30 @@
    "file": "data.js",
    "line": 467,
    "label": null,
-   "text": "Allied strength is variously given as 73,000–89,000 with 278–334 guns: Schönhals's table sums to 82,575, and Duffy gives 80,000-87,000 with 278 pieces (read on his text layer); the 30th Bulletin claims 105,000, 25,000 of them Austrian. Roughly 16,000 were Austrian, by Schönhals's table (derived).",
-   "claim": "unchecked",
-   "by": []
+   "text": "Allied strength is variously given: Schönhals's table sums to 82,575, Sokolov has about 80,000 with 318 guns, then 330, and Duffy 80,000-87,000 with 278 (read on his text layer); the 30th Bulletin claims 105,000, 25,000 of them Austrian. Roughly 16,000 were Austrian, by Schönhals's table (derived).",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 178",
+     "rd": "schoenhals1873.p178.lich-bagration-recap"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 200",
+     "rd": "sokolov2006.p200.allied-totals"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 452",
+     "rd": "corr11_1863.p452.allies-105000"
+    },
+    {
+     "src": "duffy1977",
+     "at": "pp. 179-185 and the narrative (text layer)",
+     "rd": "duffy1977.textlayer.oob"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.ahq.track[\"0\"].obj",
@@ -5293,8 +6534,24 @@
    "line": 480,
    "label": null,
    "text": "Left Wing",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 194-195",
+     "rd": "sokolov2006.p194-195.allied-headquarters-left"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 544 (index of names)",
+     "rd": "kutuzov1951.p544.index-buxhowden"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.buxhowden.commander",
@@ -5303,8 +6560,34 @@
    "line": 481,
    "label": null,
    "text": "Gen. Friedrich Wilhelm von Buxhowden",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 544 (index of names)",
+     "rd": "kutuzov1951.p544.index-buxhowden"
+    },
+    {
+     "src": "rbs1908",
+     "at": "pp. 449-450",
+     "rd": "rbs1908.p449-450.buxhowden"
+    },
+    {
+     "src": "hennerhyn1892",
+     "at": "p. 31",
+     "rd": "hennerhyn1892.p31.buxhowden"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.buxhowden.strengthNote",
@@ -5432,8 +6715,24 @@
    "line": 493,
    "label": null,
    "text": "Advance Guard, I Column",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 194-195",
+     "rd": "sokolov2006.p194-195.allied-headquarters-left"
+    },
+    {
+     "src": "duffy1977",
+     "at": "pp. 179-185",
+     "rd": "duffy1977.p179-185.oob"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kienmayer.commander",
@@ -5442,8 +6741,24 @@
    "line": 494,
    "label": null,
    "text": "Feldmarschall-Leutnant Michael von Kienmayer",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 194-195",
+     "rd": "sokolov2006.p194-195.allied-headquarters-left"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 552 (index of names)",
+     "rd": "kutuzov1951.p552.index-kienmayer"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kienmayer.staff",
@@ -5452,8 +6767,24 @@
    "line": 495,
    "label": null,
    "text": "Grenz infantry (Broder Nr. 7, 1st and 2nd Szekler Nr. 14 and 15) with chevau-legers, hussars and Cossacks",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 177",
+     "rd": "schoenhals1873.p177.kienmayer"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 194-195",
+     "rd": "sokolov2006.p194-195.allied-headquarters-left"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 194",
+     "rd": "sokolov2006.p194.kienmayer"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kienmayer.strengthNote",
@@ -5491,8 +6822,14 @@
    "line": 497,
    "label": null,
    "text": "Opens the battle. The Allied extreme left.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 49-52",
+     "rd": "stut1806de.p49-52.telnitz"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kienmayer.track[\"0\"].obj",
@@ -5640,8 +6977,24 @@
    "line": 513,
    "label": null,
    "text": "I Column",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 194-195",
+     "rd": "sokolov2006.p194-195.allied-headquarters-left"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.dok.commander",
@@ -5650,8 +7003,29 @@
    "line": 514,
    "label": null,
    "text": "Lt.-Gen. Dmitry Dokhturov",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 194-195",
+     "rd": "sokolov2006.p194-195.allied-headquarters-left"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 549 (index of names)",
+     "rd": "kutuzov1951.p549.index-dokhturov"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.dok.strengthNote",
@@ -5689,8 +7063,24 @@
    "line": 516,
    "label": null,
    "text": "Main weight of the attack on Telnitz.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 49-52",
+     "rd": "stut1806de.p49-52.telnitz"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-197",
+     "rd": "sokolov2006.p195-197.columns"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.dok.track[\"0\"].obj",
@@ -5847,8 +7237,24 @@
    "line": 530,
    "label": null,
    "text": "II Column",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 194-195",
+     "rd": "sokolov2006.p194-195.allied-headquarters-left"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lang.commander",
@@ -5857,8 +7263,29 @@
    "line": 531,
    "label": null,
    "text": "Lt.-Gen. Louis de Langeron",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 554 (index of names)",
+     "rd": "kutuzov1951.p554.index-langeron"
+    },
+    {
+     "src": "rbs1914",
+     "at": "pp. 60-61",
+     "rd": "rbs1914.p60-61.langeron"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lang.staff",
@@ -5867,8 +7294,14 @@
    "line": 532,
    "label": null,
    "text": "A French émigré in Russian service",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "rbs1914",
+     "at": "pp. 60-61",
+     "rd": "rbs1914.p60-61.langeron"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lang.strengthNote",
@@ -6088,8 +7521,19 @@
    "line": 554,
    "label": null,
    "text": "Brigade, II Column",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 194-195",
+     "rd": "sokolov2006.p194-195.allied-headquarters-left"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kamensky.commander",
@@ -6098,8 +7542,24 @@
    "line": 555,
    "label": null,
    "text": "Maj.-Gen. Sergey Kamensky",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 194-195",
+     "rd": "sokolov2006.p194-195.allied-headquarters-left"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 551 (index of names)",
+     "rd": "kutuzov1951.p551.index-kamensky"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kamensky.strengthNote",
@@ -6108,8 +7568,55 @@
    "line": 556,
    "label": null,
    "text": "the Fanagoria Grenadier and Ryazhsk Musketeer regiments, as Mikhailovsky-Danilevsky names them (1844, pp. 167, 179, 187-189, 198, 205, p. 187 citing Langeron's report to Kutuzov; its French translation of 1846 the same), who places the Ryazan regiment in Tolstoy's corps sent to Swedish Pomerania (1844, p. 257). The other reading, kept: Ryazan in the Materialien of 1806 (its list of the columns and its translation of Kutuzov's report; its translation of Stutterheim prints 'Rhiäsky') and in Duffy's order of battle (1977, p. 183). Mikhailovsky-Danilevsky forms the brigade of these two regiments; Stutterheim (1806) and Thiébault have them reinforce it (disputed). About 2,000 each, as Schönhals's table prints them (1873, p. 177), its brace taking in the Kursk regiment too; Sokolov gives each three battalions (t. II, p. 195); Duffy's rows add 200 dragoons, 100 Cossacks and 150 pioneers, 4,450 in all (1977, p. 183; the sum derived), and keep the Kursk regiment in Olsuvev's brigade",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 186-187",
+     "rd": "md1844.p186-187.kamensky~C1.10",
+     "side": "the Ryazhsk regiment, one of the brigade's own two"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 256-257",
+     "rd": "md1844.p256-257.tolstoy-corps",
+     "side": "the Ryazhsk regiment, one of the brigade's own two"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 99",
+     "rd": "mat.p99.ryazan",
+     "side": "the Ryazan regiment"
+    },
+    {
+     "src": "duffy1977",
+     "at": "pp. 179-185",
+     "rd": "duffy1977.p179-185.oob",
+     "side": "the Ryazan regiment"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 64",
+     "rd": "stut.p64.rhiasky",
+     "side": "two regiments sent to reinforce the brigade"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 474",
+     "rd": "thieb.p474.reinforced",
+     "side": "two regiments sent to reinforce the brigade"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177.iv-column"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-197",
+     "rd": "sokolov2006.p195-197.columns"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kamensky.role",
@@ -6341,8 +7848,24 @@
    "line": 577,
    "label": null,
    "text": "III Column",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.prz.commander",
@@ -6351,8 +7874,29 @@
    "line": 578,
    "label": null,
    "text": "Lt.-Gen. Ignacy Przybyszewski",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 560 (index of names)",
+     "rd": "kutuzov1951.p560.index-przybyszewski"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.prz.strengthNote",
@@ -6389,9 +7933,20 @@
    "file": "data.js",
    "line": 580,
    "label": null,
-   "text": "Attacks the Sokolnitz castle and pheasantry; surrounded and destroyed as a formation.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Attacks the Sokolnitz castle; surrounded and destroyed as a formation.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 269-270",
+     "rd": "kutuzov1951.p269-270.przybyszewski"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 65-66",
+     "rd": "sokolov2006.p65-66.breakout-kobelnitz"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.prz.track[\"0\"].obj",
@@ -6585,8 +8140,24 @@
    "line": 599,
    "label": null,
    "text": "IV Column",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.col4.commander",
@@ -6620,9 +8191,25 @@
    "file": "data.js",
    "line": 601,
    "label": null,
-   "text": "Austrian and Russian: fifteen Austrian battalions and twelve Russian (Stutterheim 1806; Schönhals 1873), or fourteen Russian (WarHistory)",
-   "claim": "unchecked",
-   "by": []
+   "text": "Austrian and Russian: fifteen Austrian battalions and twelve Russian (Stutterheim 1806; Schönhals 1873)",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177.iv-column"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.col4.strengthNote",
@@ -6686,8 +8273,27 @@
    "line": 605,
    "label": null,
    "text": "Its objective was Kobelnitz. Liechtenstein's cavalry, misplaced on the left, crossed its line of march riding north-west and held it up; Russian accounts put the delay chiefly on Kutuzov's reluctance to leave the heights.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 181",
+     "rd": "md1844.p181.fourth-column",
+     "side": "held up by the cavalry, then by Kutuzov"
+    },
+    {
+     "src": "rbs1903",
+     "at": "vol. 9, p. 653",
+     "rd": "rbs1903.p653.tsar-orders-iv-column",
+     "side": "held up by the cavalry, then by Kutuzov"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 83-84",
+     "rd": "stutterheim1806fr.p83-84.eight-to-give-time",
+     "side": "ordered to start late, to give the left wing time"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.milo.desig",
@@ -6696,8 +8302,19 @@
    "line": 607,
    "label": null,
    "text": "Russian wing, IV Column",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.milo.commander",
@@ -6706,8 +8323,29 @@
    "line": 608,
    "label": null,
    "text": "Lt.-Gen. Mikhail Miloradovich",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 557 (index of names)",
+     "rd": "kutuzov1951.p557.index-miloradovich"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.milo.strengthNote",
@@ -6841,8 +8479,19 @@
    "line": 623,
    "label": null,
    "text": "Austrian wing, IV Column",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kollo.commander",
@@ -6877,8 +8526,19 @@
    "line": 625,
    "label": null,
    "text": "Brigades: Jurczek · Rottermund",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177.iv-column"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kollo.strengthNote",
@@ -7002,8 +8662,24 @@
    "line": 638,
    "label": null,
    "text": "V Column",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lich.commander",
@@ -7012,8 +8688,29 @@
    "line": 639,
    "label": null,
    "text": "FML Prince Johann von Liechtenstein",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 555 (index of names)",
+     "rd": "kutuzov1951.p555.index-liechtenstein"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lich.staff",
@@ -7202,8 +8899,24 @@
    "line": 653,
    "label": null,
    "text": "Advance Guard",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.bag.commander",
@@ -7212,8 +8925,29 @@
    "line": 654,
    "label": null,
    "text": "Lt.-Gen. Prince Pyotr Bagration",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.columns-bagration"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 542 (index of names)",
+     "rd": "kutuzov1951.p542.index-bagration"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.bag.strengthNote",
@@ -7376,8 +9110,24 @@
    "line": 676,
    "label": null,
    "text": "Imperial Guard",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.constantine.commander",
@@ -7386,8 +9136,29 @@
    "line": 677,
    "label": null,
    "text": "Grand Duke Constantine Pavlovich",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177-178.commands"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    },
+    {
+     "src": "stutterheim1806fr",
+     "at": "pp. 50-52",
+     "rd": "stutterheim1806fr.p50-52.columns-1dec"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 553 (index of names)",
+     "rd": "kutuzov1951.p553.index-constantine"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.constantine.strengthNote",
@@ -7458,8 +9229,19 @@
    "line": 682,
    "label": null,
    "text": "Guard Infantry",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 199-200",
+     "rd": "sokolov2006.p199-200.guard-columns"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.rg_inf.commander",
@@ -7710,8 +9492,19 @@
    "line": 698,
    "label": null,
    "text": "Guard Cavalry",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-199",
+     "rd": "sokolov2006.p195-199.allied-columns-generals"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 199",
+     "rd": "sokolov2006.p199.kologrivov"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.rg_cav.commander",

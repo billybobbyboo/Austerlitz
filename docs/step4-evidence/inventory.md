@@ -36,15 +36,15 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 
 | claim | statements |
 |---|---|
-| unchecked | 285 |
-| attributed | 161 |
-| disputed | 92 |
+| attributed | 174 |
+| unchecked | 174 |
+| fact | 143 |
+| disputed | 101 |
 | interpretation (by class) | 73 |
-| fact | 61 |
-| interpretation | 60 |
+| interpretation | 64 |
 | uncertain | 6 |
+| design | 4 |
 | derived | 3 |
-| design | 1 |
 
 ## phase title
 
@@ -124,178 +124,178 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 
 | ref | where | statement | claim | readings |
 |---|---|---|---|---|
-| `FORMATIONS.gqg.desig` | data.js:154 | G.Q.G. | unchecked |  |
-| `FORMATIONS.gqg.commander` | data.js:155 | Emperor Napoleon I | unchecked |  |
-| `FORMATIONS.gqg.staff` | data.js:156 | Marshal Berthier, chief of staff. Gen. Songis commanding the artillery. | unchecked |  |
+| `FORMATIONS.gqg.desig` | data.js:154 | G.Q.G. | design |  |
+| `FORMATIONS.gqg.commander` | data.js:155 | Emperor Napoleon I | fact | alombert4_1908.p711-714.headquarters; sokolov2006.p182.headquarters-generals |
+| `FORMATIONS.gqg.staff` | data.js:156 | Marshal Berthier, chief of staff. Gen. Songis commanding the artillery. | fact | alombert4_1908.p711-714.headquarters; sokolov2006.p182.headquarters-generals; six1934.t1.p87-88.berthier; six1934.t2.p465-466.songis |
 | `FORMATIONS.gqg.army.men` | data.js:158 | about 73,000 | attributed | sokolov2006.p35.armies-on-the-day; sokolov2006.p193.guard-totals-source |
-| `FORMATIONS.gqg.army.src` | data.js:158 | Duffy 1977, nominal; Sokolov 2006, 72,500 | unchecked |  |
+| `FORMATIONS.gqg.army.src` | data.js:158 | Duffy 1977, nominal; Sokolov 2006, 72,500 | attributed | sokolov2006.p193.guard-totals-source; duffy1977.textlayer.oob |
 | `FORMATIONS.gqg.role` | data.js:159 | Direction of the army. Napoleon directed the battle from the height of his bivouac, taken here to be the Zuran, then from the plateau, and … | attributed | corr11.p441.butte-reread; schoen.p167.kapelle; stutfr2.p115-116.chapel-note11; segur1873.p467-468.midi-bernadotte |
-| `FORMATIONS.gqg.note` | data.js:160 | About 73,000 French of all arms with 139 guns: an army total, not the headquarters' own. Duffy (1977) gives a nominal 73,000-75,000 with 13… | unchecked |  |
-| `FORMATIONS.c_iv.desig` | data.js:169 | IV Corps | unchecked |  |
-| `FORMATIONS.c_iv.commander` | data.js:170 | Marshal Nicolas Soult | unchecked |  |
+| `FORMATIONS.gqg.note` | data.js:160 | About 73,000 French of all arms with 139 guns: an army total, not the headquarters' own. Duffy (1977) gives a nominal 73,000-75,000 with 13… | attributed | sokolov2006.p193.guard-totals-source; schoenhals1873.p156.french-strength; md1844.p171.french-90000; duffy1977.textlayer.oob |
+| `FORMATIONS.c_iv.desig` | data.js:169 | IV Corps | fact | alombert4_1908.p726-728.fourth-corps-generals; sokolov2006.p186-188.soult-davout-generals |
+| `FORMATIONS.c_iv.commander` | data.js:170 | Marshal Nicolas Soult | fact | alombert4_1908.p726-728.fourth-corps-generals; sokolov2006.p186-188.soult-davout-generals; six1934.t2.p471-472.soult |
 | `FORMATIONS.c_iv.strengthNote` | data.js:171 | 23,600 is Sokolov's estimate for 2 December from the returns of 22 November, when he counts 24,690 present: Saint-Hilaire 8,128 (Varé's bri… | attributed | sokolov2006.p186-187.iv-corps; sokolov2006.p193.guard-totals-source; sokolov2006.p146-151.rhine-crossing; duffy1977.p179-185.oob |
-| `FORMATIONS.c_iv.role` | data.js:172 | The centre assault. Two divisions storm the Pratzen; the third holds the lower Goldbach. | unchecked |  |
-| `FORMATIONS.heightguns.desig` | data.js:175 | Batteries on the plateau | unchecked |  |
-| `FORMATIONS.heightguns.commander` | data.js:176 | Corps and Guard artillery | unchecked |  |
+| `FORMATIONS.c_iv.role` | data.js:172 | The centre assault. Two divisions storm the Pratzen; the third holds the lower Goldbach. | disputed | six1934.t2.p471-472.soult (Soult commanded the centre); corr11.9541.p449 (Soult had the right; the centre was Bernadotte's); marbot1891.p260.centre-ravine (the centre was Soult's and Bernadotte's troops together); corr11_1863.p449-450.line-legrand-sokolnitz |
+| `FORMATIONS.heightguns.desig` | data.js:175 | Batteries on the plateau | design |  |
+| `FORMATIONS.heightguns.commander` | data.js:176 | Corps and Guard artillery | fact | schoen.p168.artillery-iv-garde; md1844.p203-204.guard-artillery |
 | `FORMATIONS.heightguns.strengthNote` | data.js:178 | The number of pieces brought onto the plateau in the wheel is not recorded. For the guns turned on the Allied left at the meres at the end,… | disputed | corr11.9541.p452 (twenty guns against the corps by the lake); thieb.p466.ice (24 pieces of the Guard broke the ice); sokolov2006.p70.couin-24 (24 guns of the Guard horse artillery); schoen.p168.artillery-iv-garde; sokolov2006.p146-151.rhine-crossing; turistika.kaple; duffy1977.p179-185.oob |
-| `FORMATIONS.heightguns.role` | data.js:179 | Fires from the captured plateau into the rear of the Allied left, and later onto the Augezd defile and the ice. | unchecked |  |
+| `FORMATIONS.heightguns.role` | data.js:179 | Fires from the captured plateau into the rear of the Allied left, and later onto the Augezd defile and the ice. | interpretation | schoen.p168.artillery-iv-garde; md1844.p203-204.guard-artillery; stut.p78.guard-light-artillery |
 | `FORMATIONS.heightguns.note` | data.js:180 | That French artillery fired from the height above Augezd onto the retreating Allied left and the ice of the Satschan mere is documented (Sc… | attributed | schoen.p168.artillery-iv-garde; md1844.p203-204.guard-artillery; stut.p74-75.kapelle-teich |
-| `FORMATIONS.sthilaire.desig` | data.js:190 | 1re Div., IV Corps | unchecked |  |
-| `FORMATIONS.sthilaire.commander` | data.js:191 | Gen. de division Louis Vincent de Saint-Hilaire | unchecked |  |
-| `FORMATIONS.sthilaire.staff` | data.js:192 | Brigades: Morand · Thiébault · Varé | unchecked |  |
+| `FORMATIONS.sthilaire.desig` | data.js:190 | 1re Div., IV Corps | fact | alombert4_1908.p726-728.fourth-corps-generals; sokolov2006.p186-188.soult-davout-generals |
+| `FORMATIONS.sthilaire.commander` | data.js:191 | Gen. de division Louis Vincent de Saint-Hilaire | fact | alombert4_1908.p726-728.fourth-corps-generals; sokolov2006.p186-188.soult-davout-generals; six1934.t2.p413-414.saint-hilaire |
+| `FORMATIONS.sthilaire.staff` | data.js:192 | Brigades: Morand · Thiébault · Varé | fact | alombert4_1908.p726-728.fourth-corps-generals; sokolov2006.p186-188.soult-davout-generals; six1934.t2.p223-224.morand; six1934.t2.p493.thiebault; six1934.t2.p532.vare |
 | `FORMATIONS.sthilaire.strengthNote` | data.js:193 | about 6,600, this map's working figure, not from a source read; Sokolov counts 8,128 present on 22 November, Varé's brigade (the 43e and 55… | attributed | sokolov2006.p186-187.iv-corps |
-| `FORMATIONS.sthilaire.role` | data.js:194 | Right-hand assault division against the Pratzeberg; later the hinge of the wheel south. | unchecked |  |
-| `FORMATIONS.vandamme.desig` | data.js:208 | 2e Div., IV Corps | unchecked |  |
-| `FORMATIONS.vandamme.commander` | data.js:209 | Gen. de division Dominique Vandamme | unchecked |  |
-| `FORMATIONS.vandamme.staff` | data.js:210 | 43e and 55e de Ligne attached from Saint-Hilaire | unchecked |  |
+| `FORMATIONS.sthilaire.role` | data.js:194 | Right-hand assault division against the Pratzeberg; later the hinge of the wheel south. | interpretation | thieb.p467.pointe-du-jour; thiebault3_1894.p462-463.augezd-sokolnitz; six1934.t2.p413-414.saint-hilaire |
+| `FORMATIONS.vandamme.desig` | data.js:208 | 2e Div., IV Corps | fact | alombert4_1908.p726-728.fourth-corps-generals; sokolov2006.p186-188.soult-davout-generals |
+| `FORMATIONS.vandamme.commander` | data.js:209 | Gen. de division Dominique Vandamme | fact | alombert4_1908.p726-728.fourth-corps-generals; sokolov2006.p186-188.soult-davout-generals; six1934.t2.p528.vandamme |
+| `FORMATIONS.vandamme.staff` | data.js:210 | 43e and 55e de Ligne attached from Saint-Hilaire | disputed | thieb.p467.pointe-du-jour (Varé's whole brigade was to follow Vandamme); thiebault3_1894.p462-463.augezd-sokolnitz (Varé's whole brigade was to follow Vandamme); relation1831.p212-221.vare-regiments (the 55e alone; the 43e stayed with Saint-Hilaire); ducasse1870.p154-156.vandamme-division |
 | `FORMATIONS.vandamme.strengthNote` | data.js:211 | about 6,700, this map's working figure, not from a source read; Sokolov counts 7,913 present on 22 November (its lines add to 7,895), witho… | attributed | sokolov2006.p186-187.iv-corps |
-| `FORMATIONS.vandamme.role` | data.js:212 | Left-hand assault division against Stare Vinohrady; receives the Russian Guard counterattack. | unchecked |  |
-| `FORMATIONS.legrand.desig` | data.js:225 | 3e Div., IV Corps | unchecked |  |
-| `FORMATIONS.legrand.commander` | data.js:226 | Gen. de division Claude Legrand | unchecked |  |
+| `FORMATIONS.vandamme.role` | data.js:212 | Left-hand assault division against Stare Vinohrady; receives the Russian Guard counterattack. | disputed | segur1873.p469.grenadiers-duroc (the Russian Guard's cavalry struck Vandamme's men); stutterheim1806de.p68-69.guard-line (it struck a French line near Blasowitz, after Bernadotte's corps took the village); thiers1847.p312-313.stari-winobradi |
+| `FORMATIONS.legrand.desig` | data.js:225 | 3e Div., IV Corps | fact | alombert4_1908.p726-728.fourth-corps-generals; sokolov2006.p186-188.soult-davout-generals |
+| `FORMATIONS.legrand.commander` | data.js:226 | Gen. de division Claude Legrand | fact | alombert4_1908.p726-728.fourth-corps-generals; sokolov2006.p186-188.soult-davout-generals; six1934.t2.p98.legrand |
 | `FORMATIONS.legrand.staff` | data.js:227 | Brigades: Merle · Levasseur (Sokolov, 22 November); the situation of 28 October gives Levasseur, Merle and Brouard. Duffy and Smith (Smith … | attributed | sokolov2006.p186-187.iv-corps; duffy1977.p179-185.oob |
 | `FORMATIONS.legrand.strengthNote` | data.js:228 | about 7,000, this map's working figure, not from a source read; 7,361 present on 22 November (Sokolov); 5,000 to 6,000 in Stutterheim (1806) | disputed | sokolov2006.p186-187.iv-corps (7,361 present on 22 November); stutterheim1806de.p72.legrand-5-6000 (5,000 to 6,000) |
 | `FORMATIONS.legrand.role` | data.js:229 | Two brigades, one in reserve by a French note of 1806, cover roughly five kilometres of the lower Goldbach. | attributed | stutterheim1806fr2.p112.note10-legrand |
-| `FORMATIONS.c_iii.desig` | data.js:247 | III Corps | unchecked |  |
-| `FORMATIONS.c_iii.commander` | data.js:248 | Marshal Louis-Nicolas Davout | unchecked |  |
+| `FORMATIONS.c_iii.desig` | data.js:247 | III Corps | fact | alombert4_1908.p722-724.third-corps-generals; sokolov2006.p186-188.soult-davout-generals |
+| `FORMATIONS.c_iii.commander` | data.js:248 | Marshal Louis-Nicolas Davout | fact | alombert4_1908.p722-724.third-corps-generals; sokolov2006.p186-188.soult-davout-generals; six1934.t1.p296-297.davout |
 | `FORMATIONS.c_iii.strengthNote` | data.js:249 | 5,300, Sokolov's estimate for 2 December from the returns of 22 November (Friant 7,037 and Bourcier 1,900 on 22 November, presumed 3,800 an… | disputed | sokolov2006.p188-189.davout (5,300 presumed; Friant 3,500-4,000 and Bourcier 1,200-1,500 after the march); thiers1845.p310.seven-eight-thousand (Friant reduced to 6,000 at most); duffy1977.p179-185.oob (Friant 3,800 with 9 guns, Bourcier 2,500 with 3, by nominal establishment) |
 | `FORMATIONS.c_iii.role` | data.js:250 | Holds the extreme right for most of the morning against forces several times its number: Thiers gives seven to eight thousand foot, with th… | derived | thiers1845.p310.seven-eight-thousand; davout1885.no123.p192-193.plus-belle-resistance |
-| `FORMATIONS.c_iii.note` | data.js:252 | Caffarelli's division, normally of III Corps, fought under Lannes on the opposite flank. | unchecked |  |
-| `FORMATIONS.friant.desig` | data.js:254 | 2e Div., III Corps | unchecked |  |
-| `FORMATIONS.friant.commander` | data.js:255 | Gen. de division Louis Friant | unchecked |  |
-| `FORMATIONS.friant.staff` | data.js:256 | Brigades: Kister · Lochet · Heudelet | unchecked |  |
+| `FORMATIONS.c_iii.note` | data.js:252 | Caffarelli's division, normally of III Corps, fought under Lannes on the opposite flank. | fact | alombert4_1908.p722-724.third-corps-generals; sokolov2006.p183-185.lannes-bernadotte-generals; corr11.9541.p449; six1934.t1.p178.caffarelli |
+| `FORMATIONS.friant.desig` | data.js:254 | 2e Div., III Corps | fact | alombert4_1908.p722-724.third-corps-generals; sokolov2006.p186-188.soult-davout-generals |
+| `FORMATIONS.friant.commander` | data.js:255 | Gen. de division Louis Friant | fact | alombert4_1908.p722-724.third-corps-generals; sokolov2006.p186-188.soult-davout-generals; six1934.t1.p471.friant |
+| `FORMATIONS.friant.staff` | data.js:256 | Brigades: Kister · Lochet · Heudelet | fact | sokolov2006.p186-188.soult-davout-generals; six1934.t2.p9.kister; six1934.t2.p128.lochet; six1934.t1.p573.heudelet; alombert4_1908.p722-724.third-corps-generals |
 | `FORMATIONS.friant.strengthNote` | data.js:257 | 3,800, Sokolov's estimate for 2 December: 7,037 under arms on 22 November, and after the march no more than 3,500-4,000 at Davout's disposa… | disputed | sokolov2006.p188-189.davout (3,800 presumed, no more than 3,500-4,000); thiers1845.p310.seven-eight-thousand (6,000 at most); duffy1977.p179-185.oob (3,800 with 9 guns) |
-| `FORMATIONS.friant.role` | data.js:258 | Arrives straight from the march and counterattacks without resting. | unchecked |  |
-| `FORMATIONS.bourcier.desig` | data.js:273 | 4e Div. Dragons | unchecked |  |
-| `FORMATIONS.bourcier.commander` | data.js:274 | Gen. de division François Bourcier | unchecked |  |
+| `FORMATIONS.friant.role` | data.js:258 | Arrives straight from the march and counterattacks without resting. | attributed | davout1885.no123.p192-193 |
+| `FORMATIONS.bourcier.desig` | data.js:273 | 4e Div. Dragons | fact | alombert4_1908.p739-743.cavalry-reserve-generals; sokolov2006.p186-188.soult-davout-generals |
+| `FORMATIONS.bourcier.commander` | data.js:274 | Gen. de division François Bourcier | fact | alombert4_1908.p739-743.cavalry-reserve-generals; sokolov2006.p186-188.soult-davout-generals; six1934.t1.p141.bourcier |
 | `FORMATIONS.bourcier.strengthNote` | data.js:275 | 1,500 sabres, Sokolov's estimate for 2 December: 1,900 on 22 November, and no more than 1,200-1,500 at Davout's disposal after the march; o… | disputed | sokolov2006.p188-189.davout (1,500 presumed, no more than 1,200-1,500); duffy1977.p179-185.oob (2,500 with 3 guns) |
-| `FORMATIONS.bourcier.role` | data.js:276 | Covers Davout's open southern flank and the Vienna road. | unchecked |  |
-| `FORMATIONS.c_v.desig` | data.js:288 | V Corps | unchecked |  |
-| `FORMATIONS.c_v.commander` | data.js:289 | Marshal Jean Lannes | unchecked |  |
+| `FORMATIONS.bourcier.role` | data.js:276 | Covers Davout's open southern flank and the Vienna road. | interpretation | davout1885.no127.p203-206.bourcier-right-friant-menitz |
+| `FORMATIONS.c_v.desig` | data.js:288 | V Corps | fact | alombert4_1908.p730-732.fifth-corps-generals; sokolov2006.p183-185.lannes-bernadotte-generals |
+| `FORMATIONS.c_v.commander` | data.js:289 | Marshal Jean Lannes | fact | alombert4_1908.p730-732.fifth-corps-generals; sokolov2006.p183-185.lannes-bernadotte-generals; six1934.t2.p53-54.lannes |
 | `FORMATIONS.c_v.strengthNote` | data.js:290 | about 13,800: Sokolov's estimate for Lannes on 2 December, from 13,673 on 22 November; Duffy's order of battle has 12,700 with 20 guns (197… | attributed | sokolov2006.p193.guard-totals-source; sokolov2006.p183-184.v-corps-17e; duffy1977.p179-185.oob |
-| `FORMATIONS.c_v.role` | data.js:291 | Holds and then advances along the Brünn–Olmütz highway; forbidden to press too hard early. | unchecked |  |
-| `FORMATIONS.caffarelli.desig` | data.js:294 | 1re Div., III Corps, with V Corps | unchecked |  |
-| `FORMATIONS.caffarelli.commander` | data.js:295 | Gen. de division Marie-François de Caffarelli du Falga | unchecked |  |
-| `FORMATIONS.caffarelli.staff` | data.js:296 | Attached from III Corps for the battle | unchecked |  |
-| `FORMATIONS.caffarelli.note` | data.js:297 | Its number: the 1st division of III Corps in the situation of 28 October 1805, then under Bisson (Alombert and Colin, t. IV, pp. 723-724); … | unchecked |  |
+| `FORMATIONS.c_v.role` | data.js:291 | Holds and then advances along the Brünn–Olmütz highway; forbidden to press too hard early. | attributed | mikhailovsky1844.p197.lannes-on-the-defensive; mikhailovsky1846.p239.orders-2 |
+| `FORMATIONS.caffarelli.desig` | data.js:294 | 1re Div., III Corps, with V Corps | fact | sokolov2006.p183-185.lannes-bernadotte-generals; alombert4_1908.p722-724.third-corps-generals; six1934.t1.p178.caffarelli |
+| `FORMATIONS.caffarelli.commander` | data.js:295 | Gen. de division Marie-François de Caffarelli du Falga | fact | sokolov2006.p183-185.lannes-bernadotte-generals; alo.p69.caffarelli; six1934.t1.p178.caffarelli |
+| `FORMATIONS.caffarelli.staff` | data.js:296 | Attached from III Corps for the battle | fact | sokolov2006.p183-185.lannes-bernadotte-generals; corr11.9541.p449 |
+| `FORMATIONS.caffarelli.note` | data.js:297 | Its number: the 1st division of III Corps in the situation of 28 October 1805, then under Bisson (Alombert and Colin, t. IV, pp. 723-724); … | attributed | alombert4_1908.p722-724.third-corps-generals; alo.p69.caffarelli; sokolov2006.p183-185.lannes-bernadotte-generals |
 | `FORMATIONS.caffarelli.strengthNote` | data.js:298 | about 6,500 | attributed | sokolov2006.p183-184.v-corps-17e |
-| `FORMATIONS.suchet.desig` | data.js:310 | 3e Div., V Corps | unchecked |  |
-| `FORMATIONS.suchet.commander` | data.js:311 | Gen. de division Louis-Gabriel Suchet | unchecked |  |
+| `FORMATIONS.suchet.desig` | data.js:310 | 3e Div., V Corps | fact | alombert4_1908.p730-732.fifth-corps-generals; sokolov2006.p183-185.lannes-bernadotte-generals |
+| `FORMATIONS.suchet.commander` | data.js:311 | Gen. de division Louis-Gabriel Suchet | fact | alombert4_1908.p730-732.fifth-corps-generals; sokolov2006.p183-185.lannes-bernadotte-generals; six1934.t2.p481-482.suchet |
 | `FORMATIONS.suchet.note` | data.js:312 | Its number in V Corps: the two French returns of October 1805 read number it the 3rd (the situation of V Corps of 26 October and the situat… | attributed | alo.p732.suchet; sokolov2006.p183-185.v-and-i-corps |
 | `FORMATIONS.suchet.strengthNote` | data.js:313 | about 7,000: Sokolov's estimate for the day, from 6,827 on 22 November (t. II, p. 183); 6,977 fit to fight on 6 November (Alombert and Coli… | attributed | sokolov2006.p183-184.v-corps-17e; alombert4.p765 |
-| `FORMATIONS.santon.desig` | data.js:330 | 17e Légère with the Santon battery | unchecked |  |
-| `FORMATIONS.santon.commander` | data.js:331 | Gen. de brigade Michel Claparède | unchecked |  |
-| `FORMATIONS.santon.strengthNote` | data.js:332 | about 1,600 infantry of the 17e Légère with 18 guns, this map's working figure (Tvarožná municipal history); Duffy's order of battle names … | unchecked |  |
+| `FORMATIONS.santon.desig` | data.js:330 | 17e Légère with the Santon battery | fact | corr11.p441-449.santon-17e; sokolov2006.p183-184.v-corps-17e |
+| `FORMATIONS.santon.commander` | data.js:331 | Gen. de brigade Michel Claparède | fact | six1934.t1.p240.claparede; alombert4_1908.p730-732.fifth-corps-generals; sokolov2006.p183-184.v-corps-17e |
+| `FORMATIONS.santon.strengthNote` | data.js:332 | about 1,600 infantry of the 17e Légère with 18 guns, this map's working figure, found on no page read; Duffy's order of battle names the 17… | attributed | sokolov2006.p183-184.v-corps-17e; duffy1977.p179-185.oob; alombert4_1908.p732.suchet-17e; mat.p100-101.santon |
 | `FORMATIONS.santon.role` | data.js:333 | The anchor of the French left. Its slopes were scarped on the enemy's side (Ségur) and the crest entrenched before the battle. | attributed | segur1877.p444; corr11.p441-449.santon-17e |
-| `FORMATIONS.c_cav.desig` | data.js:340 | Réserve de cavalerie | unchecked |  |
-| `FORMATIONS.c_cav.commander` | data.js:341 | Marshal Joachim Murat | unchecked |  |
+| `FORMATIONS.c_cav.desig` | data.js:340 | Réserve de cavalerie | fact | alombert4_1908.p739-743.cavalry-reserve-generals; sokolov2006.p189-193.murat-guard-generals |
+| `FORMATIONS.c_cav.commander` | data.js:341 | Marshal Joachim Murat | fact | alombert4_1908.p739-743.cavalry-reserve-generals; sokolov2006.p189-193.murat-guard-generals; six1934.t2.p242-243.murat |
 | `FORMATIONS.c_cav.strengthNote` | data.js:342 | 7,100 sabres, Sokolov's estimate for 2 December (8,729 on 22 November); 7,400 in Duffy's order of battle (1977, p. 181), which gives the re… | attributed | sokolov2006.p193.guard-totals-source; sokolov2006.p190-191.cavalry; duffy1977.p179-185.oob |
-| `FORMATIONS.c_cav.role` | data.js:343 | Operates between Lannes and Soult; fights the cavalry battle in the north. | unchecked |  |
-| `FORMATIONS.c_cav.note` | data.js:345 | Beaumont's dragoon division was also with the reserve but is not plotted separately, because no position for it can be given with confidenc… | unchecked |  |
-| `FORMATIONS.kellermann.desig` | data.js:347 | Div. Cavalerie Légère | unchecked |  |
-| `FORMATIONS.kellermann.commander` | data.js:348 | Gen. de division François Étienne Kellermann | unchecked |  |
+| `FORMATIONS.c_cav.role` | data.js:343 | Operates between Lannes and Soult; fights the cavalry battle in the north. | fact | corr11_1863.p442.murat-between; corr11_1863.p449.cavalry-divisions |
+| `FORMATIONS.c_cav.note` | data.js:345 | Beaumont's dragoon division was also with the reserve but is not plotted separately, because no position for it can be given with confidenc… | attributed | corr11_1863.p449.cavalry-divisions; sokolov2006.p189-193.murat-guard-generals; alombert4_1908.p715-717.first-corps-generals; six1934.t2.p2-3.kellermann; six1934.t1.p67-68.beaumont |
+| `FORMATIONS.kellermann.desig` | data.js:347 | Div. Cavalerie Légère | fact | sokolov2006.p189-193.murat-guard-generals; alombert4_1908.p715-717.first-corps-generals; six1934.t2.p2-3.kellermann |
+| `FORMATIONS.kellermann.commander` | data.js:348 | Gen. de division François Étienne Kellermann | fact | alombert4_1908.p715-717.first-corps-generals; sokolov2006.p189-193.murat-guard-generals; six1934.t2.p2-3.kellermann |
 | `FORMATIONS.kellermann.strengthNote` | data.js:349 | 1,500, Sokolov's estimate for 2 December: 2,021 under arms on 22 November (t. II, p. 191). Until the final audits' Stage 2 this map drew 2,… | attributed | sokolov2006.p190-191.cavalry |
-| `FORMATIONS.nansouty.desig` | data.js:357 | 1re Div. Cuirassiers | unchecked |  |
-| `FORMATIONS.nansouty.commander` | data.js:358 | Gen. de division Étienne de Nansouty | unchecked |  |
+| `FORMATIONS.nansouty.desig` | data.js:357 | 1re Div. Cuirassiers | fact | alombert4_1908.p739-743.cavalry-reserve-generals; sokolov2006.p189-193.murat-guard-generals; six1934.t2.p249.nansouty |
+| `FORMATIONS.nansouty.commander` | data.js:358 | Gen. de division Étienne de Nansouty | fact | alombert4_1908.p739-743.cavalry-reserve-generals; sokolov2006.p189-193.murat-guard-generals; six1934.t2.p249.nansouty |
 | `FORMATIONS.nansouty.strengthNote` | data.js:359 | 1,300, Sokolov's estimate for 2 December: 1,496 on 22 November, the six regiments 1,387 (derived) and 92 gunners (t. II, p. 189). Duffy's o… | attributed | sokolov2006.p190-191.cavalry |
-| `FORMATIONS.dhautpoul.desig` | data.js:367 | 2e Div. Cuirassiers | unchecked |  |
-| `FORMATIONS.dhautpoul.commander` | data.js:368 | Gen. de division Jean-Joseph d'Hautpoul | unchecked |  |
+| `FORMATIONS.dhautpoul.desig` | data.js:367 | 2e Div. Cuirassiers | fact | alombert4_1908.p739-743.cavalry-reserve-generals; sokolov2006.p189-193.murat-guard-generals; six1934.t1.p563-564.hautpoul |
+| `FORMATIONS.dhautpoul.commander` | data.js:368 | Gen. de division Jean-Joseph d'Hautpoul | fact | alombert4_1908.p739-743.cavalry-reserve-generals; sokolov2006.p189-193.murat-guard-generals; six1934.t1.p563-564.hautpoul |
 | `FORMATIONS.dhautpoul.strengthNote` | data.js:369 | 1,100, Sokolov's estimate for 2 December: 1,136 under arms on 22 November (t. II, p. 190). Until the final audits' Stage 2 this map drew 1,… | attributed | sokolov2006.p190-191.cavalry |
-| `FORMATIONS.walther.desig` | data.js:376 | Div. Dragons | unchecked |  |
-| `FORMATIONS.walther.commander` | data.js:377 | Gen. de division Frédéric Walther | unchecked |  |
+| `FORMATIONS.walther.desig` | data.js:376 | Div. Dragons | fact | alombert4_1908.p739-743.cavalry-reserve-generals; sokolov2006.p189-193.murat-guard-generals; six1934.t2.p564-565.walther |
+| `FORMATIONS.walther.commander` | data.js:377 | Gen. de division Frédéric Walther | fact | alombert4_1908.p739-743.cavalry-reserve-generals; sokolov2006.p189-193.murat-guard-generals; six1934.t2.p564-565.walther |
 | `FORMATIONS.walther.strengthNote` | data.js:378 | 1,200, Sokolov's estimate for 2 December: 1,340 under arms on 22 November (t. II, p. 190). Until the final audits' Stage 2 this map drew 1,… | attributed | sokolov2006.p190-191.cavalry |
-| `FORMATIONS.c_i.desig` | data.js:385 | I Corps | unchecked |  |
-| `FORMATIONS.c_i.commander` | data.js:386 | Marshal Jean-Baptiste Bernadotte | unchecked |  |
+| `FORMATIONS.c_i.desig` | data.js:385 | I Corps | fact | alombert4_1908.p715-717.first-corps-generals; sokolov2006.p183-185.lannes-bernadotte-generals |
+| `FORMATIONS.c_i.commander` | data.js:386 | Marshal Jean-Baptiste Bernadotte | fact | alombert4_1908.p715-717.first-corps-generals; sokolov2006.p183-185.lannes-bernadotte-generals; six1934.t1.p81-82.bernadotte |
 | `FORMATIONS.c_i.strengthNote` | data.js:387 | 11,500, Sokolov's estimate for 2 December (11,642 on 22 November); 13,000 with 24 guns in Duffy's order of battle (1977, p. 179). Until the… | attributed | sokolov2006.p193.guard-totals-source; duffy1977.p179-185.oob |
 | `FORMATIONS.c_i.role` | data.js:388 | The centre, between Murat's cavalry and Soult, in the 30th Bulletin, Stutterheim and Marbot; no source read calls it the general reserve. W… | disputed | corr11_1863.p449.centre (the centre); stut.p41.centre (the centre); marbot1891.p260.centre-ravine (the centre, with Soult's troops); schoenhals1873.p158.line (the centre, forward of Schlapanitz); savary1828.p200-201.placement (in the second line behind Soult); mikhailovsky1844.p172.night-move (across the brook since the evening before); sokolov2006.p53.guard-drouet; thiebault3_1894.p466.second-reading |
-| `FORMATIONS.c_i.note` | data.js:389 | No source read calls the corps the general reserve. The 30th Bulletin gives Bernadotte the command of the centre, with Rivaud's division on… | unchecked |  |
-| `FORMATIONS.rivaud.desig` | data.js:392 | 1re or 2e Div., I Corps | unchecked |  |
-| `FORMATIONS.rivaud.commander` | data.js:393 | Gen. de division Olivier Rivaud | unchecked |  |
+| `FORMATIONS.c_i.note` | data.js:389 | No account of the time read calls the corps the general reserve. The 30th Bulletin gives Bernadotte the command of the centre, with Rivaud'… | attributed | corr11_1863.p449.centre; stut.p41.centre; md1846.p238-239.eight; marbot.p260.centre-sun; thiebault3_1894.p466.second-reading; thiebault3_1894.p504.second-reading; materialien1806.p93.note-l; materialien1806.heading.french-officer; savary1828.p205-208.bernadotte-division |
+| `FORMATIONS.rivaud.desig` | data.js:392 | 1re or 2e Div., I Corps | disputed | alo.p716-717.i-corps (the 2nd, in the return of 28 October); sokolov2006.p183-185.lannes-bernadotte-generals (the 1st, for the day of the battle); six1934.t2.p373-374.rivaud (the 1st, since 17 September) |
+| `FORMATIONS.rivaud.commander` | data.js:393 | Gen. de division Olivier Rivaud | fact | alombert4_1908.p715-717.first-corps-generals; sokolov2006.p183-185.lannes-bernadotte-generals; six1934.t2.p373-374.rivaud |
 | `FORMATIONS.rivaud.strengthNote` | data.js:394 | 5,200, this map's working figure at Sokolov's return of 22 November, 5,216 under arms (t. II, pp. 183-185): a strength that could only have… | attributed | sokolov2006.p183-185.v-and-i-corps |
-| `FORMATIONS.rivaud.note` | data.js:395 | Its number in I Corps differs between two French returns of October 1805, neither of 2 December: the situation of 28 October numbers Rivaud… | unchecked |  |
-| `FORMATIONS.drouet.desig` | data.js:404 | 2e or 1re Div., I Corps | unchecked |  |
-| `FORMATIONS.drouet.commander` | data.js:405 | Gen. de division Jean-Baptiste Drouet d'Erlon | unchecked |  |
+| `FORMATIONS.rivaud.note` | data.js:395 | Its number in I Corps differs between two French returns of October 1805, neither of 2 December: the situation of 28 October numbers Rivaud… | attributed | alo.p716-717.i-corps; alo.p762.i-corps; sokolov2006.p183-185.v-and-i-corps; thiebault3_1894.p463-464.second-reading; thiebault3_1894.p466.second-reading; six1934.t2.p373-374.rivaud |
+| `FORMATIONS.drouet.desig` | data.js:404 | 2e or 1re Div., I Corps | disputed | sokolov2006.p183-185.lannes-bernadotte-generals (the 2nd, for the day of the battle); six1934.t1.p372-373.drouet (the 2nd, since 17 September); alo.p716-717.i-corps (the 1st, in the return of 28 October) |
+| `FORMATIONS.drouet.commander` | data.js:405 | Gen. de division Jean-Baptiste Drouet d'Erlon | fact | alombert4_1908.p715-717.first-corps-generals; sokolov2006.p183-185.lannes-bernadotte-generals; six1934.t1.p372-373.drouet |
 | `FORMATIONS.drouet.strengthNote` | data.js:406 | 6,300, this map's working figure at Sokolov's return of 22 November, 6,318 under arms (t. II, pp. 183-185): a strength that could only have… | attributed | sokolov2006.p183-185.v-and-i-corps |
-| `FORMATIONS.drouet.note` | data.js:407 | Its number in I Corps differs between two French returns of October 1805, neither of 2 December: the 2nd division in the force return of 26… | unchecked |  |
-| `FORMATIONS.c_gd.desig` | data.js:416 | Garde impériale | unchecked |  |
-| `FORMATIONS.c_gd.commander` | data.js:417 | Marshal Jean-Baptiste Bessières | unchecked |  |
+| `FORMATIONS.drouet.note` | data.js:407 | Its number in I Corps differs between two French returns of October 1805, neither of 2 December: the 2nd division in the force return of 26… | attributed | alo.p762.i-corps; alo.p716-717.i-corps; sokolov2006.p183-185.v-and-i-corps; thiebault3_1894.p463-464.second-reading; thiebault3_1894.p466.second-reading; six1934.t1.p372-373.drouet |
+| `FORMATIONS.c_gd.desig` | data.js:416 | Garde impériale | fact | alombert4_1908.p744-745.imperial-guard; sokolov2006.p189-193.murat-guard-generals |
+| `FORMATIONS.c_gd.commander` | data.js:417 | Marshal Jean-Baptiste Bessières | fact | alombert4_1908.p744-745.imperial-guard; sokolov2006.p189-193.murat-guard-generals; six1934.t1.p94.bessieres |
 | `FORMATIONS.c_gd.strengthNote` | data.js:418 | about 5,500, Sokolov's estimate for 2 December from the returns of 22 November. No return read gives its guns on the day: the 30th Bulletin… | attributed | corr11.9541.p450; schoenhals1873.p158-159.reserve-guns-columns; sokolov2006.p70.couin-24; sokolov2006.p193.guard-totals-source; schoenhals1873.p5.bulletins |
 | `FORMATIONS.c_gd.role` | data.js:419 | Held in reserve with the Emperor and the grenadiers (the 30th Bulletin); its cavalry charges and breaks the Russian Guard, its artillery fi… | disputed | corr11_1863.p450.reserve-defined; schoenhals1873.p169.guard-infantry-not-engaged (the Guard infantry not engaged); coignet1909.p122.second-line (the Guard broke the Russian second line in the attack on the Pratzen (Coignet)); segur1873.p471-472.guard-guns; coignet1909.p121-123.guard-followed (not engaged against the Russian Guard (Coignet)); corr11_1863.p451.guard-centre-reserve (the reserve not engaged) |
-| `FORMATIONS.guard_inf.desig` | data.js:422 | Infanterie de la Garde | unchecked |  |
-| `FORMATIONS.guard_inf.commander` | data.js:423 | Grenadiers and Chasseurs à pied | unchecked |  |
-| `FORMATIONS.guard_inf.staff` | data.js:424 | With the Grenadiers of the Italian Royal Guard | unchecked |  |
+| `FORMATIONS.guard_inf.desig` | data.js:422 | Infanterie de la Garde | fact | sokolov2006.p189-193.murat-guard-generals; alombert4_1908.p744-745.imperial-guard |
+| `FORMATIONS.guard_inf.commander` | data.js:423 | Gen. de brigade Jérôme Soulès | attributed | sokolov2006.p189-193.murat-guard-generals; six1934.t2.p470.soules |
+| `FORMATIONS.guard_inf.staff` | data.js:424 | Grenadiers and Chasseurs à pied; Italian Royal Guard | fact | alombert4_1908.p744-745.imperial-guard; sokolov2006.p189-193.murat-guard-generals |
 | `FORMATIONS.guard_inf.strengthNote` | data.js:425 | 3,000, this map's working figure, below Sokolov's return of 22 November: the foot chasseurs 1,270, the foot grenadiers 1,346 and the Italia… | attributed | sokolov2006.p193.guard-totals-source |
-| `FORMATIONS.guard_cav.desig` | data.js:434 | Cavalerie de la Garde | unchecked |  |
-| `FORMATIONS.guard_cav.commander` | data.js:435 | Marshal Bessières; charge led by Gen. Rapp | unchecked |  |
-| `FORMATIONS.guard_cav.staff` | data.js:436 | Horse Grenadiers, Chasseurs à cheval, Mamelukes | unchecked |  |
+| `FORMATIONS.guard_cav.desig` | data.js:434 | Cavalerie de la Garde | fact | alombert4_1908.p744-745.imperial-guard; sokolov2006.p189-193.murat-guard-generals |
+| `FORMATIONS.guard_cav.commander` | data.js:435 | Marshal Bessières; charge led by Gen. Rapp | fact | corr11_1863.p451.guard-centre-reserve; corr11.9541.p452.rapp-repnin; rapp1823.p60-61.guard-charge; six1934.t1.p94.bessieres; six1934.t2.p347.rapp; six1934.t2.p267.ordener; sokolov2006.p189-193.murat-guard-generals |
+| `FORMATIONS.guard_cav.staff` | data.js:436 | Horse Grenadiers, Chasseurs à cheval, Mamelukes | fact | alombert4_1908.p744-745.imperial-guard; sokolov2006.p189-193.murat-guard-generals |
 | `FORMATIONS.guard_cav.strengthNote` | data.js:437 | 1,000, this map's working figure at Sokolov's return of 22 November: the horse chasseurs 376, the Mamelukes 48 and the horse grenadiers 599… | attributed | sokolov2006.p193.guard-totals-source |
-| `FORMATIONS.c_gren.desig` | data.js:444 | Div. de Grenadiers | unchecked |  |
-| `FORMATIONS.c_gren.commander` | data.js:445 | Gen. de division Nicolas Oudinot | unchecked |  |
+| `FORMATIONS.c_gren.desig` | data.js:444 | Div. de Grenadiers | fact | corr11_1863.p442.dispositions-ic; sokolov2006.p189-193.murat-guard-generals; six1934.t2.p275-276.oudinot |
+| `FORMATIONS.c_gren.commander` | data.js:445 | Gen. de division Nicolas Oudinot | disputed | stutterheim1806fr.p77.oudinot-retabli (Oudinot, recovered from his wound, had taken the command again); six1934.t1.p411.duroc (Duroc, who had replaced the wounded Oudinot); six1934.t2.p275-276.oudinot (Duroc, who had replaced the wounded Oudinot); corr11_1863.p450.reserve-defined (Oudinot's grenadiers, part of them under Duroc); sokolov2006.p189-193.murat-guard-generals (Oudinot) |
 | `FORMATIONS.c_gren.staff` | data.js:446 | Oudinot, recovered, in command (Stutterheim); Duroc led part | attributed | stutterheim1806fr.p77.oudinot-retabli; corr11_1863.p450.reserve-defined; segur1873.p469.grenadiers-duroc; schoenhals1873.p158.line; corr11_1863.p442.dispositions-ic |
 | `FORMATIONS.c_gren.strengthNote` | data.js:447 | about 5,500 to 5,700 (5,700 is Sokolov's estimate for 2 December; 5,016 present on 22 November); elite companies drawn from regiments on ga… | attributed | schoenhals1873.p158-159.reserve-guns-columns; corr11.9541.p450; sokolov2006.p192.murat-grenadiers; sokolov2006.p193.guard-totals-source; schoenhals1873.p5.bulletins |
 | `FORMATIONS.c_gren.role` | data.js:448 | General reserve with the Guard in the 30th Bulletin; Napoleon's dispositions put the grenadiers under Lannes's orders. It joins the wheel s… | attributed | corr11_1863.p450.reserve-defined; corr11_1863.p442.dispositions-ic; schoenhals1873.p158.line; savary1828.p205-208.bernadotte-division; stutterheim1806de.p42.reserve-turas |
-| `FORMATIONS.ahq.desig` | data.js:461 | Allied H.Q. | unchecked |  |
-| `FORMATIONS.ahq.commander` | data.js:462 | Gen. Mikhail Kutuzov (commander-in-chief in name) | unchecked |  |
-| `FORMATIONS.ahq.staff` | data.js:463 | Tsar Alexander I and Emperor Francis II (Francis I of Austria) present; plan by Gen. Franz von Weyrother | unchecked |  |
+| `FORMATIONS.ahq.desig` | data.js:461 | Allied H.Q. | design |  |
+| `FORMATIONS.ahq.commander` | data.js:462 | Gen. Mikhail Kutuzov (commander-in-chief in name) | disputed | sokolov2006.p194-195.allied-headquarters-left (commander formally, the Tsar in fact); materialien1806.p98.kutusof-command (commander over the whole army, not guided by the Tsar) |
+| `FORMATIONS.ahq.staff` | data.js:463 | Tsar Alexander I and Emperor Francis II (Francis I of Austria) present; plan by Gen. Franz von Weyrother | fact | sokolov2006.p194-195.allied-headquarters-left; md1844.p181.fourth-column; sokolov2006.p36.allies-and-orders; kutuzov1951.p545.index-weyrother; martens8_1835.p497-498.abdication |
 | `FORMATIONS.ahq.army.men` | data.js:465 | about 83,600 | attributed | schoenhals1822.p267.strengths; schoenhals1873.p178.lich-bagration-recap; sokolov2006.p200.allied-totals; marbot1891.p263.totals |
 | `FORMATIONS.ahq.army.src` | data.js:465 | Schönhals 1822, 83,645; Duffy 1977, 80,000-87,000 with 278 pieces | attributed | schoenhals1822.p267.strengths; sokolov2006.p200.allied-totals; schoenhals1873.p178.lich-bagration-recap |
 | `FORMATIONS.ahq.role` | data.js:466 | Russian and Soviet accounts hold that Kutuzov opposed the plan and was overruled by the Tsar; at the council itself he reportedly dozed rat… | attributed | rbs1903.p653.tsar-orders-iv-column; thiers1847.p301-303.langeron-council; materialien1806.p107-108.kutusof-objects; materialien1806.p98.kutusof-command |
-| `FORMATIONS.ahq.note` | data.js:467 | Allied strength is variously given as 73,000–89,000 with 278–334 guns: Schönhals's table sums to 82,575, and Duffy gives 80,000-87,000 with… | unchecked |  |
-| `FORMATIONS.buxhowden.desig` | data.js:480 | Left Wing | unchecked |  |
-| `FORMATIONS.buxhowden.commander` | data.js:481 | Gen. Friedrich Wilhelm von Buxhowden | unchecked |  |
+| `FORMATIONS.ahq.note` | data.js:467 | Allied strength is variously given: Schönhals's table sums to 82,575, Sokolov has about 80,000 with 318 guns, then 330, and Duffy 80,000-87… | attributed | schoenhals1873.p178.lich-bagration-recap; sokolov2006.p200.allied-totals; corr11_1863.p452.allies-105000; duffy1977.textlayer.oob |
+| `FORMATIONS.buxhowden.desig` | data.js:480 | Left Wing | fact | sokolov2006.p194-195.allied-headquarters-left; stutterheim1806fr.p50-52.columns-1dec; kutuzov1951.p544.index-buxhowden |
+| `FORMATIONS.buxhowden.commander` | data.js:481 | Gen. Friedrich Wilhelm von Buxhowden | fact | stutterheim1806fr.p50-52.columns-1dec; schoenhals1873.p177-178.commands; kutuzov1951.p544.index-buxhowden; rbs1908.p449-450.buxhowden; hennerhyn1892.p31.buxhowden |
 | `FORMATIONS.buxhowden.strengthNote` | data.js:482 | Columns I–III with Kienmayer's advance guard: roughly 38,000–40,000 (Schönhals's table 38,480, Sokolov's 39,520, both by addition) | interpretation | schoenhals1873.p177.kienmayer; schoenhals1873.p178.lich-bagration-recap; sokolov2006.p194.kienmayer; sokolov2006.p195-197.columns; corr11_1863.p463-464.bulletin33-losses |
 | `FORMATIONS.buxhowden.role` | data.js:483 | Commands the whole southern attack. His own report has the news of the defeat behind him reach him between one and two in the afternoon; La… | attributed | kutuzov1951.p241-242.buxhowden |
-| `FORMATIONS.kienmayer.desig` | data.js:493 | Advance Guard, I Column | unchecked |  |
-| `FORMATIONS.kienmayer.commander` | data.js:494 | Feldmarschall-Leutnant Michael von Kienmayer | unchecked |  |
-| `FORMATIONS.kienmayer.staff` | data.js:495 | Grenz infantry (Broder Nr. 7, 1st and 2nd Szekler Nr. 14 and 15) with chevau-legers, hussars and Cossacks | unchecked |  |
+| `FORMATIONS.kienmayer.desig` | data.js:493 | Advance Guard, I Column | fact | schoenhals1873.p177-178.commands; sokolov2006.p194-195.allied-headquarters-left; duffy1977.p179-185.oob |
+| `FORMATIONS.kienmayer.commander` | data.js:494 | Feldmarschall-Leutnant Michael von Kienmayer | fact | schoenhals1873.p177-178.commands; sokolov2006.p194-195.allied-headquarters-left; kutuzov1951.p552.index-kienmayer |
+| `FORMATIONS.kienmayer.staff` | data.js:495 | Grenz infantry (Broder Nr. 7, 1st and 2nd Szekler Nr. 14 and 15) with chevau-legers, hussars and Cossacks | fact | schoenhals1873.p177.kienmayer; sokolov2006.p194-195.allied-headquarters-left; sokolov2006.p194.kienmayer |
 | `FORMATIONS.kienmayer.strengthNote` | data.js:496 | 6,340, used here, is Schönhals's table, its lines making about 3,400 foot and 2,940 horse (its total line prints 2,440 horses), with two ca… | disputed | schoenhals1873.p177.kienmayer (6,340 (its total line prints 2,440 horses)); sokolov2006.p194.kienmayer (6,380, with 12 guns); duffy1977.p179-185.oob (6,780 in its heading, its rows 3,440 foot and 3,440 horse) |
-| `FORMATIONS.kienmayer.role` | data.js:497 | Opens the battle. The Allied extreme left. | unchecked |  |
-| `FORMATIONS.dok.desig` | data.js:513 | I Column | unchecked |  |
-| `FORMATIONS.dok.commander` | data.js:514 | Lt.-Gen. Dmitry Dokhturov | unchecked |  |
+| `FORMATIONS.kienmayer.role` | data.js:497 | Opens the battle. The Allied extreme left. | fact | stut1806de.p49-52.telnitz |
+| `FORMATIONS.dok.desig` | data.js:513 | I Column | fact | stutterheim1806fr.p50-52.columns-1dec; schoenhals1873.p177-178.commands; sokolov2006.p194-195.allied-headquarters-left |
+| `FORMATIONS.dok.commander` | data.js:514 | Lt.-Gen. Dmitry Dokhturov | fact | stutterheim1806fr.p50-52.columns-1dec; schoenhals1873.p177-178.commands; sokolov2006.p194-195.allied-headquarters-left; kutuzov1951.p549.index-dokhturov |
 | `FORMATIONS.dok.strengthNote` | data.js:515 | 13,490, this map's working figure (13,240 infantry and 250 cavalry, a transcription no source read prints), with 64 guns: Sokolov has 13,80… | disputed | sokolov2006.p195-197.columns (13,800 infantry and 200 Cossacks with 64 guns); schoenhals1873.p177.iv-column (12,730 (13,730 on its sum line)); duffy1977.p179-185.oob (13,650 with 64 pieces) |
-| `FORMATIONS.dok.role` | data.js:516 | Main weight of the attack on Telnitz. | unchecked |  |
-| `FORMATIONS.lang.desig` | data.js:530 | II Column | unchecked |  |
-| `FORMATIONS.lang.commander` | data.js:531 | Lt.-Gen. Louis de Langeron | unchecked |  |
-| `FORMATIONS.lang.staff` | data.js:532 | A French émigré in Russian service | unchecked |  |
+| `FORMATIONS.dok.role` | data.js:516 | Main weight of the attack on Telnitz. | interpretation | stut1806de.p49-52.telnitz; stutterheim1806fr.p50-52.columns-1dec; sokolov2006.p195-197.columns |
+| `FORMATIONS.lang.desig` | data.js:530 | II Column | fact | stutterheim1806fr.p50-52.columns-1dec; schoenhals1873.p177-178.commands; sokolov2006.p194-195.allied-headquarters-left |
+| `FORMATIONS.lang.commander` | data.js:531 | Lt.-Gen. Louis de Langeron | fact | stutterheim1806fr.p50-52.columns-1dec; schoenhals1873.p177-178.commands; kutuzov1951.p554.index-langeron; rbs1914.p60-61.langeron |
+| `FORMATIONS.lang.staff` | data.js:532 | A French émigré in Russian service | fact | rbs1914.p60-61.langeron |
 | `FORMATIONS.lang.strengthNote` | data.js:533 | 11,700 with 30 guns, as Duffy's order of battle prints them (1977, p. 183); Schönhals's table gives 10,840 infantry, and so Sokolov, with 3… | disputed | duffy1977.p179-185.oob (11,700 with 30 light pieces); schoenhals1873.p177.iv-column (10,840); sokolov2006.p195-197.columns (10,840 infantry and 300 cavalry with 30 guns) |
 | `FORMATIONS.lang.role` | data.js:534 | Attacks Sokolnitz. Warned by Kamensky in Mikhailovsky-Danilevsky's account (citing Langeron's report), Langeron rode back and sent reinforc… | disputed | md1844.p188-189.kamensky-kursk (up to 1,600 men lost); sokolov2006.p62.kursk-two-battalions (two battalions); md1844.p186-187.kamensky~C1.10; schoenhals1873.p167.chapel-kamensky-kursk (left in reserve behind Sokolnitz) |
-| `FORMATIONS.kamensky.desig` | data.js:554 | Brigade, II Column | unchecked |  |
-| `FORMATIONS.kamensky.commander` | data.js:555 | Maj.-Gen. Sergey Kamensky | unchecked |  |
-| `FORMATIONS.kamensky.strengthNote` | data.js:556 | the Fanagoria Grenadier and Ryazhsk Musketeer regiments, as Mikhailovsky-Danilevsky names them (1844, pp. 167, 179, 187-189, 198, 205, p. 1… | unchecked |  |
+| `FORMATIONS.kamensky.desig` | data.js:554 | Brigade, II Column | fact | sokolov2006.p194-195.allied-headquarters-left; schoenhals1873.p177-178.commands |
+| `FORMATIONS.kamensky.commander` | data.js:555 | Maj.-Gen. Sergey Kamensky | fact | sokolov2006.p194-195.allied-headquarters-left; schoenhals1873.p177-178.commands; kutuzov1951.p551.index-kamensky |
+| `FORMATIONS.kamensky.strengthNote` | data.js:556 | the Fanagoria Grenadier and Ryazhsk Musketeer regiments, as Mikhailovsky-Danilevsky names them (1844, pp. 167, 179, 187-189, 198, 205, p. 1… | disputed | md1844.p186-187.kamensky~C1.10 (the Ryazhsk regiment, one of the brigade's own two); md1844.p256-257.tolstoy-corps (the Ryazhsk regiment, one of the brigade's own two); mat.p99.ryazan (the Ryazan regiment); duffy1977.p179-185.oob (the Ryazan regiment); stut.p64.rhiasky (two regiments sent to reinforce the brigade); thieb.p474.reinforced (two regiments sent to reinforce the brigade); schoenhals1873.p177.iv-column; sokolov2006.p195-197.columns |
 | `FORMATIONS.kamensky.role` | data.js:557 | Allied initiative on the plateau, but whose is disputed: turned about on its own commander's judgement in Mikhailovsky-Danilevsky, citing L… | disputed | md1844.p186-187.kamensky~C1.10 (Kamensky on his own judgement); schoenhals1873.p161.kamensky-langeron (Langeron sent the brigade); kutuzov1951.p262.buxhowden-letter (Langeron sent the brigade); kutuzov1951.p255-258.relation (Kutuzov ordered it (his official report)); kutuzov1951.p265.private-relation (no order of Kutuzov's (his private relation)) |
-| `FORMATIONS.prz.desig` | data.js:577 | III Column | unchecked |  |
-| `FORMATIONS.prz.commander` | data.js:578 | Lt.-Gen. Ignacy Przybyszewski | unchecked |  |
+| `FORMATIONS.prz.desig` | data.js:577 | III Column | fact | stutterheim1806fr.p50-52.columns-1dec; schoenhals1873.p177-178.commands; sokolov2006.p195-199.allied-columns-generals |
+| `FORMATIONS.prz.commander` | data.js:578 | Lt.-Gen. Ignacy Przybyszewski | fact | stutterheim1806fr.p50-52.columns-1dec; schoenhals1873.p177-178.commands; sokolov2006.p195-199.allied-columns-generals; kutuzov1951.p560.index-przybyszewski |
 | `FORMATIONS.prz.strengthNote` | data.js:579 | 7,700, this map's working figure, with 30 guns: Schönhals's table gives 8,570 with 500 horse, Sokolov 8,000 infantry with 30 guns, and Duff… | disputed | schoenhals1873.p177.iv-column (8,570 with 500 horse); sokolov2006.p195-197.columns (8,000 infantry with 30 guns); duffy1977.p179-185.oob (7,770) |
-| `FORMATIONS.prz.role` | data.js:580 | Attacks the Sokolnitz castle and pheasantry; surrounded and destroyed as a formation. | unchecked |  |
-| `FORMATIONS.col4.desig` | data.js:599 | IV Column | unchecked |  |
+| `FORMATIONS.prz.role` | data.js:580 | Attacks the Sokolnitz castle; surrounded and destroyed as a formation. | attributed | kutuzov1951.p269-270.przybyszewski; sokolov2006.p65-66.breakout-kobelnitz |
+| `FORMATIONS.col4.desig` | data.js:599 | IV Column | fact | stutterheim1806fr.p50-52.columns-1dec; schoenhals1873.p177-178.commands; sokolov2006.p195-199.allied-columns-generals |
 | `FORMATIONS.col4.commander` | data.js:600 | FML Graf Kollowrat and Lt.-Gen. Mikhail Miloradovich | fact | schoenhals1873.p177.iv-column; kutuzov1951.p256.kollowrat-rank; stutterheim1806fr.p83-84.eight-to-give-time |
-| `FORMATIONS.col4.mixedNote` | data.js:601 | Austrian and Russian: fifteen Austrian battalions and twelve Russian (Stutterheim 1806; Schönhals 1873), or fourteen Russian (WarHistory) | unchecked |  |
+| `FORMATIONS.col4.mixedNote` | data.js:601 | Austrian and Russian: fifteen Austrian battalions and twelve Russian (Stutterheim 1806; Schönhals 1873) | fact | stutterheim1806fr.p50-52.columns-1dec; schoenhals1873.p177.iv-column; sokolov2006.p195-199.allied-columns-generals |
 | `FORMATIONS.col4.strengthNote` | data.js:602 | 16,115, the recapitulation of Schönhals's table (1873, p. 178; the Russian wing 6,965, the Austrians 9,150, p. 177, whose own sum line prin… | disputed | schoenhals1873.p177.iv-column (16,115); sokolov2006.p195-197.columns (15,900 infantry and 300 cavalry with 76 guns); duffy1977.p179-185.oob (23,900 with 52 light and 24 heavy pieces) |
 | `FORMATIONS.col4.role` | data.js:603 | Was to follow the others down by Kobelnitz. Delayed, then caught in the open by Soult. | fact | materialien1806.p103-104.fourth-column-cavalry-guns; kutuzov1951.p230.miloradovich-eight; schoenhals1873.p161.iv-column-march |
-| `FORMATIONS.col4.note` | data.js:605 | Its objective was Kobelnitz. Liechtenstein's cavalry, misplaced on the left, crossed its line of march riding north-west and held it up; Ru… | unchecked |  |
-| `FORMATIONS.milo.desig` | data.js:607 | Russian wing, IV Column | unchecked |  |
-| `FORMATIONS.milo.commander` | data.js:608 | Lt.-Gen. Mikhail Miloradovich | unchecked |  |
+| `FORMATIONS.col4.note` | data.js:605 | Its objective was Kobelnitz. Liechtenstein's cavalry, misplaced on the left, crossed its line of march riding north-west and held it up; Ru… | disputed | md1844.p181.fourth-column (held up by the cavalry, then by Kutuzov); rbs1903.p653.tsar-orders-iv-column (held up by the cavalry, then by Kutuzov); stutterheim1806fr.p83-84.eight-to-give-time (ordered to start late, to give the left wing time) |
+| `FORMATIONS.milo.desig` | data.js:607 | Russian wing, IV Column | fact | stutterheim1806fr.p50-52.columns-1dec; sokolov2006.p195-199.allied-columns-generals |
+| `FORMATIONS.milo.commander` | data.js:608 | Lt.-Gen. Mikhail Miloradovich | fact | stutterheim1806fr.p50-52.columns-1dec; schoenhals1873.p177-178.commands; sokolov2006.p195-199.allied-columns-generals; kutuzov1951.p557.index-miloradovich |
 | `FORMATIONS.milo.strengthNote` | data.js:610 | 6,965 is Schönhals's table (1873, p. 177): until the final audits' Stage 2 this map drew 4,800, its 13,900 for the column less the Austrian… | attributed | schoenhals1873.p177.iv-column |
-| `FORMATIONS.kollo.desig` | data.js:623 | Austrian wing, IV Column | unchecked |  |
+| `FORMATIONS.kollo.desig` | data.js:623 | Austrian wing, IV Column | fact | stutterheim1806fr.p50-52.columns-1dec; sokolov2006.p195-199.allied-columns-generals |
 | `FORMATIONS.kollo.commander` | data.js:624 | FML Graf Kollowrat | fact | schoenhals1873.p177.iv-column; kutuzov1951.p256.kollowrat-rank; stutterheim1806fr.p83-84.eight-to-give-time |
-| `FORMATIONS.kollo.staff` | data.js:625 | Brigades: Jurczek · Rottermund | unchecked |  |
+| `FORMATIONS.kollo.staff` | data.js:625 | Brigades: Jurczek · Rottermund | fact | schoenhals1873.p177.iv-column; sokolov2006.p195-199.allied-columns-generals |
 | `FORMATIONS.kollo.strengthNote` | data.js:626 | 9,150 infantry, the lines of Rottermund's and Jurczek's brigades in Schönhals's table (1873, p. 177); until the final audits' Stage 2 this … | attributed | schoenhals1873.p177.iv-column |
-| `FORMATIONS.lich.desig` | data.js:638 | V Column | unchecked |  |
-| `FORMATIONS.lich.commander` | data.js:639 | FML Prince Johann von Liechtenstein | unchecked |  |
+| `FORMATIONS.lich.desig` | data.js:638 | V Column | fact | stutterheim1806fr.p50-52.columns-1dec; schoenhals1873.p177-178.commands; sokolov2006.p195-199.allied-columns-generals |
+| `FORMATIONS.lich.commander` | data.js:639 | FML Prince Johann von Liechtenstein | fact | stutterheim1806fr.p50-52.columns-1dec; schoenhals1873.p177-178.commands; sokolov2006.p195-199.allied-columns-generals; kutuzov1951.p555.index-liechtenstein |
 | `FORMATIONS.lich.staff` | data.js:640 | Mixed, mostly Russian: the Austrian cuirassier brigades of Caramelli and Weber (about 1,100; Schönhals 1873; Duffy 1977; Smith 1998) and th… | disputed | schoenhals1873.p178.lich-bagration-recap (Penitsky under Uvarov); sokolov2006.p197-198.v-column (Gizhitsky under Uvarov); duffy1977.p179-185.oob |
 | `FORMATIONS.lich.strengthNote` | data.js:641 | 5,400 is this map's working figure, inside the range read: 5,600 in 69 squadrons, the Austrians 1,100 (Schönhals, undated); 4,600 with 24 g… | disputed | schoenhals1873.p178.lich-bagration-recap (5,600); sokolov2006.p197-198.v-column (4,600 with 24 guns); stutterheim1806de.p25-27.march-27nov |
 | `FORMATIONS.lich.role` | data.js:642 | Camped behind the 3rd Column, it had to cross the infantry's path to reach the right; who held up whom is disputed. | interpretation | stutterheim1806fr.p78-81.liechtenstein-crossed-kellermann; md1844.p181.ninth-hour; mikhailovsky1844.p190.liechtenstein-third-column; schoenhals1873.p163.liechtenstein-later |
-| `FORMATIONS.bag.desig` | data.js:653 | Advance Guard | unchecked |  |
-| `FORMATIONS.bag.commander` | data.js:654 | Lt.-Gen. Prince Pyotr Bagration | unchecked |  |
+| `FORMATIONS.bag.desig` | data.js:653 | Advance Guard | fact | materialien1806.p102-103.columns-bagration; sokolov2006.p195-199.allied-columns-generals; schoenhals1873.p177-178.commands |
+| `FORMATIONS.bag.commander` | data.js:654 | Lt.-Gen. Prince Pyotr Bagration | fact | materialien1806.p102-103.columns-bagration; schoenhals1873.p177-178.commands; sokolov2006.p195-199.allied-columns-generals; kutuzov1951.p542.index-bagration |
 | `FORMATIONS.bag.strengthNote` | data.js:655 | about 13,000 to 14,000: 13,000 in Schönhals (1873, p. 178), 13,700 with 42 guns in Duffy (1977, p. 184); 10,500 with 42 in Sokolov (II, p. … | disputed | schoenhals1873.p178.lich-bagration-recap (13,000 (Schönhals)); duffy1977.p179-185.oob (13,700 with 42 guns (Duffy)); sokolov2006.p198.bagration-10500 (10,500 with 42 guns (Sokolov, the sum of his foot and horse)); sokolov2006.p29 (about 11,000 with 24 guns (Sokolov, elsewhere)) |
 | `FORMATIONS.bag.role` | data.js:656 | Holds the Brünn–Olmütz highway. Driven back from Holubitz and Kruh, it re-forms on the height toward Rausnitz and withdraws toward Austerli… | attributed | schoenhals1873.p166.posthaus-suchet; schoenhals1873.p165-166.bagration; stutterheim1806de.p71.bagration-posorsitz |
-| `FORMATIONS.constantine.desig` | data.js:676 | Imperial Guard | unchecked |  |
-| `FORMATIONS.constantine.commander` | data.js:677 | Grand Duke Constantine Pavlovich | unchecked |  |
+| `FORMATIONS.constantine.desig` | data.js:676 | Imperial Guard | fact | schoenhals1873.p177-178.commands; sokolov2006.p195-199.allied-columns-generals; stutterheim1806fr.p50-52.columns-1dec |
+| `FORMATIONS.constantine.commander` | data.js:677 | Grand Duke Constantine Pavlovich | fact | schoenhals1873.p177-178.commands; sokolov2006.p195-199.allied-columns-generals; stutterheim1806fr.p50-52.columns-1dec; kutuzov1951.p553.index-constantine |
 | `FORMATIONS.constantine.strengthNote` | data.js:678 | Duffy gives the Guard 10,530 men and 40 pieces; his rows give 6,730 infantry, the Guard grenadier regiment's 2,300 'in reserve' among them,… | attributed | duffy1977.p184-185.guard-oob; schoenhals1873.p178.guard-kollowrizow; sokolov2006.p199-200.guard-columns; stutterheim1806fr2.p42.note4-a-fifth |
 | `FORMATIONS.constantine.role` | data.js:679 | The reserve of the Allied right (Stutterheim); the disposition posts it at daybreak behind Blasowitz and Kruh, to reinforce Liechtenstein's… | attributed | stutterheim1806de.p56.reserve-blasowitz; materialien1806.p106.reserve-guard-retreat; materialien1806.p116-117.guard-ordered-krzenowitz; stutterheim1806fr.p95-97.guard-line |
-| `FORMATIONS.rg_inf.desig` | data.js:682 | Guard Infantry | unchecked |  |
+| `FORMATIONS.rg_inf.desig` | data.js:682 | Guard Infantry | fact | sokolov2006.p195-199.allied-columns-generals; sokolov2006.p199-200.guard-columns |
 | `FORMATIONS.rg_inf.commander` | data.js:683 | Not established on the day | uncertain | sokolov2006.p199-200.guard-columns; kavalergard1851.p54.march-commanders; kavalergard1851.p56-57.malutin-blazovits; kavalergard1851.p58-59.horse-guard-eagle-depreradovich; materialien1806.p118-119.malutin-chevaliergarde; mikhailovsky1844.p144-145.guard-commanders |
 | `FORMATIONS.rg_inf.strengthNote` | data.js:684 | 4,430: the seven battalions with the Tsesarevich in Duffy's order of battle, the Izmailovsky 1,000, Semenovsky 1,400 and Preobrazhensky 1,5… | attributed | sokolov2006.p199-200.guard-columns; mikhailovsky1844.p144-145.guard-commanders; kavalergard1851.p54.march-commanders; kavalergard1851.p56-57.malutin-blazovits; kavalergard1851.p58-59.horse-guard-eagle-depreradovich; materialien1806.p118-119.malutin-chevaliergarde; duffy1977.p184-185.guard-oob; schoenhals1873.p178.guard-kollowrizow |
-| `FORMATIONS.rg_cav.desig` | data.js:698 | Guard Cavalry | unchecked |  |
+| `FORMATIONS.rg_cav.desig` | data.js:698 | Guard Cavalry | fact | sokolov2006.p195-199.allied-columns-generals; sokolov2006.p199.kologrivov |
 | `FORMATIONS.rg_cav.commander` | data.js:699 | Lt.-Gen. Andrei Kologrivov | attributed | sokolov2006.p199.kologrivov; schoenhals1873.p178.guard-kollowrizow; duffy1977.p184-185.guard-oob |
 | `FORMATIONS.rg_cav.strengthNote` | data.js:700 | 2,900 horse: Duffy's rows, the Chevalier Garde 800, the Gardes du Corps 1,000, the Life Guard Hussars 800 and the Life Guard Cossacks 300 (… | attributed | sokolov2006.p199.kologrivov; schoenhals1873.p178.guard-kollowrizow; kavalergard1851.p56-57.malutin-blazovits; mikhailovsky1844.p144-145.guard-commanders; kavalergard1851.p54.march-commanders; duffy1977.p184-185.guard-oob |
 
