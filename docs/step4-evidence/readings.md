@@ -5891,7 +5891,7 @@ images (Alombert and Colin's "Situations": leaf = page + 8; Six: t. I page + 13,
 
 Every reader was a machine reader: nothing here was read by a person.
 
-Looked for and not found: the Santon's 1,600 men, which the map credited to a "Tvarožná municipal history" (the municipality's page on 1805, https://www.tvarozna.cz/obec/historie-obce/udalosti-roku-1805-ve-vztahu-k-tvarozne/,
+Looked for and not found: the Santon's 1,600 men, which the map drew until 27 December 2026 (now 1,450, `sokolov2006.p183-184.v-corps-17e`, on the owner's word) and credited to a "Tvarožná municipal history" (the municipality's page on 1805, https://www.tvarozna.cz/obec/historie-obce/udalosti-roku-1805-ve-vztahu-k-tvarozne/,
 opened 27 December 2026, gives the 17e légère under Claparède with eighteen heavy guns and no number of men; its other pages on its history give none either); the article "WarHistory" once named for fourteen Russian battalions
 in the IV Column; a source for the range "73,000-89,000 with 278-334 guns".
 
