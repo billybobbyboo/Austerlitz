@@ -103,7 +103,7 @@ var PHASES = [
   events:[
     ["after 11:00","The Russian Guard attacks Vandamme; the 4th Line loses its eagle. The hour is disputed: before one by the order of the 30th Bulletin's and Mikhailovsky-Danilevsky's narratives, by about noon in Schönhals, about 13:00 in Rapp's memoirs and Ségur's."],
     ["after 11:15","Bessières and Rapp charge and meet the Chevalier Guard; Prince Repnin captured. The hour is disputed: the map draws the charge from 11:15; Rapp and Ségur put the Guard's last effort about 13:00."],
-    ["c. 12:00","Napoleon moves forward onto the conquered plateau."],
+    ["c. 12:00","Napoleon is on the conquered plateau (Ségur)."],
     ["c. 12:00","Buxhowden, by his own report, has no news yet of the collapse behind him."],
     ["c. 12:30","Davout regroups and attacks; Langeron is forced back toward Sokolnitz, by Davout only in this map's reading. The hour is this map's; Mikhailovsky-Danilevsky has Napoleon order the attack at one in the afternoon."]],
   cam:[-76,36,-1,26,6,-31], mist:0.0 },
@@ -161,7 +161,7 @@ gqg:{ ech:"army", nation:"fr", arm:"hq", desig:"G.Q.G.",
   track:{
     0:{p:[177,134],st:"observing",cf:"B",obj:"Hold the right; break the Allied centre once it has committed",act:"On the height of his bivouac, taken here to be the Zuran: 'la butte' of the orders of 1 December, 'the barrow by Schlapanitz' in Mikhailovsky-Danilevsky. The dispositions call his marshals to his bivouac for the morning's orders"},
     3:{st:"observing",act:"Releases Soult against the heights; a memoir anecdote, as Thiébault tells it, has him wait a further quarter of an hour first"},
-    6:{tm:{dep:720,gr:"B",basis:"app narrative, unsourced",ev:["Napoleon moves forward onto the conquered plateau.","About noon, for the plateau"],note:"dated c. 12:00, and the Zuran is vacated about noon: a departure. The arrival follows 40 minutes later, this map's time for a headquarters' move (a design value)"},
+    6:{tm:{at:720,gr:"B",basis:"source",ev:["Napoleon is on the conquered plateau (Ségur)."],note:"Ségur found him there about noon (Histoire et mémoires, t. II, p. 467): the arrival. The ride's 40 minutes, and so its start, are this map's (a design value)"},
        p:[309,207],cf:"B",via:[[215,154],[236,165]],moveMin:40,act:"Moves forward from the Zuran to the plateau"},
     7:{p:[307,227],cf:"B",act:"Orders the centre to wheel south onto Buxhowden's rear"},
     8:{p:[294,352],cf:"B",act:"At the chapel of St Anthony above Augezd, having come from the Pratzen with the Guard cavalry and artillery (Schönhals; a note of 1806, by Thiébault's word Napoleon's own, names only the Guard cavalry); Mikhailovsky-Danilevsky has him place the Guard artillery on the Augezd heights in person"}}},
@@ -303,7 +303,10 @@ caffarelli:{ ech:"div", nation:"fr", arm:"inf", desig:"1re Div., III Corps, with
     6:{p:[321,120],cf:"B",st:"advancing"},
     7:{p:[347,114],cf:"B",st:"advancing",obj:"Attack Bagration's left at Krug and Holubitz",act:"Back with Lannes, attacks Bagration's left; the jägers holding Krug and Holubitz are driven out (Stutterheim; Mikhailovsky-Danilevsky; Schönhals)"},
     8:{p:[392,105],cf:"C",st:"pursuing",obj:"Follow Bagration toward Rausnitz",act:"Follows Bagration's withdrawal toward Rausnitz with Suchet (Schönhals; Mikhailovsky-Danilevsky); the Allied report has a French line from the Rausnitz post house southward. The route drawn, along the highway, is this map's: no reading gives it"},
-    9:{p:[423,96],cf:"C",st:"holding",act:"Back behind the Rausnitz brook (Sokolov); the place drawn is this map's"}}},   /* the final audits' Stage 4 (CL-HIS-09):
+    9:{p:[368,88],cf:"C",st:"holding",moveMin:30,act:"Back behind the Rausnitz brook by Holubitz (Sokolov); point estimated"}}},   /* @9 moved on
+       27 December 2026 by the owner's word: Sokolov (t. II, p. 61, S7.19) has the detachments beyond the Rausnitz brook called back when the fire ceased, about 16:30, and the
+       French right along the brook before Holubitz. The point is 0.2 km west of today's Rakovec, which passes 1.1 km east of the village (that it ran there in 1805 is an
+       inference), C as before; moveMin has the division stay beyond the brook until 16:30. Until then [423,96], 1.2 km beyond the brook. The final audits' Stage 4 (CL-HIS-09):
        until then @7's objective "Push Bagration off the highway", shown from phase 7 to nightfall while the division is drawn 1.5-2.2 km from the highway and moving
        away, with no acts and an A carried from @5; the objectives and acts now the readings' (CHANGELOG.md, Stage 4), the route kept and said to be this map's */
 
@@ -738,7 +741,7 @@ var FEATURES = [
 
 {id:"zuran", p:[177,134], kind:"height", name:"Zuran mound",
  sub:"Ancient barrow west of the Goldbach",
- facts:[["Occupied by","Napoleon and Berthier on the morning of the battle, by identification: the orders of 1 December send headquarters to 'la butte', and Mikhailovsky-Danilevsky has Napoleon on 'the barrow by Schlapanitz'; Sokolov names it the Zuran, and the hour they took post is not established"],["Vacated","About noon, for the plateau"]],
+ facts:[["Occupied by","Napoleon and Berthier on the morning of the battle, by identification: the orders of 1 December send headquarters to 'la butte', and Mikhailovsky-Danilevsky has Napoleon on 'the barrow by Schlapanitz'; Sokolov names it the Zuran, and the hour they took post is not established"],["Vacated","Before noon, for the plateau"]],
  why:["In this model's terrain, a view across the French front and the western face of the plateau"],
  story:"Mikhailovsky-Danilevsky has Napoleon, on the barrow by Schlapanitz with his marshals, see the heights being stripped of troops when the sun lit the hilltops, and give his final orders, the attack to begin half an hour after them; a memoir anecdote, as Thiébault tells it, has him wait a further quarter of an hour after Soult said he needed twenty minutes at most."},
 
