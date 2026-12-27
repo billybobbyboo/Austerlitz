@@ -692,6 +692,10 @@ try{
     const KC=Object.keys(CLAIM_BY_CLASS).map(k=>[new RegExp(CLAIM_BY_CLASS[k].re),CLAIM_BY_CLASS[k].cl]);
     const want=r=>Object.prototype.hasOwnProperty.call(STATEMENT_CLAIMS,r)?STATEMENT_CLAIMS[r].cl:((KC.find(([re])=>re.test(r))||[0,"unchecked"])[1]);
     let made=[], nT=0, nV=0;
+    /* since 27 December 2026 every statement has a claim; the assertion below still wants an unchecked one read on screen, so one claim is taken
+       away for this check alone (a role, which every dossier shows) and put back before its verdict: its tag and the index's count must say so */
+    const heldRef="FORMATIONS.kamensky.role", held=STATEMENT_CLAIMS[heldRef]; if(!held) bad.push(heldRef+" has no claim to take away");
+    delete STATEMENT_CLAIMS[heldRef];
     try{ document.createElement=t=>{ const x=mk(t); made.push(x); return x; };
       [T_MIN,525,600,700,880].forEach(t=>{ setClock(t);
         Object.keys(FORMATIONS).forEach(id=>{ made=[]; dossierFormation(id); nV++; const f=FORMATIONS[id];
@@ -762,6 +766,7 @@ try{
     Object.keys(CLAIM_BY_CLASS).forEach(k=>{ const n=ST.filter(s=>s.cls===k&&!Object.prototype.hasOwnProperty.call(STATEMENT_CLAIMS,s.ref)).length;
       if(ix.indexOf(esc(CLAIM_BY_CLASS[k].n+" ("+CLAIM_BY_CLASS[k].why+"; "+n+(n===1?" statement":" statements")+")"))<0) bad.push("the index's count for the class "+k+" is not "+n); });
     if(/<details|<summary/.test(ix)) bad.push("the index has a collapsed list, which the sheet's Tab order cannot reach");
+    STATEMENT_CLAIMS[heldRef]=held;
     if(!byCl.unchecked||!byCl.interpretation||!nT) bad.push("claim tags: "+nT+" read, kinds "+JSON.stringify(byCl)+" (want the unchecked and the framing interpretation among them)");
     if(bad.length) throw new Error("the claims on screen (decision 187): "+bad.slice(0,8).join("; ")+(bad.length>8?" (and "+(bad.length-8)+" more)":""));
     console.log("the claims on screen (decision 187): "+nT+" claim tags in "+nV+" dossiers at five clocks, each its statement's claim in CLAIM_WORDS's word ("+

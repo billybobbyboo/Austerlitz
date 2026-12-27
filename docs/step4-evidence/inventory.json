@@ -25,14 +25,13 @@
  },
  "byClaim": {
   "interpretation (by class)": 73,
-  "interpretation": 90,
-  "attributed": 195,
-  "disputed": 103,
-  "uncertain": 7,
-  "fact": 164,
-  "design": 4,
-  "unchecked": 83,
-  "derived": 23
+  "interpretation": 107,
+  "attributed": 222,
+  "disputed": 112,
+  "uncertain": 10,
+  "fact": 182,
+  "design": 10,
+  "derived": 26
  },
  "rows": [
   {
@@ -773,6 +772,16 @@
      "src": "thiebault3_1894",
      "at": "t. III, pp. 469-472",
      "rd": "thieb.p469-472.kollowrath"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 162",
+     "rd": "schoenhals1873.p162.uniforms-mistaken"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 469-470",
+     "rd": "thiebault3_1894.p469-470.nous-sommes-des-bavarois"
     }
    ]
   },
@@ -1844,8 +1853,24 @@
    "line": 163,
    "label": null,
    "text": "Releases Soult against the heights; a memoir anecdote, as Thiébault tells it, has him wait a further quarter of an hour first",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 456-458",
+     "rd": "thieb.p456-458.twenty-minutes"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 466",
+     "rd": "segur1873.p466.dix-minutes"
+    },
+    {
+     "src": "relation1831",
+     "at": "p. 206",
+     "rd": "relation1831.p206.twenty-minutes-half-past-eight"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.gqg.track[\"6\"].tm.note",
@@ -1854,8 +1879,14 @@
    "line": 164,
    "label": null,
    "text": "dated c. 12:00, and the Zuran is vacated about noon: a departure. The arrival follows 40 minutes later, this map's time for a headquarters' move (a design value)",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-468",
+     "rd": "segur1873.p467-468.midi-bernadotte"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.gqg.track[\"6\"].act",
@@ -1880,8 +1911,24 @@
    "line": 166,
    "label": null,
    "text": "Orders the centre to wheel south onto Buxhowden's rear",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 196",
+     "rd": "md1844.p196.one-oclock"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 472-473",
+     "rd": "segur1873.p472-473.three-sides"
+    },
+    {
+     "src": "savary1828",
+     "at": "t. II, pp. 206-207",
+     "rd": "savary1828.p206-207.half-circle"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.gqg.track[\"8\"].act",
@@ -2175,7 +2222,7 @@
    "line": 184,
    "label": null,
    "text": "Unlimbers on the southern shoulder of the plateau as the centre wheels",
-   "claim": "unchecked",
+   "claim": "interpretation",
    "by": []
   },
   {
@@ -2216,8 +2263,14 @@
    "line": 188,
    "label": null,
    "text": "Ceases fire at nightfall",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 205-206",
+     "rd": "md1844.p205-206.dusk"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.desig",
@@ -2392,8 +2445,19 @@
    "line": 197,
    "label": null,
    "text": "Forms in the Goldbach valley for the attack",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 55-56",
+     "rd": "stut.p55-56.crossing"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 455-456",
+     "rd": "thiebault3_1894.p455-456.kobelnitz-assembly"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.track[\"3\"].tm.note",
@@ -2402,8 +2466,33 @@
    "line": 198,
    "label": null,
    "text": "the climb begins c. 08:45 on this map, inside the sources' range (about eight in Ségur, the aide's report at half past eight in Thiébault, about nine in Stutterheim and Schönhals), and passes Pratzen village c. 09:00; no source read dates its end, so the arrival is derived",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 466",
+     "rd": "segur1873.p466.dix-minutes",
+     "side": "the divisions appear at eight"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 504",
+     "rd": "thiebault3_1894.p504.half-past-eight",
+     "side": "the aide's report at half past eight"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 60-61",
+     "rd": "stut.p60-61.nine-pratzen",
+     "side": "the French columns move about nine"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 159-161",
+     "rd": "schoenhals1873.p159-161.nine",
+     "side": "the order to attack about nine"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.track[\"3\"].obj",
@@ -2422,8 +2511,19 @@
    "line": 199,
    "label": null,
    "text": "Climbs the western slope; Thiébault clears Pratzen village, the 10e Légère pushes for the summit",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 467",
+     "rd": "thieb.p467.pointe-du-jour"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 467-468",
+     "rd": "thiebault3_1894.p467-468.chasser-du-village"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.track[\"4\"].obj",
@@ -2457,9 +2557,22 @@
    "file": "data.js",
    "line": 201,
    "label": null,
-   "text": "Consolidating on the summit with Levasseur's brigade attached",
-   "claim": "unchecked",
-   "by": []
+   "text": "Holds the summit; in Schönhals, Levasseur supports its right",
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "p. 161",
+     "rd": "schoenhals1873.p161.levasseur",
+     "side": "Soult sends Levasseur's brigade to support Saint-Hilaire's right"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "p. 473",
+     "rd": "thiebault3_1894.p473.levasseur-reserve-hidden",
+     "side": "no one there saw it"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.track[\"6\"].obj",
@@ -2478,8 +2591,14 @@
    "line": 202,
    "label": null,
    "text": "Faces east while Vandamme is attacked to the north",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 161-162",
+     "rd": "schoenhals1873.p161-162.vandamme-miloradovich"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.track[\"7\"].tm.note",
@@ -2488,8 +2607,19 @@
    "line": 203,
    "label": null,
    "text": "the wheel is dated as a range, and the move is shown across all of it",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 196",
+     "rd": "md1844.p196.one-oclock"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 508",
+     "rd": "thieb.p508.augezd-two"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.track[\"7\"].obj",
@@ -2507,9 +2637,25 @@
    "file": "data.js",
    "line": 204,
    "label": null,
-   "text": "Wheels south off the heights toward Sokolnitz and Telnitz",
-   "claim": "unchecked",
-   "by": []
+   "text": "Wheels south off the heights toward Sokolnitz",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "savary1828",
+     "at": "t. II, pp. 206-207",
+     "rd": "savary1828.p206-207.half-circle"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 479",
+     "rd": "thiebault3_1894.p479.coteau-sokolnitz"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 167",
+     "rd": "schoenhals1873.p167.levasseur-sokolnitz-kursk"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.track[\"8\"].act",
@@ -2518,8 +2664,24 @@
    "line": 205,
    "label": null,
    "text": "Closes on Sokolnitz from the east while Davout presses from the west",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 479",
+     "rd": "thiebault3_1894.p479.levasseur-round-the-castle"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 129, pp. 212-213",
+     "rd": "davout1885.no129.p212-213.sokolnitz-half-past-two"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 62, 64",
+     "rd": "sokolov2006.p62-64.levasseur-boye-final"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.sthilaire.track[\"9\"].act",
@@ -2528,8 +2690,14 @@
    "line": 206,
    "label": null,
    "text": "Holds the ground between Telnitz and Augezd",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 205-206",
+     "rd": "md1844.p205-206.dusk"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.vandamme.desig",
@@ -2716,8 +2884,19 @@
    "line": 215,
    "label": null,
    "text": "Forms in the Goldbach valley",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 55-56",
+     "rd": "stut.p55-56.crossing"
+    },
+    {
+     "src": "ducasse1870",
+     "at": "t. II, pp. 154-156",
+     "rd": "ducasse1870.p154-156.vandamme-division"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.vandamme.track[\"3\"].tm.note",
@@ -2726,8 +2905,33 @@
    "line": 216,
    "label": null,
    "text": "the climb begins c. 08:45 on this map, inside the sources' range (about eight in Ségur, the aide's report at half past eight in Thiébault, about nine in Stutterheim and Schönhals); no source read dates its end, so the arrival is derived",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 466",
+     "rd": "segur1873.p466.dix-minutes",
+     "side": "the divisions appear at eight"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 504",
+     "rd": "thiebault3_1894.p504.half-past-eight",
+     "side": "the aide's report at half past eight"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 60-61",
+     "rd": "stut.p60-61.nine-pratzen",
+     "side": "the French columns move about nine"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 159-161",
+     "rd": "schoenhals1873.p159-161.nine",
+     "side": "the order to attack about nine"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.vandamme.track[\"3\"].obj",
@@ -2746,8 +2950,14 @@
    "line": 217,
    "label": null,
    "text": "Climbs toward Stare Vinohrady, the 'old vineyards' (whether vines stood there in 1805 is not established)",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 312-313",
+     "rd": "thiers1847.p312-313.stari-winobradi"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.vandamme.track[\"4\"].act",
@@ -2756,8 +2966,19 @@
    "line": 218,
    "label": null,
    "text": "Consolidates on the Old Vineyards, facing east",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 312-313",
+     "rd": "thiers1847.p312-313.stari-winobradi"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 161-162",
+     "rd": "schoenhals1873.p161-162.vandamme-miloradovich"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.vandamme.track[\"6\"].obj",
@@ -2776,8 +2997,24 @@
    "line": 219,
    "label": null,
    "text": "Struck by the Russian Imperial Guard; two battalions broken, and the eagle of the 4th Line taken by the Guard cavalry",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-469",
+     "rd": "segur1873.p467-469.une-heure"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 164",
+     "rd": "schoenhals1873.p164.guard-blasowitz"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 68-70",
+     "rd": "stut.p68-70.blasowitz"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.vandamme.track[\"7\"].tm.note",
@@ -2786,7 +3023,7 @@
    "line": 220,
    "label": null,
    "text": "the wheel begins c. 13:00. Its end, c. 14:00, cannot be the arrival here: the next plotted position, the height above Augezd c. 14:30, is 3.3 km on, 40 minutes at the ceiling; so the arrival is derived",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -2806,8 +3043,19 @@
    "line": 221,
    "label": null,
    "text": "Turns south with Saint-Hilaire toward the Allied rear",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "savary1828",
+     "at": "t. II, pp. 206-207",
+     "rd": "savary1828.p206-207.half-circle"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 162",
+     "rd": "schoenhals1873.p162.drouet-replaces-vandamme"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.vandamme.track[\"8\"].obj",
@@ -2847,8 +3095,19 @@
    "line": 223,
    "label": null,
    "text": "Holds the Augezd defile",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 205-206",
+     "rd": "md1844.p205-206.dusk"
+    },
+    {
+     "src": "bigarre1893",
+     "at": "pp. 177-178",
+     "rd": "bigarre1893.p177-178.telnitz-augezd-lake"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.legrand.desig",
@@ -2973,9 +3232,25 @@
    "file": "data.js",
    "line": 231,
    "label": null,
-   "text": "Strung out along the stream; skirmishing through the night",
-   "claim": "unchecked",
-   "by": []
+   "text": "Along the stream; Telnitz left and reoccupied in the night",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 39-40",
+     "rd": "stutterheim1806de.p39-40.telnitz-by-night"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 158",
+     "rd": "schoenhals1873.p158.soult-puntowitz"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 41-42",
+     "rd": "stutterheim1806de.p41-42.soult-line"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.legrand.track[\"1\"].obj",
@@ -3077,8 +3352,14 @@
    "line": 238,
    "label": null,
    "text": "the act ties the move to the trap closing, dated 13:00-14:00",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 196",
+     "rd": "md1844.p196.one-oclock"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.legrand.track[\"7\"].act",
@@ -3087,8 +3368,24 @@
    "line": 239,
    "label": null,
    "text": "Presses east to the stream at Sokolnitz as the trap closes",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, pp. 204-205",
+     "rd": "davout1885.no127.p204-205.legrand-behind-sokolnitz"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 129, pp. 212-213",
+     "rd": "davout1885.no129.p212-213.sokolnitz-half-past-two"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 72-73",
+     "rd": "stutterheim1806de.p72-73.sokolnitz-franceschi"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.legrand.track[\"8\"].tm.note",
@@ -3097,8 +3394,14 @@
    "line": 243,
    "label": null,
    "text": "Telnitz changed hands until about 15:00; the closing on it is timed by that",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, pp. 204-205",
+     "rd": "davout1885.no127.p204-205.legrand-behind-sokolnitz"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.legrand.track[\"8\"].act",
@@ -3415,8 +3718,42 @@
    "line": 261,
    "label": null,
    "text": "the departure from Raigern at five in Davout's report of 2 December (no. 123), between half past five and six in his report of 26 December (no. 127), about six in Sokolov; the leading brigade up to the Goldbach near Telnitz about nine in Stutterheim (1806, p. 52) and the Moniteur's remarks (Materialien 1806, pp. 109-110), attacking about nine in Schönhals: the plotted position, short of the stream, is reached then.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 123, pp. 192-193",
+     "rd": "davout1885.p192-193.report-2dec",
+     "side": "marched at five"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, pp. 202-204",
+     "rd": "davout1885.p202-204.report-26dec",
+     "side": "sent off between half past five and six"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 19-61",
+     "rd": "sokolov2006.p19-61",
+     "side": "set off about six"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 52",
+     "rd": "stut.p52.davout-nine"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 109-110",
+     "rd": "mat.p109-110.moniteur-neuf"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 159-161",
+     "rd": "schoenhals1873.p159-161.nine"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.friant.track[\"1\"].act",
@@ -3425,8 +3762,19 @@
    "line": 262,
    "label": null,
    "text": "Marching from Raigern toward Telnitz",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 123, pp. 192-193",
+     "rd": "davout1885.p192-193.report-2dec"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, pp. 202-204",
+     "rd": "davout1885.p202-204.report-26dec"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.friant.track[\"3\"].tm.note",
@@ -3435,8 +3783,14 @@
    "line": 263,
    "label": null,
    "text": "Telnitz in French hands at half past nine in Davout's report of 26 December (no. 127, p. 204), then lost again.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, pp. 202-204",
+     "rd": "davout1885.p202-204.report-26dec"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.friant.track[\"3\"].obj",
@@ -3521,9 +3875,25 @@
    "file": "data.js",
    "line": 266,
    "label": null,
-   "text": "Resumes the offensive at about 12:30 as the trap closes",
-   "claim": "unchecked",
-   "by": []
+   "text": "Attacks again as the trap closes, c. 12:30 on this map",
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, pp. 204-205",
+     "rd": "davout1885.no127.p204-205.legrand-behind-sokolnitz"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 130, p. 216",
+     "rd": "davout1885.no130.p216.coup-decisif"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 62, 64",
+     "rd": "sokolov2006.p62-64.levasseur-boye-final"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.friant.track[\"8\"].act",
@@ -4006,8 +4376,14 @@
    "line": 301,
    "label": null,
    "text": "Lannes's advance is dated c. 09:30; before it the division holds",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 315-316",
+     "rd": "thiers1847.p315-316.kellermann-reforms"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.caffarelli.track[\"5\"].obj",
@@ -4113,9 +4489,15 @@
    "file": "data.js",
    "line": 306,
    "label": null,
-   "text": "Its place at nightfall is this map's: no reading places the division then",
-   "claim": "unchecked",
-   "by": []
+   "text": "Back behind the Rausnitz brook (Sokolov); the place drawn is this map's",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 58-61",
+     "rd": "sokolov2006.p58-61.north-afternoon"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.suchet.desig",
@@ -4239,8 +4621,14 @@
    "line": 317,
    "label": null,
    "text": "Lannes's advance is dated c. 09:30; before it the division holds",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 315-316",
+     "rd": "thiers1847.p315-316.kellermann-reforms"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.suchet.track[\"5\"].act",
@@ -4248,9 +4636,20 @@
    "file": "data.js",
    "line": 318,
    "label": null,
-   "text": "Advances astride the highway toward the post house",
-   "claim": "unchecked",
-   "by": []
+   "text": "Advances along the highway toward the post house",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "thiers1847",
+     "at": "t. VI, p. 315",
+     "rd": "thiers1847.p315.suchet-left-of-the-road"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 60",
+     "rd": "sokolov2006.p60.suchet-toward-post-house"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.santon.desig",
@@ -4368,8 +4767,19 @@
    "line": 335,
    "label": null,
    "text": "Holding the fortified hill north of the highway with eighteen guns",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "corr11_1863",
+     "at": "pp. 441, 449",
+     "rd": "corr11.p441-449.santon-17e"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 155",
+     "rd": "schoenhals1873.p155.ground"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.santon.track[\"5\"].act",
@@ -4377,9 +4787,25 @@
    "file": "data.js",
    "line": 337,
    "label": null,
-   "text": "Its battery enfilades Bagration's attacks along the road",
-   "claim": "unchecked",
-   "by": []
+   "text": "Its guns help repel an attack to the north (Sokolov)",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 59",
+     "rd": "sokolov2006.p59.attack-beside-the-santon"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 165",
+     "rd": "schoenhals1873.p165.jaeger-twarozna"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 58, 70",
+     "rd": "stutterheim1806de.p58.p70.posthaus"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.santon.track[\"9\"].act",
@@ -4388,8 +4814,24 @@
    "line": 338,
    "label": null,
    "text": "Held the hill from first light to last without being taken",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "marbot1891",
+     "at": "t. I, pp. 259-260",
+     "rd": "marbot1891.p259-260.blasiowitz-aigle-clef"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 318-320",
+     "rd": "thiers1847.p318-320.santon-lannes-orders-cuirassiers"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 59",
+     "rd": "sokolov2006.p59.attack-beside-the-santon"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_cav.desig",
@@ -4606,8 +5048,29 @@
    "line": 351,
    "label": null,
    "text": "Forward of the infantry on the open ground",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 48",
+     "rd": "sokolov2006.p48.north-before-the-attack"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, p. 315",
+     "rd": "thiers1847.p315.suchet-left-of-the-road"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, pp. 449-450",
+     "rd": "corr11_1863.p449-450.line-legrand-sokolnitz"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 158",
+     "rd": "schoenhals1873.p158.lannes-murat-line"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kellermann.track[\"5\"].act",
@@ -4616,8 +5079,19 @@
    "line": 352,
    "label": null,
    "text": "First into the cavalry melee; falls back through the infantry to reform",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 57-58",
+     "rd": "stutterheim1806de.p57-58.kellermann-caffarelli-line"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 315-316",
+     "rd": "thiers1847.p315-316.kellermann-reforms"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.nansouty.desig",
@@ -4704,8 +5178,19 @@
    "line": 362,
    "label": null,
    "text": "Charges Liechtenstein's and Uvarov's cavalry",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 58-61",
+     "rd": "sokolov2006.p58-61.north-afternoon"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 318-320",
+     "rd": "thiers1847.p318-320.santon-lannes-orders-cuirassiers"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.dhautpoul.desig",
@@ -5203,8 +5688,19 @@
    "line": 398,
    "label": null,
    "text": "with Soult's attack (Stutterheim), c. 08:45 on this map; the arrival is derived",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 55-56",
+     "rd": "stut.p55-56.crossing"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 48-49",
+     "rd": "sokolov2006.p48-49.ic-ten-oclock"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.rivaud.track[\"3\"].act",
@@ -5411,8 +5907,31 @@
    "line": 410,
    "label": null,
    "text": "this map holds the division at its dawn position until Soult's advance. Stutterheim (1806), an Austrian officer present at the battle, has Bernadotte cross the brook at Girzikowitz at the same time as Soult's attack, Rivaud on the left and Drouet on the right, and has the corps take its direction toward the heights by Blasowitz; Mikhailovsky-Danilevsky (1846) instead has Soult and Bernadotte across the brook from the evening before. The hour is this map's for Soult's advance, c. 08:45, the arrival is derived and the route drawn, toward Stare Vinohrady, is this reconstruction's. The 30th Bulletin has Bernadotte's centre advance at the moment the Russian Guard was routed; the accounts are not reconciled here",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 55-56",
+     "rd": "stut.p55-56.crossing",
+     "side": "across with Soult's attack"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "pp. 232-234",
+     "rd": "mikhailovsky1846.p232-234.dispositions-night",
+     "side": "across from the evening before"
+    },
+    {
+     "src": "mikhailovsky1846",
+     "at": "pp. 245-246",
+     "rd": "mikhailovsky1846.p245-246.bernadotte-left"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9541, p. 451",
+     "rd": "corr11_1863.p451.guard-centre-reserve"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.drouet.track[\"6\"].obj",
@@ -5700,8 +6219,21 @@
    "line": 427,
    "label": null,
    "text": "Formed in reserve around Napoleon's command post",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 449",
+     "rd": "thieb.p449.monticule-reread",
+     "side": "around the Emperor's bivouac"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 42",
+     "rd": "stutterheim1806de.p42.reserve-turas",
+     "side": "by Turas"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.guard_inf.track[\"6\"].act",
@@ -5751,8 +6283,21 @@
    "line": 429,
    "label": null,
    "text": "the wheel names the Guard in support; shown across the range. Savary has the grenadiers and the Guard's foot division support the wheel; Ségur has the Guard on foot left on the plateau with Bernadotte",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "savary1828",
+     "at": "t. II, pp. 205-208",
+     "rd": "savary1828.p205-208.bernadotte-division",
+     "side": "the foot Guard supports the wheel"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 470-472",
+     "rd": "segur1873.p470-472.guard-bernadotte",
+     "side": "left on the plateau with Bernadotte"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.guard_inf.track[\"9\"].act",
@@ -6117,8 +6662,26 @@
    "line": 450,
    "label": null,
    "text": "Formed near the Zuran with the Guard",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 449",
+     "rd": "thieb.p449.monticule-reread",
+     "side": "around the Emperor's bivouac"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 42",
+     "rd": "stutterheim1806de.p42.reserve-turas",
+     "side": "by Turas"
+    },
+    {
+     "src": "corr11_1863",
+     "at": "no. 9534, p. 441",
+     "rd": "corr11.p441.butte-reread"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_gren.track[\"6\"].tm.note",
@@ -6126,9 +6689,15 @@
    "file": "data.js",
    "line": 451,
    "label": null,
-   "text": "Ségur came back to the Emperor on the plateau about noon, from leading the grenadiers there (Histoire et mémoires, t. II, p. 467): the arrival; no account read gives the hour of their departure",
-   "claim": "unchecked",
-   "by": []
+   "text": "Ségur came back to the Emperor on the plateau about noon, from leading the grenadiers behind it (Histoire et mémoires, t. II, p. 467): the arrival; no account read gives the hour of their departure",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 467-468",
+     "rd": "segur1873.p467-468.midi-bernadotte"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_gren.track[\"6\"].act",
@@ -6158,8 +6727,19 @@
    "line": 455,
    "label": null,
    "text": "the wheel names the grenadier division in support. Ségur and Mikhailovsky-Danilevsky set the grenadiers moving toward the lakes about one; the arrival is derived.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 469",
+     "rd": "segur1873.p469.grenadiers-duroc"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 196",
+     "rd": "md1844.p196.one-oclock"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.c_gren.track[\"7\"].obj",
@@ -6380,6 +6960,11 @@
      "src": "materialien1806",
      "at": "p. 98",
      "rd": "materialien1806.p98.kutusof-command"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 183-184",
+     "rd": "mikhailovsky1844.p183-184.cheek"
     }
    ]
   },
@@ -6431,8 +7016,29 @@
    "line": 469,
    "label": null,
    "text": "Kutuzov's headquarters at Krzenowitz, where the dispositions were read overnight. The emperors join the 4th Column on the plateau about 08:30-09:00",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 39-41",
+     "rd": "stutterheim1806de.p39-41.krzenowitz-defiles"
+    },
+    {
+     "src": "thiers1847",
+     "at": "t. VI, pp. 301-303",
+     "rd": "thiers1847.p301-303.langeron-council"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 181",
+     "rd": "md1844.p181.ninth-hour"
+    },
+    {
+     "src": "rbs1903",
+     "at": "vol. 9, p. 653",
+     "rd": "rbs1903.p653.tsar-orders-iv-column"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.ahq.track[\"3\"].act",
@@ -6467,8 +7073,14 @@
    "line": 471,
    "label": null,
    "text": "Kutuzov wounded in the cheek",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 183-184",
+     "rd": "mikhailovsky1844.p183-184.cheek"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.ahq.track[\"6\"].act",
@@ -6508,8 +7120,24 @@
    "line": 473,
    "label": null,
    "text": "Kutuzov's report has the two regiments stand at the foot of the hill until half past three (Materialien 1806, p. 112; Kutuzov, documents, 1951, p. 258); his letter of June 1806 has them there until evening (p. 267)",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "p. 112",
+     "rd": "mat.p112.halb-vier"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 258",
+     "rd": "kutuzov1951.p258.relation-guard"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 267",
+     "rd": "kutuzov1951.p267.lieven-two-hours"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.ahq.track[\"9\"].act",
@@ -6658,8 +7286,19 @@
    "line": 487,
    "label": null,
    "text": "Feeding all three columns into the Goldbach villages",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 241-242",
+     "rd": "kutuzov1951.p241-242.buxhowden"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 198-199",
+     "rd": "mikhailovsky1844.p198-199.sokolnitz-both-banks"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.buxhowden.track[\"7\"].act",
@@ -6668,8 +7307,19 @@
    "line": 488,
    "label": null,
    "text": "Only now learns the plateau is lost",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 202",
+     "rd": "mikhailovsky1844.p202.retreat-through-telnitz"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 61-62",
+     "rd": "sokolov2006.p62.langeron-warns-buxhowden"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.buxhowden.track[\"8\"].act",
@@ -6848,8 +7498,14 @@
    "line": 499,
    "label": null,
    "text": "Formed near Augezd before first light",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 39",
+     "rd": "stutterheim1806de.p39.kienmayer-aujest"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kienmayer.track[\"1\"].obj",
@@ -6915,8 +7571,19 @@
    "line": 505,
    "label": null,
    "text": "goes ahead once the French hold Augezd (Stutterheim; Schönhals), c. 14:30 on this map; the arrival is derived",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 75-77",
+     "rd": "stutterheim1806de.p75-77.kienmayer-ottnitz"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 168",
+     "rd": "schoenhals1873.p168.kienmayer-carneville"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kienmayer.track[\"8\"].obj",
@@ -7099,8 +7766,19 @@
    "line": 518,
    "label": null,
    "text": "At the southern end of the Pratzen plateau",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 37-38",
+     "rd": "stutterheim1806de.p37-38.first-column-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 154",
+     "rd": "schoenhals1873.p154.columns-1dec"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.dok.track[\"1\"].tm.note",
@@ -7109,8 +7787,24 @@
    "line": 519,
    "label": null,
    "text": "the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106) and as Buxhowden's and Kutuzov's reports give it (Kutuzov, documents, 1951, pp. 241-242, 255-258); the arrival is derived",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 101-106",
+     "rd": "mat1806.p101-106.disposition"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 241-242",
+     "rd": "kutuzov1951.p241-242.buxhowden"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 255-258",
+     "rd": "kutuzov1951.p255-258.relation"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.dok.track[\"1\"].act",
@@ -7155,8 +7849,19 @@
    "line": 521,
    "label": null,
    "text": "Pushes into Telnitz behind Kienmayer",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 49-52",
+     "rd": "stut1806de.p49-52.telnitz"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 178-179",
+     "rd": "md1844.p178-179.davout-telnitz"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.dok.track[\"7\"].act",
@@ -7164,9 +7869,25 @@
    "file": "data.js",
    "line": 522,
    "label": null,
-   "text": "Attacked from the west by Friant and from the rear off the heights",
-   "claim": "unchecked",
-   "by": []
+   "text": "Attacked from the west by Davout and from the rear off the heights",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 196",
+     "rd": "md1844.p196.one-oclock"
+    },
+    {
+     "src": "davout1885",
+     "at": "t. I, no. 127, pp. 204-205",
+     "rd": "davout1885.no127.p204-205.legrand-behind-sokolnitz"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 202",
+     "rd": "mikhailovsky1844.p202.retreat-through-telnitz"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.dok.track[\"8\"].tm.note",
@@ -7175,8 +7896,14 @@
    "line": 523,
    "label": null,
    "text": "turned back once the French hold Augezd, c. 14:30, and on the plain when the ice is fired on, c. 15:00; shown across that range",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 75-77",
+     "rd": "stutterheim1806de.p75-77.kienmayer-ottnitz"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.dok.track[\"8\"].act",
@@ -7393,9 +8120,20 @@
    "file": "data.js",
    "line": 537,
    "label": null,
-   "text": "Formed on the plateau behind Dokhturov",
-   "claim": "unchecked",
-   "by": []
+   "text": "Formed on the plateau beside Dokhturov",
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 38",
+     "rd": "stutterheim1806de.p38.iii-iv-columns-1dec"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 154",
+     "rd": "schoenhals1873.p154.columns-1dec"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lang.track[\"1\"].tm.note",
@@ -7404,8 +8142,33 @@
    "line": 538,
    "label": null,
    "text": "the departure at seven as the disposition ordered (Materialien 1806 pp. 101-106); Schönhals has the II and III Columns leave at half past seven (1873, p. 160), Buxhowden's report the II Column come down at eight (Kutuzov, documents, 1951, pp. 241-242), Mikhailovsky-Danilevsky the first three columns between seven and eight (1844, p. 177): grade B, the map's choice among them; the arrival is derived.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "disputed",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "pp. 101-106",
+     "rd": "mat1806.p101-106.disposition",
+     "side": "seven, as ordered"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 160",
+     "rd": "schoenhals1873.p160.half-past-seven",
+     "side": "the II and III Columns at half past seven"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 241-242",
+     "rd": "kutuzov1951.p241-242.buxhowden",
+     "side": "the II Column down from the hill at eight"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 177",
+     "rd": "md1844.p177.eighth-hour",
+     "side": "the first three columns between seven and eight"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lang.track[\"2\"].obj",
@@ -7424,8 +8187,24 @@
    "line": 540,
    "label": null,
    "text": "Storms Sokolnitz; Kamensky's brigade marches at the rear of the column",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "p. 54",
+     "rd": "stutterheim1806de.p54.sokolnitz-two-battalions"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 160",
+     "rd": "schoenhals1873.p160.sokolnitz-jaeger"
+    },
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 186-187",
+     "rd": "md1844.p186-187.kamensky~C1.10"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lang.track[\"4\"].tm.note",
@@ -7434,8 +8213,29 @@
    "line": 545,
    "label": null,
    "text": "c. 10:30 on this map; no source read gives the hour (the Kursk regiment's episode in Mikhailovsky-Danilevsky, Langeron's journal and Schönhals)",
-   "claim": "unchecked",
-   "by": []
+   "claim": "uncertain",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 186-187",
+     "rd": "md1844.p186-187.kamensky~C1.10"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 62",
+     "rd": "sokolov2006.p62.kursk-two-battalions"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 167",
+     "rd": "schoenhals1873.p167.levasseur-sokolnitz-kursk"
+    },
+    {
+     "src": "kamensky1912",
+     "at": "pp. 44-45",
+     "rd": "kamensky1912.p44-45.langeron-half-past-nine"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.lang.track[\"4\"].act",
@@ -7676,8 +8476,14 @@
    "line": 559,
    "label": null,
    "text": "Marching at the rear of Langeron's column",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 186-187",
+     "rd": "mikhailovsky1844.p186-187.rear-of-langeron"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kamensky.track[\"3\"].tm.note",
@@ -7686,8 +8492,24 @@
    "line": 561,
    "label": null,
    "text": "no account read gives the hour of the turn; this map begins it as its climb ends, 09:15, which a Russian digest of 1912 fits: it has the news that he was attacked reach Langeron at half past nine; the arrival is derived",
-   "claim": "unchecked",
-   "by": []
+   "claim": "uncertain",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 186-187",
+     "rd": "md1844.p186-187.kamensky~C1.10"
+    },
+    {
+     "src": "kamensky1912",
+     "at": "pp. 44-45",
+     "rd": "kamensky1912.p44-45.langeron-half-past-nine"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 504",
+     "rd": "thiebault3_1894.p504.half-past-eight"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kamensky.track[\"3\"].obj",
@@ -7741,8 +8563,14 @@
    "line": 566,
    "label": null,
    "text": "the attack reaches the crest at 09:45, this map's hour; until then the brigade halts and forms, as Mikhailovsky-Danilevsky has it (1844, p. 187)",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 186-187",
+     "rd": "md1844.p186-187.kamensky~C1.10"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kamensky.track[\"4\"].obj",
@@ -7822,8 +8650,24 @@
    "line": 570,
    "label": null,
    "text": "Kutuzov's report has the two regiments stand at the foot of the hill until half past three (Materialien 1806, p. 112; Kutuzov, documents, 1951, p. 258); his letter of June 1806 has them there until evening (p. 267)",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "materialien1806",
+     "at": "p. 112",
+     "rd": "mat.p112.halb-vier"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 258",
+     "rd": "kutuzov1951.p258.relation-guard"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 267",
+     "rd": "kutuzov1951.p267.lieven-two-hours"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kamensky.track[\"9\"].act",
@@ -7954,7 +8798,7 @@
    "file": "data.js",
    "line": 582,
    "label": null,
-   "text": "Take the Sokolnitz castle",
+   "text": "Reach the Sokolnitz castle",
    "claim": "interpretation (by class)",
    "by": []
   },
@@ -8089,8 +8933,24 @@
    "line": 589,
    "label": null,
    "text": "Cut off by Soult from the east and Davout from the west",
-   "claim": "unchecked",
-   "by": []
+   "claim": "fact",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "pp. 198-199",
+     "rd": "mikhailovsky1844.p198-199.sokolnitz-both-banks"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 72-73",
+     "rd": "stutterheim1806de.p72-73.sokolnitz-franceschi"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "pp. 269-270",
+     "rd": "kutuzov1951.p269-270.przybyszewski"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.prz.track[\"8\"].act",
@@ -8422,8 +9282,19 @@
    "line": 614,
    "label": null,
    "text": "Held up while Liechtenstein's cavalry crosses its front from left to right",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 181",
+     "rd": "md1844.p181.ninth-hour"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 109",
+     "rd": "mat1806.p109.delivery"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.milo.track[\"3\"].act",
@@ -8584,8 +9455,19 @@
    "line": 629,
    "label": null,
    "text": "Waiting for Liechtenstein's cavalry to clear its front",
-   "claim": "unchecked",
-   "by": []
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "mikhailovsky1844",
+     "at": "p. 181",
+     "rd": "md1844.p181.ninth-hour"
+    },
+    {
+     "src": "materialien1806",
+     "at": "p. 109",
+     "rd": "mat1806.p109.delivery"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kollo.track[\"4\"].tm.note",
@@ -8594,8 +9476,24 @@
    "line": 631,
    "label": null,
    "text": "the attack on the summit, c. 10:15 on this map, is the arrival at this plotted position; no source read gives the hour, and the sources tie the attack to Kamensky's",
-   "claim": "unchecked",
-   "by": []
+   "claim": "uncertain",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 63-64",
+     "rd": "stut.p63-64.jurczeck"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 162-163",
+     "rd": "schoenhals1873.p162-163.jurschek"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 469-472",
+     "rd": "thieb.p469-472.kollowrath"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kollo.track[\"4\"].obj",
@@ -8613,9 +9511,30 @@
    "file": "data.js",
    "line": 632,
    "label": null,
-   "text": "Jurczek attacks the summit with Rottermund in support; the two sides briefly mistake each other's nationality",
-   "claim": "unchecked",
-   "by": []
+   "text": "Jurczek and Rottermund attack the summit; each side for a moment takes the other for friends",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 63-64",
+     "rd": "stut.p63-64.jurczeck"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 162-163",
+     "rd": "schoenhals1873.p162-163.jurschek"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 162",
+     "rd": "schoenhals1873.p162.uniforms-mistaken"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, pp. 469-470",
+     "rd": "thiebault3_1894.p469-470.nous-sommes-des-bavarois"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.kollo.track[\"5\"].act",
@@ -9054,8 +9973,14 @@
    "line": 659,
    "label": null,
    "text": "Bagration's counter-attack is dated c. 09:30; before it he holds",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 58, 70",
+     "rd": "stutterheim1806de.p58.p70.posthaus"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.bag.track[\"5\"].obj",
@@ -9090,8 +10015,19 @@
    "line": 661,
    "label": null,
    "text": "Falls back fighting after Blasowitz is lost (this map's sequence; Schönhals has its line broken later)",
-   "claim": "unchecked",
-   "by": []
+   "claim": "interpretation",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 165-166",
+     "rd": "schoenhals1873.p165-166.bagration"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 58-61",
+     "rd": "sokolov2006.p58-61.north-afternoon"
+    }
+   ]
   },
   {
    "ref": "FORMATIONS.bag.track[\"8\"].act",
@@ -12067,7 +13003,7 @@
    "line": 855,
    "label": null,
    "text": "Positions here are reconstructed from standard accounts of the battle. Village-level locations and the sequence of attacks follow the accounts; the hours are partly dated in the sources read, partly disputed between them, and mostly this map's own, as each move's timing grade, and each event's timing and dispute, say. Exact frontages, the spacing between formations and the precise placement of cavalry reserves are not — a Napoleonic corps occupied a shifting area of ground, not a point.",
-   "claim": "unchecked",
+   "claim": "design",
    "by": []
   },
   {
@@ -12077,7 +13013,7 @@
    "line": 856,
    "label": null,
    "text": "Every formation marker therefore carries a confidence grade. A means the position is documented; B means the sector is documented but the frontage shown is an approximation; C means the position is reconstructed from the narrative and should be treated as indicative only.",
-   "claim": "unchecked",
+   "claim": "design",
    "by": []
   },
   {
@@ -12086,9 +13022,25 @@
    "file": "data.js",
    "line": 857,
    "label": null,
-   "text": "Strengths are the hardest figures of all. The Allied column organisation split and intermingled regiments, and reputable orders of battle disagree substantially: the IV Column is about 16,100 in Schönhals's table and Sokolov's, but 23,900 in Duffy's. Where sources conflict, the dossier shows a working figure and the range.",
-   "claim": "unchecked",
-   "by": []
+   "text": "Strengths are the hardest figures of all. The Allied column organisation split and intermingled regiments, and reputable orders of battle disagree substantially: the IV Column is 16,115 in Schönhals, 16,200 in Sokolov, but 23,900 in Duffy's heading. Where sources conflict, the dossier shows a working figure and the range.",
+   "claim": "attributed",
+   "by": [
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 177-178",
+     "rd": "schoenhals1873.p177.iv-column"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, pp. 195-197",
+     "rd": "sokolov2006.p195-197.columns"
+    },
+    {
+     "src": "duffy1977",
+     "at": "pp. 179-185",
+     "rd": "duffy1977.p179-185.oob"
+    }
+   ]
   },
   {
    "ref": "SOURCE_NOTE.body[3]",
@@ -12097,7 +13049,7 @@
    "line": 858,
    "label": null,
    "text": "Terrain relief is exaggerated about {EXAG} times: one map unit is {M_PER_UNIT} m on the ground, and heights follow a separate vertical scale fitted to twelve surveyed elevations (the summits and several villages), which it meets within their tolerances, and between them to today's elevation data (the Copernicus GLO-90 surface model) over the battle's centre. Against that data on a 300 m grid there, half the drawn ground lies within about 10 m and none departs by more than about 50 m, chiefly where the plateau falls east to the Litava, at the Santon's foot and west of the Goldbach; over the southern Pratzen plateau the drawn ground's mean is within a metre of it and no point there is more than about 22 m off, and St Anthony's knoll and Slapanice are within about 5 m. That data is today's ground, not the ground of 1805, so read heights as approximate. At true scale the Pratzen plateau reads as a gentle rise, about 115 m from the Goldbach to the Pratzeberg over some 2.5 km. The relief setting cannot be changed while the battle plays, because redrawing the ground can take longer than a frame; the ground switch (Landscape, Paper map, Landscape with counters) can, and a slow frame while it redraws advances the battle clock by at most 1.2 minutes at 1× (4.8 at four times speed).",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -12107,8 +13059,24 @@
    "line": 859,
    "label": null,
    "text": "Villages are placed from the Czech municipality register; Turas, which it does not list, at the Czech address register's point for Tuřany, its name in Wolny's topography of 1836; Krug at the Czech geographic names register's point for the Kruh tract beside Holubice, where the military survey of 1836-52 names 'Kruch' (that this was the village of 1805 is an inference); Bellowitz, which no register read places, is not; summits from terrain-model data. Of the streams only the Goldbach's reach through Sokolnitz is traced from a period map (the cadastral sketch of 1825, on today's channel); the rest are schematic, on no map read here: the Goldbach above and below that reach (between Girzikowitz and Kobelnitz today's channel runs west of both villages, the drawn one east of them), the Litava, the brooks from the plateau and the Rakovec north of Krzenowitz, and the brooks at Bosenitz and through Schlapanitz are not drawn. The map keeps its historical frame, which lies about {ROT} degrees off true north. The compass rose shows true north for the current view. Raigern, Rausnitz and Kowalowitz lie beyond the frame and are shown as markers at its edge.",
-   "claim": "unchecked",
-   "by": []
+   "claim": "design",
+   "by": [
+    {
+     "src": "cuzk2026",
+     "at": "register points read 14 October 2026",
+     "rd": "cuzk2026.ruian-geonames"
+    },
+    {
+     "src": "wolny1836",
+     "at": "p. 239",
+     "rd": "wolny1836.p239.turas"
+    },
+    {
+     "src": "wolny1836",
+     "at": "Bd. II, Abth. 1, pp. 158-159",
+     "rd": "wolny1836.p158-159.holubitz-kruh"
+    }
+   ]
   },
   {
    "ref": "SOURCE_NOTE.body[5]",
@@ -12173,7 +13141,7 @@
    "line": 861,
    "label": null,
    "text": "Two figures on the situation line are computed from the plotted reconstruction rather than taken from a source. The holding on the heights is the sum of the strengths of formations whose plotted positions fall inside the plateau outline; because the reconstruction plots formations and not losses, a figure that does not change does not mean the fighting there has stopped. Centre separation is a spatial test, not a historical statistic: it reports whether a French formation stands across the line joining the Allied groups north and south of the plateau. When it stops being reported the geometry no longer holds, which is not the same as the Allied army having reunited.",
-   "claim": "unchecked",
+   "claim": "derived",
    "by": []
   },
   {
@@ -12183,7 +13151,7 @@
    "line": 863,
    "label": "Historical record",
    "text": "What the sources attest: who was there, roughly how many, which villages were attacked and when. Marked as fact in an event's dossier.",
-   "claim": "unchecked",
+   "claim": "design",
    "by": []
   },
   {
@@ -12193,7 +13161,7 @@
    "line": 864,
    "label": "Reconstruction",
    "text": "How this map represents the record: a plotted position, a route between plotted positions, a frontage. Graded A, B or C for confidence; a formation's dossier names the grade as its position's: documented, estimated or reconstructed.",
-   "claim": "unchecked",
+   "claim": "design",
    "by": []
   },
   {
@@ -12203,7 +13171,7 @@
    "line": 865,
    "label": "Derived reading",
    "text": "What the engine computes from the plot, such as the holding on the heights or the centre-separation test. Never a source figure; the holding on the heights and the centre-separation test are marked derived wherever they are shown.",
-   "claim": "unchecked",
+   "claim": "design",
    "by": []
   },
   {

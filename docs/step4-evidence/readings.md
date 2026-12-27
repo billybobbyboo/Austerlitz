@@ -6817,3 +6817,129 @@ Registered before and cited by these claims too: `corr11.9541.p452`, `corr11.p44
 - **does not settle**: that Napoleon stood on it on the day (an inference of this map from `md1844.p177.kurgan-sun`).
 - **bears on**: `FEATURES[#zuran].sub`.
 - **status**: read on the web page by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+## S15: the last of the statements: the movements, their timing notes and the method (27 December 2026)
+
+The readings that the last claims rest on: the 83 statements of the classes "track act", "timing note" and "method" that had no claim (`CHANGELOG.md`): 10 entries. With them every statement of the inventory has a claim, its own or its class's.
+Sokolov (2006) is or may be in copyright: only the words needed are quoted, and no page image is kept in the repository. The page numbers of the scans were checked on the images (Stutterheim, German: leaf = page + 3; Mikhailovsky-Danilevsky 1844, from
+p. 180 on: page + 11; Schönhals: page + 4; Thiébault t. III: page + 11; Sokolov t. II: page - 1; Thiers t. VI: page + 9).
+
+Every reader was a machine reader: nothing here was read by a person.
+
+Looked for and not found: a skirmish along the Goldbach in the night (Stutterheim, who was with the troops opposite, tells of none); an account of the Santon's battery firing along the highway; an account that has Suchet's division astride it; the place of the
+twelve-pounders in the afternoon; what Saint-Hilaire's division did while the Russian Guard attacked; an hour for Friant's last attack or for Bagration's advance.
+
+Measured on the map's own ground, for the method's claims: against the Copernicus GLO-90 surface on a 300 m grid (897 points) half of it lies within 10.3 m and the largest difference is 48.5 m; over the southern plateau the mean differs by 0.3 m and the worst
+point by 21.6 m; Slapanice by 4.9 m and St Anthony's knoll by 2.1 m; the Pratzeberg stands 112 to 113 m above the Goldbach 2.56 km away; one map unit is 63.2 m, the relief 10.33 times, the frame 17.4 degrees off north.
+
+Registered before and cited by these claims too: `bigarre1893.p177-178.telnitz-augezd-lake`, `corr11.p441-449.santon-17e`, `corr11.p441.butte-reread`, `corr11_1863.p449-450.line-legrand-sokolnitz`, `corr11_1863.p451.guard-centre-reserve`, `cuzk2026.ruian-geonames`, `davout1885.no127.p204-205.legrand-behind-sokolnitz`, `davout1885.no129.p212-213.sokolnitz-half-past-two`, `davout1885.no130.p216.coup-decisif`, `davout1885.p192-193.report-2dec`, `davout1885.p202-204.report-26dec`, `ducasse1870.p154-156.vandamme-division`, `duffy1977.p179-185.oob`, `kamensky1912.p44-45.langeron-half-past-nine`, `kutuzov1951.p241-242.buxhowden`, `kutuzov1951.p255-258.relation`, `kutuzov1951.p258.relation-guard`, `kutuzov1951.p267.lieven-two-hours`, `kutuzov1951.p269-270.przybyszewski`, `marbot1891.p259-260.blasiowitz-aigle-clef`, `mat.p109-110.moniteur-neuf`, `mat.p112.halb-vier`, `mat1806.p101-106.disposition`, `mat1806.p109.delivery`, `md1844.p177.eighth-hour`, `md1844.p178-179.davout-telnitz`, `md1844.p181.ninth-hour`, `md1844.p186-187.kamensky~C1.10`, `md1844.p196.one-oclock`, `md1844.p205-206.dusk`, `mikhailovsky1844.p198-199.sokolnitz-both-banks`, `mikhailovsky1844.p202.retreat-through-telnitz`, `mikhailovsky1846.p232-234.dispositions-night`, `mikhailovsky1846.p245-246.bernadotte-left`, `rbs1903.p653.tsar-orders-iv-column`, `relation1831.p206.twenty-minutes-half-past-eight`, `savary1828.p205-208.bernadotte-division`, `savary1828.p206-207.half-circle`, `schoenhals1873.p154.columns-1dec`, `schoenhals1873.p155.ground`, `schoenhals1873.p158.lannes-murat-line`, `schoenhals1873.p158.soult-puntowitz`, `schoenhals1873.p159-161.nine`, `schoenhals1873.p160.half-past-seven`, `schoenhals1873.p160.sokolnitz-jaeger`, `schoenhals1873.p161-162.vandamme-miloradovich`, `schoenhals1873.p161.levasseur`, `schoenhals1873.p162-163.jurschek`, `schoenhals1873.p162.drouet-replaces-vandamme`, `schoenhals1873.p164.guard-blasowitz`, `schoenhals1873.p165-166.bagration`, `schoenhals1873.p167.levasseur-sokolnitz-kursk`, `schoenhals1873.p168.kienmayer-carneville`, `schoenhals1873.p177.iv-column`, `segur1873.p466.dix-minutes`, `segur1873.p467-468.midi-bernadotte`, `segur1873.p467-469.une-heure`, `segur1873.p469.grenadiers-duroc`, `segur1873.p470-472.guard-bernadotte`, `segur1873.p472-473.three-sides`, `sokolov2006.p19-61`, `sokolov2006.p195-197.columns`, `sokolov2006.p48-49.ic-ten-oclock`, `sokolov2006.p58-61.north-afternoon`, `sokolov2006.p62-64.levasseur-boye-final`, `sokolov2006.p62.kursk-two-battalions`, `sokolov2006.p62.langeron-warns-buxhowden`, `stut.p52.davout-nine`, `stut.p55-56.crossing`, `stut.p60-61.nine-pratzen`, `stut.p63-64.jurczeck`, `stut.p68-70.blasowitz`, `stut1806de.p49-52.telnitz`, `stutterheim1806de.p37-38.first-column-1dec`, `stutterheim1806de.p38.iii-iv-columns-1dec`, `stutterheim1806de.p39-41.krzenowitz-defiles`, `stutterheim1806de.p39.kienmayer-aujest`, `stutterheim1806de.p41-42.soult-line`, `stutterheim1806de.p42.reserve-turas`, `stutterheim1806de.p54.sokolnitz-two-battalions`, `stutterheim1806de.p57-58.kellermann-caffarelli-line`, `stutterheim1806de.p58.p70.posthaus`, `stutterheim1806de.p72-73.sokolnitz-franceschi`, `stutterheim1806de.p75-77.kienmayer-ottnitz`, `thieb.p449.monticule-reread`, `thieb.p456-458.twenty-minutes`, `thieb.p467.pointe-du-jour`, `thieb.p469-472.kollowrath`, `thieb.p508.augezd-two`, `thiebault3_1894.p455-456.kobelnitz-assembly`, `thiebault3_1894.p467-468.chasser-du-village`, `thiebault3_1894.p473.levasseur-reserve-hidden`, `thiebault3_1894.p479.coteau-sokolnitz`, `thiebault3_1894.p479.levasseur-round-the-castle`, `thiebault3_1894.p504.half-past-eight`, `thiers1847.p301-303.langeron-council`, `thiers1847.p312-313.stari-winobradi`, `thiers1847.p315-316.kellermann-reforms`, `thiers1847.p318-320.santon-lannes-orders-cuirassiers`, `wolny1836.p158-159.holubitz-kruh`, `wolny1836.p239.turas`.
+
+### S15.1 `stutterheim1806de.p39-40.telnitz-by-night`
+
+- **source**: `stutterheim1806de`, pp. 39-40 (leaves n42, n43); images: https://archive.org/download/11344011bsb/page/n42.jpg, https://archive.org/download/11344011bsb/page/n43.jpg.
+- **quote** (read on: page image): (p. 39) «Der Feind (p. 40) räumte mitten in der Nacht auf einen Augenblick das Dorf Tellnitz; eine halbe Escadron von dem Oesterreichischen Chevauxlegers-Regiment Oreilly setzte sogleich Posten dahin; allein nach zwey Stunden kamen die Franzosen viel stärker zurück, und stellten in das nähmliche Dorf ein Regiment Infanterie von der Division Legrand, welche einen Theil des rechten Flügels des Marschall Soult ausmachte»
+- **translation**: (p. 39) "In the middle of the night the enemy (p. 40) cleared the village of Telnitz for a moment; half a squadron of the Austrian O'Reilly chevau-legers at once put posts there; but after two hours the French came back much stronger and placed in the same village a regiment of infantry of Legrand's division, which made up a part of Marshal Soult's right wing"
+- **grade**: A (an Austrian officer present in the Allied army, printed in 1806). **label**: fact (what the source says).
+- **settles**: the French left Telnitz in the middle of the night, an Austrian half-squadron posted itself there, and two hours later they came back in greater strength with an infantry regiment of Legrand's division.
+- **does not settle**: any skirmish at the village, before or after: he tells of none; which French troops had stood there first; a clock hour.
+- **bears on**: `FORMATIONS.legrand.track["0"].act`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S15.2 `mikhailovsky1844.p183-184.cheek`
+
+- **source**: `mikhailovsky1844`, pp. 183-184 (leaves n194, n195); images: https://archive.org/download/1805-.-bmk-brz/page/n194.jpg, https://archive.org/download/1805-.-bmk-brz/page/n195.jpg.
+- **quote** (read on: page image): (p. 183) «Кутузовъ понесся впередъ и былъ раненъ пулею въ щеку. Императоръ (p. 184) Александръ послалъ къ нему Лейбъ-медика Вилліе. «Поблагодари Государя,» сказалъ Кутузовъ врачу, «и доложи, что моя рана не опасна, но смертельная рана вотъ гдѣ!» прибавилъ онъ, указывая на Французовъ»
+- **translation**: (p. 183) "Kutuzov rushed forward and was wounded by a bullet in the cheek. The Emperor (p. 184) Alexander sent his own physician Wylie to him. 'Thank the Sovereign,' Kutuzov said to the doctor, 'and report that my wound is not dangerous, but there is the mortal wound!' he added, pointing at the French"
+- **grade**: B (the Russian official history of 1844; no source is named for the wound on these pages). **label**: fact (what the source says).
+- **settles**: Kutuzov was wounded in the cheek by a bullet as the 4th Column was attacked, and by his own words the wound was not dangerous.
+- **does not settle**: an hour; who heard the words.
+- **bears on**: `FORMATIONS.ahq.track["4"].act`; `FORMATIONS.ahq.role`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S15.3 `schoenhals1873.p162.uniforms-mistaken`
+
+- **source**: `schoenhals1873`, p. 162 (leaf n166); image: https://archive.org/download/derkriegindeuts00schgoog/page/n166.jpg.
+- **quote** (read on: page image): «Diese Vortheile vermehrte noch ein unglückseliger Irrthum, dass nämlich die österreichische Artillerie der Ähnlichkeit der Uniformen wegen, die feindliche Infanterie für Russen ansah und ihr Feuer in dem Augenblicke einstellte, als es am wirksamsten hätte werden sollen»
+- **translation**: "These advantages were increased by an unhappy error: the Austrian artillery, because of the likeness of the uniforms, took the enemy infantry for Russians and ceased its fire at the moment when it should have been most effective"
+- **grade**: B (an Austrian officer's history of the war, published in 1873; no source named here). **label**: fact (what the source says).
+- **settles**: the Allied half of the mistaken identity on the Pratzen heights: Austrian gunners took French infantry for Russians, during the attack of Jurczek's and Rottermund's brigades.
+- **does not settle**: an hour; that the French made a mistake too (Thiébault has that: `thiebault3_1894.p469-470.nous-sommes-des-bavarois`).
+- **bears on**: `FORMATIONS.kollo.track["4"].act`; `PHASES[#4].events[2]`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S15.4 `thiebault3_1894.p469-470.nous-sommes-des-bavarois`
+
+- **source**: `thiebault3_1894`, t. III, pp. 469-470 (leaves n480, n481); images: https://archive.org/download/mmoires03thieuoft/page/n480.jpg, https://archive.org/download/mmoires03thieuoft/page/n481.jpg.
+- **quote** (read on: page image): (p. 469) «nous examinâmes avec nos lunettes d'approche ces masses qui arrivaient à nous, et ne vîmes rien qui n'annonçât l'ennemi. Bientôt cependant nous entendîmes leurs musiques, et peu après, un officier de ces régiments s'étant approché de nous à toute distance de la voix nous cria : « Ne tirez pas, nous sommes des (p. 470) Bavarois », et, du moment où il fut certain que nous l'avions entendu, il retourna vers ces régiments : « Ah ! me dit le général Saint-Hilaire, qu'allions-nous faire ?» [...] «nous ne discernions en effet ni les uniformes des Bavarois, ni leur chef, et on avait dit pendant la nuit qu'un corps bavarois avait déjà rejoint»
+- **translation**: (p. 469) "we examined with our field-glasses those masses coming at us and saw nothing that did not announce the enemy [so printed; the sense asks for the contrary]. Soon, however, we heard their bands, and a little later an officer of those regiments, having come within hail of us, cried: 'Do not fire, we are (p. 470) Bavarians', and, once he was sure that we had heard him, he went back to those regiments. 'Ah!' General Saint-Hilaire said to me, 'what were we about to do?'" [...] "we could in fact make out neither the uniforms of the Bavarians nor their chief, and it had been said in the night that a Bavarian corps had already joined"
+- **grade**: B (a participant, writing long after; printed in 1894). **label**: fact (what the source says).
+- **settles**: the French half of the mistaken identity: as four regiments came up (Kollowrat's Austrians, p. 472), Saint-Hilaire held his fire on an officer's cry that they were Bavarians, allies of the French; Thiébault doubted it and rode out to see.
+- **does not settle**: whether the cry was a ruse or a mistake (he suspects it); an hour; that the Austrians took the French for allies too (Schönhals has that: `schoenhals1873.p162.uniforms-mistaken`).
+- **bears on**: `FORMATIONS.kollo.track["4"].act`; `PHASES[#4].events[2]`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S15.5 `sokolov2006.p48.north-before-the-attack`
+
+- **source**: `sokolov2006`, t. II, p. 48 (leaf n47); image: https://archive.org/download/1799-1805-.-ii/page/n47.jpg.
+- **quote** (read on: page image): «Непосредственно левым крылом к Сантону встала в две линии дивизия Сюше. Позади Сюше продолжала располагаться дивизия Кафарелли» [...] «дивизия Келлермана, построенная в две колонны, расположилась впереди дивизии Сюше» [...] «Одновременно с развертыванием дивизии Сюше она подалась «облическим» шагом влево, а дивизия Кафарелли, стоявшая позади нее — вправо. Таким образом, обе дивизии оказались на одном уровне»
+- **translation**: "With its left wing directly against the Santon, Suchet's division stood in two lines. Behind Suchet, Caffarelli's division was still placed" [...] "Kellermann's division, formed in two columns, placed itself in front of Suchet's division" [...] "As it deployed, Suchet's division moved off to the left at the oblique step, and Caffarelli's, which stood behind it, to the right. So both divisions came to be on one level"
+- **grade**: B (a modern specialist; for the cavalry he quotes d'Héralde, of Suchet's division). **label**: fact (what the source says).
+- **settles**: Lannes's line before the attack: Suchet on the left against the Santon, Caffarelli coming up on his right, and Kellermann's light cavalry in front of Suchet's infantry.
+- **does not settle**: which side of the highway each division stood; his source for the oblique step.
+- **bears on**: `FORMATIONS.kellermann.track["0"].act`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S15.6 `thiers1847.p315.suchet-left-of-the-road`
+
+- **source**: `thiers1847`, t. VI, p. 315 (leaf n324); image: https://archive.org/download/histoireduconsul06thieuoft/page/n324.jpg.
+- **quote** (read on: page image): «Lannes, avec les divisions Suchet et Caffarelli, déployées sur les deux côtés de la route d'Olmütz, devait marcher directement devant lui. A gauche de la route, là même où s'élevait le Santon, le terrain se rapprochant des hauteurs boisées de la Moravie, était fort accidenté, tantôt montueux, tantôt coupé de ravins profonds. C'est là qu'était placée la division Suchet. A droite, le terrain plus uni, allait se lier par des pentes assez douces au plateau de Pratzen. Caffarelli marchait de ce côté»
+- **translation**: "Lannes, with the divisions of Suchet and Caffarelli deployed on the two sides of the Olmütz road, was to march straight ahead. To the left of the road, just where the Santon rose, the ground, drawing near the wooded heights of Moravia, was very broken, now hilly, now cut by deep ravines. It was there that Suchet's division was placed. To the right the ground, more even, ran by fairly gentle slopes to the plateau of Pratzen. Caffarelli marched on that side"
+- **grade**: B (a historian writing in the 1840s; no source named on this page). **label**: fact (what the source says).
+- **settles**: in Thiers the highway divides the two divisions: Suchet on its left, by the Santon, Caffarelli on its right.
+- **does not settle**: that either stood across it; the order of 1 December has both on the right of the road (`corr11.p441.butte-reread`), and Schönhals (1873, p. 158) has Lannes's right on the road.
+- **bears on**: `FORMATIONS.suchet.track["5"].act`; `FORMATIONS.kellermann.track["0"].act`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S15.7 `sokolov2006.p59.attack-beside-the-santon`
+
+- **source**: `sokolov2006`, t. II, p. 59 (leaf n58); image: https://archive.org/download/1799-1805-.-ii/page/n58.jpg.
+- **quote** (read on: page image): «Между Бозеницем и Сивицем он двинул в атаку 5-й егерский полк, поддержанный казаками и мариупольскими гусарами. Эта атака была отбита 17-м легким, гусарами Трейяра и конными егерями Мильо, а также огнем артиллерии с Сантона»
+- **translation**: "Between Bosenitz and Siwitz he [Bagration] sent the 5th Jäger regiment into the attack, supported by Cossacks and the Mariupol hussars. This attack was beaten off by the 17th Light, Treilhard's hussars and Milhaud's chasseurs à cheval, and by the fire of the artillery on the Santon"
+- **grade**: B (a modern specialist; no source named for these sentences). **label**: fact (what the source says).
+- **settles**: an attack of Bagration's that the Santon's guns helped to beat off, and where: between Bosenitz and Siwitz, north of the highway and of the hill.
+- **does not settle**: an hour; that the battery fired along the highway.
+- **bears on**: `FORMATIONS.santon.track["5"].act`; `FORMATIONS.santon.track["9"].act`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S15.8 `sokolov2006.p60.suchet-toward-post-house`
+
+- **source**: `sokolov2006`, t. II, p. 60 (leaf n59); image: https://archive.org/download/1799-1805-.-ii/page/n59.jpg.
+- **quote** (read on: page image): «По приказу маршала Ланна его дивизия сделала перемену фронта, выдвинув свой правый фланг вперед, и двинулась навстречу пехоте Багратиона, которая располагалась наискосок по отношению к главной дороге. Левый фланг русских батальонов упирался в Позоржицкую почту, а правый находился немного впереди Коваловица»
+- **translation**: "By Marshal Lannes's order his [Suchet's] division changed front, pushing its right flank forward, and moved to meet Bagration's infantry, which stood aslant to the main road. The left flank of the Russian battalions rested on the Posoritz post house, and the right was a little in front of Kowalowitz"
+- **grade**: B (a modern specialist; no source named for these sentences). **label**: fact (what the source says).
+- **settles**: Suchet's division advanced on Bagration's infantry, whose line ran from the Posoritz post house toward Kowalowitz, north of the highway.
+- **does not settle**: an hour; that the division moved astride the highway.
+- **bears on**: `FORMATIONS.suchet.track["5"].act`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S15.9 `schoenhals1873.p165.jaeger-twarozna`
+
+- **source**: `schoenhals1873`, p. 165 (leaf n169); image: https://archive.org/download/derkriegindeuts00schgoog/page/n169.jpg.
+- **quote** (read on: page image): «Der rechts im Posoržitzer-Thale aufgestellte General Czaplitz erhielt nun Befehl, vorzurücken und Twarožna anzugreifen. Zugleich wurden 2 Bataillone des 5. Jäger-Regiments gegen den Wald und die Weingärten entsendet, wo der Feind einzelne Infanterie-Posten hatte, die, von den Jägern zerstreut, unter die Kanonen von Twarožna flohen» [...] «drangen die verfolgenden Jäger und Kosaken im Rücken der französischen Linie selbst bis nach Twarožna vor und machten viele Beute und Gefangene»
+- **translation**: "General Czaplitz, posted on the right in the Posoritz valley, was now ordered to advance and attack Twarožna. At the same time two battalions of the 5th Jäger regiment were sent against the wood and the vineyards, where the enemy had single infantry posts which, scattered by the Jägers, fled under the guns of Twarožna" [...] "the pursuing Jägers and Cossacks pressed on in the rear of the French line as far as Twarožna itself and took much booty and many prisoners"
+- **grade**: B (an Austrian officer's history of the war, published in 1873; no source named here). **label**: fact (what the source says).
+- **settles**: the same attack as Sokolov's, on Bosenitz (Twarožna) north of the highway, told as a success: the French posts fell back under the guns of the hill.
+- **does not settle**: that the hill fell (no account read says so); how the attack ended; an hour.
+- **bears on**: `FORMATIONS.santon.track["5"].act`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+### S15.10 `mikhailovsky1844.p186-187.rear-of-langeron`
+
+- **source**: `mikhailovsky1844`, pp. 186-187 (leaves n197, n198); images: https://archive.org/download/1805-.-bmk-brz/page/n197.jpg, https://archive.org/download/1805-.-bmk-brz/page/n198.jpg.
+- **quote** (read on: page image): (p. 186) «Подымаясь на гору, онъ нашелъ тамъ бригаду Графа (p. 187) Каменскаго 1-го, полки Фанагорійскій и Ряжскій, очутившіеся на горѣ по слѣдующему случаю: идучи въ замкѣ колонны Графа Ланжерона, къ Сокольницу, Графъ Каменскій увидѣлъ вправо Французовъ, входившихъ на Праценскія высоты»
+- **translation**: (p. 186) "Climbing the hill, he [Kutuzov] found there the brigade of Count (p. 187) Kamensky I, the Fanagoria and Ryazhsk regiments, which had come to be on the hill as follows: marching at the rear of Count Langeron's column, toward Sokolnitz, Count Kamensky saw on his right the French climbing onto the Pratzen heights"
+- **grade**: B (the Russian official history of 1844, which cites Langeron's report no. 867 to Kutuzov for it). **label**: fact (what the source says).
+- **settles**: Kamensky's brigade of two regiments marched at the rear of Langeron's column toward Sokolnitz until its commander saw the French on the heights. The passage is `md1844.p186-187.kamensky`'s, read again on its page images.
+- **does not settle**: an hour; where on the way he stood.
+- **bears on**: `FORMATIONS.kamensky.track["2"].act`.
+- **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
