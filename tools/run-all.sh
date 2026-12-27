@@ -36,6 +36,11 @@ node tools/final-stage7/dead-code.js > "$OUT/out_dead-code.txt" 2>&1; code=$?
 echo "=== dead code  exit=$code"
 cut -c1-200 "$OUT/out_dead-code.txt" | tail -3
 if [ $code -ne 0 ]; then keep=1; echo "!!! dead code FAILED (full output in $OUT/out_dead-code.txt)"; failed="$failed dead-code"; fi
+# the December 2026 plan's PR 0: the numbers README.md gives are the files' own, and CLAUDE.md stays short enough to load in every session
+node tools/readme-numbers.js --check > "$OUT/out_readme-numbers.txt" 2>&1; code=$?
+echo "=== readme numbers  exit=$code"
+cut -c1-200 "$OUT/out_readme-numbers.txt"
+if [ $code -ne 0 ]; then keep=1; echo "!!! readme numbers FAILED (full output in $OUT/out_readme-numbers.txt)"; failed="$failed readme-numbers"; fi
 for t in css-test.js test.js geo-test.js terrain-test.js audit.js sim-test.js redteam.js runtime-test.js binding-test.js; do
   timeout 600 node $t > "$OUT/out_$t.txt" 2>&1; code=$?
   echo "=== $t  exit=$code"

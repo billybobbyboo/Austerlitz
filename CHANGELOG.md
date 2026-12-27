@@ -1,8 +1,24 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · A short CLAUDE.md, true labels and the map at the public address (the December 2026 plan's PR 0)
+
+**Status: pull request #129, built on `claude/modest-davinci-d1208y` from `main` at `0dac70d` (#128 merged).** Records and housekeeping: findings MA-30 and part of MA-31, and the owner's decision D5 (27 December 2026: split `CLAUDE.md`). D6, the licence, stays open: none is added.
+**Nothing in the product changes**: `austerlitz-command-map.html` is byte for byte `main`'s (3,429,896 bytes, md5 `9718efbca4069d822f894b16dcc2690e`), and so is every file it is built from. The measures, before and after, are in `docs/pr0-records/README.md`.
+
+- **The history moved.** The old `CLAUDE.md` (201,559 bytes, loaded by every session) stands word for word in `docs/HISTORY.md` under one heading line (`cmp`: identical), but for the labels below.
+- **A short `CLAUDE.md`, 18,107 bytes** (at most 20,000): the priorities, one line a file or folder, the rules, the checks with what each proves and how long it takes, how a task is finished, what is open, where to look for the rest. Every instruction of the old file is in `docs/pr0-records/rules.md` with its place now: 114 instructions and 52 passages on what the checks hold the build to. Four no longer apply as written, each with its reason there.
+- **Labels.** 15 places in this file's status paragraphs and 15 in `docs/HISTORY.md` called a merged pull request a draft, "for review" or "not merged"; each was read from GitHub and corrected (`docs/pr0-records/labels.md`). From now on a status line gives the pull request's number and does not say "draft" or "not merged": GitHub holds that. One sentence in the body of an entry (Stage 8's PR 8A, on #66) is left, since an entry's words are not changed.
+- **Numbers that cannot go stale.** `tools/readme-numbers.js` writes the self-test's count, the number of fixed views and `check:data`'s reference build into `README.md` from the files that hold them; `npm test` runs it with `--check`, which fails if `README.md` disagrees or `CLAUDE.md` is over 20,000 bytes. `README.md` had named an older reference build and 41 views (43). Its other stale lines are corrected, the current plan among them.
+- **The public address opens the map.** A small `index.html` at the root replaces itself with `austerlitz-command-map.html` by a relative link, with a refresh and a plain link for a browser that runs no scripts. The map keeps its address.
+- **One check run for each commit.** `.github/workflows/checks.yml` runs on pull requests and on pushes to `main`, and installs with `npm ci`. One push to a branch with an open pull request had started two runs of the same commit. Every job, step and time limit stays, and so does the manual run with "visual".
+
+**Verified:** `npm run build` (the md5 above), `npm test` (the nine suites, the height guard, dead code, the new check), `check:data`, `check:chronology` and `check:baseline` pass. The new check fails on copies with a wrong count, a wrong number of views, another reference build, a longer `CLAUDE.md` and a missing place. `index.html`, served under `/Austerlitz/` at desktop and phone size, opens the map, and Back leaves to the page before. A fresh agent that had never seen the old file answered the owner's seven questions correctly from the new one (`docs/pr0-records/README.md`). `check:visual` was not run: the page is the same byte for byte.
+
+**Not verified:** the public address itself, which changes only once this is on `main`; the Pages settings, which this session may not read.
+
 ## 2026-12 · The history audit's three open questions: Blasowitz, the evening, Kamensky's turn (a data task)
 
-**Status: on `claude/awesome-ptolemy-v2n58a`, a draft pull request into `main`, for review, not merged.** It starts from `main` with part 2 merged (#126, `bfc1b32`); the December 2026 roadmap's PR 6 (#127, `3b43cf6`) was merged into it on 26 December 2026 and the build made again. It applies questions 3, 4 and 5 of `docs/history-audit-2026-12/QUESTIONS.md` as recommended there, on the owner's word of 26 December 2026: "Go with your recommendations/ideals for all three."
+**Status: merged into `main` (#128, `0dac70d`); built on `claude/awesome-ptolemy-v2n58a`.** It starts from `main` with part 2 merged (#126, `bfc1b32`); the December 2026 roadmap's PR 6 (#127, `3b43cf6`) was merged into it on 26 December 2026 and the build made again. It applies questions 3, 4 and 5 of `docs/history-audit-2026-12/QUESTIONS.md` as recommended there, on the owner's word of 26 December 2026: "Go with your recommendations/ideals for all three."
 Unlike parts 1 and 2 it changes hours, one march and the list of events, and only those named here; no position, grade or strength changes.
 
 - **Question 3: Blasowitz falls at 10:30, not 11:15.** Three printed accounts have the village lost before Liechtenstein's uhlans charge: the Allied report in the *Materialien* (1806, p. 116), Mikhailovsky-Danilevsky (1844, p. 192) and the Chevalier Guard's history (1851, p. 58, which largely follows him); Sokolov has the same order (2006, t. II, p. 49), and his chapter headings put the fall before 10:30 (pp. 48, 58).
@@ -928,7 +944,7 @@ interval changes, nor the interface, a limit or a baseline measure.
 
 ## 2026-12 · Independent audit and the next two weeks' roadmap
 
-**Status: on `claude/intelligent-cannon-l1v94t`, a draft PR into `main`, for review, not merged.** An independent audit of the build at `92e05b8` (the merge
+**Status: merged into `main` (#117, `8d50d98`); written on `claude/intelligent-cannon-l1v94t`.** An independent audit of the build at `92e05b8` (the merge
 of #116): `docs/audit-2026-12/AUDIT.md`, with the plan (`ROADMAP.md`), 83 measurements (`EVIDENCE.csv`), prompts to paste (`NEXT-PROMPTS.txt`) and its
 captures, logs, reviewers' reports, walk scripts and prototype patches in `docs/audit-2026-12/evidence/`. **No build, source, data, check or limit
 changes:** `austerlitz-command-map.html` is unchanged, 3,136,806 bytes, md5 `bfda6af8f046d29848d60fb72bba77fb`, and `check:baseline` stays on it. The
@@ -951,7 +967,7 @@ scripts and patches are evidence only: none is in the suite, bundled or applied.
 
 ## 2026-11 · UI/UX roadmap step 5: the paper plate (UA-08)
 
-**Status: on `claude/paper-plate-presentation-11l8zs` (from `main` at `78ba837`, #115's merge), a draft PR into `main`, for review, not merged.**
+**Status: merged into `main` (#116, `92e05b8`); built on `claude/paper-plate-presentation-11l8zs` (from `main` at `78ba837`, #115's merge).**
 PR 5 of `docs/UX_ART_AUDIT.md` section 6, Direction B on the paper map only. Presentation only: **no data changed** (`check:data`, 143 of 143
 declarations byte-identical). Evidence: `docs/ux-step5-evidence/README.md`; tools `tools/ux-step5/` and the live block `tools/visual/ux5.js` (not bundled).
 
@@ -1013,8 +1029,8 @@ declarations byte-identical). Evidence: `docs/ux-step5-evidence/README.md`; tool
 
 ## 2026-11 · UI/UX roadmap step 4: the first frame (UA-03, UA-04)
 
-**Status: on `claude/great-hopper-fsyck2` (from `main` at `2b3e747`, #114's merge, which contains #113's `81d7b04`), a draft PR into `main` (#115),
-for review, not merged.** The owner answered its three questions on 17 November 2026, "Your recommendations for all" (README section 10): 1366 x
+**Status: merged into `main` (#115, `78ba837`); built on `claude/great-hopper-fsyck2` (from `main` at `2b3e747`, #114's merge, which contains
+#113's `81d7b04`).** The owner answered its three questions on 17 November 2026, "Your recommendations for all" (README section 10): 1366 x
 768 accepted as measured at 0.6875, the light kept at N3 (1.66 times), the three raised baselines accepted; the build unchanged. Presentation only: **no data changed** (`check:data`, 143 of 143 declarations identical; `CONF_TEXT` and `TIMING_TEXT` read,
 not changed). Evidence: `docs/ux-step4-evidence/README.md`; tools `tools/ux-step4/` and the live block `tools/visual/ux4.js` (not bundled).
 
@@ -1062,7 +1078,7 @@ not changed). Evidence: `docs/ux-step4-evidence/README.md`; tools `tools/ux-step
 
 ## 2026-11 · UI/UX roadmap step 3: the owner's device runs of the two builds (records only)
 
-**Status: on `claude/gallant-feynman-gok1g7` (restarted from `main` at `81d7b04`, #113's merge), a draft PR into `main` (#114), for review, not merged.**
+**Status: merged into `main` (#114, `2b3e747`); written on `claude/gallant-feynman-gok1g7` (restarted from `main` at `81d7b04`, #113's merge).**
 Records only: **no build, source or data changed** (`austerlitz-command-map.html` still 3,085,998 bytes, md5 `fd7b8b72c6315d1bb5bf0b8fa45cf263`;
 `check:baseline` passes on it).
 
@@ -1210,7 +1226,7 @@ while playing taking the view up from where it is; PageUp and PageDown on the ra
 
 ## 2026-11 · UI/UX roadmap step 2: the Landscape's label tiers and Watch's label set (UA-01, UA-15)
 
-**Status: on `claude/magical-bohr-n7pllo`, a draft PR into `main`, for review, not merged.** PR 2 of `docs/UX_ART_AUDIT.md` section 6, from `main`
+**Status: merged into `main` (#112, `9d6b374`); built on `claude/magical-bohr-n7pllo`.** PR 2 of `docs/UX_ART_AUDIT.md` section 6, from `main`
 at `72cc626f83707ebb24a0e8586005fbdfed8f3579` (the merge of #111, verified). A presentation task: **no data changed** (`check:data`: all 143
 declarations byte-identical to its reference). The evidence, with every number's method: `docs/ux-step2-evidence/`.
 
@@ -1368,7 +1384,7 @@ Every check is of the final build. `docs/ux-step2-evidence/README.md` section 7 
 
 ## 2026-11 · UI/UX roadmap step 1: the map key and the timeline's interactions repaired (UA-05, UA-06, UA-12, UA-13, UA-17)
 
-**Status: on `claude/austerlitz-ux-step-1-4cxrhk`, a draft PR into `main`, for review, not merged.** PR 1 of `docs/UX_ART_AUDIT.md` section 6, from
+**Status: merged into `main` (#111, `72cc626`); built on `claude/austerlitz-ux-step-1-4cxrhk`.** PR 1 of `docs/UX_ART_AUDIT.md` section 6, from
 `main` at `98e15bc` (the merge of #110, verified). A presentation task: **no data changed** (`check:data`: all 143 declarations byte-identical to its
 reference), no event time, no timeline semantics and no existing key binding changed.
 
@@ -1495,7 +1511,7 @@ WebGL draw, as the motion driver does (a software frame takes about a second and
 
 ## 2026-11 · Final audits' roadmap, closing: the re-verification pass
 
-**Status: on `claude/admiring-dirac-m1syqs`, a draft PR into `main`, for review, not merged.** The last pass of `docs/ROADMAP_FINAL_AUDIT.md`
+**Status: merged into `main` (#109, `5382a60`); written on `claude/admiring-dirac-m1syqs`.** The last pass of `docs/ROADMAP_FINAL_AUDIT.md`
 ("Closing"): each of the merged register's 158 findings re-verified on the build the roadmap ends with, by the two audits' own probes. Then the
 audit's 33 negative controls and every required check, and the delta report, `docs/CLOSING_REVERIFICATION.md`. Its evidence is in
 `docs/closing-evidence/`, its tools in `tools/closing/`. **No build, source or data changes:** `austerlitz-command-map.html` is unchanged, 3,037,848
@@ -3153,7 +3169,7 @@ CL-HIS-02, -03, -04, -05, -07, -08, -09, -10, -11, -13 and CL-REC-06; the accept
 data declarations change against `archive/postaudit2-e7d6924f.html` (FORMATIONS, ANALYSIS, PLANS, the movement model's `anchorList`, and
 STATEMENT_CLAIMS), each below; `check:data`'s reference moves to this build, `archive/stage4wp03-af2965c6.html`. `austerlitz-command-map.html`
 is now 2,888,060 bytes, md5 `af2965c6a5daf28ad5eec4697e274ce9` (was 2,869,790, `6ec4abc2...`); `check:baseline` moves to it (`package.json`).
-WP-04b (the relief) is stacked on this branch; the alongside track, WP-15's first batch, is draft PR #85 (no data; its readings in their own
+WP-04b (the relief) is stacked on this branch; the alongside track, WP-15's first batch, is PR #85, merged (no data; its readings in their own
 register, `docs/wp15-evidence/readings.md`; this track's are section S7 of `docs/step4-evidence/readings.md`; none of its readings is folded in
 here).
 
@@ -5123,7 +5139,7 @@ is not "Stage 8 Part A", the specification (§0.4). No data changed: `check:data
 
 ## 2026-10 · Stage 8 Part A: appearance and motion, the specification (the owner's notes L1-L5)
 
-**Status: written on `claude/festive-wozniak-vsbtqr` (draft PR #64), for review. No source file, no data file and no build changed:**
+**Status: written on `claude/festive-wozniak-vsbtqr` (PR #64); merged into `main` (`d86835e`). No source file, no data file and no build changed:**
 `austerlitz-command-map.html` 2,220,714 bytes, md5 `c4793156103b60bb74151c7d13dbdd9d` (decision 236's build, unchanged). Begun from `main` at
 `9eb7abb` (PR #63 merged). On 23 October 2026 the owner asked for Stage 8, appearance and motion, beginning with its Part A: the owner's notes
 L1-L5 (`docs/ROADMAP.md`) and five further opportunities, the current state measured, reversible prototypes in the live page, a plan of
@@ -5358,7 +5374,7 @@ passed"); CI on `afd9ce0` green (npm test, check:data, check:chronology, check:c
 
 ## 2026-10 · Roadmap step 6 item 3 Part B: the phone layout (decisions 223-229)
 
-**Status: built on `claude/upbeat-hamilton-y9utq8` (draft PR #60, after the decisions' record), for review; owner questions 231-234 open.**
+**Status: built on `claude/upbeat-hamilton-y9utq8` (PR #60, after the decisions' record); merged into `main` (`a8afeec`); owner questions 231-234 decided on 22 October 2026.**
 Begun on the owner's word of 21 October 2026, "Yes, start Item 3 part B." (decision 215 (a): while item 1 waits on the owner's runs). No data
 changed: `check:data` 131 of 131 declarations identical to `archive/step5c-45f8f662.html` (the reference kept). The build changed:
 `austerlitz-command-map.html` **2,218,401 bytes, md5 `82b21175e1f06b61eb743cdaa536527f`** (was 2,200,058, `45f8f662...`); `check:baseline`
@@ -5434,7 +5450,7 @@ may begin meanwhile (215 (a)) under 223-229; nothing of it is begun here (it is 
 
 ## 2026-10 · Roadmap step 6 Part A: the specification (real hardware, figure level of detail, a phone layout)
 
-**Status: written on `claude/upbeat-hamilton-y9utq8` (draft PR #59), for review. No source file, no data file and no build changed:**
+**Status: written on `claude/upbeat-hamilton-y9utq8` (PR #59); merged into `main` (`a107472`). No source file, no data file and no build changed:**
 `austerlitz-command-map.html` 2,200,058 bytes, md5 `45f8f662ef828d2e1ab593a3b87b6ff7` (PR #58's build, unchanged). Begun from `main` at `7437dcc`
 (PR #58 merged). On 21 October 2026 the owner asked for step 6's Part A: all three items specified, none built; asked, the owner named the
 devices: a Windows laptop with an Intel integrated GPU, an iPhone with Safari, and a hosted copy for the phone. The specification is
@@ -5482,7 +5498,7 @@ the phone views' map items in the free area).
 
 ## 2026-10 · Decisions 213 (b) and 214: the Russian Guard's strengths from Duffy's page (PR #58)
 
-**Status: done on `claude/magical-rubin-vahnny` (PR #58), for review. The build changed: `austerlitz-command-map.html` 2,200,058 bytes,
+**Status: done on `claude/magical-rubin-vahnny` (PR #58); merged into `main` (`7437dcc`). The build changed: `austerlitz-command-map.html` 2,200,058 bytes,
 md5 `45f8f662ef828d2e1ab593a3b87b6ff7` (PR #57's build: 2,198,549 bytes, `fdc25e82...`).** Begun from `main` at `8e3278e` (PR #57 merged). On 21 October 2026 the
 owner sent a photograph of Duffy, *Austerlitz 1805*, pp. 184-185 ("Is this what you're looking for?"), then: "Go with 213 (b) and apply it as
 its own small PR." A data task (guarded declarations), with its evidence.
@@ -6121,7 +6137,7 @@ grade B, fact, read on page images); no reading gives the dragoons' own hour or 
 
 ## 2026-10 · Roadmap step 4b, part A: owner decisions 176, 177, 180, 181, 182, 184, 190, 191, 193, 195 and 197 taken up
 
-**Status: done on `claude/adoring-gauss-ubfas9` (draft PR #53); merged (#53), with the owner's decisions 198-201. The build changed:
+**Status: done on `claude/adoring-gauss-ubfas9` (PR #53); merged (#53), with the owner's decisions 198-201. The build changed:
 `austerlitz-command-map.html` 2,167,583 bytes, md5 `e257d09b7865e4bd1f76dd979b46b4ef` (the step-4 build: 2,159,374 bytes, `833743c6...`;
 the first 4b build, before 198-201: 2,161,604 bytes, `2ae24fa3...`).** A data task: each decision applied as its recommendation reads, conditions
 included (`docs/step4-evidence/questions.md`, decided as recommended on 15 October 2026); where a recommendation depends on a measurement,
@@ -6720,7 +6736,7 @@ as before (lang@2 and prz@2 at 08:00).
 
 ## 2026-10 · Roadmap step 4: the sourcing stage (H-6, H-17; decisions 125 (b), 128 (b), 130, 136)
 
-**Status: done on `claude/nice-dijkstra-mdyu2w` (draft PR #52); merged (#52). The owner decided questions 176-197 as recommended on
+**Status: done on `claude/nice-dijkstra-mdyu2w` (PR #52); merged (#52). The owner decided questions 176-197 as recommended on
 15 October 2026, to be implemented later (the last commit records it; the build carries each question's default).** The step's end, with
 the final checks, the build's size and md5 and what remains uncertain, is the section after the list of commits. `check:data` changes on purpose in this step (a data task):
 every changed declaration is listed below with what it was, what it is, why and the source's locator, and the reference moves to the

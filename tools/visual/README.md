@@ -2,7 +2,7 @@
 
 Fixed, reproducible views of the Austerlitz command map, measured and held to thresholds, plus the in-app self-test. Written for Stage 0
 and extended by every stage since; rewritten in roadmap step 1 (`docs/ROADMAP.md`; owner decisions 131, 132 and 141), when the harness was
-made to assert everything it measures; brought up to date in roadmap step 5 (R-1). `CLAUDE.md`'s "Checks" section says, stage by stage, what each check holds the build to.
+made to assert everything it measures; brought up to date in roadmap step 5 (R-1). `docs/HISTORY.md`'s "Checks" section says, stage by stage, what each check holds the build to. The counts and times below are of that date; today's are in `cases.js`, `selftest-manifest.json` and `CLAUDE.md`, "Checks".
 
 ## Requirements and the reference machine
 Node 22 and Playwright 1.56.0 with its Chromium (`npm install`, then `npx playwright install chromium`). Rendering is forced to software
