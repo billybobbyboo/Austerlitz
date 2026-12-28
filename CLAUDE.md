@@ -32,7 +32,7 @@ name, a check or a decision number; never read it whole and never import it here
 | `*test.js`, `audit.js`, `redteam.js` | the nine regression suites, run by `tools/run-all.sh` |
 | `tools/visual/` | the browser checks: `cases.js` (the fixed views), `thresholds.js` (the limits), `harness.js`, `contrast.js`, the live blocks; its `README.md` explains the harness, its counts and times are of an older date |
 | `tools/stage2/`, `tools/step4/` | the chronology check and the height guard; the narrative statements and their inventory |
-| `tools/post-audit/` | the December 2026 plan's checks: `blocks.js` runs one of its live blocks alone, `*-mutate.js` are negative controls |
+| `tools/post-audit/` | the December 2026 plan's checks: `blocks.js` runs one of its live blocks alone, `*-mutate.js` are negative controls, `device-read.js` reads the device runs |
 | other `tools/` folders | each earlier stage's measuring scripts, not bundled |
 | `archive/` | frozen reference builds; add one with a data task, never change or remove one |
 | `docs/` | specifications, audits, plans, the registers of readings, evidence (see the end of this file) |
@@ -168,8 +168,9 @@ the position grades (#121), the history audit (#124, #125, #126, #128), the unit
 83 statements (#132) beside them, and its PR 0, which made this file. Decisions D1 to D4 are answered (`CHANGELOG.md`, the entry of #118), D5 too (this split). Nothing is begun after them: the owner
 says what comes next. For the owner:
 - **D6**, a licence: not chosen, none added. **D7**, embedding three.js or stripping the comments: not now, unless the owner says so.
-- **Device runs**: the 24-bit depth on a desktop and an iPhone (`docs/pr2-clean-ground/device/PROTOCOL.md`), any integrated GPU
-  (`docs/final-stage7-evidence/device-protocol.md`), and everything since UI/UX step 3 looked at on a real screen and phone.
+- **Device runs**: the 24-bit depth is run and costs nothing measurable (`docs/pr2-clean-ground/device/README.md`). Still to run: the final
+  build once a device, with the iPhone cool (Play was slow there, in the sun); any integrated GPU
+  (`docs/final-stage7-evidence/device-protocol.md`); and everything since UI/UX step 3 looked at on a real screen and phone.
 - **The screen-reader and device session**: prepared, not run (`docs/final-stage6-evidence/sr-session.md`).
 - **The readings read by a person**: every reading in the registers was made by a machine reader (a person's check of a few is recorded
   complete without results, decision 189). Pages worth photographing are in `docs/history-audit-2026-12/QUESTIONS.md`.

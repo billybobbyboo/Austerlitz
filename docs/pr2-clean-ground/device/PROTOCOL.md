@@ -1,5 +1,7 @@
 # PR 2: the runs on your desktop and iPhone
 
+**Run on 28 December 2026: the reports and what they show are in `README.md` beside this file.** What follows is the protocol as it was written before them.
+
 Two questions for real graphics hardware, which could not be answered here (software drawing only):
 
 1. **What does the 24-bit depth buffer cost?** The brief's rule: more than 1 ms a frame in the device route stops this pull request.
