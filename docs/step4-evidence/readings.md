@@ -6946,3 +6946,46 @@ Registered before and cited by these claims too: `bigarre1893.p177-178.telnitz-a
 - **does not settle**: an hour; where on the way he stood.
 - **bears on**: `FORMATIONS.kamensky.track["2"].act`.
 - **status**: read on the page image by a machine reader, 27 December 2026, for this task. Not read by a person.
+
+## S16: the last of the history audit: two places in the north and the Kursk regiment's loss (28 December 2026)
+
+Three entries, for `dhautpoul@7` and `bag@7`, which the history audit had found against their readings (`docs/history-audit-2026-12/READINGS.md`, appendix 1). Sokolov (2006) is or may be in copyright: only the words needed are quoted, and no page image is kept in the repository.
+Every reader was a machine reader: nothing here was read by a person.
+
+Opened again and as registered: `sokolov2006.p60.suchet-toward-post-house` (S15.8), `schoenhals1873.p166.posthaus-suchet` (C6.13) and `kutuzov1951.p235-236.return-killed-missing` (S10.19), whose row for the Kursk regiment reads 5, 36, 44, 20, 1,166 and 5: 1,276 of all ranks, added up here.
+
+Measured on Sokolov's sketch map (p. 54) by fitting six villages it shares with this map (Blasowitz, Holubitz, the post house, Kowalowitz, Bosenitz, Girzikowitz): the fit misses them by 0.1 to 0.6 km, so a place read off it is good to about half a kilometre. In map units Bagration's two infantry
+bars stand at about [321,28] and [336,39], their middle at [329,33] ([331,35] with all eleven villages fitted); d'Hautpoul's division starts at about [283,46] and its arrow ends at about [301,15]. The line in Sokolov's words, from the post house to Kowalowitz, has its middle at [345,24].
+
+### S16.1 `sokolov2006.p54.sketch-noon`
+
+- **source**: `sokolov2006`, t. II, p. 54 (leaf n53), the sketch map «Битва при Аустерлице. Ситуация на 12 часов»; image: https://archive.org/download/1799-1805-.-ii/page/n53.jpg.
+- **quote** (read on: page image): the names drawn north of the highway: «Мильо», «д'Опуль», «Трейяр», «Сюше», «Багратион», «Коваловиц»
+- **translation**: "Battle of Austerlitz. The situation at 12 o'clock": Milhaud, d'Hautpoul, Treilhard and Suchet in one line from north to south, facing Bagration, whose line stands south of Kowalowitz; arrows show d'Hautpoul charging toward Kowalowitz and Bagration's line turning back north-east
+- **grade**: C (a modern author's sketch map; no source named for it). **label**: attributed.
+- **settles**: where Sokolov has the two at noon: d'Hautpoul on the left of Suchet's infantry, north-east of Bosenitz; Bagration's infantry between the highway and Kowalowitz.
+- **does not settle**: any exact place (the sketch is out by up to 0.6 km against the villages); where either stood later in the hour. It ends Bagration's left short of the post house, on which his text rests it (S15.8).
+- **bears on**: dhautpoul@7; bag@7; `FORMATIONS.dhautpoul.track["7"].act`; `FORMATIONS.bag.track["7"].act`.
+- **status**: read on the page image by a machine reader, 28 December 2026, for this task; the history audit's reader had read it the same way. Not read by a person.
+
+### S16.2 `sokolov2006.p59.dhautpoul-to-the-left`
+
+- **source**: `sokolov2006`, t. II, p. 59 (leaf n58); image: https://archive.org/download/1799-1805-.-ii/page/n58.jpg.
+- **quote** (read on: page image): «В это же время кирасиры д'Опуля, передвинувшись к левому флангу пехоты, вместе с драгунами Вальтера и легкой кавалерией атаковали русскую пехоту и казаков в районе Сивица и Коваловица»
+- **translation**: "At this same time d'Hautpoul's cuirassiers, having moved to the infantry's left flank, together with Walther's dragoons and the light cavalry attacked the Russian infantry and Cossacks in the area of Siwitz and Kowalowitz"
+- **grade**: C (a modern specialist's narrative; no source named for the sentence). **label**: attributed.
+- **settles**: that Sokolov has the division move to the infantry's left and charge there, north of the highway; "this same time" is his "only about noon" of the sentences before (S7.19).
+- **does not settle**: the way it took; where it stood when the charge was over.
+- **bears on**: dhautpoul@7; `FORMATIONS.dhautpoul.track["7"].act`.
+- **status**: read on the page image by a machine reader, 28 December 2026, for this task. Not read by a person.
+
+### S16.3 `thiers1847.p319-320.dhautpoul-right-to-left`
+
+- **source**: `thiers1847`, t. VI, pp. 319-320 (leaves n328, n329); images: https://archive.org/download/histoireduconsul06thieuoft/page/n328.jpg, https://archive.org/download/histoireduconsul06thieuoft/page/n329.jpg.
+- **quote** (read on: page image): (p. 319) « Lannes, débarrassé des quatre-vingt-deux escadrons du prince de Lichtenstein, s'était hâté de ramener la grosse cavalerie du général d'Hautpoul de la droite à la gauche de cette plaine, et l'avait lancée (p. 320) sur les Russes pour décider leur retraite. »
+- **translation**: (p. 319) "Lannes, rid of Prince Liechtenstein's eighty-two squadrons, had hastened to bring General d'Hautpoul's heavy cavalry back from the right to the left of this plain, and had launched it (p. 320) on the Russians to decide their retreat."
+- **grade**: C (a later history). **label**: attributed.
+- **settles**: the order of the two charges in Thiers: first with Nansouty against Liechtenstein's horse, on the right (p. 319, S10.38); then on Bagration's retreating infantry, on the left.
+- **does not settle**: an hour; a place nearer than "the left of this plain".
+- **bears on**: dhautpoul@7; `FORMATIONS.dhautpoul.track["7"].act`.
+- **status**: read on the page images by a machine reader, 28 December 2026, for this task. Not read by a person.
