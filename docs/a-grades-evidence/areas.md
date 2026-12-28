@@ -147,7 +147,7 @@ the last section of this page has each. Eight positions are left without a readi
 |---|---|
 | `friant@3` | Only one brigade is placed. Davout's no. 127 has Heudelet's at Telnitz at half past nine; the division was ordered to Sokolnitz (nos. 127, 130) |
 | `dhautpoul@5` | No reading places it at this hour |
-| `dhautpoul@7` | Schönhals has its attack at Krug and Holubitz; the point is 1.8 km south of Krug |
+| `dhautpoul@7` | Schönhals has its attack at Krug and Holubitz; the point was 1.8 km south of Krug. Moved on 28 December 2026 to the infantry's left, after Thiers and Sokolov (S16.1 to S16.3); still C, since neither is near the event |
 | `dhautpoul@9` | Mikhailovsky-Danilevsky has Murat within sight of Rausnitz at dusk; the point is by neither Rausnitz nor the road to it |
 | `ahq@9` | Mikhailovsky-Danilevsky has him at dusk on the way to the road to Hungary with the two regiments (S9.5), and gives neither the road nor how far they had come. The point, on the left bank of the Litava short of Waschan, is this map's |
 | `milo@6` | Only a destination is given: Austerlitz (his own report), Waschan (Stutterheim). No reading names a place on the way |
