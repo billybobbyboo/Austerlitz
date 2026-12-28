@@ -1,5 +1,22 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · The 24-bit depth on a real desktop and iPhone: the owner's device runs (documents only)
+
+**Status: #134.** The runs that PR 2 (#119) asked for in `docs/pr2-clean-ground/device/PROTOCOL.md`, made by the owner on 28 December 2026 on `main` as #132 left it (`cd31429`): four a device on PR 1's and PR 2's builds, and one a device on the page published then.
+**The page and its sources are untouched, and no limit moves.**
+
+- **The ten reports are filed as pasted** in `docs/pr2-clean-ground/device/runs/` (`.txt` the report, `.json` its data line); `docs/pr2-clean-ground/device/README.md` reads them.
+- **The desktop** (RTX 4070, 2560 x 1440, 144 Hz) holds 144 frames a second in every view of every build. The 24 bits add 0.07 and 0.12 ms on average to the graphics card's own time. PR 2's stop rule (1 ms a frame) is met in all 22 views, both ways.
+- **The iPhone breaks that rule as it is written**: the "after" build's median is more than 1 ms over the "before" one's in 11 of 22 views forwards and 21 of 22 in reverse. *An inference, not a measurement*: the phone was slowing down, not the depth costing. The page published then has the same 24 bits
+  and ran as fast as the build without them (3 of 22 views over 1 ms, 0.3 ms less on average); the script time doubled and trebled with the same calls; the third run took 16.6 s to load; the "before" build slowed as well. The phone lay in the sun, the owner says.
+- **Open: Play on the iPhone.** At 4x it ran at 60 frames a second in November and at 44.1 here on the page published then; four views break the long-frame rule against the November run. The sun is the likely cause and is not confirmed. A run of the final build on a cool phone settles it.
+- **By eye**, the owner finds the ponds smooth on both devices.
+- **New**: `tools/post-audit/device-read.js`, which holds each `.txt` to its `.json` and prints the figures the README gives. Negative control: one number changed in a copy of a report, and it fails.
+- **Changed**: `CLAUDE.md` (the open device runs, the tools table), and one line at the head of `PROTOCOL.md`.
+- **Build**: `austerlitz-command-map.html` 3,556,428 bytes, md5 `67aef868fa18c7f7d7149c0a518283d1`, byte for byte `main`'s with #133. The runs were made before it, on 3,553,141 bytes, `8398b07a...`.
+- **Verified**: all ten reports pass `route-check.js`, and `device-read.js` finds each `.txt` the route's own text of its `.json`; the parts of `npm test` run side by side on copies, each exit 0: the nine suites, the height guard, the dead-code check and `README.md`'s numbers (GitHub runs it whole); `check:data`, `check:chronology` and `check:baseline`.
+- **Not verified**: Play's speed on a cool iPhone; the page as #133 left it, on any device; any integrated GPU. No browser check was run here, because the page is `main`'s.
+
 ## 2026-12 · The last of the history audit: two places in the north and the Kursk regiment's loss (a data task)
 
 **Status: #133.** It starts from `main` with the last statements merged (#132, `cd31429`). The owner asked for it on 28 December 2026, after the audit's remaining findings had been set out with a recommendation for each: "Go for it after I merge 132".
