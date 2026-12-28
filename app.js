@@ -795,7 +795,7 @@ function sideOnFieldAt(side,t){
    A plotted position between two anchors is an interpolation. It is graded
    no better than the weaker of the two anchors it lies between. A formation still waiting at an anchor for its next leg to begin
    stands at that anchor and is graded by it, not by the phase it waits in (question 196 (b), roadmap step 4b: gqg waiting at the Zuran
-   point from 11:15 until gqg@6's departure at 12:00 was drawn at phase 6's A; kienmayer@7's one minute at 14:30 likewise). */
+   point from 11:15 until gqg@6's departure (at 12:00 then) was drawn at phase 6's A; kienmayer@7's one minute at 14:30 likewise). */
 var GRADE_RANK={A:0,B:1,C:2};
 function worseGrade(a,b){ return (GRADE_RANK[a]||0)>=(GRADE_RANK[b]||0)?a:b; }
 function confAt(id,t){
@@ -10972,7 +10972,7 @@ function wp56Checks(){
      clock gives: a marching formation's card and full dossier, its corps's, and a place's "Formations nearby now"; a control focused in a section
      the clock does not change keeps the focus (the same element) */
   guard("dossiers follow the clock (WP-05, CL-SIM-01)",function(){
-    var best=null, bestP=null;   /* the longest such leg (the audit's C1: Napoleon's headquarters, 12:00-12:40), and the longest of a formation in a corps */
+    var best=null, bestP=null;   /* the longest such leg (the audit's C1: Napoleon's headquarters, 12:00-12:40 then, 11:20-12:00 since 27 December 2026), and the longest of a formation in a corps */
     Object.keys(units).forEach(function(id){ var A=anchorList(id);
       for(var i=1;i<A.length;i++){ var a=A[i-1], b=A[i]; if(!a.p||!b.p||!b.w) continue; var w0=b.w[0], w1=b.w[1];
         if(w1-w0<30||phaseAt(w0+1)!==phaseAt(w1-1)) continue; var km=legPath(a,b).len*KM_PER_MAP, L={id:id,w0:w0,w1:w1,km:km,p:a.p};

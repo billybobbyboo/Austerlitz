@@ -325,9 +325,9 @@ var EVENTS = [
  why:"Prince Repnin is taken prisoner, by Rapp's charge in the 30th Bulletin. With the reserve spent, nothing remains to retake the plateau.",
  dispute:"When Rapp's charge went in: before one by the order of the narrative in the 30th Bulletin and in Mikhailovsky-Danilevsky (an inference: neither dates the charge itself), by about noon in Schönhals, about 13:00 or after in Rapp's own memoirs and Ségur's; the map draws it from 11:15, a timing it has kept."},
 
-{id:"hq-forward", t:[720,760], n:"Napoleon moves forward onto the plateau", side:"fr", kind:"decision",
+{id:"hq-forward", t:[680,720], n:"Napoleon moves forward onto the plateau", side:"fr", kind:"decision",
  p:[309,207], forms:["gqg"], cf:"B", claim:"est",
- why:"He directs the centre from the plateau; that he stood on Stare Vinohrady is this map's placing. The Allied left fights on along the Goldbach. Later he moves to St Anthony's chapel above Augezd (Schönhals); Lejeune has him at the end on a knoll there facing the lakes, which this map takes to be the chapel's."},
+ why:"Ségur has him there about noon; the ride's start and his place, Stare Vinohrady, are this map's. The Allied left fights on along the Goldbach. Later he moves to St Anthony's chapel above Augezd (Schönhals); Lejeune has him at the end on a knoll there facing the lakes, which this map takes to be the chapel's."},
 
 {id:"buxhowden-blind", t:[700,760], n:"Buxhowden does not yet know the centre is gone", side:"al", kind:"movement",
  p:[263,376], forms:["buxhowden","dok","lang"], cf:"B", claim:"est",
