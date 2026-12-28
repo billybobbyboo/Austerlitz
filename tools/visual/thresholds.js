@@ -470,8 +470,12 @@ const MOTION={JUMPS:256, POPS:1049, FLICKER:12, LOD:183, REAL_TOL:{abs:6, rel:0.
      drawn about 2% smaller, so its runs hold other formation-frames: "paper-zoom" and "paper-zoom+point" [815,1436,667] to [815,1448,667] (drawn 823);
      "paper-zoom+sel" [809,1436,667] to [809,1448,667] (drawn 843); "paper-glide" [645,820,667] to [638,824,667]. GitHub's counts on e84e41d (Chromium 141),
      the same in two runs of the self-test. JUMPS 256, POPS 1,049, FLICKER 12 and LOD 183 hold (251, 940, 9 and 179); every other baseline unchanged */
+  /* one line moved on 28 December 2026, on the owner's word ("Yes", asked with the number named; CHANGELOG.md): "paper-glide" [638,824,667] to
+     [637,824,667]. The glide's drawn count differs by one between runs of one page: 638 in five of GitHub's six runs of this page and 637 in one, on
+     95774f3 (Chromium 141); 645 and 646 before it, where the lower was the floor. The other 15 of the 16 are the same in all six but "hybrid-glide"
+     (1,217 and 1,222, its floor 1,153). Every other baseline and ceiling unchanged */
   VIS:{"hybrid-pan":[1436,2189,3033], "hybrid-zoom":[1241,2203,2133], "hybrid-orbit":[1520,2548,2200], "hybrid-glide":[1153,1786,1700],
-    "hybrid-play":[2073,3388,4033], "paper-pan":[1108,1241,667], "paper-zoom":[815,1448,667], "paper-glide":[638,824,667],
+    "hybrid-play":[2073,3388,4033], "paper-pan":[1108,1241,667], "paper-zoom":[815,1448,667], "paper-glide":[637,824,667],
     "paper-play":[1533,1694,667], "land-pan":[1783,2038,667], "land-zoom":[1649,2207,667], "land-orbit":[1749,2366,1167],
     "land-play":[2904,3236,667], "low-pan":[795,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
     "paper-zoom+sel":[809,1448,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1160,1331,667],
