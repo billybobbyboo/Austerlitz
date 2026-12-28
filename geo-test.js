@@ -145,12 +145,15 @@ check('Friant starts at the frame edge on the road from Raigern', segDistKm(P('f
    its road and Bagration's dawn within 0.4 km ('Suchet and Bagration are plotted on the corrected highway'); the readings put Suchet's dawn
    right (south) of the road level with the Santon (the order of 1 December) and Bagration's attack on the heights by Bosenitz (Stutterheim), so
    the rule is now the register's, anchor by anchor */
-const PHm=G.GT.posthouse.map, south=p=>hwY(p[0])!==null&&p[1]>hwY(p[0]), north=p=>hwY(p[0])!==null&&p[1]<hwY(p[0]);
+const PHm=G.GT.posthouse.map, KOW=G.GT.kowalowitz.map, south=p=>hwY(p[0])!==null&&p[1]>hwY(p[0]), north=p=>hwY(p[0])!==null&&p[1]<hwY(p[0]);
 check('Suchet at dawn south of the highway (0.1-0.4 km), level with the Santon (within 1 km of it): the order of 1 December', south(P('suchet',0)) && segDistKm(P('suchet',0),HW)>=0.1 && segDistKm(P('suchet',0),HW)<=0.4 && km(P('suchet',0),G.GT.santon.map)<1, (segDistKm(P('suchet',0),HW)*1000).toFixed(0)+' m off the road, '+(km(P('suchet',0),G.GT.santon.map)*1000).toFixed(0)+' m from the Santon');
 check('Suchet from phase 5 astride the highway (within 0.1 km), at the post at nightfall (within 0.2 km of it)', [5,6,7,8,9].every(ph=>segDistKm(P('suchet',ph),HW)<0.1) && km(P('suchet',9),PHm)<0.2, (km(P('suchet',9),PHm)*1000).toFixed(0)+' m from the post');
 check('Bagration at dawn astride the highway (within 0.3 km) between the post and Holubitz (within 0.8 km of the post, 1.0 km of Holubitz)', segDistKm(P('bag',0),HW)<0.3 && km(P('bag',0),PHm)<0.8 && km(P('bag',0),G.GT.holubitz.map)<1.0, (km(P('bag',0),PHm)*1000).toFixed(0)+' m from the post, '+(km(P('bag',0),G.GT.holubitz.map)*1000).toFixed(0)+' m from Holubitz');
 check('Bagration at 10:30 north of the highway on the ground by Bosenitz (within 1.2 km of it): Stutterheim\'s heights by Dwaroschna', north(P('bag',5)) && km(P('bag',5),G.GT.bosenitz.map)<1.2, (km(P('bag',5),G.GT.bosenitz.map)*1000).toFixed(0)+' m from Bosenitz');
-check('Bagration from phase 6 astride the highway (within 0.1 km); on the rise east of the post by phase 8, toward Rausnitz after it', [6,7,8,9].every(ph=>segDistKm(P('bag',ph),HW)<0.1) && P('bag',8)[0]>PHm[0] && km(P('bag',9),G.GT.rausnitz.map)<km(P('bag',8),G.GT.rausnitz.map));
+/* phase 7 left this check on 28 December 2026 for one of its own below: the owner moved the anchor off the road, to the line Sokolov gives him (t. II, p. 60, S15.8) */
+check('Bagration at 12:45 north of the highway, on the line from the post to Kowalowitz (within 0.4 km of it), nearer to neither end than 0.9 km: Sokolov', north(P('bag',7)) && segDistKm(P('bag',7),[PHm,KOW])<0.4 && km(P('bag',7),PHm)>0.9 && km(P('bag',7),KOW)>0.9,
+  (segDistKm(P('bag',7),[PHm,KOW])*1000).toFixed(0)+' m off the line, '+(km(P('bag',7),PHm)*1000).toFixed(0)+' m from the post');
+check('Bagration at phase 6 and from phase 8 astride the highway (within 0.1 km); on the rise east of the post by phase 8, toward Rausnitz after it', [6,8,9].every(ph=>segDistKm(P('bag',ph),HW)<0.1) && P('bag',8)[0]>PHm[0] && km(P('bag',9),G.GT.rausnitz.map)<km(P('bag',8),G.GT.rausnitz.map));
 check('no Allied formation stands in Pratzen village after the French cleared it (09:00)',
   Object.keys(FORMATIONS).filter(id=>FORMATIONS[id].nation!=='fr'&&FORMATIONS[id].track).every(id=>Object.keys(FORMATIONS[id].track).map(Number).filter(ph=>ph>=4).every(ph=>{ const e=FORMATIONS[id].track[ph]; return !e.p||km(e.p,G.GT.pratzen.map)>0.3; })));
 

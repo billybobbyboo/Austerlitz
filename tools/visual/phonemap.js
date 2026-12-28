@@ -16,8 +16,10 @@ const PF=require("./paperframe.js");
 const COVER=0.25, HOURS=[240,540,960], MAPS=["hybrid","staff"];
 /* one view has a limit of its own since 26 December 2026, on the owner's word ("Yes.", asked with the number named): the upright phone's paper map at 09:00, the same 14 counters over a free map
    16 px shorter, since the sheet under it now says "plotted strength unchanged" (Kamensky's brigade climbs the heights later; CHANGELOG.md, the history audit's open questions). GitHub's measure
-   (Chromium 141), the same in two runs on cc74135; 0.246 until then. Every other view keeps COVER */
-const COVER_AT={"390x844 staff 540":0.2546};
+   (Chromium 141), the same in two runs on cc74135; 0.246 until then. A second since 28 December 2026, on the owner's word ("Yep change them", asked with the number named): the phone held
+   sideways, the same map and hour. d'Hautpoul and Bagration go further north at 12:45, the map framed on the day's ground is drawn smaller, and a fourteenth counter finds room (CHANGELOG.md, the
+   last of the history audit). GitHub's measure, the same in two runs on e84e41d; 0.213 until then. Every other view keeps COVER */
+const COVER_AT={"390x844 staff 540":0.2546, "844x390 staff 540":0.2527};
 const still=p=>p.evaluate(()=>{ if(window.__swr) return; window.__swr=renderer.render; renderer.render=function(s,c){ s.updateMatrixWorld(); if(c.parent===null) c.updateMatrixWorld(); }; });
 const stay=(p,n)=>p.evaluate(k=>AUSTERLITZ_DEBUG.settle(k),n||4);
 const close=async p=>{ const cx=p.context(); await p.close(); await cx.close().catch(()=>{}); };

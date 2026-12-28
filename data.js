@@ -87,7 +87,7 @@ var PHASES = [
     ["c. 09:30","Lannes advances along the highway and meets Bagration. The two battles now run in parallel."],
     ["c. 09:45","Kamensky turns his brigade about and attacks the French on the crest. No account read gives the hour of the turn, only its sequence; this map begins it at 09:15, once the French are up."],
     ["c. 10:15","Jurczek's Austrians attack the Pratzeberg; French and Austrians briefly mistake each other's identity. No source read gives the hour; Schönhals makes the attack simultaneous with Kamensky's."],
-    ["c. 10:30","Langeron rides back and sends reinforcements up the slope; they arrive as the position is lost. The Kursk regiment in the accounts that tell it, its loss disputed (up to 1,600 men in Mikhailovsky-Danilevsky; two battalions in Langeron's journal); the hour is this map's."]],
+    ["c. 10:30","Langeron rides back and sends reinforcements up the slope; they arrive as the position is lost. The Kursk regiment in the accounts that tell it, its loss disputed (up to 1,600 men in Mikhailovsky-Danilevsky; 1,276 killed and missing in the army's return; two battalions in Langeron's journal); the hour is this map's."]],
   cam:[-75,38,42,7,8,12], mist:0.05 },
 
 { id:5, t0:630, t1:675, clock:"10:30 - 11:15", label:"Olmütz road", title:"The northern battle decided",
@@ -373,8 +373,13 @@ dhautpoul:{ ech:"div", nation:"fr", arm:"cav", desig:"2e Div. Cuirassiers",
   track:{
     0:{p:[201,146],st:"reserve",cf:"B"},
     5:{p:[265,155],st:"charging",cf:"C",act:"Charges horse in Thiers, foot in Schönhals"},
-    7:{p:[332,150],cf:"C",st:"pursuing"},
-    9:{p:[364,138],cf:"C",st:"holding"}}},
+    7:{p:[304,38],via:[[287,153],[260,115],[282,45]],moveMin:105,cf:"C",st:"pursuing",act:"Brought over to the left against Bagration's infantry (Thiers; Sokolov); point estimated"},
+    9:{p:[364,138],cf:"C",st:"holding"}}},   /* @7 moved on 28 December 2026 by the owner's word, from [332,150] south-east of Blasowitz: Thiers
+       (t. VI, pp. 319-320, S16.3) has Lannes bring the division from the right of the plain to its left and launch it on Bagration's infantry, and
+       Sokolov (t. II, pp. 54 and 59, S16.1 and S16.2) has it on the infantry's left, charging toward Siwitz and Kowalowitz. The point, between
+       that place on his sketch map, [282,45], and Bagration's line, is this map's, and so is the road there, behind Walther's dragoons and
+       Suchet's infantry. It charges Liechtenstein's horse with Nansouty first, as Thiers has it: the road begins with [287,153], where the
+       division stood at 11:15 on its way to the old point, and moveMin, a design value, brings it there at that minute */
 
 walther:{ ech:"div", nation:"fr", arm:"cav", desig:"Div. Dragons",
   name:"Walther's Dragoons", commander:"Gen. de division Frédéric Walther", parent:"c_cav",
@@ -546,7 +551,7 @@ lang:{ ech:"div", nation:"ru", arm:"inf", desig:"II Column",
        [247,336], up the slope): the column holds the village while Langeron rides back with the reinforcements its act names, so that its
        marker no longer drifts back from the village under "Attacking" through phases 2 and 3 */
     4:{tm:{at:630,gr:"C",basis:"app narrative, unsourced",ev:["Langeron rides back and sends reinforcements up the slope; they arrive as the position is lost."],note:"c. 10:30 on this map; no source read gives the hour (the Kursk regiment's episode in Mikhailovsky-Danilevsky, Langeron's journal and Schönhals)"},
-       p:[214,367],st:"engaged",cf:"C",act:"Langeron rides back and sends reinforcements up the slope toward Kamensky. The accounts name the Kursk regiment: Mikhailovsky-Danilevsky has Langeron bring it up too late, losing up to 1,600 men; Langeron's journal, as Sokolov quotes it, two of its battalions, half killed and half taken with their guns and colours; Schönhals has it left in reserve behind Sokolnitz and mostly taken there"},
+       p:[214,367],st:"engaged",cf:"C",act:"Langeron rides back and sends reinforcements up the slope toward Kamensky. The accounts name the Kursk regiment: Mikhailovsky-Danilevsky has Langeron bring it up too late, losing up to 1,600 men (1,276 killed and missing in the army's return); Langeron's journal, as Sokolov quotes it, two of its battalions, half killed and half taken with their guns and colours; Schönhals has it left in reserve behind Sokolnitz and mostly taken there"},
     7:{p:[233,357],st:"engaged",act:"Driven back toward Sokolnitz; that Davout did it, about 12:30, is this map's reading"},
     8:{p:[253,378],st:"retreating"},
     9:{p:[283,466],st:"retreating",via:[[225,413],[214,431],[216.25,444.5],[219,451.5],[220.25,458.5],[228,456],[238,454.5],[249.75,452.5],[254,449.25],[262,446]],ice:true,
@@ -664,13 +669,16 @@ bag:{ ech:"corps", nation:"ru", arm:"inf", desig:"Advance Guard",
     6:{p:[300,76],st:"holding",cf:"C",hold:true,act:"Falls back fighting after Blasowitz is lost (this map's sequence; Schönhals has its line broken later)"},   /* the history audit,
        question 3 (26 December 2026, the owner's word): until then a dated departure at the same minute, "with Blasowitz's fall". Blasowitz falls earlier now, so nothing dates
        this move: it begins as phase 6 opens, as before, by the declared hold, which dates nothing (still a named conflict with Schönhals, who has it later) */
-    7:{p:[321,70],st:"withdrawing"},
+    7:{p:[338,30],st:"withdrawing",act:"Falls back from the line Sokolov gives him, between the post house and Kowalowitz; point estimated"},
     8:{p:[386,38],st:"retreating",cf:"B",act:"On the height toward Rausnitz, covering the Allied right (Schönhals); he is behind Austerlitz at six in Stutterheim, the hour Schönhals has him set off"},
     9:{p:[414,13],st:"retreating",cf:"C"}}   /* Stage 8, the follow-up 8K (decision 260 (a)): re-plotted from the readings with the highway and the post
        as corrected (docs/stage8-evidence/8k/register.md). Phase 0 astride the road between the post and Holubitz, B: Stutterheim has him advance
        from the post house with Krug and Holubitz held by Ulanius's jägers; the line itself not established. Phase 5 kept: the ground east of
        Bosenitz, north of the road as corrected, taken for Stutterheim's "Anhöhen bey Dwaroschna", B (the identification this map's). Phases 6
-       and 7 this map's falling back along the road, at its distances from the Santon's foot (2.3 and 3.0 km), C. Phase 8 astride the road on the
+       and 7 this map's falling back along the road, at its distances from the Santon's foot (2.3 and 3.0 km), C; phase 7 moved on 28 December
+       2026 by the owner's word, from [321,70] on the road to [338,30] north of it, C still: Sokolov (t. II, p. 60, S15.8) has his line stand
+       aslant to the road, its left on the post house and its right a little before Kowalowitz. The point is halfway between the middle of
+       that line in his words, [345,24], and on his sketch map, [330,34] (p. 54, S16.1). Phase 8 astride the road on the
        rise east of the post, Schönhals's height between Rausnitz and the post house ("right of" the road read as neither side), B (that the
        point is that height this map's inference). Phase 9 on the road toward Rausnitz, 0.4 km inside the frame, C: Mikhailovsky-Danilevsky has
        him by Rausnitz at dusk, Schönhals and Stutterheim send him toward Austerlitz by six (question 180 (c) kept). Until 8K [319,49] (B),

@@ -1,6 +1,6 @@
 # PR 2: the device runs of 28 December 2026, and what they show
 
-The owner's ten reports from `tools/step6/perf-run.html`, asked for by `PROTOCOL.md` beside this file, and one more run a device on the page then published.
+The owner's ten reports from `tools/step6/perf-run.html`: the eight runs that `PROTOCOL.md` beside this file asks for, and one a device on the page published that day.
 Nothing here was measured in a container.
 
 `runs/` holds them: each `.txt` is the report as pasted, the owner's words around it removed; each `.json` is that report's `AUS_PERF_JSON` line. All ten pass
@@ -9,7 +9,7 @@ Nothing here was measured in a container.
 ## The two answers
 
 1. **The 24-bit depth buffer costs nothing that could be measured.** On the desktop every view held the screen's 144 frames a second on every build, and the graphics card's own time
-   was 0.1 ms higher on average. On the iPhone the paired runs break the stop rule, but the phone was slowing down while they ran, and the page published now, which has the
+   was 0.1 ms higher on average. On the iPhone the paired runs break the stop rule, but the phone was slowing down while they ran, and the page published that day, which has the
    same 24 bits, ran as fast as the build without them.
 2. **On the iPhone, most slow views were slow because of the phone's state, not because of what they draw.** Five of the 22 stayed under 55 frames a second in all five runs: Play at
    4x and at half speed, the orbit of the Overview at 14:40, and the Overview's two orbits (09:30 and 14:40) with the effects off.
@@ -44,7 +44,7 @@ The desktop's five runs all read 144.0 frames a second, 2.8 to 2.9 ms of script 
 
 The rule: more than 1 ms a frame, the "after" median less the "before" one, forwards with forwards and reverse with reverse.
 
-| | Over 1 ms, forwards | Over 1 ms, in reverse | Live page less "before" |
+| | Over 1 ms, forwards | Over 1 ms, in reverse | The page published that day less "before" |
 |---|---|---|---|
 | Desktop | 0 of 22 views | 0 of 22 | 0 of 22 |
 | iPhone | **11 of 22** | **21 of 22** | 3 of 22, -0.3 ms on average |
@@ -55,7 +55,7 @@ own speed under so light a load.
 
 **The iPhone breaks the rule as it is written.** The reading that the phone, not the depth, is the cause is an inference, from these:
 
-- The page published now makes the same target with the same 24 bits, and its run is as fast as the first one.
+- The page published that day makes the same target with the same 24 bits, and its run is as fast as the first one.
 - `after-fwd` equals `before-fwd` for its first three views, then slows during the Overview with the effects off, a view that does not draw into that target.
 - The script time doubles in the second run and trebles in the third, with the same calls and triangles.
 - `after-rev` took 16.6 s to load, from the cache, before it drew anything.
@@ -69,9 +69,9 @@ running time and the phone's state decide. The exceptions are the five views nam
 ## Play on the iPhone
 
 On 13 November 2026 the same phone played at 4x at 60 frames a second (`docs/final-stage7-evidence/device/`). Here the first run gave 49.8 on PR 1's build and the last 44.1 on the page
-published now. Against that November run, the published page's long frames break the project's rule (section 8.5 of `docs/STAGE8_SPEC.md`) in four views:
+published that day. Against that November run, that page's long frames break the project's rule (section 8.5 of `docs/STAGE8_SPEC.md`) in four views:
 
-| View | November | Now |
+| View | November | 28 December |
 |---|---|---|
 | The Overview, orbit, effects off | 0% | 18.9% |
 | 14:40, the Overview held | 0% | 21.6% |
@@ -82,7 +82,7 @@ The sun is the likely cause. The page asks for nearly what it did in November (e
 fewer in Play), and on the desktop Play is unchanged since then: 144 frames a second, 4.2 ms of script against 4.3. It is not confirmed. **One run of the final build on a cool phone in the shade settles it**; if Play is still slow then, November's build, run beside it
 (`docs/final-stage7-evidence/device/builds/austerlitz-8c0d383e-stage7.html`), tells the phone from the page.
 
-## The published page on the desktop
+## The page published that day, on the desktop
 
 It meets every rule: 830 calls and 2.31 million triangles in the heaviest frame (at most 900 and 2.8 million), no long frame, and no view's script more than 1 ms above step 6's.
 The paper map's script is 2.4 ms, against 1.5 to 1.8 on the older builds.

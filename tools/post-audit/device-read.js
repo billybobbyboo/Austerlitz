@@ -4,7 +4,7 @@
    (1) each .txt is the route's own format() of its .json, character for character, and each .json its .txt's AUS_PERF_JSON line: else exit 1;
    (2) each run in the order run: the rest before it, the load, the mean of its views' frames a second and script time, its long frames;
    (3) the cost of the 24-bit depth: each view's median frame, "after" less "before", forwards with forwards and reverse with reverse (the stop rule:
-       more than 1 ms), the live page less "before" beside it, and on the desktop the graphics card's own time the same way, without the "-effects"
+       more than 1 ms), the page published that day (current-fwd) less "before" beside it, and on the desktop the graphics card's own time the same way, without the "-effects"
        views, which do not draw into the target that has the 24 bits.
    Whether a report is whole is tools/final-stage7/route-check.js's to say.   node tools/post-audit/device-read.js [folder] [--views] */
 "use strict";
@@ -22,7 +22,7 @@ for(const dev of ["phone","desk"]){
       +"  longest "+Math.max(...V.map(s=>s.max))+" ms  calls "+Math.max(...V.map(s=>s.callsMax))+"  triangles "+Math.max(...V.map(s=>s.trisMax))+"  build "+j.build.bytes);
     last=new Date(j.finished); }
   const K=Object.keys(R["before-fwd"]);
-  for(const [a,b,t] of [["before-fwd","after-fwd","after - before, forwards"],["before-rev","after-rev","after - before, in reverse"],["before-fwd","current-fwd","live page - before, forwards"],["before-fwd","before-rev","before: reverse - forwards"]]){
+  for(const [a,b,t] of [["before-fwd","after-fwd","after - before, forwards"],["before-rev","after-rev","after - before, in reverse"],["before-fwd","current-fwd","that day's page - before"],["before-fwd","before-rev","before: reverse - forwards"]]){
     const d=K.map(k=>R[b][k].p50-R[a][k].p50), g=K.filter(k=>!/-effects/.test(k)&&R[a][k].gpu50!=null).map(k=>R[b][k].gpu50-R[a][k].gpu50);
     console.log("  "+t.padEnd(30)+"median frame "+mean(d).toFixed(1).padStart(5)+" ms on average, over 1 ms in "+d.filter(x=>x>1).length+" of "+d.length+" views"
       +(g.length?"; the graphics card's time "+mean(g).toFixed(2)+" ms on average, from "+Math.min(...g).toFixed(1)+" to "+Math.max(...g).toFixed(1):"")); }
