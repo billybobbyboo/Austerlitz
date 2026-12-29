@@ -298,7 +298,7 @@ caffarelli:{ ech:"div", nation:"fr", arm:"inf", desig:"1re Div., III Corps, with
   note:"Its number: the 1st division of III Corps in the situation of 28 October 1805, then under Bisson (Alombert and Colin, t. IV, pp. 723-724); in the same work, in its account of 2 November, Caffarelli replaces the wounded Bisson and commands the division to the end of the campaign (p. 69). Neither is a return of 2 December; this map draws the division with Lannes's V Corps, as its staff line says.",
   strength:6500, strengthNote:"about 6,500",
   track:{
-    0:{p:[240,115],st:"holding",cf:"B",obj:"Hold south of the highway; do not press",act:"Forward, to the right of the road and level with the Santon, by the order of 1 December"},
+    0:{p:[240,115],st:"holding",cf:"B",obj:"Hold south of the highway; do not press",act:"Forward, to the right of the road and level with the Santon, by the order of 1 December; in second line behind Suchet, astride the road, in Friant's life by his son"},
     5:{tm:{dep:570,gr:"B",basis:"app narrative, unsourced",ev:["Lannes advances along the highway and meets Bagration."],note:"Lannes's advance is dated c. 09:30; before it the division holds"},
        p:[296,122],st:"attacking",cf:"B",obj:"Advance on Blasowitz",act:"Sent toward Blasowitz, to cut Bagration off from the centre (Mikhailovsky-Danilevsky)"},
     6:{p:[321,120],cf:"B",st:"advancing"},
@@ -490,12 +490,12 @@ ahq:{ ech:"army", nation:"ru", arm:"hq", desig:"Allied H.Q.",
 buxhowden:{ ech:"corps", nation:"ru", arm:"hq", desig:"Left Wing",
   name:"Left Wing Command", commander:"Gen. Friedrich Wilhelm von Buxhowden", parent:null,
   strength:40000, strengthNote:"Columns I–III with Kienmayer's advance guard: roughly 38,000–40,000 (Schönhals's table 38,480, Sokolov's 39,520, both by addition)",
-  role:"Commands the whole southern attack. His own report has the news of the defeat behind him reach him between one and two in the afternoon; Langeron, a hostile witness, alleged that he was drunk.",
+  role:"Commands the whole southern attack. His own report has the news of the defeat behind him reach him between one and two in the afternoon; Langeron, a hostile witness, has him warned at eleven and alleged that he was drunk.",
   children:["kienmayer","dok","lang","prz"],
   track:{
     0:{p:[305,323],st:"forming",cf:"C"},
     2:{p:[274,347],st:"attacking",cf:"C",obj:"Turn the French right and cut the Vienna road",act:"Feeding all three columns into the Goldbach villages"},
-    7:{p:[263,376],st:"engaged",act:"Only now learns the plateau is lost"},
+    7:{p:[263,376],st:"engaged",act:"Only now learns, by his own report, that the plateau is lost"},
     8:{p:[300,369],st:"withdrawing",cf:"B",via:[[271,375]],act:"At the head of the left wing, gets past Augezd with the leading battalions (Schönhals; two of them in Mikhailovsky-Danilevsky)"},
     9:{p:[372,314],cf:"B",st:"retreating",via:[[321,381],[352,355]],act:"At dusk, with Langeron and two battalions, over the Litava and along its left bank toward Austerlitz (Mikhailovsky-Danilevsky). How far they had come is this map's"}}},
     /* the data task on the six positions plotted against the readings (24 December 2026, the owner's word): until then @9 by the Satschan mere, [280,429] (C), over its ice */
@@ -556,10 +556,11 @@ lang:{ ech:"div", nation:"ru", arm:"inf", desig:"II Column",
        p:[214,367],st:"engaged",cf:"C",act:"Fights on in Sokolnitz under Olsufiev while Langeron is with Kamensky's brigade on the heights, from about 10:30 to about 12:30 in his report"},
     7:{p:[233,357],st:"engaged",act:"Back in Sokolnitz about 12:30, Langeron sends two battalions of the Kursk regiment up to Kamensky (his report): too late, they are surrounded, half killed and half taken in his memoirs. The column is driven back toward Sokolnitz; that Davout did it is this map's reading"},
     8:{p:[253,378],st:"retreating"},
-    9:{p:[283,466],st:"retreating",via:[[225,413],[214,431],[216.25,444.5],[219,451.5],[220.25,458.5],[228,456],[238,454.5],[249.75,452.5],[254,449.25],[262,446]],ice:true,
-       act:"What is left of it goes back with Dokhturov by the dam between the meres (Schönhals); Langeron himself is with Buxhowden beyond Augezd (Mikhailovsky-Danilevsky). The place drawn is this map's"}}},
-    /* the data task on the six positions plotted against the readings (24 December 2026, the owner's word): until then @9 0.4 km west of Augezd, [284,378] (C), beside the
-       French who held the village */
+    9:{p:[334,404],st:"retreating",via:[[288,390],[304,394]],
+       act:"About 15:30 what is left of it struggles through the canals by Augezd, Langeron among the last (his report). Schönhals has it go by the dam with Dokhturov, Mikhailovsky-Danilevsky has Langeron with Buxhowden. The place drawn, beyond the canals, is this map's"}}},
+    /* the owner's word, 29 December 2026: Langeron's report (scan pp. 60-61, S18.3) and memoirs (scan pp. 37-38, S18.4) have what was left of his column cross the canals by the
+       bad bridge near Augezd and make for the road to Hungary. The crossing, 0.6 km from the village, and the place beyond it, 1.5 km from it, are this map's (C). Until then
+       [283,466] (C), 1.0 km south-east of Satschan, over the dam and the ice, after Schönhals (24 December 2026); before that [284,378] (C), beside the French in Augezd */
 
 kamensky:{ ech:"bde", nation:"ru", arm:"inf", desig:"Brigade, II Column",
   name:"Kamensky's Brigade", commander:"Maj.-Gen. Sergey Kamensky", parent:"lang",
@@ -611,7 +612,7 @@ prz:{ ech:"div", nation:"ru", arm:"inf", desig:"III Column",
 col4:{ ech:"corps", nation:"at", arm:"inf", desig:"IV Column",
   name:"Fourth Column", commander:"FML Graf Kollowrat and Lt.-Gen. Mikhail Miloradovich", parent:null,
   strength:16115, strengthRange:[12000,23900], mixedNote:"Austrian and Russian: fifteen Austrian battalions and twelve Russian (Stutterheim 1806; Schönhals 1873)",
-  strengthNote:"16,115, the recapitulation of Schönhals's table (1873, p. 178; the Russian wing 6,965, the Austrians 9,150, p. 177, whose own sum line prints 16,118), with 52 light and 24 heavy guns; Sokolov gives 15,900 infantry and 300 cavalry with 76 guns in 27 battalions. Duffy's order of battle heads it 23,900 with 52 light and 24 heavy pieces, but its rows make 16,065, the Russians 6,625 and the Austrians 9,440 (1977, pp. 183-184; the sums derived). Smith (1998) is cited, not read. Other figures: about 12,000 with fourteen Russian battalions (WarHistory; Stutterheim 1806 and Schönhals 1873 count twelve); 17,000 (Napoleon-Empire); 23,900 (Chandler). Until the final audits' Stage 2 this map drew 13,900, credited to Duffy and Smith, who do not print it",
+  strengthNote:"16,115, the recapitulation of Schönhals's table (1873, p. 178; the Russian wing 6,965, the Austrians 9,150, p. 177, whose own sum line prints 16,118), with 52 light and 24 heavy guns; Sokolov gives 15,900 infantry and 300 cavalry with 76 guns in 27 battalions. Duffy's order of battle heads it 23,900 with 52 light and 24 heavy pieces, but its rows make 16,065, the Russians 6,625 and the Austrians 9,440 (1977, pp. 183-184; the sums derived). Smith (1998) is cited, not read. Other figures: about 12,000 with fourteen Russian battalions (WarHistory; Stutterheim 1806 and Schönhals 1873 count twelve); 17,000 (Napoleon-Empire); 23,900 (Chandler 1966, p. 417). Until the final audits' Stage 2 this map drew 13,900, credited to Duffy and Smith, who do not print it",
   role:"Was to follow the others down by Kobelnitz. Delayed, then caught in the open by Soult.",
   children:["milo","kollo"],
   note:"Its objective was Kobelnitz. Liechtenstein's cavalry, misplaced on the left, crossed its line of march riding north-west and held it up; Russian accounts put the delay chiefly on Kutuzov's reluctance to leave the heights."},
