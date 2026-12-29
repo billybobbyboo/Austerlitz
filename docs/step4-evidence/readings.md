@@ -7003,14 +7003,14 @@ Then Kutuzov's report of 1806 with a French officer's remarks and Langeron's not
 
 Read there and not applied, for another day:
 
-- Langeron sent Buxhowden word of the defeat behind him at eleven (scan pp. 55-56); Buxhowden's own report has the news between one and two. `EVENTS[#buxhowden-blind].why`.
-- What was left of Langeron's column threw itself into the canals by Augezd about half past three to four (scan pp. 37-38, 61), and most of Buxhowden's troops went with Dokhturov between the meres (scan p. 37); the map takes the II Column by the dam, after Schönhals. `lang@9`.
+- Langeron sent Buxhowden word of the defeat behind him at eleven (scan pp. 55-56); Buxhowden's own report has the news between one and two. `EVENTS[#buxhowden-blind].why`. **Applied** the same day: S18.1.
+- What was left of Langeron's column threw itself into the canals by Augezd about half past three to four (scan pp. 37-38, 61), and most of Buxhowden's troops went with Dokhturov between the meres (scan p. 37); the map takes the II Column by the dam, after Schönhals. `lang@9`. **Applied** the same day: S18.3, S18.4.
 - Bagration, at second hand: the fire opened only about ten, he fell back on Rausnitz about two and had the Tsar's order to go by Austerlitz at four (scan pp. 42-45). `bag@8` is in place at 14:30.
 - The Guard, at second hand: French troops before it at ten, its fight two hours after the IV Column's (scan pp. 41, 86). The map has it after eleven.
 - The camp of the II Column: its right at Pratzen, its left toward Hostieradek (scan p. 51). `lang@0` stands 2.1 km south of the village.
 - Wet, cold snow for an hour before four in the afternoon (scan p. 38).
 - Russian losses 16,000 killed and taken, Austrian 3,000 to 4,000 (scan p. 45; pp. 86 has about 4,000), 156 guns.
-- Friant's division on the field until eight in the evening (p. 101), and a division, not named on the pages supplied, in second line behind Suchet's (p. 98).
+- Friant's division on the field until eight in the evening (p. 101), and a division in second line behind Suchet's (p. 98): Caffarelli's, as p. 97, supplied later, names it (S18.5).
 - D'Hautpoul's place at nightfall is in neither.
 
 ### S17.1 `langeron1900.p29.cavalry-an-hour`
@@ -7155,3 +7155,93 @@ Read there and not applied, for another day:
 - **does not settle**: which village it was: Davout's two reports have the same attack and the same volley at Telnitz (`davout1885.no127.p202-204`), and the map keeps Telnitz.
 - **bears on**: EVENTS[#telnitz-retaken].why; FORMATIONS.friant.track["3"].act.
 - **status**: read on the page image by a machine reader, 29 December 2026, for this task, the figures again on an enlargement. Not read by a person.
+
+## S18: Langeron's end of the day, Friant p. 97, and Chandler, from the owner's copies (29 December 2026)
+
+Langeron's pages on the warning to Buxhowden and on the retreat, read again for the owner's decision on them; page 97 of Friant, which the owner supplied after the rest; and the Austerlitz pages of Chandler, *The Campaigns of Napoleon*: pp. 413, 416-433 and 436-439 and the table on p. 1118, photographed by the owner from a paper copy. Chandler is in copyright: a few words are quoted, and no photograph is kept here.
+Every reader was a machine reader: nothing here was read by a person.
+
+Read there and not applied:
+
+- **Chandler's hours**: Telnitz retaken at 8:45 (p. 425; Davout's report has half past nine); the fight on the Pratzen over by eleven and the heights secure by midday but for the eastern edge (pp. 426-427; Langeron, who was there, still fighting about half past twelve); the Russian Guard's attack shortly after one and Rapp's charge over soon after two (pp. 430-431: he quotes Ségur); Vandamme at Augezd soon after half past two, the Russians driven onto the ice by three, the firing over in the north at half past four (pp. 431-432).
+- He has the 108th fire on the 26th Light by mistake (p. 425); Davout's report has it the other way about. He counts Kamensky's brigade and the rear brigade of Langeron's column as two (pp. 426-427); Langeron makes them one.
+- **His totals**: the Allies 85,400 with 278 guns, the French 73,200 with 139 (pp. 417, 1118); losses of 27,000, 15,000 of them dead, and of about 9,000 (pp. 432, 1118); 2,000 drowned as probable, 38 guns and 130 horses taken from the mere (p. 432). The dead are far above every other count in this register.
+- **Langeron**: French horse charged Buxhowden's four regiments near Augezd and was beaten off by Sievers's 24 guns (scan pp. 37, 60); he joined Buxhowden on the height before Sokolnitz (scan pp. 33, 59); fugitives drowned in the pond of Menitz when the ice broke (scan p. 38).
+- D'Hautpoul's place at nightfall is in none of them.
+
+### S18.1 `langeron1900.p55-p58.adjutants-eleven`
+
+- **source**: `langeron1900`, report, scan pp. 55, 58; images: https://commons.wikimedia.org/w/index.php?title=File:%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D1%80%D0%B0%D1%84%D0%B0_%D0%9B%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BD%D0%B0_%D0%BE%D0%B1_%D0%90%D1%83%D1%81%D1%82%D0%B5%D1%80%D0%BB%D0%B8%D1%86%D0%BA%D0%BE%D0%BC_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8.pdf&page=55, https://commons.wikimedia.org/w/index.php?title=File:%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D1%80%D0%B0%D1%84%D0%B0_%D0%9B%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BD%D0%B0_%D0%BE%D0%B1_%D0%90%D1%83%D1%81%D1%82%D0%B5%D1%80%D0%BB%D0%B8%D1%86%D0%BA%D0%BE%D0%BC_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8.pdf&page=58
+- **quote** (read on: page image): (p. 55) «Нѣсколько русскихъ и австрійскихъ адъютантовъ, между ними, я думаю, графъ Шатекъ, адъютантъ князя Шварценберга, передали мнѣ подробности нашего несчастія и отправились предупредить объ этомъ графа Буксгевдена, по крайней мѣрѣ, я объ этомъ ихъ просилъ и я видѣлъ ихъ ѣдущими къ нему (было 11 часовъ).» (p. 58) «Около 12½ часовъ я увидѣлъ, что графъ Буксгевденъ ничего не дѣлалъ для поддержанія меня, несмотря на всѣ посланныя ему донесенія»
+- **translation**: (p. 55) "Several Russian and Austrian adjutants, among them, I think, Count Shatek, Prince Schwarzenberg's adjutant, gave me the details of our misfortune and set off to warn Count Buxhowden of it; at least, I asked them to, and I saw them riding toward him (it was 11 o'clock)." (p. 58) "About half past twelve I saw that Count Buxhowden was doing nothing to support me, in spite of all the reports sent to him"
+- **grade**: B (a column commander on his own act, written to clear himself of Buxhowden's charges). **label**: fact (what he says); disputed (whether Buxhowden was told).
+- **settles**: that Langeron has word go to Buxhowden at eleven, by other men's adjutants at his request, and reports besides. He adds (scan p. 56) that Buxhowden stood a verst and a half from Kamensky and could see the fight.
+- **does not settle**: whether any of it reached him. Langeron saw them ride toward him, no more; Buxhowden's own report has the news between one and two (`kutuzov1951.p241-242.buxhowden`).
+- **bears on**: EVENTS[#buxhowden-blind].why; EVENTS[#buxhowden-blind].n; PHASES[#6].events[3]; FORMATIONS.buxhowden.role; FORMATIONS.buxhowden.track["7"].act.
+- **status**: read on the page image by a machine reader, 29 December 2026, for this task, on an enlargement. Not read by a person.
+
+### S18.2 `langeron1900.p32.schwarzenberg-adjutant`
+
+- **source**: `langeron1900`, memoirs, scan p. 32; image: https://commons.wikimedia.org/w/index.php?title=File:%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D1%80%D0%B0%D1%84%D0%B0_%D0%9B%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BD%D0%B0_%D0%BE%D0%B1_%D0%90%D1%83%D1%81%D1%82%D0%B5%D1%80%D0%BB%D0%B8%D1%86%D0%BA%D0%BE%D0%BC_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8.pdf&page=32
+- **quote** (read on: page image): «Наконецъ, адъютантъ князя Шварценбуга привезъ имъ извѣстіе о катастрофѣ съ четвертой колонной; я просилъ его тотчасъ же ѣхать предупредить графа Буксгевдена и приказалъ графу Каменскому держаться возможно долѣе»
+- **translation**: "At last Prince Schwarzenberg's adjutant [the name so printed] brought them news of the catastrophe of the fourth column; I asked him to ride at once to warn Count Buxhowden, and ordered Count Kamensky to hold as long as possible"
+- **grade**: B (his memoirs, written at the end of 1826). **label**: fact.
+- **settles**: the same errand in his memoirs, by one adjutant and without an hour.
+- **does not settle**: the hour; whether the man arrived.
+- **bears on**: EVENTS[#buxhowden-blind].why.
+- **status**: read on the page image by a machine reader, 29 December 2026, for this task, on an enlargement. Not read by a person.
+
+### S18.3 `langeron1900.p60-61.report-canals`
+
+- **source**: `langeron1900`, report, scan pp. 60-61; images: https://commons.wikimedia.org/w/index.php?title=File:%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D1%80%D0%B0%D1%84%D0%B0_%D0%9B%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BD%D0%B0_%D0%BE%D0%B1_%D0%90%D1%83%D1%81%D1%82%D0%B5%D1%80%D0%BB%D0%B8%D1%86%D0%BA%D0%BE%D0%BC_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8.pdf&page=60, https://commons.wikimedia.org/w/index.php?title=File:%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D1%80%D0%B0%D1%84%D0%B0_%D0%9B%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BD%D0%B0_%D0%BE%D0%B1_%D0%90%D1%83%D1%81%D1%82%D0%B5%D1%80%D0%BB%D0%B8%D1%86%D0%BA%D0%BE%D0%BC_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8.pdf&page=61
+- **quote** (read on: page image): (p. 60) «Отступленіе черезъ Аугестъ и Шбечау, т. е. по той же дорогѣ, по которой мы пришли, намъ было отрѣзано; намъ оставалось отступать только черезъ болота и каналы, находящіеся между деревнями Аугестомъ и Тельницемъ.» [...] «Близъ Аугеста, чрезъ глубокій и довольно широкій каналъ, былъ плохой мостъ» [...] (p. 61) «8-й Егерскій и Выборгскій полки были принуждены оставить небольшую высоту близъ Сокольница, гдѣ я ихъ построилъ и французы, выйдя изъ деревни, ихъ преслѣдовали. Было 3½ часа пополудни.» [...] «онѣ бросились въ каналы, перешли черезъ нихъ въ страшномъ безпорядкѣ и бросили на равнинѣ болѣе 60-ти орудій и всѣхъ лошадей» [...] «Я оставался однимъ изъ послѣднихъ съ тремя офицерами Выборгскаго полка» [...] «Мы шли всю ночь и только въ 4 часа утра присоединились къ остаткамъ арміи на шоссе въ Венгрію, близъ деревни Кобершицъ.»
+- **translation**: (p. 60) "The retreat through Augezd and Shbechau, that is, by the road we had come by, was cut off; all that was left to us was to retreat through the bogs and canals between the villages of Augezd and Telnitz. [...] Near Augezd, over a deep and fairly wide canal, there was a bad bridge" [Buxhowden is one of the first over it with his staff; an Austrian gun breaks it] (p. 61) "The 8th Jägers and the Vyborg regiment were forced to leave a small height near Sokolnitz where I had formed them, and the French, coming out of the village, pursued them. It was half past three in the afternoon. [...] They [our columns] threw themselves into the canals, crossed them in fearful disorder and left on the plain more than 60 guns and all the horses. [...] I was one of the last to stay, with three officers of the Vyborg regiment [...] We marched all night, and only at 4 in the morning did we join the remains of the army on the road to Hungary, near the village of Koberschitz."
+- **grade**: A (the column's commander on its end, which he shared; written to clear himself). **label**: fact; disputed (Schönhals: `schoenhals1873.p168.kienmayer-carneville`).
+- **settles**: the way out of what was left of the II Column in its commander's own words: the canals between Telnitz and Augezd, by the bad bridge near Augezd, from about half past three, then through the night to the road to Hungary. Two regiments of it had stood near Sokolnitz until then; the rest fell with the III Column (scan p. 59).
+- **does not settle**: where along the canals they crossed, and any place on the far side before four in the morning: the crossing and the place drawn at nightfall are this map's. Mikhailovsky-Danilevsky has him with Buxhowden (`mikhailovsky1844.p204-205.kienmayer-augezd-dusk`); he himself has Buxhowden gone ahead.
+- **bears on**: FORMATIONS.lang.track["9"].act; lang@9.
+- **status**: read on the page image by a machine reader, 29 December 2026, for this task, on an enlargement. Not read by a person.
+
+### S18.4 `langeron1900.p37-38.canals`
+
+- **source**: `langeron1900`, memoirs, scan pp. 37-38; images: https://commons.wikimedia.org/w/index.php?title=File:%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D1%80%D0%B0%D1%84%D0%B0_%D0%9B%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BD%D0%B0_%D0%BE%D0%B1_%D0%90%D1%83%D1%81%D1%82%D0%B5%D1%80%D0%BB%D0%B8%D1%86%D0%BA%D0%BE%D0%BC_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8.pdf&page=37, https://commons.wikimedia.org/w/index.php?title=File:%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D1%80%D0%B0%D1%84%D0%B0_%D0%9B%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BD%D0%B0_%D0%BE%D0%B1_%D0%90%D1%83%D1%81%D1%82%D0%B5%D1%80%D0%BB%D0%B8%D1%86%D0%BA%D0%BE%D0%BC_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8.pdf&page=38
+- **quote** (read on: page image): (p. 37) «Дохтуровъ отступилъ самъ и приказалъ своей колоннѣ, пострадавшей менѣе прочихъ, идти между прудами Менница и Сачау; большая часть войскъ графа Буксгевдена пошла тою же дорогою» [...] «Остальныя войска Буксгевдена и обломки моей колонны бросились въ каналы и съ трудомъ перебрались черезъ нихъ.» (p. 38) «Близъ Аугеста черезъ каналъ былъ худой мостъ.» [...] «Батарея, снявшаяся на высотахъ, разстрѣливала насъ при переходѣ черезъ каналы. Было около 4-хъ часовъ; наступила темнота, мокрый и холодный снѣгъ шелъ уже цѣлый часъ» [...] «Оставшись довольно долго около Аугеста и не успѣвъ перейти моста до его разрушенія, я бросилъ свою лошадь, переправился черезъ каналъ» [...] «на слѣдующій день вся наша армія очутилась на дорогѣ въ Венгрію»
+- **translation**: (p. 37) "Dokhturov retreated by himself and ordered his column, which had suffered less than the others, to go between the ponds of Menitz and Satschan; the greater part of Count Buxhowden's troops went the same way. [...] The rest of Buxhowden's troops and the wreck of my column threw themselves into the canals and got across them with difficulty." (p. 38) "Near Augezd there was a bad bridge over the canal. [...] A battery unlimbered on the heights shot us down as we crossed the canals. It was about 4 o'clock; darkness had come, and a wet, cold snow had been falling for a whole hour. [...] Having stayed rather long near Augezd and not got over the bridge before it was broken, I left my horse and crossed the canal [...] the next day our whole army found itself on the road to Hungary"
+- **grade**: B (his memoirs, written at the end of 1826; he was there). **label**: fact.
+- **settles**: the same end as the report's; and who went which way: Dokhturov's column and most of the troops with Buxhowden by the dam between the meres, the wreck of the II Column through the canals. Schönhals's account may be of the first.
+- **does not settle**: the hour to the minute (the report has half past three, these pages about four, when they were crossing); where exactly.
+- **bears on**: FORMATIONS.lang.track["9"].act; lang@9.
+- **status**: read on the page image by a machine reader, 29 December 2026, for this task, on an enlargement. Not read by a person.
+
+### S18.5 `friant1857.p97-98.march-caffarelli`
+
+- **source**: `friant1857`, pp. 97-98; images: https://books.google.com/books?id=WKk_AAAAYAAJ&pg=PA97, https://books.google.com/books?id=WKk_AAAAYAAJ&pg=PA98 (p. 97 from the owner's image of the page, supplied after the rest)
+- **quote** (read on: page image): (p. 97) « Le 8, à huit heures du soir, le 3e corps reçoit l'ordre de se porter sur Brünn à marches forcées » [...] « A neuf heures le général Friant a levé ses cantonnements; et le lendemain à pareille heure il était à Nicolsbourg, sa division avait fait dix-huit lieues. Le 10, à neuf heures du soir, il était en avant de l'abbaye de Raygern » [...] « La 3e division était aux environs de Nicolsbourg, et la 1re, que commandait le général Caffarelli, depuis Lambach, avait été appelée au grand quartier général et se trouvait » (p. 98) « placée, le jour de la bataille, en seconde ligne, derrière la division Suchet, à cheval sur la route d'Olmültz, et sous les ordres du maréchal Lannes. » [...] « Le 11, à six heures du matin, le général Friant met sa division en mouvement »
+- **translation**: (p. 97) "On the 8th [29 November], at eight in the evening, the III Corps receives the order to go to Brünn by forced marches. [...] At nine o'clock General Friant left his quarters; the next day at the same hour he was at Nikolsburg, his division having made eighteen leagues. On the 10th [1 December], at nine in the evening, he was in front of the abbey of Raigern [...] The 3rd division was near Nikolsburg, and the 1st, which General Caffarelli had commanded since Lambach, had been called to the great headquarters and stood," (p. 98) "on the day of the battle, in second line, behind Suchet's division, astride the Olmütz road and under Marshal Lannes's orders. [...] On the 11th [2 December], at six in the morning, General Friant sets his division in motion"
+- **grade**: C (his son, in 1857, from the general's papers; for Caffarelli's division at second hand). **label**: attributed; disputed (Caffarelli's place: `corr11.p441.butte-reread`).
+- **settles**: which division p. 98 begins with: Caffarelli's; the march, forty-eight hours from evening to evening, the figure Thiers has; six for the departure from Raigern, as in the later of Davout's two reports and in Sokolov.
+- **does not settle**: the place of Caffarelli's division at a given hour: Napoleon's order of 1 December has it forward with Suchet's, to the right of the road.
+- **bears on**: FORMATIONS.caffarelli.track["0"].act; FORMATIONS.friant.track["0"].act; EVENTS[#raigern].why.
+- **status**: read on the page image by a machine reader, 29 December 2026, for this task, on an enlargement. Not read by a person.
+
+### S18.6 `chandler1966.p417.iv-column`
+
+- **source**: `chandler1966`, *The Campaigns of Napoleon* (1966), p. 417 (the owner's copy, photographed; its title page and edition not seen; the photographs kept outside the repository, a work in copyright)
+- **quote** (read on: page image): (p. 417) "totaling 23,900 men"
+- **translation**: (English)
+- **grade**: C (a modern historian; no source given on the page). The figure stands again on the map of pp. 418-419, seen on the owner's photograph too. **label**: attributed.
+- **settles**: that Chandler has 23,900 for Kollowrat's Austrians and Miloradovich's Russians together, as this map had credited to him unread. It is the heading figure of Duffy's order of battle (`duffy1977.p179-185.oob`).
+- **does not settle**: where it comes from. The rows of Duffy's table and Schönhals's make about 16,000.
+- **bears on**: FORMATIONS.col4.strengthNote.
+- **status**: read on the owner's photograph of the page by a machine reader, 29 December 2026, for this task, on an enlargement. Not read by a person in this register (the owner photographed the pages).
+
+### S18.7 `chandler1966.p421-p424.blaise`
+
+- **source**: `chandler1966`, *The Campaigns of Napoleon* (1966), pp. 421, 424, the account of a Corporal Blaise in English (the owner's copy, photographed; its title page and edition not seen; the photographs kept outside the repository, a work in copyright)
+- **quote** (read on: page image): (p. 424) "some Austrian hussars, mistaking us for Bavarians" [...] "captured 160 men including 4 officers"
+- **translation**: (English). Around it, in summary: p. 421 has the march from Vienna in the corporal's words; p. 424 has Davout speak to the men and Heudelet lead them to a ditch too wide to cross, then over a bridge to their left, where they fall into disorder under fire
+- **grade**: C (an eyewitness at second hand: Chandler's translation, his source in a note, no. 25, not seen). **label**: attributed.
+- **settles**: that a man of Heudelet's brigade has Austrian hussars fall on it in its first attack. Stutterheim has the Hessen-Homburg and the Szekler hussars at Telnitz (`stutterheim1806de.p50.kienmayer-telnitz-height`), so the account speaks for Davout's Telnitz rather than Friant's Sokolnitz.
+- **does not settle**: the village: he names none in the passage, and Chandler puts it "behind Tellnitz" in his own words. That the hussars mean Telnitz is an inference.
+- **bears on**: EVENTS[#telnitz-retaken].why; FORMATIONS.friant.track["3"].act.
+- **status**: read on the owner's photograph of the page by a machine reader, 29 December 2026, for this task, on an enlargement. Not read by a person in this register (the owner photographed the pages).

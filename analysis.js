@@ -276,7 +276,7 @@ var EVENTS = [
 
 {id:"telnitz-retaken", t:570, n:"Friant retakes Telnitz, then loses it again", side:"fr", kind:"attack",
  p:[214,406], forms:["friant"], cf:"A", claim:"fact",
- why:"Heudelet's brigade throws itself into the village straight off the march. Davout's report has it in French hands at 09:30, then lost again when a French regiment, not recognising the brigade in the fog, fired on it and the Russians came back with fresh troops; Stutterheim has Davout's reinforcement up about nine, and Schönhals, in the same details, attacking then. Friant's own report, in his son's book of 1857, has Heudelet's first attack at Sokolnitz instead."},
+ why:"Heudelet's brigade throws itself into the village straight off the march. Davout's report has it in French hands at 09:30, then lost again when a French regiment, not recognising the brigade in the fog, fired on it and the Russians came back with fresh troops; Stutterheim has Davout's reinforcement up about nine, Schönhals attacking then. Friant's own report, in his son's book of 1857, has this attack at Sokolnitz. Corporal Blaise of the brigade (in Chandler) names no village, but the Austrian hussars he has take 160 of its men stood at Telnitz (Stutterheim)."},
 
 {id:"decision", t:[505,525], n:"Napoleon releases Soult against the heights", side:"fr", kind:"decision",
  p:[177,134], forms:["gqg","c_iv","sthilaire","vandamme"], cf:"B", claim:"disputed",
@@ -325,9 +325,9 @@ var EVENTS = [
  p:[309,207], forms:["gqg"], cf:"B", claim:"est",
  why:"Ségur has him there about noon; the ride's start and his place, Stare Vinohrady, are this map's. The Allied left fights on along the Goldbach. Later he moves to St Anthony's chapel above Augezd (Schönhals); Lejeune has him at the end on a knoll there facing the lakes, which this map takes to be the chapel's."},
 
-{id:"buxhowden-blind", t:[700,760], n:"Buxhowden does not yet know the centre is gone", side:"al", kind:"movement",
+{id:"buxhowden-blind", t:[700,760], n:"Buxhowden fights on, the centre gone behind him", side:"al", kind:"movement",
  p:[263,376], forms:["buxhowden","dok","lang"], cf:"B", claim:"est",
- why:"Buxhowden's report has the news reach him between one and two; Mikhailovsky-Danilevsky has him fight on after an order to retire. The interval shown is this map's. Three columns go on attacking westward while the army behind them is being taken apart."},
+ why:"Buxhowden's report has the news reach him between one and two; Langeron's has adjutants ride to warn him at eleven. Mikhailovsky-Danilevsky has him fight on after an order to retire. The interval is this map's. Three columns attack westward while the army behind them is taken apart."},
 
 {id:"davout-resumes", t:750, n:"Davout resumes the offensive", side:"fr", kind:"attack",
  p:[204,392], forms:["friant","bourcier"], cf:"B", claim:"disputed",
