@@ -1,5 +1,27 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · A name no longer goes missing when a panel opens over the landscape
+
+**Status: #138.** It starts from `main` with #137 merged (`721d5eb`). The full visual check of #137 found it once, in the view `phone-390-layers`: "Krzenowitz" was not drawn. `main`'s page did the same, so it was not #137's; the owner's word of 29 December 2026: "Yes", to a pull request of its own.
+**One function in `app.js`. No data, no limit and no recorded number changes.**
+
+- **The fault.** When a panel opens or closes over the landscape the picture eases over to the middle of the room left (`VOFF`), and the map layer lays its names out while it goes. At rest it kept the places of whichever frame had fallen into that shift (Stage 8's rule for a view that has moved: nothing drawn makes room for another). A frame at 88 to 89% of the way sent "Litava river" under its marker, "Krzenowitz" found no room beside it, and it stayed away until the view changed.
+  Which frame falls there depends on the machine, so the same page passed and failed.
+- **The rule now.** Once the picture has reached its new middle, the eye, its target and the clock as they were, the names are laid out afresh, as after a resize or a change of ground (`mlShiftOver`, a new reason beside the others in `mlStabBegin`). What is drawn at rest no longer depends on what happened on the way. While the picture shifts, and after a pan, a zoom, a glide or Play, everything is as it was. The paper map, which is framed anew for a panel, is not touched and was not measured for it.
+- **A first attempt was wrong and is not in it**: giving each name its place from before the panel cured that view and lost a name in others, at 275 of 1,206 moments where `main` lost one at 57.
+- **A new check**, in the live block `phonemap` (`tools/visual/phonemap.js`, `shift`): the Layers panel opened in six views of an upright phone (the Landscape and the Landscape with counters, 09:30, 11:00 and 14:00), one frame laid out by hand at each of 201 places of the shift, and the names at rest compared with those of the same view reached without a shift:
+
+  | page | moments | a name lost | a name elsewhere |
+  |---|---|---|---|
+  | `main` (`84ceb487`) | 1,206 | 57 | 92 |
+  | this build | 1,206 | 0 | 0 |
+
+  It takes about 9 seconds and depends on no machine's pace. Two negative controls in `tools/post-audit/small-mutate.js`: the rule taken out, and a shift made within one frame missed (which loses a name at 2).
+- **One reading of an older check in that block corrected**: a tap on a counter must show its name "where the dossier leaves its place clear", and the counter's place was read from what the layer last had for it. A counter that the opened dossier had pushed off the screen, 25 px outside it on `main`'s page and this one, was called clear. Its place is now worked out from the ground. The check asks more, not less: up to five taps until three counters stand clear (three taps before), and at least two clear and named (one named before).
+- **Build**: `austerlitz-command-map.html` 3,573,276 bytes, md5 `2c284ce39caba6a7eec91a432ca945cd` (`main`: 3,572,520, `84ceb487...`); `check:baseline`'s recorded hash moved to it. `check:data`'s reference stays `archive/canals-84ceb487.html`: every declaration is identical.
+- **Verified** (here on Chromium 159; GitHub's is 141): the parts of `npm test` run side by side on copies of this build, each exit 0: the nine suites, the height guard, the dead-code check and `README.md`'s numbers (GitHub runs it whole); `check:data` (143 declarations identical), `check:chronology` (0 errors), `check:baseline`; the eight live blocks `phonemap`, `paperframe`, `eyes`, `nowtab`, `opencard`, `tabtour`, `trail` and `smallwin`; of the phone block's 24 negative controls (`small-mutate.js --set phone`) 21 answer as they must, the two new ones and the build as it is among them. The other three were out of date before this, on `main` too, and are left as they are: two look for code that #127 changed (`return selection.id; var e=leadEvent(clock)`), and "every name shown, upright" fails as it must but expects the words "over 25%", which the check has printed "over 25.00%" since #128.
+- **Not verified**: no person has looked at it; no phone or other device was used. `check:contrast`, `check:selftest` and the full visual check are GitHub's to decide.
+
 ## 2026-12 · Langeron's last hours: warned at eleven, and out by the canals at Augezd; Chandler and Friant's p. 97 read (a data task)
 
 **Status: #137.** It starts from `main` with the owner's first two books merged (#136, `209f20f`). On 29 December 2026 the owner approved three changes, two of them found in those books and left for a word, "including the change to Langeron's retreat": "Yes, start on those three once 136 is merged". The owner had meanwhile photographed page 97 of Friant's life and the Austerlitz pages of Chandler, *The Campaigns of Napoleon*.

@@ -16290,8 +16290,9 @@ function mlLine(s,a,b,C){
      reachable by hover and keyboard, decision 39); its level of detail is the true distance's.
    - A view reached without motion (the first pass after a discontinuity, and every pass at rest until the view next moves) is laid out exactly
      as before 8C: no memory, no hold, no band, no fade. A discontinuity clears the memory (mlReset): the ground, the presentation, the reading,
-     the eye level, the display factor, a resize, a restored context, a tween ended at once, a move made at once under reduced motion, and any
-     jump a pass finds (mlJump: the clock more than JUMP_MIN minutes from the last pass's, the eye moved more than JUMP_VIEW of its distance or
+     the eye level, the display factor, a resize, a restored context, a tween ended at once, a move made at once under reduced motion, a panel
+     opened or closed over a still eye once the picture has shifted to the new free middle (VOFF; December 2026: until then the names kept the
+     places of whichever pass fell into the shift, and one of them could stay away until the view changed), and any jump a pass finds (mlJump: the clock more than JUMP_MIN minutes from the last pass's, the eye moved more than JUMP_VIEW of its distance or
      turned more than JUMP_DEG degrees, the paper map's plan moved as far or zoomed by more than JUMP_VIEW, the window resized).
    - Fades of FADE_MS of wall-clock time while the view moves or after it has moved: an item appearing fades in; a leaving item still collected
      is drawn at its last place under the live items (.ml-fading: z-index -1, no pointer; the same element, so no second name or stop) as it
@@ -16305,7 +16306,7 @@ function mlLine(s,a,b,C){
      dropped item changes with the step; the smaller words stand inside that box on the side toward the anchor.
    The values are design values (Part A's prototype, docs/STAGE8_SPEC.md section 3.3), held by css-test.js. */
 var MLS={EVERY:333, PASSES:2, BAND:0.08, FADE_MS:180, JUMP_MIN:5, JUMP_VIEW:0.6, JUMP_DEG:40, FAR:1.5,
-  moving:false, episode:false, pass:true, lastPass:-1e9, fromMotion:false, fresh:true, fadeOn:false, pend:"start", view:null, bandD:null, band:{},
+  moving:false, episode:false, shift:false, pass:true, lastPass:-1e9, fromMotion:false, fresh:true, fadeOn:false, pend:"start", view:null, bandD:null, band:{},
   stats:{passes:0, moving:0, rest:0, fresh:0, resets:{}, held:0, fading:0, far:0}};
 function mlMotionSource(now){ return !!(tween||playing||now-lastInput<INPUT_HOLD_MS||now<panelMoveUntil); }
 /* a discontinuity: the next pass lays out a fresh view (no memory), and the band holds nothing */
@@ -16323,7 +16324,7 @@ function mlBandAt(k,d){
 }
 var _mlE=new THREE.Vector3(), _mlD=new THREE.Vector3();
 function mlViewNow(VW,VH){
-  var v={ortho:!!camera.isOrthographicCamera, W:VW, H:VH, clock:clock, mode:mode};
+  var v={ortho:!!camera.isOrthographicCamera, W:VW, H:VH, clock:clock, mode:mode, ox:VOFF.x, oy:VOFF.y};
   if(v.ortho){ var s=MAPCAM.state(); v.x=s.x; v.z=s.z; v.w=s.wpp; } else { v.e=landCam.position.clone(); v.t=orbitTarget.clone(); }
   v.key=Array.prototype.join.call(camera.matrixWorld.elements,",")+"|"+Array.prototype.join.call(camera.projectionMatrix.elements,",")+"|"+VW+"x"+VH+"|"+clock;
   return v;
@@ -16338,10 +16339,16 @@ function mlJump(a,b){
   var c=_mlD.copy(a.t).sub(a.e).normalize().dot(_mlE.copy(b.t).sub(b.e).normalize()), ang=Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI;
   return (mv>MLS.JUMP_VIEW||ang>MLS.JUMP_DEG)?"eye":null;
 }
+/* a panel's shift over: the picture has gone to its new free middle, the eye, its target and the clock as they were, and nothing moves it now */
+function mlShiftOver(a,b,now){
+  if(a.clock!==b.clock||a.ortho||b.ortho||!a.e.equals(b.e)||!a.t.equals(b.t)) MLS.shift=false;
+  else if(a.ox!==b.ox||a.oy!==b.oy) MLS.shift=true;
+  return MLS.shift&&VOFF.x===VOFF.tx&&VOFF.y===VOFF.ty&&!mlMotionSource(now)?"panel":null;
+}
 /* each pass: a fresh view after a discontinuity, else moving (a motion source and a changed view) or at rest; the re-placement pass's clock */
 function mlStabBegin(now,VW,VH){
-  var v=mlViewNow(VW,VH), prev=MLS.view, why=MLS.pend||(prev?mlJump(prev,v):"start");
-  MLS.pend=null; MLS.view=v; MLS.stats.passes++;
+  var v=mlViewNow(VW,VH), prev=MLS.view, why=MLS.pend||(prev?mlJump(prev,v)||mlShiftOver(prev,v,now):"start");
+  MLS.pend=null; MLS.view=v; if(why) MLS.shift=false; MLS.stats.passes++;
   if(why){ MLS.fresh=true; MLS.fromMotion=false; MLS.moving=false; MLS.episode=false; MLS.pass=true; MLS.lastPass=now; MLS.stats.fresh++;
     MLS.stats.resets[why]=(MLS.stats.resets[why]||0)+1;
     for(var k in ML.items){ var it=ML.items[k]; it.mem=null; it.wasOn=false; it.room2=0; }

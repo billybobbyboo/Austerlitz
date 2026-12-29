@@ -85,11 +85,13 @@ async function cover(p,vp,log){
       if(up) for(const v of ["fr","al"]) R.reading=R.reading.concat(await p.evaluate(([m,v])=>{ const o=[]; setCommandView(v); for(let t=T_MIN;t<=T_MAX;t+=20){ setClock(t,{camera:false}); AUSTERLITZ_DEBUG.settle(2); mlLayout(); const n=m==="terrain"?null:__pm.read();
           const L=__pm.live().filter(e=>e.side===v&&evWindow(e)[0]<=t).map(e=>e.id), ok={}; L.forEach(id=>EVENTS.find(e=>e.id===id).forms.forEach(f=>{ for(let x=f;x;x=FORMATIONS[x].parent) ok[x]=1; }));
           o.push({map:m, view:v, clock:t, words:__pm.words().filter(id=>L.indexOf(id)<0), names:n?n.names.filter(id=>!ok[id]):[], bad:n?n.bad.filter(b=>/rule|missing/.test(b)):[], of:n?n.names.length:0}); } setCommandView("none"); return o; },[m,v])); }
-    /* a tap on a counter whose name does not show: its dossier, and its name on the map where the dossier leaves its place clear (the tap moves nothing) */
+    /* a tap on a counter whose name does not show: its dossier, and its name on the map where the dossier leaves its place clear (the tap moves nothing). Its place is read from the
+       ground, not from it.sx, which the layer leaves as it last was for an item that has gone off the screen (December 2026: a counter 25 px outside it was called clear). Up to
+       five, until three stand clear */
     await toMap(p,"hybrid"); await seek(p,540); R.press=[];
-    for(let i=0;i<3;i++){ const id=await p.evaluate(D=>{ mlLayout(); const f=landFreeRect(); return __pm.counters().filter(id=>{ const r=ML.items["c:"+id].el.getBoundingClientRect(); return D.indexOf(id)<0&&!__pm.plate(id)&&r.left>f[0]&&r.right<f[2]&&r.top>f[1]&&r.bottom<f[3]; }).sort((a,b)=>ML.items["c:"+a].sy-ML.items["c:"+b].sy)[0]||null; },R.press.map(q=>q.id)); if(!id) break;
+    for(let i=0;i<5&&R.press.filter(q=>q.clear).length<3;i++){ const id=await p.evaluate(D=>{ mlLayout(); const f=landFreeRect(); return __pm.counters().filter(id=>{ const r=ML.items["c:"+id].el.getBoundingClientRect(); return D.indexOf(id)<0&&!__pm.plate(id)&&r.left>f[0]&&r.right<f[2]&&r.top>f[1]&&r.bottom<f[3]; }).sort((a,b)=>ML.items["c:"+a].sy-ML.items["c:"+b].sy)[0]||null; },R.press.map(q=>q.id)); if(!id) break;
       const at=await p.evaluate(id=>{ const r=ML.items["c:"+id].el.getBoundingClientRect(); return [r.left+20,r.top+27]; },id); await p.touchscreen.tap(at[0],at[1]); await stay(p,12);
-      const r=await p.evaluate(id=>{ mlLayout(); const it=ML.items["c:"+id], f=landFreeRect(), P=mlPanels(), b=it.el.getBoundingClientRect(), clear=it.sx>f[0]&&it.sx<f[2]&&it.sy>f[1]&&it.sy<f[3]; return {id:id, sel:__pm.sel("f",id), name:it.state==="on"&&__pm.plate(id), clear:clear, title:(document.getElementById("drawer").textContent||"").indexOf(FORMATIONS[id].name)>=0, open:shown(document.getElementById("drawer")), under:it.state==="on"&&P.some(q=>b.left<q[2]-1&&b.right>q[0]+1&&b.top<q[3]-1&&b.bottom>q[1]+1)}; },id);
+      const r=await p.evaluate(id=>{ mlLayout(); const it=ML.items["c:"+id], f=landFreeRect(), P=mlPanels(), b=it.el.getBoundingClientRect(), g=it.world.clone().project(camera), gx=(g.x*0.5+0.5)*(renderer.domElement.clientWidth||innerWidth), gy=(-g.y*0.5+0.5)*viewH(), clear=gx>f[0]&&gx<f[2]&&gy>f[1]&&gy<f[3]; return {id:id, sel:__pm.sel("f",id), name:it.state==="on"&&__pm.plate(id), clear:clear, title:(document.getElementById("drawer").textContent||"").indexOf(FORMATIONS[id].name)>=0, open:shown(document.getElementById("drawer")), under:it.state==="on"&&P.some(q=>b.left<q[2]-1&&b.right>q[0]+1&&b.top<q[3]-1&&b.bottom>q[1]+1)}; },id);
       if(r.open) await p.tap("#drawer-close",{timeout:60000}); else await p.evaluate(()=>select(null,null)); await p.waitForTimeout(700); await stay(p,6); r.after=await p.evaluate(id=>{ mlLayout(); return __pm.plate(id)&&!__pm.sel("f",id); },id); R.press.push(r); }
     log("  phonemap "+R.vp+": "+R.at.map(a=>a.map+" "+PF_hm(a.clock)+" "+(100*a.cover).toFixed(1)+"% ("+a.n+")").join(", ")+"; "+R.taps.length+" marks tapped");
   return R;
@@ -103,6 +105,22 @@ async function play(p,vp,m,t0,min,log){
     await p.tap("#play"); await p.waitForFunction(t=>clock>=t||!playing,t0+min,{timeout:60000,polling:200}).catch(()=>{}); const s=await p.evaluate(()=>({clock:clock, playing:!!playing, fr:__fr})); await p.tap("#play");
     const F=s.fr, R={vp:vp.join("x"), map:m, from:t0, to:+s.clock.toFixed(1), playing:s.playing, frames:F.length, two:F.filter(f=>f[1].length>1).slice(0,4), wrong:F.filter(f=>f[1].some(id=>id!==f[2])).slice(0,4), withWords:F.filter(f=>f[1].length).length, leads:[...new Set(F.map(f=>f[2]))], names:F.filter(f=>f[3]&&f[3].length).slice(0,4)};
     log("  phonemap Play "+R.vp+" "+m+" from "+PF_hm(t0)+": "+R.frames+" frames to "+PF_hm(R.to)+", words in "+R.withWords+", leads "+R.leads.join(", ")); return R;
+}
+/* a panel opened over a still eye: the picture shifts to the new free middle, and one pass of the names laid out at each of its moments, the machine's pace left out. Whatever that
+   pass did, the names at rest are those of the same view reached without a shift, each in its place. "hard" counts the moments that put it to the test: a name sent to its other
+   side, another dropped */
+async function shift(p,log){
+  const R=await p.evaluate(()=>{ const out={at:[], moments:0, hard:0, lost:[], moved:[]}, click=s=>document.querySelector(s).click(), still=()=>{ lastInput=-1e9; panelMoveUntil=0; }, now=()=>{ lastInput=performance.now(); };
+    const place=(x,y)=>{ VOFF.x=x; VOFF.y=y; landCam.setViewOffset(VOFF.W,VOFF.H,x,y,VOFF.W,VOFF.H); landCam.updateProjectionMatrix(); landCam.updateMatrixWorld(); }, go=()=>{ syncViewOffset(true); landCam.updateMatrixWorld(); };
+    const names=()=>{ const o={}; Object.keys(ML.items).forEach(k=>{ const q=ML.items[k]; if(q.eFrame===ML.frame&&q.state==="on"&&q.mem) o[k]=[q.mem.dx,q.mem.dy]; }); return o; }, fresh=()=>{ go(); still(); mlReset("test"); mlLayout(); mlLayout(); };
+    const m0=mode, t0=clock; AUSTERLITZ_DEBUG.settle(2);
+    for(const m of ["terrain","hybrid"]){ if(mode!==m) setMode(m);
+      for(const t of [570,660,840]){ setClock(t,{instant:true,force:true}); AUSTERLITZ_DEBUG.settle(6); click("#layersbtn"); fresh(); const want=names(); click("#layerclose"); fresh(); out.at.push(m+" "+t+" ("+Object.keys(want).length+")");
+        for(let i=0;i<=200;i++){ go(); fresh(); const x0=VOFF.x, y0=VOFF.y; click("#layersbtn"); now(); VOFF.key=""; syncViewOffset(false); const u=i/200; place(x0+(VOFF.tx-x0)*u,y0+(VOFF.ty-y0)*u); mlLayout(); const mid=names(); out.moments++;
+          if(Object.keys(mid).some(k=>want[k]&&(Math.abs(mid[k][0]-want[k][0])>4||Math.abs(mid[k][1]-want[k][1])>4))&&Object.keys(want).some(k=>!mid[k])) out.hard++;
+          go(); still(); mlLayout(); mlLayout(); const end=names(), lost=Object.keys(want).filter(k=>!end[k]); if(lost.length) out.lost.push(m+" "+t+" at "+u.toFixed(3)+": "+lost.join(", ")); const off=Object.keys(end).filter(k=>!want[k]||Math.abs(end[k][0]-want[k][0])>1||Math.abs(end[k][1]-want[k][1])>1); if(off.length) out.moved.push(m+" "+t+" at "+u.toFixed(3)+": "+off.join(", ")); click("#layerclose"); } } }
+    if(mode!==m0) setMode(m0); setClock(t0,{instant:true,force:true}); AUSTERLITZ_DEBUG.settle(4); return out; });
+  log("  phonemap shift: "+R.at.join(", ")+"; "+R.moments+" moments, "+R.hard+" hard, "+R.lost.length+" with a name lost, "+R.moved.length+" with one elsewhere"); return R;
 }
 /* a desktop's window as narrow as a phone (a fine pointer): the hover; and the keyboard's focus on a counter */
 async function pointer(open,log){
@@ -138,11 +156,11 @@ async function turned(p,log){
 async function runBlock(open,o){
   o=o||{}; const log=o.log||(()=>{}), so=!!o.selftestOnly;
   /* three pages side by side, each used for all it can serve (a page's load is most of the block's time): none draws a picture and none reads a time */
-  const up=async()=>{ const p=await start(open,[390,844],"ios"); try{ const c=await cover(p,[390,844],log); return [c,await play(p,[390,844],"staff",685,so?20:50,log)]; } finally { await close(p); } };
+  const up=async()=>{ const p=await start(open,[390,844],"ios"); try{ const c=await cover(p,[390,844],log); const y=await play(p,[390,844],"staff",685,so?20:50,log); await toMap(p,"terrain"); return [c,y,await shift(p,log)]; } finally { await close(p); } };
   const side=async()=>{ const p=await start(open,[844,390],"ios"); try{ const c=await cover(p,[844,390],log), y=await play(p,[844,390],"hybrid",540,so?20:40,log); await sizeTo(p,[390,844]); await stay(p,20);
       const t=await turned(p,log); return [c,y,t,await play(p,[390,844],"terrain",520,so?25:50,log)]; } finally { await close(p); } };
   const [A,B,C]=await Promise.all([["up",up],["side",side],["pointer",()=>pointer(open,log)]].map(q=>o.only&&o.only.indexOf(q[0])<0?null:q[1]()));   /* o.only: the negative controls' (tools/post-audit/small-mutate.js), never the harness's: judge() fails what did not run */
-  return {cover:[A&&A[0],B&&B[0]].filter(Boolean), pointer:C, turned:B&&B[2], play:[B&&B[3],A&&A[1],B&&B[1]].filter(Boolean)};
+  return {cover:[A&&A[0],B&&B[0]].filter(Boolean), shift:A&&A[2], pointer:C, turned:B&&B[2], play:[B&&B[3],A&&A[1],B&&B[1]].filter(Boolean)};
 }
 function judge(R){
   const f=[], w0="a phone's map (PR 5) "; if(!R||!R.cover) return [w0+"not measured"]; if(R.cover.length!==2) f.push(w0+"on "+R.cover.length+" of the 2 phones");
@@ -155,9 +173,12 @@ function judge(R){
     if(C.day.length<200||!C.day.some(d=>d.words.length)) f.push(w+"the day not read");
     if(!(C.taps.length>=(C.vp==="390x844"?6:2))) f.push(w+C.taps.length+" marks tapped"); if(C.vp==="390x844"&&!C.taps.some(t=>t.near&&t.pick)) f.push(w+"no tap where several marks stand on one place");
     C.taps.forEach(t=>{ const v=w+t.map+" at "+PF_hm(t.t)+", a tap on the mark of "+t.id+": "; if(t.pick?!(t.pick.indexOf(t.id)>=0&&t.via===t.id&&t.box):t.sel!==t.id) f.push(v+"opened "+(t.pick?"the chooser with "+t.pick.join(", ")+", then "+t.via+(t.box?"":", off the screen"):t.sel)); if(t.near&&!t.pick) f.push(v+"opened without asking, though "+t.near+" more stand under the same finger"); if(!t.open||!t.same) f.push(v+"its dossier not open, or the clock moved"); if(t.words.length>1) f.push(v+"two events' words: "+t.words.join(", ")); }); });
-  R.cover.forEach(C=>{ const P=C.press||[]; if(P.length<3||P.some(p=>!p.sel||!p.open||!p.title||p.after||p.under||(p.clear&&!p.name))||!P.some(p=>p.name)) f.push(w0+"at "+C.vp+", a tap on a counter: "+JSON.stringify(P)); });
+  R.cover.forEach(C=>{ const P=C.press||[]; if(P.length<3||P.some(p=>!p.sel||!p.open||!p.title||p.after||p.under||(p.clear&&!p.name))||P.filter(p=>p.clear&&p.name).length<2) f.push(w0+"at "+C.vp+", a tap on a counter: "+JSON.stringify(P)); });
   const U=R.cover[0]||{}, rd=U.reading||[]; if(rd.length<200) f.push(w0+"the readings not read ("+rd.length+")"); if(!rd.some(r=>r.of)) f.push(w0+"no name under any reading");
   rd.forEach(r=>{ const v=w0+"under "+(r.view==="fr"?"Napoleon's":"the Allied")+" reading, "+r.map+" at "+PF_hm(r.clock)+": "; if(r.words.length) f.push(v+"the words of an event it does not know of: "+r.words.join(", ")); if(r.names.length||r.bad.length) f.push(v+"a name it must not tell: "+r.names.concat(r.bad).join("; ")); });
+  const Z=R.shift||{at:[],lost:[],moved:[]}; if(Z.at.length!==6||!(Z.moments>=1000)||!(Z.hard>=1)) f.push(w0+"the names round a panel not put to the test: "+JSON.stringify([Z.at,Z.moments,Z.hard]));
+  if(Z.lost.length) f.push(w0+"a name lost at rest after a panel opened, at "+Z.lost.length+" of "+Z.moments+" moments of the shift: "+Z.lost.slice(0,4).join("; "));
+  if(Z.moved.length) f.push(w0+"a name elsewhere at rest after a panel opened, at "+Z.moved.length+" of "+Z.moments+" moments of the shift: "+Z.moved.slice(0,4).join("; "));
   const Q=R.pointer||{}; if(!Q.hover||Q.hover.length<3||Q.hover.some(h=>!h.hover||!h.name||h.after)) f.push(w0+"a pointer's hover does not show the name, or leaves it: "+JSON.stringify(Q.hover));
   if(!Q.focus||Q.focus.length<3||Q.focus.some(h=>!h.name||h.after||!h.on||h.under)) f.push(w0+"the keyboard's focus does not show the name, or leaves it: "+JSON.stringify(Q.focus));
   (R.play||[]).forEach(p=>{ const v=w0+"Play at "+p.vp+", "+p.map+" from "+PF_hm(p.from)+": "; if(!p.playing||!(p.frames>=20)||!(p.withWords>=5)) f.push(v+p.frames+" frames to "+PF_hm(p.to)+", words in "+p.withWords); if(p.two.length) f.push(v+"two events' words at once: "+JSON.stringify(p.two)); if(p.wrong.length) f.push(v+"another event's words than the leading one's: "+JSON.stringify(p.wrong)); if(p.names.length) f.push(v+"a name outside the rule or missing: "+JSON.stringify(p.names)); });
