@@ -4125,8 +4125,8 @@ var PHASE_LEAD=[
   {lead:["telnitz","columns-move"]},                                /* 07:00 The Allied left opens the battle */
   {lead:["decision","sokolnitz"]},                                  /* 08:00 Sokolnitz and the castle */
   {lead:["face-about","pratzen-village","soult"], cast:["sthilaire","vandamme","milo","kollo","kamensky"]},   /* 08:45 Soult storms the heights */
-  {lead:["kamensky","telnitz-retaken","kursk"]},                    /* 09:30 The crisis on the Pratzeberg */
-  {lead:["pratzeberg","blasowitz","kursk"], cast:["sthilaire","vandamme","legrand","friant","milo","kollo","kamensky","rg_inf","rg_cav","buxhowden","dok","lang","prz"]},   /* 10:30 The northern battle decided */
+  {lead:["kamensky","telnitz-retaken"]},                            /* 09:30 The crisis on the Pratzeberg */
+  {lead:["pratzeberg","blasowitz"], cast:["sthilaire","vandamme","legrand","friant","milo","kollo","kamensky","rg_inf","rg_cav","buxhowden","dok","lang","prz"]},   /* 10:30 The northern battle decided */
   {lead:["guard-attack","guard-broken"]},                           /* 11:15 The Russian Guard's attack */
   {lead:["sokolnitz-falls","wheel","guard-broken"]},                /* 12:45 The centre turns south */
   {lead:["end","ice","augezd"], cast:["vandamme","sthilaire","heightguns","legrand","friant","buxhowden","kienmayer","dok","lang","prz"]},   /* 14:30 Augezd, the ponds and the ice */
@@ -9253,7 +9253,7 @@ var POS_AREA={
   "kamensky@3":{src:"stutterheim1806de", at:"p. 63", rd:"stut1806de.p63.kamensky"},
   "kamensky@4":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
   "kamensky@5":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
-  "kamensky@6":{src:"kutuzov1951", at:"pp. 266-267", rd:"kutuzov1951.p266-267.ryazhsk-from-start", vs:{src:"schoenhals1873", at:"pp. 162-163", rd:"schoenhals1873.p162-163.two-hours"}},
+  "kamensky@7":{src:"kutuzov1951", at:"pp. 266-267", rd:"kutuzov1951.p266-267.ryazhsk-from-start", vs:{src:"schoenhals1873", at:"pp. 162-163", rd:"schoenhals1873.p162-163.two-hours"}},
   "prz@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
   "prz@2":{src:"mikhailovsky1844", at:"p. 180", rd:"mikhailovsky1844.p180.castle-wimpffen-reserve"},
   "prz@4":{src:"mikhailovsky1844", at:"pp. 198-199", rd:"mikhailovsky1844.p198-199.sokolnitz-both-banks"},

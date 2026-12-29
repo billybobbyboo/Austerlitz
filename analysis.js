@@ -101,7 +101,7 @@ al:{
     ["knew","doc","That the outposts' attacks had gained nothing yet (Czartoryski)."]],
  3:[["saw","doc","French infantry on the crest of the Pratzen, at close range, from the 4th Column's own position."],
     ["ordered","doc","Kutuzov: to face the enemy and take the height (Stutterheim); that the whole 4th Column turned about is this map's reading. Schönhals has him order its Austrian brigades to take the height; who turned the II Column's regiments, recalled up the slope, is disputed (below)."]],
- 4:[["ordered","doc","Kamensky's brigade turned about against the French; the accounts differ on who ordered it: Kamensky on his own judgement (Mikhailovsky-Danilevsky, citing Langeron's report), Langeron (Schönhals; Buxhowden's letter to Kutuzov of January 1806), Kutuzov (his official report; Stutterheim's regiments come on the commander-in-chief's order), or no order named (Kutuzov's private relation of March 1806)."],
+ 4:[["ordered","doc","Kamensky's brigade turned about against the French; the accounts differ on who ordered it: Kamensky on his own judgement (Langeron, who commanded the column, and Mikhailovsky-Danilevsky after him), Langeron (Schönhals; Buxhowden's letter to Kutuzov of January 1806), Kutuzov (his official report; Stutterheim's regiments come on the commander-in-chief's order), or no order named (Kutuzov's private relation of March 1806)."],
     ["didnt","doc","Buxhowden, commanding the three left-hand columns, had not been told that the centre was gone."]],
  5:[["knew","doc","That Bagration could not pass the Santon."],
     ["ordered","doc","Bagration to hold until the left wing got round."]],
@@ -255,7 +255,7 @@ var EVENTS = [
 {id:"counter-march", t:[255,480], n:"Liechtenstein's horse crosses the infantry columns", side:"al", kind:"movement",
  p:[311,227], forms:["lich","milo","kollo"], cf:"B", claim:"disputed",
  why:"The cavalry column had camped behind the 3rd Column overnight; in Mikhailovsky-Danilevsky its crossing of the line of march held up the 4th Column at the set hour, and Kutuzov then stood still, though the disposition ordered him forward. Stutterheim has the 4th Column ordered off only toward eight, to give the left wing's columns time, and Schönhals has it leave half an hour after the first three.",
- dispute:"When the cavalry column crossed: from 04:15 on this map, its own reckoning; the Materialien's editor has it ordered off only at dawn, Mikhailovsky-Danilevsky has its crossing hold up the 4th Column at the set hour, and Stutterheim has the 4th Column ordered off only toward 08:00, and Miloradovich's report has him set out at 08:00; Ermolov has the army set out before dawn, the columns crossing in the dark, which may be the night move into the disposition's places rather than the columns' departure."},
+ dispute:"When the cavalry column crossed: from 04:15 on this map, its own reckoning; Langeron has it ride off only as he marched at 07:00, cut through his column and hold him up more than an hour; the Materialien's editor has it ordered off only at dawn, Mikhailovsky-Danilevsky has its crossing hold up the 4th Column at the set hour, and Stutterheim has the 4th Column ordered off only toward 08:00, and Miloradovich's report has him set out at 08:00; Ermolov has the army set out before dawn, the columns crossing in the dark, which may be the night move into the disposition's places rather than the columns' departure."},
 
 {id:"telnitz", t:420, n:"Kienmayer attacks Telnitz", side:"al", kind:"attack",
  p:[212,408], forms:["kienmayer","legrand"], cf:"B", claim:"disputed",
@@ -272,11 +272,11 @@ var EVENTS = [
 {id:"sokolnitz", t:480, n:"Langeron and Przybyszewski attack Sokolnitz", side:"al", kind:"attack",
  p:[208,365], forms:["lang","prz","legrand"], cf:"B", claim:"disputed",
  why:"The fight for the village and the castle absorbs two columns; Davout reported the village taken and retaken several times.",
- dispute:"When the attack on Sokolnitz began: 08:00 on this map, with Przybyszewski's report (his column in action from eight) and Buxhowden's (the II Column coming down at eight); Davout's report has Sokolnitz not yet attacked about 08:00, Mikhailovsky-Danilevsky Langeron engaging at 08:30, and Schönhals the III Column at Sokolnitz only after the attack on the Pratzen began, about 09:00."},
+ dispute:"When the attack on Sokolnitz began: 08:00 on this map, with Przybyszewski's report (his column in action from eight) and Buxhowden's (the II Column coming down at eight); Davout's report has Sokolnitz not yet attacked about 08:00, Mikhailovsky-Danilevsky Langeron engaging at 08:30, Langeron's own report the head of his column not yet over the brook about 09:00, and Schönhals the III Column at Sokolnitz only after the attack on the Pratzen began, about 09:00."},
 
 {id:"telnitz-retaken", t:570, n:"Friant retakes Telnitz, then loses it again", side:"fr", kind:"attack",
  p:[214,406], forms:["friant"], cf:"A", claim:"fact",
- why:"Heudelet's brigade throws itself into the village straight off the march. Davout's report has it in French hands at 09:30, then lost again when a French regiment, not recognising the brigade in the fog, fired on it and the Russians came back with fresh troops; Stutterheim has Davout's reinforcement up about nine, and Schönhals, in the same details, attacking then."},
+ why:"Heudelet's brigade throws itself into the village straight off the march. Davout's report has it in French hands at 09:30, then lost again when a French regiment, not recognising the brigade in the fog, fired on it and the Russians came back with fresh troops; Stutterheim has Davout's reinforcement up about nine, and Schönhals, in the same details, attacking then. Friant's own report, in his son's book of 1857, has Heudelet's first attack at Sokolnitz instead."},
 
 {id:"decision", t:[505,525], n:"Napoleon releases Soult against the heights", side:"fr", kind:"decision",
  p:[177,134], forms:["gqg","c_iv","sthilaire","vandamme"], cf:"B", claim:"disputed",
@@ -298,12 +298,8 @@ var EVENTS = [
 
 {id:"kamensky", t:585, n:"Kamensky turns his brigade about and attacks the French on the crest", side:"al", kind:"engagement",
  p:[285,289], forms:["kamensky","sthilaire","lang"], cf:"B", claim:"disputed",
- why:"Allied initiative on the plateau, but whose is disputed: Mikhailovsky-Danilevsky, citing Langeron's report, has Kamensky see the French climbing, warn Langeron and turn his brigade against them; Schönhals, and Buxhowden's letter to Kutuzov of January 1806, have Langeron send it; Kutuzov's official report has Kutuzov order Kamensky to occupy the ridge, and Stutterheim has the two regiments come on the commander-in-chief's order; Kutuzov's private relation of March 1806 has them turn from the column and names no order of his.",
- dispute:"When Kamensky turned his brigade about: no account read gives the hour, only a sequence, after the French began to climb the heights and before or with Jurczek's attack. This map begins it at 09:15, once the French are up, and has him on the crest at 09:45; a Russian digest of 1912 has the news of his fight reach Langeron at 09:30."},
-
-{id:"kursk", t:630, n:"Langeron's reinforcements come too late for the crest", side:"al", kind:"engagement",
- p:[290,282], forms:["lang","kamensky"], cf:"C", claim:"est",
- why:"Langeron rode back and sent troops up toward Kamensky. The accounts name the Kursk regiment: Mikhailovsky-Danilevsky has Langeron bring it up too late, losing up to 1,600 men (1,276 killed and missing in the army's return); Langeron's journal, as Sokolov quotes it, two of its battalions, half killed and half taken with their guns and colours; Schönhals has it left in reserve behind Sokolnitz and mostly taken there. The hour is this map's."},
+ why:"Allied initiative on the plateau, but whose is disputed: Langeron, who commanded the column, has Kamensky send him word of the French and turn his brigade against them before any order, as Mikhailovsky-Danilevsky tells it after him, and denies that Kutuzov gave one; Schönhals, and Buxhowden's letter to Kutuzov of January 1806, have Langeron send it; Kutuzov's official report has Kutuzov order Kamensky to occupy the ridge, and Stutterheim has the two regiments come on the commander-in-chief's order; Kutuzov's private relation of March 1806 has them turn from the column and names no order of his.",
+ dispute:"When Kamensky turned his brigade about: his word of it reaches Langeron just after 09:30 in Langeron's memoirs, about 10:30 in his report to the Tsar. This map begins it at 09:15, once the French are up, and has him on the crest at 09:45."},
 
 {id:"blasowitz", t:630, n:"The French take Blasowitz from the Russian Guard", side:"fr", kind:"capture",
  p:[296,147], forms:["caffarelli","rivaud","rg_inf"], cf:"C", claim:"disputed",
@@ -313,7 +309,7 @@ var EVENTS = [
 {id:"pratzeberg", t:660, n:"The Pratzeberg is firmly in French hands", side:"fr", kind:"capture",
  p:[285,289], forms:["sthilaire","legrand"], cf:"B", claim:"disputed",
  why:"From here the French centre holds the high ground above the Goldbach valley and, in time, comes down into the back of the Allied columns fighting in it.",
- dispute:"When the Pratzeberg was firmly French: 11:00 on this map, Ségur's 'towards eleven'; Stutterheim (so Schönhals) has the plateau fight last about two hours from about 09:00, Thiébault three, with no start given."},
+ dispute:"When the Pratzeberg was firmly French: 11:00 on this map, Ségur's 'towards eleven'; Stutterheim (so Schönhals) has the plateau fight last about two hours from about 09:00, Thiébault three, with no start given; Langeron has Kamensky's brigade still holding out on the heights at about 12:30."},
 
 {id:"guard-attack", t:[660,780], n:"The Russian Guard takes the eagle of the 4th Line", side:"al", kind:"attack",
  p:[313,205], forms:["rg_inf","rg_cav","constantine","vandamme"], cf:"B", claim:"disputed",
@@ -338,6 +334,10 @@ var EVENTS = [
  why:"The anvil becomes a hammer. That Langeron is pushed back onto Sokolnitz from the west is this map's reading; no account read says so.",
  dispute:"When Davout resumed the offensive: 12:30 on this map; Mikhailovsky-Danilevsky has Napoleon order Davout against the first three columns at 13:00."},
 
+{id:"kursk", t:750, n:"Langeron's reinforcements come too late for the crest", side:"al", kind:"engagement",
+ p:[290,282], forms:["lang","kamensky"], cf:"C", claim:"est",
+ why:"Back in Sokolnitz about 12:30, Langeron sent two battalions of the Kursk regiment up to Kamensky, too late: the French came down and surrounded them below the heights, half killed and half taken with their guns and colours in his memoirs, broken and thrown back on the I Column in his report. Mikhailovsky-Danilevsky has him bring the regiment up, losing up to 1,600 men (1,276 killed and missing in the army's return); Schönhals has it left in reserve behind Sokolnitz and mostly taken there."},
+
 {id:"wheel", t:[780,840], n:"The French centre turns south", side:"fr", kind:"movement",
  p:[277,303], forms:["sthilaire","vandamme","c_gren","guard_inf"], cf:"B", claim:"est",
  why:"Off the heights, to the right, into the rear of Buxhowden's three columns."},
@@ -345,7 +345,7 @@ var EVENTS = [
 {id:"sokolnitz-falls", t:840, n:"Przybyszewski's column is surrounded at Sokolnitz", side:"fr", kind:"capture",
  p:[217,352], forms:["prz","friant","sthilaire"], cf:"B", claim:"disputed",
  why:"The column tries to break out toward Kobelnitz, comes apart, and most of it is lost.",
- dispute:"When Sokolnitz fell: 14:00 on this map, which no account read dates; Przybyszewski's report has his men fighting until 16:00, Thiébault is wounded beyond the castle about 15:00, and Stutterheim has the fight decided about two."},
+ dispute:"When Sokolnitz fell: 14:00 on this map, as in General Lochet's report, which has the fight before the village last until toward two and the Russians lay down their arms at three; Przybyszewski's report has his men fighting until 16:00, Thiébault is wounded beyond the castle about 15:00, and Stutterheim has the fight decided about two."},
 
 {id:"augezd", t:870, n:"Vandamme takes the height above the Augezd defile", side:"fr", kind:"capture",
  p:[297,372], forms:["vandamme","heightguns"], cf:"B", claim:"disputed",
