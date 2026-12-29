@@ -15,12 +15,22 @@
 - **What follows**: the paper map is framed on every formation's ground over the day, and the II Column's old place was its southern edge. The frame is now 2.4% closer, and at 1280 x 720 the pointer lines cross 38 of 164 names in this browser, 51 of 159 before.
 - **Found in Chandler and not applied** (register, head of S18): his hours for Telnitz (8:45; Davout's report has half past nine), for the end of the Pratzen fight (eleven to midday; Langeron was still fighting there about half past twelve) and for the Russian Guard (after one, with Ségur, whom he quotes); his losses (27,000 Allies, 15,000 of them dead; about 9,000 French); 2,000 drowned.
 - **Readings**: 7 new entries, `docs/step4-evidence/readings.md` section S18, and one work in the list of sources. **Every reader was a machine reader; no person has read these pages for the register.** The photographs of Chandler, in copyright, are not in the repository; his source notes were not seen.
-- **Checks that record what moved; no limit, tolerance or count moves.** `redteam.js`'s acknowledged warning on the march rates reads 1.60 km/h for the foot again (1.61 since #136). `check:chronology` gains a row for `lang@9`; the rows of `buxhowden@7` and `friant@3` were reviewed.
+- **Three recorded numbers moved and one limit given up, on the owner's word of 29 December 2026** ("Yes", asked with each number named). All follow from the closer frame; GitHub's figures (Chromium 141), the same in two runs of the self-test on `faadcce`:
+
+  | recorded | was | is |
+  |---|---|---|
+  | `phonemap.js`, `COVER_AT`: the counters' cover, upright phone (390 x 844), paper map, 09:00 | 25.46% | 25.61% |
+  | the same, phone held sideways (844 x 390) | 25.27%, a limit of its own | the common 25% (it measures 20.5%) |
+  | `thresholds.js`, `MOTION.VIS`, formation-frames in view: `paper-zoom`, `+point`, `+sel` | 1,448 | 1,439 |
+  | the same, `paper-glide` | 824 | 822 |
+
+  The floors beside those two counts, and every other limit, stay.
+- **Checks that record what moved.** `redteam.js`'s acknowledged warning on the march rates reads 1.60 km/h for the foot again (1.61 since #136). `check:chronology` gains a row for `lang@9`; the rows of `buxhowden@7` and `friant@3` were reviewed.
 - **Declarations changed: four** (FORMATIONS, EVENTS, APPEARANCE_SOURCES, STATEMENT_CLAIMS); the other 139 identical.
 - **`check:data`'s reference** moved: was `archive/langeron-42b3c313.html`; is `archive/canals-84ceb487.html`, this build.
 - **Build**: `austerlitz-command-map.html` 3,572,520 bytes, md5 `84ceb4878a9ec6bb9e558c4189562e0d` (`main`: 3,567,645, `42b3c313...`); `check:baseline`'s recorded hash moved to it.
-- **Verified** (here on Chromium 159; GitHub's is 141, on which the browser checks and their limits were set): the parts of `npm test` run side by side on copies of this build, each exit 0: the nine suites, the height guard, the dead-code check and `README.md`'s numbers (GitHub runs it whole); `check:chronology`, 0 errors, two named conflicts as before; `check:data`, 143 declarations identical to the new reference, and against the last one (`main`'s) the four named above; `check:baseline`; the live blocks `paperframe`, `eyes`, `nowtab`, `opencard`, `tabtour`, `trail` and `smallwin`. **`phonemap` is over one recorded number**: at 390 x 844 on the paper map at 09:00 the counters cover 25.61% of the free map in this browser, over the 25.46% recorded for that view, because the paper map's frame is closer. The number is not moved: that is the owner's, on GitHub's figure.
-- **Not verified**: no person has looked at the map; no phone or other device was used. `check:contrast`, `check:selftest` and the full visual check are GitHub's to decide.
+- **Verified** (here on Chromium 159; GitHub's is 141, on which the browser checks and their limits were set): the parts of `npm test` run side by side on copies of this build, each exit 0: the nine suites, the height guard, the dead-code check and `README.md`'s numbers (GitHub runs it whole); `check:chronology`, 0 errors, two named conflicts as before; `check:data`, 143 declarations identical to the new reference, and against the last one (`main`'s) the four named above; `check:baseline`; the live blocks `phonemap` (with the number above), `paperframe`, `eyes`, `nowtab`, `opencard`, `tabtour`, `trail` and `smallwin`. On GitHub, on this page: `checks` and `check:contrast` pass; `check:selftest` failed on the three numbers above that moved, and on nothing else.
+- **Not verified**: no person has looked at the map; no phone or other device was used. The self-test with the numbers moved, and the full visual check, are GitHub's to decide.
 
 **Every changed statement.** Of the long ones only the changed passage stands here.
 

@@ -474,13 +474,18 @@ const MOTION={JUMPS:256, POPS:1049, FLICKER:12, LOD:183, REAL_TOL:{abs:6, rel:0.
      [637,824,667]. The glide's drawn count differs by one between runs of one page: 638 in five of GitHub's six runs of this page and 637 in one, on
      95774f3 (Chromium 141); 645 and 646 before it, where the lower was the floor. The other 15 of the 16 are the same in all six but "hybrid-glide"
      (1,217 and 1,222, its floor 1,153). Every other baseline and ceiling unchanged */
+  /* two lines and two others moved on 29 December 2026, on the owner's word ("Yes", asked with each number named; CHANGELOG.md, #137): only the formation-frames
+     in view, which are exact, not a floor. The II Column leaves by the canals at Augezd, not over the dam; its old place at nightfall was the southern edge of the
+     ground the paper map is framed on, so the map is drawn 2.4% larger and its runs hold fewer: "paper-zoom", "paper-zoom+point" and "paper-zoom+sel" 1,448 to
+     1,439 (drawn 826, 826 and 846), "paper-glide" 824 to 822 (drawn 641 and 642). GitHub's counts on faadcce (Chromium 141), the same in two runs of the self-test.
+     The floors hold as they were, and JUMPS 256, POPS 1,049, FLICKER 12 and LOD 183 (253, 955, 9 and 178); every other baseline unchanged */
   VIS:{"hybrid-pan":[1436,2189,3033], "hybrid-zoom":[1241,2203,2133], "hybrid-orbit":[1520,2548,2200], "hybrid-glide":[1153,1786,1700],
-    "hybrid-play":[2073,3388,4033], "paper-pan":[1108,1241,667], "paper-zoom":[815,1448,667], "paper-glide":[637,824,667],
+    "hybrid-play":[2073,3388,4033], "paper-pan":[1108,1241,667], "paper-zoom":[815,1439,667], "paper-glide":[637,822,667],
     "paper-play":[1533,1694,667], "land-pan":[1783,2038,667], "land-zoom":[1649,2207,667], "land-orbit":[1749,2366,1167],
     "land-play":[2904,3236,667], "low-pan":[795,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
-    "paper-zoom+sel":[809,1448,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1160,1331,667],
+    "paper-zoom+sel":[809,1439,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1160,1331,667],
     "phone-pan+touch":[257,696,1367],
-    "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,2200], "hybrid-zoom+point":[1241,2203,2133], "paper-zoom+point":[815,1448,667]}};
+    "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,2200], "hybrid-zoom+point":[1241,2203,2133], "paper-zoom+point":[815,1439,667]}};
 /* the final audits' Stage 5, WP-07 (CL-TEST-02, CL-TEST-14; owner decision 299 (D), 8 November 2026): the long Play runs (tools/visual/motion.js
    LONG, runBlock's MV.long), judged by an absolute bar, not the build's own counts: in each run every formation in view for at least MIN_FRAMES of
    Play (2 s) hidden by the layout for at most GAP_MIN battle minutes (the measured worst under the rule 26.7, ChatGPT's 3,600 frames); in the runs
