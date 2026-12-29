@@ -1,5 +1,19 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · The paper map's glide: its recorded minimum at the lowest count GitHub gives (one number)
+
+**Status: #135.** It starts from `main` with the device runs merged (#134, `c950f51`). **The page and its sources are untouched**; one recorded number of a check moves, on the owner's word of 28 December 2026 ("Yes", asked with both numbers named).
+
+- **What failed**: `check:selftest` on `main` after #133 (`95774f3`), by one: the paper map's glide drew its formations in 637 formation-frames of 824, and at least 638 are asked for.
+- **The cause**: the count differs by one between runs of one page. Before #133 it was 645 in 6 of GitHub's runs and 646 in 11, and the minimum was the lower. #133 changed the page and recorded 638, which its first two runs both gave. The six runs of that page now read gave 638 in five and 637 in one. The same page passed on #134, at 638.
+- **What moves**: `MOTION.VIS["paper-glide"]` in `tools/visual/thresholds.js`, drawn at least 637, was 638. The count in view (824, exact) and the longest hidden (667 ms at most) stay.
+- **The others were looked at in the same six runs**: of the 16 motions only the two glides vary, and `hybrid-glide` (1,217 and 1,222) is far above its 1,153. The ten further runs of the motion block that these logs show are the same each time. No other minimum has this fault.
+- **Why the glide varies was not looked for**: a drawn count one apart, with the same jumps, fades and switches.
+- **Negative control**: with the new number the rule passes 637 and fails 636.
+- **Build**: `austerlitz-command-map.html` 3,556,428 bytes, md5 `67aef868fa18c7f7d7149c0a518283d1`, byte for byte `main`'s.
+- **Verified**: the parts of `npm test` run side by side on copies, each exit 0: the nine suites, the height guard, the dead-code check and `README.md`'s numbers (GitHub runs it whole); `check:data`, `check:chronology` and `check:baseline`.
+- **Not verified**: no browser check was run here; `check:selftest` on GitHub is what this number answers to. A count under 637 has not been seen in six runs, which does not prove that there is none.
+
 ## 2026-12 · The 24-bit depth on a real desktop and iPhone: the owner's device runs (documents only)
 
 **Status: #134.** The runs that PR 2 (#119) asked for in `docs/pr2-clean-ground/device/PROTOCOL.md`, made by the owner on 28 December 2026 on `main` as #132 left it (`cd31429`): four a device on PR 1's and PR 2's builds, and one a device on the page published then.
