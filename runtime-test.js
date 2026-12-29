@@ -347,7 +347,7 @@ try{
      yet to begin while one of the row has begun; the table a row a phase, each id an event live in its phase; (3) under each headquarters' reading
      only an event of its own side that has begun leads, in the dwell's names too, else the caption names none and the Now tab gives the act's line */
   { const H=[[240,"raigern"],[255,"counter-march"],[420,"telnitz"],[446,"columns-move"],[480,"sokolnitz"],[505,"decision"],[525,"soult"],[540,"pratzen-village"],[555,"face-about"],
-      [570,"telnitz-retaken"],[585,"kamensky"],[611,null],[617,"kursk"],[630,"blasowitz"],[656,"pratzeberg"],[675,"guard-attack"],[765,"guard-broken"],[780,"wheel"],[840,"sokolnitz-falls"],
+      [570,"telnitz-retaken"],[585,"kamensky"],[611,null],[617,"blasowitz"],[656,"pratzeberg"],[675,"guard-attack"],[765,"guard-broken"],[780,"wheel"],[840,"sokolnitz-falls"],
       [866,"augezd"],[896,"ice"],[926,null],[977,"end"],[1016,null],[1066,"bagration-withdraws"]], bad=[]; let n5=0, nOwn=0, nView=0, nNone=0;
     const want=t=>{ let id=null; H.forEach(h=>{ if(t>=h[0]) id=h[1]; }); return id; }, idOf=e=>e?e.id:null, side={fr:"fr",al:"al"};
     const at=t=>{ clock=t; curPhase=phaseAt(t); };   /* paintSituation reads the clock, its phase and the reading alone: no whole seek, which here takes a third of a second */

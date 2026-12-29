@@ -123,10 +123,10 @@ if(!(low<start*0.55)) errs.push("the Allied centre never visibly empties before 
 clock=510;
 ["milo","kollo"].forEach(id=>{ const p=posNow(id); if(!(p&&onPlateau(p))) errs.push(id+" is not on the plateau at 08:30, where Thiébault has the 4th Column still entire"); });
 /* 24 December 2026, on what GitHub's visual check found: a formation whose own text puts it at the foot of the heights stands off them, or the
-   derived reading ("on the heights: Allied") counts men the sources have down in the valley (kamensky@6 stood 1.4 m inside the outline) */
+   derived reading ("on the heights: Allied") counts men the sources have down in the valley (kamensky@6, @7 since 29 December 2026, stood 1.4 m inside the outline) */
 { const foot=[]; Object.keys(units).forEach(id=>{ const T=FORMATIONS[id].track; Object.keys(T).forEach(k=>{ const a=T[k]; if(!a.p||!/\bfoot of the (heights|hill)\b/i.test(a.act||"")) return;
     foot.push(id+"@"+k); if(onPlateau(a.p)) errs.push(id+"@"+k+": its text has it at the foot of the heights, its point ["+a.p+"] is on them (PLATEAU_POLY)"); }); });
-  ["ahq@6","kamensky@6"].forEach(k=>{ if(!foot.includes(k)) errs.push("the foot of the heights: "+k+" not read (the rule covers less than it should)"); });
+  ["ahq@6","kamensky@7"].forEach(k=>{ if(!foot.includes(k)) errs.push("the foot of the heights: "+k+" not read (the rule covers less than it should)"); });
   console.log("positions whose own text has them at the foot of the heights: "+foot.join(", ")); }
 const frLate=series.find(s=>s.t===660);
 if(!(frLate&&frLate.fr>4000)) errs.push("the French never hold the plateau in strength");
@@ -169,7 +169,7 @@ eval(fs.readFileSync('_state.js','utf8'));
 const MELEE=[
  {a:"legrand",b:"lang",from:"07:50",to:"08:55",refs:['FORMATIONS.legrand.track["2"].act','FORMATIONS.lang.track["2"].act'],why:"the fight for Sokolnitz village: Legrand's battalions in it, Langeron's column storming it"},
  {a:"friant",b:"lang",from:"10:00",to:"11:45",refs:['FORMATIONS.friant.track["5"].act','FORMATIONS.lang.track["2"].act'],why:"Lochet's and Kister's brigades take and retake Sokolnitz against Langeron's column"},
- {a:"sthilaire",b:"kamensky",from:"09:10",to:"11:15",refs:['FORMATIONS.sthilaire.track["4"].act','FORMATIONS.kamensky.track["4"].act'],why:"the fight for the Pratzeberg's crest: Saint-Hilaire fights off Kamensky's brigade"},
+ {a:"sthilaire",b:"kamensky",from:"09:10",to:"12:55",refs:['FORMATIONS.sthilaire.track["4"].act','FORMATIONS.kamensky.track["4"].act','FORMATIONS.kamensky.track["5"].act'],why:"the fight for the Pratzeberg's crest: Saint-Hilaire fights off Kamensky's brigade"},
  {a:"sthilaire",b:"kollo",from:"10:05",to:"10:30",refs:['FORMATIONS.kollo.track["4"].act','FORMATIONS.sthilaire.track["4"].act'],why:"Jurczek's Austrians attack the summit Saint-Hilaire holds"},
  {a:"nansouty",b:"lich",from:"10:40",to:"11:30",refs:['FORMATIONS.lich.track["5"].act','PHASES[#5].lede'],why:"the cavalry collision: Liechtenstein's charge met by Nansouty's cuirassiers, and his repulse"},
  {a:"dhautpoul",b:"lich",from:"11:00",to:"11:20",refs:['PHASES[#5].lede'],why:"Murat answers Liechtenstein's and Uvarov's charge with Nansouty's and d'Hautpoul's cuirassiers"},

@@ -21,9 +21,9 @@ In this order. The first three could change the map; the rest would settle singl
 
 | Work | What to photograph |
 |---|---|
-| Langeron's relation, *Voennyi sbornik* 1900, no. 11 | the pages on 2 December: Kamensky, the Kursk regiment, Buxhowden |
-| J.-F. Friant, *Vie militaire du lieutenant-général comte Friant* (Paris 1857) | the chapter on Austerlitz, with the general's report |
-| Alombert and Colin, *La campagne de 1805 en Allemagne*, vol. V | about p. 297: Suchet's report, and any return of Lannes's corps for late November |
+| Langeron's relation, *Voennyi sbornik* 1900, no. 11 | **Done**: supplied by the owner and read on 29 December 2026 (register S17) |
+| J.-F. Friant, *Vie militaire du lieutenant-général comte Friant* (Paris 1857) | **Done**, pp. 98-115 (register S17); p. 97 would show which division p. 98 begins with |
+| Alombert and Colin, *La campagne de 1805 en Allemagne*, vol. V | Suchet's report (about p. 297 in the modern volume), and any return of Lannes's corps for late November. It first appeared as Colin's articles in the *Revue d'histoire*, 1907, nos. 76, 77, 78 and 80 (napoleon.org): the row below |
 | *Revue d'histoire* (French army staff), 1905-1908 | the instalments on 1 and 2 December |
 | Duffy, *Austerlitz 1805* (1977) | the pages of the narrative on the Pratzen and on Blasowitz, and those with the army totals; pp. 179-185 are done |
 | Angeli, "Ulm und Austerlitz", *Mittheilungen des k.k. Kriegsarchivs*, 1877-1878 | the pages on the battle and its table of losses |
