@@ -95,7 +95,7 @@ var OVERLAYS = {
      {pts:[[243,396],[226,422],[203,444]],kind:"retreat",side:"al",label:"Across the Menitz mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
      {leg:["vandamme",8,9],kind:"attack",side:"fr",label:"Vandamme takes the height"},
      {pts:[[223,379],[244,388],[270,375]],kind:"attack",side:"fr",label:"Legrand and Friant",interp:"group: Legrand's and Friant's divisions together"},
-     {leg:["bag",8,9],kind:"retreat",side:"al",label:"Bagration withdraws on Rausnitz"}],
+     {leg:["bag",8,9],kind:"retreat",side:"al",label:"Bagration withdraws on Austerlitz"}],
     obj:[[297,372,"The Augezd defile"]]},
 
 9:{ lines:[{pts:[[223,82],[264,114],[313,205],[278,283],[290,366],[297,391]],side:"fr",label:"French positions at nightfall"}],
@@ -4129,8 +4129,8 @@ var PHASE_LEAD=[
   {lead:["pratzeberg","blasowitz"], cast:["sthilaire","vandamme","legrand","friant","milo","kollo","kamensky","rg_inf","rg_cav","buxhowden","dok","lang","prz"]},   /* 10:30 The northern battle decided */
   {lead:["guard-attack","guard-broken"]},                           /* 11:15 The Russian Guard's attack */
   {lead:["sokolnitz-falls","wheel","guard-broken"]},                /* 12:45 The centre turns south */
-  {lead:["end","ice","augezd"], cast:["vandamme","sthilaire","heightguns","legrand","friant","buxhowden","kienmayer","dok","lang","prz"]},   /* 14:30 Augezd, the ponds and the ice */
-  {lead:["bagration-withdraws"]}                                    /* 17:00 The reckoning */
+  {lead:["end","przybyszewski-taken","bagration-ordered","canals","ice","augezd"], cast:["vandamme","sthilaire","heightguns","legrand","friant","buxhowden","kienmayer","dok","lang","prz"]},   /* 14:30 Augezd, the ponds and the ice */
+  {lead:["bagration-withdraws","field-ride"]}                                    /* 17:00 The reckoning */
 ];
 function leadEvent(t,view){
   if(view===undefined) view=commandView;
@@ -9253,9 +9253,11 @@ var POS_AREA={
   "buxhowden@9":{src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk"},
   "kienmayer@1":{src:"schoenhals1873", at:"pp. 157-159", rd:"schoenhals1873.p157-159.departure"},
   "kienmayer@8":{src:"stutterheim1806de", at:"pp. 75-77", rd:"stutterheim1806de.p75-77.kienmayer-ottnitz"},
+  "kienmayer@9":{src:"schoenhals1822", at:"p. 298", rd:"schoenhals1822.p298.neudorf"},
   "dok@2":{src:"kutuzov1951", at:"pp. 255-258", rd:"kutuzov1951.p255-258.relation"},
   "dok@7":{src:"mikhailovsky1844", at:"p. 202", rd:"mikhailovsky1844.p202.retreat-through-telnitz"},
   "dok@8":{src:"stutterheim1806de", at:"pp. 75-77", rd:"stutterheim1806de.p75-77.kienmayer-ottnitz"},
+  "dok@9":{src:"stutterheim1806de", at:"p. 79", rd:"stutterheim1806de.p79.neuhof-boschowitz"},
   "kamensky@2":{src:"mikhailovsky1844", at:"pp. 186-187", rd:"md1844.p186-187.kamensky~C1.10", vs:{src:"stutterheim1806de", at:"p. 64", rd:"stutterheim1806de.p64.kamensky-order"}},
   "kamensky@3":{src:"stutterheim1806de", at:"p. 63", rd:"stut1806de.p63.kamensky"},
   "kamensky@4":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
@@ -9276,10 +9278,12 @@ var POS_AREA={
   "kollo@9":{src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk", vs:{src:"stutterheim1806de", at:"p. 66", rd:"stutterheim1806de.p66.iv-column-hodiegitz"}},
   "lich@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
   "lich@5":{src:"stutterheim1806de", at:"pp. 56-57", rd:"stut.p56-57.blasowitz-guard"},
+  "lich@8":{src:"stutterheim1806de", at:"p. 67", rd:"stutterheim1806de.p67.cavalry-till-nightfall", vs:{src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk"}},
   "lich@9":{src:"stutterheim1806de", at:"p. 71", rd:"stut.p71.bagration-six"},
   "bag@0":{src:"stutterheim1806de", at:"pp. 58, 70", rd:"stutterheim1806de.p58.p70.posthaus"},
   "bag@5":{src:"stutterheim1806de", at:"pp. 58, 70", rd:"stutterheim1806de.p58.p70.posthaus"},
   "bag@8":{src:"schoenhals1873", at:"pp. 165-166", rd:"schoenhals1873.p165-166.bagration", vs:{src:"stutterheim1806de", at:"p. 71", rd:"stut.p71.bagration-six"}},
+  "bag@9":{src:"stutterheim1806de", at:"p. 71", rd:"stut.p71.bagration-six", vs:{src:"schoenhals1822", at:"p. 298", rd:"schoenhals1822.p298.neudorf"}},
   "rg_inf@0":{src:"stutterheim1806de", at:"p. 39", rd:"stutterheim1806de.p39.guard-camp-1dec"},
   "rg_inf@6":{src:"segur1877", at:"t. II, pp. 467-469", rd:"segur1873.p467-469.une-heure", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
   "rg_inf@7":{src:"stutterheim1806de", at:"p. 69", rd:"stutterheim1806de.p69.guard-rally-krzenowitz"},

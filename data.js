@@ -121,13 +121,16 @@ var PHASES = [
   events:[
     ["c. 14:30","Vandamme gains the height above Augezd; the causeway comes under fire."],
     ["c. 15:00","French guns fire on the retreat over the Satschan ice. The accounts differ on the hour: Schönhals has the whole left wing past the Satschan dam by half past two; Thiébault puts the drowning in the last half hour of the firing, which ended about half an hour after three."],
-    ["c. 16:30","Organised resistance ends, by this map's reckoning after Sokolov's end of the firing in the north; the accounts end the fighting from the Bulletin's victory decided at one to Mikhailovsky-Danilevsky's last shots between five and six. Bagration holds the height toward Rausnitz, where Mikhailovsky-Danilevsky has him at dusk; Schönhals has him withdraw on Austerlitz about six; the Guard on Austerlitz."]],
+    ["c. 15:30","What is left of Langeron's column struggles through the canals by Augezd; about four in his memoirs."],
+    ["c. 16:00","Night begins to fall, with wet snow (Langeron). Beyond the dam some 8,000 men of the left form again (Stutterheim). Near Kobelnitz Przybyszewski is taken, at four by his own account; General Lochet has the surrender at three. The Tsar orders Bagration back to Austerlitz."],
+    ["c. 16:30","Organised resistance ends, by this map's reckoning after Sokolov's end of the firing in the north; the accounts end the fighting from the Bulletin's victory decided at one to Mikhailovsky-Danilevsky's last shots between five and six. Bagration sets off for Austerlitz, by this map's reckoning; Mikhailovsky-Danilevsky has him still at Rausnitz at dusk, and Schönhals has him set off about six. The Guard stands before Austerlitz."]],
   cam:[-122,96,2,-18,0,68], mist:0.22 },
 
 { id:9, t0:1020, t1:1080, clock:"After dark", label:"Reckoning", title:"The reckoning",
   lede:"The figures for the losses differ widely. Mikhailovsky-Danilevsky has the Russians lose up to 21,000 killed, wounded and taken and 133 guns; Schönhals has 5,922 Austrians lost, about 15,000 Russian prisoners and 5,000 to 6,000 killed and wounded; an unsigned official report, first printed in the Materialien of 1806, has 3,000 to 4,000 killed and wounded and 8,000 to 10,000 prisoners. Kutuzov's return has 19,886 killed or missing, 4,579 of whom came back. The French reports, as Sokolov gives them, count 1,305 killed, 6,940 wounded and 573 taken or missing; Sokolov himself puts the French loss at nine to nine and a half thousand. Austria signs at Pressburg on 26 December. The Confederation of the Rhine follows in July, and on 6 August 1806 Francis II lays down the imperial crown, ending the Holy Roman Empire.",
   events:[
-    ["c. 18:00","Bagration withdraws on Austerlitz (Schönhals); Stutterheim has him behind the town by then."],
+    ["c. 18:00","Bagration is behind Austerlitz (Stutterheim); Schönhals has him set off only then."],
+    ["After dark","Napoleon rides over the field and has the wounded taken up (Savary, who was with him; the 31st Bulletin). No account gives the hour."],
     ["2 Dec","The Allied army, beaten and in disorder, retreats by night on the road to Hungary."],
     ["26 Dec","Treaty of Pressburg: Austria cedes Venetia, Istria, Dalmatia, Tyrol and Vorarlberg."],
     ["6 Aug 1806","Francis II abdicates as Holy Roman Emperor."]],
@@ -515,8 +518,9 @@ kienmayer:{ ech:"div", nation:"at", arm:"mixed", desig:"Advance Guard, I Column"
     8:{tm:{dep:870,gr:"C",basis:"app narrative, unsourced",ev:["Vandamme gains the height above Augezd; the causeway comes under fire."],note:"goes ahead once the French hold Augezd (Stutterheim; Schönhals), c. 14:30 on this map; the arrival is derived"},
        p:[300,445],st:"withdrawing",cf:"B",via:[[225,413],[214,431],[216.25,444.5],[219,451.5],[220.25,458.5],[228,456],[238,454.5],[249.75,452.5],[254,449.25],[262,446]],ice:true,obj:"Keep the dam between the meres open",
        act:"Kienmayer goes ahead with the Hessen-Homburg hussars to the heights between Satschan and Ottnitz, to keep open the one way of retreat left, the narrow dam between the two meres (Stutterheim; Schönhals). Carneville's brigade comes back over the dam; his other cavalry stays to cover Dokhturov (Schönhals). The place on the heights is this map's"},
-    9:{st:"withdrawing",
-       act:"The Austrian cavalry is the rearguard of the retreat, which goes on through the night over Boschowitz; the French stay on the dam (Stutterheim). No place is plotted for it after dark: it stays drawn where it last stood"}}},
+    9:{p:[279,455],cf:"B",st:"withdrawing",
+       act:"The Austrian cavalry stands on the height before Neudorf to cover the others (Schönhals), and is the rearguard of the march through the night; the French stay on the dam (Stutterheim). The point is this map's"}}},   /* the battle's evening
+       (30 December 2026, the owner's word; register S19.3): until then no place of its own, drawn where it last stood */
     /* the data task on the A grades' second part (24 December 2026, the owner's word): until then @8 at Augezd, [296,377] (C), "Escape by the Augezd
        defile", which every reading has in French hands by then, and @9 on the ice of the Satschan mere, [269,436] (C), which no reading has at nightfall */
 
@@ -532,10 +536,12 @@ dok:{ ech:"div", nation:"ru", arm:"inf", desig:"I Column",
     7:{p:[226,404],cf:"B",st:"engaged",act:"Attacked from the west by Davout and from the rear off the heights"},
     8:{tm:{dep:870,at:900,gr:"C",basis:"app narrative, unsourced",ev:["Vandamme gains the height above Augezd; the causeway comes under fire.","French guns fire on the retreat over the Satschan ice."],note:"turned back once the French hold Augezd, c. 14:30, and on the plain when the ice is fired on, c. 15:00; shown across that range"},
        p:[236,395],st:"retreating",cf:"B",act:"Turned back from Augezd, which the French hold, it gathers on the plain between Telnitz and the Satschan mere, covered by the Austrian cavalry (Stutterheim; Schönhals)"},
-    9:{p:[276,458],cf:"C",st:"retreating",via:[[225,413],[214,431],[216.25,444.5],[219,451.5],[220.25,458.5],[228,456],[238,454.5],[249.75,452.5],[254,449.25],[262,446]],ice:true,
-       act:"Falls back over the height between Telnitz and Menitz and by the narrow dam between the two meres to Satschan, part of it over the ice, which gives way in places (Stutterheim; Mikhailovsky-Danilevsky). By nightfall it re-forms beyond the dam, before Neuhof, a place this map has not identified. The place drawn, by Satschan, is this map's"}}},
+    9:{tm:{dep:900,at:970,gr:"B",basis:"source",ev:["Beyond the dam some 8,000 men of the left form again (Stutterheim)."],note:"on the plain when the ice is fired on, about three on this map; beyond the dam and forming again about four, as night begins to fall, in Stutterheim, who was there. The ten minutes more are this map's: 4.6 km from the plain, over the dam"},
+       p:[285,468],cf:"B",st:"retreating",via:[[225,413],[214,431],[216.25,444.5],[219,451.5],[220.25,458.5],[228,456],[238,454.5],[249.75,452.5],[254,449.25],[262,446]],ice:true,
+       act:"Falls back by the narrow dam between the two meres, part of it over the ice, which gives way in places (Stutterheim; Mikhailovsky-Danilevsky). Past it by about 16:00, at least 8,000 men form again on the heights before Neuhof (Stutterheim), here taken for Schönhals's Neudorf, now Nesvačilka, 3 km from Satschan. The point is this map's. They march on through the night, which is not drawn"}}},
     /* the data task on the A grades' second part (24 December 2026, the owner's word): until then @8 1.0 km west of Augezd, [268,384] (C), and @9 on the
-       ice at nightfall, [265,429] (C), by way of Augezd, [292,377]: against every reading */
+       ice at nightfall, [265,429] (C), by way of Augezd, [292,377]: against every reading. The battle's evening (30 December 2026, the owner's word; register S19.3, S19.4):
+       until then @9 [276,458] (C), by Satschan, reached only as phase 9 opened */
 
 lang:{ ech:"div", nation:"ru", arm:"inf", desig:"II Column",
   name:"Second Column", commander:"Lt.-Gen. Louis de Langeron",
@@ -629,7 +635,7 @@ milo:{ ech:"div", nation:"ru", arm:"inf", desig:"Russian wing, IV Column",
     4:{p:[315,237],st:"counterattack",cf:"B",act:"Rallied by Kutuzov, fights by Pratzen and is pushed back"},
     6:{p:[392,232],cf:"C",st:"withdrawing",hold:true},   /* the final audits' Stage 4, owner decision 285 (a): the column holds through its counterattack and withdraws as phase 6 opens (a design rule, no hour read) */
     8:{p:[461,161],cf:"C",st:"retreating",act:"Back across the brook, withdrawing on Austerlitz, where the Tsar orders Miloradovich to hold the town (his report; Mikhailovsky-Danilevsky). The point, halfway from Krzenowitz to Austerlitz, is this map's"},
-    9:{p:[475,170],cf:"B",st:"retreating"}}},   /* the final audits' Stage 4 (CL-HIS-10): @8 was [446,210] (B carried from @4), 19 m from the drawn Litava's
+    9:{p:[475,170],cf:"B",st:"holding"}}},   /* the final audits' Stage 4 (CL-HIS-10): @8 was [446,210] (B carried from @4), 19 m from the drawn Litava's
        line, its legs crossing the river twice where no road or reading puts a crossing; his report takes the column into Austerlitz and
        Mikhailovsky-Danilevsky has it between Austerlitz and Krzenowitz at dusk: the point now on that line, C; @9 B on that basis */
 
@@ -646,7 +652,7 @@ kollo:{ ech:"div", nation:"at", arm:"inf", desig:"Austrian wing, IV Column",
     5:{p:[332,257],st:"engaged",cf:"B",act:"Fighting for the crest by the Pratzeberg; where each brigade stood no account read says. The accounts differ: Schönhals has the Austrians and Kamensky climb the height in a second bayonet attack before Boyer's dragoons drive them off; Thiébault has them dispersed by his guns"},
     6:{p:[331,200],st:"withdrawing",cf:"C",act:"Both brigades fall back east off the plateau"},
     8:{p:[454,196],cf:"C",st:"retreating"},
-    9:{p:[478,153],cf:"B",st:"retreating"}}},
+    9:{p:[478,153],cf:"B",st:"holding",act:"At dusk between Austerlitz and Krzenowitz with the rest of the column (Mikhailovsky-Danilevsky); Stutterheim has the column go on to Hodiegitz"}}},
 
 lich:{ ech:"corps", nation:"ru", arm:"cav", desig:"V Column", mix:{nation:"at", share:0.2},
   name:"Fifth Column (cavalry)", commander:"FML Prince Johann von Liechtenstein",
@@ -660,8 +666,9 @@ lich:{ ech:"corps", nation:"ru", arm:"cav", desig:"V Column", mix:{nation:"at", 
     5:{p:[298,156],st:"charging",cf:"B",obj:"Break the French cavalry screen",act:"Its Uhlans charge Kellermann's light horse through the French infantry and are met by the cavalry behind it, between Caffarelli's line and Rivaud's (Stutterheim)"},
     6:{p:[341,152],cf:"C",st:"repulsed",hold:true},   /* decision 285 (a): holds through its charge, falls back as phase 6 opens */
     7:{p:[387,145],cf:"C",st:"withdrawing"},
-    8:{p:[437,129],cf:"C",st:"retreating"},
-    9:{p:[469,110],cf:"B",st:"retreating"}}},
+    8:{p:[382,206],cf:"B",st:"holding",act:"Covers the IV Column's retreat: until nightfall the cavalry holds the foot of the Pratzen heights, between that village and Krzenowitz (Stutterheim). Mikhailovsky-Danilevsky has it between Krzenowitz and Austerlitz at dusk. The point is this map's"},   /* the battle's
+       evening (30 December 2026, the owner's word; S7.31): until then [437,129] (C), 2.2 km north of Krzenowitz */
+    9:{p:[469,110],cf:"B",st:"withdrawing",hold:true,act:"Goes back after dark to the heights before Austerlitz, where its Austrian cavalry stands at six (Stutterheim)"}}},   /* a declared hold: it leaves as phase 9 opens, "until nightfall" */
 
 bag:{ ech:"corps", nation:"ru", arm:"inf", desig:"Advance Guard",
   name:"Advance Guard of the Right", commander:"Lt.-Gen. Prince Pyotr Bagration", parent:null,
@@ -676,7 +683,9 @@ bag:{ ech:"corps", nation:"ru", arm:"inf", desig:"Advance Guard",
        this move: it begins as phase 6 opens, as before, by the declared hold, which dates nothing (still a named conflict with Schönhals, who has it later) */
     7:{p:[338,30],st:"withdrawing",act:"Falls back from the line Sokolov gives him, between the post house and Kowalowitz; point estimated"},
     8:{p:[386,38],st:"retreating",cf:"B",act:"On the height toward Rausnitz, covering the Allied right (Schönhals); he is behind Austerlitz at six in Stutterheim, the hour Schönhals has him set off"},
-    9:{p:[414,13],st:"retreating",cf:"C"}}   /* Stage 8, the follow-up 8K (decision 260 (a)): re-plotted from the readings with the highway and the post
+    9:{tm:{dep:990,at:1080,gr:"B",basis:"source",ev:["Bagration is behind Austerlitz (Stutterheim); Schönhals has him set off only then."],note:"behind Austerlitz at six in Stutterheim: the arrival. The start is this map's: after the order, which Langeron, who was not there, has reach him at four, and with the end of the firing in the north. Schönhals has him set off about six"},
+       p:[533,119],st:"retreating",cf:"B",via:[[450,84],[510,100]],act:"The Tsar orders him back: he leaves the high road and marches on Austerlitz, to hold it and cover the army (Langeron; Czartoryski). At six he is behind the town (Stutterheim); his own report has him join the Guard there at night. The way drawn is this map's"}}   /* the battle's evening (30 December
+       2026, the owner's word; register S19.1, S19.2, C2.20): until then @9 [414,13] (C), by the Rausnitz road, and no march. Stage 8, the follow-up 8K (decision 260 (a)): re-plotted from the readings with the highway and the post
        as corrected (docs/stage8-evidence/8k/register.md). Phase 0 astride the road between the post and Holubitz, B: Stutterheim has him advance
        from the post house with Krug and Holubitz held by Ulanius's jägers; the line itself not established. Phase 5 kept: the ground east of
        Bosenitz, north of the road as corrected, taken for Stutterheim's "Anhöhen bey Dwaroschna", B (the identification this map's). Phases 6
@@ -709,7 +718,7 @@ rg_inf:{ ech:"div", nation:"ru", arm:"guard", desig:"Guard Infantry",
        phase 7 opens (a declared hold; no hour read); until then the default rule walked it east from phase 6's start under "Counter-attacking" */
     7:{p:[397,196],cf:"B",st:"repulsed",hold:true,act:"Driven off the plateau by the French Guard cavalry; Ségur has Bernadotte about to complete its defeat, and Savary one of his divisions break the Guard infantry"},
     8:{p:[447,178],cf:"B",st:"retreating"},
-    9:{p:[475,144],cf:"B",st:"retreating"}}},
+    9:{p:[475,144],cf:"B",st:"holding",act:"Stands on the height before Austerlitz in sight of the enemy, almost until midnight (Kutuzov's report)"}}},
 
 rg_cav:{ ech:"div", nation:"ru", arm:"cav", desig:"Guard Cavalry",
   name:"Guard Cavalry", commander:"Lt.-Gen. Andrei Kologrivov", parent:"constantine",
@@ -719,7 +728,7 @@ rg_cav:{ ech:"div", nation:"ru", arm:"cav", desig:"Guard Cavalry",
     6:{p:[321,189],st:"charging",cf:"B",obj:"Break the French line on the plateau",act:"The Guard cavalry takes the eagle of the 4th Line (the Life Guard Horse in Stutterheim and an Allied report of 1806, the Chevalier Guards in Marbot). The Chevalier Guard's charge is then broken by Bessières and Rapp; Prince Repnin captured"},
     7:{p:[406,188],cf:"B",st:"repulsed",hold:true},   /* decision 285 (a), as the Guard infantry's @7 */
     8:{p:[452,164],cf:"B",st:"retreating"},
-    9:{p:[481,132],cf:"B",st:"retreating"}}}
+    9:{p:[481,132],cf:"B",st:"holding",act:"Stands with the Guard infantry before Austerlitz, almost until midnight (Kutuzov's report)"}}}
 };
 
 /* ---------------- terrain and settlement features ---------------- */

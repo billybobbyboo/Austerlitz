@@ -153,7 +153,11 @@ check('Bagration at 10:30 north of the highway on the ground by Bosenitz (within
 /* phase 7 left this check on 28 December 2026 for one of its own below: the owner moved the anchor off the road, to the line Sokolov gives him (t. II, p. 60, S15.8) */
 check('Bagration at 12:45 north of the highway, on the line from the post to Kowalowitz (within 0.4 km of it), nearer to neither end than 0.9 km: Sokolov', north(P('bag',7)) && segDistKm(P('bag',7),[PHm,KOW])<0.4 && km(P('bag',7),PHm)>0.9 && km(P('bag',7),KOW)>0.9,
   (segDistKm(P('bag',7),[PHm,KOW])*1000).toFixed(0)+' m off the line, '+(km(P('bag',7),PHm)*1000).toFixed(0)+' m from the post');
-check('Bagration at phase 6 and from phase 8 astride the highway (within 0.1 km); on the rise east of the post by phase 8, toward Rausnitz after it', [6,8,9].every(ph=>segDistKm(P('bag',ph),HW)<0.1) && P('bag',8)[0]>PHm[0] && km(P('bag',9),G.GT.rausnitz.map)<km(P('bag',8),G.GT.rausnitz.map));
+/* phase 9 left this check on 30 December 2026 for one of its own below: by the owner's word he marches back to Austerlitz (Stutterheim, p. 71; register S19.1, S19.2). Until
+   then: "from phase 8 astride the highway (within 0.1 km) ... toward Rausnitz after it" */
+check('Bagration at phases 6 and 8 astride the highway (within 0.1 km); on the rise east of the post by phase 8', [6,8].every(ph=>segDistKm(P('bag',ph),HW)<0.1) && P('bag',8)[0]>PHm[0]);
+check('Bagration at the end of the day behind Austerlitz: east of the town, within 1.0 km of its centre, on its side of the Litava, and off the highway: Stutterheim', P('bag',9)[0]>G.GT.austerlitz.map[0] && km(P('bag',9),G.GT.austerlitz.map)<1.0 && segDistKm(P('bag',9),LIT)>0.2 && P('bag',9)[1]<G.GT.austerlitz.map[1] && segDistKm(P('bag',9),HW)>2,
+  (km(P('bag',9),G.GT.austerlitz.map)*1000).toFixed(0)+' m from the town, '+(segDistKm(P('bag',9),LIT)*1000).toFixed(0)+' m from the Litava');
 check('no Allied formation stands in Pratzen village after the French cleared it (09:00)',
   Object.keys(FORMATIONS).filter(id=>FORMATIONS[id].nation!=='fr'&&FORMATIONS[id].track).every(id=>Object.keys(FORMATIONS[id].track).map(Number).filter(ph=>ph>=4).every(ph=>{ const e=FORMATIONS[id].track[ph]; return !e.p||km(e.p,G.GT.pratzen.map)>0.3; })));
 
