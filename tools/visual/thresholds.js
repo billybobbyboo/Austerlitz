@@ -223,6 +223,11 @@ UNOBSTRUCTED["first-run"]=[0.607,0.478];   /* was [0.625,0.506] */
 UNOBSTRUCTED["first-run-laptop"]=[0.521,0.478];   /* was [0.546,0.506] */
 UNOBSTRUCTED["phone-390-first"]=[0.535,null];   /* was [0.591,null] */
 PHONE.framing["phone-390-first"]=13;   /* was 16 */
+/* 30 December 2026, the owner's word ("Yes lower the limit", asked with the number named; CHANGELOG.md, #139): 13 to 12. The battle's evening puts Bagration behind Austerlitz
+   at the end of the day, and the first view is fitted to the ground the day's formations cover (actionExtent), so it reaches 13 units further east, its eye 5% further off. One more name is
+   drawn there, "Austerlitz"; it and "Litava river" end 9 px past the free rectangle's right side, whole on the screen, beside "IV Column -> Kobelnitz", 5 px past its
+   left side before and since. GitHub's count on f929b21 (run 52673659358, Chromium 141), and this machine's on b5dd635: 12 of 15 items inside, 13 of 14 on main */
+PHONE.framing["phone-390-first"]=12;
 /* UI/UX roadmap step 4 (docs/UX_ART_AUDIT.md UA-03; the owner's decision of 17 November 2026 on decision 113, W1t as recommended): from 1080 px
    the welcome stands in the rail's column, over its Now tab, the tools and the view switch standing down while it is open; on a phone the same rows in
    a sheet no taller than before. Raised to what the step-4 build measures, rounded down to 0.1 point (the 3B and 3C method; this machine's pinned

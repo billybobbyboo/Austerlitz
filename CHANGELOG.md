@@ -55,6 +55,7 @@
   | `paper-glide` | 822 | 820 |
 
   The floors beside them hold as they were, and the block's four limits: jumps 254 (256), pops 942 (1,049), flickers 11 (12), detail switches 179 (183).
+- **One limit moved, on the owner's word of 30 December 2026** ("Yes lower the limit"): on a phone's first screen (`phone-390-first`) at least 12 of the map layer's items stand wholly inside the free rectangle, 13 before (`thresholds.js`, `PHONE.framing`). The first view is fitted to the ground the day's formations cover, and reaches a little further east since Bagration ends the day behind Austerlitz. One more name is drawn, "Austerlitz"; it and "Litava river" end 9 px past that rectangle, whole on the screen. 12 of 15 items are inside (GitHub, on `f929b21`; here on this page), 13 of 14 on `main`.
 - **Declarations changed: six** (PHASES, FORMATIONS, EVENTS, OVERLAYS, APPEARANCE_SOURCES, STATEMENT_CLAIMS); the other 137 identical.
 - **`check:data`'s reference** moved: was `archive/canals-84ceb487.html`; is `archive/evening-b756c35d.html`, this build.
 - **Build**: `austerlitz-command-map.html` 3,592,260 bytes, md5 `b756c35d962e24f7ab50413917f6e1de` (`main`: 3,573,276, `2c284ce3...`); `check:baseline`'s recorded hash moved to it.
