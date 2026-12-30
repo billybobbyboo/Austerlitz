@@ -155,8 +155,8 @@ First time: `npm ci`, then `npx playwright install chromium` (skip it where a br
 
 ## Decisions easily undone by mistake
 - The paper map is framed on the battle, not the whole sheet: every formation's ground over the whole day and the twelve villages, one area
-  for every hour, read from the data. On the whole sheet the battle was a small tilted square in a wide margin; framed, it is 1.7 times
-  larger at desktop sizes, 1.19 on a phone, and the wheel still reaches the whole sheet (decision D4; `docs/pr4-paper-frame/README.md`).
+  for every hour, read from the data. On the whole sheet the battle was a small tilted square in a wide margin; framed, it is 1.8 times
+  larger at desktop sizes, 1.2 on a phone, and the wheel still reaches the whole sheet (decision D4; `docs/pr4-paper-frame/README.md`).
 - three.js stays on the CDN with its integrity hash (133 (a)); the self-test ships in the page (283 (a)).
 - The figures wear what a claim graded A or B settles, else a generic coat; an army is told apart by symbology, not by coat (96-110).
 - The gait is a visual convention, a function of the battle clock, never of wall time (244 (a)).

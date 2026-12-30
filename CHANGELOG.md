@@ -34,19 +34,22 @@
   | `redteam.js`, the acknowledged warning on the march rates | cavalry 1.20, infantry 1.60 km/h | 1.39, 1.66 |
 
   `check:chronology` has a new row (`bag@9`), three reviewed (`dok@9`, `lang@9`, and the notes of `bag@8` and `kienmayer@8`) and seven allowances for hours that are no march's. The dam's negative control (`tools/post-audit/dam-mutate.js`) breaks the new line.
-- **What the wider frame does.** The paper map is framed on every formation's ground over the day (decision D4), so the new places widen it: 18.06 x 12.40 km was, 18.91 x 12.78 km is, east by Bagration behind the town, south by Dokhturov. Everything on it is 3% (desktop) to 4.5% (an upright phone) smaller. Bagration's point is the first open ground behind the drawn town's last house, and was not moved to spare the frame.
-  Four limits do not hold on this build in this browser (Chromium 159), nor on GitHub's (Chromium 141, on `f929b21`: the same figures, but 52 names crossed of 151), and four motion runs there have more formations in view than recorded: `paper-pan` 1,274 (1,241), `paper-zoom` 1,472 in its three records (1,439). None has been moved; each waits for the owner's word on GitHub's figures:
+- **The paper map's margin is tuned again, on the owner's word of 30 December 2026** ("Go for it"). The paper map is framed on every formation's ground over the day (decision D4), so the new places widen it: 18.06 x 12.40 km was, 18.91 x 12.78 km is, east by Bagration behind the town, south by Dokhturov. Bagration's point is the first open ground behind the drawn town's last house, and was not moved to spare the frame.
+  At the old margin everything on it was 3% (desktop) to 4.5% (an upright phone) smaller, and four display limits did not hold, here or on GitHub. The margin was tuned to the old places (`docs/pr4-paper-frame/README.md`, section 2) and is now 12 px at the sides and 9 at the top and bottom, 22 all round before; 32 px on a phone, 40 before (`PLATE.PAD`, `PLATE.PAD_PHONE`; `css-test.js` holds the values). **No limit moved**:
 
-  | check | limit | `main` | this build |
-  |---|---|---|---|
-  | `phonemap`, the counters' cover, phone held sideways (844 x 390), paper map, 09:00 | at most 25% | 20.5% | 25.12% |
-  | `paperframe`, a phone: times the whole sheet's fit | at least 1.15 | 1.188 | 1.134 |
-  | `paperframe`, 1280 x 720: names a pointer line runs through, over 17 hours | at most 30% | 38 of 164 | 55 of 151 |
-  | `paperframe`, 1280 x 720: "the Pratzen Heights" lettered at every full hour | all | all | not at 13:00 |
+  | check | limit | `main` | at the old margin | this build |
+  |---|---|---|---|---|
+  | `phonemap`, the counters' cover, phone held sideways (844 x 390), paper map, 09:00 | at most 25% | 20.5% | 25.12% | 22.4% |
+  | `paperframe`, a phone: times the whole sheet's fit | at least 1.15 | 1.188 | 1.134 | 1.199 |
+  | `paperframe`, 1280 x 720: names a pointer line runs through, over 17 hours | at most 30% | 38 of 164 | 55 of 151 (GitHub 52) | 43 of 157 |
+  | `paperframe`, 1280 x 720: "the Pratzen Heights" lettered at every full hour | all | all | not at 13:00 | all |
+
+  Chosen among 6 to 22 px at 17 moments and up to six window sizes: at 1280 x 720 the height decides the size and 10 px or more lets lines run through more than 30% of the names; at 1440 x 900 the width does, and under 11 px at the sides the mark of Friant's division at Raigern, in the far corner, is no longer drawn; on a phone 28 px lost names.
+- **Counts still to be recorded.** The motion block holds how many formations are in view while the paper map moves (`thresholds.js`, `MOTION.VIS`), and these follow the frame. The owner has agreed to GitHub's exact figures for this build being recorded; they are not in yet, so `check:selftest` fails on them until then.
 - **Declarations changed: six** (PHASES, FORMATIONS, EVENTS, OVERLAYS, APPEARANCE_SOURCES, STATEMENT_CLAIMS); the other 137 identical.
-- **`check:data`'s reference** moved: was `archive/canals-84ceb487.html`; is `archive/evening-9a044e63.html`, this build.
-- **Build**: `austerlitz-command-map.html` 3,591,150 bytes, md5 `9a044e632a8552c9d01ba68d316d2011` (`main`: 3,573,276, `2c284ce3...`); `check:baseline`'s recorded hash moved to it.
-- **Verified** (here on Chromium 159; GitHub's is 141, on which the browser checks and their limits were set): the parts of `npm test` run side by side on copies of the working tree, each exit 0: the nine suites, the height guard, the dead-code check and `README.md`'s numbers (GitHub runs it whole); `check:data` (the declarations named above changed, no other), `check:chronology` (0 errors), `check:baseline`; the numeral's place measured at five window sizes. Of the eight live blocks, run on the build before the numeral was moved (`979c2621`, the same but for that), `eyes`, `nowtab`, `opencard`, `tabtour`, `trail` and `smallwin`, while `phonemap` and `paperframe` fail on the four limits above and on nothing else; the dam's negative control for Dokhturov.
+- **`check:data`'s reference** moved: was `archive/canals-84ceb487.html`; is `archive/evening-7df195f4.html`, this build.
+- **Build**: `austerlitz-command-map.html` 3,591,852 bytes, md5 `7df195f42e5a85ef3ef2829b3ad8e4b1` (`main`: 3,573,276, `2c284ce3...`); `check:baseline`'s recorded hash moved to it.
+- **Verified** (here on Chromium 159; GitHub's is 141, on which the browser checks and their limits were set): the parts of `npm test` run side by side on copies of the working tree, each exit 0: the nine suites, the height guard, the dead-code check and `README.md`'s numbers (GitHub runs it whole); `check:data` (the declarations named above changed, no other), `check:chronology` (0 errors), `check:baseline`; all eight live blocks (`phonemap`, `paperframe`, `eyes`, `opencard`, `nowtab`, `tabtour`, `trail`, `smallwin`); the fixed views `phone-390-paper`, `paper-laptop` and `paper-north-up`; the hour numerals and the event markers at five window sizes; the negative controls of the margin (`frame-mutate.js`, two) and of the dam's road for Dokhturov.
 - **Not verified**: no person has looked at the map; no phone or other device was used. `check:contrast`, `check:selftest` and the full visual check are GitHub's to decide.
 
 **Every changed statement.** Of the long ones only the changed passage stands here.
