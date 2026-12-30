@@ -21,6 +21,7 @@
   - The event of 18:00 was "Bagration withdraws on Austerlitz", by the Rausnitz road; it is now **"Bagration is back at Austerlitz"**, behind the town, at the same hour.
 - **Dusk and wet snow**: the line for c. 16:00 says "Night begins to fall, with wet snow (Langeron)". Stutterheim and Zhirkevich have it grow dark at four too, and Czartoryski soon after the order. Zhirkevich, at Austerlitz, has the snow later in the evening. The map's light is unchanged.
 - **What leads the evening's headline** (`PHASE_LEAD`): the canals from 15:26, Przybyszewski from 15:56, the end of resistance from 16:26 (16:17 before), the ride from 16:56, Bagration at 18:00. From 15:26 to 16:16 and from 16:56 to 17:45 there was no event to lead before.
+- **One fault on the timeline, found by GitHub's self-test and fixed**: two events start at 16:00, a printed hour, and with a mouse the second marker of such a pair stands lower in the rail, on the numeral "16". Such an hour's numeral now stands to the marker's right, 2 px clear of it (`buildTimeline`; `style.css`, `.rail-ticks b.co`); measured at five window sizes, 800 to 1600 px wide.
 - **Left out**: the night marches; the evening places that Schönhals alone gives for the Guard (behind Austerlitz), for Liechtenstein (behind Krzenowitz) and for the IV Column (Wazan); any move of the French, whom Stutterheim and Schönhals both have stop on the ground they had won; Liechtenstein's place at 12:45, which is this map's sequence.
 - **Readings**: 9 entries, `docs/step4-evidence/readings.md` section S19; two are new, one completes an older entry, six stood only in the history audit's file and were read again on the page. One work more in the list of sources (Zhirkevich). **Every reader was a machine reader; no person has read these pages.**
 - **Checks that record what moved.** Each states the plotted data itself:
@@ -34,7 +35,7 @@
 
   `check:chronology` has a new row (`bag@9`), three reviewed (`dok@9`, `lang@9`, and the notes of `bag@8` and `kienmayer@8`) and seven allowances for hours that are no march's. The dam's negative control (`tools/post-audit/dam-mutate.js`) breaks the new line.
 - **What the wider frame does.** The paper map is framed on every formation's ground over the day (decision D4), so the new places widen it: 18.06 x 12.40 km was, 18.91 x 12.78 km is, east by Bagration behind the town, south by Dokhturov. Everything on it is 3% (desktop) to 4.5% (an upright phone) smaller. Bagration's point is the first open ground behind the drawn town's last house, and was not moved to spare the frame.
-  Four limits do not hold on this build in this browser (Chromium 159). None has been moved; each waits for the owner's word on GitHub's figures:
+  Four limits do not hold on this build in this browser (Chromium 159), nor on GitHub's (Chromium 141, on `f929b21`: the same figures, but 52 names crossed of 151), and four motion runs there have more formations in view than recorded: `paper-pan` 1,274 (1,241), `paper-zoom` 1,472 in its three records (1,439). None has been moved; each waits for the owner's word on GitHub's figures:
 
   | check | limit | `main` | this build |
   |---|---|---|---|
@@ -43,9 +44,9 @@
   | `paperframe`, 1280 x 720: names a pointer line runs through, over 17 hours | at most 30% | 38 of 164 | 55 of 151 |
   | `paperframe`, 1280 x 720: "the Pratzen Heights" lettered at every full hour | all | all | not at 13:00 |
 - **Declarations changed: six** (PHASES, FORMATIONS, EVENTS, OVERLAYS, APPEARANCE_SOURCES, STATEMENT_CLAIMS); the other 137 identical.
-- **`check:data`'s reference** moved: was `archive/canals-84ceb487.html`; is `archive/evening-979c2621.html`, this build.
-- **Build**: `austerlitz-command-map.html` 3,590,642 bytes, md5 `979c2621defe4644a8ea23d2064c4a44` (`main`: 3,573,276, `2c284ce3...`); `check:baseline`'s recorded hash moved to it.
-- **Verified** (here on Chromium 159; GitHub's is 141, on which the browser checks and their limits were set): the parts of `npm test` run side by side on copies of the working tree, each exit 0: the nine suites, the height guard, the dead-code check and `README.md`'s numbers (GitHub runs it whole); `check:data` (the declarations named above changed, no other), `check:chronology` (0 errors), `check:baseline`; of the eight live blocks `eyes`, `nowtab`, `opencard`, `tabtour`, `trail` and `smallwin`, while `phonemap` and `paperframe` fail on the four limits above and on nothing else; the dam's negative control for Dokhturov.
+- **`check:data`'s reference** moved: was `archive/canals-84ceb487.html`; is `archive/evening-9a044e63.html`, this build.
+- **Build**: `austerlitz-command-map.html` 3,591,150 bytes, md5 `9a044e632a8552c9d01ba68d316d2011` (`main`: 3,573,276, `2c284ce3...`); `check:baseline`'s recorded hash moved to it.
+- **Verified** (here on Chromium 159; GitHub's is 141, on which the browser checks and their limits were set): the parts of `npm test` run side by side on copies of the working tree, each exit 0: the nine suites, the height guard, the dead-code check and `README.md`'s numbers (GitHub runs it whole); `check:data` (the declarations named above changed, no other), `check:chronology` (0 errors), `check:baseline`; the numeral's place measured at five window sizes. Of the eight live blocks, run on the build before the numeral was moved (`979c2621`, the same but for that), `eyes`, `nowtab`, `opencard`, `tabtour`, `trail` and `smallwin`, while `phonemap` and `paperframe` fail on the four limits above and on nothing else; the dam's negative control for Dokhturov.
 - **Not verified**: no person has looked at the map; no phone or other device was used. `check:contrast`, `check:selftest` and the full visual check are GitHub's to decide.
 
 **Every changed statement.** Of the long ones only the changed passage stands here.

@@ -8715,10 +8715,13 @@ function buildTimeline(){
       pl.appendChild(b); }); }
   buildActs();
   var rail=document.getElementById("timerail"), ticks=document.getElementById("railticks"), evh=document.getElementById("evmarks");
-  if(ticks){ var html="";
+  if(ticks){ var html="", at={};
+    /* 30 December 2026: two events start at 16:00, a printed hour. With a mouse the second marker of a set stands lower in the rail, where the numeral is: such an hour's
+       numeral stands to its right (style.css .rail-ticks b.co) */
+    EVENTS.forEach(function(e){ var c=evClock(e); at[c]=(at[c]||0)+1; });
     for(var t=Math.ceil(T_MIN/60)*60; t<=T_MAX; t+=60){ var h=Math.floor(t/60), major=(h%2===0);
       html+='<i class="'+(major?"hr":"")+'" style="left:'+tlPc(t)+'%"></i>';
-      if(major) html+='<b style="left:'+tlPc(t)+'%">'+((h<10?"0":"")+h)+'</b>'; }
+      if(major) html+='<b'+(at[t]>1?' class="co"':"")+' style="left:'+tlPc(t)+'%">'+((h<10?"0":"")+h)+'</b>'; }
     ticks.innerHTML=html; }
   if(evh){ evh.innerHTML=""; _evTicks=[];
     /* in time order (by start, decision 89), so the arrow keys go forward in time */
