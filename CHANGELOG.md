@@ -46,7 +46,15 @@
 
   Chosen among 5 to 22 px, at 17 moments, up to six window sizes and in the paper map's motions. At 1280 x 720 10 px or more lets lines run through more than 30% of the names. At 1440 x 900, under 11 px, the mark of Friant's division at Raigern, in the far corner, is no longer drawn. On a phone 28 px lost names.
   A first choice, 12 px at the sides and 9 at the top and bottom at every size (`0779e23`), held the four limits on GitHub and broke two others of the motion block there, in two runs alike: 184 detail switches (at most 183), and 797 formation-frames drawn in the zoom by a real mouse against 844 in its scripted twin (32 apart at most). At 13 px the switches fall by five, and the real mouse, whose wheel comes a frame off in some runs, stays within 28.
-- **Counts still to be recorded.** The motion block holds how many formations are in view while the paper map moves (`thresholds.js`, `MOTION.VIS`), and these follow the frame. The owner has agreed to GitHub's exact figures being recorded; those of this build are not in yet, so `check:selftest` fails on them until then.
+- **Five recorded counts moved, on the owner's word of 30 December 2026** ("Go for it", asked for GitHub's exact counts). The motion block holds how many formations are in view while the paper map moves (`thresholds.js`, `MOTION.VIS`), and these follow the frame and its margin. GitHub's figures on `b5dd635` (Chromium 141), the same in two runs of the self-test:
+
+  | recorded | was | is |
+  |---|---|---|
+  | `paper-pan` | 1,241 | 1,243 |
+  | `paper-zoom`, `paper-zoom+point`, `paper-zoom+sel` | 1,439 | 1,451 |
+  | `paper-glide` | 822 | 820 |
+
+  The floors beside them hold as they were, and the block's four limits: jumps 254 (256), pops 942 (1,049), flickers 11 (12), detail switches 179 (183).
 - **Declarations changed: six** (PHASES, FORMATIONS, EVENTS, OVERLAYS, APPEARANCE_SOURCES, STATEMENT_CLAIMS); the other 137 identical.
 - **`check:data`'s reference** moved: was `archive/canals-84ceb487.html`; is `archive/evening-b756c35d.html`, this build.
 - **Build**: `austerlitz-command-map.html` 3,592,260 bytes, md5 `b756c35d962e24f7ab50413917f6e1de` (`main`: 3,573,276, `2c284ce3...`); `check:baseline`'s recorded hash moved to it.
