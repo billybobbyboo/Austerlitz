@@ -939,6 +939,7 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
   .ev-mark[data-co]::after{inset:-2px}
   .ev-mark[data-co="1"]{top:13px}
   .ev-mark.dec[data-co="1"]{top:12px}
+  .rail-ticks b.co{transform:none;margin-left:9px}   /* the numeral of an hour at which two events start, clear of the second marker (app.js buildTimeline) */
 }
 /* UI/UX step 1 (docs/UX_ART_AUDIT.md UA-06): with a coarse pointer on the full timeline (a phone held landscape, a tablet) the markers stand on the
    rail's top edge with hit areas 2 px round their diamonds, so that the rail's lower 16 px are the scrub lane alone (the timeline's height kept);

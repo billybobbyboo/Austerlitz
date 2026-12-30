@@ -223,6 +223,11 @@ UNOBSTRUCTED["first-run"]=[0.607,0.478];   /* was [0.625,0.506] */
 UNOBSTRUCTED["first-run-laptop"]=[0.521,0.478];   /* was [0.546,0.506] */
 UNOBSTRUCTED["phone-390-first"]=[0.535,null];   /* was [0.591,null] */
 PHONE.framing["phone-390-first"]=13;   /* was 16 */
+/* 30 December 2026, the owner's word ("Yes lower the limit", asked with the number named; CHANGELOG.md, #139): 13 to 12. The battle's evening puts Bagration behind Austerlitz
+   at the end of the day, and the first view is fitted to the ground the day's formations cover (actionExtent), so it reaches 13 units further east, its eye 5% further off. One more name is
+   drawn there, "Austerlitz"; it and "Litava river" end 9 px past the free rectangle's right side, whole on the screen, beside "IV Column -> Kobelnitz", 5 px past its
+   left side before and since. GitHub's count on f929b21 (run 52673659358, Chromium 141), and this machine's on b5dd635: 12 of 15 items inside, 13 of 14 on main */
+PHONE.framing["phone-390-first"]=12;
 /* UI/UX roadmap step 4 (docs/UX_ART_AUDIT.md UA-03; the owner's decision of 17 November 2026 on decision 113, W1t as recommended): from 1080 px
    the welcome stands in the rail's column, over its Now tab, the tools and the view switch standing down while it is open; on a phone the same rows in
    a sheet no taller than before. Raised to what the step-4 build measures, rounded down to 0.1 point (the 3B and 3C method; this machine's pinned
@@ -479,13 +484,18 @@ const MOTION={JUMPS:256, POPS:1049, FLICKER:12, LOD:183, REAL_TOL:{abs:6, rel:0.
      ground the paper map is framed on, so the map is drawn 2.4% larger and its runs hold fewer: "paper-zoom", "paper-zoom+point" and "paper-zoom+sel" 1,448 to
      1,439 (drawn 826, 826 and 846), "paper-glide" 824 to 822 (drawn 641 and 642). GitHub's counts on faadcce (Chromium 141), the same in two runs of the self-test.
      The floors hold as they were, and JUMPS 256, POPS 1,049, FLICKER 12 and LOD 183 (253, 955, 9 and 178); every other baseline unchanged */
+  /* three lines and two others moved on 30 December 2026, on the owner's word ("Go for it", asked for GitHub's exact counts; CHANGELOG.md, #139): only the formation-frames in
+     view, which are exact, not a floor. The battle's evening widens the ground the paper map is framed on, and its margin is tuned again (13 px; 22 before), so its runs hold
+     others: "paper-pan" 1,241 to 1,243 (drawn 1,168), "paper-zoom", "paper-zoom+point" and "paper-zoom+sel" 1,439 to 1,451 (drawn 834, 845 and 845), "paper-glide" 822 to 820
+     (drawn 646). GitHub's counts on b5dd635 (Chromium 141), the same in two runs of the self-test. The floors hold as they were, and JUMPS 256, POPS 1,049, FLICKER 12
+     and LOD 183 (254, 942, 11 and 179); every other baseline unchanged */
   VIS:{"hybrid-pan":[1436,2189,3033], "hybrid-zoom":[1241,2203,2133], "hybrid-orbit":[1520,2548,2200], "hybrid-glide":[1153,1786,1700],
-    "hybrid-play":[2073,3388,4033], "paper-pan":[1108,1241,667], "paper-zoom":[815,1439,667], "paper-glide":[637,822,667],
+    "hybrid-play":[2073,3388,4033], "paper-pan":[1108,1243,667], "paper-zoom":[815,1451,667], "paper-glide":[637,820,667],
     "paper-play":[1533,1694,667], "land-pan":[1783,2038,667], "land-zoom":[1649,2207,667], "land-orbit":[1749,2366,1167],
     "land-play":[2904,3236,667], "low-pan":[795,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
-    "paper-zoom+sel":[809,1439,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1160,1331,667],
+    "paper-zoom+sel":[809,1451,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1160,1331,667],
     "phone-pan+touch":[257,696,1367],
-    "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,2200], "hybrid-zoom+point":[1241,2203,2133], "paper-zoom+point":[815,1439,667]}};
+    "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,2200], "hybrid-zoom+point":[1241,2203,2133], "paper-zoom+point":[815,1451,667]}};
 /* the final audits' Stage 5, WP-07 (CL-TEST-02, CL-TEST-14; owner decision 299 (D), 8 November 2026): the long Play runs (tools/visual/motion.js
    LONG, runBlock's MV.long), judged by an absolute bar, not the build's own counts: in each run every formation in view for at least MIN_FRAMES of
    Play (2 s) hidden by the layout for at most GAP_MIN battle minutes (the measured worst under the rule 26.7, ChatGPT's 3,600 frames); in the runs

@@ -97,9 +97,11 @@ this table and the page agree. Fragments are joined by "[...]".
 | `buxhowden@9` | 17:00, 1.0 km from Hostieradek | `mikhailovsky1844.p204-205.kienmayer-augezd-dusk` | "перешли черезъ Литаву, и лѣвымъ берегомъ ея тянулись къ Аустерлицу" | - | - | On the left bank of the Litava between Augezd and Austerlitz; how far along is this map's |
 | `kienmayer@1` | 07:00, 0.8 km from Telnitz | `schoenhals1873.p157-159.departure` | "rückte von Augezd gegen Tellnitz vor" | - | - | Between Augezd and Telnitz, 0.8 km from Telnitz |
 | `kienmayer@8` | 15:37, 1.3 km from Satschan mere | `stutterheim1806de.p75-77.kienmayer-ottnitz` | "auf die Anhöhen zwischen Satschan und Ottnitz" | - | - | The heights between Satschan and Ottnitz, to keep the dam open |
+| `kienmayer@9` | 17:00, 0.6 km from Satschan | `schoenhals1822.p298.neudorf` | "Die Reiterei blieb zu dessen Deckung auf der Anhöhe vor Neudorf stehen" | - | - | The height before Neudorf (Nesvačilka), toward Satschan and the dam |
 | `dok@2` | 08:00, 0.7 km from Telnitz | `kutuzov1951.p255-258.relation` | "прошед деревню Аугест, около 8 часов утра" | - | - | Past Augezd and before Telnitz about eight |
 | `dok@7` | 12:45, 0.5 km from Telnitz | `mikhailovsky1844.p202.retreat-through-telnitz` | "перестрѣлки за Тельницомъ, и началъ отступать съ колонною Дохтурова черезъ Тельницъ" | - | - | At Telnitz; the account has it beyond the village until it turns back through it |
 | `dok@8` | 15:00, 0.9 km from Telnitz | `stutterheim1806de.p75-77.kienmayer-ottnitz` | "auf die Ebene zwischen Tellnitz und dem Teiche" | - | - | The plain between Telnitz and the mere |
+| `dok@9` | 16:10, 1.1 km from Satschan | `stutterheim1806de.p79.neuhof-boschowitz` | "jenseits des Dammes auf den Anhöhen vor Neuhof" | - | - | Beyond the dam, on the heights before Neuhof, taken here to be Neudorf (S19.3, S19.4) |
 | `kamensky@2` | 08:00, 1.2 km from Pratzeberg | `md1844.p186-187.kamensky~C1.10` | "идучи въ замкѣ колонны Графа Ланжерона, къ Сокольницу" | `stutterheim1806de.p64.kamensky-order` | "als Reserve auf der Anhöhe standen" | On the II Column's way from Pratzen to Sokolnitz; how far along is not given |
 | `kamensky@3` | 08:53, 0.6 km from Pratzeberg | `stut1806de.p63.kamensky` | "seinen linken Flügel an die Kirche des Dorfs [...] auf der Anhöhe Front gemacht hatte" | - | - | On the height, against Soult's right |
 | `kamensky@4` | 09:30, 0.2 km from Pratzeberg | `kutuzov1951.p267.lieven-two-hours` | "на высоте при деревне Праце" | - | - | On the height by Pratzen, about two hours; that it is the Pratzeberg is this map's reading |
@@ -120,10 +122,12 @@ this table and the page agree. Fragments are joined by "[...]".
 | `kollo@9` | 17:00, 1.2 km from Austerlitz | `mikhailovsky1844.p204-205.kienmayer-augezd-dusk` | "остатки 4-й колонны были между Аустерлицомъ и Крженовицомъ" | `stutterheim1806de.p66.iv-column-hodiegitz` | "in die Position bey Hodiegitz und Herspitz" | Between Austerlitz and Krzenowitz at dusk; it names the column |
 | `lich@0` | 04:00, 0.3 km from Pratzen Heights | `stutterheim1806de.p38.iii-iv-columns-1dec` | "hinter welcher sie sich unter den Anhöhen aufstellte" | - | - | Behind the III Column's camp by Pratzen, below the heights |
 | `lich@5` | 10:30, 0.3 km from Blasowitz | `stut.p56-57.blasowitz-guard` | "auf die Anhöhen bey Blasowitz und Krug [...] kam auch der Fürst Johann Liechtenstein" | - | - | At Blasowitz, beside the Grand Duke |
-| `lich@9` | 17:00, 1.3 km from Austerlitz | `stut.p71.bagration-six` | "die Anhöhen vorwärts dieser Stadt noch besetzt hielt" | - | - | The heights in front of Austerlitz at six |
+| `lich@8` | 14:30, 1.1 km from Krzenowitz | `stutterheim1806de.p67.cavalry-till-nightfall` | "am Fuße der Anhöhe von Pratzen zwischen diesem Dorfe und dem Dorfe Krzenowitz" | `mikhailovsky1844.p204-205.kienmayer-augezd-dusk` | "конница Князя Лихтенштейна и остатки 4-й колонны были между Аустерлицомъ и Крженовицомъ" | The foot of the Pratzen heights toward Krzenowitz, until nightfall |
+| `lich@9` | 17:41, 1.3 km from Austerlitz | `stut.p71.bagration-six` | "die Anhöhen vorwärts dieser Stadt noch besetzt hielt" | - | - | The heights in front of Austerlitz at six |
 | `bag@0` | 04:00, 0.5 km from Posoritz post house | `stutterheim1806de.p58.p70.posthaus` | "von dem Posorsitzer-Posthause vorwärts gerückt" | - | - | By the Posoritz post house, from which he advanced |
 | `bag@5` | 10:30, 0.2 km from Brünn–Olmütz highway | `stutterheim1806de.p58.p70.posthaus` | "die Anhöhen bey Dwaroschna zu besetzen gesucht" | - | - | Toward the heights by Bosenitz (Tvarožná), which he tried to take; 0.8 km short of the village |
 | `bag@8` | 14:30, 0.9 km from Posoritz post house | `schoenhals1873.p165-166.bagration` | "zwischen Rausnitz und dem Posoržitzer Posthause liegenden Anhöhe" | `stut.p71.bagration-six` | "zog er sich auf die Anhöhen bey Rausnitz" | The height between the post house and Rausnitz |
+| `bag@9` | 18:00, 0.9 km from Austerlitz | `stut.p71.bagration-six` | "stellte sich der Fürst Bagration hinter Austerlitz" | `schoenhals1822.p298.neudorf` | "Bagration vor Austerlitz" | Behind Austerlitz at six |
 | `rg_inf@0` | 04:00, 0.2 km from Krzenowitz | `stutterheim1806de.p39.guard-camp-1dec` | "mit dem linken Flügel gegen Krzenowitz" | - | - | The heights in front of Austerlitz, the left toward Krzenowitz, where it is drawn |
 | `rg_inf@6` | 11:15, 0.6 km from Stare Vinohrady | `segur1873.p467-469.une-heure` | "la Garde d'Alexandre s'avançant en masse pour l'en chasser" | `stutterheim1806de.p68-69.guard-line` | "auf den Anhöhen vorwärts von Blasowitz stehen blieben" | Coming up onto the plateau |
 | `rg_inf@7` | 13:30, 0.6 km from Krzenowitz | `stutterheim1806de.p69.guard-rally-krzenowitz` | "indem es gegen Krzenowitz marschirte" | - | - | On its retreat toward Krzenowitz |
@@ -178,3 +182,18 @@ answer kept. One page gave more than its register entry had: Schönhals's p. 158
 **One point moved again the same day.** GitHub's visual check showed that `kamensky@6`, first drawn at [327,301], lay 1.4 m inside the outline by which the map counts who is on the heights (`PLATEAU_POLY`). The dossier said "the foot of the heights"; the derived figure still counted the brigade's 4,250 men up there, until about half past three. The ground says the same as the readings: about 320 m on the crest, 228 m at that point, 190 to 220 m by the Litava. The point is now [326,306], 160 m further down, 108 m outside the outline, 225 m high, and as far from Hostieradek and from Kutuzov's as before. `sim-test.js` holds every position whose own text says "foot of the heights" off them.
 
 177 positions are plotted now (179 before): A 1, B 119, C 57.
+
+## The battle's evening: four more, and what went with them
+
+30 December 2026, the owner's word. Each point is this map's; what a reading gives is the area.
+
+| Position | Was | Is | Why |
+|---|---|---|---|
+| **bag@9** | [414,13], C, by the Rausnitz road, 17:00 | [533,119], B, behind Austerlitz, 18:00 | Stutterheim's hour and place (C2.20); the order, S19.1 and S19.2. **Disputed**: before the town in Schönhals (S19.3), who has him set off only at six (C2.25) |
+| **dok@9** | [276,458], C, by Satschan, 17:00 | [285,468], B, on the heights beyond the dam, 16:10 | Stutterheim, who was there (S7.37); his Neuhof taken to be Neudorf, today's Nesvačilka (S19.3, S19.4) |
+| **kienmayer@9** | no position of its own | [279,455], B, between Dokhturov and the dam | The left's cavalry on the height before Neudorf, to cover the others (S19.3) |
+| **lich@8** | [437,129], C, 2.2 km north of Krzenowitz | [382,206], B, at the foot of the Pratzen heights, until nightfall | Stutterheim (S7.31). **Disputed**: between Krzenowitz and Austerlitz at dusk in Mikhailovsky-Danilevsky (S7.35) |
+
+`lich@9` keeps its place; it is reached at 17:41, not at 17:00, since the cavalry holds until nightfall.
+
+178 positions are plotted now: A 1, B 123, C 54.

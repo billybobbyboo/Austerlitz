@@ -155,8 +155,8 @@ First time: `npm ci`, then `npx playwright install chromium` (skip it where a br
 
 ## Decisions easily undone by mistake
 - The paper map is framed on the battle, not the whole sheet: every formation's ground over the whole day and the twelve villages, one area
-  for every hour, read from the data. On the whole sheet the battle was a small tilted square in a wide margin; framed, it is 1.7 times
-  larger at desktop sizes, 1.19 on a phone, and the wheel still reaches the whole sheet (decision D4; `docs/pr4-paper-frame/README.md`).
+  for every hour, read from the data. On the whole sheet the battle was a small tilted square in a wide margin; framed, it is 1.8 times
+  larger at desktop sizes, 1.2 on a phone, and the wheel still reaches the whole sheet (decision D4; `docs/pr4-paper-frame/README.md`).
 - three.js stays on the CDN with its integrity hash (133 (a)); the self-test ships in the page (283 (a)).
 - The figures wear what a claim graded A or B settles, else a generic coat; an army is told apart by symbology, not by coat (96-110).
 - The gait is a visual convention, a function of the battle clock, never of wall time (244 (a)).
@@ -164,7 +164,7 @@ First time: `npm ci`, then `npx playwright install chromium` (skip it where a br
 
 ## Open now
 The current plan's pull requests are done: 1 to 5 and a sixth from its "Later" list (#118, #119, #120, #122, #123, #127), the data tasks on
-the position grades (#121), the history audit (#124, #125, #126, #128, #133) and the owner's books after it (#136, #137), the units' details (#130), the places and plans (#131) and the last
+the position grades (#121), the history audit (#124, #125, #126, #128, #133) and the owner's books after it (#136, #137), the battle's evening (#139), the units' details (#130), the places and plans (#131) and the last
 83 statements (#132) beside them, and its PR 0, which made this file. Decisions D1 to D4 are answered (`CHANGELOG.md`, the entry of #118), D5 too (this split). Nothing is begun after them: the owner
 says what comes next. For the owner:
 - **D6**, a licence: not chosen, none added. **D7**, embedding three.js or stripping the comments: not now, unless the owner says so.
@@ -179,7 +179,7 @@ says what comes next. For the owner:
 - **The plan's blind test and its two release audits**: no record of either.
 
 Not the owner's: two named conflicts of hours (`bag@6`, `guard_cav@6`); the 36 findings carried by `docs/CLOSING_REVERIFICATION.md`; the
-"Later" list of the current plan (its rows on Kamensky and on "Whose eyes?" are done, the evening's in part).
+"Later" list of the current plan (its rows on Kamensky, on "Whose eyes?" and on the evening are done).
 
 ## Where to look for the rest
 - **The current plan**: `docs/audit-2026-12/ROADMAP.md`, its findings (MA-01 to MA-32) in `AUDIT.md` beside it. The plans before it

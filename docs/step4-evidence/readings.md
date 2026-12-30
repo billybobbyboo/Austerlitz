@@ -3916,7 +3916,7 @@ Readings registered by the final audits' Stage 4 (6 November 2026), for owner de
 - **translation**: "The two Austrian generals who had covered General Dokhturov's retreat held beyond the dam on the heights in front of Neuhof, where the Russian battalions were being put in order again; they still made a corps of at least 8,000 men. It was now about 4 o'clock, and night was already beginning to fall. The retreat was continued over Boschowitz; the troops marched all night in heavy rain; [...] The Austrian cavalry formed the rearguard, without being followed by the French, who had stayed on the dam. The O'Reilly regiment saved its guns. The French army now took up entirely the position the Allied army had held the night before. The latter withdrew in the evening [...] entirely behind Austerlitz into the position by Hodiegitz."
 - **grade**: A. **label**: fact.
 - **settles**: Stutterheim: by about four, as night fell, Dokhturov's column and its Austrian covering force were beyond the dam on the heights before Neuhof; the retreat went on over Boschowitz through the night, the Austrian cavalry as rearguard; the army behind Austerlitz in the Hodiegitz position in the evening. The "4 Uhr" sentence is also C2.21's.
-- **does not settle**: Where Neuhof lies (not a drawn place; whether it is Schönhals's and M-D's Neudorf is not established).
+- **does not settle**: Where Neuhof lies (not a drawn place; whether it is Schönhals's and M-D's Neudorf is not established). **Since** 30 December 2026 it is taken to be Neudorf, today's Nesvačilka, by inference: S19.3, S19.4.
 - **bears on**: dok@9; kienmayer@9; rg_inf@9, rg_cav@9, milo@9, lich@9.
 - **status**: found and read on the page image by WP-03's source researcher (a machine reader), 6 November 2026; checked by no other reader. Not read by a person.
 
@@ -7245,3 +7245,115 @@ Read there and not applied:
 - **does not settle**: the village: he names none in the passage, and Chandler puts it "behind Tellnitz" in his own words. That the hussars mean Telnitz is an inference.
 - **bears on**: EVENTS[#telnitz-retaken].why; FORMATIONS.friant.track["3"].act.
 - **status**: read on the owner's photograph of the page by a machine reader, 29 December 2026, for this task, on an enlargement. Not read by a person in this register (the owner photographed the pages).
+
+## S19: the battle's evening (30 December 2026)
+
+The passages behind the owner's decision on the hours from 15:00 to 18:00: Bagration's order and march, the left beyond the dam, Przybyszewski's capture, the dusk, Napoleon's ride. About 110 readings already registered here and in the history audit (`docs/history-audit-2026-12/READINGS.md`) were gone through first; six of these nine stood only in the audit's own file and were read again on the page, one (S19.3) completes an entry made in part, and two are new.
+Every reader was a machine reader: nothing here was read by a person.
+
+The numbering of two phases' lines has changed since the earlier entries: `PHASES[8].events[2]`, the end of organised resistance, is `events[4]` now, and `PHASES[9].events[1]` to `[3]` are `[2]` to `[4]`.
+
+Read there and not applied:
+
+- **The left's march after dark**: by Boschowitz in Stutterheim (S7.37) and in Schönhals's text of 1873 (S7.36), by Ottnitz to Milleschowitz in his text of 1822 (S19.3) and toward Milleschowitz in Toll's life (history audit, HJ.32). It is not drawn.
+- **The Guard behind Austerlitz, Liechtenstein's cavalry behind Krzenowitz and the IV Column at Wazan** that evening (S19.3): the map keeps them where Kutuzov, Stutterheim and Mikhailovsky-Danilevsky have them.
+- **The French** stay on the ground they had won, as both have it (S7.36, S7.37).
+
+### S19.1 `langeron1900.p45.bagration-order-four`
+
+- **source**: `langeron1900`, memoirs, scan p. 45; image: https://commons.wikimedia.org/w/index.php?title=File:%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D1%80%D0%B0%D1%84%D0%B0_%D0%9B%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BD%D0%B0_%D0%BE%D0%B1_%D0%90%D1%83%D1%81%D1%82%D0%B5%D1%80%D0%BB%D0%B8%D1%86%D0%BA%D0%BE%D0%BC_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8.pdf&page=45
+- **quote** (read on: page image): «Въ 4 часа онъ получилъ отъ Императора повелѣніе отступать черезъ Аустерлицъ, бросивъ шоссе изъ Брюнна, бывшее его операціонной линіей, и прикрыть, насколько окажется возможнымъ, отступленіе остальной арміи.» [...] «Онъ упорно удерживался, на сколько было возможно, впереди и позади Аустерлица»
+- **translation**: "At 4 o'clock he [Prince Bagration] received the Emperor's order to retreat through Austerlitz, giving up the high road from Brünn, which had been his line of operations, and to cover, as far as should prove possible, the retreat of the rest of the army. [...] He held stubbornly, as long as he could, before and behind Austerlitz"
+- **grade**: B for the order; C for its hour (at second hand: he was at the other end of the field and wrote at the end of 1826). **label**: fact (what he says).
+- **settles**: an hour for the Tsar's order to Bagration, what it asked, and that it took him off the high road; Bagration both before and behind Austerlitz.
+- **does not settle**: who told him; when Bagration set off; the way he took.
+- **bears on**: EVENTS[#bagration-ordered].n; EVENTS[#bagration-ordered].why; FORMATIONS.bag.track["9"].act; bag@9.
+- **status**: read on the page image by a machine reader, 30 December 2026, for this task. Not read by a person.
+
+### S19.2 `czartoryski1887.p408-409.order-to-bagration`
+
+- **source**: `czartoryski1887`, t. I, pp. 408-409 (leaves n437, n438); images: https://archive.org/download/mmoiresduprincea01czar/page/n437.jpg, https://archive.org/download/mmoiresduprincea01czar/page/n438.jpg
+- **quote** (read on: page image): (p. 408) « Il fallait penser à rétrograder, et l'Empereur se rendit en face d'Austerlitz, qui était encore occupé par le corps de Bagration, devenu maintenant l'arrière-garde de l'armée. » (p. 409) « Il était urgent de prendre des mesures pour faire parvenir des ordres à Bagration, qui se trouvait tout seul en face des colonnes victorieuses de Napoléon [...]. Le général Wintzingerode fut chargé de traverser la ville d'Austerlitz et de porter à Bagration l'ordre de se retirer dans cette ville, et de s'y maintenir aussi longtemps que possible, sans s'exposer à quelque désastre. Bientôt après nous entendîmes les acclamations des soldats français; elles annonçaient l'arrivée de Napoléon au milieu de ses troupes. Le jour commençait à baisser »
+- **translation**: (p. 408) "It was time to think of falling back, and the Emperor went to a point facing Austerlitz, which was still held by Bagration's corps, now the army's rearguard." (p. 409) "It was urgent to see to it that orders reached Bagration, who was all alone facing Napoleon's victorious columns [...]. General Wintzingerode was charged with crossing the town of Austerlitz and taking to Bagration the order to withdraw into that town and hold there as long as possible, without risking some disaster. Soon after we heard the cheers of the French soldiers; they told of Napoleon's coming among his troops. The daylight was beginning to fail"
+- **grade**: B (the Tsar's friend, beside him; memoirs printed in 1887). **label**: fact.
+- **settles**: the order, who took it, what it said, and that daylight was beginning to fail soon after.
+- **does not settle**: the hour. His Bagration still holding the town stands against the accounts that have him by Rausnitz (S7.35, C2.20).
+- **bears on**: EVENTS[#bagration-ordered].n; EVENTS[#bagration-ordered].why.
+- **status**: read on the page image in the history audit (HJ.33) and again, word for word, on 30 December 2026 for this task, by machine readers. Not read by a person.
+
+### S19.3 `schoenhals1822.p298.neudorf`
+
+- **source**: `schoenhals1822`, p. 298 (leaf n355); image: https://archive.org/download/streffleursmili07unkngoog/page/n355.jpg
+- **quote** (read on: page image): „Die noch aus etwa 8000 Mann bestehende Kolonne sammelte sich erst bei Neudorf *) wieder, und setzte ihren Rückzug über Ottnitz nach Milleschowitz fort. Die Reiterei blieb zu dessen Deckung auf der Anhöhe vor Neudorf stehen." [...] „Bagration vor Austerlitz; die Reiterei Lichtensteins hinter Krzenowitz; die Garden hinter Austerlitz; die vierte Kolonne bei Wazan; die Reste des linken Flügels bei Milleschowitz." [...] „*) Neudorf liegt eine starke Stunde südwestlich von Ottnitz."
+- **translation**: "The column, still of about 8,000 men, gathered again only at Neudorf *), and continued its retreat by Ottnitz to Milleschowitz. The cavalry stayed on the height before Neudorf to cover it." [...] [the Allied army that evening] "Bagration before Austerlitz; Liechtenstein's cavalry behind Krzenowitz; the Guards behind Austerlitz; the fourth column at Wazan; the remains of the left wing at Milleschowitz." [...] "*) Neudorf lies a good hour south-west of Ottnitz."
+- **grade**: B (an Austrian officer writing from the archives in 1822). **label**: fact; disputed (Stutterheim: Bagration behind Austerlitz at six, `stut.p71.bagration-six`; Boschowitz, not Ottnitz, `stutterheim1806de.p79.neuhof-boschowitz` and his own text of 1873).
+- **settles**: where Neudorf lay: a good hour's march south-west of Ottnitz; that the left's cavalry stood on the height before it to cover the others; the page's line on the evening, which S10.16 gives in part.
+- **does not settle**: an hour for any of it; which height.
+- **bears on**: FORMATIONS.dok.track["9"].act; FORMATIONS.kienmayer.track["9"].act; dok@9; kienmayer@9; bag@9.
+- **status**: read on the page image by a machine reader, 30 December 2026, for this task. Not read by a person.
+
+### S19.4 `wolny1836.p238.neudorf`
+
+- **source**: `wolny1836`, Bd. II, Abth. 1, p. 238 (leaf n305); image: https://archive.org/download/10011827bsb/page/n305.jpg
+- **quote** (read on: page image): „8. Neswaczil, auch Neudorf (Neźwaczilka), 1 3/4 Ml. osö., auch eine aus dem Satschaner Meierhof gebildete Ansiedelung von 49 H. und 233 E. [...] Der Ort ist nach Mautnitz eingepfarrt."
+- **translation**: "8. Neswaczil, also Neudorf (Neźwaczilka), 1 3/4 miles east-south-east [of the estate's seat], likewise a settlement formed out of the Satschan manor farm, with 49 houses and 233 people. [...] The place is in the parish of Mautnitz."
+- **grade**: B (a topography of 1836 from the estates' own returns). **label**: fact.
+- **settles**: that the village called Neudorf in German was Neswaczil(ka), today's Nesvačilka. On the map it lies 5.0 km south-west of Ottnitz (Otnice), a good hour's march, as S19.3's footnote has it, and 3.0 km from Satschan.
+- **does not settle**: that Stutterheim's and Davout's "Neuhof" is this Neudorf: an inference, from the same column of the same strength stopping there beyond the same dam. The settlement was made out of a manor farm (Hof), which may be why both names were in use; no source read says so.
+- **bears on**: FORMATIONS.dok.track["9"].act; dok@9.
+- **status**: read on the page image by a machine reader, 30 December 2026, for this task. Not read by a person.
+
+### S19.5 `kamensky1913.p34.przybyszewski-four`
+
+- **source**: `kamensky1913`, p. 34 (leaf n43): Przybyszewski's answer XII to the court; image: https://archive.org/download/vyv1-2/vyv-1913/page/n43.jpg
+- **quote** (read on: page image): «Ген. Лейт. Пршибышевскій видя невозможность возвратиться назадъ чрезъ Сокольницы, рѣшился итти съ Ген. Маіоромъ Штрикомъ и съ частью смѣшанныхъ людей, которыхъ могъ собрать въ линію берегомъ болотъ къ селенію Слапаницъ» [...] «встрѣтилась съ нимъ непріятельская конница, которая застала ихъ въ такомъ безпорядкѣ, что дѣлаемыя отъ насъ выстрѣлы болѣе самимъ нежели непріятелю вредили.» [...] «вслѣдъ за симъ взятъ былъ онъ въ плѣнъ и всѣ съ нимъ бывшіе» [...] «Сіе случилось въ 4 часа пополудни. Такимъ образомъ кончилось сраженіе 3-й колонны, начавшееся съ 8-ми часовъ утра.»
+- **translation**: "Lieutenant-General Przybyszewski, seeing that he could not go back through Sokolnitz, decided to march with Major-General Strik and a part of the mixed men, whom he could gather into a line, along the edge of the marsh toward the village of Slapanitz [...] enemy horse met him and found them in such disorder that the shots we fired hurt ourselves more than the enemy. [...] thereupon he was taken prisoner, and all who were with him [...] This happened at 4 in the afternoon. So ended the battle of the 3rd column, which had begun at 8 in the morning."
+- **grade**: B (his own answer to the court that tried him, given two years later, in his own defence). **label**: fact (what he says); disputed (the hour: `friant1857.p100-101.lochet-two-three`).
+- **settles**: the hour of his capture and of the III Column's end in his own words; by whom, and with whom.
+- **does not settle**: the place: he names Slapanitz, Mikhailovsky-Danilevsky Kobelnitz (`mikhailovsky1844.p200-201.kobelnitz-surrender`), his adjutant the Sokolnitz castle (S19.6).
+- **bears on**: EVENTS[#przybyszewski-taken].n; EVENTS[#przybyszewski-taken].why; EVENTS[#przybyszewski-taken].dispute.
+- **status**: read on the page image in the history audit (HJ.11) and again, word for word, on 30 December 2026 for this task, by machine readers. Not read by a person.
+
+### S19.6 `kamensky1912.p57.logunov-hour`
+
+- **source**: `kamensky1912`, p. 57 (leaf n470): Major Logunov, Przybyszewski's adjutant, to the court; image: https://archive.org/download/vyv1-2/vyv-1912/page/n470.jpg
+- **quote** (read on: page image): «Пржибышевскій захваченъ въ плѣнъ вмѣстѣ съ прочими не подалеку отъ замка Сокольницкаго, гдѣ и вся смѣшанная колонна захвачена. Пржибышевскій взятъ во время дѣятельныхъ его распоряженій послѣ полудня часу въ 4-мъ или въ 5-мъ сколько припомнитъ.»
+- **translation**: "Przybyszewski was made prisoner with the others not far from the Sokolnitz castle, where the whole mixed column was taken too. Przybyszewski was taken while giving orders, in the 4th or 5th hour after noon [between three and five], as far as he remembers."
+- **grade**: B (his adjutant, to the same court, years later). **label**: fact (what he says).
+- **settles**: that his adjutant puts the capture between three and five.
+- **does not settle**: the hour more closely; the place, against his general's and Mikhailovsky-Danilevsky's.
+- **bears on**: EVENTS[#przybyszewski-taken].n; EVENTS[#przybyszewski-taken].dispute.
+- **status**: read on the page image in the history audit (HJ.3) and again, word for word, on 30 December 2026 for this task, by machine readers. Not read by a person.
+
+### S19.7 `savary1828.p209.evening-ride`
+
+- **source**: `savary1828`, t. II, p. 209 (leaf n220); image: https://archive.org/download/mmoiresduducder04savagoog/page/n220.jpg
+- **quote** (read on: page image): « L'empereur revint le soir tout le long de la ligne où les différens régimens de l'armée avaient combattu. Il était déjà nuit; il avait recommandé le silence à tout ce qui l'accompagnait, afin d'entendre les cris des blessés; il allait tout de suite de leur côté, mettait lui-même pied à terre, et leur faisait boire un verre d'eau-de-vie de la cantine qui le suivait toujours. Je fus avec lui toute cette nuit, pendant laquelle il resta fort tard sur le champ de bataille »
+- **translation**: "The Emperor came back in the evening all along the line where the army's regiments had fought. It was already night; he had told all who were with him to keep silent, so as to hear the cries of the wounded; he went to them at once, dismounted himself, and had them drink a glass of brandy from the canteen that always followed him. I was with him all that night, during which he stayed very late on the battlefield"
+- **grade**: B (his aide-de-camp, with him; memoirs of 1828). **label**: fact.
+- **settles**: that Napoleon rode back along the line after dark, among the wounded, and stayed very late.
+- **does not settle**: any hour; the way he took, but that it was the line where the regiments had fought.
+- **bears on**: EVENTS[#field-ride].n; EVENTS[#field-ride].why; PHASES[#9].events[1].
+- **status**: read on the page image in the history audit (HD.16) and again, word for word, on 30 December 2026 for this task, by machine readers. Not read by a person.
+
+### S19.8 `corr11_1863.p458.bulletin31-ride`
+
+- **source**: `corr11_1863`, no. 9546, the 31st Bulletin, Austerlitz, 5 December 1805, p. 458 (leaf n467); image: https://archive.org/download/correspondancede11napouoft/page/n467.jpg
+- **quote** (read on: page image): « Le soir de la journée, et pendant plusieurs heures de la nuit, l'Empereur a parcouru le champ de bataille et fait enlever les blessés »
+- **translation**: "On the evening of the day, and for several hours of the night, the Emperor went over the battlefield and had the wounded taken up"
+- **grade**: B (dated three days after; the French army's own bulletin, written to be printed). **label**: fact.
+- **settles**: the ride in a text of the same week: the evening and several hours of the night.
+- **does not settle**: any hour.
+- **bears on**: EVENTS[#field-ride].n; PHASES[#9].events[1].
+- **status**: read on the page image in the history audit (HD.19) and again, word for word, on 30 December 2026 for this task, by machine readers. Not read by a person.
+
+### S19.9 `zhirkevich1874.p220-221.dusk-four`
+
+- **source**: `zhirkevich1874`, pp. 220-221 (leaves n13, n14); images: https://archive.org/download/1789-1848.-1874-1890/page/n13.jpg, https://archive.org/download/1789-1848.-1874-1890/page/n14.jpg
+- **quote** (read on: page image): (p. 220) «Часа въ четыре начало смеркаться.» (p. 221) «Тихо, безъ шума снимаемся съ мѣста и идемъ чрезъ городъ назадъ. Въ городѣ — тѣснота, давка, стонъ отъ раненыхъ, разбитые погреба!.. Вино изъ бочекъ рѣкой течетъ по улицамъ; сыро, снѣгъ съ вѣтромъ и мятелью»
+- **translation**: (p. 220) "At about four it began to get dark." (p. 221) "Quietly, without noise, we leave our place and go back through the town. In the town a crowd, a crush, the groans of the wounded, cellars broken open!.. Wine runs from the barrels in a river along the streets; it is damp, snow with wind and a blizzard"
+- **grade**: B (a gunner of the Guard artillery, there; memoirs printed in 1874). **label**: fact.
+- **settles**: dusk beginning about four, and snow later that evening, by Austerlitz.
+- **does not settle**: when the snow began: he has it as they go back through Austerlitz, after dark; Langeron, in the south, has it fall from about three (S18.4).
+- **bears on**: PHASES[#8].events[3].
+- **status**: read on the page image in the history audit (HJ.26) and again, word for word, on 30 December 2026 for this task, by machine readers. Not read by a person.

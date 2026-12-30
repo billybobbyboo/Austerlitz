@@ -348,7 +348,7 @@ try{
      only an event of its own side that has begun leads, in the dwell's names too, else the caption names none and the Now tab gives the act's line */
   { const H=[[240,"raigern"],[255,"counter-march"],[420,"telnitz"],[446,"columns-move"],[480,"sokolnitz"],[505,"decision"],[525,"soult"],[540,"pratzen-village"],[555,"face-about"],
       [570,"telnitz-retaken"],[585,"kamensky"],[611,null],[617,"blasowitz"],[656,"pratzeberg"],[675,"guard-attack"],[765,"guard-broken"],[780,"wheel"],[840,"sokolnitz-falls"],
-      [866,"augezd"],[896,"ice"],[926,null],[977,"end"],[1016,null],[1066,"bagration-withdraws"]], bad=[]; let n5=0, nOwn=0, nView=0, nNone=0;
+      [866,"augezd"],[896,"ice"],[926,"canals"],[956,"przybyszewski-taken"],[986,"end"],[1016,"field-ride"],[1080,"bagration-withdraws"]], bad=[]; let n5=0, nOwn=0, nView=0, nNone=0;
     const want=t=>{ let id=null; H.forEach(h=>{ if(t>=h[0]) id=h[1]; }); return id; }, idOf=e=>e?e.id:null, side={fr:"fr",al:"al"};
     const at=t=>{ clock=t; curPhase=phaseAt(t); };   /* paintSituation reads the clock, its phase and the reading alone: no whole seek, which here takes a third of a second */
     const shownAs=(t,e)=>{ at(t); _sitKey=""; paintSituation(); const cap=document.getElementById("tb-cap").innerHTML, host=document.getElementById("situation").innerHTML;
@@ -1280,7 +1280,7 @@ try{
         const s=at(q.arr), row='<dt>'+esc(LABELS.basis.row)+'</dt>'; if(s.L&&s.L.a.ph===q.ph&&(!s.L.b||s.L.u<=0)&&posNow(id)){ nW++; if(s.h.indexOf(row+'<dd>'+posBasis(id,q.ph))<0) bad.push(id+"@"+q.ph+": standing there, its basis is not beside its position"); }
         if(w&&w[1]-w[0]>2){ const m=at((w[0]+w[1])/2); if(m.L&&m.L.u>0&&m.L.u<1){ nM++; if(m.h.indexOf(row)>=0) bad.push(id+": marching from "+q.ph+", a plotted position's basis is given for it"); } } }); });
     } finally { document.createElement=mk; setClock(t0,{instant:true,force:true,camera:false}); }
-    if(n!==177||LV.length!==32||nR!==Object.keys(POS_BASIS).length||nG!==Object.keys(POS_AREA).length) bad.push(n+" positions over "+LV.length+" formations, "+nR+" with a reading of "+Object.keys(POS_BASIS).length+", "+nG+" with an area's of "+Object.keys(POS_AREA).length+", not 177 over 32");
+    if(n!==178||LV.length!==32||nR!==Object.keys(POS_BASIS).length||nG!==Object.keys(POS_AREA).length) bad.push(n+" positions over "+LV.length+" formations, "+nR+" with a reading of "+Object.keys(POS_BASIS).length+", "+nG+" with an area's of "+Object.keys(POS_AREA).length+", not 178 over 32");
     if(bad.length||!nW||!nM||!nA||!nG||!nV) throw new Error("the plotted positions' basis (PR 3): "+(bad.slice(0,6).join("; ")||"a case never met")+" ("+nW+" standing, "+nM+" marching)");
     console.log("the plotted positions' basis (MA-05, decision D3): "+n+" positions of "+LV.length+" formations, "+nR+" with a reading, "+nG+" with one for the area ("+nV+" put elsewhere by another), "+(n-nR-nG)+" with none named; each of the "+nA+" graded A names one (decision 272 (a)); beside the position at "+nW+" anchors, never on "+nM+" marches OK"); }
 
@@ -1738,7 +1738,7 @@ try{
       PLATE.battle=null; clock=T_MIN; const B=plateBattle(); if(JSON.stringify(B.ext.concat([].concat(...B.pts)))!==b1) throw new Error("the paper map's frame changes with the clock");
       const a=L.map(q=>q[0]), b=L.map(q=>q[1]), mm=v=>[v.reduce((x,y)=>Math.min(x,y)),v.reduce((x,y)=>Math.max(x,y))], A=mm(a), Y=mm(b), pa=mm(B.pts.map(q=>q[0]*E.x+q[1]*E.z)), pb=mm(B.pts.map(q=>q[0]*N.x+q[1]*N.z));
       if([A[0]-pa[0],A[1]-pa[1],Y[0]-pb[0],Y[1]-pb[1]].some(v=>Math.abs(v)>1e-6)) throw new Error("the paper map's frame is not the extent of the day's places: "+[pa,pb]+" for "+[A,Y]);
-      MAPCAM.frameField(true); const r=MAPCAM.frame().rect, d=PLATE.PAD, bad=L.filter(q=>{ const s=MAPCAM.toScreen(q[2][0],q[2][1]); return !(s[0]>=r[0]+d-0.01&&s[1]>=r[1]+d-0.01&&s[0]<=r[2]-d+0.01&&s[1]<=r[3]-d+0.01); }).length;
+      MAPCAM.frameField(true); const r=MAPCAM.frame().rect, d=r[3]-r[1]<PLATE.LOW?PLATE.PAD_LOW:PLATE.PAD, bad=L.filter(q=>{ const s=MAPCAM.toScreen(q[2][0],q[2][1]); return !(s[0]>=r[0]+d-0.01&&s[1]>=r[1]+d-0.01&&s[0]<=r[2]-d+0.01&&s[1]<=r[3]-d+0.01); }).length;
       if(bad) throw new Error("the paper map's frame: "+bad+" places outside it");
       const X=mm(MAPCAM.field.map(q=>q[0]*E.x+q[1]*E.z)), Z=mm(MAPCAM.field.map(q=>q[0]*N.x+q[1]*N.z)), whole=Math.max((X[1]-X[0])/(r[2]-r[0]),(Z[1]-Z[0])/(r[3]-r[1]));
       if(!(MAPCAM.limits.max>whole)) throw new Error("the paper map: the zoom's limit "+MAPCAM.limits.max+" short of the whole sheet's fit "+whole);

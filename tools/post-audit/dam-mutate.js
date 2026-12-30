@@ -13,7 +13,7 @@ const GEO=[
   ["a point of the dam 0.2 km off the survey's line","world.js","[238.1,454.5],[245.4,453.6]","[238.1,460],[245.4,453.6]",/the road over the dam as the survey/],
   ["the road short of Satschan","world.js","[254.1,449.2],[262,444]]","[254.1,449.2]]",/one road on an embankment/],
   ["the road no embankment","world.js","w:1.2, bank:true,","w:1.2,",/one road on an embankment/],
-  ["Dokhturov over the ice again","data.js","9:{p:[276,458],cf:\"C\",st:\"retreating\",via:[[225,413],[214,431],[216.25,444.5],[219,451.5],[220.25,458.5],[228,456],[238,454.5],[249.75,452.5],[254,449.25],[262,446]]","9:{p:[276,458],cf:\"C\",st:\"retreating\",via:[[262,446]]",/dok@9 marches over the dam/],
+  ["Dokhturov over the ice again","data.js","p:[285,468],cf:\"B\",st:\"retreating\",via:[[225,413],[214,431],[216.25,444.5],[219,451.5],[220.25,458.5],[228,456],[238,454.5],[249.75,452.5],[254,449.25],[262,446]]","p:[285,468],cf:\"B\",st:\"retreating\",via:[[262,446]]",/dok@9 marches over the dam/],
   ["the survey's line moved","docs/dam-evidence/trace.json","49.087121","49.089121",/the road over the dam as the survey/]
 ], PAGE=[
   ["the page as it is",[],null],

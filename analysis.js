@@ -357,15 +357,33 @@ var EVENTS = [
  dispute:"When the guns fired on the ice: 15:00 on this map; Schönhals has the whole left wing past the Satschan dam by 14:30, and Thiébault puts the drowning in the last half hour of the firing, which ended about 15:30.",
  why:"The 30th Bulletin claimed twenty thousand drowned; Schönhals calls the mass drowning a French exaggeration and, on the Telnitz priest's word, puts it at sixty to at most a hundred. General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained, by inference a lower bound, not the toll; Napoleon's 36th Bulletin, two days earlier, has forty guns and 'a great quantity of corpses'. This map reads the catastrophe as encirclement rather than drowning, an interpretation."},
 
+{id:"canals", t:930, n:"What is left of Langeron's column crosses the canals", side:"al", kind:"withdrawal",
+ p:[288,390], forms:["lang"], cf:"B", claim:"disputed",
+ why:"The road by Augezd is cut, and an Austrian gun has broken the bad bridge there: the men throw themselves into the canals and leave their guns and horses on the plain (Langeron, among the last).",
+ dispute:"When they crossed: 15:30 on this map, as in Langeron's report; his memoirs have it about 16:00, dark already, in wet snow. Schönhals has them go by the dam with Dokhturov."},
+
+{id:"przybyszewski-taken", t:960, n:"Przybyszewski is taken prisoner near Kobelnitz", side:"fr", kind:"collapse",
+ p:[222,300], forms:["prz"], cf:"B", claim:"disputed",
+ why:"Cut off, he makes north along the marsh with the men he can gather. French horse rides into them and takes him and those with him: the end of the III Column.",
+ dispute:"When he was taken: 16:00 on this map, as in his own answer to the court that tried him; his adjutant has it between 15:00 and 17:00. General Lochet, whose brigade had fought at Sokolnitz, has the surrender there at 15:00."},
+
+{id:"bagration-ordered", t:960, n:"The Tsar orders Bagration back to Austerlitz", side:"al", kind:"decision",
+ p:[386,38], forms:["bag"], cf:"B", claim:"est",
+ why:"Wintzingerode takes him the order to fall back on the town and hold it as long as he can (Czartoryski, who was with the Tsar). It takes him off the Brünn high road, his line of operations. The hour is Langeron's, who was not there."},
+
 {id:"end", t:990, n:"Organised resistance ends", side:"fr", kind:"collapse",
  p:[290,366], forms:[], cf:"B", claim:"disputed",
  why:"Bagration holds the height toward Rausnitz, then withdraws on Austerlitz, the Guard on Austerlitz; of the broken left some 8,000 men retreat by Neuhof.",
  dispute:"When the fighting ended: this map puts the end of organised resistance at 16:30, after Sokolov's end of the firing in the north; an Allied report printed in 1806 has the northern front quiet from 15:00, Thiébault the firing over about half an hour after three, and Mikhailovsky-Danilevsky the last shots between five and six; the 30th Bulletin has the victory decided at one."},
 
-{id:"bagration-withdraws", t:1080, n:"Bagration withdraws on Austerlitz", side:"al", kind:"withdrawal",
- p:[414,13], forms:["bag"], cf:"C", claim:"disputed",
+{id:"field-ride", t:[1020,1080], n:"Napoleon rides over the field after dark, hour unknown", side:"fr", kind:"movement",
+ p:[292,328], forms:["gqg"], cf:"C", claim:"est",
+ why:"He comes back along the line where the regiments fought, has all with him keep silent so as to hear the wounded, and gets down to them (Savary, who was with him). No account gives the hour: the interval shown is only this map's 'after dark', and the ride is not drawn."},
+
+{id:"bagration-withdraws", t:1080, n:"Bagration is back at Austerlitz", side:"al", kind:"withdrawal",
+ p:[533,119], forms:["bag"], cf:"C", claim:"disputed",
  why:"His retreat uncovers the road to Wischau, where most of the army's baggage is taken (Stutterheim; Schönhals).",
- dispute:"When Bagration withdrew: 18:00 on this map, about when Schönhals has him set off. Stutterheim has him behind Austerlitz by then, so on the road by about 17:00 (derived); his own report has him join the Guard there at night, and Mikhailovsky-Danilevsky late in the evening. The march is not drawn."}
+ dispute:"When Bagration came back: 18:00 on this map, when Stutterheim has him behind Austerlitz; he sets off at 16:30 here, a derived hour. Schönhals has him set off only about 18:00; his own report has him join the Guard at night, and Mikhailovsky-Danilevsky late in the evening."}
 ];
 
 /* ============================================================

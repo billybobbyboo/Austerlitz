@@ -95,7 +95,7 @@ var OVERLAYS = {
      {pts:[[243,396],[226,422],[203,444]],kind:"retreat",side:"al",label:"Across the Menitz mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
      {leg:["vandamme",8,9],kind:"attack",side:"fr",label:"Vandamme takes the height"},
      {pts:[[223,379],[244,388],[270,375]],kind:"attack",side:"fr",label:"Legrand and Friant",interp:"group: Legrand's and Friant's divisions together"},
-     {leg:["bag",8,9],kind:"retreat",side:"al",label:"Bagration withdraws on Rausnitz"}],
+     {leg:["bag",8,9],kind:"retreat",side:"al",label:"Bagration withdraws on Austerlitz"}],
     obj:[[297,372,"The Augezd defile"]]},
 
 9:{ lines:[{pts:[[223,82],[264,114],[313,205],[278,283],[290,366],[297,391]],side:"fr",label:"French positions at nightfall"}],
@@ -4129,8 +4129,8 @@ var PHASE_LEAD=[
   {lead:["pratzeberg","blasowitz"], cast:["sthilaire","vandamme","legrand","friant","milo","kollo","kamensky","rg_inf","rg_cav","buxhowden","dok","lang","prz"]},   /* 10:30 The northern battle decided */
   {lead:["guard-attack","guard-broken"]},                           /* 11:15 The Russian Guard's attack */
   {lead:["sokolnitz-falls","wheel","guard-broken"]},                /* 12:45 The centre turns south */
-  {lead:["end","ice","augezd"], cast:["vandamme","sthilaire","heightguns","legrand","friant","buxhowden","kienmayer","dok","lang","prz"]},   /* 14:30 Augezd, the ponds and the ice */
-  {lead:["bagration-withdraws"]}                                    /* 17:00 The reckoning */
+  {lead:["end","przybyszewski-taken","bagration-ordered","canals","ice","augezd"], cast:["vandamme","sthilaire","heightguns","legrand","friant","buxhowden","kienmayer","dok","lang","prz"]},   /* 14:30 Augezd, the ponds and the ice */
+  {lead:["bagration-withdraws","field-ride"]}                                    /* 17:00 The reckoning */
 ];
 function leadEvent(t,view){
   if(view===undefined) view=commandView;
@@ -5353,7 +5353,7 @@ function mapSchedule(step,ms){
      an anchor under it not drawn), never to MAPCAM. aria-hidden: the timeline's caption and the phase's announcement say the moment already.
    docs/ux-step5-evidence/README.md has the measures and the owner's decisions (18 November 2026, each as recommended): the lettering, decision 302 (b)
    reopened, option (b) (PLATE.NAMES below); the plate while framed; the phone the surround alone. */
-var PLATE={OUT:7, IN:2, GAP:10, PAD:22, PAD_PHONE:40, CLEAR:20, PHONE:true, battle:null, slot:null, box:null, frame:null, cart:null, nk:"", ck:"", pk:"", surr:{mesh:null, mat:null, key:""}, stats:{cart:null}};
+var PLATE={OUT:7, IN:2, GAP:10, PAD:13, PAD_LOW:9, LOW:640, PAD_PHONE:32, CLEAR:20, PHONE:true, battle:null, slot:null, box:null, frame:null, cart:null, nk:"", ck:"", pk:"", surr:{mesh:null, mat:null, key:""}, stats:{cart:null}};
 /* the plate stands while the field is shown as framed (MAPCAM.framed(): entered, the Overview's frame, a resize or a panel's change that frames it
    again; not once the visitor pans, zooms or glides it), on the paper map, but in Clean. Measured on the motion block's paper runs before it was
    built (docs/ux-step5-evidence/): held so, every run's counts and visibility are the base build's, a pan or a zoom standing the plate down at
@@ -5380,13 +5380,18 @@ function plateBattle(){
   return PLATE.battle={pts:[[a0,b0],[a1,b0],[a1,b1],[a0,b1]].map(function(q){ return [q[0]*E.x+q[1]*N.x,q[0]*E.z+q[1]*N.z]; }), ext:[a1-a0,b1-b0],
     all:Object.keys(all).map(function(k){ return all[k]; })};
 }
-/* what MAPCAM frames (its env.frame): the battle's ground in the free rectangle that draws it largest among the panels P, PLATE.PAD px free on each side.
+/* what MAPCAM frames (its env.frame): the battle's ground in the free rectangle that draws it largest among the panels P, PLATE.PAD px free on each side, PLATE.PAD_LOW
+   where that rectangle is less than PLATE.LOW px tall.
    22 px: with 40, the owner's first measure, the day's ground as the data has it since 24 December 2026 (the Allied left's evening south of the meres) is drawn
    1.58 times the whole sheet's fit at 1280 x 720 and fewer names find room (docs/pr4-paper-frame/README.md).
-   Below 720 px wide (PHONE, PLATE.PHONE) PLATE.PAD_PHONE px, 40: there the labels are many for the width, and 24 dropped one more than today and 40 one fewer */
+   13 px, and 9 where it is low (a window 720 px tall), since 30 December 2026 (the owner's word); 22 until then. The battle's evening put Bagration behind Austerlitz and Dokhturov
+   beyond the dam: the ground is 0.85 km wider and 0.4 km taller, and at 22 px the paper map was drawn 3% smaller than before, with more names crossed by the pointer lines and the
+   heights' name missing at one full hour. At 1280 x 720 10 px or more still lets lines through more than 30% of the names; at 1600 x 900 9 px makes the counters' detail switch
+   more often in a glide, and at 10.5, 12, 12.5, 14 and 15 px the browser's own wheel, a frame off, parts further from its scripted twin than the motion block allows (12.75, 13, 16 and 17 hold); under 11 px at 1440 x 900 the mark of Friant's division at Raigern is not drawn.
+   Below 720 px wide (PHONE, PLATE.PHONE) PLATE.PAD_PHONE px, 32 (40 until 30 December 2026, the same reason; at 28 fewer names find room). At 40, in PR 4: there the labels are many for the width, and 24 dropped one more than today and 40 one fewer */
 function plateFraming(P){
   if(PHONE&&!PLATE.PHONE) return {pts:MAPCAM.field, pad:0, rect:MAPCAM.freeRect(MAPCAM.fieldExt(),P)};
-  var B=plateBattle(); return {pts:B.pts, pad:PHONE?PLATE.PAD_PHONE:PLATE.PAD, rect:MAPCAM.freeRect(B.ext,P)};
+  var B=plateBattle(), r=MAPCAM.freeRect(B.ext,P); return {pts:B.pts, pad:PHONE?PLATE.PAD_PHONE:r[3]-r[1]<PLATE.LOW?PLATE.PAD_LOW:PLATE.PAD, rect:r};
 }
 /* the rectangle the battle was framed in: the neatline's box stands round it (PLATE.OUT) */
 function plateFrame(){ return MAPCAM.frame().rect; }
@@ -8715,10 +8720,13 @@ function buildTimeline(){
       pl.appendChild(b); }); }
   buildActs();
   var rail=document.getElementById("timerail"), ticks=document.getElementById("railticks"), evh=document.getElementById("evmarks");
-  if(ticks){ var html="";
+  if(ticks){ var html="", at={};
+    /* 30 December 2026: two events start at 16:00, a printed hour. With a mouse the second marker of a set stands lower in the rail, where the numeral is: such an hour's
+       numeral stands to its right (style.css .rail-ticks b.co) */
+    EVENTS.forEach(function(e){ var c=evClock(e); at[c]=(at[c]||0)+1; });
     for(var t=Math.ceil(T_MIN/60)*60; t<=T_MAX; t+=60){ var h=Math.floor(t/60), major=(h%2===0);
       html+='<i class="'+(major?"hr":"")+'" style="left:'+tlPc(t)+'%"></i>';
-      if(major) html+='<b style="left:'+tlPc(t)+'%">'+((h<10?"0":"")+h)+'</b>'; }
+      if(major) html+='<b'+(at[t]>1?' class="co"':"")+' style="left:'+tlPc(t)+'%">'+((h<10?"0":"")+h)+'</b>'; }
     ticks.innerHTML=html; }
   if(evh){ evh.innerHTML=""; _evTicks=[];
     /* in time order (by start, decision 89), so the arrow keys go forward in time */
@@ -9253,9 +9261,11 @@ var POS_AREA={
   "buxhowden@9":{src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk"},
   "kienmayer@1":{src:"schoenhals1873", at:"pp. 157-159", rd:"schoenhals1873.p157-159.departure"},
   "kienmayer@8":{src:"stutterheim1806de", at:"pp. 75-77", rd:"stutterheim1806de.p75-77.kienmayer-ottnitz"},
+  "kienmayer@9":{src:"schoenhals1822", at:"p. 298", rd:"schoenhals1822.p298.neudorf"},
   "dok@2":{src:"kutuzov1951", at:"pp. 255-258", rd:"kutuzov1951.p255-258.relation"},
   "dok@7":{src:"mikhailovsky1844", at:"p. 202", rd:"mikhailovsky1844.p202.retreat-through-telnitz"},
   "dok@8":{src:"stutterheim1806de", at:"pp. 75-77", rd:"stutterheim1806de.p75-77.kienmayer-ottnitz"},
+  "dok@9":{src:"stutterheim1806de", at:"p. 79", rd:"stutterheim1806de.p79.neuhof-boschowitz"},
   "kamensky@2":{src:"mikhailovsky1844", at:"pp. 186-187", rd:"md1844.p186-187.kamensky~C1.10", vs:{src:"stutterheim1806de", at:"p. 64", rd:"stutterheim1806de.p64.kamensky-order"}},
   "kamensky@3":{src:"stutterheim1806de", at:"p. 63", rd:"stut1806de.p63.kamensky"},
   "kamensky@4":{src:"kutuzov1951", at:"p. 267", rd:"kutuzov1951.p267.lieven-two-hours"},
@@ -9276,10 +9286,12 @@ var POS_AREA={
   "kollo@9":{src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk", vs:{src:"stutterheim1806de", at:"p. 66", rd:"stutterheim1806de.p66.iv-column-hodiegitz"}},
   "lich@0":{src:"stutterheim1806de", at:"p. 38", rd:"stutterheim1806de.p38.iii-iv-columns-1dec"},
   "lich@5":{src:"stutterheim1806de", at:"pp. 56-57", rd:"stut.p56-57.blasowitz-guard"},
+  "lich@8":{src:"stutterheim1806de", at:"p. 67", rd:"stutterheim1806de.p67.cavalry-till-nightfall", vs:{src:"mikhailovsky1844", at:"pp. 204-205", rd:"mikhailovsky1844.p204-205.kienmayer-augezd-dusk"}},
   "lich@9":{src:"stutterheim1806de", at:"p. 71", rd:"stut.p71.bagration-six"},
   "bag@0":{src:"stutterheim1806de", at:"pp. 58, 70", rd:"stutterheim1806de.p58.p70.posthaus"},
   "bag@5":{src:"stutterheim1806de", at:"pp. 58, 70", rd:"stutterheim1806de.p58.p70.posthaus"},
   "bag@8":{src:"schoenhals1873", at:"pp. 165-166", rd:"schoenhals1873.p165-166.bagration", vs:{src:"stutterheim1806de", at:"p. 71", rd:"stut.p71.bagration-six"}},
+  "bag@9":{src:"stutterheim1806de", at:"p. 71", rd:"stut.p71.bagration-six", vs:{src:"schoenhals1822", at:"p. 298", rd:"schoenhals1822.p298.neudorf"}},
   "rg_inf@0":{src:"stutterheim1806de", at:"p. 39", rd:"stutterheim1806de.p39.guard-camp-1dec"},
   "rg_inf@6":{src:"segur1877", at:"t. II, pp. 467-469", rd:"segur1873.p467-469.une-heure", vs:{src:"stutterheim1806de", at:"pp. 68-69", rd:"stutterheim1806de.p68-69.guard-line"}},
   "rg_inf@7":{src:"stutterheim1806de", at:"p. 69", rd:"stutterheim1806de.p69.guard-rally-krzenowitz"},
@@ -14366,13 +14378,13 @@ var AUSTERLITZ_DEBUG=(function(){
       /* the paper map frames the battle (the whole field until the December 2026 roadmap's PR 4) in the free rectangle where it is drawn largest, never
          smaller than in the largest one; its ground read here from the data, every formation's place each minute and the twelve villages */
       setMode("staff"); tween=null; MAPCAM.frameField(true);
-      var N0=MAPCAM.north, E0=MAPCAM.east, BG=PLATE_TWELVE.map(plateAt), pad=2*PLATE.PAD;
+      var N0=MAPCAM.north, E0=MAPCAM.east, BG=PLATE_TWELVE.map(plateAt), pad=function(r){ return 2*(r[3]-r[1]<PLATE.LOW?PLATE.PAD_LOW:PLATE.PAD); };
       Object.keys(FORMATIONS).forEach(function(id){ if(FORMATIONS[id].track) for(var t=T_MIN;t<=T_MAX;t++) if(!notYetAt(id,t)&&!goneAt(id,t)) BG.push(posAtClock(id,t)); });
       BG=BG.map(function(q){ return W(q[0],q[1]); });
       var A=BG.map(function(q){ return q[0]*E0.x+q[1]*E0.z; }), B=BG.map(function(q){ return q[0]*N0.x+q[1]*N0.z; });
       var aw=Math.max.apply(null,A)-Math.min.apply(null,A), bh=Math.max.apply(null,B)-Math.min.apply(null,B), ra2=MAPCAM.freeRect(), rf=MAPCAM.freeRect([aw,bh]);
-      var wArea=Math.max(aw/(ra2[2]-ra2[0]-pad),bh/(ra2[3]-ra2[1]-pad)), wNow=MAPCAM.state().wpp;
-      ck("paper map: the battle is framed in the free rectangle where it is drawn largest", wNow<=wArea*(1+1e-9)&&Math.abs(wNow-Math.max(aw/(rf[2]-rf[0]-pad),bh/(rf[3]-rf[1]-pad)))<1e-9,
+      var wArea=Math.max(aw/(ra2[2]-ra2[0]-pad(ra2)),bh/(ra2[3]-ra2[1]-pad(ra2))), wNow=MAPCAM.state().wpp;
+      ck("paper map: the battle is framed in the free rectangle where it is drawn largest", wNow<=wArea*(1+1e-9)&&Math.abs(wNow-Math.max(aw/(rf[2]-rf[0]-pad(rf)),bh/(rf[3]-rf[1]-pad(rf))))<1e-9,
         (GEOREF.UNITS_PER_KM/wNow).toFixed(1)+" px per km in "+(rf[2]-rf[0])+" x "+(rf[3]-rf[1])+" px; the largest free rectangle, "+(ra2[2]-ra2[0])+" x "+(ra2[3]-ra2[1])+" px, gives "+(GEOREF.UNITS_PER_KM/wArea).toFixed(1));
       setMode("terrain");
       document.body.classList.remove("st-still");
