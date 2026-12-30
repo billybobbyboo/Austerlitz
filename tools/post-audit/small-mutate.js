@@ -49,6 +49,8 @@ const CASES={ small:[
   ["a tap on a mark dead",["  if(!mlPhone()||!eventGroup||!eventGroup.visible) return [];","  return [];"],/a tap on the mark of/,"side"],
   ["marks on one place, without the chooser",["if(!(hit&&hit.set&&hit.set.length>1&&evPickMap(hit.set,e.clientX,e.clientY)))","if(true)"],/a tap on the mark of/,"up"],
   ["the chosen formation without its name",["&&!(sel||MLP.ev[id]);","&&!MLP.ev[id];",["full:MLP.on?sel:","full:MLP.on?false:"]],/a tap on a counter/,"side"],
+  ["the names kept from the middle of a panel's shift",["return MLS.shift&&VOFF.x===VOFF.tx","return false&&VOFF.x===VOFF.tx"],/a name lost at rest after a panel opened/,"up"],
+  ["a shift in one frame missed",["else if(a.ox!==b.ox||a.oy!==b.oy) MLS.shift=true;","else if(VOFF.x!==VOFF.tx||VOFF.y!==VOFF.ty) MLS.shift=true;"],/a name lost at rest after a panel opened, at 2 of/,"up"],
   ["the hover without the name",["(it===fit||it.key===\"c:\"+ML.hover)&&","(it===fit)&&"],/a pointer's hover does not show the name/,"pointer"],
   ["the focus without the name",["(it===fit||it.key===\"c:\"+ML.hover)&&","(it.key===\"c:\"+ML.hover)&&"],/the keyboard's focus does not show the name/,"pointer"],
   ["the status gone from the frame",STATUS,/: no status/,"side"],
