@@ -1738,7 +1738,7 @@ try{
       PLATE.battle=null; clock=T_MIN; const B=plateBattle(); if(JSON.stringify(B.ext.concat([].concat(...B.pts)))!==b1) throw new Error("the paper map's frame changes with the clock");
       const a=L.map(q=>q[0]), b=L.map(q=>q[1]), mm=v=>[v.reduce((x,y)=>Math.min(x,y)),v.reduce((x,y)=>Math.max(x,y))], A=mm(a), Y=mm(b), pa=mm(B.pts.map(q=>q[0]*E.x+q[1]*E.z)), pb=mm(B.pts.map(q=>q[0]*N.x+q[1]*N.z));
       if([A[0]-pa[0],A[1]-pa[1],Y[0]-pb[0],Y[1]-pb[1]].some(v=>Math.abs(v)>1e-6)) throw new Error("the paper map's frame is not the extent of the day's places: "+[pa,pb]+" for "+[A,Y]);
-      MAPCAM.frameField(true); const r=MAPCAM.frame().rect, d=PLATE.PAD, bad=L.filter(q=>{ const s=MAPCAM.toScreen(q[2][0],q[2][1]); return !(s[0]>=r[0]+d[0]-0.01&&s[1]>=r[1]+d[1]-0.01&&s[0]<=r[2]-d[0]+0.01&&s[1]<=r[3]-d[1]+0.01); }).length;
+      MAPCAM.frameField(true); const r=MAPCAM.frame().rect, d=r[3]-r[1]<PLATE.LOW?PLATE.PAD_LOW:PLATE.PAD, bad=L.filter(q=>{ const s=MAPCAM.toScreen(q[2][0],q[2][1]); return !(s[0]>=r[0]+d-0.01&&s[1]>=r[1]+d-0.01&&s[0]<=r[2]-d+0.01&&s[1]<=r[3]-d+0.01); }).length;
       if(bad) throw new Error("the paper map's frame: "+bad+" places outside it");
       const X=mm(MAPCAM.field.map(q=>q[0]*E.x+q[1]*E.z)), Z=mm(MAPCAM.field.map(q=>q[0]*N.x+q[1]*N.z)), whole=Math.max((X[1]-X[0])/(r[2]-r[0]),(Z[1]-Z[0])/(r[3]-r[1]));
       if(!(MAPCAM.limits.max>whole)) throw new Error("the paper map: the zoom's limit "+MAPCAM.limits.max+" short of the whole sheet's fit "+whole);

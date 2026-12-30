@@ -16,7 +16,7 @@ const CASES={ live:[
   ["the build as it is",null,null],
   ["the whole sheet framed again",WHOLE,/the battle drawn 1 times the whole sheet's fit, under 1.5/],
   ["framed on 07:30 to 15:30 alone",ALLDAY,/beyond the neatline: /],
-  ["the frame drawn past its rectangle",["GAP:10, PAD:[12,9],","GAP:10, PAD:[-30,-30],"],/beyond the neatline: /],
+  ["the frame drawn past its rectangle",["PAD_LOW:9,","PAD_LOW:-30,"],/beyond the neatline: /],
   ["the frame following the clock",["  if(PLATE.battle) return PLATE.battle;\n","  PLATE.F=(PLATE.F||0)+1;\n",[ALLDAY[0],ALLDAY[0].replace("t=T_MIN;t<=T_MAX","t=Math.floor(clock);t<=clock+1")]],/the frame changes with the hour/],
   ["the neatline round another rectangle",["function plateFrame(){ return MAPCAM.frame().rect; }","function plateFrame(){ return MAPCAM.freeRect(MAPCAM.fieldExt()); }"],/not 7 px round the free rectangle for the battle's ground/],
   ["the cartouche without its corner",["    if(!S.some(function(s){ return s[0]>q[0]-c","    if(false&&!S.some(function(s){ return s[0]>q[0]-c"],/no cartouche, or not the moment's words/],
@@ -60,7 +60,7 @@ const CASES={ live:[
   ["framed on 07:30 to 15:30 alone",ALLDAY,/not the extent of the day's places/,"app.js"],
   ["a village left out",["  PLATE_TWELVE.forEach(function(v){ add(plateAt(v)); });","  PLATE_TWELVE.slice(0,6).forEach(function(v){ add(plateAt(v)); });"],/not the extent of the day's places/,"app.js"],
   ["the frame following the clock",["  if(PLATE.battle) return PLATE.battle;\n","",[ALLDAY[0],ALLDAY[0].replace("t=T_MIN;t<=T_MAX","t=Math.floor(clock);t<=clock+1")]],/the paper map's frame changes with the clock/,"app.js"],
-  ["the frame drawn past its rectangle",["PLATE.PAD, rect:","[-20,-20], rect:"],/places outside it/,"app.js"],
+  ["the frame drawn past its rectangle",["PLATE.PAD, rect:r","-20, rect:r"],/places outside it/,"app.js"],
   ["the zoom's limit the battle's",["lim.max=Math.max(0.8,fit(FIELD).wpp*1.5);","lim.max=0.3;"],/short of the whole sheet's fit/,"app.js"],
   ["a panel that opens moves the map",["if(s.wpp<st.wpp*0.99||more) showField(s,instant); },","if(s.wpp!==st.wpp) showField(s,instant); },"],/a panel opening over the framed field moved it/,"app.js"],
   ["a strip freed beside the map not taken",["if(s.wpp<st.wpp*0.99||more) showField","if(s.wpp<st.wpp*0.99) showField"],/a strip freed beside the field, at the same scale, not taken/,"app.js"]
