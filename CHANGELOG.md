@@ -1,5 +1,24 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · A card gives an objective only while it holds
+
+**Status: #141.** It starts from `main` with #140 merged (`6a60d95`). The owner's "Yes" of 31 December 2026 to row 12 of the release audit (`docs/release-audit-2026-12/README.md`): show an objective only during the hours it was written for, and leave the line out otherwise. **Presentation only**: no data, text, position, grade, hour or limit changes; `check:data`'s reference stays `archive/release-audit-5b60c729.html`.
+
+- **What was wrong.** A formation's card and its full dossier showed the last objective ever stated for it, however old, as if it were the hour's. After dark that was so of all 30 formations that have one, and wrong of nearly all: the Russian Guard's was still "Retake the plateau", retreating Bagration's "Drive Lannes back on Brünn".
+- **The rule** (`objPhaseOf`, `objRow` in `app.js`): an objective holds from the track entry that gives it until the map plots the formation at a new place without giving one, or off the field; the row is then not drawn. While a formation still waits for its next leg, its words are those of the entry it is in, as "Doing now" has it.
+- **Why not simply the phase it was written in**: that would have left 2 lines of 22 at 07:00, though most formations stand where they stood at 04:00 with the same orders. Nor does a new status or act on the same place end it: the Santon's garrison, which never moves, keeps "the position is not to be given up" to the end, and Napoleon his plan until he rides forward at 11:20.
+
+| cards with an objective, by phase from | 04:00 | 07:00 | 08:00 | 08:45 | 09:30 | 10:30 | 11:15 | 12:45 | 14:30 | dark |
+|---|---|---|---|---|---|---|---|---|---|---|
+| was | 22 | 22 | 24 | 25 | 25 | 26 | 29 | 30 | 30 | 30 |
+| is | 22 | 18 | 19 | 19 | 16 | 12 | 11 | 8 | 5 | 1 |
+
+- **What it costs, said plainly**: some lines go that were still true, because the entry of the next place did not repeat them (Friant's "Reach the lower Goldbach" once he marches; Kamensky's "Drive Saint-Hilaire off the crest" at 10:30, where his act still says that he fights on). The map leaves out what its record does not state for the hour; stating it again would be a data task.
+- **Left as it was**: under a headquarters' reading an unknown formation's objective is still shown (decision 251 (a)).
+- **Found and open** (row 13): "Doing now" has the same fault. 37 track entries give a new place or status without words, and the last words written stay on the card: after dark Nansouty still "Charges Liechtenstein's and Uvarov's cavalry". The full dossier says "continuing from"; the card does not.
+- **Checks changed with the rule**, not loosened: `runtime-test.js` held that an objective is always shown with its claim; it now works out from the data alone which objective a card and a dossier must show, and holds that they show it and no other. A new part reads every formation's card at two clocks in each phase. Its negative controls are `tools/post-audit/objective-mutate.js`.
+- **Build**: `austerlitz-command-map.html` 3,596,099 bytes, md5 `17946f097449756859eb1de6e9bbd647` (`main`: 3,595,506, `5b60c729...`); `check:baseline`'s recorded hash moved to it.
+
 ## 2026-12 · The release audit, and the texts it found wanting: nine corrections in seventeen statements (a data task)
 
 **Status: #140.** It starts from `main` with #139 merged (`2f4c66f`). The owner asked for the release audit once #139 was in; it was made on 30 December 2026 on that exact build, read only: **release, with named exceptions**. It is filed as `docs/release-audit-2026-12/README.md`, with the reports of the two machine readers who had written none of the work (`history.md`, `limits.md`). Asked whether to open this pull request, and whether the eight test values below may stand, the owner answered "Yes fix them - can you also push the audit so it's in there and pushed?" (31 December 2026).

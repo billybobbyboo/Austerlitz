@@ -7,7 +7,7 @@ It was made in the session that made #139, not in a fresh one as the prompt asks
 correcting: one is wrong, two contradict the map's own texts or sources, one gives the map's sum as Kutuzov's, and the others leave out a side.
 
 **What was done with it.** Shown this verdict, the owner said "Yes fix them" (31 December 2026): rows 1 to 9 are corrected, each statement wherever it stood, the browser install's
-retry and the four controls are mended, and the eight values carry the owner's word (#140, `CHANGELOG.md`). Rows 10 and 11 are left as they were: no text is wrong by them. Row 12, found after, is open. What follows
+retry and the four controls are mended, and the eight values carry the owner's word (#140, `CHANGELOG.md`). Rows 10 and 11 are left as they were: no text is wrong by them. Row 12, found after, was open then; the owner's "Yes" to it came the same day, and a card now gives an objective only while it holds (#141). What follows
 describes the page before that, but for row 12.
 
 Commit `2f4c66f` (the merge of #139). Page `austerlitz-command-map.html`, md5 `b756c35d962e24f7ab50413917f6e1de`, 3,592,260 bytes.
@@ -57,7 +57,8 @@ The nine quotations added with the evening are on their pages and rightly transl
 | 9 | `TOUR[5].x`: "At about a quarter to nine" | the map's hour, not called so; the label beside it says "hour disputed" | text |
 | 10 | `EVENTS[#przybyszewski-taken].n`: "near Kobelnitz"; `dok@9`: by 16:00 | his own answer names Slapanitz (Kobelnitz is the court's "probably"); Mikhailovsky-Danilevsky p. 205 has the left at Neudorf "at night" | register; p. 205 yes |
 | 11 | `EVENTS[#pratzen-village]` at 09:00 | no source gives its hour; only its text says so, not its label, unlike its neighbours | text |
-| 12 | the card's "Objective" (seen on 31 December, while the corrections were checked) | each formation's last stated objective stays on its card until another is given, with no word on its hour. After dark that is so of all 30 that have one: the Russian Guard's is still "Retake the plateau", Bagration's "Drive Lannes back on Brünn". No text is false of its own hour; the card makes it one of this hour. Not changed: how to show it is the owner's to say | the page |
+| 12 | the card's "Objective" (seen on 31 December, while the corrections were checked) | each formation's last stated objective stays on its card until another is given, with no word on its hour. After dark that is so of all 30 that have one: the Russian Guard's is still "Retake the plateau", Bagration's "Drive Lannes back on Brünn". No text is false of its own hour; the card makes it one of this hour. Not changed then: how to show it was the owner's to say (#141) | the page |
+| 13 | the card's "Doing now" (found on 31 December, with row 12's correction) | the same of what a formation does: 37 track entries give a new place or status and no words, and the last words written stay under "Doing now". After dark Nansouty still "Charges Liechtenstein's and Uvarov's cavalry", words of 10:30. The full dossier says "continuing from 10:30 - 11:15"; the card does not. Open | the page |
 
 ## Limits and recorded numbers moved since `92e05b8`
 An independent auditor compared every constant, first to last. No limit, floor or ceiling in `thresholds.js`, `phonemap.js` or the page's self-test

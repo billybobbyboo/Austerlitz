@@ -9366,7 +9366,7 @@ function compactCard(id){
   var hidAct=!!(f.track&&readHidden(id));
   if(s2&&s2.act) body+=row("Doing now", hidAct?esc(readUnknown()):esc(s2.act)+claimTag(trackRef(id,s2.actPhase,"act")));
   if(wt&&f.track[wt.ph].act) body+=row("From "+esc(fmtClock(wt.w[0])), hidAct?esc(readUnknown()):esc(f.track[wt.ph].act)+claimTag(trackRef(id,wt.ph,"act")));
-  if(s2&&s2.obj) body+=row("Objective", esc(s2.obj)+claimTag(trackRef(id,objPhaseOf(id,textPhase(id,clock)),"obj")));
+  if(s2) body+=objRow(id);
   body+=posRow(id,true);   /* roadmap step 2 (D-6): an aggregate's midpoint, tagged derived */
   wrap.appendChild(el("dl","kvs",body));
   var mb=el("button","more-btn","Full dossier: role, movement, sources");
@@ -9606,7 +9606,7 @@ function dossierFormation(id){
 
   /* ITS DAY: WHY */
   var why='';
-  if(s&&s.obj) why+=row("Objective", esc(s.obj)+claimTag(trackRef(id,objPhaseOf(id,textPhase(id,clock)),"obj")));
+  if(f.track) why+=objRow(id);
   if(f.role) why+=row("Role in the battle", esc(f.role)+claimTag("FORMATIONS."+id+".role"));
   if(why) pDay.appendChild(sect("Why it was there",why,true,null,4));   /* decision 187 (iv): its statements carry their claims; the section's "record" tag gone */
 
@@ -9718,7 +9718,12 @@ function srcButton(refs,head){ var d=el("div",head?"dact src-head":"dact"), b=el
   b._refs=refs;   /* WP-05 (CL-SIM-01): read at the press, so a button kept by drawerMorph opens the new paint's statements */
   b.addEventListener("click",function(){ stopPlay(); openSources({refs:(b._refs||refs).slice()}); }); d.appendChild(b); return d; }
 function trackRef(id,ph,field){ return 'FORMATIONS.'+id+'.track["'+ph+'"].'+field; }
-function objPhaseOf(id,ph){ var t=FORMATIONS[id].track; for(var i=ph;i>=0;i--) if(t[i]&&t[i].obj) return i; return -1; }
+/* the phase whose objective is the formation's at ph, or -1: an objective holds from the track entry that gives it until the formation is plotted at a new place (or
+   leaves the field) by an entry that gives none, and the card then has no "Objective" row. A new status or act on the same place does not end it: the Santon's
+   garrison holds all day. Until 31 December 2026 the last one stated was shown, however old: after dark the Russian Guard's was still "Retake the plateau" (the
+   release audit, docs/release-audit-2026-12/README.md, row 12; the owner's word) */
+function objPhaseOf(id,ph){ var t=FORMATIONS[id].track; for(var i=ph;i>=0;i--) if(t[i]){ if(t[i].obj) return i; if("p" in t[i]) return -1; } return -1; }
+function objRow(id){ var k=objPhaseOf(id,textPhase(id,clock)); return k<0?"":row("Objective", esc(FORMATIONS[id].track[k].obj)+claimTag(trackRef(id,k,"obj"))); }
 function sect(title,html,isDl,layer,lv){   /* lv: the heading's level, 3 but in the full dossier's parts (4, under the part's own 3) */
   var d=el("div","sect"), H="h"+(lv||3);
   d.innerHTML=(layer?'<div class="sect-h"><'+H+'>'+esc(title)+'</'+H+'><span class="ltag '+layer+'">'+iconSVG(TOKENS.sym.layer[layer])+esc(LAYER_TAG[layer])+'</span></div>':'<'+H+'>'+esc(title)+'</'+H+'>')+
