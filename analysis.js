@@ -42,7 +42,7 @@ var ANALYSIS = [
 { id:"guard", n:"The Russian Guard counterattack", at:"ph:6", moments:["ev:guard-attack","ev:guard-broken","ev:hq-forward"],
   forms:["constantine","rg_inf","rg_cav","vandamme","guard_cav","guard_inf","drouet"],
   feats:["vinohrady"],
-  text:"Grand Duke Constantine threw the Guard, which Stutterheim calls the reserve of the Allied right, at the French on the plateau. In Mikhailovsky-Danilevsky the Guard infantry overthrew the first two French columns with the bayonet; in Schönhals the Life Guard Horse cut down a battalion of the 4th Line and a light battalion of the 24th and took the 4th's eagle, which an Allied official report, first printed in the Materialien of 1806, calls the only trophy of the day; its taker is disputed (the Life Guard Horse in Stutterheim, the Chevalier Guards in Marbot). The French Guard horse charged before this, under Bessières (Stutterheim), or after, Rapp leading (Ségur); a division of Bernadotte's corps, Drouet's by his own memoir as Sokolov quotes it, met the attack, though Thiébault counts I Corps' 2nd division among the troops that took no part. Prince Repnin was taken prisoner."},
+  text:"Grand Duke Constantine threw the Guard, which Stutterheim calls the reserve of the Allied right, at the French on the plateau. In Mikhailovsky-Danilevsky the Guard infantry overthrew the first two French columns with the bayonet; in Schönhals the Life Guard Horse cut down a battalion of the 4th Line and a light battalion of the 24th and took the 4th's eagle, which an Allied official report, first printed in the Materialien of 1806, calls the only trophy of the day; its taker is disputed (the Life Guard Horse in Stutterheim, Chevalier Guards and cuirassiers in Marbot). The French Guard horse charged before this, under Bessières (Stutterheim), or after, Rapp leading (Ségur); a division of Bernadotte's corps, Drouet's by his own memoir as Sokolov quotes it, met the attack, though Thiébault counts I Corps' 2nd division among the troops that took no part. Prince Repnin was taken prisoner."},
 
 { id:"north", n:"Lannes, Murat and Bagration", at:"ph:5", moments:["ev:blasowitz"],
   forms:["c_v","caffarelli","suchet","santon","c_cav","kellermann","nansouty","dhautpoul","bag","lich"],
@@ -57,7 +57,7 @@ var ANALYSIS = [
 { id:"collapse", n:"The destruction of the Allied left", at:"ev:augezd", moments:["ev:augezd","ev:ice","ev:end"],
   forms:["dok","kienmayer","lang","buxhowden","vandamme","sthilaire","heightguns"],
   feats:["augezd","satschan","menitz","telnitz"],
-  text:"This map reads two ways left to the Allied left: south past Augezd, until the French took the village, and the narrow dam between the two meres to Satschan, both under French guns; and the retreat the disposition had ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. Some formations broke south across the frozen water. The 30th Bulletin claimed twenty thousand drowned; General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained; Napoleon's 36th Bulletin has forty guns and 'a great quantity of corpses'. The catastrophe was real; this map reads it as encirclement rather than drowning, an interpretation."}
+  text:"This map reads two ways left to the Allied left: south past Augezd, until the French took the village, and the narrow dam between the two meres to Satschan, both under French guns; and the retreat the disposition had ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. Some formations broke south across the frozen water. The 30th Bulletin claimed twenty thousand drowned, Thiébault three to four thousand, Langeron 'many', Schönhals at most a hundred; from the drained pond near Augezd General Suchet's report of 16 December 1805, in Sokolov, has thirty-six guns, 138 horses and three bodies, Napoleon's 36th Bulletin forty guns and 'a great quantity of corpses'. The catastrophe was real; this map reads it as encirclement rather than drowning, an interpretation."}
 ];
 
 /* ---- what each headquarters knew, saw, ordered and expected ---- */
@@ -355,7 +355,7 @@ var EVENTS = [
 {id:"ice", t:900, n:"French guns fire on the retreat over the Satschan ice", side:"fr", kind:"collapse",
  p:[268,421], forms:["heightguns","dok","kienmayer"], tolKm:1.5, tolWhy:"the marker is the target of a bombardment: the guns fire from the chapel height about 2 km away, and the retreating columns are converging on the ice", cf:"B", claim:"disputed",
  dispute:"When the guns fired on the ice: 15:00 on this map; Schönhals has the whole left wing past the Satschan dam by 14:30, and Thiébault puts the drowning in the last half hour of the firing, which ended about 15:30.",
- why:"The 30th Bulletin claimed twenty thousand drowned; Schönhals calls the mass drowning a French exaggeration and, on the Telnitz priest's word, puts it at sixty to at most a hundred. General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained, by inference a lower bound, not the toll; Napoleon's 36th Bulletin, two days earlier, has forty guns and 'a great quantity of corpses'. This map reads the catastrophe as encirclement rather than drowning, an interpretation."},
+ why:"The 30th Bulletin claimed twenty thousand drowned, Thiébault three to four thousand; Langeron has many drown in the Menitz ponds, and many of Przybyszewski's men by Sokolnitz and Kobelnitz. Schönhals calls the mass drowning a French exaggeration: sixty to at most a hundred, on the Telnitz priest's word. From the drained pond near Augezd General Suchet's report of 16 December 1805, in Sokolov, has thirty-six guns, 138 horses and three bodies, by inference a lower bound; Napoleon's 36th Bulletin, two days earlier, forty guns and 'a great quantity of corpses'. This map reads the catastrophe as encirclement rather than drowning, an interpretation."},
 
 {id:"canals", t:930, n:"What is left of Langeron's column crosses the canals", side:"al", kind:"withdrawal",
  p:[288,390], forms:["lang"], cf:"B", claim:"disputed",
@@ -376,9 +376,9 @@ var EVENTS = [
  why:"Bagration holds the height toward Rausnitz, then withdraws on Austerlitz, the Guard on Austerlitz; of the broken left some 8,000 men retreat by Neuhof.",
  dispute:"When the fighting ended: this map puts the end of organised resistance at 16:30, after Sokolov's end of the firing in the north; an Allied report printed in 1806 has the northern front quiet from 15:00, Thiébault the firing over about half an hour after three, and Mikhailovsky-Danilevsky the last shots between five and six; the 30th Bulletin has the victory decided at one."},
 
-{id:"field-ride", t:[1020,1080], n:"Napoleon rides over the field after dark, hour unknown", side:"fr", kind:"movement",
+{id:"field-ride", t:[1020,1080], n:"Napoleon rides over the field after dark", side:"fr", kind:"movement",
  p:[292,328], forms:["gqg"], cf:"C", claim:"est",
- why:"He comes back along the line where the regiments fought, has all with him keep silent so as to hear the wounded, and gets down to them (Savary, who was with him). No account gives the hour: the interval shown is only this map's 'after dark', and the ride is not drawn."},
+ why:"He comes back along the line where the regiments fought, has all with him keep silent so as to hear the wounded, and gets down to them (Savary, who was with him). Ségur has it end about ten, at Posoritz; the interval shown is this map's, and the ride is not drawn."},
 
 {id:"bagration-withdraws", t:1080, n:"Bagration is back at Austerlitz", side:"al", kind:"withdrawal",
  p:[533,119], forms:["bag"], cf:"C", claim:"disputed",
@@ -407,7 +407,7 @@ var TOUR = [
 {n:"Why the Pratzen matters", at:"ph:2", feature:"pratzen", cam:[-136,46,31,-6,8,-3],
  x:"In this model's terrain an observer on the Pratzeberg summit can see about 47 per cent of the field, and one on the valley floor at Puntowitz under 3 per cent. That is a reading from the model, not a record of what anyone saw: on the morning of the battle the valley lay in fog, and it was the fog that hid Soult's divisions forming at the foot of the slope."},
 {n:"The French strike", at:"ev:soult", chapter:"pratzen",
- x:"At about a quarter to nine Saint-Hilaire and Vandamme climb out of the fog onto a plateau the Allies are leaving. Two divisions, the Guard held back, against a column still filing off the heights."},
+ x:"Between eight and nine Saint-Hilaire and Vandamme climb out of the fog onto a plateau the Allies are leaving. Two divisions, the Guard held back, against a column still filing off the heights."},
 {n:"The army divided", at:"ev:pratzeberg", chapter:"cut",
  x:"With the plateau gone the Allied army is in two halves that can no longer help one another. Buxhowden's columns are still attacking westward. His own report has the news that the others were beaten reach him between one and two in the afternoon."},
 {n:"The collapse", at:"ev:augezd", chapter:"collapse",

@@ -215,11 +215,11 @@ const REVIEW={
  "gqg@7":["undetermined",null,null,null,"analysis.js:55","the order to wheel is untimed; the wheel itself is 13:00-14:00"],
  "heightguns@8":["consistent","during",T(14,30),T(15),"data.js:122; analysis.js:350; analysis.js:355; analysis.js:357; data.js:123","the causeway under fire from c. 14:30; the engine's battery arrives 14:30"],
  "sthilaire@2":["undetermined",null,null,null,"data.js:71; analysis.js:281; analysis.js:284","the crossing is untimed; the release is 08:25-08:45"],
- "sthilaire@3":["early","start",T(8,45),T(9),"data.js:77; data.js:79; analysis.js:291; analysis.js:286; analysis.js:289; analysis.js:35; analysis.js:410; data.js:804","the climb starts c. 08:45 and Pratzen village is cleared c. 09:00; the engine climbs 08:00-08:45 (start 45 min early, arrival at least 15)"],
+ "sthilaire@3":["early","start",T(8,45),T(9),"data.js:77; data.js:79; analysis.js:291; analysis.js:286; analysis.js:289; analysis.js:35; data.js:804","the climb starts c. 08:45 and Pratzen village is cleared c. 09:00; the engine climbs 08:00-08:45 (start 45 min early, arrival at least 15)"],
  "sthilaire@4":["consistent","during",T(9),T(9,45),"data.js:79; analysis.js:291; data.js:88; analysis.js:299; data.js:804","the 10e Légère pushes for the summit from c. 09:00 and is on the crest before 09:45; the engine arrives 09:30"],
  "sthilaire@7":["early","span",T(13),T(14),"data.js:115; analysis.js:341; analysis.js:55","the wheel is 13:00-14:00; the engine wheels 11:15-12:45 (arrival 75 min before the text's end, start 105 min before its start)"],
  "sthilaire@8":["consistent","during",T(13),T(14),"data.js:115; analysis.js:345; data.js:116","Sokolnitz falls c. 14:00, inside the engine's 12:45-14:30; note the act, shown in phase 8 (from 14:30), describes 13:00-14:00"],
- "vandamme@3":["early","start",T(8,45),T(9),"data.js:77; analysis.js:286; analysis.js:289; analysis.js:35; analysis.js:410; data.js:79","as Saint-Hilaire: the climb starts c. 08:45; the engine climbs 08:00-08:45"],
+ "vandamme@3":["early","start",T(8,45),T(9),"data.js:77; analysis.js:286; analysis.js:289; analysis.js:35; data.js:79","as Saint-Hilaire: the climb starts c. 08:45; the engine climbs 08:00-08:45"],
  "vandamme@6":["consistent","during",T(11),null,"data.js:104; analysis.js:314; data.js:704; data.js:746","the Guard attacks after 11:00 (hour not established); the engine arrives 11:15"],
  "vandamme@7":["early","start",T(13),T(14),"data.js:115; analysis.js:341; analysis.js:55","as Saint-Hilaire: the wheel is 13:00-14:00"],
  "vandamme@8":["consistent","arrival",T(14,30),T(14,30),"data.js:122; analysis.js:350; analysis.js:353","gains the height above Augezd c. 14:30; the engine arrives 14:30"],
@@ -305,11 +305,11 @@ const REVIEW_CITES={
  "gqg@7":["chapter wheel text @13:00","chapter wheel text @14:00"],
  "heightguns@8":["timeline 8: Vandamme gains the height above @14:30","event augezd @14:30","event ice @15:00","event ice dispute @15:00","timeline 8: French guns fire on the @15:00"],
  "sthilaire@2":["timeline 2: Napoleon asks Soult how long @08:30","event decision @08:25-08:45","event decision dispute @08:25-08:45"],
- "sthilaire@3":["timeline 3: Soult advances as the mist @08:45","timeline 3: Thiébault's brigade clears Pratzen village; @09:00","event pratzen-village @09:00","event soult @08:45-09:15","event soult dispute @08:45-09:15","chapter pratzen text @08:45","tour 6 x @08:45","feature pratzenv fact Cleared by @09:00"],
+ "sthilaire@3":["timeline 3: Soult advances as the mist @08:45","timeline 3: Thiébault's brigade clears Pratzen village; @09:00","event pratzen-village @09:00","event soult @08:45-09:15","event soult dispute @08:45-09:15","chapter pratzen text @08:45","feature pratzenv fact Cleared by @09:00"],
  "sthilaire@4":["timeline 3: Thiébault's brigade clears Pratzen village; @09:00","event pratzen-village @09:00","timeline 4: Kamensky turns his brigade about @09:45","event kamensky @09:45","feature pratzenv fact Cleared by @09:00"],
  "sthilaire@7":["timeline 7: Soult and Davout launch the @13:00-14:00","event wheel @13:00-14:00","chapter wheel text @13:00","chapter wheel text @14:00"],
  "sthilaire@8":["timeline 7: Soult and Davout launch the @13:00-14:00","event sokolnitz-falls @14:00","timeline 7: Sokolnitz falls @14:00"],
- "vandamme@3":["timeline 3: Soult advances as the mist @08:45","event soult @08:45-09:15","event soult dispute @08:45-09:15","chapter pratzen text @08:45","tour 6 x @08:45","timeline 3: Thiébault's brigade clears Pratzen village @09:00"],
+ "vandamme@3":["timeline 3: Soult advances as the mist @08:45","event soult @08:45-09:15","event soult dispute @08:45-09:15","chapter pratzen text @08:45","timeline 3: Thiébault's brigade clears Pratzen village @09:00"],
  "vandamme@6":["timeline 6: The Russian Guard attacks Vandamme; @11:00+","event guard-attack @11:00-13:00","formation constantine role @11:00+","feature vinohrady fact Contested by @11:00"],
  "vandamme@7":["timeline 7: Soult and Davout launch the @13:00-14:00","event wheel @13:00-14:00","chapter wheel text @13:00","chapter wheel text @14:00"],
  "vandamme@8":["timeline 8: Vandamme gains the height above @14:30","event augezd @14:30","event augezd dispute @14:30"],
@@ -394,7 +394,7 @@ const REVIEW_CITES={
    L3. The three H-12 entries (the Zuran's 06:00 twice, Blasowitz's 11:00) left with the step-2 data task (question 129): the Zuran's
    hour is marked not established and carries no time but the map's own 04:00 (the second entry, question 160), and Blasowitz's is a
    range cited by caffarelli@6, suchet@6 and lich@6. ---- */
-const ALLOW_TIMED={
+const ALLOW_TIMED={   /* 52 entries, 44 on 22 December 2026, each with its reason; the owner's word for it as it stands, 31 December 2026 (CHANGELOG.md, the release audit) */
  "comment data.js: @7 moved on 28 December 2026 @11:15":"a minute on d'Hautpoul's road to dhautpoul@7 (the ground it charges over), read off the build before, no statement of a source: the charge on Bagration that the row judges is toward noon",
  "timeline 0: Weyrother reads the dispositions @01:00":"before the clock's day (04:00), at the Allied headquarters' first anchor: there is no move to date",
  "timeline 0: Napoleon mounted at one in the morning @04:00":"the headquarters' first anchor (gqg@0, on the height of his bivouac, taken to be the Zuran, from 04:00), restated as the map's own placing beside \"the hour he took post is not established\" (roadmap step 2, H-12; question 160): there is no move to date",
@@ -435,7 +435,7 @@ const ALLOW_TIMED={
  "event przybyszewski-taken dispute @15:00":"General Lochet's surrender at three (Friant, 1857, p. 101, S17.11) and the adjutant's earliest (1912, p. 57, S19.6), sides of the event's dispute: no move",
  "event przybyszewski-taken dispute @17:00":"the adjutant's latest, the fifth hour (1912, p. 57, S19.6), a side of the event's dispute: no move",
  "event bagration-ordered @16:00":"the order's hour as Langeron gives it (scan p. 45, S19.1), when it reaches Bagration on the height toward Rausnitz: his march is bag@9's",
- "event field-ride @17:00-18:00":"the interval is this map's 'after dark' (phase 9), since no account gives the ride an hour; the headquarters' marker does not move",
+ "event field-ride @17:00-18:00":"the interval is this map's 'after dark' (phase 9): Ségur has the ride end about ten at night, past the day's clock, and no account read says when it began (until 31 December 2026 this said that none gave it an hour); the headquarters' marker does not move",
  "event end @16:30":"the end event's clock, this map's end of organised resistance (as the timeline 8 line): no move of Bagration's (question 180 (b))",
  "event end dispute @16:30":"the end event's dispute restating this map's 16:30: no move of Bagration's (question 180 (b))",
  "event end dispute @15:00":"the Allied report's northern front quiet from three (Materialien 1806, pp. 118-119), a side of the end's dispute: it dates no move of Bagration's (16:30 is this map's end of organised resistance, after Sokolov, and bag@8 has no dated departure since roadmap step 4b; question 180)",
@@ -491,7 +491,7 @@ const CEILING_FLAGGED=["sthilaire@3","vandamme@3","kamensky@3"];
 const FORCED_DATED=["kollo@5"];
 const MOVEMIN_DERIVED={   /* gqg@6 was the one named here (docs/STAGE2_SPEC.md section M.13) until 27 December 2026: its arrival is dated now */
 };
-const NEAR_CEILING={
+const NEAR_CEILING={   /* prz@2 since 24 December 2026 (#121); the owner's word for it as it stands, 31 December 2026 (CHANGELOG.md, the release audit) */
  "prz@2":"its commander's report has the III Column leave its camp by Pratzen at seven, pass through the village and be in action from eight (Kutuzov, documents, 1951, pp. 269-270): with the camp and the village where that report and Stutterheim (1806, p. 38) put them since 24 December 2026, 3.6 km from the village to the castle in what is left of the hour, 4.5 km/h. The two hours are unchanged; Schönhals (1873, p. 160) has its head at Sokolnitz only about nine, a slower march",
  "guard_inf@6":"its own moveMin of 60, unchanged since Stage 1B (docs/STAGE2_SPEC.md section M.13, :1344)"
 };

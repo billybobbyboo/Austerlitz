@@ -344,7 +344,7 @@ Object.keys(units).forEach(id=>{
 /* T-3 (docs/FINAL_AUDIT.md): a warning is a finding unless it is acknowledged here by its exact text, with the reason it stands and
    where that is recorded ({w, why, see}); an acknowledged warning that is no longer raised is a finding too, until its entry is removed.
    This block stays after every warn() and before the report. */
-const KNOWN_WARN=[
+const KNOWN_WARN=[   /* the two means below, 1.12 and 1.47 on 22 December 2026, follow the marches of the data tasks since (#121 to #139); the owner's word for it as it stands, 31 December 2026 (CHANGELOG.md, the release audit) */
   {w:"movement: cavalry mean rate 1.39 is not above infantry 1.66",
    why:"a model property kept on purpose since the chronology data task: the dated moves are shorter and faster, and the cavalry's slow "+
        "legs are the undated creeping moves of decision 45; a warning, not a finding, and not changed. The infantry mean was 1.23 until "+

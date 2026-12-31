@@ -856,7 +856,7 @@ module.exports.CAP_DERIVED_NONE=CAP_DERIVED_NONE; module.exports.ROUTES_NONE=ROU
    south of the Pratzeberg). Until 24 December 2026 it ended at 14:30, and the entry named 14:40 as the clock without a reading and 14:20 as the
    one with. Since that day's data task Kutuzov and Kamensky's two regiments stand at the foot of the heights by Hostieradek until half past three
    (kamensky@6, ahq@6: their readings) and the French Guard goes on toward Augezd (guard_inf@9), so it stands across that line until 16:25: at
-   14:40 the model gives the reading, and the clock without one is 16:40, in the same phase and view */
+   14:40 the model gives the reading, and the clock without one is 16:40, in the same phase and view; the owner's word for it as it stands, 31 December 2026 (CHANGELOG.md, the release audit) */
 const CAP_DERIVED_ABSENT={"ph8-overview-watch":{absent:1000, why:"14:40: the centre separation holds, the French Guard between the Allied groups; 16:40: it has ended, and phase 8 is past the plateau reading's last phase"}};
 module.exports.CAP_DERIVED_ABSENT=CAP_DERIVED_ABSENT;
 

@@ -164,7 +164,7 @@ First time: `npm ci`, then `npx playwright install chromium` (skip it where a br
 
 ## Open now
 The current plan's pull requests are done: 1 to 5 and a sixth from its "Later" list (#118, #119, #120, #122, #123, #127), the data tasks on
-the position grades (#121), the history audit (#124, #125, #126, #128, #133) and the owner's books after it (#136, #137), the battle's evening (#139), the units' details (#130), the places and plans (#131) and the last
+the position grades (#121), the history audit (#124, #125, #126, #128, #133) and the owner's books after it (#136, #137), the battle's evening (#139), the release audit and its corrections (#140), the units' details (#130), the places and plans (#131) and the last
 83 statements (#132) beside them, and its PR 0, which made this file. Decisions D1 to D4 are answered (`CHANGELOG.md`, the entry of #118), D5 too (this split). Nothing is begun after them: the owner
 says what comes next. For the owner:
 - **D6**, a licence: not chosen, none added. **D7**, embedding three.js or stripping the comments: not now, unless the owner says so.
@@ -176,7 +176,7 @@ says what comes next. For the owner:
   complete without results, decision 189). Pages worth photographing are in `docs/history-audit-2026-12/QUESTIONS.md`.
 - **Question 277**, which checks must pass before a merge (only `checks` does now): `docs/FINAL_AUDIT_POST_STAGE8.md`, its owner questions.
 - **A layout for a 1024 x 768 window**: measured, not built (`docs/pr5-small-windows/README.md`, section 10).
-- **The plan's blind test and its two release audits**: no record of either.
+- **The plan's blind test**: no record of it. Of its two release audits one was held, on 30 December 2026 (`docs/release-audit-2026-12/`).
 
 Not the owner's: two named conflicts of hours (`bag@6`, `guard_cav@6`); the 36 findings carried by `docs/CLOSING_REVERIFICATION.md`; the
 "Later" list of the current plan (its rows on Kamensky, on "Whose eyes?" and on the evening are done).
