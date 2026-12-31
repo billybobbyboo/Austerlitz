@@ -18,6 +18,8 @@
 - **Found and open** (row 13): "Doing now" has the same fault. 37 track entries give a new place or status without words, and the last words written stay on the card: after dark Nansouty still "Charges Liechtenstein's and Uvarov's cavalry". The full dossier says "continuing from"; the card does not.
 - **Checks changed with the rule**, not loosened: `runtime-test.js` held that an objective is always shown with its claim; it now works out from the data alone which objective a card and a dossier must show, and holds that they show it and no other. A new part reads every formation's card at two clocks in each phase. Its negative controls are `tools/post-audit/objective-mutate.js`.
 - **Build**: `austerlitz-command-map.html` 3,596,099 bytes, md5 `17946f097449756859eb1de6e9bbd647` (`main`: 3,595,506, `5b60c729...`); `check:baseline`'s recorded hash moved to it.
+- **Verified** (here on Chromium 159; GitHub's is 141): the parts of `npm test` run side by side on copies of the working tree, each exit 0; `check:data` (143 of 143 identical), `check:chronology` (0 errors), `check:baseline`; the new part reads 640 cards, 262 with the objective that holds and 378 with none; its six ways of breaking the rule each fail and say so; the live blocks `opencard`, `nowtab`, `trail` and `smallwin`; the Russian Guard's card looked at on the page at 11:30 and 17:10.
+- **Not verified**: no person has looked at it; no phone or other device was used. `check:contrast`, `check:selftest` and the full visual check are GitHub's to decide.
 
 ## 2026-12 · The release audit, and the texts it found wanting: nine corrections in seventeen statements (a data task)
 
