@@ -51,8 +51,15 @@ async function reopenCard(page){
     ML.legendOpen=false; const fr=document.getElementById("firstrun"); fr.hidden=false; openFirstRun(); });
   await sleep(300);
 }
+/* a press (a finger's or a mouse's) wakes the page's drawing, and a software-drawn frame takes seconds: one that starts between the press and the release holds the click back for its
+   whole length, and the case would time the frame, not the key (GitHub, 31 December 2026: 3,505 ms at 1366 x 768 by tap, 8 to 44 ms in the 30 other cases; the card's
+   re-opening leaves two frames asked for). So the page is brought to rest first, and a press that a frame split from its click all the same is taken again, three times at most, and
+   counted (retaken). What the page needs after the release, a frame before the key shows included, counts as it did, against the same KEY_MS */
 async function keyCase(page,how,vp){
-  await reopenCard(page);
+  let r=null; for(let k=0;k<3;k++){ r=await keyCaseOnce(page,how,vp); if(k) r.retaken=k; if(!r.split) break; } return r;
+}
+async function keyCaseOnce(page,how,vp){
+  await reopenCard(page); await page.waitForFunction(()=>!(needFrames>0),null,{timeout:60000,polling:50}); await sleep(50);
   const ok=await page.evaluate(()=>{ const b=document.getElementById("fr-grades"); return !!b; });
   if(!ok) return {vp:vp.join("x"),how,error:"no Show the key"};
   if(how==="keyboard"){
@@ -63,8 +70,8 @@ async function keyCase(page,how,vp){
   /* the latency in the page's own time, from the activation's first event (the press, or the key) to the first moment the key is shown and
      focused: checked right after the button's own handlers (a click listener on the window, bubbling) and every 20 ms after; so a round trip of
      the driver, which waits behind a software frame, is not counted, and a frame the page needs before it shows the key is */
-  await page.evaluate(ks=>{ const keyState=new Function("return ("+ks+")")(); const K=window.__ux1k={t0:null,t:null,s:null,iv:0};
-    const start=()=>{ if(K.t0===null) K.t0=performance.now(); };
+  await page.evaluate(ks=>{ const keyState=new Function("return ("+ks+")")(); const K=window.__ux1k={t0:null,t:null,s:null,iv:0,n0:0,split:false};
+    const start=e=>{ if(K.t0===null){ K.t0=performance.now(); K.n0=DEV.frames; } else if(e.type==="click"&&DEV.frames>K.n0) K.split=true; };
     const check=()=>{ if(K.t0===null||K.t!==null) return; const s=keyState(); K.s=s; if(s.rows>0&&s.focusHolds) K.t=performance.now()-K.t0; };
     K.off=()=>{ window.removeEventListener("pointerdown",start,true); window.removeEventListener("keydown",start,true); window.removeEventListener("click",start,true);
       window.removeEventListener("click",check,false); clearInterval(K.iv); };
@@ -74,7 +81,7 @@ async function keyCase(page,how,vp){
   else if(how==="tap") await page.tap("#fr-grades",{timeout:60000});
   else await page.keyboard.press("Enter");
   let K=null; const w0=Date.now();
-  while(Date.now()-w0<30000){ K=await page.evaluate(()=>{ const K=window.__ux1k; return {t:K.t, el:K.t0===null?null:performance.now()-K.t0}; });
+  while(Date.now()-w0<30000){ K=await page.evaluate(()=>{ const K=window.__ux1k; return {t:K.t, split:K.split, el:K.t0===null?null:performance.now()-K.t0}; });
     if(K.t!==null||(K.el!==null&&K.el>600)) break; await sleep(50); }
   const st=await page.evaluate(keyState); await page.evaluate(()=>{ window.__ux1k.off(); });
   const ms=K&&K.t!==null?Math.round(K.t):null;
@@ -82,7 +89,7 @@ async function keyCase(page,how,vp){
   await page.keyboard.press("Escape"); await sleep(250);
   const esc=await page.evaluate(()=>{ const hp=document.getElementById("help"); return {help:!!hp&&!hp.hidden, card:firstRunOpen}; });
   const fz=await page.evaluate(focusShown);
-  return {vp:vp.join("x"),how,ms,rows:shot.rows,where:shot.where,focus:shot.focus,focusHolds:shot.focusHolds,card:shot.card,
+  return {vp:vp.join("x"),how,ms,split:!!(K&&K.split),rows:shot.rows,where:shot.where,focus:shot.focus,focusHolds:shot.focusHolds,card:shot.card,
     afterEsc:Object.assign(esc,fz)};
 }
 
@@ -326,4 +333,4 @@ async function runBlock(open,settle,opts){
   } finally { const cx=pp.context(); await pp.close(); await cx.close().catch(()=>{}); }
   return out;
 }
-module.exports={runBlock,keyState,STEPS,LANE_TOL,KEY_VIEWS,KEY_VIEWS_SO};
+module.exports={runBlock,keyCase,keyState,STEPS,LANE_TOL,KEY_VIEWS,KEY_VIEWS_SO};

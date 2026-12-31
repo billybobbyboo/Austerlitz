@@ -177,6 +177,11 @@ try{
   eval(fs.readFileSync('bundle.js','utf8'));
 }catch(e){ errs.push("THROWN: "+e.message+"\n"+(e.stack||"").split("\n").slice(1,4).join("\n")); }
 
+/* what a formation does, by its last words, worked out from the data alone (the release audit, row 13; the owner's word of 31 December 2026): k their entry, row the card's label for them, note the
+   full dossier's. They hold until a later entry, up to the phase the formation's words are of, plots it at a place (or off the field); then they are of their own hour */
+function ACT_NOW(id,upTo){ const T=FORMATIONS[id].track, ks=Object.keys(T).map(Number).filter(k=>T[k]&&k<=upTo), w=ks.filter(k=>T[k].act); if(!w.length) return null; const k=Math.max(...w), from=fmtClock(PHASES[k].t0);
+  return ks.some(j=>j>k&&T[j].p!==undefined)?{k,old:true,row:"Last recorded, from "+from,note:"last recorded, from "+from}:{k,old:false,row:"Doing now",note:"continuing from "+PHASES[k].clock}; }
+
 /* ---- drive the whole application the way a user would ---- */
 try{
   for(const m of ["terrain","staff","hybrid"]){
@@ -692,6 +697,10 @@ try{
     const KC=Object.keys(CLAIM_BY_CLASS).map(k=>[new RegExp(CLAIM_BY_CLASS[k].re),CLAIM_BY_CLASS[k].cl]);
     const want=r=>Object.prototype.hasOwnProperty.call(STATEMENT_CLAIMS,r)?STATEMENT_CLAIMS[r].cl:((KC.find(([re])=>re.test(r))||[0,"unchecked"])[1]);
     let made=[], nT=0, nV=0;
+    /* the objective that holds now, as its statement's ref, from the data alone: the last one given up to the phase the formation's words are of, if no later entry up to it plots
+       the formation at a place (or off the field) */
+    const OBJ_NOW=id=>{ const T=FORMATIONS[id].track, ks=Object.keys(T).map(Number).filter(k=>T[k]&&k<=textPhase(id,clock)), given=ks.filter(k=>T[k].obj), k=given.length?Math.max(...given):-1;
+      return k>=0&&!ks.some(j=>j>k&&T[j].p!==undefined)?'FORMATIONS.'+id+'.track["'+k+'"].obj':null; };
     /* since 27 December 2026 every statement has a claim; the assertion below still wants an unchecked one read on screen, so one claim is taken
        away for this check alone (a role, which every dossier shows) and put back before its verdict: its tag and the index's count must say so */
     const heldRef="FORMATIONS.kamensky.role", held=STATEMENT_CLAIMS[heldRef]; if(!held) bad.push(heldRef+" has no claim to take away");
@@ -707,9 +716,28 @@ try{
           ["commander","staff","strengthNote","role","note"].forEach(k=>{ if(f[k]&&refs.indexOf("FORMATIONS."+id+"."+k)<0) bad.push(id+" at "+fmtClock(t)+": its "+k+" shown without its claim"); });
           if(f.track){ const s=stateAt(id,textPhase(id,clock));
             if(s&&s.act&&refs.indexOf('FORMATIONS.'+id+'.track["'+s.actPhase+'"].act')<0) bad.push(id+" at "+fmtClock(t)+": the act now shown without its claim");
-            if(s&&s.obj&&!refs.some(r=>/\.obj$/.test(r))) bad.push(id+" at "+fmtClock(t)+": the objective shown without its claim"); }
+            /* the list's "now" and "past": an older act says from when, "continuing" while its words hold, "last recorded" after (row 13) */
+            { const tp=textPhase(id,clock), li=c=>(h.match(new RegExp('<li class="'+c+'"><b>[^<]*</b><span>([\\s\\S]*?)</span></li>'))||[0,""])[1].match(/<i>\(([^<]*)\)<\/i>/), A=ACT_NOW(id,tp), B=tp>0?ACT_NOW(id,tp-1):null;
+              [["now",A&&A.k<curPhase?A.note:null],["past",B&&B.k<tp-1?B.note:null]].forEach(([c,w])=>{ const g=li(c); if((g?g[1]:null)!==(w===null?null:esc(w))) bad.push(id+" at "+fmtClock(t)+": the dossier's \""+c+"\" says "+(g?g[1]:"nothing")+" of its words' hour, want "+(w||"nothing")); }); }
+            /* the objective, shown with its claim while it holds and not after (since 31 December 2026; until then the last one stated, however old) */
+            const ob=OBJ_NOW(id), got=refs.filter(r=>/\.obj$/.test(r)); if(got.join()!==(ob?ob:"")) bad.push(id+" at "+fmtClock(t)+": the dossier's objective is "+(got.join()||"none")+", want "+(ob||"none")); }
           ["What it was doing","Why it was there"].forEach(n=>{ if(/<h[34]>/.test(h)&&["h3","h4"].some(q=>h.indexOf("<"+q+">"+n+" <span")>=0||h.indexOf("<div class=\"sect-h\"><"+q+">"+n+"<")>=0)) bad.push(id+": \""+n+"\" still carries a section tag"); }); }); });
     } finally { document.createElement=mk; }
+    /* the objective line (the release audit of 30 December 2026, row 12; the owner's word of 31 December): on every formation's card in every phase, in its middle and
+       a minute into it (where a formation still waits for its next leg), the objective that holds at the place it stands or marches to, or no row */
+    { let nO=0, nN=0, nNow=0, nOld=0; const t0=clock; try{ document.createElement=t=>{ const x=mk(t); made.push(x); return x; };
+        PHASES.forEach(P=>[P.t0+1,Math.min(T_MAX,Math.round((P.t0+P.t1)/2))].forEach(t=>{ setClock(t,{instant:true,force:true,camera:false}); Object.keys(FORMATIONS).filter(id=>FORMATIONS[id].track).forEach(id=>{ made=[]; compactCard(id);
+          const h=made.map(x=>x.innerHTML||"").join("\n"), ob=OBJ_NOW(id), k=ob?ob.match(/"(\d+)"/)[1]:null, rows=(h.match(/<dt>Objective<\/dt>/g)||[]).length;
+          if(rows!==(ob?1:0)) bad.push("the objective line: "+id+" at "+fmtClock(t)+" shows "+rows+", want "+(ob?"one":"none"));
+          else if(ob&&h.indexOf('<dt>Objective</dt><dd>'+esc(FORMATIONS[id].track[k].obj))<0) bad.push("the objective line: "+id+" at "+fmtClock(t)+" is not \""+FORMATIONS[id].track[k].obj+"\"");
+          if(ob) nO++; else nN++;
+          /* row 13: what it does, under "Doing now" while the words hold and under their own hour after */
+          const A=ACT_NOW(id,textPhase(id,clock)), L=[...h.matchAll(/<dt>(Doing now|Last recorded[^<]*)<\/dt><dd>([^<]*)/g)].map(m=>m[1]+": "+m[2].trim()), W=A?[esc(A.row)+": "+esc(FORMATIONS[id].track[A.k].act)]:[];
+          if(L.join("|")!==W.join("|")) bad.push("what it does: "+id+" at "+fmtClock(t)+" reads "+(L.join("|")||"nothing").slice(0,90)+", want "+(W.join("|")||"nothing").slice(0,90)); if(A) A.old?nOld++:nNow++; }); })); }
+      finally{ document.createElement=mk; setClock(t0,{instant:true,force:true,camera:false}); } if(!nO||!nN) bad.push("the objective line: "+nO+" shown and "+nN+" left out, a side never met");
+      console.log("the objective line: "+nO+" cards with the objective that holds, "+nN+" with none, over "+2*PHASES.length+" clocks"+(bad.some(b=>/^the objective line/.test(b))?"":" OK"));
+      if(!nNow||!nOld) bad.push("what it does: "+nNow+" now and "+nOld+" of an earlier hour, a side never met");
+      console.log("what a formation does: "+nNow+" cards with words that hold, "+nOld+" with the hour they are of"+(bad.some(b=>/^what it does/.test(b))?"":" OK")); }
     /* decision 203 (roadmap step 4b part C): the compact card, the event and the place dossiers tag their statements as the formation
        dossier does (the act now and next, the objective, the army total; an event's why and dispute; a place's facts, whys and story), and
        every drawer dossier ends with the button to the index; the index opened from a dossier lists that dossier's statements first */
@@ -732,7 +760,7 @@ try{
           if(f.army){ w.push("FORMATIONS."+id+".army.men","FORMATIONS."+id+".army.src"); }
           if(f.track){ const s=stateAt(id,textPhase(id,clock)), wt=waitingFor(id,clock); if(s&&s.act) w.push('FORMATIONS.'+id+'.track["'+s.actPhase+'"].act');
             if(wt&&f.track[wt.ph].act) w.push('FORMATIONS.'+id+'.track["'+wt.ph+'"].act');
-            if(s&&s.obj){ let k=textPhase(id,clock); while(k>0&&!(f.track[k]&&f.track[k].obj)) k--; w.push('FORMATIONS.'+id+'.track["'+k+'"].obj'); } }
+            const ob=OBJ_NOW(id); if(ob) w.push(ob); if(!ob&&/\.obj['&]/.test(h)) bad.push(id+" (card) at "+fmtClock(t)+": an objective that no longer holds"); }
           judge(id+" (card) at "+fmtClock(t),h,w);
           made=[]; given=null; dossierFormation(id); if(!hasBtn()) bad.push(id+" (dossier): no button"); if(_claimRefs!==null) bad.push(id+" (dossier): a claim collection left open"); }); });
       EVENTS.forEach(e=>{ made=[]; dossierEvent(e.id); judge("event "+e.id,made.map(x=>x.innerHTML||"").join("\n"),["EVENTS[#"+e.id+"].why"].concat(e.dispute?["EVENTS[#"+e.id+"].dispute"]:[])); });
@@ -1948,7 +1976,7 @@ try{
                 /* the final audits' Stage 6 (decision 312 (a)): its earlier act and its events' links say the reading's sentence too */
                 const pm=hf.match(/<li class="past"><b>[^<]*<\/b><span>([\s\S]*?)<\/span><\/li>/); if(pm&&pm[1]!=="No earlier action recorded."&&pm[1]!==U) throw new Error(cv+" "+fmtClock(t)+": "+id+"'s earlier act shown: "+pm[1].slice(0,60));
                 if(nLinks) throw new Error(cv+" "+fmtClock(t)+": "+id+"'s events' links shown ("+nLinks+")"); nP++; if(liveEvents(clock).some(x=>x.e.forms.indexOf(id)>=0)) nE++; }
-              else { nK++; if(hc.indexOf("<dt>Doing now</dt><dd>"+esc(s2.act))<0) throw new Error(cv+" "+fmtClock(t)+": "+id+" known, but its act withheld"); } }); } });
+              else { nK++; if(hc.indexOf("<dt>"+esc(ACT_NOW(id,textPhase(id,clock)).row)+"</dt><dd>"+esc(s2.act))<0) throw new Error(cv+" "+fmtClock(t)+": "+id+" known, but its act withheld"); } }); } });
       } finally { document.createElement=mk; setCommandView("none"); }
       if(!nH||!nK||!nE) throw new Error(nH+" hidden, "+nK+" known, "+nE+" hidden in a live event: a case never met");
       /* decision 312 (a): the sources sheet says what the reading does not filter */

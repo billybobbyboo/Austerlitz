@@ -1,5 +1,46 @@
 # Austerlitz Command Map — Changelog
 
+## 2026-12 · A card says "Doing now" and gives an objective only while they hold
+
+**Status: #141.** It starts from `main` with #140 merged (`6a60d95`). The owner's "Yes" of 31 December 2026, twice, to rows 12 and 13 of the release audit (`docs/release-audit-2026-12/README.md`): show an objective only during the hours it was written for; and put words of an earlier hour under that hour, not under "Doing now". **Presentation only**: no data, text, position, grade, hour or limit changes; `check:data`'s reference stays `archive/release-audit-5b60c729.html`.
+
+**The objective (row 12)**
+
+- **What was wrong.** A formation's card and its full dossier showed the last objective ever stated for it, however old, as if it were the hour's. After dark that was so of all 30 formations that have one, and wrong of nearly all: the Russian Guard's was still "Retake the plateau", retreating Bagration's "Drive Lannes back on Brünn".
+- **The rule** (`objPhaseOf`, `objRow` in `app.js`): an objective holds from the track entry that gives it until the map plots the formation at a new place without giving one, or off the field; the row is then not drawn. While a formation still waits for its next leg, its words are those of the entry it is in, as "Doing now" has it.
+- **Why not simply the phase it was written in**: that would have left 2 lines of 22 at 07:00, though most formations stand where they stood at 04:00 with the same orders. Nor does a new status or act on the same place end it: the Santon's garrison, which never moves, keeps "the position is not to be given up" to the end, and Napoleon his plan until he rides forward at 11:20.
+
+| cards with an objective, by phase from | 04:00 | 07:00 | 08:00 | 08:45 | 09:30 | 10:30 | 11:15 | 12:45 | 14:30 | dark |
+|---|---|---|---|---|---|---|---|---|---|---|
+| was | 22 | 22 | 24 | 25 | 25 | 26 | 29 | 30 | 30 | 30 |
+| is | 22 | 18 | 19 | 19 | 16 | 12 | 11 | 8 | 5 | 1 |
+
+- **What it costs, said plainly**: some lines go that were still true, because the entry of the next place did not repeat them (Friant's "Reach the lower Goldbach" once he marches; Kamensky's "Drive Saint-Hilaire off the crest" at 10:30, where his act still says that he fights on). The map leaves out what its record does not state for the hour; stating it again would be a data task.
+- **Left as it was**: under a headquarters' reading an unknown formation's objective is still shown (decision 251 (a)).
+
+**"Doing now" (row 13)**
+
+- **What was wrong.** 36 track entries plot a formation at a new place without a word on what it does there. The card kept the words of the entry before, under "Doing now": after dark Nansouty still "Charges Liechtenstein's and Uvarov's cavalry", words of 10:30.
+- **The rule is the same** (`actHolds`): the words hold until the formation is plotted at a new place without words, or leaves the field. After that the card's row is called **"Last recorded, from 10:30"**, the start of the phase the words are of. No word of what is said changes. In the full dossier's list the older line says "(last recorded, from 10:30)" where it said "(continuing from 10:30 - 11:15)"; that stays where the words still hold. The line for the phase before, which gave old words no hour, now says it too.
+- **Under a headquarters' reading** that does not know the formation the row is still "Doing now", with the reading's sentence: its label tells nothing.
+
+| cards whose words are of an earlier hour, at | 04:10 | 07:05 | 08:05 | 08:50 | 09:35 | 10:40 | 11:30 | 12:50 | 15:00 | 17:10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| "Last recorded" | 0 | 1 | 1 | 4 | 4 | 3 | 8 | 9 | 10 | 10 |
+| "Doing now" | 23 | 22 | 25 | 23 | 23 | 26 | 22 | 22 | 21 | 20 |
+
+- **Not done**: new words for those 36 entries. That would be a data task, with a source for each.
+
+**The checks**
+
+- **Checks changed with the rule**, not loosened: `runtime-test.js` held that an objective is always shown with its claim; it now works out from the data alone which objective a card and a dossier must show, and holds that they show it and no other. A new part reads every formation's card at two clocks in each phase. The same for the row of what it does: the check that wanted "Doing now" for every known formation now works out from the data which of the two labels it must be, and the dossier's two notes are held as well. Their negative controls are `tools/post-audit/objective-mutate.js`.
+- **A fault of the full visual check, found by it and mended** (`tools/visual/ux1.js`, `keyCase`; the page is not touched). Its first run on this build failed one case of UA-05: the welcome card's "Every symbol: the key", tapped at 1366 x 768, 3,505 ms against a limit of 500 (GitHub, run 52926158248). The other 30 cases of the same run took 8 to 44 ms, and this one 14 and 23 ms in the two full runs before; the same page's two self-test runs passed, which draw nothing.
+  *The cause*: the time counts from the press, and the click comes with the release. A press wakes the page's drawing, and the card's re-opening leaves two frames asked for. A software-drawn frame takes seconds there, and one that starts in the 3 or 4 ms between press and release holds the click back for its whole length. Shown here: with the finger down for 80 ms the click came 4,848 to 4,953 ms after the press in 5 taps of 5, and 3 or 4 ms after it in 24 ordinary taps of 24. The key itself opens at the click.
+  *The mending*: the page is brought to rest before the press, and a press that a frame has split from its click is taken again, three times at most, and counted. **The limit, 500 ms, does not move**, and everything the page does after the release counts as it did. Controls, `tools/post-audit/key-mutate.js`: a key that the page itself opens late still fails, and a finger split from its click every time is not let through. All 31 key cases, drawn for real here: within the limit, the slowest 29 ms.
+- **Build**: `austerlitz-command-map.html` 3,597,303 bytes, md5 `e96731460cf39c6bdc05638c88185f37` (`main`: 3,595,506, `5b60c729...`); `check:baseline`'s recorded hash moved to it.
+- **Verified** (here on Chromium 159; GitHub's is 141): the parts of `npm test` run side by side on copies of the working tree, each exit 0; `check:data` (143 of 143 identical), `check:chronology` (0 errors), `check:baseline`; the new part reads 640 cards: 262 with the objective that holds and 378 with none, 455 with words that hold and 101 with words under their own hour; nine ways of breaking the two rules each fail and say so, and the dossier's note broken fails the whole suite; the live blocks `opencard`, `nowtab`, `trail`, `smallwin` and `eyes`; the Russian Guard's card at 11:30 and 17:10, and Nansouty's card and dossier at 17:10, looked at on the page.
+- **Not verified**: no person has looked at it; no phone or other device was used. `check:contrast`, `check:selftest` and the full visual check are GitHub's to decide.
+
 ## 2026-12 · The release audit, and the texts it found wanting: nine corrections in seventeen statements (a data task)
 
 **Status: #140.** It starts from `main` with #139 merged (`2f4c66f`). The owner asked for the release audit once #139 was in; it was made on 30 December 2026 on that exact build, read only: **release, with named exceptions**. It is filed as `docs/release-audit-2026-12/README.md`, with the reports of the two machine readers who had written none of the work (`history.md`, `limits.md`). Asked whether to open this pull request, and whether the eight test values below may stand, the owner answered "Yes fix them - can you also push the audit so it's in there and pushed?" (31 December 2026).
