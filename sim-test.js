@@ -148,6 +148,7 @@ if(centreSeparation()) errs.push("the army is reported cut in two before the bat
    is A); friant at the Goldbach (friant@1, B) at 09:00 before the leg to the retaking; kienmayer's minute at 14:30; and the rule itself for
    every leaf formation at every ten minutes of the day */
 eval(fs.readFileSync('_state.js','utf8'));
+/* the headquarters' two later pins: 700 and 719 until its departure moved to 11:20 (27 December 2026, #132); the owner's word for it as it stands, 31 December 2026 (CHANGELOG.md, the release audit) */
 { const pin=[["gqg",675,"B"],["gqg",677,"B"],["gqg",679,"B"],["friant",540,"B"],["kienmayer",870,"C"]];   /* kienmayer@7 B until the final audits' Stage 4 (CL-HIS-08: its point this map's, C) */
   pin.forEach(([id,t,g])=>{ const c=confAt(id,t); if(!c||c.cf!==g||c.interp) errs.push("196: "+id+" at "+t+" graded "+JSON.stringify(c)+", want "+g+" at its anchor"); });
   let nW=0; Object.keys(FORMATIONS).filter(id=>FORMATIONS[id].track).forEach(id=>{ for(let t=T_MIN;t<=T_MAX;t+=10){ const L=legAt(id,t);
@@ -169,6 +170,7 @@ eval(fs.readFileSync('_state.js','utf8'));
 const MELEE=[
  {a:"legrand",b:"lang",from:"07:50",to:"08:55",refs:['FORMATIONS.legrand.track["2"].act','FORMATIONS.lang.track["2"].act'],why:"the fight for Sokolnitz village: Legrand's battalions in it, Langeron's column storming it"},
  {a:"friant",b:"lang",from:"10:00",to:"11:45",refs:['FORMATIONS.friant.track["5"].act','FORMATIONS.lang.track["2"].act'],why:"Lochet's and Kister's brigades take and retake Sokolnitz against Langeron's column"},
+ /* to 11:15 until 29 December 2026: Langeron has Kamensky hold the heights until past noon (#136), and the drawing needs it until 12:50; the owner's word for it as it stands, 31 December 2026 (CHANGELOG.md, the release audit) */
  {a:"sthilaire",b:"kamensky",from:"09:10",to:"12:55",refs:['FORMATIONS.sthilaire.track["4"].act','FORMATIONS.kamensky.track["4"].act','FORMATIONS.kamensky.track["5"].act'],why:"the fight for the Pratzeberg's crest: Saint-Hilaire fights off Kamensky's brigade"},
  {a:"sthilaire",b:"kollo",from:"10:05",to:"10:30",refs:['FORMATIONS.kollo.track["4"].act','FORMATIONS.sthilaire.track["4"].act'],why:"Jurczek's Austrians attack the summit Saint-Hilaire holds"},
  {a:"nansouty",b:"lich",from:"10:40",to:"11:30",refs:['FORMATIONS.lich.track["5"].act','PHASES[#5].lede'],why:"the cavalry collision: Liechtenstein's charge met by Nansouty's cuirassiers, and his repulse"},

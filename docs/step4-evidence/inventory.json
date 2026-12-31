@@ -26,10 +26,10 @@
  "byClaim": {
   "interpretation (by class)": 73,
   "interpretation": 109,
-  "attributed": 234,
-  "disputed": 124,
+  "attributed": 233,
+  "disputed": 126,
   "uncertain": 6,
-  "fact": 185,
+  "fact": 184,
   "design": 10,
   "derived": 26
  },
@@ -291,7 +291,7 @@
    "file": "data.js",
    "line": 68,
    "label": null,
-   "text": "Langeron and Przybyszewski attack Sokolnitz village and its castle. On the plateau the 4th Column, ordered to follow the others down, is still standing still: Liechtenstein's cavalry has cut across its line of march. A gap opens between it and the 3rd Column.",
+   "text": "Langeron and Przybyszewski attack Sokolnitz and its castle. On the plateau the 4th Column, which was to follow them down, still stands: in Mikhailovsky-Danilevsky cavalry crosses its path, then Kutuzov keeps it there. A gap opens between it and the 3rd Column.",
    "claim": "interpretation",
    "by": [
     {
@@ -312,14 +312,20 @@
     {
      "src": "mikhailovsky1844",
      "at": "p. 181",
-     "rd": "md1844.p181.ninth-hour",
-     "side": "the cavalry's crossing holds up the 4th Column"
+     "rd": "md1844.p181.fourth-column",
+     "side": "the cavalry holds up the 4th Column at first, then Kutuzov does not move"
     },
     {
      "src": "stutterheim1806de",
      "at": "pp. 60-61",
      "rd": "stut1806de.p60-61.ninehours",
      "side": "the 4th Column ordered off only later, to give the others time"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "p. 230",
+     "rd": "kutuzov1951.p230.miloradovich-eight",
+     "side": "Miloradovich sets out at eight"
     },
     {
      "src": "materialien1806",
@@ -991,7 +997,7 @@
    "file": "data.js",
    "line": 102,
    "label": null,
-   "text": "Grand Duke Constantine commits the Guard, which Stutterheim calls the reserve of the Allied right, against the French on the plateau. In Mikhailovsky-Danilevsky the Guard infantry overthrows the first two French columns with the bayonet; in Schönhals the Life Guard Horse cuts down a battalion of the 4th Line and a light battalion of the 24th and takes the 4th's eagle, which an Allied official report, first printed in the Materialien of 1806, calls the only trophy of the day; who took it is disputed (the Life Guard Horse in Stutterheim, the Chevalier Guards in Marbot). Bessières brings up the Guard cavalry and Rapp charges with the chasseurs and Mamelukes; a division of Bernadotte's corps, Drouet's by his own memoir as Sokolov quotes it, meets the attack, though Thiébault counts I Corps' 2nd division among the troops that took no part.",
+   "text": "Grand Duke Constantine commits the Guard, which Stutterheim calls the reserve of the Allied right, against the French on the plateau. In Mikhailovsky-Danilevsky the Guard infantry overthrows the first two French columns with the bayonet; in Schönhals the Life Guard Horse cuts down a battalion of the 4th Line and a light battalion of the 24th and takes the 4th's eagle, which an Allied official report, first printed in the Materialien of 1806, calls the only trophy of the day; its captor is disputed (the Life Guard Horse in Stutterheim, Chevalier Guards and cuirassiers in Marbot). Bessières brings up the Guard cavalry and Rapp charges with the chasseurs and Mamelukes; a division of Bernadotte's corps, Drouet's by his own memoir as Sokolov quotes it, meets the attack, though Thiébault counts I Corps' 2nd division among the troops that took no part.",
    "claim": "disputed",
    "by": [
     {
@@ -1019,7 +1025,8 @@
     {
      "src": "marbot1891",
      "at": "t. I, p. 260",
-     "rd": "marbot1891.p260.eagle"
+     "rd": "marbot1891.p260.eagle",
+     "side": "the Chevalier Guards and the Grand Duke's cuirassiers took the eagle (Marbot)"
     },
     {
      "src": "mikhailovsky1846",
@@ -1259,7 +1266,7 @@
    "file": "data.js",
    "line": 113,
    "label": null,
-   "text": "With the plateau secure and the Allied right pushed back beyond Blasowitz, Napoleon turns his centre to the right. Saint-Hilaire and Vandamme come down off the heights onto the back of Buxhowden's three columns, supported by the Guard and the grenadier division, while Davout resumes the offensive from the west. Przybyszewski's column, caught between them in Sokolnitz, is surrounded.",
+   "text": "With the plateau secure and the Allied right pushed back beyond Blasowitz, Napoleon turns his centre to the right. Saint-Hilaire and Vandamme come down off the heights onto the back of Buxhowden's three columns, the Guard and the grenadiers behind them, while Davout resumes the offensive from the west. Przybyszewski's column, caught between them in Sokolnitz, is surrounded.",
    "claim": "interpretation",
    "by": [
     {
@@ -1379,7 +1386,7 @@
    "file": "data.js",
    "line": 120,
    "label": null,
-   "text": "By the afternoon two ways out for the Allied left run south: past Augezd, and over the narrow dam between the frozen meres. This map reads them as ways left open, and the retreat the disposition ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. French guns on the heights fire down on the ice. The 30th Bulletin claimed twenty thousand Russians drowned here; Schönhals, on the Telnitz priest's word, has sixty to at most a hundred. General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained; Napoleon's 36th Bulletin, two days earlier, has forty guns and 'a great quantity of corpses'. Napoleon comes to the chapel of St Anthony above Augezd (Schönhals).",
+   "text": "By the afternoon two ways out for the Allied left run south: past Augezd, and over the narrow dam between the frozen meres. This map reads them as ways left open, and the retreat the disposition ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. French guns on the heights fire down on the ice. The 30th Bulletin claimed twenty thousand Russians drowned here, Thiébault three to four thousand, Langeron 'many'; Schönhals, on the Telnitz priest's word, has sixty to at most a hundred. From the drained pond near Augezd General Suchet's report of 16 December 1805, in Sokolov, has thirty-six guns, 138 horses and three bodies; Napoleon's 36th Bulletin, two days earlier, forty guns and 'a great quantity of corpses'. Napoleon comes to the chapel of St Anthony above Augezd (Schönhals).",
    "claim": "disputed",
    "by": [
     {
@@ -1387,6 +1394,18 @@
      "at": "p. 121",
      "rd": "materialien1806.p121.zusatz15",
      "side": "twenty thousand drowned (the 30th Bulletin, quoted)"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 466",
+     "rd": "thieb.p466.ice",
+     "side": "three to four thousand"
+    },
+    {
+     "src": "langeron1900",
+     "at": "memoirs, scan p. 38",
+     "rd": "langeron1900.p38.drowned",
+     "side": "many, in the Menitz ponds"
     },
     {
      "src": "schoenhals1873",
@@ -1570,7 +1589,7 @@
    "file": "data.js",
    "line": 126,
    "label": "c. 16:30",
-   "text": "Organised resistance ends, by this map's reckoning after Sokolov's end of the firing in the north; the accounts end the fighting from the Bulletin's victory decided at one to Mikhailovsky-Danilevsky's last shots between five and six. Bagration sets off for Austerlitz, by this map's reckoning; Mikhailovsky-Danilevsky has him still at Rausnitz at dusk, and Schönhals has him set off about six. The Guard stands before Austerlitz.",
+   "text": "Organised resistance ends, by this map's reckoning after Sokolov's end of the firing in the north; the accounts end the fighting from the Bulletin's victory decided at one to Mikhailovsky-Danilevsky's last shots between five and six. Bagration sets off for Austerlitz, by this map's reckoning; Mikhailovsky-Danilevsky has him still at Rausnitz at dusk, and Schönhals has him set off about six. The Guard stands before Austerlitz in Kutuzov's report, behind it in Mikhailovsky-Danilevsky.",
    "claim": "disputed",
    "by": [
     {
@@ -1595,7 +1614,7 @@
      "src": "mikhailovsky1844",
      "at": "pp. 205-206",
      "rd": "md1844.p205-206.dusk",
-     "side": "the last shots between five and six"
+     "side": "the last shots between five and six; the Guard behind Austerlitz"
     },
     {
      "src": "corr11_1863",
@@ -1616,7 +1635,8 @@
     {
      "src": "kutuzov1951",
      "at": "p. 259",
-     "rd": "kutuzov1951.p259.guard-austerlitz-height"
+     "rd": "kutuzov1951.p259.guard-austerlitz-height",
+     "side": "the Guard before Austerlitz (Kutuzov)"
     },
     {
      "src": "stutterheim1806de",
@@ -1641,7 +1661,7 @@
    "file": "data.js",
    "line": 130,
    "label": null,
-   "text": "The figures for the losses differ widely. Mikhailovsky-Danilevsky has the Russians lose up to 21,000 killed, wounded and taken and 133 guns; Schönhals has 5,922 Austrians lost, about 15,000 Russian prisoners and 5,000 to 6,000 killed and wounded; an unsigned official report, first printed in the Materialien of 1806, has 3,000 to 4,000 killed and wounded and 8,000 to 10,000 prisoners. Kutuzov's return has 19,886 killed or missing, 4,579 of whom came back. The French reports, as Sokolov gives them, count 1,305 killed, 6,940 wounded and 573 taken or missing; Sokolov himself puts the French loss at nine to nine and a half thousand. Austria signs at Pressburg on 26 December. The Confederation of the Rhine follows in July, and on 6 August 1806 Francis II lays down the imperial crown, ending the Holy Roman Empire.",
+   "text": "The loss figures differ widely. Mikhailovsky-Danilevsky has the Russians lose up to 21,000 killed, wounded and taken and 133 guns; Schönhals has 5,922 Austrians lost, about 15,000 Russian prisoners and 5,000 to 6,000 killed and wounded; an unsigned official report, first printed in the Materialien of 1806, has 3,000 to 4,000 killed and wounded and 8,000 to 10,000 prisoners. Kutuzov's return adds up to 19,886 killed or missing, 4,579 of whom came back. The French reports, in Sokolov, count 1,305 killed, 6,940 wounded and 573 taken or missing; Sokolov himself puts the French loss at 9,000 to 9,500 and the Allied at 30,000 to 35,000. Austria signs at Pressburg on 26 December. The Confederation of the Rhine follows in July, and on 6 August 1806 Francis II lays down the imperial crown, ending the Holy Roman Empire.",
    "claim": "disputed",
    "by": [
     {
@@ -1672,7 +1692,13 @@
      "src": "sokolov2006",
      "at": "t. II, p. 79",
      "rd": "sokolov2006.p79.french-killed",
-     "side": "nine to nine and a half thousand (Sokolov)"
+     "side": "nine to nine and a half thousand French (Sokolov)"
+    },
+    {
+     "src": "sokolov2006",
+     "at": "t. II, p. 78",
+     "rd": "sokolov2006.p78.allied-losses",
+     "side": "thirty to thirty-five thousand Allied (Sokolov)"
     },
     {
      "src": "kutuzov1951",
@@ -1721,8 +1747,8 @@
    "file": "data.js",
    "line": 133,
    "label": "After dark",
-   "text": "Napoleon rides over the field and has the wounded taken up (Savary, who was with him; the 31st Bulletin). No account gives the hour.",
-   "claim": "fact",
+   "text": "Napoleon rides over the field and has the wounded taken up (Savary, who was with him; the 31st Bulletin), until about ten in Ségur.",
+   "claim": "attributed",
    "by": [
     {
      "src": "savary1828",
@@ -1733,6 +1759,11 @@
      "src": "corr11_1863",
      "at": "no. 9546, p. 458",
      "rd": "corr11_1863.p458.bulletin31-ride"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, pp. 474-475",
+     "rd": "segur1877.p474-475.night-ride"
     }
    ]
   },
@@ -10945,18 +10976,32 @@
    "file": "data.js",
    "line": 721,
    "label": null,
-   "text": "Stands on the height before Austerlitz in sight of the enemy, almost until midnight (Kutuzov's report)",
-   "claim": "attributed",
+   "text": "Stands before Austerlitz almost until midnight (Kutuzov's report); behind the town at dusk in Mikhailovsky-Danilevsky",
+   "claim": "disputed",
    "by": [
     {
      "src": "kutuzov1951",
      "at": "p. 259",
-     "rd": "kutuzov1951.p259.guard-austerlitz-height"
+     "rd": "kutuzov1951.p259.guard-austerlitz-height",
+     "side": "before Austerlitz until near midnight"
     },
     {
      "src": "mikhailovsky1844",
      "at": "p. 205",
-     "rd": "md1844.p205-206.dusk"
+     "rd": "md1844.p205-206.dusk",
+     "side": "behind Austerlitz at dusk"
+    },
+    {
+     "src": "schoenhals1822",
+     "at": "p. 298",
+     "rd": "schoenhals1822.p298.neudorf",
+     "side": "behind Austerlitz that evening"
+    },
+    {
+     "src": "kutuzov1951",
+     "at": "no. 236, p. 229",
+     "rd": "kutuzov1951.p229.bagration-night",
+     "side": "behind Austerlitz at night (Bagration)"
     }
    ]
   },
@@ -11085,7 +11130,7 @@
    "file": "data.js",
    "line": 728,
    "label": null,
-   "text": "The Guard cavalry takes the eagle of the 4th Line (the Life Guard Horse in Stutterheim and an Allied report of 1806, the Chevalier Guards in Marbot). The Chevalier Guard's charge is then broken by Bessières and Rapp; Prince Repnin captured",
+   "text": "The Guard cavalry takes the eagle of the 4th Line (the Life Guard Horse in Stutterheim and an Allied report of 1806, Chevalier Guards and cuirassiers in Marbot). The Chevalier Guard's charge is then broken by Bessières and Rapp; Prince Repnin captured",
    "claim": "disputed",
    "by": [
     {
@@ -11098,7 +11143,7 @@
      "src": "marbot1891",
      "at": "t. I, p. 260",
      "rd": "marbot1891.p260.eagle",
-     "side": "the Chevalier Guards took it"
+     "side": "the Chevalier Guards and the Grand Duke's cuirassiers took it"
     },
     {
      "src": "materialien1806",
@@ -11114,18 +11159,26 @@
    "file": "data.js",
    "line": 731,
    "label": null,
-   "text": "Stands with the Guard infantry before Austerlitz, almost until midnight (Kutuzov's report)",
-   "claim": "attributed",
+   "text": "With the Guard infantry before Austerlitz almost until midnight (Kutuzov's report); behind the town at dusk in Mikhailovsky-Danilevsky",
+   "claim": "disputed",
    "by": [
     {
      "src": "kutuzov1951",
      "at": "p. 259",
-     "rd": "kutuzov1951.p259.guard-austerlitz-height"
+     "rd": "kutuzov1951.p259.guard-austerlitz-height",
+     "side": "before Austerlitz until near midnight"
     },
     {
      "src": "mikhailovsky1844",
      "at": "p. 205",
-     "rd": "md1844.p205-206.dusk"
+     "rd": "md1844.p205-206.dusk",
+     "side": "behind Austerlitz at dusk"
+    },
+    {
+     "src": "schoenhals1822",
+     "at": "p. 298",
+     "rd": "schoenhals1822.p298.neudorf",
+     "side": "behind Austerlitz that evening"
     }
    ]
   },
@@ -12907,7 +12960,7 @@
    "file": "data.js",
    "line": 835,
    "label": null,
-   "text": "French gunners did fire on the ice, and some men died there. The mass drowning is the 30th Bulletin's claim, twenty thousand; Marbot's memoirs tell of thousands drowned, Thiébault's of three to four thousand and Lejeune's of more than six thousand; Stutterheim (1806) has some die in the pond, and Schönhals, on the Telnitz priest's word, sixty to at most a hundred, calling the mass drowning a French exaggeration. Suchet's count from the drained pond, three bodies, is by inference a minimum; the 36th Bulletin has 'a great quantity'. This map reads the Bulletin's figure as propaganda and the catastrophe as encirclement rather than drowning: an interpretation.",
+   "text": "French gunners did fire on the ice, and some men died there. The mass drowning is the 30th Bulletin's claim, twenty thousand; Marbot's memoirs tell of thousands drowned, Thiébault's of three to four thousand and Lejeune's of more than six thousand; Langeron has many drown in the Menitz ponds; Stutterheim (1806) has some die in the pond, and Schönhals, on the Telnitz priest's word, sixty to at most a hundred, calling the mass drowning a French exaggeration. Suchet's count from the drained pond, three bodies, is by inference a minimum; the 36th Bulletin has 'a great quantity'. This map reads the Bulletin's figure as propaganda and the catastrophe as encirclement rather than drowning: an interpretation.",
    "claim": "disputed",
    "by": [
     {
@@ -12927,6 +12980,12 @@
      "at": "t. I, pp. 39-40",
      "rd": "lejeune.p39-40.augezd-ice",
      "side": "more than six thousand"
+    },
+    {
+     "src": "langeron1900",
+     "at": "memoirs, scan p. 38",
+     "rd": "langeron1900.p38.drowned",
+     "side": "many, in the Menitz ponds"
     },
     {
      "src": "stutterheim1806de",
@@ -14154,7 +14213,7 @@
    "file": "analysis.js",
    "line": 45,
    "label": null,
-   "text": "Grand Duke Constantine threw the Guard, which Stutterheim calls the reserve of the Allied right, at the French on the plateau. In Mikhailovsky-Danilevsky the Guard infantry overthrew the first two French columns with the bayonet; in Schönhals the Life Guard Horse cut down a battalion of the 4th Line and a light battalion of the 24th and took the 4th's eagle, which an Allied official report, first printed in the Materialien of 1806, calls the only trophy of the day; its taker is disputed (the Life Guard Horse in Stutterheim, the Chevalier Guards in Marbot). The French Guard horse charged before this, under Bessières (Stutterheim), or after, Rapp leading (Ségur); a division of Bernadotte's corps, Drouet's by his own memoir as Sokolov quotes it, met the attack, though Thiébault counts I Corps' 2nd division among the troops that took no part. Prince Repnin was taken prisoner.",
+   "text": "Grand Duke Constantine threw the Guard, which Stutterheim calls the reserve of the Allied right, at the French on the plateau. In Mikhailovsky-Danilevsky the Guard infantry overthrew the first two French columns with the bayonet; in Schönhals the Life Guard Horse cut down a battalion of the 4th Line and a light battalion of the 24th and took the 4th's eagle, which an Allied official report, first printed in the Materialien of 1806, calls the only trophy of the day; its taker is disputed (the Life Guard Horse in Stutterheim, Chevalier Guards and cuirassiers in Marbot). The French Guard horse charged before this, under Bessières (Stutterheim), or after, Rapp leading (Ségur); a division of Bernadotte's corps, Drouet's by his own memoir as Sokolov quotes it, met the attack, though Thiébault counts I Corps' 2nd division among the troops that took no part. Prince Repnin was taken prisoner.",
    "claim": "disputed",
    "by": [
     {
@@ -14200,7 +14259,8 @@
     {
      "src": "marbot1891",
      "at": "t. I, p. 260",
-     "rd": "marbot1891.p260.eagle"
+     "rd": "marbot1891.p260.eagle",
+     "side": "the Chevalier Guards and the Grand Duke's cuirassiers took the eagle (Marbot)"
     },
     {
      "src": "stutterheim1806fr",
@@ -14325,7 +14385,7 @@
    "file": "analysis.js",
    "line": 60,
    "label": null,
-   "text": "This map reads two ways left to the Allied left: south past Augezd, until the French took the village, and the narrow dam between the two meres to Satschan, both under French guns; and the retreat the disposition had ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. Some formations broke south across the frozen water. The 30th Bulletin claimed twenty thousand drowned; General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained; Napoleon's 36th Bulletin has forty guns and 'a great quantity of corpses'. The catastrophe was real; this map reads it as encirclement rather than drowning, an interpretation.",
+   "text": "This map reads two ways left to the Allied left: south past Augezd, until the French took the village, and the narrow dam between the two meres to Satschan, both under French guns; and the retreat the disposition had ordered for the left, by the Turas wood, Kobelnitz and Puntowitz, as running through ground the French held. Some formations broke south across the frozen water. The 30th Bulletin claimed twenty thousand drowned, Thiébault three to four thousand, Langeron 'many', Schönhals at most a hundred; from the drained pond near Augezd General Suchet's report of 16 December 1805, in Sokolov, has thirty-six guns, 138 horses and three bodies, Napoleon's 36th Bulletin forty guns and 'a great quantity of corpses'. The catastrophe was real; this map reads it as encirclement rather than drowning, an interpretation.",
    "claim": "disputed",
    "by": [
     {
@@ -14333,6 +14393,18 @@
      "at": "p. 121",
      "rd": "materialien1806.p121.zusatz15",
      "side": "twenty thousand drowned (the 30th Bulletin, quoted)"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 466",
+     "rd": "thieb.p466.ice",
+     "side": "three to four thousand"
+    },
+    {
+     "src": "langeron1900",
+     "at": "memoirs, scan p. 38",
+     "rd": "langeron1900.p38.drowned",
+     "side": "many, in the Menitz ponds"
     },
     {
      "src": "schoenhals1873",
@@ -18300,7 +18372,7 @@
    "file": "analysis.js",
    "line": 358,
    "label": null,
-   "text": "The 30th Bulletin claimed twenty thousand drowned; Schönhals calls the mass drowning a French exaggeration and, on the Telnitz priest's word, puts it at sixty to at most a hundred. General Suchet's report of 16 December 1805, as Sokolov quotes it, has thirty-six guns, 138 horses and three bodies taken from the pond near Augezd when it was drained, by inference a lower bound, not the toll; Napoleon's 36th Bulletin, two days earlier, has forty guns and 'a great quantity of corpses'. This map reads the catastrophe as encirclement rather than drowning, an interpretation.",
+   "text": "The 30th Bulletin claimed twenty thousand drowned, Thiébault three to four thousand; Langeron has many drown in the Menitz ponds, and many of Przybyszewski's men by Sokolnitz and Kobelnitz. Schönhals calls the mass drowning a French exaggeration: sixty to at most a hundred, on the Telnitz priest's word. From the drained pond near Augezd General Suchet's report of 16 December 1805, in Sokolov, has thirty-six guns, 138 horses and three bodies, by inference a lower bound; Napoleon's 36th Bulletin, two days earlier, forty guns and 'a great quantity of corpses'. This map reads the catastrophe as encirclement rather than drowning, an interpretation.",
    "claim": "disputed",
    "by": [
     {
@@ -18308,6 +18380,18 @@
      "at": "p. 121",
      "rd": "materialien1806.p121.zusatz15",
      "side": "twenty thousand drowned (the 30th Bulletin, quoted)"
+    },
+    {
+     "src": "thiebault3_1894",
+     "at": "t. III, p. 466",
+     "rd": "thieb.p466.ice",
+     "side": "three to four thousand"
+    },
+    {
+     "src": "langeron1900",
+     "at": "memoirs, scan p. 38",
+     "rd": "langeron1900.p38.drowned",
+     "side": "many, in the Menitz ponds and by Sokolnitz and Kobelnitz"
     },
     {
      "src": "schoenhals1873",
@@ -18647,7 +18731,7 @@
    "file": "analysis.js",
    "line": 379,
    "label": null,
-   "text": "Napoleon rides over the field after dark, hour unknown",
+   "text": "Napoleon rides over the field after dark",
    "claim": "fact",
    "by": [
     {
@@ -18668,7 +18752,7 @@
    "file": "analysis.js",
    "line": 381,
    "label": null,
-   "text": "He comes back along the line where the regiments fought, has all with him keep silent so as to hear the wounded, and gets down to them (Savary, who was with him). No account gives the hour: the interval shown is only this map's 'after dark', and the ride is not drawn.",
+   "text": "He comes back along the line where the regiments fought, has all with him keep silent so as to hear the wounded, and gets down to them (Savary, who was with him). Ségur has it end about ten, at Posoritz; the interval shown is this map's, and the ride is not drawn.",
    "claim": "attributed",
    "by": [
     {
@@ -18684,7 +18768,7 @@
     {
      "src": "segur1877",
      "at": "t. II, pp. 474-475",
-     "rd": "segur1877.p474-475.four-ten"
+     "rd": "segur1877.p474-475.night-ride"
     }
    ]
   },
@@ -18916,7 +19000,7 @@
    "file": "analysis.js",
    "line": 410,
    "label": null,
-   "text": "At about a quarter to nine Saint-Hilaire and Vandamme climb out of the fog onto a plateau the Allies are leaving. Two divisions, the Guard held back, against a column still filing off the heights.",
+   "text": "Between eight and nine Saint-Hilaire and Vandamme climb out of the fog onto a plateau the Allies are leaving. Two divisions, the Guard held back, against a column still filing off the heights.",
    "claim": "interpretation",
    "by": [
     {

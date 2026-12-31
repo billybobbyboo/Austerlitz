@@ -7357,3 +7357,47 @@ Read there and not applied:
 - **does not settle**: when the snow began: he has it as they go back through Austerlitz, after dark; Langeron, in the south, has it fall from about three (S18.4).
 - **bears on**: PHASES[#8].events[3].
 - **status**: read on the page image in the history audit (HJ.26) and again, word for word, on 30 December 2026 for this task, by machine readers. Not read by a person.
+
+## S20: the release audit's corrections (31 December 2026)
+
+What the release audit of 30 December 2026 (`docs/release-audit-2026-12/README.md`) found the texts to have wrong or to leave out, and its readings: two passages that stood in the register only in part (S11.26, S18.4) and one that its second reader had noted without an entry of its own (C5.23). The other corrections rest on entries already here: C1.9 (Kutuzov does not move), C1.31 (Marbot's two regiments), C2.12, S11.27 and S19.3 (the Guard behind Austerlitz), C3.37 (neither the Guard infantry nor the grenadiers in action), S10.19 (the return's ranks) and `docs/step2-evidence/readings.md` 4.8 (Thiébault's three to four thousand).
+Every reader was a machine reader: nothing here was read by a person.
+
+Found there and not applied, as no text is wrong by it:
+
+- **Where Przybyszewski was taken**: the map's "near Kobelnitz" is Mikhailovsky-Danilevsky's and, as "probably", the court's; he himself names Slapanitz and his adjutant the Sokolnitz castle (S19.5, S19.6). It stands in the claim's note only.
+- **The left at Neudorf "at night"** in Mikhailovsky-Danilevsky (p. 205), where the map has it by about four, after Stutterheim.
+- **The fight in Pratzen village**: no source gives its hour, which the event's text says and its label does not.
+
+### S20.1 `segur1877.p474-475.night-ride`
+
+- **source**: `segur1877`, t. II, pp. 474-475 (leaves n495, n496); images: https://archive.org/download/histoireetmmoir06sggoog/page/n495.jpg, https://archive.org/download/histoireetmmoir06sggoog/page/n496.jpg
+- **quote** (read on: page image): (p. 474) « Vers quatre heures la bataille était finie » [...] (p. 475) « puis, quittant les lacs, il revint de notre droite à notre gauche, jusque sur la route d'Olmutz. Dans ce trajet sur toute la ligne de bataille jonchée de blessés, comme il s'arrêtait à chacun d'eux, la nuit le surprit. » [...] « Il recommanda le silence, afin de pouvoir entendre les gémissements de nos malheureux soldats mutilés » [...] « Enfin, vers dix heures du soir, arrivé ainsi, de blessé en blessé et presqu'à tâtons, sur la route d'Olmutz, au point où s'embranche celle d'Austerlitz, il y passa la nuit dans la pauvre maison de poste de Posorsitz. »
+- **translation**: (p. 474) "Towards four the battle was over" [...] (p. 475) "then, leaving the lakes, he came back from our right to our left, as far as the Olmütz road. On this way along the whole line of battle, strewn with wounded, as he stopped at each of them, night overtook him. [...] He asked for silence, so as to be able to hear the groans of our unhappy maimed soldiers [...] At last, towards ten in the evening, having come thus from wounded man to wounded man and almost groping, onto the Olmütz road, at the point where the Austerlitz road branches off, he spent the night there in the poor post-house of Posoritz."
+- **grade**: B (an officer of the household, there; written much later, and in part close to Savary's words, S19.7). **label**: fact (what he says).
+- **settles**: that one account gives the ride its end, about ten at night, and its way: from the meres to the Olmütz road. The map said that no account gave an hour (`EVENTS[#field-ride]`, `PHASES[#9].events[1]`, 30 December 2026): that was wrong.
+- **does not settle**: the hour it began, beyond "after four" and before nightfall; how far it is independent of Savary.
+- **bears on**: EVENTS[#field-ride].n; EVENTS[#field-ride].why; PHASES[#9].events[1].
+- **status**: read on the page image by the release audit's history reader, 30 December 2026, and again by a second machine reader, 31 December 2026. Not read by a person.
+
+### S20.2 `langeron1900.p38.drowned`
+
+- **source**: `langeron1900`, memoirs, scan p. 38; image: https://commons.wikimedia.org/w/index.php?title=File:%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D1%80%D0%B0%D1%84%D0%B0_%D0%9B%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BD%D0%B0_%D0%BE%D0%B1_%D0%90%D1%83%D1%81%D1%82%D0%B5%D1%80%D0%BB%D0%B8%D1%86%D0%BA%D0%BE%D0%BC_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8.pdf&page=38
+- **quote** (read on: page image): «Два эскадрона С.-Петербургскаго драгунскаго полка и сотня казаковъ Исаева потеряли всѣхъ своихъ лошадей въ прудахъ Менница, въ которыхъ утонуло много бѣглецовъ. Пруды эти были замерзшими, но ледъ проломился. То же самое произошло около Сокольница и Кобельница на другихъ прудахъ, гдѣ погибло много офицеровъ и солдатъ колонны Прибышевскаго.»
+- **translation**: "Two squadrons of the St Petersburg dragoon regiment and a hundred of Isayev's Cossacks lost all their horses in the ponds of Menitz, in which many fugitives drowned. These ponds were frozen, but the ice broke. The same happened by Sokolnitz and Kobelnitz on other ponds, where many officers and soldiers of Przybyszewski's column perished."
+- **grade**: B (his memoirs, written at the end of 1826, in a Russian translation; he was on the field, by Augezd, and does not say that he saw it). **label**: disputed (how many drowned: the Bulletin's twenty thousand, Thiébault's three to four thousand, Schönhals's hundred at most).
+- **settles**: that a Russian general of the left wing has many drown, and in two places: the Menitz ponds, and those by Sokolnitz and Kobelnitz.
+- **does not settle**: any number; the Satschan mere, which he does not name here.
+- **bears on**: PHASES[#8].lede; EVENTS[#ice].why; ANALYSIS[#collapse].text; FEATURES[#satschan].story.
+- **status**: read on the page image by the release audit's history reader, 30 December 2026, and again on an enlargement by a second machine reader, 31 December 2026. Not read by a person.
+
+### S20.3 `sokolov2006.p78.allied-losses`
+
+- **source**: `sokolov2006`, t. II, p. 78 (leaf n77); image: https://archive.org/download/1799-1805-.-ii/page/n77.jpg
+- **quote** (read on: page image): «можно оценить совокупные потери союзников при Аустерлице в 30—35 тыс. человек»
+- **translation**: "the total losses of the Allies at Austerlitz can be put at 30,000 to 35,000 men"
+- **grade**: B (a modern historian, from the Russian and Austrian archives). **label**: disputed (the losses).
+- **settles**: Sokolov's own figure for the Allied loss, beside his figure for the French (`sokolov2006.p79.french-killed`), which alone the map gave.
+- **does not settle**: how much of it is men who later came back, whom he counts as lost for the time.
+- **bears on**: PHASES[#9].lede.
+- **status**: noted by C5.23's source skeptic, 14 October 2026; read on the page image by the release audit's history reader, 30 December 2026, and again by a second machine reader, 31 December 2026. Not read by a person.

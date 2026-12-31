@@ -64,7 +64,7 @@
   "event end dispute @15:00": "7998f240a031",
   "event end dispute @16:30": "7998f240a031",
   "event face-about @09:15": "ede6760d5fca",
-  "event field-ride @17:00-18:00": "5b683991a418",
+  "event field-ride @17:00-18:00": "7b0703ebfce9",
   "event guard-attack @11:00-13:00": "b2b74feff295",
   "event guard-attack dispute @12:00": "188ccadac119",
   "event guard-attack dispute @13:00": "188ccadac119",
@@ -189,13 +189,12 @@
   "timeline 8: French guns fire on the @14:30": "2152674b25f4",
   "timeline 8: French guns fire on the @15:00": "2152674b25f4",
   "timeline 8: Night begins to fall, with wet snow (Langeron). @16:00": "b4f82e573b22",
-  "timeline 8: Organised resistance ends, by this map's @16:30": "f96d9d7e61c1",
+  "timeline 8: Organised resistance ends, by this map's @16:30": "2ebd67a03995",
   "timeline 8: Vandamme gains the height above @14:30": "820d03c464bb",
   "timeline 8: What is left of Langeron's column @15:30": "86a94369577d",
   "timeline 9: Bagration is behind Austerlitz @18:00": "7b48bf1b331d",
   "tour 4 x @04:00": "ec45ba0ffb5d",
   "tour 4 x @07:00": "ec45ba0ffb5d",
-  "tour 4 x @07:25": "ec45ba0ffb5d",
-  "tour 6 x @08:45": "60b161d786b0"
+  "tour 4 x @07:25": "ec45ba0ffb5d"
  }
 }
