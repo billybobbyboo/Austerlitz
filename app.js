@@ -7595,6 +7595,8 @@ var LABELS={
   /* decision 203 (b), roadmap step 4b part C: the drawer dossier's button to the claims index, and the head of the sheet it opens: the
      statements that dossier tags; a terrain line's note (world.js TERRAIN_LINES) is not among the inventoried statements, so not yet checked */
   dossier:{sourced:"How this is sourced", here:"Tagged in this dossier",
+    /* what a formation does: the card's row while its last words hold, and after (actHolds); goingOn and since, the same two in the full dossier's list. %c the clock, or a phase's hours */
+    doing:"Doing now", last:"Last recorded, from %c", goingOn:"continuing from %c", since:"last recorded, from %c",
     /* the December 2026 roadmap's PR 3 (MA-17): the full dossier's parts, in order, and the day-track's heading above them */
     parts:{now:"Now", day:"Its day", dress:"Strength and dress", sources:"Sources"}, index:"In this dossier", back:"Back to %c", track:"Its day on the map", trackAgg:"Its formations\u2019 days",
     works:"The works its statements rest on", noWorks:"None of its checked statements names a work read here.",
@@ -9364,7 +9366,7 @@ function compactCard(id){
      say the reading's sentence, as "Where" does: their texts say where it is and what it does now (until WP-05 they were shown, the place
      withheld two rows below undone in prose) */
   var hidAct=!!(f.track&&readHidden(id));
-  if(s2&&s2.act) body+=row("Doing now", hidAct?esc(readUnknown()):esc(s2.act)+claimTag(trackRef(id,s2.actPhase,"act")));
+  if(s2&&s2.act) body+=row(hidAct||actHolds(id,s2,textPhase(id,clock))?LABELS.dossier.doing:LABELS.dossier.last.replace("%c",fmtClock(PHASES[s2.actPhase].t0)), hidAct?esc(readUnknown()):esc(s2.act)+claimTag(trackRef(id,s2.actPhase,"act")));
   if(wt&&f.track[wt.ph].act) body+=row("From "+esc(fmtClock(wt.w[0])), hidAct?esc(readUnknown()):esc(f.track[wt.ph].act)+claimTag(trackRef(id,wt.ph,"act")));
   if(s2) body+=objRow(id);
   body+=posRow(id,true);   /* roadmap step 2 (D-6): an aggregate's midpoint, tagged derived */
@@ -9550,10 +9552,10 @@ function dossierFormation(id){
     /* the final audits' Stage 6 (decision 312 (a)): under a reading that does not know it, its earlier act too says the reading's sentence (until Stage 6 it
        named where the formation had been; "now" and "next" say it since WP-05, CL-SIM-05) */
     h+='<li class="past"><b>'+(prev&&prev.act?esc(PHASES[Math.max(0,tp-1)].clock):"—")+'</b><span>'+
-        (hidAct&&prev&&prev.act?esc(readUnknown()):prev&&prev.act?esc(prev.act)+claimTag(trackRef(id,prev.actPhase,"act")):"No earlier action recorded.")+'</span></li>';
+        (hidAct&&prev&&prev.act?esc(readUnknown()):prev&&prev.act?esc(prev.act)+claimTag(trackRef(id,prev.actPhase,"act"))+(prev.actPhase<tp-1?actNote(id,prev,tp-1):""):"No earlier action recorded.")+'</span></li>';
     h+='<li class="now"><b>'+esc(PHASES[curPhase].clock)+'</b><span>'+(hidAct?esc(readUnknown()):
         (s&&s.act?esc(s.act)+claimTag(trackRef(id,s.actPhase,"act")):"Position unchanged.")+
-        (s&&s.act&&s.actPhase<curPhase?' <i>(continuing from '+esc(PHASES[s.actPhase].clock)+')</i>':''))+'</span></li>';
+        (s&&s.act&&s.actPhase<curPhase?actNote(id,s,tp):''))+'</span></li>';
     h+='<li class="next"><b>'+(nx?(nx.from!==undefined?"From "+esc(fmtClock(nx.from)):esc(PHASES[nx.i].clock)):"—")+'</b><span>'+
         (hidAct&&nx?esc(readUnknown()):nx?esc(nx.act)+(nx.ref?claimTag(nx.ref):""):"No further change recorded in this reconstruction.")+'</span></li>';
     h+='</ol>';
@@ -9723,6 +9725,11 @@ function trackRef(id,ph,field){ return 'FORMATIONS.'+id+'.track["'+ph+'"].'+fiel
    garrison holds all day. Until 31 December 2026 the last one stated was shown, however old: after dark the Russian Guard's was still "Retake the plateau" (the
    release audit, docs/release-audit-2026-12/README.md, row 12; the owner's word) */
 function objPhaseOf(id,ph){ var t=FORMATIONS[id].track; for(var i=ph;i>=0;i--) if(t[i]){ if(t[i].obj) return i; if("p" in t[i]) return -1; } return -1; }
+/* whether the last words written of what a formation does (s, stateAt's at ph) still hold: by the same rule, until it is plotted at a new place (or leaves the field)
+   without words. Since 31 December 2026 (the release audit, row 13; the owner's word): until then a card said "Doing now" of words hours old (after dark Nansouty
+   "Charges Liechtenstein's and Uvarov's cavalry", of 10:30). The words stay, under the hour they are of */
+function actHolds(id,s,ph){ var t=FORMATIONS[id].track; for(var i=ph;i>s.actPhase;i--) if(t[i]&&"p" in t[i]) return false; return true; }
+function actNote(id,s,ph){ var L=LABELS.dossier; return ' <i>('+esc(actHolds(id,s,ph)?L.goingOn.replace("%c",PHASES[s.actPhase].clock):L.since.replace("%c",fmtClock(PHASES[s.actPhase].t0)))+')</i>'; }
 function objRow(id){ var k=objPhaseOf(id,textPhase(id,clock)); return k<0?"":row("Objective", esc(FORMATIONS[id].track[k].obj)+claimTag(trackRef(id,k,"obj"))); }
 function sect(title,html,isDl,layer,lv){   /* lv: the heading's level, 3 but in the full dossier's parts (4, under the part's own 3) */
   var d=el("div","sect"), H="h"+(lv||3);

@@ -1,8 +1,10 @@
 # Austerlitz Command Map — Changelog
 
-## 2026-12 · A card gives an objective only while it holds
+## 2026-12 · A card says "Doing now" and gives an objective only while they hold
 
-**Status: #141.** It starts from `main` with #140 merged (`6a60d95`). The owner's "Yes" of 31 December 2026 to row 12 of the release audit (`docs/release-audit-2026-12/README.md`): show an objective only during the hours it was written for, and leave the line out otherwise. **Presentation only**: no data, text, position, grade, hour or limit changes; `check:data`'s reference stays `archive/release-audit-5b60c729.html`.
+**Status: #141.** It starts from `main` with #140 merged (`6a60d95`). The owner's "Yes" of 31 December 2026, twice, to rows 12 and 13 of the release audit (`docs/release-audit-2026-12/README.md`): show an objective only during the hours it was written for; and put words of an earlier hour under that hour, not under "Doing now". **Presentation only**: no data, text, position, grade, hour or limit changes; `check:data`'s reference stays `archive/release-audit-5b60c729.html`.
+
+**The objective (row 12)**
 
 - **What was wrong.** A formation's card and its full dossier showed the last objective ever stated for it, however old, as if it were the hour's. After dark that was so of all 30 formations that have one, and wrong of nearly all: the Russian Guard's was still "Retake the plateau", retreating Bagration's "Drive Lannes back on Brünn".
 - **The rule** (`objPhaseOf`, `objRow` in `app.js`): an objective holds from the track entry that gives it until the map plots the formation at a new place without giving one, or off the field; the row is then not drawn. While a formation still waits for its next leg, its words are those of the entry it is in, as "Doing now" has it.
@@ -15,10 +17,25 @@
 
 - **What it costs, said plainly**: some lines go that were still true, because the entry of the next place did not repeat them (Friant's "Reach the lower Goldbach" once he marches; Kamensky's "Drive Saint-Hilaire off the crest" at 10:30, where his act still says that he fights on). The map leaves out what its record does not state for the hour; stating it again would be a data task.
 - **Left as it was**: under a headquarters' reading an unknown formation's objective is still shown (decision 251 (a)).
-- **Found and open** (row 13): "Doing now" has the same fault. 37 track entries give a new place or status without words, and the last words written stay on the card: after dark Nansouty still "Charges Liechtenstein's and Uvarov's cavalry". The full dossier says "continuing from"; the card does not.
-- **Checks changed with the rule**, not loosened: `runtime-test.js` held that an objective is always shown with its claim; it now works out from the data alone which objective a card and a dossier must show, and holds that they show it and no other. A new part reads every formation's card at two clocks in each phase. Its negative controls are `tools/post-audit/objective-mutate.js`.
-- **Build**: `austerlitz-command-map.html` 3,596,099 bytes, md5 `17946f097449756859eb1de6e9bbd647` (`main`: 3,595,506, `5b60c729...`); `check:baseline`'s recorded hash moved to it.
-- **Verified** (here on Chromium 159; GitHub's is 141): the parts of `npm test` run side by side on copies of the working tree, each exit 0; `check:data` (143 of 143 identical), `check:chronology` (0 errors), `check:baseline`; the new part reads 640 cards, 262 with the objective that holds and 378 with none; its six ways of breaking the rule each fail and say so; the live blocks `opencard`, `nowtab`, `trail` and `smallwin`; the Russian Guard's card looked at on the page at 11:30 and 17:10.
+
+**"Doing now" (row 13)**
+
+- **What was wrong.** 36 track entries plot a formation at a new place without a word on what it does there. The card kept the words of the entry before, under "Doing now": after dark Nansouty still "Charges Liechtenstein's and Uvarov's cavalry", words of 10:30.
+- **The rule is the same** (`actHolds`): the words hold until the formation is plotted at a new place without words, or leaves the field. After that the card's row is called **"Last recorded, from 10:30"**, the start of the phase the words are of. No word of what is said changes. In the full dossier's list the older line says "(last recorded, from 10:30)" where it said "(continuing from 10:30 - 11:15)"; that stays where the words still hold. The line for the phase before, which gave old words no hour, now says it too.
+- **Under a headquarters' reading** that does not know the formation the row is still "Doing now", with the reading's sentence: its label tells nothing.
+
+| cards whose words are of an earlier hour, at | 04:10 | 07:05 | 08:05 | 08:50 | 09:35 | 10:40 | 11:30 | 12:50 | 15:00 | 17:10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| "Last recorded" | 0 | 1 | 1 | 4 | 4 | 3 | 8 | 9 | 10 | 10 |
+| "Doing now" | 23 | 22 | 25 | 23 | 23 | 26 | 22 | 22 | 21 | 20 |
+
+- **Not done**: new words for those 36 entries. That would be a data task, with a source for each.
+
+**The checks**
+
+- **Checks changed with the rule**, not loosened: `runtime-test.js` held that an objective is always shown with its claim; it now works out from the data alone which objective a card and a dossier must show, and holds that they show it and no other. A new part reads every formation's card at two clocks in each phase. The same for the row of what it does: the check that wanted "Doing now" for every known formation now works out from the data which of the two labels it must be, and the dossier's two notes are held as well. Their negative controls are `tools/post-audit/objective-mutate.js`.
+- **Build**: `austerlitz-command-map.html` 3,597,303 bytes, md5 `e96731460cf39c6bdc05638c88185f37` (`main`: 3,595,506, `5b60c729...`); `check:baseline`'s recorded hash moved to it.
+- **Verified** (here on Chromium 159; GitHub's is 141): the parts of `npm test` run side by side on copies of the working tree, each exit 0; `check:data` (143 of 143 identical), `check:chronology` (0 errors), `check:baseline`; the new part reads 640 cards: 262 with the objective that holds and 378 with none, 455 with words that hold and 101 with words under their own hour; nine ways of breaking the two rules each fail and say so, and the dossier's note broken fails the whole suite; the live blocks `opencard`, `nowtab`, `trail`, `smallwin` and `eyes`; the Russian Guard's card at 11:30 and 17:10, and Nansouty's card and dossier at 17:10, looked at on the page.
 - **Not verified**: no person has looked at it; no phone or other device was used. `check:contrast`, `check:selftest` and the full visual check are GitHub's to decide.
 
 ## 2026-12 · The release audit, and the texts it found wanting: nine corrections in seventeen statements (a data task)
