@@ -7,7 +7,10 @@ expert's reading, not an observation. This sheet is how to find out.
 **Where:** six on a desktop or laptop, two on their own phone (one newcomer, one enthusiast). One person at a time, one observer, no helper.
 **What they see:** two builds, called X and Y and nothing else. X is today's page. Y is the same page with [PR 1, 2 and 3](ROADMAP.md) on a branch. Put both at two
 private web addresses before the first session, and have them open in two tabs before each person arrives. Do not say which is new. The results judge the three pull requests
-together; they cannot say which of them helped. If Y does not exist yet, use desktops only and load the prototype beforehand (steps at the end).
+together; they cannot say which of them helped.
+
+**If Y does not exist yet**, use desktops only and load the prototype as Y beforehand (steps at the end). Then the first card must be closed on both builds before the person sits down, because loading the prototype needs it closed. Strike "Began the opening"
+from the sheet for that session: nobody was offered it on equal terms.
 
 ## Order, fixed in advance
 
@@ -40,7 +43,7 @@ Turn the screen back. "Show me on the screen where the thing you just described 
 **7:00, task 2, five minutes.** "Where did General Vandamme's men begin the morning?" When they answer, or after three minutes: "Would you repeat that to a friend as a
 fact? Why, or why not?" Write that down first. Only then: "Does the page say anything about it?" Then: "Take me back to what you were looking at before I asked."
 
-**12:00, task 3, two minutes.** Show the first build stopped at 08:55 for 20 seconds. "What is going on here?" Then the second build at 08:55
+**12:00, task 3, two minutes.** (Prepare both pictures in fresh tabs before the person arrives, by the same route, or the two cameras are not comparable: *Explore on my own*, the phase *The Pratzen*, *Play*, and *Pause* at 08:55. Touch nothing else.) Show the first build stopped at 08:55 for 20 seconds. "What is going on here?" Then the second build at 08:55
 for 20 seconds. "And here?" Then: "If one of the two had to go, which would you drop? Why?"
 
 **14:00, one minute.** "How confident are you that you could explain this battle to someone? One is not at all, seven is completely." "Was there anything
@@ -136,6 +139,6 @@ Emulation is not a device. No run on real hardware is recorded since build `8398
 To compare two builds on the phone, run them minutes apart: its speed has varied with heat.
 
 **Loading the prototype on a desktop.** Open the page and close the first card. Press F12 and choose *Console*. Paste the whole of
-[common.js](evidence/prototypes/common.js) and press Enter. Type `window.PA={AZ:75}` and press Enter. Paste the whole of [a.js](evidence/prototypes/a.js) and press Enter. Reload the page to be rid of it.
+[common.js](evidence/prototypes/common.js) and press Enter. Type `window.PA={AZ:75,ui:false}` and press Enter (`ui:false` leaves the buttons as they are: they belong to PR 7, not to Y). Paste the whole of [a.js](evidence/prototypes/a.js) and press Enter. Reload the page to be rid of it.
 
 A screen-reader session is a separate thing and has no recorded result; [the prepared script](../final-stage6-evidence/sr-session.md) still stands.

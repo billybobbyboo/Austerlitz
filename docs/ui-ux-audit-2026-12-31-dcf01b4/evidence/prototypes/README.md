@@ -13,6 +13,6 @@ To look at one by hand: open the page, close the first card, open the browser's 
 `node docs/ui-ux-audit-2026-12-31-dcf01b4/evidence/tools/run.js phases C`.
 
 **What they do not do.** No "Names: all" switch (A), no panel tabs (B; a formation's dossier still opens from its name), no change to the paper map, no tests, no reduced-motion review, no "Whose eyes?" review beyond asking the
-page's own `readHidden`. Because they recognise a phase's camera by its array, they also change six themes and three tour stops that share one; the roadmap's PR 1 must not.
+page's own `readHidden`. Because `a.js` recognises a phase's camera by its array, it also changes six themes and three tour stops that share one; `b.js` replaces every preset view, vantages and Overview included. The roadmap's PR 1 must do neither.
 
 The lists of who is fighting are my reading of the page's own phase texts and events: a design choice, not a claim about history. At 10:30 Rivaud stands beside Caffarelli because who took Blasowitz is disputed.

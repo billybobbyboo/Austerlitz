@@ -14,8 +14,8 @@ close over it.
 *Same page, same minute, same window. Left: today. Right: the prototype, which shows four of the roadmap's pull requests together: the framing (1), the fewer names (2), the commanders'
 names (3) and the filled Play button (7). No data differs.*
 
-**The biggest limitation: the camera does not look at the fight.** In five phase views in a row, 09:30 to 14:30, the troops sit in the bottom fifth of
-the picture with farmland above them. Under Play the camera may not come nearer than about 12.6 km. So press *The Pratzen*, press Play, and it retreats
+**The biggest limitation: the camera does not look at the fight.** In five phase views in a row, 09:30 to 14:30, the middle of the troops stands about
+four fifths of the way down the map, or lower, with farmland above. Under Play the camera may not come nearer than about 12.6 km in Study, where the page opens (about 10 km in Watch). So press *The Pratzen*, press Play, and it retreats
 during the climb itself: in fifteen minutes of battle Saint-Hilaire's division shrinks from 66 × 112 pixels to 23 × 49. On a phone at the same minute it is
 8 × 17.
 
@@ -56,7 +56,7 @@ The phone is an emulated 390 × 844 screen. Nothing here ran on a real phone, a 
 
 **Order of work.** I wrote [my first assessment](evidence/first-assessment.md) before opening any earlier audit, review or memory, and sealed it with a
 hash. I had seen `CLAUDE.md`, which names the old audits, your brief, one-line titles of six memories, and comments in the code. Afterwards nine readers
-checked it against the record and the code, and five more tried to refute the drafts of these documents. They found real mistakes; the largest are below.
+checked it against the record and the code, and five more tried to refute the drafts of these documents. They found real mistakes; the largest are below. Three more, who had written none of it, proofread the finished text against the code, the record and the evidence file.
 
 **Words.** *The eye*: where the camera stands. *A unit*: 63 metres on the ground. *The free map*: the largest rectangle no panel covers. *The middle
 formation*: half of those in view are above it, half below. *The cast*: the formations in the action of the hour. *Follow*: the button, on by default, that lets
@@ -69,10 +69,10 @@ point or the page breaks a promise; medium, a real loss with a way round; low, f
 
 | my first reading | what the record or the code shows | now |
 |---|---|---|
-| Play backs away because Follow must also show Friant | Follow may not come nearer than 200 units. Without Friant it still stands at 200; he only pulls the aim 40 units south | cause corrected (F-02) |
+| Play backs away because Follow must also show Friant | Follow may not come nearer than 200 units in Study. Without Friant it still stands at 200; he only pulls the aim 40 units south | cause corrected (F-02) |
 | Play backs away just as the assault begins | It backs away from any nearer view within about 25 minutes of battle. Pressed at 08:45, that falls in the climb; pressed at 08:00, it is over before the climb starts, which is then seen from 200 units throughout | timing corrected (F-02) |
-| Six phase views fail | Five do, counting every formation in view, which is how F-01 counts. Counting only those in the action, all but 07:00 miss the middle of the picture, 08:00 and 08:45 by less | count corrected (F-01) |
-| The opening forgets to name the plateau | It was told to. #119 took every place name out of the four steps, and called the rule "last and droppable" | kept, as a rule worth changing (F-08) |
+| Six phase views fail | Five do, counting every formation in view, which is how F-01 counts. Counting only those in the action, all but 07:00 miss the middle of the picture, 08:00 only just | count corrected (F-01) |
+| The opening forgets to name the plateau | It was told to. #119 took every place name out of the four steps; the plan behind it called the rule "last and droppable" | kept, as a rule worth changing (F-08) |
 | French names under the Allied headquarters at 04:00 are a leak | You kept them, twice: decision 312 (a) | an accepted compromise I ask you to look at again (F-19) |
 | A phone cannot reach a phase by tap | It can: a list with 44 px rows, inside the text sheet, behind a bar with no word on it | hidden, not missing (F-14) |
 | The pale arrows are a colour fault | Two of your decisions, 83 and 241 (a) | dropped |
@@ -112,7 +112,7 @@ November 2026.
 **Evidence.** E-02, E-03. From that button the eye stands 141 units away at 08:45, 174 at 08:54, 186 at 08:59. The box of the five formations in the action falls from 40% of the free map to 15%. Started at 08:10 or
 08:30 instead, Play reaches 200 units before or during the climb and stays there. The view also steepens to 52°.
 **Cause.** `FOLLOW.DMIN = 200`, `ELEV = 52` (`app.js` 10588). `followGoal` fits the places of every live event, and those 16 minutes ahead; it never looks at a
-formation. At 08:45 the climb alone would fit from about 93 units, with Friant's march from 170; the limit lifts both to 200.
+formation. At 08:45 everything but Friant's march (the climb, and Napoleon's order at the Zuran) would fit from about 93 units, with Friant from 170; the limit lifts both to 200.
 **Remedy.** Follow the phase's action, 105 to 230 units, 30°. [PR 1](ROADMAP.md#pr-1).
 **Trade-off.** Friant's arrival, 5 km away in the same minutes, leaves the frame; his marker stays on the timeline. Two accepted self-test limits would go.
 **Passes when**, in Play started at 08:10, from 08:45 to 09:05 the eye stands at most 150 units away (today 200) with all five formations in the free map, and nothing moves faster than today's 150 px a second.
@@ -123,8 +123,8 @@ formation. At 08:45 the climb alone would fit from about 93 units, with Friant's
 ![The phone at 08:54 and 10:30: today and recommended](evidence/04-phone-0855.jpg)
 
 **See it.** On a phone: Explore, open the sheet by its grip, choose *The Pratzen*, press Play.
-**Evidence.** E-04. At 08:54 the eye is 446 units away, Saint-Hilaire is 9 × 19 pixels, none of the five formations in the action carries its name (two arrows do), and the
-lower half of the map is empty ground. At 05:00 the same rule frames two marches 10 km apart and shows a dark field between them.
+**Evidence.** E-04. At 08:54 the eye is 446 units away, Saint-Hilaire is 9 × 19 pixels, none of the five formations in the action carries its name (two arrows do), and more than
+a quarter of the map, below the fighting, is empty ground. At 05:00 the same rule frames two marches more than 12 km apart and shows a dark field between them.
 **Cause.** `FOLLOW.P.DMIN = 360`; `portraitFrame` backs off up to three times but keeps the wrong aim; division names stop at 300 units (`app.js` 7163).
 **Remedy.** The same framing with a shorter list and a steeper pitch for an upright screen. [PR 1](ROADMAP.md#pr-1).
 **Trade-off.** A phone shows the clash, not the whole attack, and the first picture at 08:45 is a little farther off than today's: 19 × 34 pixels for Saint-Hilaire where the button now gives 25 × 47. The gain comes the moment the clock runs.
@@ -157,7 +157,7 @@ brings back exactly today's.
 formation's label on the Landscape. Thiébault has no formation at all. The columns are written three ways on one screen: "Second Column", "II Column →
 Sokolnitz", "4th Column". **Cause.** `nameOf` (`symbols.js` 42) writes the unit; the commander appears only in a full counter. **Remedy.** "II Column,
 Langeron", by a display table. [PR 3](ROADMAP.md#pr-3). **Trade-off.** Longer names; and a label says who commanded a column, not where he stood: from about 10:30 to 12:30 Langeron was with Kamensky. **Passes when**
-the seven the table covers are readable on a formation their event lists; the others are exceptions by name.
+the six of these ten that the table covers are readable on a formation their event lists; Kutuzov, Soult, Davout and Rapp are exceptions by name.
 
 ### F-07. Two Guards, one name
 **High · defect · confidence high · everyone from about 11:05 to 13:33**
@@ -257,7 +257,7 @@ the Esc row (7716), `PLAN_DIM`. **Remedy.** A badge with Clear; Esc clears; the 
 **See it.** 08:45, *Eyes: Allied HQ*. The caption rightly drops "Napoleon releases Soult". Scroll the same panel: "Releases Soult against the heights".
 **Evidence.** E-19. Napoleon's own card says it too, with his objective. By the code it stands for all 45 minutes of the phase, and the French reading has the mirror case. **Cause.**
 `paintChanges` (9019) asks whether the formation is seen, not whether the words are an order; `eventHidden` (4634) knows the rule: "an order given is not a
-thing seen". **Remedy.** One rule for both. [PR 6](ROADMAP.md#pr-6). **Trade-off.** Fewer rows. **Passes when** the page's own walk of 169 clocks also reads these
+thing seen". Stage 8 reviewed such texts and kept them as "orders, not places" (decision 251 (a)); I think the order is the secret. **Remedy.** One rule for both. [PR 6](ROADMAP.md#pr-6). **Trade-off.** Fewer rows, and a decision reopened. **Passes when** the page's own walk of 169 clocks also reads these
 surfaces and finds none.
 
 ### F-19. French names under Allied eyes: your decision, and a reason to look again
@@ -271,7 +271,7 @@ Nothing in the roadmap assumes you will.
 ### F-20. The text knows everything and does not say so
 **Medium · design opinion · confidence high for the fact · anyone who changes eyes**
 **See it.** 04:00, either headquarters, the *Now* tab. **Evidence.** E-21. It still says "Soult's two assault divisions are standing in it, invisible from the heights". The sentence that explains this
-exists, but not here. The count on the plateau changes from 41,000 to 20,000 without saying what it now counts. **Cause.** `EYES.OWN` (4575) is shown only in the
+exists, but not here. Under Napoleon's headquarters the count on the plateau falls from 41,000 to 20,000 without saying what it now counts. **Cause.** `EYES.OWN` (4575) is shown only in the
 Command tab and the sources sheet. **Remedy.** Say it under the title. [PR 6](ROADMAP.md#pr-6). **Trade-off.** One line. **Passes when** each text in the Now tab is either the reading's or marked as the map's.
 
 ### F-21. A headquarters sees the enemy's next move
@@ -296,7 +296,7 @@ for "pressed" and "primary" (`style.css` 116 and 597). **Remedy.** Fill Play; qu
 
 ### F-23. Streams pass for roads and arrows
 **Low · design opinion · confidence high · whoever zooms in.** **See it.** 08:59, near Kobelnitz. **Evidence.** E-25. The Goldbach and its feeders are straight pale bands with square ends, as wide as the arrows and close in tone to the roads. Known since November (UA-20). **Cause.** The water
-ribbons in `world.js`. **Remedy.** Narrower, tapered, darker; a prototype first. **Trade-off.** The ground is guarded. **Passes when** a stream cannot be taken for a road at 1:1. [Later](ROADMAP.md#later-and-why).
+ribbons in `world.js`. **Remedy.** Narrower, tapered, darker; a prototype first. **Trade-off.** No guarded data, but it reopens the ribbons' width, chosen in Stage 8 (decision 253): at about a third of full width the streams were threads at the Overview. **Passes when** a stream cannot be taken for a road at 1:1. [Later](ROADMAP.md#later-and-why).
 
 ### F-24. "The sun of Austerlitz, as memoirs call it", under a grey sky
 **Low · design opinion · confidence medium · everyone at 08:45.** **See it.** Press *The Pratzen*. **Evidence.** E-26. The line appears over flat light; the sun here is computed from the hour, which is honest. **Cause.** `PHASES[3].flash`, guarded. **Remedy.** Drop the line, or move it to the text with its attribution. **Trade-off.** A famous phrase.

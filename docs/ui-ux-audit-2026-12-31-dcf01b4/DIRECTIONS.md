@@ -75,10 +75,10 @@ phone, 10:30, motion and cost result. They score what can be counted. **They are
 
 | | comprehension (30) | continuity (25) | honesty (20) | distinction (15) | performance (10) | total of 100 |
 |---|---|---|---|---|---|---|
-| today | 3.8 | 0.5 | 4.0 | 2.2 | 4 | **70** |
-| A | 4.0 | 3.5 | 4.0 | 3.8 | 4 | **96** |
+| today | 3.8 | 0.0 | 4.0 | 2.2 | 4 | **67** |
+| A | 4.0 | 2.0 | 4.0 | 3.8 | 4 | **87** |
 | B | 2.4 | 3.0 | 3.0 | 1.2 | 4 | **66**, rejected |
-| recommended (C) | 4.0 | 4.0 | 4.0 | 3.8 | 4 | **99** |
+| recommended (C) | 4.0 | 3.5 | 4.0 | 3.8 | 4 | **96** |
 
 **Phone.** Continuity and drawing cost were not measured on the phone, so there is no total.
 
@@ -95,8 +95,8 @@ phone, 10:30, motion and cost result. They score what can be counted. **They are
   frames from 08:40 to 09:05, today in 0%; 1.0 label jumps a second, today 6.5) and the share of the map the fight fills.
 - *On the phone it puts today ahead, 2.4 to 2.0.* Part of that is real. Today's phase button opens 08:45 closer (Saint-Hilaire 25 × 47 pixels, mine 19 × 34), and at 08:54 mine names the Pratzeberg and not the Pratzen Heights. The anchors were
   fixed before I saw this, so they stand. Against it, in the table above: by 08:59 under Play today names none of the five and the block is 8 × 17, mine names four and draws it at 16 × 35.
-- *A and the recommended version differ on one anchor only, the heading.* A turns by up to 55° between phases, the recommended version by none. That is worth half a point of four. The better reason is the 10:30 and 14:30 pictures above, and that is a judgement.
-  (A's continuity was traced on an earlier cut of the same camera.)
+- *A and the recommended version differ in continuity only, and the heading is why.* From 07:00 to 14:30 A turns by up to 55° between phases, the recommended version not at all. At the two wide views, 04:00 and 17:00, which keep today's heading of 44°, A turns by 78° and the recommended by 31°, one degree more
+  than the anchor allows. And because A must swing 29° round into the climb, it arrives later: the five names are all there in 87% of the frames, not 100%. The 10:30 and 14:30 pictures above say the same to me, and that is a judgement.
 - *B loses a point for names, not for movement.* Its picture never moves; the climb's five names appear only when the phase opens at 08:45, so they are on screen in 86% of the frames the anchor looks at.
 <!-- SCORES:end -->
 
@@ -164,10 +164,10 @@ order.
 | 12:45 | 200 / 108 | 38 / 9 | 100% / 77% |
 | 14:30 | 200 / 105 | 27 / 12 | 100% / 100% |
 
-Except at 07:00 and 10:30 today's Follow keeps the whole list in the picture, from 200 units away and under 27 to 44 labels. The recommended version stands about half as far with 5 to 12, and pays when the action jumps: at 08:00 and 12:45 it holds the whole list for less of the phase than today does, and at 10:30 the eye needs 18 minutes of battle, at 12:45 19, about four seconds,
-before the whole action is in the picture.
+Except at 07:00 and 10:30 today's Follow keeps the whole list in the picture, from 200 units away and under 27 to 44 labels. The recommended version stands about half as far with 5 to 12, and pays when the action jumps: at 08:00 and 12:45 it holds the whole list for less of the phase than today does, and at 10:30 the eye needs 18 minutes of battle, at 12:45 19,
+before the whole action is in the picture: five to six seconds, the pause at an event included.
 
-On the phone, by its shorter list: in the picture today 27% to 100%, recommended 63% to 100%, from the worst phase to the best. It is ahead at 09:30, 10:30 and 12:45 and behind at 08:00, 67% against 100%; labels 9 to 13 and 5 to 10 (mean of a phase). Both versions lurch for a few frames at 12:45, when the text sheet
+On the phone, by its shorter list: in the picture today 27% to 100%, recommended 63% to 100%, from the worst phase to the best (recommended is ahead at 09:30, 10:30 and 12:45, behind at 08:00, 67% to 100%); labels 9 to 13 and 5 to 10 (mean of a phase). Both versions lurch for a few frames at 12:45, when the text sheet
 changes height (today up to 456 px a second, recommended 325); that is [F-14](AUDIT.md), not the camera.
 <!-- DAY:end -->
 
@@ -178,7 +178,7 @@ changes height (today up to 456 px a second, recommended 325); that is [F-14](AU
 With the dossier open today, the division you are reading about is cut off by the time bar, and the Russians it "fights off" are out of sight. In the recommended version both are in the middle, beside the text. I expected B to have no place for a
 dossier; it does, so that part of my case against it was wrong.
 
-The paper map is left alone: today's and the recommended version's are the same picture, pixel for pixel, but for the Play button. B's is drawn larger because its tools are gone. The paper map's own labels stay a separate question.
+The paper map is left alone: today's and the recommended version's are the same picture, pixel for pixel, but for the Play and Follow buttons. B's is drawn larger because its tools are gone. The paper map's own labels stay a separate question.
 
 ## What gets harder
 
@@ -187,7 +187,7 @@ The paper map is left alone: today's and the recommended version's are the same 
 | Find a formation that is not in the action | hover, Tab, the order of battle, or "Names: all". One step more than today | the same, with no order of battle |
 | See Friant arrive while Soult climbs | his marker on the timeline; he is off the frame | in the frame, small |
 | See the Pratzeberg fall at 11:00 | the view is on the northern battle from 10:30 to 11:15; the text tells it | in the frame, small |
-| Keep up when the action jumps across the field | the eye travels for about four seconds at 10:30 and 12:45 | nothing moves |
+| Keep up when the action jumps across the field | the eye travels for five to six seconds at 10:30 and 12:45, at half speed | nothing moves |
 | Open a dossier | as today | as today, by pressing a name; the order of battle and the sources sheet are gone |
 | Know which way you face | the same from 07:00 to 14:30 | the same all day |
 

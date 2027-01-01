@@ -1,7 +1,7 @@
 # Evidence, and how to run it again
 
 The numbers in [AUDIT.md](../AUDIT.md) and [DIRECTIONS.md](../DIRECTIONS.md) have their rows in [EVIDENCE.csv](../EVIDENCE.csv): E-01 to E-30 belong to the findings, E-32 is PR 1's test on today's camera and on the
-prototype's, E-33 to E-35, E-38 and E-39 are the comparison (ablation, stills, drawing cost, dossier, whole day), E-36 and E-37 the baseline, E-40 pause, seek and resume. Pictures here are screenshots of the
+prototype's, E-33 to E-35, E-38 and E-39 are the comparison (ablation, stills, drawing cost, dossier, whole day), E-36 and E-37 the baseline, E-40 pause, seek and resume. Two kinds of figure stand there as computed from the code, not seen in a browser: what Follow would need without its limit (E-02) and the distance between two events (E-04). Pictures here are screenshots of the
 real page, cropped and set side by side, with a caption strip added. Nothing is drawn, retouched or generated.
 
 | file | what it is |
@@ -21,6 +21,8 @@ From the repository's root, after `npm ci`. One at a time; nothing else may use 
 T=docs/ui-ux-audit-2026-12-31-dcf01b4/evidence/tools/run.js
 node $T phases                    # F-01, F-05: the eight phase views today
 node $T phases C                  # the same under the recommended version (A with one heading); also A and B
+node $T frame                     # PR 1's acceptance test (E-32) on today's page; it fails
+node $T frame PR1                 # the same with PR 1's camera alone; also laptop (1280 x 720) and phone as a third word
 node $T assault                   # F-02: 08:45, 08:55, 09:00 under Play
 node $T assault base phone        # F-03
 node $T assault A-cam             # the ablations: the camera alone,
@@ -28,11 +30,11 @@ node $T assault A-names           #   the names alone (since the first run the o
 node $T motion                    # F-10; also A, B, C. From 08:10 to 09:10
 node $T day                       # F-02, F-05: Play from 07:00 to 15:00; also A, B, C
 node $T eyes                      # F-18, F-19, F-21, F-27
-node $T dossier                   # F-15
+node $T dossier                   # F-15, F-16
 ```
 
-Run once more with this tool after the documents were written: `phases` (today, C), `assault` (today and C on both devices, A-cam, A-names), `motion` (today, B, C), `eyes`, `dossier`, `day` (C on the desktop, today on the phone). Distances came out within 7 units, blocks within
-2 pixels, labels within 2 (A-names 3 more, the objectives), the motion and whole-day figures the same.
+Run once more with this tool after the documents were written: `frame` (today and PR1, at all three sizes), `phases` (today, C), `assault` (today and C on both devices, A-cam, A-names), `motion` (today, B, C), `eyes`, `dossier`, `day` (C on the desktop, today on the phone). Distances came out within 7 units, blocks within
+2 pixels, labels within 2 (A-names 3 more, the objectives), the motion, whole-day and `frame` figures the same.
 
 Each takes one to four minutes of software drawing and writes stills and a JSON file to a new temporary folder (or the one named as the fourth argument). Where Playwright's own
 browser is not installed, set `AUSTERLITZ_CHROME` to one.
