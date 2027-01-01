@@ -4,8 +4,8 @@ No test with a newcomer is on record for this page, and this audit held none. Ev
 expert's reading, not an observation. This sheet is how to find out.
 
 **Who:** four newcomers (could not say who fought at Austerlitz) and four enthusiasts (have read at least one book on the campaign).
-**Where:** five on a desktop or laptop, one on a tablet held upright (or a window 820 px wide), two on their own phone (one newcomer, one enthusiast). One person at a time, one observer, no helper.
-**What they see:** two builds, called X and Y and nothing else. X is the page as it stands before PR 1 (with PR 0, 6 and 5a, if they are merged by then). Y is the same page with [PR 1, 2 and 3](ROADMAP.md) on a branch. Put both at two
+**Where:** five on a desktop or laptop, one on a tablet held upright (or a window 820 px wide), two on their own phone (one newcomer, one enthusiast). One person at a time, one observer, no helper. Book 25 minutes for each: the test itself takes 15, the extra round five, the pictures three.
+**What they see:** two builds, called X and Y and nothing else. X is the page as it stands before PR 1 (with PR 0, 6, 5a and 10, if they are merged by then). Y is the same page with [PR 1, 2 and 3](ROADMAP.md) on a branch. Put both at two
 private web addresses before the first session, and have them open in two tabs before each person arrives. Do not say which is new. The results judge the three pull requests
 together; they cannot say which of them helped.
 
@@ -36,16 +36,17 @@ Say only this. If asked a question, answer: "What would you try if I weren't her
 **0:00, one minute.** "This is a page about a battle. I'm testing the page, not you. Please think aloud if it comes naturally. I can't help, but
 nothing you do can break it. You can stop whenever you like."
 
-**1:00, task 1, six minutes.** "Use it however you like. I'll stop you after four minutes."
+**1:00, task 1, six minutes.** Before they touch anything: "What do you think mattered here? Point to it." Write it down, say nothing about it. Then: "Use it however you like. I'll stop you after four minutes."
 At four minutes, turn the screen away. "Tell me what happened in this battle, as you'd tell a friend." Wait. When they stop: "Anything else?" once.
 Turn the screen back. "Show me on the screen where the thing you just described happened." Then, when that is written down: "Now show me the high ground, and the way the French came up to it."
 
 **7:00, task 2, five minutes. Newcomers:** "Where did General Vandamme's men begin the morning?" When they answer, or after three minutes: "Would you repeat that to a friend as a
 fact? Why, or why not?" Write that down first. Only then: "Does the page say anything about it?" Then: "Take me back to what you were looking at before I asked."
+Then, last: "By the afternoon, why could the two halves of the Allied army no longer help each other? Show me." Repeating "the army was divided" is not an answer; pointing at the ground between them is.
 **Enthusiasts:** "At what hour did the French attack in the centre, and who says so?" If they give one hour: "Does everyone agree?" Then: "Show me the page of one of them." Then: "Take me back to what you were looking at before I asked." Do not say "source", "close" or "dossier" first.
 
 **12:00, task 3, two minutes.** (Prepare both pictures in fresh tabs before the person arrives, by the same route, or the two cameras are not comparable: *Explore on my own*, the phase *The Pratzen*, *Play*, and *Pause* at 08:55. Touch nothing else.) Show the first build stopped at 08:55 for 20 seconds. "What is going on here?" Then the second build at 08:55
-for 20 seconds. "And here?" Then: "If one of the two had to go, which would you drop? Why?"
+for 20 seconds. "And here?" Still on the second: "Show me the two French divisions, and where each is going. What does the letter beside a name tell you?" Then: "If one of the two had to go, which would you drop? Why?"
 
 **14:00, one minute.** "How confident are you that you could explain this battle to someone? One is not at all, seven is completely." "Was there anything
 you wanted to do and couldn't?"
@@ -58,7 +59,7 @@ Only when the sheet above is finished, so that it cannot colour it. One card for
 |---|---|---|---|
 | A. Who knows what | N1, E1 | 04:00, *Eyes: Allied HQ*, Saint-Hilaire's card open | "This is what one of the two headquarters knew at this hour. What did they know about these men? How do you know that?" |
 | B. Counters | N2, N3 | 09:30, the paper map | "Point to a Russian formation. Whose side are the white ones on? What do the crosses above this box tell you, and the letter beside it?" |
-| C. The line at the bottom | N4, E3 | 12:45, by the phase button, on both builds: N4 X then Y, E3 Y then X | "What is the line at the bottom about? Where on the map is it happening?" |
+| C. The line at the bottom | N4, E3 | 12:45, by the phase button, on both builds: N4 X then Y, E3 Y then X | "What is the line at the bottom about? Where on the map is it happening? Is it about what you are looking at?" With time left, the same at 09:30. |
 | D. Your place | E2, E4 | they have opened everything about Saint-Hilaire and read to the third heading | "Clear the screen and look at the ground for a moment. Now go back to what you were reading." |
 
 And for the four newcomers, last of all, on paper, in the order 1, 2 for N1 and N3 and 2, 1 for the others: "Which of these would you rather find when you open the page?" (1) "On 2 December 1805 Napoleon has given up the Pratzen plateau and holds his right thinly; the Russians and Austrians form to attack it." (2) "Can you see why the Pratzen Heights mattered?"
@@ -71,6 +72,7 @@ Copy once for each person. Write their exact words, not your summary.
 Person ____   group ____   device and browser ______________   build for tasks 1-2 ____   date ________
 
 TASK 1
+Before any press, "what mattered here?", pointed to: ______________________________________________
 First thing they pressed or touched: ______________________   after ____ s
 Began the opening?  yes / no      finished / left at step ____ / skipped
 After *Finish*: noticed that the clock went back to 04:00  y/n      wanted to stay  y/n
@@ -105,6 +107,7 @@ TASK 3
 First build ( __ ) "What is going on here?": ________________________________________________________
    named the attacker  y/n    the direction  y/n    the hill  y/n
 Second build ( __ ) "And here?": ____________________________________________________________________
+   both divisions found  y/n    their direction right  y/n    the letter = how sure  y/n
 Would drop: ____   because: _______________________________________________________________________
 
 EXTRA ROUND, card ____
@@ -156,8 +159,24 @@ Observer's own guess of what confused them most (keep apart from what they said)
 | People press Follow first, or ask what it does | PR 7's button styling is confirmed; if nobody does, drop that half of PR 7 |
 | Enthusiasts do not notice A, B, C | the grades need a word, not a letter, on the map; this becomes a new finding |
 | Enthusiasts object to the commanders' names | go back to the unit's name on the map, with the commander on hover and in the dossier |
-| Nobody mentions fog or light | leave the sky alone; do not fund lighting work |
+| Six or more of eight prefer the study's pictures for something other than their brightness, and no more than one names a worse thing in them | build PR 12, 13 and 15 as planned; fewer, and ask why before PR 12 |
+| Somebody calls the study's fields modern, or a game's | the strips are too crisp or too even: soften them before anything else |
 | Two or more people leave the opening before step 3 | shorten the opening before improving it |
+
+<a id="picture"></a>
+## The picture: three minutes, last of all
+
+Ask this after everything else, when the clock no longer matters, and never before the tasks. It does not test whether people can follow the battle. Make the stills now, before PR 10 is merged, and keep them: the study is a layer over today's page, and PR 10 changes what it covers. Use `node docs/ui-ux-audit-2026-12-31-dcf01b4/evidence/tools/run.js graphics base` and the same with `G-land`: 08:55, 10:00 and 12:30. `G-land` is the study without its light, troops and smoke, so that the pairs show the ground, the streams, the villages and the trees, and not merely a brighter day. Show each pair side by side, left and right changed about by a coin, without saying which is new.
+
+1. "Which of the two would you rather look at? Why?" Write down the first reason, in their words.
+2. 10:00, the study's picture alone: "Point to the high ground. Point to a stream. What time of year is it?"
+3. Both again: "Is anything harder to see in one of them? Is anything wrong, or not of its time?"
+
+With enthusiasts, one more: "Would you believe these fields for 1805?" The honest answer is on the page: the kind of field is read from sketches of 1825, its place is invented.
+
+| | first | second | third | harder to see | high ground found | stream found | season |
+|---|---|---|---|---|---|---|---|
+| person 1 to 8 | | | | | | | |
 
 ## Real devices: a short checklist for the owner
 

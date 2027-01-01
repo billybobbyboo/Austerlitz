@@ -1,7 +1,7 @@
 # The Austerlitz command map: interface, cartography and picture
 
 An independent audit of commit `dcf01b4c6d79bc39e8a6db2bf6aa60b7ce9ddf45` (page md5 `e96731460cf39c6bdc05638c88185f37`, 3,597,303 bytes), 31 December
-2026 to 1 January 2027. Nothing in the product was changed. Companions: [DIRECTIONS.md](DIRECTIONS.md), [ROADMAP.md](ROADMAP.md),
+2026 to 1 January 2027. Nothing in the product was changed. Companions: [DIRECTIONS.md](DIRECTIONS.md), [ROADMAP.md](ROADMAP.md), [GRAPHICS.md](GRAPHICS.md) (the picture itself, F-38 to F-57),
 [HUMAN-TEST.md](HUMAN-TEST.md), [EVIDENCE.csv](EVIDENCE.csv), [how to run it again](evidence/README.md).
 
 # The verdict
@@ -30,7 +30,7 @@ during the climb itself: in fifteen minutes of battle Saint-Hilaire's division s
 **The highest return**, in order: [frame the fight](ROADMAP.md#pr-1); [name only those who are in it](ROADMAP.md#pr-2); [use the names the story uses](ROADMAP.md#pr-3). **Before them, three repairs**: the first card [hides its own buttons](ROADMAP.md#pr-0) on a phone held sideways and in a short laptop window; "Whose eyes?" says "Not known" and [then tells](ROADMAP.md#pr-6);
 on an upright tablet [the text must fold](ROADMAP.md#pr-5a) or the new camera cannot work.
 
-**This is the second version.** An independent audit by another model, which you commissioned on the same build, found the first two of those and the third's place in the order. Every claim of it that I could read was run again: [SECOND-AUDIT.md](SECOND-AUDIT.md) says which held, which did not, and where I had been wrong myself.
+**This is the second version.** An independent audit by another model, which you commissioned on the same build, found the first two of those and the third's place in the order. I read both its summary and its detailed report, and every claim that can be tested was run again: [SECOND-AUDIT.md](SECOND-AUDIT.md) says which held, which did not, and where I had been wrong myself.
 
 **One tempting idea I reject: a fixed stage.** I built it: one steady view of the whole field all day, the action lit, the last half hour of each march
 drawn on the ground, the side panel's tabs gone. It is the calmest version I saw and the best at showing both halves of the battle. It removes the only way
@@ -59,7 +59,7 @@ The phone is an emulated 390 × 844 screen. Nothing here ran on a real phone, a 
 
 **Order of work.** I wrote [my first assessment](evidence/first-assessment.md) before opening any earlier audit, review or memory, and sealed it with a
 hash. I had seen `CLAUDE.md`, which names the old audits, your brief, one-line titles of six memories, and comments in the code. Afterwards nine readers
-checked it against the record and the code, and five more tried to refute the drafts of these documents. They found real mistakes; the largest are below. Three more, who had written none of it, proofread the finished text against the code, the record and the evidence file. The second audit then came; six readers checked its claims against the code and your decisions, and I ran them in the page. F-29 to F-37 and the wider F-13, F-14, F-18, F-19 and F-21 come from that.
+checked it against the record and the code, and five more tried to refute the drafts of these documents. They found real mistakes; the largest are below. Three more, who had written none of it, proofread the finished text against the code, the record and the evidence file. The second audit then came; six readers checked its claims against the code and your decisions, and I ran them in the page. F-29 to F-37, F-58 and the wider F-13, F-14, F-18, F-19 and F-21 come from that.
 
 **Words.** *The eye*: where the camera stands. *A unit*: 63 metres on the ground. *The free map*: the largest rectangle no panel covers. *The middle
 formation*: half of those in view are above it, half below. *The cast*: the formations in the action of the hour. *Follow*: the button, on by default, that lets
@@ -289,7 +289,7 @@ the Esc row (7716), `PLAN_DIM`. **Remedy.** A badge with Clear; Esc clears; the 
 ### F-33. In the sources sheet the way out scrolls away, and "The sources disagree" leads nowhere
 **High for specialists · usability · confidence high · whoever checks a claim; phones most**
 **See it.** On a phone: 09:30, Saint-Hilaire, *Full dossier*, *How this is sourced*, then scroll. **Evidence.** E-46. Close starts 89 px from the top of the screen; after 690 px of scrolling it is 601 px above it, and it is out of sight after 37. The dossier's own statements fill more than two screens there, so losing it is the normal case.
-Esc and a tap on the dark margin still work, with the dossier and the focus kept, but nothing says so. Press inside the sheet to select a citation and let go outside, and the sheet closes. The tag "The sources disagree" on a card is no control: the accounts are one press away at the card's head, in a sheet of 3,668 links that covers the sentence you are
+Esc and a tap on the dark margin still work, with the dossier and the focus kept, but nothing says so. The help sheet does the same: on a phone held sideways it is 318 px high and its Close goes from 48 to −270 after one screen (E-73). Press inside the sheet to select a citation and let go outside, and the sheet closes. The tag "The sources disagree" on a card is no control: the accounts are one press away at the card's head, in a sheet of 3,668 links that covers the sentence you are
 checking. **Cause.** `.sheet` scrolls and Close is placed inside it (`style.css` 253 to 259); `claimTag` (9711) is a label; the click that closes counts where it ends (7879). **Remedy.** A bar that stays, with Close in it, in [PR 4a](ROADMAP.md#pr-4a); a disputed tag that opens its own accounts under the sentence, in [PR 8](ROADMAP.md#pr-8).
 What already works stays: the dossier's statements first, each side beside its source, every link named for a screen reader. **Trade-off.** One strip of the sheet; one more Tab stop on a disputed statement. **Passes when** Close can be pressed at any scroll position, and one press on a disputed tag shows both sides with the sentence still in view.
 
@@ -332,8 +332,9 @@ Command tab and the sources sheet. **Remedy.** Say it under the title. [PR 6](RO
 ### F-21. A headquarters sees the enemy's next move
 **Medium · defect · confidence high · anyone who changes eyes**
 **See it.** *Eyes: Allied HQ*, drag the clock to 12:53. **Evidence.** E-22. The map is already labelled "The French centre turns south", which begins at 13:00, with the arrows drawn to their ends and "From 13:00: Wheels south
-off the heights". The same is true of an arrow, of "What changed", and of Follow, which looks 16 minutes ahead and so turns toward an enemy event before it begins (56 of 169 clocks under the Allied reading, 30 under Napoleon's, by the page's own code). **Cause.** An event's mark appears 14 minutes early and its words about 8 (`evWeight`, 4091; `labelOn`, 4286), and `eventHidden` does not ask the hour. **Remedy.** Not before its hour, under a reading.
-[PR 6](ROADMAP.md#pr-6). **Trade-off.** None. **Passes when** no enemy event is named, marked or followed before it starts.
+off the heights". The same is true of an arrow, of "What changed", and of Follow, which looks 16 minutes ahead and so turns toward an enemy event before it begins (56 of 169 clocks under the Allied reading, 30 under Napoleon's, by the page's own code). **Cause.** An event's mark appears 14 minutes early and its words about 8 (`evWeight`, 4091; `labelOn`, 4286), and `eventHidden` does not ask the hour. **And the timeline tells all.** As the Allies, at 04:00, go to the mark of Napoleon's decision and press Enter: the clock moves to 08:25 and the card is headed "Napoleon releases Soult against the heights", then says "Not known to Allied headquarters", then gives his reasons. So with each of the 4 events that reading hides at their own hour, and the 5 that Napoleon's hides (E-71). I had ticked this off as working; the second audit's full report showed that it does not.
+**Remedy.** Not before its hour, under a reading. The timeline stays the map's own account and says so; a hidden event opens with that sentence first.
+[PR 6](ROADMAP.md#pr-6). **Trade-off.** None. **Passes when** no enemy event is named, marked or followed on the map before it starts, and no hidden event's card gives its content before it has said whose account it is.
 
 ### F-32. One layer draws the troops the reading hides
 **Medium · defect · confidence high · whoever turns on the Evidence skeleton under a reading**
@@ -354,6 +355,11 @@ off the heights". The same is true of an arrow, of "What changed", and of Follow
 screen Begin and Follow are twins. **Cause.** One look
 for "pressed" and "primary" (`style.css` 116 and 597). **Remedy.** Fill Play; quiet Follow and the speed. [PR 7](ROADMAP.md#pr-7). **Trade-off.** None. **Passes when** Play alone is filled at rest.
 
+### F-58. Where 3D cannot start, there is nothing to read
+**High for whoever meets it, unknown how many · gap · confidence high for the fact · any browser without 3D**
+**See it.** Start the browser with 3D graphics switched off and open the page. **Evidence.** E-74. A clear message, "The map cannot start", and one button, *Reload*, which will fail again. Not one word of the battle, no source, no advice. The ten phases, the events and the statements are loaded in the page all the same. **Cause.** The start-up guard
+(`shell.html` 462 to 503) was built to explain a failure, not to go on without the map. **Remedy.** A second button that writes the battle out as text from that data. [PR 18](ROADMAP.md#pr-18). The second audit's finding; mine had only tried the case where three.js is blocked, and found the message good. **Trade-off.** A small view that few people will see, and that helps screen readers too. **Passes when** a visitor without 3D can follow the ten phases, see what is disputed and reach a source, by keyboard.
+
 ### F-35. "Finish" goes back ten and a half hours
 **Low · design opinion on a decided point · confidence high for the fact · everyone who sees the opening through**
 **See it.** *Begin*, *Next* three times, *Finish*. **Evidence.** E-48. The clock goes from 14:30 to 04:00, the view to the Overview. The button says only "Finish", without a tooltip; the sentence that explains it is read to screen readers only. The guided tour's "Finish", in the same bar, stays where it is. On the last step *Skip* does the same as
@@ -371,15 +377,15 @@ paper map names the key. **Cause.** `shell.html` 223 to 310; `paintLegend` (6497
 
 ### F-23. Streams pass for roads and arrows
 **Low · design opinion · confidence high · whoever zooms in.** **See it.** 08:59, near Kobelnitz. **Evidence.** E-25. The Goldbach and its feeders are straight pale bands with square ends, as wide as the arrows and close in tone to the roads. Known since November (UA-20). **Cause.** The water
-ribbons in `world.js`. **Remedy.** Narrower, tapered, darker; a prototype first. **Trade-off.** No guarded data, but it reopens the ribbons' width, chosen in Stage 8 (decision 253): at about a third of full width the streams were threads at the Overview. **Passes when** a stream cannot be taken for a road at 1:1. [Later](ROADMAP.md#later-and-why).
+ribbons in `world.js`. **Remedy.** Narrower, tapered, darker; a prototype first. **Trade-off.** No guarded data, but it reopens the ribbons' width, chosen in Stage 8 (decision 253): at about a third of full width the streams were threads at the Overview. **Passes when** a stream cannot be taken for a road at 1:1. Since tested on the page: [GRAPHICS.md](GRAPHICS.md), [PR 13](GRAPHICS.md#pr-13).
 
 ### F-24. "The sun of Austerlitz, as memoirs call it", under a grey sky
 **Low · design opinion · confidence medium · everyone at 08:45.** **See it.** Press *The Pratzen*. **Evidence.** E-26. The line appears over flat light; the sun here is computed from the hour, which is honest. **Cause.** `PHASES[3].flash`, guarded. **Remedy.** Drop the line, or move it to the text with its attribution. **Trade-off.** A famous phrase.
-**Passes when** no line promises what the picture denies. [Later](ROADMAP.md#later-and-why).
+**Passes when** no line promises what the picture denies. Or the morning light keeps the promise: [PR 14](GRAPHICS.md#pr-14).
 
 ### F-25. From above, the hill is flat and the fields are camouflage
 **Medium · accepted compromise · confidence high for the fact · every first visit.** **See it.** The first screen. **Evidence.** E-27. It asks the visitor to see "high ground" from nearly overhead in the dark. A tint was built in December and was worse. **Cause.** `VANTAGE.plan`, the cover colours. **Remedy.** PR 1 makes Begin's second
-step carry the hill; a shaded Overview is worth a prototype. **Trade-off.** Time. **Passes when** people who mention the hill in the human test can point to it. [Later](ROADMAP.md#later-and-why).
+step carry the hill; a shaded Overview was my first idea, and a wrong one. What flattens the hill is now found and was mended in a study: [GRAPHICS.md](GRAPHICS.md), [PR 12](GRAPHICS.md#pr-12). **Trade-off.** Time. **Passes when** people who mention the hill in the human test can point to it.
 
 ## Late hours
 

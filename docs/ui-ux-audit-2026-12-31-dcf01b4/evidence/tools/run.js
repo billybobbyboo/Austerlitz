@@ -13,6 +13,9 @@
             day      Play from 07:00 to 15:00, nothing drawn: is the action in the picture, how far is the eye, how many labels
             eyes     the Allied reading at 04:00, 08:45 and 12:53: what the map and "What changed" say (F-18, F-19, F-21, F-27)
             dossier  09:30, Saint-Hilaire: out by the event link and back (F-15); then the full dossier and a click on empty ground (F-16)
+            graphics six views from 08:55 to 16:30 with the interface hidden, draw calls and triangles, and how many pixels half a pixel's move changes (F-38 to F-57).
+                     Variant G is the graphics study, G-woods the same with only the wood that has a source; both also say how many pixels of the paper map they change.
+                     G-land leaves out the light, the troops and the smoke, for the human test; it does not keep the paper map clean
    variant  base (default), A, B, C (A with one heading, 75 degrees), A-cam (A's camera alone), A-names (A's names alone),
             PR1 (C's camera alone: what the roadmap's PR 1 does), S (C and the caption's rule, prototypes/story.js)
    sizes    desktop 1600 x 900, laptop 1280 x 720, phone 390 x 844
@@ -40,7 +43,7 @@ const TIMES=["","07:00","08:00","08:45","09:30","10:30","11:15","12:45","14:30"]
   const phase=async i=>{ await E(k=>{ document.querySelectorAll("button.step")[k].click(); document.activeElement.blur(); },i); await settle(6); };
   const playTo=async t=>{ await E(t=>{ if(!playing) togglePlay(); window.__skip=true; let n=0; while(clock<t&&n++<1800){ __vt.step(1000/30); if(window.__each) window.__each(); } window.__skip=false; if(playing) togglePlay(); },t); await settle(1.5); };
   await settle(3);
-  if(variant!=="base"){ const P=path.join(__dirname,"../prototypes"); await p.addScriptTag({path:path.join(P,"common.js")}); if(ABL[variant]) await E(a=>{ window.PA=a; },ABL[variant]); await p.addScriptTag({path:path.join(P,variant==="B"?"b.js":"a.js")}); if(variant==="S") await p.addScriptTag({path:path.join(P,"story.js")}); await settle(2); }
+  if(variant!=="base"&&what!=="graphics"){ const P=path.join(__dirname,"../prototypes"); await p.addScriptTag({path:path.join(P,"common.js")}); if(ABL[variant]) await E(a=>{ window.PA=a; },ABL[variant]); await p.addScriptTag({path:path.join(P,variant==="B"?"b.js":"a.js")}); if(variant==="S") await p.addScriptTag({path:path.join(P,"story.js")}); await settle(2); }
   const rows=[], say=(k,v)=>{ rows.push(Object.assign({at:k},v)); console.log(k,JSON.stringify(v)); };
   if(what==="phases") for(let i=1;i<9;i++){ await phase(i); await shot(TIMES[i].replace(":","")); say(TIMES[i],await E(()=>__compo())); }
   else if(what==="frame"){ if(variant==="base") await p.addScriptTag({path:path.join(__dirname,"../prototypes/common.js")});
@@ -62,6 +65,12 @@ const TIMES=["","07:00","08:00","08:45","09:30","10:30","11:15","12:45","14:30"]
     await press(()=>{ select("f","sthilaire"); }); await press(()=>document.querySelector("button.more-btn").click()); say("full dossier",await st()); await press(()=>document.querySelector("#drawer .evlink").click()); say("event link",await st());
     await press(()=>[...document.querySelectorAll("#drawer button")].find(x=>x.innerText.trim()==="Saint-Hilaire's Division").click()); say("back by Formations concerned",await st());
     await press(()=>{ select("f","sthilaire"); }); await press(()=>document.querySelector("button.more-btn").click()); say("full dossier again",await st()); await p.mouse.click(1450,300); await settle(3); say("a click on empty ground",await st()); }
+  else if(what==="graphics"){ const P=path.join(__dirname,"../prototypes/graphics"), V=[["0855",[268,250],75,30,150,535],["1000",[278,246],60,32,105,600],["1000-close",[289,247],30,26,48,600],["1230",[330,170],60,30,170,750],["1500",[250,420],20,30,170,900],["1630",[262,300],75,30,150,990]];
+    const paper=()=>E(()=>{ setMode("staff"); window.__skip=true; for(let i=0;i<40;i++) __vt.step(33.3); const b=__pixels(); setMode("terrain"); for(let i=0;i<40;i++) __vt.step(33.3); return window.__p0?__differ(__p0,b,24):(window.__p0=b,-1); });
+    await E(()=>{ setPresentation("map"); layerOn.arrows=false; document.getElementById("restore").style.opacity=0; }); if(variant!=="base"){ await paper(); say("paper map drawn twice, pixels that differ by more than 24 of 255",{n:await paper()}); await E(k=>{ window.VG={woods:k,BARE:[0x3F3A33,0x454038,0x3A352E,0x4A443A,0x37332C]}; window.PW={reed:0x4A4633}; window.PG={strips:1,fill:1,relief:1,rim:1}; },variant==="G-woods"); if(variant==="G-land") await E(()=>{ window.GX={light:0,shadows:0,troops:0,smoke:0}; });
+      for(const f of fs.readdirSync(P).filter(f=>/^\d.*\.js$/.test(f)).sort()) await p.addScriptTag({path:path.join(P,f)}); say("paper map before and after the study, the same count",{n:await paper()}); }
+    for(const v of V){ await E(v=>__view(...v),v.slice(1)); await shot(v[0]); say(v[0],await E(()=>__count())); } await E(v=>__view(...v),V[1].slice(1));
+    say("half a pixel's move at 10:00, share of pixels changed by more than 24 of 255",await E(()=>{ const a=__pixels(); __shift(); const b=__pixels(); return {percent:+(100*__differ(a,b,24)/(a.length/4)).toFixed(2)}; })); }
   else throw new Error("unknown: "+what);
   fs.writeFileSync(path.join(OUT,variant+"-"+device+"-"+what+".json"),JSON.stringify({chromium:b.version(),variant,device,rows},null,1)); console.log("written to "+OUT); await b.close(); srv.close();
 })().catch(e=>{ console.error(e); process.exit(1); });

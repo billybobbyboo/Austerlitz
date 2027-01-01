@@ -228,8 +228,7 @@ steadiness: that is why the recommendation has one heading, and a still camera c
 ## The recommended design, exactly
 
 **Camera, desktop and tablet.** Heading 75° from 07:00 to 14:30. Pitch 30°. Fit the phase's formations (the [list](ROADMAP.md#pr-1)), each with 9 units of room, into `landFreeRect()` less 16%. Distance 105 to 230
-units (a unit is 63 metres). The phase and act buttons glide there as now. Under Play the same goal goes through Follow's own easing (1.5 s) and caps (150 px a second for the target and for any ground point). It turns to the climb at 08:25 (not under a headquarters' reading, where it also frames only the formations that reading knows), and to every other
-action when its phase opens. 04:00 and 17:00 keep their wide views. A pan, turn or zoom still takes the camera, and Follow still gives it back.
+units (a unit is 63 metres). The phase and act buttons glide there as now. Under Play the same goal goes through Follow's own easing (1.5 s) and caps (150 px a second for the target and for any ground point). It turns to the climb at 08:25 (not under a headquarters' reading, where it also frames only the formations that reading knows), and to every other action when its phase opens. Under a reading it waits at 12:45 until the wheel south begins at 13:00. 04:00 and 17:00 keep their wide views. A pan, turn or zoom still takes the camera, and Follow still gives it back.
 
 **Camera, upright phone.** The same heading; pitch 44°; a shorter list, the clash itself, and at the climb the crest of the Pratzeberg; 6% margin; 130 to 460 units. Formations at the edge of the clash may stand outside the frame.
 
@@ -242,7 +241,7 @@ selection, or with "Names: all". Other formations stay drawn, with their side's 
 
 **Transitions.** None added. Names fade as they do now. Reduced motion: the view changes at each event's start, at once, as now.
 
-**Left alone.** Fog, light, figures, colours, type, the paper map, the dossier's contents, the sources, the grades, the keyboard, every limit not named in the roadmap.
+**Left alone in these directions.** Fog, light and figures (they have [a track of their own](GRAPHICS.md)), interface colours, type, the paper map, the dossier's contents, the sources, the grades, the keyboard, every limit not named in the roadmap.
 
 **Settings to repeat it.** `window.PA={AZ:75}` with `a.js`; defaults `EL 30, DMIN 105, DMAX 230, MG 0.16`, phone `EL 44, DMIN 130, DMAX 460, MG 0.06`; `LEAD {3:20}` in `common.js`.
 

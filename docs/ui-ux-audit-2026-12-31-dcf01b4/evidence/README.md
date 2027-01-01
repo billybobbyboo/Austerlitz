@@ -1,7 +1,7 @@
 # Evidence, and how to run it again
 
 The numbers in [AUDIT.md](../AUDIT.md) and [DIRECTIONS.md](../DIRECTIONS.md) have their rows in [EVIDENCE.csv](../EVIDENCE.csv): E-01 to E-30 belong to the findings, E-32 is PR 1's test on today's camera and on the
-prototype's, E-33 to E-35, E-38 and E-39 are the comparison (ablation, stills, drawing cost, dossier, whole day), E-36 and E-37 the baseline, E-40 pause, seek and resume; E-41 to E-55 the second audit's claims, run again. Two kinds of figure stand there as computed from the code, not seen in a browser: what Follow would need without its limit (E-02) and the distance between two events (E-04). Pictures here are screenshots of the
+prototype's, E-33 to E-35, E-38 and E-39 are the comparison (ablation, stills, drawing cost, dossier, whole day), E-36 and E-37 the baseline, E-40 pause, seek and resume; E-41 to E-55 the second audit's claims, run again; E-56 to E-69 the picture ([GRAPHICS.md](../GRAPHICS.md)); E-70 to E-75 the second audit's detailed report. Two kinds of figure stand there as computed from the code, not seen in a browser: what Follow would need without its limit (E-02) and the distance between two events (E-04). Pictures here are screenshots of the
 real page, cropped and set side by side, with a caption strip added. Nothing is drawn, retouched or generated.
 
 | file | what it is |
@@ -9,8 +9,8 @@ real page, cropped and set side by side, with a caption strip added. Nothing is 
 | `first-assessment.md` | my notes before I read any earlier audit, unedited; SHA-256 `01ea2b1662bab79e46636a2f03726a430fa02d316ef0bca42930c42f61bbece7`. Parts of it are wrong; AUDIT.md says which |
 | `anchors.md` | the scoring anchors, written before the phone, weak-scene, motion and cost results |
 | `old-findings.md` | the earlier audits' findings and what became of them on this build |
-| `01` to `18`, `.jpg` | the pictures the documents use |
-| `prototypes/` | directions A and B as scripts that are laid over the unchanged page |
+| `01` to `24`, `.jpg` | the pictures the documents use |
+| `prototypes/` | directions A and B, and the graphics study, as scripts that are laid over the unchanged page |
 | `tools/` | the runner and its two in-page parts |
 
 ## Commands
@@ -34,6 +34,8 @@ node $T dossier                   # F-15, F-16
 node $T card                      # F-29, F-30: the first card at twelve window sizes, and the reading keys
 node $T tablet                    # F-13: five tablet sizes, the text open and folded; also PR1
 node $T story                     # F-31: every minute, the headline against the action; with S also Play from 07:00 to 15:00
+node $T graphics                  # the six views of GRAPHICS.md, draw calls, triangles, flicker, on today's page
+node $T graphics G                # the same with the graphics study; G-woods also drops the seven woods without a source, G-land leaves out the light, troops and smoke
 node $T reading                   # F-18, F-32: every five minutes, what cards and skeleton say under both readings
 ```
 
@@ -73,7 +75,7 @@ Play. Did the view stay? 5. Turn the view by hand, then press *Follow*. 6. At 08
 | E. Landscape, counters, paper map | 08:45 with a selection | | | paper map in motion |
 | Pan, turn, zoom, Follow back, stray click | yes | one tap test | | pinch, twist |
 | Keyboard | full Tab round, 60 stops | | | a complete task by key alone |
-| Failed start, recovery | CDN blocked, Reload | | | context loss (GitHub's contrast job covers it) |
+| Failed start, recovery | CDN blocked, Reload; 3D switched off | | | context loss (GitHub's contrast job covers it) |
 | Breakpoints | 1280 × 720, 1081 and 1079 × 768, 1024 × 768 | 360 × 740, 844 × 390, 667 × 375 and 915 × 412 for the first card; otherwise GitHub's frames only | 2560 × 1440, 820 × 1180, 721 and 719 × 900, 320 × 568 | |
 | Contrast | GitHub's `check:contrast`, this build, passed | same | | contrast of names over moving ground |
 | Screen reader, real phone, real GPU, real people | none | none | none | all |
