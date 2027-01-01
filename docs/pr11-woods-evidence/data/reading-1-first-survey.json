@@ -1,0 +1,71 @@
+{
+ "what": "first reading of the First Military Survey (Moravia, sheets 78, 90, 91; 1764-68, corrected 1780-83) and of the plan of 1806 inside the seven outlines, by a machine reader, 1 January 2027; written before the second reading was opened. Shares by eye, +-10 points; the outlines' places are good only to the figures of first-survey-fit.json",
+ "signs": {
+  "wood": "round-crowned tree signs with a shadow, close together, on an even grey-brown wash (sure: the wood between Medritz and Rebeschowitz with its cut ride, sheet 90; the great wood beside the inn 'Beym Weisen Wolfen', sheet 91)",
+  "vineyard": "regular rows of short upright strokes on yellow-green, often with a few dark trees among them; not the wood's sign. No key is on the captures: that these are vines is an inference from the rows, the slopes they lie on and the place names that survive there",
+  "meadow": "yellow-olive with rows of dots; with bushes: the same and dark dots",
+  "garden": "green squares in rows",
+  "arable": "bare paper"
+ },
+ "W1": {
+  "I": {
+   "inside": "arable about 90 %, a cluster of about eight tree signs, the northern tip of the vineyard plot east of Rebeschowitz (about 1.0 x 1.2 km, its middle about 1 km south of the outline's)",
+   "wood": "none; within the uncertainty the vineyard plot, no wood. The nearest wood is the one by the Schwarzawa, about 2 km west",
+   "sure": "high that no wood of this size stands here; medium on the vineyard's share"
+  },
+  "P1806": "open; the plan's large wood lies 2 to 3 km south-east, between Oppatowitz and Telnitz, where the First Survey and the Third have none"
+ },
+ "W2": {
+  "I": {
+   "inside": "arable slopes about 80 %, two small ponds and the meadow strip of the brook that comes down from Pratze about 20 %; bushes line the strip further up, toward Pratze",
+   "wood": "none, and none within a kilometre",
+   "sure": "high: both placings agree to 25 m, Kobelnitz, Puntowitz and Pratze stand round it"
+  },
+  "P1806": "no wood; the plan draws a slope"
+ },
+ "W3": {
+  "I": {
+   "inside": "west piece: on the eastern of three plots north-west of the village, yellow-green with rows of strokes at the top and dark tree or bush signs on a grey-green ground below; east piece: open slope and the village's own houses",
+   "wood": "not the wood's sign; vines with trees or bushes among them, cannot be told apart surely. The plots are about 0.6 x 0.45, 0.8 x 0.85 and 0.55 x 0.4 km",
+   "sure": "medium"
+  },
+  "P1806": "no wood by Bosenitz"
+ },
+ "W4": {
+  "I": {
+   "inside": "open slope and arable about 50 %, meadow about 40 %, the road to Austerlitz with its rows of trees, water channels with rows of trees",
+   "wood": "none; meadow with bushes about 1 km south",
+   "sure": "high"
+  },
+  "P1806": "no wood"
+ },
+ "W5": {
+  "I": {
+   "inside": "arable on the slope of a hill, the village's edge, the road, about 25 scattered bushes or trees in the east",
+   "wood": "none; a meadow thick with bushes, about 0.8 x 0.5 km, begins about 200 m east, within the uncertainty",
+   "sure": "high that no closed wood is drawn; medium on the bushes' share"
+  },
+  "P1806": "no wood; the great mere lies south"
+ },
+ "W6": {
+  "I": {
+   "inside": "arable about 90 to 95 %, the edge of the great wood in the south-east, 2 to 10 % by the placing",
+   "wood": "part, the south-east: the same great wood as on the survey of 1836-52",
+   "sure": "high"
+  },
+  "P1806": "the plan draws the great wood just east, its edge near the outline"
+ },
+ "W7": {
+  "I": {
+   "inside": "arable about 65 %, a meadow bottom with its brook about 30 %, roads",
+   "wood": "none within a kilometre",
+   "sure": "high"
+  },
+  "P1806": "open; woods about 1.5 km north-west and south-west on the plan, neither on the First Survey"
+ },
+ "named": {
+  "Turas": "First Survey, sheet 90: a wood east of Turas, cut by the sheet's upper edge; the plan of 1806 writes 'Wald Stany' at a wood north-east of Turas. About 3 km north of W1: none of the seven",
+  "Sokolnitz": "First Survey: the castle's garden of green squares with a row of trees and water down its middle, from the castle almost to Kobelnitz; the plan of 1806: a small wood west of Sokolnitz. Neither is one of the seven",
+  "Bosenitz": "First Survey: the three plots north-west of the village (W3's west piece touches one)"
+ }
+}

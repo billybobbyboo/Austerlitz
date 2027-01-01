@@ -1,0 +1,512 @@
+{
+ "pictures": {
+  "kob8g": {
+   "file": "8g/cadastre/kobylnice_A04C_L4_village-north.jpg",
+   "px_per_m": 2.342,
+   "bg": 9,
+   "scale": "2.755 px/m at level 4 (8G: 2.70 to 2.81); the picture is 0.85 of it (its printed 25 px grid measures 21.25 px)"
+  },
+  "tel8g": {
+   "file": "8g/cadastre/telnice_A02D-A03D_L4_village-rotated37.jpg",
+   "px_per_m": 1.37,
+   "bg": 7,
+   "scale": "2.74 px/m at level 4 (8G: 2.69 to 2.775); the picture is 0.50 of it (its printed 50 px grid measures 25.0 px)"
+  },
+  "kob05D": {
+   "sketch": "MOR102418250",
+   "piece": "05D",
+   "level": 2,
+   "px_per_m": 0.692,
+   "bg": 5,
+   "scale": "level 2, a quarter of level 4; 2.77 px/m there (8G: 2.70 to 2.81; this folder's fit to the boundary: 2.79)"
+  },
+  "bos07C": {
+   "sketch": "MOR273018260",
+   "piece": "07C",
+   "level": 2,
+   "px_per_m": 0.6915,
+   "bg": 5,
+   "scale": "level 2; 2.766 px/m at level 4 by this folder's fit to the boundary"
+  },
+  "bos08C": {
+   "sketch": "MOR273018260",
+   "piece": "08C",
+   "level": 2,
+   "px_per_m": 0.6915,
+   "bg": 5,
+   "scale": "level 2; 2.766 px/m at level 4 by this folder's fit to the boundary"
+  },
+  "bos08D": {
+   "sketch": "MOR273018260",
+   "piece": "08D",
+   "level": 2,
+   "px_per_m": 0.6915,
+   "bg": 5,
+   "scale": "level 2; 2.766 px/m at level 4 by this folder's fit to the boundary"
+  },
+  "sok03D": {
+   "sketch": "MOR246318250",
+   "piece": "03D",
+   "level": 2,
+   "px_per_m": 0.69,
+   "bg": 5,
+   "scale": "level 2; 2.72 to 2.79 px/m at level 4 (8G)"
+  },
+  "sok04D": {
+   "sketch": "MOR246318250",
+   "piece": "04D",
+   "level": 2,
+   "px_per_m": 0.69,
+   "bg": 5,
+   "scale": "level 2; 2.72 to 2.79 px/m at level 4 (8G)"
+  },
+  "sok05D": {
+   "sketch": "MOR246318250",
+   "piece": "05D",
+   "level": 2,
+   "px_per_m": 0.69,
+   "bg": 5,
+   "scale": "level 2; 2.72 to 2.79 px/m at level 4 (8G)"
+  },
+  "kow06B": {
+   "sketch": "MOR108718260",
+   "piece": "06B",
+   "level": 2,
+   "px_per_m": 0.67,
+   "bg": 5,
+   "scale": "level 2; 2.680 px/m at level 4 (8G)"
+  },
+  "kow06C": {
+   "sketch": "MOR108718260",
+   "piece": "06C",
+   "level": 2,
+   "px_per_m": 0.67,
+   "bg": 5,
+   "scale": "level 2; 2.680 px/m at level 4 (8G)"
+  }
+ },
+ "blocks": [
+  {
+   "id": "K1",
+   "place": "Kobelnitz",
+   "name": "north of the village",
+   "picture": "kob8g",
+   "L": 34,
+   "span": 12,
+   "min_px": 10,
+   "ink": 16,
+   "thr": 0.8,
+   "transects": [
+    {
+     "line": [
+      268,
+      66,
+      640,
+      40
+     ],
+     "dir": 77,
+     "keep": [
+      5.5,
+      29,
+      47.2,
+      82,
+      116.5,
+      151,
+      186.8,
+      223.5,
+      263.8,
+      300.2,
+      338,
+      371
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2",
+   "place": "Kobelnitz",
+   "name": "east of the village",
+   "picture": "kob8g",
+   "L": 70,
+   "span": 6,
+   "min_px": 12,
+   "ink": 16,
+   "thr": 0.72,
+   "transects": [
+    {
+     "line": [
+      522,
+      236,
+      480,
+      742
+     ],
+     "dir": 17,
+     "keep": [
+      9.5,
+      88,
+      141,
+      293,
+      383,
+      472
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T1",
+   "place": "Telnitz",
+   "name": "Draka, east of the village",
+   "picture": "tel8g",
+   "L": 36,
+   "span": 6,
+   "min_px": 8,
+   "ink": 14,
+   "thr": 0.8,
+   "transects": [
+    {
+     "line": [
+      446,
+      436,
+      446,
+      894
+     ],
+     "dir": -11,
+     "keep": [
+      6,
+      24,
+      44.5,
+      66.2,
+      91,
+      115,
+      143.7,
+      167,
+      198,
+      221,
+      250.5,
+      281.6,
+      310.8,
+      339.5,
+      365.8,
+      393.5,
+      415,
+      435,
+      452
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2",
+   "place": "Telnitz",
+   "name": "west of the brook",
+   "picture": "tel8g",
+   "L": 26,
+   "span": 8,
+   "min_px": 8,
+   "ink": 14,
+   "thr": 0.75,
+   "transects": [
+    {
+     "line": [
+      105,
+      122,
+      58,
+      428
+     ],
+     "dir": 4,
+     "keep": [
+      7.5,
+      54,
+      92.5,
+      121.2,
+      154.5,
+      172.5,
+      185.8,
+      217.2,
+      250.3,
+      307
+     ],
+     "gap": [
+      [
+       250.3,
+       307
+      ]
+     ],
+     "note": "two strips between 250.3 and 307: the line between them lies under the printed grid, so neither is counted"
+    }
+   ]
+  },
+  {
+   "id": "T3",
+   "place": "Telnitz",
+   "name": "green strips south-west of the village (gardens or meadow, not ploughland)",
+   "picture": "tel8g",
+   "L": 24,
+   "span": 8,
+   "min_px": 8,
+   "ink": 14,
+   "thr": 0.75,
+   "transects": [
+    {
+     "line": [
+      60,
+      560,
+      60,
+      850
+     ],
+     "dir": 2,
+     "keep": [
+      28,
+      45.5,
+      66,
+      109,
+      144,
+      171,
+      208.8,
+      254,
+      296
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K3",
+   "place": "Kobelnitz",
+   "name": "Za Owczirnau, south-east of the village",
+   "picture": "kob05D",
+   "L": 28,
+   "span": 5,
+   "min_px": 4,
+   "ink": 8,
+   "thr": 0.72,
+   "zoom": 4,
+   "transects": [
+    {
+     "line": [
+      592,
+      16,
+      579,
+      283
+     ],
+     "dir": 5
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "place": "Bosenitz",
+   "name": "Za Kostelem (III), south of the highway",
+   "picture": "bos08D",
+   "L": 30,
+   "span": 7,
+   "min_px": 3,
+   "ink": 8,
+   "thr": 0.72,
+   "zoom": 4,
+   "transects": [
+    {
+     "line": [
+      14,
+      455,
+      352,
+      455
+     ],
+     "dir": 69
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "place": "Bosenitz",
+   "name": "V Studinky (II)",
+   "picture": "bos08D",
+   "L": 24,
+   "span": 4,
+   "min_px": 3,
+   "ink": 8,
+   "thr": 0.72,
+   "zoom": 5,
+   "transects": [
+    {
+     "line": [
+      508,
+      397,
+      648,
+      315
+     ],
+     "dir": 60
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "place": "Bosenitz",
+   "name": "Zadny Smolesy (V), between the numbering and the track",
+   "picture": "bos08C",
+   "L": 14,
+   "span": 4,
+   "min_px": 2.5,
+   "ink": 5,
+   "thr": 0.7,
+   "zoom": 8,
+   "transects": [
+    {
+     "line": [
+      310,
+      100,
+      300,
+      202
+     ],
+     "dir": 8
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "place": "Bosenitz",
+   "name": "Przedny Dily (IV)",
+   "picture": "bos08C",
+   "L": 14,
+   "span": 7,
+   "min_px": 5,
+   "ink": 8,
+   "thr": 0.72,
+   "zoom": 5,
+   "transects": [
+    {
+     "line": [
+      516,
+      254,
+      516,
+      498
+     ],
+     "dir": -4
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "place": "Bosenitz",
+   "name": "Przedj Smolesy (VI), south of the highway, west edge",
+   "picture": "bos07C",
+   "L": 9,
+   "span": 4,
+   "min_px": 2.5,
+   "ink": 5,
+   "thr": 0.7,
+   "zoom": 10,
+   "transects": [
+    {
+     "line": [
+      52,
+      434,
+      52,
+      509
+     ],
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "id": "S1",
+   "place": "Sokolnitz",
+   "name": "Schlapanska trat (I), east part",
+   "picture": "sok03D",
+   "L": 16,
+   "span": 7,
+   "min_px": 3,
+   "ink": 8,
+   "thr": 0.72,
+   "zoom": 4,
+   "transects": [
+    {
+     "line": [
+      500,
+      8,
+      466,
+      505
+     ],
+     "dir": 6
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "place": "Sokolnitz",
+   "name": "Schlapanska trat (I), west part",
+   "picture": "sok03D",
+   "L": 16,
+   "span": 4,
+   "min_px": 3.5,
+   "ink": 6,
+   "thr": 0.72,
+   "zoom": 5,
+   "transects": [
+    {
+     "line": [
+      30,
+      262,
+      30,
+      506
+     ],
+     "dir": 6
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "place": "Sokolnitz",
+   "name": "Mala trat (XII)",
+   "picture": "sok05D",
+   "L": 13,
+   "span": 4,
+   "min_px": 3.5,
+   "ink": 6,
+   "thr": 0.72,
+   "zoom": 5,
+   "transects": [
+    {
+     "line": [
+      16,
+      186,
+      16,
+      420
+     ],
+     "dir": 32
+    }
+   ]
+  },
+  {
+   "id": "KW1",
+   "place": "Kowalowitz",
+   "name": "W Znanowi, by the post house",
+   "picture": "kow06B",
+   "L": 20,
+   "span": 7,
+   "min_px": 3,
+   "ink": 8,
+   "thr": 0.72,
+   "zoom": 4,
+   "transects": [
+    {
+     "line": [
+      300,
+      32,
+      645,
+      32
+     ],
+     "dir": 50
+    }
+   ]
+  }
+ ],
+ "not_measured": [
+  {
+   "id": "S4",
+   "place": "Sokolnitz",
+   "name": "Padelky (XIV)",
+   "picture": "sok04D",
+   "why": "its dotted boundaries and the names between them run into each other at 1.45 m a pixel: the strips are narrower than in every other block, but no width can be read"
+  }
+ ]
+}
