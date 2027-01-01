@@ -550,7 +550,7 @@ function relayoutAfterFonts(){
   for(var k in ML.items) ML.items[k].dirty=true;
   syncTimebarHeight(); syncDock(); syncViewOffset(true);
   fitPhaseLabels(true);   /* UI/UX step 1 (UA-13): the labels' widths changed with the face */
-  if(firstRunOpen) frameFirstView();
+  if(firstRunOpen){ frameFirstView(); frReveal(); }
   requestRender(3);
 }
 function liftBoot(){
@@ -5020,7 +5020,7 @@ function applyTour(){
    How it ends (decision 118; section 4.1):
    - "end" (Finish on the last step) and "skip" (Skip, Esc): the day's start, Study on the Now tab, the Overview with Follow on, and
      Play focused as the single next action, named by one live message;
-   - "key" (any other key, which then does its own action; not Tab, Shift, Esc, "?" or `), "pointer" (a press outside the bar and the
+   - "key" (any other key that does something, which it then does; not Tab, Shift, Esc, "?" or `), "pointer" (a press outside the bar and the
      "?" overlay) and "camera" (the camera taken by a pan, orbit or zoom, Follow off): where it is, the clock and the camera kept, the
      stop's theme and plan cleared as leaving the tour clears them; focus moved only off the hidden bar (to Play after a key).
    While a step is applied, the phase announcement it causes is folded into the step's own message (section 4.3). tourStep is the
@@ -7699,7 +7699,7 @@ var KEYS=[
   {id:"nextev", scope:"window", group:"Time", keys:["."], show:["."], text:"The next event", run:function(){ jumpEvent(1); }},
   {id:"prevev", scope:"window", group:"Time", keys:[","], show:[","], text:"The previous event", run:function(){ jumpEvent(-1); }},
   /* Stage 7C (section 4.6): the opening's bar has its own arrows, as the time rail has; Enter or Space presses its focused button */
-  {id:"opening", scope:"bar", group:"Time", keys:["ArrowLeft","ArrowRight"], show:["←","→"], text:"In the opening's bar: the step before or after (Enter or Space presses the focused button; Esc skips to the start of the day; while the clock plays between steps, Space off a button and Play/Pause pause it; any other key or a press on the map ends the opening where it is)",
+  {id:"opening", scope:"bar", group:"Time", keys:["ArrowLeft","ArrowRight"], show:["←","→"], text:"In the opening's bar: the step before or after (Enter or Space presses the focused button; Esc skips to the start of the day; while the clock plays between steps, Space off a button and Play/Pause pause it; any other shortcut or a press on the map ends the opening where it is)",
     run:function(e){ openingGo(e.key==="ArrowRight"?1:-1); }},
   {id:"study", scope:"window", group:"View and ground", keys:["1"], show:["1"], text:function(){ return presLine("study"); },
     run:function(){ setPresentation("study"); }},
@@ -7760,6 +7760,16 @@ function keyRow(e,scope){
   return null;
 }
 var KEYS_DRY=null;   /* the self-test's dry run: the rows reached are recorded, not run */
+/* PR 0 of the roadmap of 1 January 2027 (docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md; F-30): a key that does nothing where it is pressed: no row of the window's
+   takes it, and the focus is on no control that answers it (Space or Enter on one; the arrows, Home, End and the page keys on the time rail, in its
+   groups and in the tabs; the map's own rows while the map has focus). Such a key neither ends the opening nor closes the first card */
+function keyIdle(e){
+  if(keyRow(e,"window")) return false;
+  var t=e.target, on=function(q){ return !!(t&&t.closest&&t.closest(q)); };
+  if((e.key===" "||e.key==="Enter")&&on("button,a[href],input,select,textarea,summary,[role='button'],[role='tab'],.ml-item")) return false;
+  if((ARROWS.indexOf(e.key)>=0||/^(Home|End|PageUp|PageDown)$/.test(e.key))&&on("#timerail,#phases,#evmarks,#acts,.tabs,input,select,textarea,.rail,.drawer")) return false;
+  return !(ML.root&&t===ML.root&&keyRow(e,"map"));
+}
 /* roadmap step 3 (decision 134 (a); docs/FINAL_AUDIT.md A-1, WCAG 2.1.4): the single-key shortcuts switch, in the "?" overlay, on by default and
    for this visit only (nothing stored, decision 117). Off, a key that types one character (a letter, a digit, punctuation; not Space) reaches
    no row of the window, does not end the opening and does not close the first card; Space, the arrows, Esc, Tab and Enter keep their rules,
@@ -7899,10 +7909,13 @@ function onWindowKey(e){
   var r=keyRow(e,"window"), muted=shortcutMuted(e);
   if(KEYS_DRY){ KEYS_DRY.push(r&&!muted?r.id:null); return; }
   if(muted) return;   /* decision 134: single-key shortcuts off */
-  /* Stage 7B: Tab from outside the open card (focus had left it) goes back into it; any other key but Esc (its own row), Shift and \`
-     closes the card where it stands, then does its own action (Space and Enter on the card's focused button pressed it, above) */
-  if(firstRunOpen && e.key==="Tab"){ if(!frHasFocus()){ e.preventDefault(); focusId("fr-tour"); } return; }
-  if(firstRunOpen && e.key!=="Escape" && e.key!=="Shift" && e.key!=="`") closeFirst("explore");
+  /* Stage 7B: Tab from outside the open card (focus had left it) goes back into it; a key that acts (a row of KEYS) but Esc (its own row) and \`
+     closes the card where it stands, then does its own action (Space and Enter on the card's focused button pressed it, above). Since PR 0 of the
+     roadmap of 1 January 2027 (F-30) no other key closes it: the keys that scroll a text scroll the card's (frScroll), the rest do nothing. Until
+     then every key did, and nobody could read the card's last rows by key on a phone */
+  if(firstRunOpen && e.key==="Tab"){ if(!frHasFocus()){ e.preventDefault(); focusId("fr-tour"); frReveal(); } return; }
+  if(firstRunOpen && !r){ if(frScroll(e.key)) e.preventDefault(); return; }
+  if(firstRunOpen && r.id!=="esc" && r.id!=="dev") closeFirst("explore");
   if(r) r.run(e);
 }
 
@@ -8078,8 +8091,9 @@ function buildUI(){
     if(!OPENING.on) return; var r=keyRow(e,"bar"); if(!r) return;
     e.preventDefault(); e.stopPropagation(); if(KEYS_DRY){ KEYS_DRY.push(r.id); return; } r.run(e); });
   bindSheetKeys();   /* roadmap step 3: bound before the opening's own (below), so a sheet takes its keys first */
-  /* Stage 7C (section 4.1): any other key, and a press anywhere outside the bar and the "?" overlay, ends the opening where it is,
-     before the key or the press does its own action (Esc is its own row: to the start of the day) */
+  /* Stage 7C (section 4.1): any other key that does something where it is pressed (keyIdle; until PR 0 of the roadmap of 1 January 2027 any other key
+     at all), and a press anywhere outside the bar and the "?" overlay, ends the opening where it is, before the key or the press does its own action
+     (Esc is its own row: to the start of the day) */
   window.addEventListener("keydown",function(e){
     if(!OPENING.on||sheetTop()||KEYS_DRY||e.ctrlKey||e.metaKey||e.altKey) return;
     var k=e.key, t=e.target, bar=document.getElementById("tourbar"), inBar=!!(bar&&t&&bar.contains(t));
@@ -8089,6 +8103,7 @@ function buildUI(){
     /* Stage 7D: while the clock plays between steps, Space off a button and Space or Enter on the Play/Pause button pause it */
     if(OPENING.play){ var ctl=!!(t&&t.closest&&t.closest("button,a[href],input,select,textarea,summary,[role='button'],[role='tab']"));
       if((k===" "&&!ctl)||((k===" "||k==="Enter")&&t&&t.id==="play")) return; }
+    if(keyIdle(e)) return;   /* PR 0 of the roadmap of 1 January 2027 (F-30): a key that does nothing here leaves the opening on */
     openingEnd("key"); },{capture:true});
   window.addEventListener("pointerdown",function(e){
     if(!OPENING.on) return; var t=e.target;
@@ -8114,7 +8129,7 @@ function buildUI(){
     if(e.key!=="Tab"||!firstRunOpen) return;
     var B=frButtons(); if(!B.length) return;
     var i=B.indexOf(document.activeElement); e.preventDefault(); e.stopPropagation();
-    B[(i<0?0:(i+(e.shiftKey?B.length-1:1))%B.length)].focus({preventScroll:true}); });
+    B[(i<0?0:(i+(e.shiftKey?B.length-1:1))%B.length)].focus({preventScroll:true}); frReveal(); });
   /* anything done outside the card is Explore, in place */
   window.addEventListener("pointerdown",function(e){
     if(firstRunOpen && !e.target.closest("#firstrun")) closeFirst(null); },{capture:true});
@@ -8196,7 +8211,7 @@ function buildUI(){
     /* the paper map: the field framed anew if that is what it shows, else the plan keeps its centre and scale */
     if(mode==="staff"){ if(MAPCAM.framed()) MAPCAM.frameField(true); else MAPCAM.apply(); }
     toastRelayout();   /* Stage 8, 8I: the phase's message placed again in the new window */
-    resizeFocus(fz);
+    resizeFocus(fz); frReveal();
   }
   window.addEventListener("resize",onResize);
   window.addEventListener("orientationchange",function(){ toastRelayout(); });   /* Stage 8, 8I (a phone turned; the resize that follows places it too) */
@@ -8314,7 +8329,7 @@ function paintKeySamples(){
    The whole field from above (the Overview vantage) at 04:00, the first-run card near the foot of the map, the legend held back
    until the visitor chooses a way in. Stage 7B (docs/STAGE7_SPEC.md sections 4.2 and 6; owner decisions 111-113, 118-120): the card is
    a modal dialog with one primary action (the guided tour, until 7C's opening takes the button) and one way to stay, "Explore on my
-   own"; it takes focus when it opens and keeps Tab inside it. Esc, "Explore on my own", a click outside it and any other key close it
+   own"; it takes focus when it opens and keeps Tab inside it. Esc, "Explore on my own", a click outside it and any key that acts close it
    where it stands: the camera, the clock and the Overview stay (before 7B the Explore button moved the camera to phase 0's view, Part A
    section 0.4 item 3). From 1080 px the rail shows the Now tab under it, the dispatch and its derived readings with their tags
    (decision 113 makes decision 55 hold here too; below 1080 px the dispatch is a card the first-run card would stand over, kept hidden). */
@@ -8323,6 +8338,24 @@ function frButtons(){ var fr=document.getElementById("firstrun"); if(!fr||!fr.qu
   return [].filter.call(fr.querySelectorAll("button"),function(b){ return !b.hidden&&!b.disabled; }); }
 function frHasFocus(){ var fr=document.getElementById("firstrun"), a=document.activeElement; return !!(fr&&a&&fr.contains&&fr.contains(a)); }
 function focusId(id){ var e=document.getElementById(id); if(e&&e.focus) e.focus({preventScroll:true}); }
+/* PR 0 of the roadmap of 1 January 2027 (F-29, F-30): the card's text by the keys that scroll a text. Its rows scroll between its title and its actions; in a window
+   under 320 px tall, where they do not, the card itself (style.css). True when the key is one of them */
+var FR_STEP=40, FR_PAGE=0.85;   /* an arrow's step, px; a page key's share of the text in sight (design values) */
+function frScroll(k){
+  var K={ArrowUp:-1,ArrowDown:1,PageUp:-1,PageDown:1,Home:0,End:0}; if(!(k in K)) return false;
+  var fr=document.getElementById("firstrun"), rows=document.getElementById("fr-key"); if(!fr||!rows) return true;
+  var s=rows.scrollHeight>rows.clientHeight+1&&/auto|scroll/.test(getComputedStyle(rows).overflowY)?rows:fr;
+  s.scrollTop=k==="Home"?0:k==="End"?s.scrollHeight:s.scrollTop+K[k]*(/^Page/.test(k)?Math.max(FR_STEP,s.clientHeight*FR_PAGE):FR_STEP);
+  return true;
+}
+/* the card's focused control in sight inside the card, where the card itself scrolls: when it opens, at each Tab and after the window changes (shown() asks about
+   the window's edges, not the card's). Only the card's own scroll is moved */
+function frReveal(){
+  var fr=document.getElementById("firstrun"), a=document.activeElement; if(!firstRunOpen||!fr||!a||a===fr||!fr.contains||!fr.contains(a)||typeof a.getBoundingClientRect!=="function") return;
+  if(!(fr.scrollHeight>fr.clientHeight+1)) { fr.scrollTop=0; return; }
+  var c=fr.getBoundingClientRect(), r=a.getBoundingClientRect(), m=6;
+  if(r.top<c.top+m) fr.scrollTop-=c.top+m-r.top; else if(r.bottom>c.bottom-m) fr.scrollTop+=r.bottom-(c.bottom-m);
+}
 /* roadmap step 3 (docs/FINAL_AUDIT.md SW-5): where a focused control disappears (a panel closed, a bar hidden, a presentation that hides it),
    focus goes to a named successor that is shown: shown(e) is true of an element connected, enabled, not inside anything hidden, inert, the
    hidden rail or a closed dossier, visible and on screen; focusTo(list) focuses the first of the list (ids or elements) that is shown and
@@ -8374,6 +8407,7 @@ function openFirstRun(){
   if(docked) selectTab("now");                  /* Stage 7B (decision 113): the Now tab under the card, as decision 55 has Study open */
   frameFirstView();
   focusId("fr-tour");                           /* Stage 7B: the dialog takes focus, on its primary action */
+  frReveal();
   requestRender(3);
 }
 /* the first view's framing, also taken again when an embedded face arrives late (relayoutAfterFonts, decision 141) */

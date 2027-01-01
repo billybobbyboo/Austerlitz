@@ -1,5 +1,31 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · The way in: the first card keeps its buttons in sight, and a key that scrolls text scrolls its text
+
+**Status: #144.** It starts from `main` with #143 merged (`7f8e754`); `main` with #145 (`be31705`) is merged in. The owner's "Start on PR 0" of 1 January 2027: PR 0 of `docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md`, its findings F-29 and F-30, nothing else of the roadmap. **Interface only**: no data, text on the card, position, hour, camera or limit changes; `check:data`'s reference stays `archive/release-audit-5b60c729.html`.
+
+**The buttons (F-29)**
+
+- **What was wrong.** The card scrolled whole in most windows, so its buttons stood below its edge: on a fresh page at 1366 x 640, 1280 x 600, 1280 x 430 and on every phone held sideways not one of "Begin", "Explore on my own" and the key's link was whole on the screen, and the focus stood on a button nobody could see. Only an upright phone and a small window kept them (UI/UX step 4, the December roadmap's PR 5).
+- **The rule** (`style.css`): one for every size in place of four. The title, the two actions and the key's link keep their height; the rows between them shrink and scroll, and never grow, so a window tall enough looks as it did. The undocked card never stands over the window's top. In a window 430 px tall or less it is spaced as on an upright phone (the margins and gaps of UI/UX step 4), which gives the text the room and leaves its next line seen cut.
+- **Under 320 px of height** (a desktop page at 400 %) the fixed parts alone are taller than the card: there it still scrolls whole, and the focused button is now brought into sight when it opens, at each Tab and after a resize (`frReveal`).
+
+**The keys (F-30)**
+
+- **What was wrong.** Any key at all closed the card, Page Down and End among them: on an upright phone with a keyboard its last rows could not be read. The opening ended the same way.
+- **The rule** (`onWindowKey`, `keyIdle`, `frScroll`): only a key that does something closes the card or ends the opening, and then does it. Up, Down, Page Up, Page Down, Home and End scroll the card's text and leave the focus; any other key does nothing. The "?" sheet says "any other shortcut" where it said "any other key". The single-key switch (decision 134), Esc, Tab, Space and Enter, and decision 118's ways out are as they were.
+
+| on a fresh page, of the three buttons | 1600x900 | 1366x768 | 1280x720 | 1366x640 | 1280x600 | 1280x430 | 844x390 | 667x375 | 915x412 | 390x844 | 360x740 | 320x568 | 568x320 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| was | 3 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 0 |
+| is | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+
+- **What it costs, said plainly**: at 1280 x 720 the last lines of the text scroll, about 22 px, where the button did. On a phone held sideways about half of the text is in sight at first. Where the system hides its scroll bar only the cut line says that there is more, as on the upright phone since UI/UX step 4.
+- **The check** (the live block `ux4`, `tools/visual/ux4.js` and `checkCard` in `thresholds.js`): the thirteen sizes read before any tool scrolls to a button, a phone turned and turned back, a window made short, the reading keys, four idle keys, the seven keys that act, the opening's keys, and two windows at 400 %. New assertions; no limit, recorded count or baseline but the build's own md5 and size moved. `tools/post-audit/card-mutate.js` is its negative control: eight rules broken one at a time, each fails and says so. The page before this change fails every part of it.
+- **Verified** (Chromium 159 here): `npm test` (all nine suites), `check:data` (143 of 143 identical), `check:chronology` (0 errors), `check:baseline` (moved to this build), the whole block `ux4` and the block `smallwin`, and the eight negative controls. The first frame's free shares and light are as they were recorded. `check:contrast`, `check:selftest` and the full visual check are GitHub's to run on this pull request.
+- **Not verified**: no real phone, no person and no screen reader. The phones here are emulated. Safari was not run.
+- **Build**: `austerlitz-command-map.html` 3,601,527 bytes, md5 `66f19b10b55d4a6a2384e18be401f161`. Pictures before and after: `docs/pr0-way-in/README.md`.
+
 ## 2027-01 · The woods, the field strips and the pheasantry's trees read in the maps and the books (documents only)
 
 **Status: #145.** It starts from `main` with #143 merged (`7f8e754`). The reading part of PR 11 of `docs/ui-ux-audit-2026-12-31-dcf01b4/GRAPHICS.md` (F-43 to F-45), and nothing else. Only `docs/pr11-woods-evidence/` (new), section S21 at the end of `docs/step4-evidence/readings.md` (26 entries; no existing entry touched) and this entry are added; the page, its sources, the tests and every recorded number are as they were. **Nothing is decided**: the table for the owner is at the end of `docs/pr11-woods-evidence/README.md`.

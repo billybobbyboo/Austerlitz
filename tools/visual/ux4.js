@@ -10,7 +10,14 @@
      (the clock and the eye unmoved) with the focus on Play;
    - first (UA-03): on those fresh pages, the card's box, the rail's and the unobstructed share (the harness's measure, tools/visual/measure.js,
      injected), whether the card scrolls, and the battle area's luminance at 04:00 (the canvas alone, every element over it hidden but the vignette,
-     sampled on the drawn ground inside the app's actionExtent()). */
+     sampled on the drawn ground inside the app's actionExtent());
+   - card (roadmap of 1 January 2027, PR 0, docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md; F-29, F-30): on a fresh page at each of CARD_VIEWS (a short
+     laptop window, a phone upright and held sideways) the card's title and its three buttons whole inside the card and the window, each topmost at its
+     middle, the focus on the primary action, read before any tool scrolls to a button; and in the smallest windows (FLOOR_VIEWS), where the card itself
+     scrolls, the focused button in sight, at load and at each Tab;
+   - keys: on a phone upright the keys that scroll text (READ_KEYS) scroll the card's, the card open and the focus on the primary action; a key that does
+     nothing does nothing; the keys that act close the card and act; and in the opening the same: a key that does nothing leaves it on, one that acts ends it;
+   - turn: a phone turned sideways and back with the card open, and a laptop's window made short: the buttons whole, the focused one in sight. */
 "use strict";
 const fs=require("fs"), path=require("path");
 const MEASURE=fs.readFileSync(path.join(__dirname,"measure.js"),"utf8");
@@ -18,6 +25,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const GRADE_VIEWS=[[1600,900],[1366,768],[1280,720],[1080,800],[1024,768],[800,450],[1280,430]];
 const GRADE_VIEWS_SO=[[1366,768],[1024,768],[1280,430]];
 const PHONE_VIEWS=[[390,844],[844,390]];
+/* the card's twelve sizes (F-29) and the smallest phone held sideways, the third item "ios" a phone by emulated touch; the self-test's page reads the four named in CARD_SO. Two smaller windows,
+   where the card's fixed parts alone are taller than it (a desktop page at 400 %, 1280 x 720 and 1280 x 1024) */
+const CARD_VIEWS=[[1600,900],[1366,768],[1280,720],[1366,640],[1280,600],[1280,430],[844,390,"ios"],[667,375,"ios"],[915,412,"ios"],[390,844,"ios"],[360,740,"ios"],[320,568,"ios"],[568,320,"ios"]];
+const CARD_SO=["1366x640","1280x430","844x390","390x844"], FLOOR_VIEWS=[[400,225],[320,256]];
+const READ_KEYS=["PageDown","ArrowDown","End","ArrowUp","PageUp","Home"], IDLE_KEYS=["a","x","0","Insert"];
+/* each key that acts, and what it must have done once the card is closed */
+const ACT_KEYS=[["1","study"],["2","watch"],["3","map"],["h","map"],["m","staff"],["d","hidden"],["?","help"]];
 const noDraw=page=>page.evaluate(()=>{ if(!window.__uxDraw){ window.__uxDraw=renderer.render; renderer.render=function(){}; } });
 const draw=page=>page.evaluate(()=>{ if(window.__uxDraw){ renderer.render=window.__uxDraw; window.__uxDraw=null; } });
 
@@ -99,6 +113,48 @@ async function firstCase(page,vp,phone,o){
   R.stay={card:await page.evaluate(()=>firstRunOpen), focus:await aid(), moved:+(moved(p1,await page.evaluate(pose))).toFixed(6)};
   return R;
 }
+/* in the page: the card as it stands, nothing scrolled for it: its box, its title and each button (whole inside the card and the window; topmost at its middle),
+   what scrolls, how far, and the focused control in sight */
+function cardNow(){
+  const fr=document.getElementById("firstrun"), k=document.getElementById("fr-key"), a=document.activeElement, c=fr.getBoundingClientRect(), box=r=>[r.left,r.top,r.right,r.bottom].map(v=>Math.round(v*10)/10);
+  const whole=e=>{ const r=e.getBoundingClientRect(); return r.width>0&&r.height>0&&r.top>=c.top-0.5&&r.left>=c.left-0.5&&r.bottom<=c.bottom+0.5&&r.right<=c.right+0.5&&r.top>=-0.5&&r.left>=-0.5&&r.bottom<=innerHeight+0.5&&r.right<=innerWidth+0.5; };
+  const top=e=>{ const r=e.getBoundingClientRect(), h=document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2); return !!h&&(h===e||e.contains(h)); };
+  const last=k.lastElementChild.getBoundingClientRect(), kb=k.getBoundingClientRect();
+  return {open:firstRunOpen===true&&!fr.hidden, card:box(c), window:[innerWidth,innerHeight], title:whole(document.getElementById("fr-title")),
+    buttons:["fr-tour","fr-close","fr-grades"].map(id=>{ const e=document.getElementById(id); return {id:id,box:box(e.getBoundingClientRect()),whole:whole(e),top:top(e)}; }),
+    focus:a&&a!==document.body?(a.id||a.tagName):"body", focusIn:!!(a&&fr.contains(a)&&whole(a)&&top(a)),
+    rows:{top:Math.round(k.scrollTop), shown:k.clientHeight, all:k.scrollHeight, lastIn:last.bottom<=Math.min(kb.bottom,c.bottom)+1}, cardTop:Math.round(fr.scrollTop), cardScrolls:fr.scrollHeight>fr.clientHeight+1};
+}
+async function closePage(p){ const cx=p.context(); await p.close(); await cx.close().catch(()=>{}); }
+async function cardBlock(open,settle,o){
+  /* o.only: some of the sizes alone, and "opening" (tools/post-audit/card-mutate.js) */
+  const out={sizes:[],floor:[],keys:null,turn:[],opening:null}, SO=o.SO, log=o.log, ONLY=o.only||null, skip=n=>!!ONLY&&ONLY.indexOf(n)<0, name=v=>v[0]+"x"+v[1], tell=r=>["fr-tour","fr-close","fr-grades"].filter((id,i)=>r.buttons[i].whole&&r.buttons[i].top).length+" of 3 buttons, the title "+(r.title?"in":"cut")+", focus "+r.focus+(r.focusIn?"":" out of sight");
+  const now=p=>p.evaluate(cardNow), turnTo=async(p,vp)=>{ await p.setViewportSize({width:vp[0],height:vp[1]}); await sleep(500); await p.evaluate(()=>AUSTERLITZ_DEBUG.settle(3)); return now(p); };
+  const fresh=async v=>{ const p=await open([v[0],v[1]],v[2]||null); await settle(p); await noDraw(p); return p; };
+  for(const v of CARD_VIEWS){ if((SO&&CARD_SO.indexOf(name(v))<0)||skip(name(v))) continue;
+    const p=await fresh(v);
+    try{ const r=await now(p); out.sizes.push(Object.assign({vp:name(v)},r)); log("  ux4 card "+name(v)+": "+tell(r));
+      if(name(v)==="390x844"){ const K=out.keys={read:[],idle:[],act:[]};
+        for(const k of READ_KEYS){ const was=await now(p); await p.keyboard.press(k); await sleep(60); const is=await now(p); K.read.push({key:k,open:is.open,focus:is.focus,from:was.rows.top,to:is.rows.top,end:is.rows.all-is.rows.shown,lastIn:is.rows.lastIn}); if(!is.open) await reopenCard(p); }
+        for(const k of IDLE_KEYS){ const c0=await p.evaluate(()=>clock+presentation+mode); await p.keyboard.press(k); await sleep(60); const is=await now(p); K.idle.push({key:k,open:is.open,focus:is.focus,same:c0===await p.evaluate(()=>clock+presentation+mode)}); if(!is.open) await reopenCard(p); }
+        for(const [k,want] of ACT_KEYS){ await p.evaluate(()=>{ setHelp(false); if(presentation!=="study") setPresentation("study"); if(mode!=="terrain") setMode("terrain"); setDispatchVisible(true); }); await reopenCard(p); await p.keyboard.press(k); await sleep(250);
+          K.act.push({key:k,want:want,open:await p.evaluate(()=>firstRunOpen),did:await p.evaluate(w=>w==="staff"?mode===w:w==="hidden"?hideDispatch===true:w==="help"?helpOpen():presentation===w,want)}); }
+        log("  ux4 keys: "+K.read.map(x=>x.key+" "+(x.open?x.from+">"+x.to:"CLOSED")).join(", ")+"; idle "+K.idle.map(x=>x.key+(x.open?"":" CLOSED")).join(", ")+"; act "+K.act.map(x=>x.key+(x.did&&!x.open?"":" NOT")).join(", "));
+        await p.evaluate(()=>{ setHelp(false); if(mode!=="terrain") setMode("terrain"); if(presentation!=="study") setPresentation("study"); setDispatchVisible(true); }); await reopenCard(p);
+        for(const q of [[844,390],[390,844]]){ const r2=await turnTo(p,q); out.turn.push(Object.assign({vp:name(v)+" turned to "+name(q)},r2)); log("  ux4 turn to "+name(q)+": "+tell(r2)); } }
+      if(name(v)==="1366x768"||(SO&&name(v)==="1366x640")) for(const q of [[1366,560],[1366,768]]){ const r2=await turnTo(p,q); out.turn.push(Object.assign({vp:name(v)+" made "+name(q)},r2)); log("  ux4 window made "+name(q)+": "+tell(r2)); }
+    } finally { await closePage(p); } }
+  for(const v of FLOOR_VIEWS){ if(skip(name(v))) continue; const p=await fresh(v);
+    try{ const r=await now(p), R={vp:name(v),load:r,tabs:[]}; for(let i=0;i<3;i++){ await p.keyboard.press("Tab"); await sleep(60); const q=await now(p); R.tabs.push({focus:q.focus,focusIn:q.focusIn}); }
+      await p.keyboard.press("End"); await sleep(60); const e=await now(p); await p.keyboard.press("Home"); await sleep(60); const h=await now(p); R.end={open:e.open,at:e.cardTop+e.rows.top}; R.home={open:h.open,at:h.cardTop+h.rows.top,title:h.title};
+      out.floor.push(R); log("  ux4 card "+name(v)+": focus "+r.focus+(r.focusIn?"":" OUT OF SIGHT")+", Tab "+R.tabs.map(x=>x.focus+(x.focusIn?"":" OUT OF SIGHT")).join(", ")+"; End "+JSON.stringify(R.end)+", Home "+JSON.stringify(R.home)); } finally { await closePage(p); } }
+  if(!skip("opening")){ const p=await fresh([1366,768]);
+    try{ const st=()=>p.evaluate(()=>({on:OPENING.on,k:OPENING.k,focus:(document.activeElement||{}).id||"body",pres:presentation})), O=out.opening={idle:[],act:null};
+      await p.click("#fr-tour",{timeout:60000}); await sleep(300); O.begun=await st();
+      for(const k of ["PageDown","End","Home","a","x"]){ await p.keyboard.press(k); await sleep(80); O.idle.push(Object.assign({key:k},await st())); if(!O.idle[O.idle.length-1].on){ await p.evaluate(()=>openingStart()); await p.focus("#tour-next"); } }
+      await p.keyboard.press("2"); await sleep(250); O.act=Object.assign({key:"2"},await st()); log("  ux4 opening: "+O.idle.map(x=>x.key+(x.on?"":" ENDED IT")).join(", ")+"; 2 "+(O.act.on?"DID NOT END IT":"ends it, "+O.act.pres)); } finally { await closePage(p); } }
+  return out;
+}
 async function runBlock(open,settle,opts){
   opts=opts||{}; const log=opts.log||(()=>{}), SO=!!opts.selftestOnly, out={grades:[],first:[]};
   const lum=page=>page.evaluate(battleLum);
@@ -121,6 +177,7 @@ async function runBlock(open,settle,opts){
       const r=await gradeCase(pp,vp,true); out.grades.push(r); log("  ux4 grades "+r.vp+" tap ("+r.where+"): "+["A","B","C"].map(g=>g+(r.on[g]?"":" NOT")).join(", ")+(r.timing.length?"; timing "+r.timing:"")); }
     if(SO) await draw(pp);
   } finally { const cx=pp.context(); await pp.close(); await cx.close().catch(()=>{}); }
+  out.card=await cardBlock(open,settle,{SO:SO,log:log});
   return out;
 }
-module.exports={runBlock, gradesOnScreen, firstCase, battleLum, GRADE_VIEWS, PHONE_VIEWS};
+module.exports={runBlock, cardBlock, cardNow, gradesOnScreen, firstCase, battleLum, GRADE_VIEWS, PHONE_VIEWS, CARD_VIEWS, CARD_SO, FLOOR_VIEWS, READ_KEYS, IDLE_KEYS, ACT_KEYS};
