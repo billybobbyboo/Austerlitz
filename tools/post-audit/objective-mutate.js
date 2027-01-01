@@ -24,7 +24,7 @@ function main(){
     ["old words under Doing now",HOLDS,"return true; }",/what it does: \w+ at [\d:]+ reads Doing now: .*want Last recorded/],
     ["words of the phase alone under Doing now",HOLDS,"return s.actPhase===ph; }",/what it does: \w+ at [\d:]+ reads Last recorded.*want Doing now/],
     ["the words' hour wrong","LABELS.dossier.last.replace(\"%c\",fmtClock(PHASES[s2.actPhase].t0))","LABELS.dossier.last.replace(\"%c\",fmtClock(PHASES[s2.actPhase].t1))",/what it does: \w+ at [\d:]+ reads Last recorded/],
-    ["the card without its row","  if(s2) body+=objRow(id);\n","",/shows 0, want one/]
+    ["the card without its row","  if(s2&&!foe) body+=objRow(id);\n","",/shows 0, want one/]
   ];
   const run=(cmd,args,o)=>new Promise(ok=>{ const c=spawn(cmd,args,o); let s=""; c.stdout.on("data",d=>s+=d); c.stderr.on("data",d=>s+=d); c.on("close",x=>ok({status:x,out:s})); });
   async function one([name,was,is,want],i){ const dir=path.join(TMP,String(i)); let r=null, no=null; fs.mkdirSync(dir);

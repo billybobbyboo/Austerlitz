@@ -1,5 +1,43 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · What a headquarters can know: "Whose eyes?" no longer says "Not known" and then tells
+
+**Status: #147.** It starts from `main` with #144 merged (`58629ce`). PR 6 of `docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md` (F-18, F-20, F-21, F-27, F-32), nothing else of it. The owner agreed on 1 January 2027 to all three of its decisions ("Agree with all three"), for this pull request. **No data changes**: the knowledge model, its overrides and every guarded declaration are as they were, and `check:data`'s reference stays `archive/release-audit-5b60c729.html`. With everyone's eyes every card and dossier is word for word what it was; only "What changed" differs there.
+
+**The rule, in the words the owner approved** (beside the control, and in the sources sheet): "Under a headquarters' eyes, the map, the card and “What changed” give only what that headquarters could know at this minute: of the enemy, the troops it knows, where they stand and what they are doing, never their orders or their next move. Everything else is this map's own account of the day." It is a model reading and the page goes on saying so: **that no headquarters knew the other's orders is a design choice, and no source read says what either knew.**
+
+| every five minutes from 04:00 to 18:00, both readings | was | is |
+|---|---|---|
+| cards of a formation the reading does not know that give its status | 3,428 of 3,428 | 0 |
+| that give its objective | 1,208 | 0 |
+| cards of a known enemy that give its objective | 969 | 0 |
+| dossiers that give, under "Now", the hours of an unknown formation's move | 919 | 0 |
+| clocks at which the evidence skeleton marks troops the reading does not know, Napoleon's / Allied | 168 / 169 of 169 | 0 / 0 |
+| clocks at which Follow turns to an enemy event not yet begun | 30 / 56 | 0 / 0 |
+| hidden events that, opened from the timeline, told their story before saying whose account it is | 5 / 4 | 0 / 0 |
+
+**Step 1, which needed no decision**
+
+- **An enemy event is hidden until its hour** (`eventAhead`, asked by `eventHidden`): mark, label, press, the dossiers' links and Follow agree. Until now its mark stood 14 minutes early and its words 8. An enemy's arrow waits for its move to begin (`ovHidden`), and so does its "From 13:00: ..." in "What changed" and on its card.
+- **The evidence skeleton** leaves out the formations the reading does not know, and the moves of a known enemy that have not begun.
+- **"What changed" takes its seven rows from both sides in turn** (`changesTurn`), on each side those the phase's own events name first; in six of the ten phases all seven were French, and the Russian Guard's attack was missing from its own phase. After dark it is headed "What changed after dark" (was "at After").
+- **A hidden event opened from the timeline** begins with "Not known to ...", then "This map's account", then its title. The timeline keeps all thirty events.
+
+**Step 2, on the owner's word** (decision 251 (a) reopened for objectives and timing)
+
+- **The card** of a formation the reading does not know has one mark, "Not known", in place of its status, its grade and its timing, and no objective; that of a known enemy has no objective either, and says "Reported only" where it is known by report.
+- **The full dossier** tells under "Now" what the reading knows. The objective, the timing, its sources and the plotted march stand under "Its day", which opens with "This map's own account of its day, not what Allied headquarters knew at 04:00." No objective, role or hour has left it. The words of an enemy's *next* act are not given under a reading; with everyone's eyes they are.
+- **Three acts that are orders** (Napoleon's at 08:45 and 12:45, Kutuzov's at 08:45) read "Its orders are not shown under this reading." In "What changed", where a row names nobody, they fall under the list's one "Not known to ...".
+- **Three short lines**: under the phase's title, "This text is the map's own account of the whole battle. It does not change with the reading."; at the plateau's figure, "Counting only the formations this reading shows."; and the rule with what stands outside it.
+- **Also made to agree, found on the way**: an enemy corps of which only some formations are known shows the status and the grade of those, as its counter's place already did.
+
+- **Left for the owner**: two more acts of the same kind, each headquarters' words of 04:00, which the other side can read from 07:25 to 08:45; Kutuzov's tell of a move at 08:30. They were not among the three agreed (`docs/eyes-2027-01/README.md`).
+- **What stays as it was**: the names on the map's lines and group arrows and the plans' routes, under every reading (decision 312 (a)); at 04:00 the Allied map still writes "Soult's assault · Legrand" (F-19, a question for the owner).
+- **The checks.** `runtime-test.js` has a new dry run for the whole table; the live block `eyes` reads the cards and the full dossiers in the drawer (390 at the phases' starts), which it skipped, and the eyes changed on an open dossier. Four checks that demanded the old behaviour now demand the new and nothing less: the two copies of the seven-row rule, the bound arrows (and its move begun), the known enemy's act (three named exceptions). `tools/post-audit/eyes-mutate.js` puts each new rule back alone, 27 new cases. No limit or recorded count moved but the build's own md5 and size.
+- **Verified** (Chromium 159 here): the build, `check:data` (143 of 143 identical), `check:chronology` (0 errors) and `check:baseline` (moved to this build).
+- **Not verified**: no person has read the new wording in use; no real phone, Safari or screen reader.
+- **Build**: `austerlitz-command-map.html` 3,611,806 bytes, md5 `86b51ecc6d4523f1685ca7b335852f45`. Pictures before and after: `docs/eyes-2027-01/README.md`.
+
 ## 2027-01 · The way in: the first card keeps its buttons in sight, and a key that scrolls text scrolls its text
 
 **Status: #144.** It starts from `main` with #143 merged (`7f8e754`); `main` with #145 (`be31705`) is merged in. The owner's "Start on PR 0" of 1 January 2027: PR 0 of `docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md`, its findings F-29 and F-30, nothing else of the roadmap. **Interface only**: no data, text on the card, position, hour, camera or limit changes; `check:data`'s reference stays `archive/release-audit-5b60c729.html`.

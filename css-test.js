@@ -1212,6 +1212,11 @@ if(cerrs) process.exitCode=1;
 { const app=require("fs").readFileSync(__dirname+"/app.js","utf8"), sh=require("fs").readFileSync(__dirname+"/shell.html","utf8"), e=[], own=/\n  OWN:"([^"]+)",\n/.exec(app);
   if(!own||!["timeline","title","text","tour","map's own account"].every(w=>own[1].indexOf(w)>=0)||(own[1].match(/\./g)||[]).length!==1) e.push("app.js: EYES.OWN is not one sentence on the timeline, the phase's title and text and the tour");
   if((app.match(/EYES\.OWN/g)||[]).length!==2) e.push("app.js: EYES.OWN is not said twice, beside the control and in the sources sheet");
+  /* the roadmap of 1 January 2027's PR 6: and, before it, the rule itself, in the owner's words, with the model's own word for it in both places; under the phase's title whose text it is, empty on the page */
+  const rule=/\n  RULE:"([^"]+)"\+\n    "([^"]+)",\n/.exec(app), said=rule&&JSON.parse('"'+rule[1]+rule[2]+'"');
+  if(said!=="Under a headquarters' eyes, the map, the card and \u201cWhat changed\u201d give only what that headquarters could know at this minute: of the enemy, the troops it knows, where they stand and what they are doing, never their orders or their next move. Everything else is this map's own account of the day.") e.push("app.js: EYES.RULE is not the rule the owner approved: "+said);
+  if((app.match(/EYES\.RULE/g)||[]).length!==2||!/is a model reading, not a record of what anyone knew\. "\+EYES\.RULE/.test(app)||!/<p class="eyes-note"><span class="ltag derived" id="eyes-tag"><\/span> A model reading: /.test(sh)) e.push("the rule is not said twice, beside the control and in the sources sheet, each time as a model reading");
+  if(!/<p class="own-note" id="d-own" hidden><\/p>/.test(sh)) e.push("shell.html: the line under the phase's title is not empty and hidden with nobody's eyes chosen");
   const pc=/function paintCommand\(\)\{[\s\S]*?\n\}/.exec(app), none=pc&&pc[0].slice(0,pc[0].indexOf("return;\n  }")); if(!pc||none.indexOf("EYES.OWN")>=0||pc[0].indexOf("EYES.OWN")<0) e.push("app.js: the sentence is not the control's, or stands with nobody's eyes chosen");
   if(sh.indexOf("own account")>=0) e.push("shell.html: the sentence is on the page with nobody's eyes chosen");
   e.forEach(x=>console.log("  ! "+x));

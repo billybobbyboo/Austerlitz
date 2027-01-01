@@ -9,8 +9,10 @@
      play   Play by a real press through a hidden event: the labels, the glyphs, the tiers and the rise, frame by frame
      open   a hidden event opened from the timeline by a real press: nothing on the map, and its dossier says why
      focus  the focus on an event's label at the minute the reading loses it: the message names nothing
+     cards  since the roadmap of 1 January 2027's PR 6 (F-18): at the ten phases' starts, under each reading, every enemy formation's card and full dossier as the page shows them: no objective, no
+            next move and no order on a card or under "Now"; one pill, "Not known", on the card of one the reading does not know; the eyes changed on an open dossier; the line under the phase's title
    What is hidden is worked out here (LIB hidden()) from the guarded rule for who knows what (knowledgeOf) and the data, not from the app's own test:
-   an event of the other side that is a decision, or whose every formation the reading does not know at the clock's minute. judge() holds the counts at 0. */
+   an event of the other side that is a decision, or whose hour has not come (since the roadmap of 1 January 2027's PR 6), or whose every formation the reading does not know at the clock's minute. judge() holds the counts at 0. */
 "use strict";
 const still=p=>p.evaluate(()=>{ if(window.__swr) return; window.__swr=renderer.render; renderer.render=function(s,c){ s.updateMatrixWorld(); if(c.parent===null) c.updateMatrixWorld(); }; });
 const close=async p=>{ const cx=p.context(); await p.close(); await cx.close().catch(()=>{}); };
@@ -22,7 +24,7 @@ const LIB=`window.__we=(function(){
     try{ Object.keys(FORMATIONS).forEach(function(id){ if(FORMATIONS[id].track) K[id]=posNow(id)?knowledgeOf(id):"off"; }); } finally { clock=c; } knowKey=""; EYES.min=""; knowAtClock(); return K; }
   function kids(id,o){ var f=FORMATIONS[id]; if(f.track) o.push(id); (f.children||[]).forEach(function(c){ kids(c,o); }); return o; }
   function unknown(id){ if(commandView==="none"||!FORMATIONS[id]) return false; var R=know(); if(FORMATIONS[id].track) return R[id]==="unknown"; var L=kids(id,[]).filter(function(k){ return R[k]!=="off"; }); return L.length>0&&L.every(function(k){ return R[k]==="unknown"; }); }
-  function hidden(e){ return commandView!=="none"&&e.side!==commandView&&(e.kind==="decision"||(e.forms.length>0&&e.forms.every(unknown))); }
+  function hidden(e){ return commandView!=="none"&&e.side!==commandView&&(e.kind==="decision"||evWindow(e)[0]>clock+1e-9||(e.forms.length>0&&e.forms.every(unknown))); }
   function seen(x){ if(!x||!x.getClientRects().length) return false; var c=getComputedStyle(x); return c.display!=="none"&&c.visibility!=="hidden"; }
   function labels(){ return Object.keys(ML.items).filter(function(k){ var it=ML.items[k], c=it.el.classList; return k.slice(0,2)==="e:"&&seen(it.el)&&(c.contains("on")||c.contains("ml-fading"))&&+getComputedStyle(it.el).opacity>0; }).map(function(k){ return k.slice(2); }); }
   function glyphs(){ return eventGroup&&eventGroup.visible?eventMarks.filter(function(k){ return k.sp.visible&&k.m.opacity>0; }).map(function(k){ return k.e.id; }):[]; }
@@ -49,18 +51,22 @@ const LIB=`window.__we=(function(){
     if(MLP.on) Object.keys(MLP.ev).forEach(function(id){ if(!ok[id]) o.push("plate "+id); });
     var one=mlPhone()?mlPhoneEvent():null; if(one&&hs[one]) o.push("the phone's event "+one);
     return o; }
-  /* "What changed", worked out from the tracks: the phase's first seven rows, those with an act before those with a status alone; each its formation and words */
-  function want(){ var ph=phaseAt(clock), A=[], B=[]; Object.keys(FORMATIONS).forEach(function(id){ var f=FORMATIONS[id], e=f.track&&f.track[ph]; if(!e) return;
-      var t=e.act||(e.st&&STATUS[e.st]?f.name+" "+STATUS[e.st].label.toLowerCase():null); if(!t) return; var a=anchorList(id).filter(function(q){ return q.ph===ph; })[0];
-      if(a&&a.w&&a.w[0]>PHASES[ph].t0) t="From "+fmtClock(a.w[0])+": "+t; (e.act?A:B).push({id:id,t:t}); }); return A.concat(B).slice(0,7); }
+  /* "What changed", worked out from the tracks: seven rows, both sides' in turn from the French (until the roadmap of 1 January 2027's PR 6 the phase's first seven); on each side those with an
+     act before those with a status alone, among them those the phase's own events name first; each its formation and words, and whether it is an enemy's move that has not begun or an enemy's order */
+  function want(){ var ph=phaseAt(clock), S={fr:[],al:[]}, o=[], lead=[]; PHASE_LEAD[ph].lead.forEach(function(k,i){ EVENTS.filter(function(e){ return e.id===k; })[0].forms.forEach(function(id){ if(!lead.some(function(q){ return q[0]===id; })) lead.push([id,i]); }); });
+      Object.keys(FORMATIONS).forEach(function(id,i){ var f=FORMATIONS[id], e=f.track&&f.track[ph]; if(!e) return;
+      var t=e.act||(e.st&&STATUS[e.st]?f.name+" "+STATUS[e.st].label.toLowerCase():null), sd=f.nation==="fr"?"fr":"al", foe=commandView!=="none"&&sd!==commandView, held=false; if(!t) return; var a=anchorList(id).filter(function(q){ return q.ph===ph; })[0];
+      if(a&&a.w&&a.w[0]>PHASES[ph].t0){ t="From "+fmtClock(a.w[0])+": "+t; held=foe&&clock<a.w[0]; } if(foe&&["gqg@3","gqg@7","ahq@3"].indexOf(id+"@"+ph)>=0) held=true; var l=lead.filter(function(q){ return q[0]===id; })[0];
+      S[sd].push({id:id,t:t,held:held,k:[e.act?0:1,l?l[1]:99,i]}); }); ["fr","al"].forEach(function(s){ S[s].sort(function(x,y){ return x.k[0]-y.k[0]||x.k[1]-y.k[1]||x.k[2]-y.k[2]; }); });
+      while(o.length<7&&(S.fr.length||S.al.length)) ["fr","al"].forEach(function(s){ if(S[s].length&&o.length<7) o.push(S[s].shift()); }); return o; }
   var SAY={fr:"Napoleon's headquarters",al:"Allied headquarters"};
   function rows(){ var R=[].map.call(document.querySelectorAll("#d-changes li"),function(li){ var i=li.querySelector("i"); return {t:li.querySelector("span").textContent,c:i?i.style.background:""}; }), Q=want(), bad=[], leak=[], says=[], none=0;
-    var hid=Q.filter(function(q){ return unknown(q.id); }), S="Not known to "+SAY[commandView]+" at "+fmtClock(clock);
+    var hid=Q.filter(function(q){ return q.held||unknown(q.id); }), S="Not known to "+SAY[commandView]+" at "+fmtClock(clock);
     hid.forEach(function(q){ if(R.some(function(r){ return r.t===q.t; })) leak.push(q.id); });
     R.forEach(function(r,i){ if(r.t.indexOf("Not known")>=0) says.push(r); else if(!Q.some(function(q){ return q.t===r.t; })) bad.push("a row of no formation: "+r.t.slice(0,60)); });
     says.forEach(function(r){ if(r.t!==S) bad.push("the sentence reads "+JSON.stringify(r.t)+", not "+JSON.stringify(S)); if(r.c) bad.push("the sentence carries a nation's colour, "+r.c); });
     if(says.length!==(hid.length?1:0)) bad.push("the sentence stands "+says.length+" times for "+hid.length+" hidden rows");
-    var K=Q.filter(function(q){ return !unknown(q.id); }).map(function(q){ return q.t; }), G=R.filter(function(r){ return r.t.indexOf("Not known")<0; }).map(function(r){ return r.t; });
+    var K=Q.filter(function(q){ return !q.held&&!unknown(q.id); }).map(function(q){ return q.t; }), G=R.filter(function(r){ return r.t.indexOf("Not known")<0; }).map(function(r){ return r.t; });
     if(!leak.length&&K.join("|")!==G.join("|")) bad.push("the rows it knows are not the phase's own, in their order");
     return {n:R.length,hid:hid.length,leak:leak,bad:bad}; }
   function read(all){ if(all!==false) mlLayout(); var L=EVENTS.filter(function(e){ return evWeight(e,clock)>0.02; }), H=L.filter(hidden), V=L.filter(function(e){ return !hidden(e); }), g=glyphs(), l=labels(), hs={}, big=V.filter(function(e){ return evWeight(e,clock)>0.3; });
@@ -107,7 +113,7 @@ async function play(p,v,m,from,to){ await p.evaluate(({v,m,from})=>{ if(mode!==m
 async function opened(p){ const o={};
   await p.evaluate(()=>{ if(mode!=="terrain") setMode("terrain"); setCommandView("al"); setClock(690,{camera:false,instant:true}); AUSTERLITZ_DEBUG.settle(3,true); });
   await p.evaluate(()=>{ const k=_evTicks.filter(q=>q.e.id==="hq-forward")[0]; k.el.setAttribute("data-we","1"); k.el.focus(); }); await p.keyboard.press("Enter"); await p.evaluate(()=>{ setClock(690,{camera:false,instant:true}); AUSTERLITZ_DEBUG.settle(3,true); });
-  o.sel=await p.evaluate(()=>{ const r=__we.read(), d=document.getElementById("drawer-body"); return {sel:selection&&selection.kind+":"+selection.id,label:r.label,glyph:r.glyph,press:Object.keys(r.press),says:d.textContent.indexOf("Not known to Allied headquarters at 11:30")>=0,shown:document.getElementById("drawer").classList.contains("on")}; });
+  o.sel=await p.evaluate(()=>{ const r=__we.read(), d=document.getElementById("drawer-body"); return {sel:selection&&selection.kind+":"+selection.id,label:r.label,glyph:r.glyph,press:Object.keys(r.press),says:d.textContent.indexOf("Not known to Allied headquarters at 11:30")>=0,first:[].slice.call(d.firstElementChild.children,0,3).map(x=>x.textContent.slice(0,60)),name:selection?eventById(selection.id).n:"",shown:document.getElementById("drawer").classList.contains("on")}; });
   o.later=await p.evaluate(()=>{ setClock(695,{camera:false,instant:true}); return document.getElementById("drawer-body").textContent.indexOf("Not known to Allied headquarters at 11:35")>=0; });
   o.everyone=await p.evaluate(()=>{ setCommandView("none"); AUSTERLITZ_DEBUG.settle(2,true); mlLayout(); return {says:document.getElementById("drawer-body").textContent.indexOf("Not known to")>=0,glyph:__we.glyphs().includes("hq-forward"),label:__we.labels().includes("hq-forward")}; });
   /* until 27 December 2026 the clock lost it: under the French reading "Buxhowden does not yet know" left at 12:03. With Napoleon on the plateau by noon no event drawn under a
@@ -116,7 +122,21 @@ async function opened(p){ const o={};
   o.focus=await p.evaluate(()=>{ const it=ML.items["e:hq-forward"], lm=document.getElementById("live-map"), ev=EVENTS.filter(e=>e.id==="hq-forward")[0]; lm.textContent=""; if(!it||!it.el.classList.contains("on")) return {drawn:false}; const short=mlShortName(it); it.el.focus(); const had=document.activeElement===it.el; mlLayout(); setCommandView("al"); AUSTERLITZ_DEBUG.settle(1,true); mlLayout();
       return {drawn:true,had:had,hidden:__we.hidden(ev),gone:!__we.labels().includes("hq-forward"),said:lm.textContent,names:!short||lm.textContent.indexOf(short)>=0||lm.textContent.indexOf(ev.n)>=0}; });
   await p.evaluate(()=>{ setCommandView("none"); select(null,null); }); return o; }
-/* o.only: "desktop" or "phone", one page alone; "desktop:sweep", ":none", ":minute", ":follow", ":play" or ":open", one part of it, for the negative controls (eyes-mutate.js) */
+/* the cards and the full dossiers, in the drawer as a visitor has them */
+async function cards(p){ return p.evaluate(()=>{ const o={n:0,unknown:0,orders:0,bad:[],eyes:null,own:{}}, add=s=>{ if(o.bad.length<20) o.bad.push(s); }, B=document.getElementById("drawer-body"), P=document.getElementById("d-own"), ORD=["gqg@3","gqg@7","ahq@3"]; if(mode!=="terrain") setMode("terrain");
+    const text=x=>x?x.textContent:"", dts=x=>[].map.call(x?x.querySelectorAll("dt"):[],d=>d.textContent), pills=()=>[].map.call(B.querySelectorAll(".pillrow .pill"),q=>q.textContent), order="Its orders are not shown under this reading.";
+    o.own.none=P.getClientRects().length>0;
+    for(const v of ["al","fr"]){ setCommandView(v); o.own[v]=P.textContent; PHASES.forEach(ph=>{ setClock(ph.t0,{camera:false,instant:true,force:true}); const at=v+" "+fmtClock(clock)+" ";
+        Object.keys(FORMATIONS).filter(id=>(FORMATIONS[id].nation==="fr")!==(v==="fr")&&posNow(id)).forEach(id=>{ const u=__we.unknown(id), f=FORMATIONS[id]; o.n++; select("f",id); let D=dts(B), L=pills();
+          if(D.indexOf("Objective")>=0) add(at+id+": its card gives an objective"); if(D.some(d=>/^From /.test(d))) add(at+id+": its card gives its next move"); if(u){ o.unknown++; if(L.join()!=="Not known") add(at+id+": not known, its card's pills are "+L.join(", ")); } else if(L.indexOf("Not known")>=0) add(at+id+": known, and its card says not");
+          const ord=!u&&!!f.track&&ORD.indexOf(id+"@"+stateAt(id,textPhase(id,clock)).actPhase)>=0; if(ord) o.orders++; if(ord!==(text(B).indexOf(order)>=0)) add(at+id+": "+(ord?"its order told on its card":"no order, withheld on its card"));
+          dossierExpanded=true; paintDrawer(); const now=document.getElementById("dpart-now"), day=document.getElementById("dpart-day"); D=dts(now); L=pills(); const no=D.filter(d=>/^(Objective|Timing|Dated by|Next move|Ordered route|Plotted positions)$/.test(d)); if(no.length) add(at+id+": under Now its dossier gives "+no.join(", "));
+          if([].some.call(now.querySelectorAll("li b"),b=>/^From /.test(b.textContent))) add(at+id+": under Now its dossier gives the hour of its next move"); if(u&&(L.length!==1||!/^Not known( \(|$)/.test(L[0]))) add(at+id+": not known, its dossier's pills are "+L.join(", "));
+          if(text(day.children[1])!=="This map's own account of its day, not what "+(v==="al"?"Allied headquarters":"Napoleon's headquarters")+" knew at "+fmtClock(clock)+".") add(at+id+": its day opens with "+text(day.children[1]).slice(0,80)); dossierExpanded=false; }); }); }
+    /* 04:00, Saint-Hilaire's full dossier open, the eyes changed from everyone's to the Allied */
+    select(null,null); setCommandView("none"); setClock(T_MIN,{camera:false,instant:true,force:true}); select("f","sthilaire"); dossierExpanded=true; paintDrawer(); const a={pills:pills(),obj:dts(B).indexOf("Objective")>=0}; setCommandView("al"); const nw=document.getElementById("dpart-now"), b={pills:pills(),now:dts(nw).indexOf("Objective")>=0,day:dts(document.getElementById("dpart-day")).indexOf("Objective")>=0};
+    o.eyes={before:a,after:b}; dossierExpanded=false; select(null,null); setCommandView("none"); return o; }); }
+/* o.only: "desktop" or "phone", one page alone; "desktop:sweep", ":none", ":minute", ":follow", ":play", ":cards" or ":open", one part of it, for the negative controls (eyes-mutate.js) */
 async function runBlock(open,o){ const R={sweeps:[],rows:null}, [page,bit]=(o.only||"").split(":"), doing=k=>!bit||bit===k;
   for(const [dev,vp] of [[null,[1600,900]],["ios",[390,844]]]){ if(page&&page!==(dev?"phone":"desktop")) continue;
     const p=await start(open,vp,dev), where=dev?"phone":"desktop"; try{
@@ -127,6 +147,7 @@ async function runBlock(open,o){ const R={sweeps:[],rows:null}, [page,bit]=(o.on
       if(!dev&&doing("minute")){ R.minute=await minutes(p); o.log("eyes minute by minute: "+["al","fr"].map(v=>v+" "+R.minute[v].wrong.length+" wrong of "+R.minute[v].n+", "+R.minute[v].turns.length+" turns ("+R.minute[v].turns.map(t=>t.id+" "+t.now+" "+t.at).join(", ")+")").join("; ")); }
       if(!dev&&doing("follow")){ R.follow=await follow(p); o.log("eyes follow: "+R.follow.bad.length+" of "+R.follow.n+" goals moved by a hidden event; reduced motion, 11:16 to 11:24: "+JSON.stringify(R.follow.rm)+"; recorded only: the smoke of a known formation fuller at "+R.follow.smoke.length); }
       if(!dev&&doing("play")){ R.play=[await play(p,"al","terrain",670,700),await play(p,"al","hybrid",488,515),await play(p,"fr","terrain",716,740)]; R.play.forEach(q=>o.log("eyes play "+q.v+" "+q.m+": "+q.frames+" frames to "+q.to+", "+q.hid+" with a hidden event, "+q.bad.length+" bad"+(q.bad.length?": "+q.bad.slice(0,4).join("; "):""))); }
+      if(!dev&&doing("cards")){ R.cards=await cards(p); o.log("eyes cards: "+R.cards.n+" enemy cards and dossiers at the phases' starts, "+R.cards.unknown+" not known, "+R.cards.orders+" orders withheld, "+R.cards.bad.length+" wrong"+(R.cards.bad.length?": "+R.cards.bad.slice(0,4).join("; "):"")+"; the eyes changed on an open dossier: "+JSON.stringify(R.cards.eyes)); }
       if(!dev&&doing("open")){ R.open=await opened(p); o.log("eyes opened from the timeline: "+JSON.stringify(R.open)); }
     } finally { await close(p); } }
   if(R.rows) o.log("eyes What changed at the ten phases' starts: al "+R.rows.al.leaks+" of "+R.rows.al.rows+", fr "+R.rows.fr.leaks+" of "+R.rows.fr.rows);
@@ -145,8 +166,10 @@ function judge(R){ const f=[], S=R&&R.sweeps||[], w="\"Whose eyes?\" (MA-13): ";
   const F=R&&R.follow; if(!F||F.n!==338) f.push(w+"Follow's goal not read at 338 clocks"); else { if(F.bad.length) f.push(w+"Follow's goal moved by a hidden event at "+F.bad.length+" clocks: "+F.bad.slice(0,3).join(", ")); 
     if(!F.rm.none.jumps.length) f.push(w+"reduced motion, nobody's eyes: the eye did not move at that event: nothing was tested"); if(F.rm.al.jumps.length) f.push(w+"reduced motion: the eye moved for an event the reading does not know, at "+F.rm.al.jumps.join()); }
   (R&&R.play||[]).forEach(q=>{ if(!q.on||q.frames<20||!q.hid) f.push(w+"Play under "+q.v+": "+q.frames+" frames, "+q.hid+" with a hidden event: nothing was tested"); q.bad.slice(0,4).forEach(b=>f.push(w+"while the clock plays, "+q.v+", "+q.m+": "+b)); }); if(!R||!R.play||R.play.length!==3) f.push(w+"Play not run");
+  const C=R&&R.cards; if(!C||!(C.n>300)||!C.unknown||!C.orders) f.push(w+"the cards not read, or no order among them: "+JSON.stringify(C&&{n:C.n,unknown:C.unknown,orders:C.orders})); else { C.bad.slice(0,8).forEach(b=>f.push(w+"a card or a dossier, "+b));
+    const q=C.eyes; if(!q.before.obj||q.after.pills.length!==1||!/^Not known/.test(q.after.pills[0])||q.after.now||!q.after.day) f.push(w+"the eyes changed on an open dossier: "+JSON.stringify(q)); if(C.own.none||C.own.al!==C.own.fr||!/^This text is the map's own account/.test(C.own.al)) f.push(w+"the line under the phase's title: "+JSON.stringify(C.own)); }
   const O=R&&R.open; if(!O) f.push(w+"no hidden event opened from the timeline"); else { const s=O.sel; if(s.sel!=="e:hq-forward"||!s.shown) f.push(w+"the timeline's marker did not open its event: "+s.sel); if(s.label.length||s.glyph.length||s.press.length) f.push(w+"an event opened from the timeline is drawn on the map under a reading that does not know it");
-    if(!s.says) f.push(w+"its dossier does not say that the reading does not know it"); if(!O.later) f.push(w+"its dossier's sentence does not follow the clock"); if(O.everyone.says||!O.everyone.glyph||!O.everyone.label) f.push(w+"with nobody's eyes chosen the opened event is not as before: "+JSON.stringify(O.everyone));
+    if(!s.says) f.push(w+"its dossier does not say that the reading does not know it"); if(!/^Not known to Allied headquarters at 11:30/.test(s.first[0])||s.first[1]!=="This map's account"||s.first[2].indexOf(s.name.slice(0,20))<0) f.push(w+"an opened event the reading does not know begins with "+JSON.stringify(s.first)+", not the sentence, whose account it is, and then its name"); if(!O.later) f.push(w+"its dossier's sentence does not follow the clock"); if(O.everyone.says||!O.everyone.glyph||!O.everyone.label) f.push(w+"with nobody's eyes chosen the opened event is not as before: "+JSON.stringify(O.everyone));
     const c=O.focus; if(!c.drawn||!c.had||!c.hidden) f.push(w+"no focused label lost to the reading: nothing was tested: "+JSON.stringify(c)); else if(!c.gone||c.names) f.push(w+"a focused label lost to the reading: "+JSON.stringify(c)); }
   return f; }
 module.exports={runBlock,judge,LIB,still};
