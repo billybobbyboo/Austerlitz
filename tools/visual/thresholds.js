@@ -1581,9 +1581,41 @@ function checkUx4(L,so){
     if(r.lum&&!(r.lum.median>=UX4.LUM)) f.push(w+"the battle area's median luminance at 04:00 "+r.lum.median+", under "+UX4.LUM);
     if(!so&&!r.phone&&r.vp==="1600x900"&&!r.lum) f.push(w+"the battle area's luminance not measured");
     if(!r.boxes||!(r.boxes.unobstructed>=want)) f.push(w+"the unobstructed share "+(r.boxes&&r.boxes.unobstructed)+", under "+want); });
+  checkCard(L.card,so).forEach(x=>f.push(x));
   return f;
 }
-module.exports.checkUx4=checkUx4;
+/* the roadmap of 1 January 2027, PR 0 (docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md; F-29, F-30): the first card's way in. On a fresh page at thirteen sizes its
+   title and its three buttons whole, in sight and topmost, the focus on the primary action; the keys that scroll text scroll its text and never close it; only a
+   key that acts closes it, or ends the opening; a phone turned and a window made short keep all of it; in the smallest windows, where the card itself scrolls, the
+   focused button in sight at load and at each Tab, and the text's two ends reached. Until PR 0 eight of them failed, and every reading key closed the card */
+function checkCard(C,so,only){   /* only: the parts asked for alone (ux4.js cardBlock's o.only), the counts then not asked */
+  const f=[]; if(!C) return ["ux4 card: no record"];
+  const V=require("./ux4.js"), want=so?V.CARD_SO.length:V.CARD_VIEWS.length, S=C.sizes||[], asked=n=>!only||only.indexOf(n)>=0;
+  const faults=r=>{ const b=[]; if(!r.open) b.push("the card not open"); if(!r.title) b.push("the title cut"); (r.buttons||[]).forEach(x=>{ if(!x.whole||!x.top) b.push(x.id+" "+(x.whole?"under something":"cut or out of sight")+" ("+x.box+", the card "+r.card+")"); });
+    if(!r.focusIn) b.push("the focus ("+r.focus+") out of sight"); return b; };
+  if(!only&&S.length!==want) f.push("ux4 card: "+S.length+" fresh pages, not "+want);
+  S.forEach(r=>{ const b=faults(r); if(r.focus!=="fr-tour") b.push("the focus on "+r.focus+", not the primary action"); if(b.length) f.push("ux4 card "+r.vp+": "+b.join("; ")); });
+  if(!only&&(C.turn||[]).length!==4) f.push("ux4 turn: "+(C.turn||[]).length+" windows changed, not 4");
+  (C.turn||[]).forEach(r=>{ const b=faults(r); if(b.length) f.push("ux4 "+r.vp+": "+b.join("; ")); });
+  const K=C.keys;
+  if(!asked("390x844")){}
+  else if(!K||K.read.length!==V.READ_KEYS.length||K.idle.length!==V.IDLE_KEYS.length||K.act.length!==V.ACT_KEYS.length) f.push("ux4 keys: not all pressed");
+  else {
+    K.read.forEach(x=>{ const down=/Down|End/.test(x.key), moved=down?x.to>x.from:x.to<x.from, at=x.key==="End"?x.to>=x.end-1&&x.lastIn:x.key==="Home"?x.to===0:true;
+      if(!x.open||x.focus!=="fr-tour"||!moved||!at) f.push("ux4 keys: "+x.key+(x.open?"":" closed the card")+" (the text from "+x.from+" to "+x.to+" of "+x.end+", focus "+x.focus+")"); });
+    K.idle.forEach(x=>{ if(!x.open||!x.same||x.focus!=="fr-tour") f.push("ux4 keys: "+x.key+", which does nothing, "+(x.open?"changed something":"closed the card")); });
+    K.act.forEach(x=>{ if(x.open||!x.did) f.push("ux4 keys: "+x.key+" on the card: "+(x.open?"the card still open":"closed")+", "+x.want+(x.did?" done":" not done")); }); }
+  if(!only&&(C.floor||[]).length!==V.FLOOR_VIEWS.length) f.push("ux4 card: "+(C.floor||[]).length+" of the smallest windows, not "+V.FLOOR_VIEWS.length);
+  (C.floor||[]).forEach(r=>{ const b=[]; if(r.load.focus!=="fr-tour"||!r.load.focusIn) b.push("at load the focus ("+r.load.focus+") "+(r.load.focusIn?"":"out of sight")); r.tabs.forEach(x=>{ if(!x.focusIn) b.push("after Tab "+x.focus+" out of sight"); });
+    if(!r.end.open||!(r.end.at>0)) b.push("End "+JSON.stringify(r.end)); if(!r.home.open||r.home.at!==0||!r.home.title) b.push("Home "+JSON.stringify(r.home)); if(b.length) f.push("ux4 card "+r.vp+": "+b.join("; ")); });
+  const O=C.opening;
+  if(!asked("opening")){}
+  else if(!O||!O.begun||!O.begun.on) f.push("ux4 opening: not begun from the card");
+  else { O.idle.forEach(x=>{ if(!x.on||x.focus!=="tour-next") f.push("ux4 opening: "+x.key+", which does nothing there, "+(x.on?"moved the focus to "+x.focus:"ended it")); });
+    if(!O.act||O.act.on||O.act.pres!=="watch") f.push("ux4 opening: 2 did not end it and open Watch: "+JSON.stringify(O.act)); }
+  return f;
+}
+module.exports.checkUx4=checkUx4; module.exports.checkCard=checkCard;
 /* UI/UX roadmap step 5 (docs/UX_ART_AUDIT.md UA-08, Direction B on the paper map; the live block "ux5", tools/visual/ux5.js): the paper plate as entered by
    real clicks at 1600 x 900, 1366 x 768 and 1280 x 720 (check:selftest: 1366 x 768 and the window then 1280 x 720), north, one scale and the scale bar at
    PAPER's tolerances, the field inside the free rectangle it is framed in, the neatline round that rectangle (PLATE.OUT, NEAT px, within 1 px), no

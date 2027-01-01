@@ -88,6 +88,8 @@ Nothing here is assumed. Each row is a decision you have already taken, or one o
 <a id="pr-0"></a>
 ## PR 0. The way in
 
+**Built: #144** (1 January 2027; `docs/pr0-way-in/README.md`). What follows is the plan as it was agreed.
+
 **Visitor outcome.** On any window, the first card shows its title, *Begin*, *Explore on my own* and the key's link, and a key that scrolls text scrolls this text.
 
 **Findings.** F-29, F-30.

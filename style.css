@@ -733,7 +733,12 @@ body.mode-staff #vignette{display:none}
 }
 
 /* ---------- Stage 0: the first-run card on its own, low over a legible field ---------- */
-#firstrun{position:fixed;left:calc(var(--rail) + (100vw - var(--rail))/2);top:auto;bottom:calc(var(--tb) + 18px);
+/* the roadmap of 1 January 2027, PR 0 (docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md; F-29): one rule for the card at every size. Its title, its two actions and
+   the key's button keep their height; the rows between them shrink and scroll, and never grow, so that a window tall enough shows the card as before. The card
+   itself never stands over the window's top, and scrolls whole only where its fixed parts alone are taller than it (under 320 px of window, below) */
+#firstrun:not([hidden]){display:flex;flex-direction:column}
+#firstrun h2,#firstrun .fr-act,#firstrun .fr-more{flex:0 0 auto}
+#firstrun{position:fixed;left:calc(var(--rail) + (100vw - var(--rail))/2);top:auto;bottom:calc(var(--tb) + 18px);max-height:calc(100vh - var(--tb) - 26px);overflow-y:auto;
   transform:translateX(-50%);z-index:46;width:min(540px,calc(100vw - var(--rail) - 40px));background:rgba(var(--scrim-rgb),.96);
   border:1px solid var(--line-2);padding:20px 24px 18px;backdrop-filter:blur(12px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
 body.rail-hidden #firstrun{left:50%;width:min(540px,calc(100vw - 32px))}
@@ -747,8 +752,8 @@ body.rail-hidden #firstrun{left:50%;width:min(540px,calc(100vw - 32px))}
 /* UI/UX roadmap step 4 (docs/UX_ART_AUDIT.md UA-03, UA-04): the key as three rows, each with its sample in a column of its own (the sides'
    colours, the grade letters as the names carry them, the plateau's contour), the grades one line each in the interface's type; the key's
    button after the two actions */
-#firstrun .fr-rows{display:flex;flex-direction:column;gap:11px}
-#firstrun .fr-row{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:12px;align-items:start}
+#firstrun .fr-rows{display:flex;flex-direction:column;gap:11px;flex:0 1 auto;min-height:40px;overflow:hidden auto}
+#firstrun .fr-row{flex:0 0 auto;display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:12px;align-items:start}
 #firstrun .fr-row p{margin:0}
 #firstrun .fr-smp{display:flex;gap:3px;align-items:center;padding-top:4px;color:var(--text-hi)}
 #firstrun .fr-smp .key-sw{width:15px;height:15px;margin:0}
@@ -767,7 +772,7 @@ body.rail-hidden #firstrun{left:50%;width:min(540px,calc(100vw - 32px))}
    superseded while the card stands; the plateau's derived reading keeps its "derived" on the map, decision 119); the tools and the presentation
    switch, inert under the modal card, stand down while it stands, keeping their place (visibility, so the field is framed as Study shows it,
    landPanels); the timeline stays */
-body.docked #firstrun{left:0;top:0;bottom:var(--tb);transform:none;width:var(--rail);box-sizing:border-box;overflow-y:auto;
+body.docked #firstrun{left:0;top:0;bottom:var(--tb);transform:none;width:var(--rail);max-height:none;box-sizing:border-box;
   background:rgb(var(--scrim-rgb));border:0;border-right:1px solid var(--line-2);box-shadow:none;backdrop-filter:none;padding:22px 18px 16px}
 body.docked #firstrun .fr-act{flex-direction:column;gap:6px}
 body.docked #firstrun .fr-act .t{width:100%}
@@ -1040,9 +1045,10 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
     color:var(--text-muted);font-size:var(--t-h3);line-height:1;cursor:pointer}
   /* the first-run card across the foot, scrolling inside. UI/UX roadmap step 4 (docs/UX_ART_AUDIT.md UA-03): a bottom sheet of the same three
      rows, no taller than the card before them (274 px at 390 x 844, the phone's first screen's unobstructed baseline): its title, two actions and
-     the key's button stay in view, the rows scroll between them (the block after this one; at 430 px tall or less the card scrolls whole, as before) */
+     the key's button stay in view, the rows scroll between them (the card's own rule; its tighter spacing is the block after this one, at 430 px tall or
+     less the one after that) */
   #firstrun,body.rail-hidden #firstrun{left:0;right:0;width:auto;transform:none;bottom:var(--tb);max-height:min(32vh,calc(100vh - var(--tb) - 64px));
-    overflow-y:auto;padding:14px 16px 12px;border-left:0;border-right:0}
+    padding:14px 16px 12px;border-left:0;border-right:0}
   /* the Menu (decision 223): the tools and, in Study, the presentation switch behind one button at the top right; not in Watch or Clean,
      which show no tools */
   #menubtn{display:inline-block;position:fixed;top:10px;right:10px;z-index:43;min-width:60px;min-height:44px;font-size:var(--t-ui)}
@@ -1057,12 +1063,10 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
   .tools-vm #viewmode{position:static;transform:none;opacity:1;backdrop-filter:none}
   .tools-vm .vm-btn{flex:1 1 0;min-height:44px}
 }
-/* UI/UX roadmap step 4 (UA-03): the phone's bottom sheet held upright: its rows scroll between its title and its actions */
+/* UI/UX roadmap step 4 (UA-03): the phone's bottom sheet held upright, spaced tighter */
 @media (max-width:720px) and (min-height:431px){
-  #firstrun:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
-  #firstrun h2,#firstrun .fr-act,#firstrun .fr-more{flex:0 0 auto}
   #firstrun h2{margin-bottom:6px}
-  #firstrun .fr-rows{flex:1 1 auto;min-height:0;overflow-y:auto;gap:9px;padding-right:2px}
+  #firstrun .fr-rows{gap:9px;padding-right:2px}
   #firstrun .fr-act{margin-top:10px}
   #firstrun .fr-more{margin-top:4px}
 }
@@ -1093,6 +1097,12 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
    panels, the dossier and the Layers panel take the screen's height and scroll inside it (the rail had 0 px for its tabs' content at 225 px). The
    phone held upright (min-height 431 px) and every taller window keep their layouts */
 @media (max-height:430px){
+  /* PR 0 of the roadmap of 1 January 2027: a phone held sideways, spaced as the upright one, so that the text has the room and its next line is seen cut */
+  #firstrun{padding:14px 20px 12px}
+  #firstrun h2{margin-bottom:6px}
+  #firstrun .fr-rows{gap:9px}
+  #firstrun .fr-act{margin-top:10px}
+  #firstrun .fr-more{margin-top:4px}
   body:not(.docked) #phasebtn{display:inline-block;min-height:32px;font-size:var(--t-ui);padding:0 9px}
   body:not(.docked).dsheet-open .dispatch{display:block;left:0;right:0;width:auto;top:0;bottom:var(--tb);max-height:none;overflow-y:auto;z-index:42;
     padding:0 14px 10px;border:0;border-bottom:2px solid var(--accent)}
@@ -1102,7 +1112,6 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
   body.dsheet-open .dispatch p.lede{display:block;max-height:none;overflow:visible}
   body.dsheet-open .dispatch ol,body.dsheet-open #d-changes,body.dsheet-open .dispatch .tb-sit .why,body.dsheet-open .dispatch .der-note{display:block}
   body.dsheet-open .phlist{display:block;margin-top:8px;border-top:1px solid var(--line)}
-  #firstrun,body.rail-hidden #firstrun{max-height:calc(100vh - var(--tb) - 16px);overflow-y:auto}
   .tb-top{flex-wrap:wrap;row-gap:2px}
   .tools{max-height:calc(100vh - var(--tb) - 28px);overflow-y:auto}
   .rail{bottom:0;z-index:45}
@@ -1209,9 +1218,7 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
   #tourbar{width:min(760px,calc(100vw - 20px));bottom:calc(var(--tb) + 8px);padding:11px 16px 10px}
   /* the welcome: its title and actions stay, the rows scroll between them (as on the phone: at 800 x 450 its title stood above the screen's top) */
   #firstrun,body.rail-hidden #firstrun{width:min(600px,calc(100vw - 32px));bottom:calc(var(--tb) + 10px);max-height:calc(100vh - var(--tb) - 20px);padding:14px 20px 12px}
-  #firstrun:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
-  #firstrun h2,#firstrun .fr-act,#firstrun .fr-more{flex:0 0 auto}
-  #firstrun .fr-rows{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:2px}
+  #firstrun .fr-rows{padding-right:2px}
 }
 @media (min-width:720.02px) and (max-width:760px) and (min-height:430.02px) and (max-height:600.98px){   /* the narrowest: the north in the one row, 15 px over it until PR 5 */
   .tb-top{column-gap:8px}
@@ -1222,6 +1229,7 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
    only when opened (by the timeline's "Phase text"), over the map to the timeline's top, scrolling inside, so that the map keeps the room the timeline
    leaves (the phone's sheet head would take a third of it) */
 @media (max-width:720px) and (max-height:430px) and (pointer:fine){
+  #firstrun,body.rail-hidden #firstrun{max-height:calc(100vh - var(--tb) - 16px)}   /* the card has the screen here, not a third of it */
   body:not(.dsheet-open) .dispatch{display:none}
   body.dsheet-open .dispatch,body.dsheet-open.rail-hidden .dispatch{top:0;max-height:none}
   #menubtn{top:6px;min-height:32px}
@@ -1233,4 +1241,9 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
   #speedbtn{min-width:40px}
   .rail,.drawer{top:0;height:auto;bottom:0;z-index:45}
   .drawer{z-index:46}
+}
+/* PR 0 of the roadmap of 1 January 2027: a window under 320 px tall (a page at 400 %) has no room for text between the card's fixed parts: the card scrolls
+   whole, and app.js (frReveal) keeps the focused button in sight */
+@media (max-height:319.98px){
+  #firstrun .fr-rows{flex:0 0 auto;min-height:0;overflow:visible}
 }
