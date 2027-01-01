@@ -1,5 +1,19 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · The woods, the field strips and the pheasantry's trees read in the maps and the books (documents only)
+
+**Status: #145.** It starts from `main` with #143 merged (`7f8e754`). The reading part of PR 11 of `docs/ui-ux-audit-2026-12-31-dcf01b4/GRAPHICS.md` (F-43 to F-45), and nothing else. Only `docs/pr11-woods-evidence/` (new), section S21 at the end of `docs/step4-evidence/readings.md` (26 entries; no existing entry touched) and this entry are added; the page, its sources, the tests and every recorded number are as they were. **Nothing is decided**: the table for the owner is at the end of `docs/pr11-woods-evidence/README.md`.
+
+- **What was read.** The seven woods of `WOODS` that name no source, as the landscape draws them, on the First Military Survey (1764-83, sheets 78, 90 and 91; not reached in October), the Second (1836-52), the Third (an edition printed after 1918), the sketches of 1825 for Kobelnitz and of 1826 for Bosenitz, and the plan of 1806 in the *Materialien*. Every map and every measurement twice, the second time by a reader that saw only the pictures; where the two differ, both stand.
+- **The woods.** No survey read has a wood at six of the seven. At the far-eastern one nine tenths are open and the south-eastern corner lies on the edge of a real great wood (9% of the outline in 1836-52). West of the plateau: an open slope with a brook in 1764-83, arable and meadow in 1825. Behind the Santon: plots of vines with trees among them in 1764-83 (the vines by their sign, an inference), ploughland in 1826.
+- **The woods that the accounts name.** None of the three places one of the seven. The Turas wood, whose place C6.19 left open, is on the First Survey east of Turas and on the plan of 1806 as "Wald Stany". Which wood by Bosenitz, and which small wood left of Sokolnitz, stays open; so does the quarrel between Friant and Davout.
+- **The strips.** 303 / 323 strips (first / second reader) in fourteen blocks of five communes: median 11.8 / 11.4 m, middle half 8 to 17; by commune from 8 m at Bosenitz to 18-20 at Telnitz. The audit's figures hold for Kobelnitz and Telnitz, not for the rest, and its test for PR 12 ("most 12 to 22 m") would fail on the sketches themselves.
+- **The pheasantry.** Wolny (1837) names horse chestnuts, no conifer, and does not say that there was none.
+- **Historical uncertainty.** No map read was drawn in 1805: everything about 1805 is an inference. The sheet of the Second Survey over the three western woods is missing at its holder too, which is no evidence against a wood. A copse under about 1 ha could not have been seen on the two sketches.
+- **Verified** (here): the build is byte for byte `main`'s; `npm test`, `check:data`, `check:chronology` and `check:baseline` pass; the scripts that need no capture write the same data files again.
+- **Not verified**: no person has read any of it. Not reached: the sketches' finer pieces at www.mza.cz (403), Calmet-Beauvoisin's plan at gallica.bnf.fr (403), a text of the time on the ground by Raigern. `check:contrast`, `check:selftest` and the full visual check were not run here: the page is `main`'s.
+- **Build**: unchanged, `austerlitz-command-map.html` 3,597,303 bytes, md5 `e96731460cf39c6bdc05638c88185f37`.
+
 ## 2027-01 · A second audit checked claim by claim, the roadmap in a new order, and a track for the picture (documents only)
 
 **Status: #143.** It starts from `main` with #142 merged (`6b0e289`). The owner had a second, independent audit made by another model and asked that it be checked against ours, challenged, and merged into it where it held; nothing to be implemented. Only `docs/ui-ux-audit-2026-12-31-dcf01b4/` and this entry change; the page, its sources, the tests and every recorded number are as they were.
