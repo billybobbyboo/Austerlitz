@@ -1,5 +1,16 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · A second audit checked claim by claim, and the roadmap in a new order (documents only)
+
+**Status: #143.** It starts from `main` with #142 merged (`6b0e289`). The owner had a second, independent audit made by another model and asked that it be checked against ours, challenged, and merged into it where it held; nothing to be implemented. Only `docs/ui-ux-audit-2026-12-31-dcf01b4/` and this entry change; the page, its sources, the tests and every recorded number are as they were.
+
+- **What it adds.** `SECOND-AUDIT.md`: 37 claims and remedies, each classified; those that can be run were run again on the page or with its own functions. Nine new findings (F-29 to F-37) and five widened ones. The three that matter most: the first card shows no button on a phone held sideways and cuts *Begin* in half in a 1366 x 640 window, since #115; under "Whose eyes?" the cards print 1,208 objectives and 3,428 statuses of troops the reading does not know; for 66 of 564 minutes the headline names nobody in the action of the hour: for 45 it is about another fight, for 21 about an event that has not begun.
+- **What changes in the roadmap.** Twelve pull requests in a stated order: the first card, the readings and the tablet's text now come before the camera. Corrections to our own text: PR 1 fails on an upright tablet while the text is open, and would have given Napoleon's order away under the Allied reading; PR 2 as written would have been worse than today at 12:45. Three more prompts, a decision sheet, a longer human test.
+- **Decisions it asks the owner to look at again**, none assumed: 251 (a), 58, 39, 126, 47, 118, 187 (iv), 203, and 312 (a), which no pull request touches.
+- **Verified** (Chromium 159 here): the build is byte for byte the committed one; `npm test`, `check:data`, `check:chronology` and `check:baseline` pass.
+- **Not verified**: the second audit's detailed report, whose link needs a sign-in; no person, real device, Safari or screen reader was used. Nothing in the roadmap is begun.
+- **Build**: unchanged, `austerlitz-command-map.html` 3,597,303 bytes, md5 `e96731460cf39c6bdc05638c88185f37`.
+
 ## 2027-01 · An independent audit of the interface, the cartography and the picture, with a roadmap (documents only)
 
 **Status: #142.** It starts from `main` with #141 merged (`dcf01b4`). The owner asked for an independent audit with an implementation roadmap, and for nothing to be implemented. Only `docs/ui-ux-audit-2026-12-31-dcf01b4/` and this entry are added; the page, its sources, the tests and every recorded number are as they were.

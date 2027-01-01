@@ -1,41 +1,91 @@
 # Roadmap
 
-Seven pull requests, in order of what they give a visitor. Each is one change, ships alone, and can be reverted alone. The findings (F-01 and on) are in
-[AUDIT.md](AUDIT.md); the design and its measured settings are in [DIRECTIONS.md](DIRECTIONS.md); the prototype to copy from is in
-[evidence/prototypes](evidence/prototypes/README.md).
+Twelve pull requests, in the order to do them. Each is one change, ships alone, and can be reverted alone. The findings (F-01 and on) are in [AUDIT.md](AUDIT.md); the design and its measured settings in [DIRECTIONS.md](DIRECTIONS.md); the prototypes to copy from in [evidence/prototypes](evidence/prototypes/README.md). **The numbers are names, not the
+order**: 1 to 7 keep the numbers they had in the first version of this roadmap, 4 and 5 now in two halves each; 0, 8 and 9 came with [the second audit](SECOND-AUDIT.md). The first column of the table is the order.
 
-**If only one is funded: [PR 1, Frame the fight](#pr-1).** It is the one change that helps even when nothing else changes: with the camera fixed and every old
-name left on, the assault already reads; with the names thinned and the old camera left, it still shrinks during the climb
-([DIRECTIONS.md](DIRECTIONS.md#ablation)). It reaches everyone who presses Play, a phase or Begin, on a desktop or a phone.
+**If only one is funded: [PR 1, Frame the fight](#pr-1).** It is the one change that helps even when nothing else changes: with the camera fixed and every old name left on, the assault already reads; with the names thinned and the old camera left, it still shrinks during the climb ([DIRECTIONS.md](DIRECTIONS.md#ablation)). It reaches everyone who presses Play,
+a phase or Begin. **[PR 0](#pr-0) is half a day and comes before everything**, because some visitors cannot see the button that starts any of it.
 
 ## At a glance
 
-| PR | title | visitor gains | findings | effort | needs first | your word needed for |
-|---|---|---|---|---|---|---|
-| 1 | Frame the fight | sees the fighting in the middle of the map, close enough to follow | F-01, F-02, F-03, F-04 | M without Follow, L with it | nothing | phase buttons leave the authored views; the opening's steps 2 to 4 leave their tour stop's camera; one heading; Follow nearer; two Follow checks |
-| 2 | Name the fight | reads 5 to 13 labels instead of 15 to 47 | F-05, F-08, F-09, F-10 | M to L | PR 1 | names held back in Study; decisions 39 and 126; a list of recorded counts |
-| 3 | The story's own names | finds Langeron's column on the map; tells the two Guards apart | F-06, F-07 | S to M | nothing | the thirteen names; one phone check's wording; a drop limit, if one is passed |
-| 4 | The way back | can step back to a dossier after following a link; sees when a plan is on | F-15, F-16, F-17 | S to M | nothing | a click on empty ground no longer closes a full dossier |
-| 5 | Phone and tablet room | the phase text opens folded, so the attackers stay in view; phases reachable by thumb | F-13, F-14 | M | PR 1 (its lists are what this is judged by) | the layout below 1080 px; new fixed views |
-| 6 | An order is not a thing seen | a headquarters' reading keeps the other side's orders | F-18, F-20, F-21, F-27 | S to M | nothing | three short sentences; decision 251 (a), for the enemy headquarters' orders |
-| 7 | Play first | finds Play; learns what the battle is before the legend | F-12, F-22 | S | nothing | one sentence on the first card, and its order; decision 39, for Friant's label while the card stands |
+| do | PR | title | visitor gains | findings | effort | needs first | your word needed for |
+|---|---|---|---|---|---|---|---|
+| 1st | 0 | The way in | sees *Begin* in every window, and can read the card by key | F-29, F-30 | S | nothing | nothing, unless a new fixed view is recorded |
+| 2nd | 6 | What a headquarters can know | a reading that says "Not known" and then does not tell | F-18, F-20, F-21, F-27, F-32 | M | nothing | decision 251 (a), for objectives and the "Timing" rows; three short sentences |
+| 3rd | 5a | The tablet's text folds | the attackers are not under the text | F-13 | S to M | nothing | decision 58, in its default state only; narrow-1024's two limits; two new fixed views |
+| 4th | 1 | Frame the fight | sees the fighting in the middle of the map, close enough to follow | F-01, F-02, F-03, F-04 | M without Follow, L with it | 5a for its tablet sizes only; 6 for its rule | phase buttons leave the authored views; the opening's steps 2 to 4 leave their tour stop's camera; one heading; Follow nearer; two Follow checks |
+| 5th | 2 | Name the fight | reads 5 to 13 labels instead of 15 to 47, and a headline that says when it speaks of another fight | F-05, F-08, F-09, F-10, F-31 | L | PR 1 | names held back in Study; the words "Next" and "Meanwhile"; decisions 39 and 126; a list of recorded counts |
+| 6th | 3 | The story's own names | finds Langeron's column on the map; tells the two Guards apart | F-06, F-07 | S to M | nothing | the thirteen names; one phone check's wording; a drop limit, if one is passed |
+| | | **[the human test](HUMAN-TEST.md)** | | | | 1, 2, 3, or the prototype | |
+| 7th | 4a | The dossier is never lost | comes back to the line they were on: after a link, a marker, Watch, the sources | F-15, F-16, F-33, F-34 | L | nothing | a click on empty ground no longer closes a full dossier |
+| 8th | 8 | Check one claim | both sides of a dispute under the sentence that is disputed | F-33 | S to M | nothing | decisions 187 (iv) and 203: a tag becomes a button |
+| 9th | 4b | The view comes back | sees where an event is, and returns; knows when a plan is on | F-17, F-31, F-34 | M | 4a | the words; 47; 118, only for an opening begun from the tools |
+| 10th | 7 | Play first | finds Play; learns what the battle is before the legend | F-12, F-22, F-35 | S | PR 0 | one sentence on the first card, and its order; "Finish, back to 04:00"; decision 39, for Friant's label while the card stands |
+| 11th | 5b | The phone's phases | a phase in two presses, and a map that stands still | F-14, F-37 | S to M | PR 1 | the sheet's layout on a phone |
+| 12th | 9 | The counters' key | knows whose a white counter is | F-36 | S | nothing | two sentences and one label |
 
-Effort counts one engineer's work with its checks: S is up to half a day, M about a day, L two to three days. These are estimates from the size of the
-change, not measurements. The fixed cost is known: on this build GitHub took 84 minutes for the self-test job and 3 hours 4 minutes for the full visual
-run ([run 52973403266](https://github.com/billybobbyboo/Austerlitz/actions/runs/52973403266)).
+Effort counts one engineer's work with its checks: S is up to half a day, M about a day, L two to three days. These are estimates from the size of the change, not measurements. The fixed cost is known: on this build GitHub took 84 minutes for the self-test job and 3 hours 4 minutes for the full visual run
+([run 52973403266](https://github.com/billybobbyboo/Austerlitz/actions/runs/52973403266)).
 
-**Can ship at any time, in any order:** PR 3, 4, 6, 7. **A chain:** PR 1, then 2 and 5. **Waits for the human test:** the deferred list below.
+**Why this order.**
+- *PR 0 first*: it is a regression, it needs no decision, and it stands in front of everything else.
+- *PR 6 before the camera*: `CLAUDE.md` puts the integrity of what the page claims above how it looks. There is a practical reason too. PR 1 aims the camera at formations, so under a reading it could give away what the card hides. PR 6 settles the rule it must keep; the check that compares formations is PR 1's own.
+- *5a before PR 1 is judged on a tablet*: with the phase text open the new camera fails there, with it folded it passes ([F-13](AUDIT.md)). A desktop and a phone need not wait: the docked panel's width never changes, and the phone has its own list.
+- *PR 2 after PR 1*: its lists are the same.
+- *The human test before the rest*: it can move everything after it about, and it can stop the work. Holding it on the prototype before PR 1 is built is cheaper still; [the sheet](HUMAN-TEST.md) says how.
+
+**Can ship at any time:** 0, 6, 5a, 3, 4a, 8, 9. **Chains:** 5a (for tablets) and 6 (for its rule) → 1 → 2 and 5b; 4a → 4b; 0 → 7.
 
 ## Three budgets
 
 | budget | do | stop when |
 |---|---|---|
-| One day | PR 1 without Follow: the phase views and the opening's steps. The climb then starts well framed, but Play still backs away from it | every phase view from 07:00 to 14:30 holds its list, and you have looked at six before/after pairs |
-| One week | PR 1 whole, 2 and 3, then the [eight-person test](HUMAN-TEST.md) on the three together. About four to seven days by the scale above. If it is tight, hold the test on PR 1 and 2 and strike the sheet's row on the commanders' names; PR 3 follows | the test is written up. If newcomers retell the climb and why the hill mattered, stop polishing the picture |
-| Two weeks | the week, then PR 4, 5, 6, 7 in the order the test suggests, then the [release check](#release) | the release check passes, or a stop rule below applies |
+| One day | PR 0, then step 1 of PR 6, which needs no decision: the skeleton layer, no enemy event before its hour, and "What changed" from both sides. (Send PR 6's prompt with everything from COMMIT 2 to its last numbered line struck out; step 2 is then a pull request of its own.) You answer the decision sheet below meanwhile | both are merged. Do not start the camera on the same day |
+| One week | the rest of PR 6, 5a, and PR 1 whole. If it is tight, PR 1 without Follow: the climb then starts well framed, but Play still backs away from it | every phase view from 07:00 to 14:30 holds its list at six window sizes, and you have looked at six before/after pairs |
+| Two weeks | the week, then PR 2 and 3, then the [eight-person test](HUMAN-TEST.md), then PR 4a. The rest, 8, 4b, 7, 5b and 9, in the order the test suggests, with the [release check](#release) at the end | the release check passes, or a stop rule below applies |
 
-Assumptions: one person; decisions answered the same day; GitHub's pinned Chromium 141 available; no data task opened. A limit moves only on your word, so
-each unanswered question costs a day.
+Assumptions: one person; decisions answered the same day; GitHub's pinned Chromium 141 available; no data task opened. By the scale above all twelve come to about twelve to seventeen working days: more than two weeks. The plan is to be stopped where the test and the stop rules say, not to be finished; 9, 5b and 4b are the first to drop. A limit moves only on your word, so each unanswered question costs a day.
+
+<a id="decisions"></a>
+## Decision sheet
+
+Nothing here is assumed. Each row is a decision you have already taken, or one only you can take. Where you say no, the fallback stands.
+
+| for | the decision as it stands | what I ask | if you say no |
+|---|---|---|---|
+| PR 6 | 251 (a): an objective's and a "Timing" row's text stays readable under a reading, as "orders, not places" (an implementer's review, not your words; #141 left it on purpose) | reopen: it goes from the card, and stays in the full dossier as the map's own account | the two supreme headquarters' orders only: 90 of 1,208 cases, and the three acts whose words are an order stay |
+| PR 5a | 58: below 1080 px the phase text is a card over the map | the card starts folded to one row, the hour and the title | fold only below 900 px wide; at 1024 × 768 the climb is then seen from 229 units, not 125 |
+| PR 3 | the map writes each unit by `FORMATIONS`' own name, and `phonemap.js` 51 asserts it | thirteen display names | see PR 3's shorter forms |
+| PR 4a | a click on empty ground closes the dossier | not while a full dossier is open | as now |
+| PR 1 | 15 and 16 November 2026: authored phase views; Follow at 52°, 200 to 400 units. Stage 7: each opening step is its tour stop | computed views, one heading, a nearer Follow | see PR 1's fallback |
+| PR 2 | 39: a live event's label is never dropped; 126: the plateau figure stands on the map; 15 November 2026: which names each tier shows; #119: the opening's steps name formations and events only | all four give way by default, back with "Names: all" | names held back only while the clock plays |
+| PR 4b | 47: centring the map turns Follow off. 118: the opening ends at 04:00 with Play the single next action | a visit to an event's place comes back, Follow included; and after an opening begun from the tools, a bar offers the way back | the button only goes there; the bar stands after the guided tour only |
+| PR 8 | 187 (iv), 203: the tags are labels, and one button opens the sources | a disputed tag opens its own two sides | the tag jumps to its entry in the sheet |
+| PR 7 | 118: the opening ends at 04:00; 39 again, for Friant's label while the card stands | keep 118, and say so on the button; let Friant's words wait until the card closes. Separately: may the last step's *Skip* become "Stay at 14:30"? | the button's word only |
+| not in any PR | 312 (a), confirmed on 26 December 2026: names and ordered routes stay under every reading | look again, both ways (F-19): French names under Allied eyes, the four Allied ordered routes under Napoleon's | as now |
+
+---
+
+<a id="pr-0"></a>
+## PR 0. The way in
+
+**Visitor outcome.** On any window, the first card shows its title, *Begin*, *Explore on my own* and the key's link, and a key that scrolls text scrolls this text.
+
+**Findings.** F-29, F-30.
+
+**Scope.** One layout rule for the card at every size: head and actions pinned, the rows between them scroll. The card's keys, and the same rule in the opening. **Not in it.** The card's words (PR 7), its place, the phone card's height (your 32vh, which keeps the map), any recorded share.
+
+**Files and functions.** `style.css`: 736 to 773 (the docked card), 1044 and 1061 to 1068, 1105 (430 px tall or less), 1211 to 1214. `app.js`: `onWindowKey` (7905), the card's Tab handler (8113 to 8118), `openFirstRun`, `resizeFocus` (8352), the opening's keys (8080 to 8091). `tools/visual/ux4.js`, `thresholds.js` `checkUx4`.
+
+**Dependencies.** None.
+
+**Design.** The rows shrink but do not grow, so a tall window looks as it does now. Below about 320 px of height the fixed parts alone are taller than the card: there the whole card keeps scrolling, and the focused button is brought into view on opening, on Tab and after a resize. A key closes the card only if it has an action of its own
+(a row in `KEYS`); Page Up, Page Down, Home, End and the up and down arrows scroll the rows and leave the focus where it is; other idle keys do nothing.
+
+**Effort** S. **Risks.** At 1280 × 720 the text scrolls by about 22 px where the card does now. Two small windows, 400 × 225 and 320 × 256, need the height floor.
+**Acceptance.** Existing: every recorded limit. Proposed: on a fresh page at 1600 × 900, 1366 × 768, 1280 × 720, 1366 × 640, 1280 × 600, 1280 × 430, 844 × 390, 667 × 375, 915 × 412, 390 × 844, 360 × 740 and 320 × 568, all three controls lie wholly inside the card and the window, the focus on *Begin*; **today that is true of five of the twelve; of *Begin* and *Explore* alone, of six**.
+The same after turning 390 × 844 to 844 × 390 and back. At 390 × 844, Page Down moves the text, the card stays, the focus stays; End brings the last row into view; 1, 2, 3, H, M, D and ? close the card and act; **today every one of the reading keys closes it**. The test reads positions before any tool scrolls. Negative control: today's page, which fails both.
+**Scenes.** 844 × 390 and 1366 × 640, fresh. **Checks.** Build, `npm test`, `check:data`, `check:baseline` moved, `ux4` (`tools/ux-step4/block.js`), `check:contrast`, the self-test; one full visual run. **Rollback.** Revert.
 
 ---
 
@@ -55,10 +105,10 @@ tour and the ten themes keep their cameras. 04:00 and 17:00 keep theirs: the who
 self-tests at `app.js` 12953, 12962 and 14176, and the three that hold each opening step to its tour stop's camera (12986 to 12989, 15261, 15304); `tools/visual/cases.js`; a new live block.
 
 **Design.** Heading: 75° for all eight phases, looking a little north of east, so that north is always on the left hand and the ponds always on the right. Until the wheel south the French are near and the
-Allies beyond them; from 12:45 the French centre comes down from the far side and Davout's men are near. Today the view turns through 48, 46, 75, 70, 119, 74, 129 and 122°. Pitch 30° (upright phone 44°). Target and
-distance: the least distance at which every framed formation, with 9 units round each, stands inside `landFreeRect()` with a 16% margin (phone 6%), clamped to 105 to 230 units (phone 130 to 460).
+Allies beyond them; from 12:45 the French centre comes down from the far side and Davout's men are near. Today the view turns through 48, 46, 75, 70, 119, 74, 129 and 122°. Pitch 30° (upright phone 44°). Target and distance: the least distance at which every framed formation, with 9 units round each, stands inside `landFreeRect()` with a 16% margin (phone 6%), clamped to 105 to 230 units (phone 130 to 460).
 Follow takes the same goal through its existing easing and its existing 150 px/s caps. Under Play it turns to the climb at 08:25, when Napoleon gives the order; without that lead it reached the
-climb 20 minutes late. At the other phases it turns when the phase opens. The opening's step 3 frames its own 13 formations (`PHASE_LEAD[5].cast`) at 38° and up to 420 units, both halves of the army.
+climb 20 minutes late. At the other phases it turns when the phase opens. **Under a headquarters' reading it makes no early turn, and frames only the formations that reading knows at that minute; where it knows none, the phase keeps
+today's view.** Without this the eye would leave Sokolnitz for the plateau at 08:25 under the Allied reading, twenty minutes before that headquarters knows of the attack (measured on the prototype). The opening's step 3 frames its own 13 formations (`PHASE_LEAD[5].cast`) at 38° and up to 420 units, both halves of the army.
 
 The lists are a design choice and must be labelled so. Rule for the desktop and tablet list: it never drops a formation that the phase's event names and its dispute turns on. So Rivaud stands beside Caffarelli at 10:30 (who took Blasowitz is
 disputed), and Drouet stays at 11:15 (his part is disputed). The phone's shorter list breaks that rule twice, for room: it leaves out the Russian Guard infantry at 10:30 and Drouet at 11:15. They stay drawn, and PR 2 names them where they are in the picture.
@@ -74,6 +124,8 @@ disputed), and Drouet stays at 11:15 (his part is disputed). The phone's shorter
 | 12:45 | sthilaire, vandamme, friant, legrand, dok, lang, prz | sthilaire, friant, lang, prz |
 | 14:30 | vandamme, heightguns, sthilaire, friant, legrand, dok, lang, prz, kienmayer | vandamme, dok, lang, kienmayer |
 
+**Dependencies.** PR 5a for the tablet sizes; PR 6 for the rule under a reading, not for its code.
+
 **Decisions it reopens (yours).** 15 November 2026: phase and act buttons "still use their authored views". Stage 7: every opening step is its tour stop, camera included. 16 November 2026: Follow as built, 52° and 200 to 400 units. One heading is
 a second question inside the first: say no to it and each phase keeps its own, at the price of 12:45 and 14:30 (direction A in DIRECTIONS.md). Two
 self-test checks demand the live events in frame (one: all of them in 80% of its minutes; the other: 95% of event-minutes, and all together in 90%): following the action breaks them by design, because Friant's
@@ -87,13 +139,16 @@ than today (Saint-Hilaire 19 × 34 pixels, not 25 × 47).
 
 **Acceptance.** Existing hard limits: `npm test`, `check:data`, every recorded limit you have not released. Proposed targets, in a new block:
 - Phase views 1 to 8 at 1600 × 900, 1280 × 720 and 390 × 844: every listed formation's centre inside the free map, the middle one between 0.25 and 0.75 of its height, the heading 75° within 0.5°. Today all eight fail at 1600 × 900, seven of them even without the heading; the prototype of this pull request alone passes all 24, and the nine opening views of the next line.
-- The opening's steps 2, 3 and 4, same windows: every formation of the step's view inside. Steps 2 and 4 go by their phase's list for that window; step 3 by its own 13, Buxhowden, Dokhturov, Langeron and Przybyszewski among them.
+- The same at 768 × 1024, 820 × 1180 and 1024 × 768, **once PR 5a has folded the phase text**: the prototype passes all 24 there too. With the text open it fails four of eight phases at 768 and 820 px wide, where the distance limit of 230 is reached. Until 5a stands, no tablet frame is recorded or approved.
+- The opening's steps 2, 3 and 4, at the three window sizes of the line above: every formation of the step's view inside. Steps 2 and 4 go by their phase's list for that window; step 3 by its own 13, Buxhowden, Dokhturov, Langeron and Przybyszewski among them.
 - Play started at 08:10, at 1600 × 900: from 08:45 to 09:05 the eye at most 150 units away (today 200) with all five formations inside. At every other phase the listed formations are all inside within 20 minutes of battle time of its opening.
-- Follow moves the target and every ground point at most 150 px a second, as now. (The phone's jump when its text sheet changes height, up to 456 px a second at 12:45, is not Follow's: it is F-14, PR 5.)
-- With the clock stopped, pressing Follow, or coming back from the paper map with Follow on, lands on the same framed view as the phase button. The ten themes and nine tour stops land where they do today.
+- Follow moves the target and every ground point at most 150 px a second, as now. (The phone's jump when its text sheet changes height, up to 456 px a second at 12:45, is not Follow's: it is F-14, PR 5b.)
+- With the clock stopped, pressing Follow, or coming back from the paper map with Follow on, lands on the same framed view as the phase button.
+- Under both readings, every five minutes: the framed view and Follow's goal stay the same when the formations that reading does not know are taken out of the data. (`eyes.js` tests events only today; it must compare formations, or it tests nothing here.)
+- Opening or folding a panel changes neither eye, heading, distance nor clock, and folding it again puts every formation back within 2 px (measured on the prototype, 230 px out and back at 820 × 1180; to be measured on today's page). The ten themes and nine tour stops land where they do today.
 - Two negative controls: the old phase views restored on a copy, and, apart from them, the old `followGoal`. Each must make its own half fail.
 
-**Before and after scenes.** 08:45, 08:55, 09:00, 10:30, 11:15 and opening step 3, desktop and phone. [DIRECTIONS.md](DIRECTIONS.md) has the first four on both; [AUDIT.md](AUDIT.md) has step 3 on a desktop; the rest are to be taken.
+**Before and after scenes.** 08:45, 08:55, 09:00, 09:30, 10:30, 11:15, 12:45 and opening step 3, desktop and phone. [DIRECTIONS.md](DIRECTIONS.md) has the first four on both; [AUDIT.md](AUDIT.md) has step 3 on a desktop; the rest are to be taken.
 
 **Checks.** The list under [release](#release), steps 1 and 2; `ux3`, `eyes`, `opencard` (the opening's words against the formations each step names); `tools/ux-step3/framing.js` for the day under Follow; both of your devices.
 **Rollback.** Revert the merge. No data, no stored state.
@@ -103,10 +158,9 @@ than today (Saint-Hilaire 19 × 34 pixels, not 25 × 47).
 <a id="pr-2"></a>
 ## PR 2. Name the fight
 
-**Visitor outcome.** Five to thirteen labels on the Landscape: who is fighting, on both sides, and the ground they fight for. Everything else one pointer move,
-Tab or switch away.
+**Visitor outcome.** Five to thirteen labels on the Landscape: who is fighting, on both sides, and the ground they fight for. Everything else one pointer move, Tab or switch away. And the line at the bottom says when it speaks of another fight, or of one that has not begun.
 
-**Findings.** F-05, F-08, F-09, F-10.
+**Findings.** F-05, F-08, F-09, F-10, F-31.
 
 **Scope.** From 07:00 to 14:30 the Landscape names PR 1's `frame` formations, one event, the objectives and a place or two. One
 switch in Layers, "Names: this action / all". The opening's steps name the plateau, their objectives and, at step 1, the Goldbach, which its text names.
@@ -118,7 +172,21 @@ switch in Layers, "Names: this action / all". The opening's steps name the plate
 
 **Design.** The names belong to the same action as the view, playing or paused: PR 1's rule, so the climb's names come with its view at 08:25. They keep the keylined plate and their grade letter, and ignore the 300 and 170 unit ranges.
 The objectives' cross-hairs are named; a place of the same name then stands down. Places, by phase: 07:00 Telnitz, Goldbach; 08:00 Sokolnitz, Goldbach, Pratzen Heights; 08:45 Pratzen Heights, Goldbach; 09:30 Pratzeberg, Pratzen
-Heights; 10:30 Blasowitz, the Santon; 11:15 Stare Vinohrady, Pratzen Heights; 12:45 Sokolnitz, Augezd; 14:30 Augezd, Satschan mere, Telnitz. One event box, `leadEvent`'s or the opened one's; the other live events keep their glyph and their marker.
+Heights; 10:30 Blasowitz, the Santon; 11:15 Stare Vinohrady, Pratzen Heights; 12:45 Sokolnitz, Augezd; 14:30 Augezd, Satschan mere, Telnitz. One event box, `leadEvent`'s or the opened one's; the other live events keep their glyph and their marker. **Two exceptions, without which 12:45 on a desktop would be worse than today:** an event's box always brings the names of its own formations, where they are in the picture; and
+while the headline is about another fight, the begun event with the largest share of its formations on the list keeps its box too, on a desktop and a tablet only: a phone keeps one event's words at a time, as you accepted in December (`css-test.js` 1377, `runtime-test.js` 1827 to 1834 and the `phonemap` block hold it), and
+there the word alone tells.
+
+The headline (the time bar's caption and the Now tab's line) gets one word in a small box before the event: "Next" while the event has not begun; "Meanwhile" when it has, and names nobody on the action's list; nothing otherwise. The order of events (`PHASE_LEAD.lead`) and the event's own name stay as they are. In the five stretches of F-31:
+
+| clock | title | headline with the rule |
+|---|---|---|
+| 09:30 to 09:44 | The crisis on the Pratzeberg | Meanwhile · Friant retakes Telnitz, then loses it again |
+| 10:17 to 10:29 | The crisis on the Pratzeberg | Next · The French take Blasowitz (hour disputed) |
+| 10:56 to 11:14 | The northern battle decided | Next, from 11:00 Meanwhile · The Pratzeberg is firmly in French hands |
+| 12:45 to 12:59 | The centre turns south | Meanwhile · Rapp's charge meets the Chevalier Guard (hour disputed) |
+| 16:56 to 16:59 | Augezd, the ponds and the ice | Next · Napoleon rides over the field after dark |
+
+From 08:25 to 08:45 the title and the text are still Sokolnitz's while the view turns to the climb: both lists are named there, each formation where it is in the picture.
 Hover, focus, selection and the order of battle show any other name as now.
 
 **Decisions it reopens.** The label tiers' scope (15 November 2026). The opening's "formations and events only" (#119). Decision 39: on a desktop the live events that do not lead lose their words on the map. Decision 126: the derived plateau figure leaves the map by
@@ -127,13 +195,14 @@ default and stays, tagged, in the Now tab and the caption; or, if you prefer, it
 manifest; two patterns in `css-test.js`. Running those blocks with "All" on keeps most of them as they are: propose that first.
 **Fallback:** hold names back only while the clock plays, as Watch already does.
 
-**Effort** M to L. **Risks.** Someone looks for a formation and sees no name: the switch, hover and Tab must all be tested. The list is a reading; label it a
+**Effort** L. **Risks.** Someone looks for a formation and sees no name: the switch, hover and Tab must all be tested. The list is a reading; label it a
 design choice. `eyes.js` 47 skips its test of named formations while a cast is set, so unless it is rewritten the leak check would pass without looking.
 
-**Acceptance.** Proposed: at most 14 labels in each phase view and in any frame of Play from 07:00 to 15:00 (the prototype's most was 13); at least one formation of
+**Acceptance.** Proposed: at most 14 labels in each phase view and in any frame of Play from 07:00 to 15:00 (the prototype's most was 13, with and without the headline's rule); at least one formation of
 each side named; every listed formation named in 95% of the frames it is in view; any other formation named on hover and on focus; "All" gives today's
-set exactly at ten clocks; on the phone at 08:45 the Pratzen Heights is named; each opening step names every place its text names; in Play from 08:10 to 09:10 at most 3 labels jump and 6.7 appear or vanish a second (today 6.1 and 13.4, the prototype 0.7 and 1.1). Existing: AA contrast, no label under a panel, no leak in `eyes.js`, rewritten to judge the new names by `readHidden`.
-**Scenes.** 08:55 and 10:30, desktop and phone; 800 × 450 at 09:00. **Checks.** As PR 1, plus `ux2`, `phonemap`. **Rollback.** Revert.
+set exactly at ten clocks; on the phone at 08:45 the Pratzen Heights is named; each opening step names every place its text names; in Play from 08:10 to 09:10 at most 3 labels jump and 6.7 appear or vanish a second (today 6.1 and 13.4, the prototype 0.7 and 1.1). At every minute from 07:00 to 16:59, under all three readings, the word is "Next" exactly when the headline's event has not begun, "Meanwhile" exactly when it has and shares no formation with the action's list (today no such
+word: 41 and 45 minutes lack one). Wherever an event's box stands in the picture, each plotted formation it names there is named. Negative control: the test forced to "on the list" fails at 09:30, 11:05 and 12:45. Existing: AA contrast, no label under a panel, no leak in `eyes.js`, rewritten to judge the new names by `readHidden`.
+**Scenes.** 08:55, 09:30, 10:30 and 12:45, desktop and phone, paused and under Play; 800 × 450 at 09:00. **Checks.** As PR 1, plus `ux2`, `phonemap`. **Rollback.** Revert.
 
 ---
 
@@ -162,91 +231,217 @@ Kutuzov, Soult, Davout, Rapp and Thiébault are exceptions by name, each with it
 ---
 
 <a id="pr-4"></a>
-## PR 4. The way back
+<a id="pr-4a"></a>
+## PR 4a. The dossier is never lost
 
-**Visitor outcome.** Follow a link out of a dossier and step back to the same place in it. Know when a plan is on, and switch it off.
+**Visitor outcome.** What takes your dossier away keeps it first, and gives it back. Peek at the field in Clean, follow a link, press a marker, read the sources: you come back to the line you were on.
 
-**Findings.** F-15, F-16, F-17.
+**Findings.** F-15, F-16, F-33 (Close), F-34.
 
-**Scope and files.** `app.js`: `select` (7255), `paintDrawerBody` (9105), the links at 9602, 9649, 9669 and 9932, `bindCanvas` (7917), `setPlan` (4894),
-the Esc row (7716), `paintPlanText` (4927). **Not in it.** Browser history, deep links, the claims sheet.
+**The rule.** *What takes your dossier, your hour or your view away keeps it first, and gives it back once. Anything you choose yourself in between replaces it.* One small record of a place (which formation, event or place; card or full; scroll; clock; eye; Follow; the Panels below 1080 px), for as long as the page is open. It stores which dossier, never its text, so that under
+"Whose eyes?" it can give nothing back that the reading hides.
+
+**Scope and files.** `app.js`: `select` (7255), `setPresentation` (10704), `showEverything` (10890), the markers (8755, 8839, 8850), `paintDrawerBody` (9105), the links at 9602, 9649, 9669 and 9932, `bindCanvas` (7917), the Esc row (7714 to 7726), `selectTab` and `syncDock` (10739 to 10760), `sheetOpened` and `sheetClosed` (7814), the click that closes a sheet (7871 to 7880). `shell.html` 383, 391 and
+402 to 405. `style.css` 102 and 103 (the way-back line is hidden below 1080 px today), 253 to 263. **Not in it.** Anything stored across a reload, browser history, links to a place (your decision 117); the sources sheet's index.
 
 **Dependencies.** None.
 
-**Design.** A short stack beside the selection: kind, id, full or card, scroll, and the day track's own way back. Head of the dossier: "‹ Back to
-Saint-Hilaire's Division" when the stack holds one; "Close" in place of "Back to Now", which closes and does not go back. Formation links in a dossier
-stop moving the camera, as "Formations nearby" already does; "Centre the map here" stays. While a full dossier is open, a click on empty ground does
-nothing. A plan shows a badge on the map, "Plan shown: Allied and French · Clear", built like the sightline badge; Esc clears it; leaving the plan gives
-the eye back if the visitor has not moved it. The Plans sentence becomes: "The heavy arrows are the intended lines of march as this map reads the two plans. To set them beside what each formation did, turn on
-Ordered routes and Skeleton: whole day in Layers."
+**Design.**
+- *Out by a press, and back.* A link, a name on the map, a timeline marker or a row of the order of battle that replaces a full dossier leaves "‹ Back to Saint-Hilaire's Division" at its head, in every window. Where there is none to go back to, "‹ Back to Order of battle" stays as it is: it is true, and it was designed (decision 54). (My first version put "Close" there. That was wrong.) A link to the
+  very dossier the record holds counts as going back. Formation links stop moving the camera.
+- *Out to Watch or Clean, and back.* Those views stay as clear as today. On return the dossier is there, full, at its line, unless you picked another in the meantime.
+- *Esc takes one step at a time*: sheet, card, Layers, menu, opening, tour; then Watch or Clean; then the dossier; then the plan; then the theme. Today one Esc out of Clean takes two or three of them.
+- *Empty ground* does nothing while a full dossier is open.
+- *A sheet pauses the battle* and lets it go on when it closes, whichever door opened it. Today the dossier's own button stops the clock; the "?" and "Accuracy and sources" let about five minutes of battle a second run on behind them.
+- *Close stays.* Both sheets get a bar that does not scroll, with Close in it, 44 × 44 px for a finger, and in the sources sheet the name of whose statements these are. The margin, Esc and the focus going back stay as they are. A press that begins inside the sheet never closes it.
+- *Each tab keeps its own scroll*, and opens at its head the first time.
 
-**Effort** S to M. **Risks.** Focus order; a stack under a changing "Whose eyes?" must not restore a hidden dossier's text.
-**Acceptance.** Proposed: dossier to event to back restores formation, full state, scroll within 2 px, clock, camera and Follow, by mouse, key and touch;
-the badge is present exactly while a plan is drawn; a click on empty ground leaves a full dossier open, and ×, Esc and Close still close it. **Scenes.** 09:30 Saint-Hilaire; Both plans. **Checks.** As PR 3, plus `trail` and its negative control.
-**Rollback.** Revert.
+**Effort** L. **Risks.** Over-eager restoring: a new choice, × and Close drop the record. Focus order. On a phone the day track's "Back to 09:30" and this line must each say to what.
+**Acceptance.** Proposed, at 1600 × 900, 1024 × 768 and 390 × 844, by mouse, key and touch. From 09:30, Saint-Hilaire's full dossier, scrolled:
+
+| out and back by | today | must be |
+|---|---|---|
+| the event link and "Formations concerned" | short card, at the top; eye moved, Follow off | the same formation, full, scroll within 2 px, clock, eye, Follow |
+| a timeline marker, then the way back | no way back, and the clock has moved | the same |
+| Watch or Clean, by key, by button, by Esc | nothing open | the same |
+| Landscape, paper map, Landscape | kept | kept |
+| a click on empty ground | nothing open | still open; ×, Esc and "Back" still close it |
+| the sources sheet, scrolled to its end | kept, but Close is out of reach | kept, and Close can be pressed at any scroll position (`elementFromPoint` at its centre is the button) |
+| *Order of battle* scrolled, then *Now* | *Now* opens with its title out of view | each tab where it was |
+| "?" opened under Play for 5 s | the clock runs on | it stands, and goes on after |
+
+Under a reading that hides the formation, the dossier put back is the one that reading would open. Negative control for each row.
+**Scenes.** 09:30 Saint-Hilaire, desktop and phone. **Checks.** As PR 3, plus `trail` and its negative control, `tools/post-audit/trail-sheet.js`, `nowtab`; `app.js` 15507 ("entering Watch clears selection, chip and dimming") stays true. The harness's narrow-layout check (`harness.js` 608, `thresholds.js` 1059) wants the Panels shown after Watch and Esc at 1000 px: either they stay out of the record, or that line is restated on your word. **Rollback.** Revert.
+
+<a id="pr-4b"></a>
+## PR 4b. The view comes back
+
+**Visitor outcome.** See where something is happening without losing the hour or your view. Know when a plan is on, and switch it off.
+
+**Findings.** F-17, F-31 (the way there and back), F-34 (the tour).
+
+**Scope and files.** `app.js`: `setPlan` (4894), `paintPlanText` (4927), `eyeEnter` and `eyeLeave` (4717 to 4736), `paintSituation` (8521), `centreOnMap` (8478), `startTour` and `exitTour` (4964 to 4981), `openingEnd` (5112), `syncSelChip` (8407). **Not in it.** The plans' content; where a phase, an act, a theme or a vantage takes you: those are destinations you asked for (decision 47).
+
+**Dependencies.** PR 4a's record.
+
+**Design.** *Show where.* When the headline's event lies outside the free map, its line in the Now tab is a button that centres the map on it; the clock stays. It then reads "Back to the action" and restores eye, Follow and selection. Never by itself; never for an event the reading hides. *Plans.* A badge on the map, "Plan shown: Allied and French · Clear", built like the sightline badge. Leaving a plan, or
+the eye-level view, gives the eye back if you have not moved it. The Plans sentence becomes: "The heavy arrows are the intended lines of march as this map reads the two plans. To set them beside what each formation did, turn on Ordered routes and Skeleton: whole day in Layers." *The guided tour.* Left from wherever you began it, the bar at the foot offers "Back to 09:30,
+Saint-Hilaire's Division". Who had nothing open sees no bar. The same after an opening begun from the tools only if you say so: decision 118 ends it at 04:00 with Play "the single next action".
+
+**Effort** M. **Risks.** One more control in the phone's sheet, whose height must not change (F-14). While the clock plays, *Show where* must pause it, or Follow pulls the eye back. **Acceptance.** Proposed: at 09:30 and 12:45, 390 × 844 and 1600 × 900, the button stands exactly when the event's place is outside the free map; one press brings it inside with the clock unchanged, the next restores the eye within
+0.1 units, Follow and the selection (today no such control; going to the event moves the clock and turns Follow off). The badge is there exactly while a plan is drawn. Tour begun at 09:30 from Saint-Hilaire's dossier, left, *Back*: all of it returns (today 04:00 and nothing open). First visit, *Begin*, *Skip*: exactly as today. **Scenes.** 09:30 and 12:45 on a phone; Both plans. **Checks.** As PR 4a,
+plus `eyes`: a hidden event never gets the button. **Rollback.** Revert.
 
 <a id="pr-5"></a>
-## PR 5. Phone and tablet room
+<a id="pr-5a"></a>
+## PR 5a. The tablet's text folds
 
-**Visitor outcome.** On a tablet or a half-width window the text no longer covers the French. On a phone a phase is two presses away, with no scrolling.
+**Visitor outcome.** On a tablet held upright, or in a half-width window, the attackers stand in the picture instead of under the text.
 
-**Findings.** F-13, F-14.
+**Findings.** F-13.
 
-**Scope and files.** `style.css` (the floating phase text below 1080 px, 661 to 682; the phone's sheet and phase list, 987 to 1028; the strength caveat, 407 to 412), `shell.html` (73 to 83), `app.js`: `syncPhone`, `syncDock`, the
-phase list (8712), `fitCaption` (8576), `paintSituation` (8521), `syncViewOffset` (7368). **Not in it.** The docked layout from 1080 px; the phone's rail.
+**Scope.** From 721 to 1079 px wide and over 600 px tall, the phase card starts folded to one row, 78 px: the hour and the title, with the grip the phone already has beside them. Open, it is today's card. The visitor's choice then holds for the visit. **Not in it.** The phone (5b), the docked panel from 1080 px, the tools: no menu is added.
+
+**Files and functions.** `style.css` 661 to 682, with 1169 to 1215 as the pattern; `shell.html` 72 (the grip); `app.js`: `syncPhone`, `setDSheet` (10740 to 10820), `paintDispatch` (9027), and a new query beside `SMALL_Q`, which stays as it is because `css-test.js` 1183 holds its text. `tools/visual/cases.js`, `thresholds.js`.
+
+**Dependencies.** None. It about doubles what today's camera shows in an upright window (13 to 27 of 46 listed formations over the eight phases at 768 × 1024) and adds a sixth at 1024 and 1079 × 768 (27 to 31, 28 to 33); and PR 1 cannot be judged there without it.
+
+**Design.** Folding never changes eye, heading, distance or clock; the map slides so that the aimed-at point stands in the middle of what is free, as now (230 px at 820 × 1180), and folding brings every formation back within 2 px. The reader's place in the text is kept when it is folded and opened in the same phase; a new phase starts at its top. (Today `setDSheet` sends it to the top when folded in a window 431 to 600 px tall, and a phase change can land a reader in mid-text.)
+
+**Decision it reopens (yours).** 58, below 1080 px "the dispatch stays a card there", in its default state only. **Fallback that moves no recorded limit:** fold only below 900 px wide; the climb at 1024 × 768 is then seen from 229 units instead of 125.
+
+**Effort** S to M. **Risks.** A specialist on a tablet needs one press to read. `narrow-1024`'s recorded limits (9 drops, clear area 0.532 and 0.628) move, and `smallwin`'s edge between 600 and 601 px; each needs your word. **Acceptance.** Proposed, at the first minute of the eight phases:
+- Folded, one clear rectangle fills at least 65% of the window at 768 × 1024 and 820 × 1180, 60% at 721 × 900, 55% at 1024 × 768 and 1079 × 768. Today, open: 28, 33, 24, 36 and 38%. A stand-in folded to 78 px gives 66, 70, 61, 56 and 56. (With one line of text as well, at 104 px, it gives 63, 68, 59 and 52, 1079 not measured: the line costs the targets.)
+- No listed formation's centre lies under a panel, with PR 1 in place. On its own it must show, over the eight phases together, at least as many as today (stand-in: 27 against 13 at 768 × 1024, 28 against 15 at 820 × 1180, 26 against 13 at 721 × 900, 31 against 27 at 1024 × 768, 33 against 28 at 1079 × 768;
+  at 14:30 alone the two wide windows lose one, 5 of 9 against 6).
+- Fold, open, fold, paused, at 768, 1024 and 1079 px wide, at 08:45, 09:30 and 12:45: same eye and heading, every formation back within 2 px, the text within 2 px of its place. At 1080 px, where the panel docks, the same clock keeps the same eye.
+- The grip works by mouse, touch, Enter and Space, says whether it is open, and is at least 24 × 24 px. Negative control: the card starting open.
+**Scenes.** 768 × 1024, 820 × 1180 and 1024 × 768 at 08:45, folded and open. **Checks.** As PR 0, plus `smallwin`, and `opencard` at 1024 × 768. **Rollback.** Revert.
+
+<a id="pr-5b"></a>
+## PR 5b. The phone's phases
+
+**Visitor outcome.** On a phone a phase is two presses away without scrolling, the event is written once, and the map stands still while it plays.
+
+**Findings.** F-14; F-37 as a rider.
+
+**Scope and files.** `shell.html` 73 to 83; `style.css` 407 to 412 and 987 to 1028; `app.js`: the phase list (8712 to 8721), `setDSheet` (10813), `fitCaption` (8576), `paintSituation` (8521), `syncViewOffset` (7368); `buildActs` (8885) and the help's row on groups (7743). **Not in it.** The phone's rail; the timeline's press targets (your decision 166 (a)).
 
 **Dependencies.** PR 1.
 
-**Design.** From 720 to 1079 px the phase text opens as the phone's closed sheet does, title and one line, and expands on request. At 1024 × 768 the area under no panel would go from about 54% to 81% of the window, and the largest
-clear rectangle from 36% to 70% (measured in December, `docs/pr5-small-windows/README.md`, section 10). On the phone: a visible "Phases" button at the right of the sheet's clock line opens the list that is
-already there; the event is written once in Study, in the sheet, not again in the caption; the plateau figure and its strength caveat stand together or not at all: where the caption has no room for both, both leave it and stay in the sheet. While Play runs the closed sheet keeps one height, so
-`syncViewOffset` has no reason to move the map.
+**Design.** A visible "Phases" button at the right of the sheet's clock line opens the sheet already scrolled to the list, the current phase in view and focused. Choosing one folds the sheet and gives the focus back to that button. The event is written once in Study, in the sheet, not again in the caption; the plateau figure and its strength caveat stand together or not
+at all. While Play runs the closed sheet keeps one height. Rider: each act's accessible name ends with the hour Enter takes it to, and the help says that a press on the timeline takes the phase beneath.
 
-**Effort** M. **Risks.** Every limit at small sizes is recorded; new views need your word. **Acceptance.** Proposed: at 820 × 1180, 1024 × 768 and 721 ×
-900, folded, the largest clear rectangle is at least 65% of the window, and at the eight phase views no listed formation's centre lies under a panel; on the phone a phase is reached in two presses without scrolling, and under Play from 07:00 to 15:00 the free map's lower edge does not move (today it
-moves 56 px at 12:45); no press target under 24 × 24 px is added. **Scenes.** 08:45 at 820 × 1180 and 1024 × 768; phone 08:45. **Checks.** As PR 1, plus `smallwin`, `phonemap`.
-**Rollback.** Revert.
+**Effort** S to M. **Risks.** Room on the clock line at 360 px. **Acceptance.** Proposed, at 390 × 844 from 04:00: two presses reach 08:45 with no scroll (today the row is about 1,250 px below the open sheet's edge); the focus then stands on a visible control (today it falls to the page, and Tab starts at *Menu*); under Play from 07:00 to 15:00 the free map's lower edge does not
+move (today 56 px at 12:45); no press target under 24 × 24 px is added. The harness must press without its scripted scroll (`harness.js` 698). For each of the five acts the accessible name says that Enter opens its first phase, with the hour, and a press by coordinates on the painted name lands on the phase beneath it (a scripted click on the button cannot show this). **Scenes.** Phone at 04:00 and 08:45. **Checks.** As PR 1, plus `phonemap`. **Rollback.** Revert.
+
+---
 
 <a id="pr-6"></a>
-## PR 6. An order is not a thing seen
+## PR 6. What a headquarters can know
 
-**Visitor outcome.** Choose the Allied headquarters and no surface reads Napoleon's orders out to you.
+**Visitor outcome.** Choose a headquarters' eyes, and the map, the card and "What changed" tell only what that headquarters could know at that minute. What the map itself knows is still there, and says whose account it is.
 
-**Findings.** F-18, F-20, F-21, F-27.
+**Findings.** F-18, F-20, F-21, F-27, F-32.
 
-**Scope and files.** `app.js`: `paintChanges` (9001), `compactCard` (9339), `dossierFormation` (9504), `eventHidden` (4634), `paintDispatch` (9027),
-`paintSituation` (8521); `tools/visual/eyes.js`. **Not in it.** The map's lines, boundary names and plans, which you kept by decision 312 (a): see F-19,
-a question, not a fix.
+**The rule, one sentence to approve.** "Under a headquarters' eyes, the map, the card and 'What changed' give only what that headquarters could know at this minute: of the enemy, the troops it knows, where they stand and what they are doing, never their orders or their next move. Everything else is this map's own account of the day."
 
-**Dependencies.** None.
+**What may use hindsight, and must say so:** the timeline's markers, the phase's title, text and notes, the tour (named today); the ten themes and an opened event's dossier (not named today); in the full dossier the day, the role, strength, dress and sources; the order of battle and places; the plans, their ordered routes and objectives, and the names on lines and group arrows, by your decision 312 (a). The Command tab states
+what each side knew and did not know; it is the reading itself. **The timeline keeps all thirty events**: filtering it would take away the history the page promises.
 
-**Design.** Under a reading, the rows of the enemy headquarters that state an order (Napoleon's at 08:45 and 12:45, Kutuzov's at 08:45) give way to: "Its orders are not shown under this reading." Not the existing "Not known to …": the headquarters itself
-may be in sight. Its objective goes the same way. That reopens your decision 251 (a), which reviewed an act's and an objective's text under a reading and kept it, as "orders, not places". An enemy event is not named before its hour. Under the phase title, while a reading is on: "This text is the map's own account of the whole battle. It does not change with the reading." The plateau figure adds
-"counting only the formations this reading shows", and keeps "derived". With everyone's eyes, "What changed" takes its seven rows from both sides in
-turn, and after dark its heading says "What changed after dark".
+**Scope and files.** `app.js`: `compactCard` (9339), `dossierFormation` (9504, its "Timing" and "Dated by" rows, 9582, 9611), `objRow` (9733), `syncSelChip` (8415), `paintChanges` (9001), `eventHidden` (4634), `ovReadSync` (3146), `liveKnown` as Follow asks it (10594), `skelScope` and `skelUpdate` (2296, 2362), `EYES.OWN` (4575), `paintCommand` (4534), the sources sheet's paragraph (10369),
+`paintDispatch` (9027), `paintSituation` (8521). `tools/visual/eyes.js`, `runtime-test.js`. **Not in it.** The knowledge model, `KNOW_OVERRIDE`, every guarded name; the map's lines, boundary names and plans (F-19, a question and not a fix).
 
-**Effort** S to M. **Risks.** `runtime-test.js` 1841 and `eyes.js` carry their own copy of the seven-row rule. **Acceptance.** Existing: zero leaks at 169
-clocks. Proposed: the same walk also reads "What changed", the card and the dossier, and finds no order of the enemy headquarters; it fails on today's page
-at 08:45. No enemy event is named before its hour. The sentence under the title stands exactly while a reading is on. With everyone's eyes "What changed" has rows of both sides in every phase where both have entries. **Scenes.** 04:00, 08:45, 12:53 for both readings. **Checks.** As PR 3, plus `eyes`. **Rollback.** Revert.
+**Dependencies.** None. Do it in two steps: first what needs no decision.
+
+**Design, step 1, no decision needed.** The Evidence skeleton leaves out the formations the reading does not know, and its key takes the reading and the minute. `eventHidden` is also true for an enemy event whose hour has not come, so glyph, label, press and Follow's look-ahead agree; an enemy's "From 13:00: …" gives way until then, on the card, in "What changed" and for its arrow.
+With everyone's eyes, "What changed" takes its seven rows from both sides in turn, and after dark its heading says "What changed after dark".
+
+**Step 2, on your word (251 (a)).** On the card of a formation the reading does not know, one pill, "Not known", in place of status, grade and timing, and no objective row; on the card of an enemy it does know, no objective row, and a word when it is known by report only. In the full dossier the objective, the "Timing" and the "Dated by" rows move under "Its day", which opens with "This map's own
+account of its day, not what %r knew at %c." The three acts whose words are an order (Napoleon's at 08:45 and 12:45, Kutuzov's at 08:45) give way to "Its orders are not shown under this reading." Under the phase title, while a reading is on: "This text is the map's own account of the whole battle. It does not change with the reading." The plateau figure adds "counting only the formations
+this reading shows", and keeps "derived".
+
+**Effort** M: step 1 is S. **Risks.** Five checks hold what changes, and none may be loosened: `runtime-test.js` 1841 and `eyes.js` carry their own copy of the seven-row rule and demand today that an enemy event be drawn early; `runtime-test.js` 1987 to 1993 and the self-test at `app.js` 11029 to 11044 demand that a bound arrow is drawn whenever its formation is known (both take "and its dated move has begun"); `runtime-test.js` 1968
+to 1979 demands that a known enemy's act is printed, so the three acts of step 2 become its stated exceptions; `tools/post-audit/objective-mutate.js` 27 matches the line that changes; names get different room, so recorded counts under a reading may move. The rule must not be sold as history: that no headquarters knew the other's orders is a
+design choice with no source, and the sentence keeps "a model reading".
+**Acceptance.** Every five minutes from 04:00 to 18:00, both readings, by the page's own functions:
+
+| on a card, or on the map | today | must be |
+|---|---|---|
+| status pill of a formation or corps the reading does not know | 3,428 of 3,428 | 0 |
+| its objective | 1,208 | 0 |
+| an objective of an enemy the reading does know | 969 | 0 |
+| a clock time of its coming move in the dossier's "Now" part | 919 | 0 |
+| clocks at which the skeleton marks a formation the reading does not know, Allied / Napoleon's | 169 / 168 of 169 | 0 / 0 |
+| clocks at which Follow aims at an enemy event not yet begun | 56 / 30 | 0 / 0 |
+
+And: with everyone's eyes every card and dossier is word for word today's; the full dossier still holds every objective, role and hour, under the sentence that says whose account it is; "What changed" has rows of both sides in every phase where both have entries. `eyes.js` must read the drawer, which it skips today (29): that is how a walk with zero leaks at 169 clocks stood beside
+1,208 printed objectives. Negative controls: each rule put back alone fails.
+**Scenes.** 04:00 Saint-Hilaire, 08:45, 12:53, both readings. **Checks.** `npm test`, `check:data`, `check:contrast`, the self-test, `eyes`, `tools/post-audit/eyes-mutate.js`; one full visual run. **Rollback.** Revert; step 1 and step 2 apart.
+
+---
 
 <a id="pr-7"></a>
 ## PR 7. Play first
 
 **Visitor outcome.** The one filled button is the one to press. The first card says what happened here before it explains the colours.
 
-**Findings.** F-12, F-22.
+**Findings.** F-12, F-22, F-35.
 
 **Scope and files.** `style.css` (113 to 116, 465), `shell.html` (423 to 443), `app.js` `LABELS.card`. **Not in it.** The opening's length or stops.
 
-**Dependencies.** None.
-
 **Design.** Play filled; Follow and the speeds take the quiet pressed look `.act-btn[aria-current]` already has. One line between the card's title and its
-rows: "On 2 December 1805 Napoleon has given up the Pratzen plateau and holds his right thinly; the Russians and Austrians form to attack it." It is a new wording of the page's own first act line, for you to approve; "It is a reconstruction from the
+rows: "On 2 December 1805 Napoleon has given up the Pratzen plateau and holds his right thinly; the Russians and Austrians form to attack it." "Finish" becomes "Finish, back to 04:00", the hour filled in by the page (`css-test.js` 978 forbids a typed figure; the label is `LABELS.opening.finish`, `app.js` 7655, written at 5058, and the self-test at 15263 compares it word for word, so it must compare the filled text). The line is a new wording of the page's own first act line, for you to approve; "It is a reconstruction from the
 sources" follows directly under it, so the row on grades moves above the row on colours. While the card stands, Friant's label at Raigern keeps its glyph and drops its words.
 
-**Effort** S. **Risks.** The card's height on a 720 px tall window; decision 39 (a live event's label is never dropped). **Acceptance.** Proposed: Play is the only filled
-control in the time bar at rest; the card's first line names the date, both sides and the plateau; nothing in the card scrolls at 1280 × 720.
+**Dependencies.** PR 0. The new line takes four rows on a desktop, about 100 px: without pinned actions it would push *Begin* out of sight at 1280 × 720.
+
+**Effort** S. **Risks.** The card's height; decision 39 (a live event's label is never dropped). **Acceptance.** Proposed: Play is the only filled
+control in the time bar at rest; the card's first line names the date, both sides and the plateau; all three controls stay wholly visible at PR 0's twelve sizes (not "nothing scrolls at 1280 × 720", as I first wrote: the card scrolls there today, by 22 px). The last step's button names the clock it goes to, and the bar stays on one row at 390 and 320 px.
 **Scenes.** First frame, desktop and phone. **Checks.** As PR 3, plus `ux4` (`tools/ux-step4/block.js`) and the fixed views first-run, first-run-laptop and phone-390-first. **Rollback.** Revert.
+
+---
+
+<a id="pr-8"></a>
+## PR 8. Check one claim
+
+**Visitor outcome.** Where a card says "The sources disagree", one press shows who says what, under the sentence, with the pages.
+
+**Findings.** F-33 (its second half; Close is PR 4a's).
+
+**Scope.** In the dossiers of formations, events and places, the tag on a disputed statement is wrapped in a button (the `<span>` itself unchanged: `runtime-test.js` 711 and 747 find every tag by its exact markup) that opens that statement's own works under it: each with the side it supports, its page links and the note. Under the list, one link opens the whole sheet as now. **Not in it.** The other tags ("Read in a source", "This map's reading"), which stay labels; the sheet's order; any claim, side or
+note, all guarded in `narrative.js`.
+
+**Files and functions.** `app.js`: `claimTag` (9711), one listener on the drawer, `claimDetail` (10270), which already draws exactly this for the sheet, `drawerMorph` (9143); `LABELS`; `style.css`.
+
+**Dependencies.** None; reads better after PR 4a.
+
+**Design.** The data is ready: the tag carries the statement's id, and `STATEMENT_CLAIMS` holds its sides. 87 of the 126 disputed statements can be shown with a tag today, one to three in a dossier, often none. The list opens in place, so the sentence being checked stays in view, which the sheet does not allow and does not quote. Under a reading the button exists only where the tag is printed, so it can
+give nothing away.
+
+**Decisions it reopens (yours).** 187 (iv) and 203: tags are labels, and one button opens the sources. **Fallback:** the tag jumps to its own entry in the sheet.
+
+**Effort** S to M. **Risks.** Under Play the dossier is repainted each minute: an open list must survive it. The longest dispute has about 1,700 characters in a column 249 px wide. **Acceptance.** Proposed: from the event card "Saint-Hilaire and Vandamme climb the slope", one press shows its four works, their four sides and the note, with the sentence still on the screen; clock, camera, selection and
+scroll unchanged; a second press closes it; the same for all 87, each opening its own statement and no other; by key and touch, its state announced. Today the tag takes no press. Negative control: the wrong statement opened. **Scenes.** 08:45, that event; 10:30, Blasowitz. **Checks.** As PR 4a. **Rollback.** Revert.
+
+---
+
+<a id="pr-9"></a>
+## PR 9. The counters' key
+
+**Visitor outcome.** On the paper map a newcomer can learn in one press whose a counter is, and what the marks on it mean.
+
+**Findings.** F-36.
+
+**Scope and files.** `shell.html` 150 to 162 and 223 to 310; `app.js`: `paintLegend` (6497), `paintKey` (8229), `showKeyFromCard` (8282), `LABELS`. **Not in it.** The counters, their colours and marks, the title plate, a prompt at the entry, a new panel (your decisions 29 and 49).
+
+**Dependencies.** None.
+
+**Design.** Two rows join the key while counters are drawn: "A counter's frame: its side, blue French, amber Allied" and "A line from a counter or a name to a dot: where it stands". The grades stay the first three rows; nations, frame, line and the X marks follow them. In the Layers panel, which is where a visitor presses *Paper map* and which stays open, one line under the ground buttons, "Counters: the
+key", with one sample counter, opens the key at those rows.
+
+**Effort** S. **Risks.** The key grows by two rows. **Acceptance.** Proposed: with counters drawn, both rows are in the key and in the help, within its first nine rows (today neither exists, and the X marks are the twelfth of thirty); from a press on *Paper map* they are in view in one more press at 1600 × 900, 1024 × 768, 390 × 844 and 844 × 390, and Esc gives the focus back. `wp08Checks` is extended, none of
+it loosened. **Scenes.** 09:30 on the paper map. **Checks.** As PR 7. **Rollback.** Revert.
 
 ---
 
@@ -254,10 +449,10 @@ control in the time bar at rest; the card's first line names the date, both side
 
 | finding | goes to | finding | goes to |
 |---|---|---|---|
-| F-01 phase views look past the fight | PR 1 | F-15 a link loses the dossier | PR 4 |
-| F-02 Play shows the climb from too far | PR 1 | F-16 a stray click closes the dossier | PR 4 |
-| F-03 the phone inherits both | PR 1 | F-17 a plan outlives its tab | PR 4 |
-| F-04 no check looks there | PR 1 | F-18 an enemy's order is printed | PR 6 |
+| F-01 phase views look past the fight | PR 1 | F-15 a link loses the dossier | PR 4a |
+| F-02 Play shows the climb from too far | PR 1 | F-16 a stray click closes the dossier | PR 4a |
+| F-03 the phone inherits both | PR 1 | F-17 a plan outlives its tab | PR 4b |
+| F-04 no check looks there | PR 1 | F-18 the card says "Not known", then tells | PR 6 |
 | F-05 everything is named at once | PR 2 | F-19 French names under Allied eyes | your decision, below |
 | F-06 story names and map names differ | PR 3 | F-20 the text is all-knowing and does not say so | PR 6 |
 | F-07 two Guards, one name | PR 3 | F-21 enemy events named early | PR 6 |
@@ -266,8 +461,13 @@ control in the time bar at rest; the card's first line names the date, both side
 | F-10 names jump | PR 2, measured again | F-24 a sun with no sunlight | later |
 | F-11 the opening hurries the climb | later, after the human test | F-25 the hill is flat from above | later |
 | F-12 the first screen leads with Friant | PR 7 | F-26 the Third Column after the capture | your decision, below |
-| F-13 the phase text hides the French | PR 5 | F-27 "What changed" shows one side | PR 6 |
-| F-14 phone: phases hidden, event thrice, lurch | PR 5 | F-28 old words at the Santon | later, small |
+| F-13 the phase text hides the French | PR 5a, before PR 1 on a tablet | F-27 "What changed" shows one side | PR 6 |
+| F-14 phone: phases hidden, event thrice, lurch | PR 5b | F-28 old words at the Santon | later, small |
+| F-29 the first card hides its buttons | PR 0 | F-30 reading keys throw the card away | PR 0 |
+| F-31 headline and picture tell two fights | PR 2; the way there and back, PR 4b | F-32 the skeleton shows hidden troops | PR 6, step 1 |
+| F-33 Close scrolls away; a disputed tag leads nowhere | PR 4a; PR 8 | F-34 the page forgets where you were | PR 4a; the tour, PR 4b |
+| F-35 "Finish" goes back ten and a half hours | PR 7 | F-36 the counters' frame is not in the key | PR 9 |
+| F-37 an act's name, click and key | PR 5b, as a rider | | |
 
 ## Later, and why
 
@@ -279,7 +479,7 @@ control in the time bar at rest; the card's first line names the date, both side
 - **A still camera for Follow on large screens.** B's frame never moves, and its names jump least ([DIRECTIONS.md](DIRECTIONS.md)). Its heading is already in PR 1. Decide
   the rest after the human test.
 - **F-19, your decision 312 (a).** You kept the French names and both plans under every reading. At 04:00 the page's own Command tab says the Allies knew the French had pulled back behind the Goldbach, and did not know that
-  divisions stood across it, while the map writes "Soult's assault · Legrand". My advice: reverse it for the names of troops the reading does not know; keep the line, and keep plans with a sentence beside them. Until you say so, nothing changes.
+  divisions stood across it, while the map writes "Soult's assault · Legrand". And the mirror, which I had missed: under Napoleon's eyes, from 04:00 to 06:55, the map draws the four ordered routes of the Allied disposition by name. My advice: reverse it both ways, for the names and routes of troops the reading does not know; keep the line, and keep plans with a sentence beside them. Until you say so, nothing changes.
 - **F-26, a historical question.** When the Third Column broke out, and when its marker should leave the map, need sources and a data task. The two slips on its card can go with any pull request that touches `compactCard`; so can **F-28**.
 
 ## Cut
@@ -289,11 +489,121 @@ measure), any new animation that the data does not hold. None of them helps a vi
 
 ---
 
-# Prompts for the first three
+# Prompts, in the order to send them
 
-Each stands alone in a new Claude Code session, once this folder is on `main`.
+Six are ready: PR 0, 6, 5a, 1, 2 and 3. Each stands alone in a new Claude Code session, once this folder is on `main`.
 
-**Read the lines under "I AGREE TO" before you send one.** They are written in your voice, but you have not agreed to anything yet: they are the decisions each pull request needs. Strike out what you do not want; the fallbacks are in the pull request's own section above.
+**Read the lines under "I AGREE TO" before you send one.** They are written in your voice, but you have not agreed to anything yet: they are the decisions each pull request needs, and the [decision sheet](#decisions) says what each replaces. Strike out what you do not want; the fallbacks are in the pull request's own section above.
+
+## Prompt for PR 0
+
+```
+Work in Claude Code on https://github.com/billybobbyboo/Austerlitz from the latest origin/main. Read CLAUDE.md first and keep to it.
+
+TASK: one pull request, "The way in". On a fresh page, in any window, the first card shows its title, "Begin", "Explore on my own" and the link to the
+key; only its text scrolls; and a key that scrolls text scrolls this text instead of closing the card.
+
+WHY. Read docs/ui-ux-audit-2026-12-31-dcf01b4/AUDIT.md, findings F-29 and F-30, and ROADMAP.md's PR 0. In a window 1366 x 640 Begin is cut in half and
+Explore is out of sight; on a phone held sideways (844 x 390) no button shows at all, and the focus stands on one nobody can see. It is a regression of
+#115, which made the card longer. At 390 x 844, 139 of the text's 353 pixels show, and Page Down, the arrows, Home and End each close the card.
+
+I AGREE TO: nothing that reopens a decision is needed. If you find that one is, stop and ask.
+
+DO
+- style.css: one rule for the card at every size in place of the partial ones (the docked card 736 to 773, the phone 1044 and 1061 to 1068, 430 px tall or
+  less 1105, short windows 1211 to 1214): title, actions and the key's link keep their size, the rows between them shrink and scroll, and do not grow, so a
+  tall window looks as it does now. Below about 320 px of height keep the whole card scrolling.
+- Wherever the card itself still scrolls, bring the focused button into view when the card opens, on Tab and after a resize (openFirstRun, the card's
+  Tab handler at app.js 8113, resizeFocus at 8352: shown(), 8330, tests the window's edges, not the card's).
+- onWindowKey (7905): a key closes the card only if it has an action of its own, a row in KEYS. Page Up, Page Down, Home, End, up and down scroll the rows
+  and leave the focus where it is. Other idle keys do nothing. The same test in the opening's key listener (8080 to 8091), and the one word in the "?" sheet
+  that says any other key ends it.
+- Do not change the card's words, its place, or the phone card's height.
+- tools/visual/ux4.js and checkUx4: the twelve sizes of ROADMAP.md's PR 0 and the reading keys, with positions read before any tool scrolls to a button, a
+  turn from 390 x 844 to 844 x 390 and back, and a negative control: today's page must fail both parts.
+
+LIMITS. No recorded limit should move. If one does, measure it, show me what was, what is and the cause, and wait.
+
+CHECK, one browser at a time: npm run build, npm test, check:data, check:chronology, check:baseline (moved to the new build), tools/ux-step4/block.js,
+check:contrast; on GitHub the push checks and one full visual run. Show me fresh pages at 844 x 390, 1366 x 640, 1280 x 600 and 390 x 844, before and after.
+
+Finish with CHANGELOG.md, the readme numbers and a draft pull request. Say what was not verified; no real phone has shown this. Do not merge.
+```
+
+## Prompt for PR 6
+
+```
+Work in Claude Code on https://github.com/billybobbyboo/Austerlitz from the latest origin/main. Read CLAUDE.md first and keep to it.
+
+TASK: one pull request in two commits, "What a headquarters can know". Under "Whose eyes?" the map, the card and "What changed" tell only what that
+headquarters could know at that minute; everything else is the map's own account, and says so.
+
+WHY. Read docs/ui-ux-audit-2026-12-31-dcf01b4/AUDIT.md, findings F-18, F-20, F-21, F-27 and F-32, and ROADMAP.md's PR 6, whose list of exceptions and table
+of counts you need. At 04:00 under the Allied reading Saint-Hilaire's card says "Not known to Allied headquarters" twice, and between the two "Await the
+signal in the Goldbach valley". Over the day the cards print 1,208 objectives and 3,428 statuses of troops the reading does not know.
+
+COMMIT 1 needs no decision of mine.
+- skelScope and skelUpdate (app.js 2296, 2362): leave out every formation for which readHidden is true; the key takes the reading and the minute.
+- eventHidden (4634) is also true for an enemy event whose hour has not come, so that its glyph, label, press and dossier links agree, and Follow's
+  16-minute look-ahead (liveKnown in followGoal) does not turn toward it. An enemy's "From HH:MM: ..." gives way until that hour: on the card, in "What
+  changed" and for a bound arrow (ovReadSync).
+- paintChanges: with everyone's eyes seven rows from both sides in turn; after dark the heading "What changed after dark".
+
+COMMIT 2. I AGREE TO, for this pull request only:
+1. Decision 251 (a) is reopened for objectives and for the "Timing" and "Dated by" rows. On the card of a formation or corps the reading does not know, one
+   pill "Not known" in place of status, grade and timing, and no objective row; on the card of an enemy it does know, no objective row, and a word where it is
+   known by report only. In the full dossier those rows move under "Its day", which opens with "This map's own account of its day, not what %r knew at %c."
+2. The three acts whose words are an order (gqg at 08:45 and 12:45, ahq at 08:45) give way to "Its orders are not shown under this reading."
+3. These sentences: the rule in ROADMAP.md's PR 6, beside the control and in the sources sheet, with its exceptions; under the phase title while a reading is
+   on, "This text is the map's own account of the whole battle. It does not change with the reading."; at the plateau figure, "counting only the formations
+   this reading shows".
+If I have struck any of these, leave that part out and say so.
+
+DO NOT filter the timeline: all thirty events stay. Do not touch the knowledge model, KNOW_OVERRIDE, OVERLAYS, FORMATIONS, EVENTS or any guarded name. The
+names and ordered routes on the map stay (decision 312 (a)). Do not write that a headquarters historically knew or did not know something: it is a model reading,
+and the page must go on saying so.
+
+CHECKS TO CHANGE, none loosened: runtime-test.js 1841 and eyes.js carry their own copy of the seven-row rule and demand today that an enemy event be drawn
+early; runtime-test.js 1987 to 1993 and the self-test at app.js 11029 to 11044 demand a bound arrow whenever its formation is known (add "and its dated move has
+begun"); runtime-test.js 1968 to 1979 demands that a known enemy's act is printed (the three acts of commit 2 become its stated exceptions); objective-mutate.js 27 matches the line that changes; css-test.js 1213 wants EYES.OWN to be one sentence, used twice. New, headless, every five
+minutes, both readings: the six rows of ROADMAP.md's table, today's number and 0. eyes.js reads the drawer at the ten phase starts (it skips it today, line
+29). With everyone's eyes every card and dossier is word for word today's. Each rule put back alone must fail. Recorded counts under a reading may move:
+measure them on GitHub's pinned browser, show me what was, what is and the cause, and wait for my word.
+
+CHECK, one browser at a time: build, npm test, check:data, check:chronology, check:baseline moved, check:contrast, the eyes block and its controls; on GitHub
+the push checks and one full visual run. Show me Saint-Hilaire's card and dossier at 04:00, "What changed" at 08:45 and 12:53, both readings.
+
+Finish with CHANGELOG.md, the readme numbers and a draft pull request. Do not merge.
+```
+
+## Prompt for PR 5a
+
+```
+Work in Claude Code on https://github.com/billybobbyboo/Austerlitz from the latest origin/main. Read CLAUDE.md first and keep to it.
+
+TASK: one pull request, "The tablet's text folds". From 721 to 1079 px wide and over 600 px tall, the phase text starts folded to its hour and title, so that the
+attackers are in the picture and not under the text.
+
+WHY. Read docs/ui-ux-audit-2026-12-31-dcf01b4/AUDIT.md, finding F-13, and ROADMAP.md's PR 5a. At 768 x 1024 the card takes 44% of the window, and the
+roadmap's camera (PR 1) fails there while it is open.
+
+I AGREE TO, for this pull request only:
+1. Decision 58 is reopened in its default state only: the phase text below 1080 px stays a card over the map, and starts folded to one row, 78 px: the hour and the title, the grip beside them. Open, it is today's card. My choice then holds for the visit.
+2. narrow-1024's recorded limits and smallwin's edge between 600 and 601 px may be restated, and fixed views at 768 x 1024 and 820 x 1180 added: measure on
+   GitHub's pinned browser, show me what was, what is and the cause, and wait for my word before writing any number.
+
+DO
+- Use the phone's grip and setDSheet; a new query beside SMALL_Q (css-test.js 1183 holds its text). No menu for the tools.
+- Folding changes neither eye, heading, distance nor clock: the map slides so that the aimed-at point stands in the middle of what is free, as syncViewOffset
+  does now. Keep the reader's place in the text when it is folded and opened in one phase; a new phase starts at its top.
+- A live block with ROADMAP.md's acceptance lines for 5a and a negative control (the card starting open). If PR 1 is not merged, hold the second line to "at least as many formations clear as today, over the eight phases together" and say so.
+- The phone and the docked panel from 1080 px stay as they are.
+
+CHECK, one browser at a time: build, npm test, check:data, check:chronology, check:baseline moved, the new block, smallwin, opencard, check:contrast; on GitHub
+the push checks and one full visual run. Show me 768 x 1024, 820 x 1180 and 1024 x 768 at 08:45, folded and open, before and after.
+
+Finish with CHANGELOG.md, the readme numbers and a draft pull request. Say what was not verified; no real tablet has shown this. Do not merge.
+```
 
 ## Prompt for PR 1
 
@@ -344,13 +654,18 @@ DO
 - followGoal: the same view for the phase the clock is in, and from 08:25 already the 08:45 view: held to 150 px a second the eye otherwise reaches the
   climb 20 minutes late. At the other phases turn when the phase opens, so that Play does not leave the crest in the middle of its crisis. Keep followStep,
   its easing and both caps.
+- Under a headquarters' reading: no early turn to the climb, and only the formations that reading knows at the minute; where it knows none of the list, the
+  phase keeps today's view. Otherwise the eye would leave for the plateau at 08:25 under the Allied reading, twenty minutes before that headquarters knows of
+  the attack. eyes.js's Follow part compares events only: make it compare formations, with a negative control.
+- From 721 to 1079 px wide the view is right only with the phase text folded (ROADMAP.md's PR 5a). If that is merged, hold the tablet lines of the acceptance
+  too. If not, build the rest, and neither record nor show me a tablet frame as done.
 - Leave alone: PHASES, TOUR, ANALYSIS, EVENTS, FORMATIONS and every other guarded name; vantages, Overview, the paper map.
 - New live block: the acceptance lines of ROADMAP.md, PR 1, word for word, with its two negative controls.
 - Extend the self-test "every fixed and computed view is above the ground" (app.js 14176) to the new views.
 
 CHECK, one browser at a time: npm run build, npm test, check:data, check:chronology, check:baseline (moved to the new build), the new block alone, the ux3,
 eyes and opencard blocks, tools/ux-step3/framing.js for the day under Follow. Then on GitHub: the push checks and one full visual run on the exact build. Show me
-matched before and after frames at 08:45, 08:55, 09:00, 10:30, 11:15 and opening step 3, desktop and phone, captured with the same clock and window.
+matched before and after frames at 08:45, 08:55, 09:00, 09:30, 10:30, 11:15, 12:45 and opening step 3, desktop and phone, captured with the same clock and window.
 
 DO NOT change names or labels: that is the next pull request. Finish with CHANGELOG.md, the readme numbers and a draft pull request. Say what was not
 verified; no real device has run this. Do not merge.
@@ -366,7 +681,7 @@ or two. Every other name stays one pointer move, one Tab or one switch away.
 
 FIRST check that "Frame the fight" is merged: PHASE_LEAD has `frame` lists and the phase buttons use them. If not, stop and tell me.
 
-WHY. Read docs/ui-ux-audit-2026-12-31-dcf01b4/AUDIT.md, findings F-05, F-08, F-09 and F-10, and ROADMAP.md's PR 2. Study draws 15 to 47 labels in the phase
+WHY. Read docs/ui-ux-audit-2026-12-31-dcf01b4/AUDIT.md, findings F-05, F-08, F-09, F-10 and F-31, and ROADMAP.md's PR 2. Study draws 15 to 47 labels in the phase
 views and 44 under Play at 09:00. The opening already has the rule I want (PHASE_LEAD's cast, MLT.calm, mlCast), but only while one of its steps stands
 still. The prototype is in evidence/prototypes (common.js, then window.PA={AZ:75}, then a.js).
 
@@ -374,7 +689,8 @@ I AGREE TO, for this pull request only:
 1. In Study and Watch, on the Landscape, playing or paused, only the `frame` formations, the lead event, the objectives and the phase's places are named by
    default. So decision 39 no longer holds on a desktop for live events that do not lead: they keep glyph, tooltip and timeline marker. And decision 126:
    the derived plateau figure leaves the map by default and stays, tagged, in the Now tab and the caption.
-2. The opening's steps also name the Pratzen Heights, their objectives and, at step 1, the Goldbach: every place a step's text names.
+2. The opening's steps also name the Pratzen Heights, their objectives and, at step 1, the Goldbach: every place a step's text names. And the headline may say
+   "Next" or "Meanwhile" before an event.
 3. These expectations may be restated for the new default, each with its old and new value and the reason: MOTION.VIS for the seven Landscape runs;
    PHONE.framing of the phone Landscape cases; in checkUx2 the tier rule, the five plain labels of its two still views and the pause cases; checkTiers' tier
    rule; the self-test "map layer (UI/UX step 2; the Landscape's tiers ...)" (app.js 16752 to 16779), which needs a third-tier name at 12:00 in Watch; castChecks (app.js 11387 to 11410): places and objectives allowed beside a step's names, its two assertions that the cast ends with the step
@@ -390,7 +706,14 @@ DO
 - A listed formation, and one of the opening's cast, is named at any distance (until now 300 units, a brigade 170), so that Kamensky is named at 09:45 and
   step 1 and a phone's step 3 name their people. It never overrides readHidden or
   eventHidden: under "Whose eyes?" a hidden formation stays unnamed.
-- One event box, leadEvent's or the opened one's.
+- One event box, leadEvent's or the opened one's, with two exceptions. An event's box always brings the names of its own plotted formations where they are in
+  the picture. And while the headline is about another fight, the begun event with the largest share of its formations on the list keeps its box too, on a
+  desktop and a tablet only: a phone keeps one event's words at a time (css-test.js 1377, runtime-test.js 1827 to 1834 and the phonemap block hold it).
+- The headline (the time bar's caption and the Now tab's line) gets one word in a small box of its own before the event: "Next" while the event has not begun,
+  "Meanwhile" when it has and names nobody on the action's list, nothing otherwise. Do not touch PHASE_LEAD.lead, leadEvent or an event's own name. The
+  prototype is evidence/prototypes/story.js, loaded after a.js. Put the word in a box of its own before .ev, not inside it as the prototype does: the self-test
+  at app.js 14557 to 14573 wants the event's tag and its name alone in .ev. The word gives way with the event in fitCaption, never alone.
+- From 08:25 to 08:45 name both lists, the phase's own and the climb's.
 - Layers: one row, "Names", with "This action" and "All". "All" gives exactly today's set. Remember it for the visit only. Words in LABELS, a row in the key.
 - Hover, keyboard focus, selection and the order of battle show any formation's name exactly as now.
 - tools/visual/eyes.js 47 skips its tier 2 test while a cast is set. Rewrite it to judge the named formations by readHidden, with its negative control;
@@ -399,10 +722,12 @@ DO
 
 CHECK, one browser at a time: build, npm test, check:data, check:chronology, check:baseline moved, castChecks for the eight phases and the four steps with a
 negative control, the ux2, eyes and phonemap blocks; then GitHub's push checks, contrast and one full visual run. New expectations: at most 14 labels in
-each phase view and in any frame of Play from 07:00 to 15:00; both sides named; each listed name drawn in at least 95% of the frames its formation is in
+each phase view and in any frame of Play from 07:00 to 15:00; at every minute from 07:00 to 16:59, under all three readings, "Next" and "Meanwhile" exactly
+when they are true (headless, with a list of its own; runtime-test.js 349 to 380 and 500 to 515 hold as they are); no event's box in the picture without the
+names of its formations; both sides named; each listed name drawn in at least 95% of the frames its formation is in
 view; "All" identical to today's list of names at ten clocks; on the phone at 08:45 the Pratzen Heights named;
-in Play from 08:10 to 09:10 at most 3 label jumps and 6.7 appearances or disappearances a second (today 6.1 and 13.4). Show matched frames at 08:55 and 10:30,
-desktop and phone, and 800x450 at 09:00.
+in Play from 08:10 to 09:10 at most 3 label jumps and 6.7 appearances or disappearances a second (today 6.1 and 13.4). Show matched frames at 08:55, 09:30, 10:30 and 12:45,
+desktop and phone, paused and under Play, and 800x450 at 09:00.
 
 Finish with CHANGELOG.md, readme numbers and a draft pull request. Say what was not verified. Do not merge.
 ```
