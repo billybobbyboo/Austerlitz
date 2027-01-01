@@ -180,6 +180,32 @@ dossier; it does, so that part of my case against it was wrong.
 
 The paper map is left alone: today's and the recommended version's are the same picture, pixel for pixel, but for the Play and Follow buttons. B's is drawn larger because its tools are gone. The paper map's own labels stay a separate question.
 
+<a id="second-audit"></a>
+## Two things the second audit made me test
+
+**The headline can speak of another fight.**
+
+![12:45: direction C as first built, and with one rule added](evidence/17-meanwhile.jpg)
+
+[The second audit](SECOND-AUDIT.md) counted 66 of 564 minutes in which the leading event names nobody in the action I frame and name. Its proposed cue was "Elsewhere". I tried a rule instead: "Next" before an event that has not begun, "Meanwhile" before one about another fight, and every box with its own people. `story.js`, on top of C, Play from 07:00 to 15:00: never more than 13
+labels, as without it; the words stand for 195 and 397 of 3,848 frames. At 12:45 on a desktop it puts right what my own PR 2 would have broken. On a phone there is no second box, and should be none: you accepted one event's words at a time there, and three checks hold it. The word does the work. One name is still missing at 12:45: the Russian Guard cavalry beside Rapp's box.
+
+**The tablet.**
+
+![768 × 1024 at 08:45: today, the recommended version with the text open, and with it folded](evidence/16-tablet-text-open-and-folded.jpg)
+
+(The pictures show the whole recommended version, names and Play button too; the counts below are the camera's alone.) I had measured the camera at 1600, 1280 and 390 pixels wide. Phase views that hold their whole list, of eight:
+
+| window | today, text open | new camera, text open | new camera, text folded | one clear rectangle, open / folded |
+|---|---|---|---|---|
+| 768 × 1024 | 1 | 4 | 8 | 28% / 66% |
+| 820 × 1180 | 1 | 4 | 8 | 33% / 70% |
+| 721 × 900 | 1 | 4 | 8 | 24% / 61% |
+| 1024 × 768 | 2 | 8 | 8 | 36% / 56% |
+| 1079 × 768 | 2 | 8 | 8 | 38% / 56% |
+
+With the text open at 768 pixels the camera would have to stand 576 units away at 08:45, further than today's Follow on a phone. So the fold is not a refinement of the camera; on these windows it is what makes it possible. The folded card is a stand-in, today's card cut short: to 78 pixels (the hour and the title) for the table, to 104 (with one line of text) in the picture. At 104 the clear rectangle is 63% at 768 × 1024 and 52% at 1024 × 768, and the camera holds all eight lists at both.
+
 ## What gets harder
 
 | | with the recommendation | with B |
@@ -189,6 +215,7 @@ The paper map is left alone: today's and the recommended version's are the same 
 | See the Pratzeberg fall at 11:00 | the view is on the northern battle from 10:30 to 11:15; the text tells it | in the frame, small |
 | Keep up when the action jumps across the field | the eye travels for five to six seconds at 10:30 and 12:45, at half speed | nothing moves |
 | Open a dossier | as today | as today, by pressing a name; the order of battle and the sources sheet are gone |
+| Read the phase text on a tablet | one press, and the map slides 230 px to make room | one sentence is all there is |
 | Know which way you face | the same from 07:00 to 14:30 | the same all day |
 
 ## Why not B
@@ -201,12 +228,11 @@ steadiness: that is why the recommendation has one heading, and a still camera c
 ## The recommended design, exactly
 
 **Camera, desktop and tablet.** Heading 75° from 07:00 to 14:30. Pitch 30°. Fit the phase's formations (the [list](ROADMAP.md#pr-1)), each with 9 units of room, into `landFreeRect()` less 16%. Distance 105 to 230
-units (a unit is 63 metres). The phase and act buttons glide there as now. Under Play the same goal goes through Follow's own easing (1.5 s) and caps (150 px a second for the target and for any ground point). It turns to the climb at 08:25, and to every other
-action when its phase opens. 04:00 and 17:00 keep their wide views. A pan, turn or zoom still takes the camera, and Follow still gives it back.
+units (a unit is 63 metres). The phase and act buttons glide there as now. Under Play the same goal goes through Follow's own easing (1.5 s) and caps (150 px a second for the target and for any ground point). It turns to the climb at 08:25 (not under a headquarters' reading, where it also frames only the formations that reading knows), and to every other action when its phase opens. Under a reading it waits at 12:45 until the wheel south begins at 13:00. 04:00 and 17:00 keep their wide views. A pan, turn or zoom still takes the camera, and Follow still gives it back.
 
 **Camera, upright phone.** The same heading; pitch 44°; a shorter list, the clash itself, and at the climb the crest of the Pratzeberg; 6% margin; 130 to 460 units. Formations at the edge of the clash may stand outside the frame.
 
-**Names.** The action's formations on the keylined plate, with their grade, at any distance. One event, the leading one. The objectives named. The Pratzen Heights and the Goldbach at 08:45; at other hours the [places](ROADMAP.md#pr-2) listed. Any other name on hover, focus,
+**Names.** The action's formations on the keylined plate, with their grade, at any distance. One event, the leading one, with its own people named; a word before it, "Next" or "Meanwhile", when it has not begun or is about another fight. The objectives named. The Pratzen Heights and the Goldbach at 08:45; at other hours the [places](ROADMAP.md#pr-2) listed. Any other name on hover, focus,
 selection, or with "Names: all". Other formations stay drawn, with their side's outline and their grade one press away.
 
 **Words.** "II Column, Langeron" and the rest of the [list](ROADMAP.md#pr-3). The pictures here show them.
@@ -215,7 +241,7 @@ selection, or with "Names: all". Other formations stay drawn, with their side's 
 
 **Transitions.** None added. Names fade as they do now. Reduced motion: the view changes at each event's start, at once, as now.
 
-**Left alone.** Fog, light, figures, colours, type, the paper map, the dossier's contents, the sources, the grades, the keyboard, every limit not named in the roadmap.
+**Left alone in these directions.** Fog, light and figures (they have [a track of their own](GRAPHICS.md)), interface colours, type, the paper map, the dossier's contents, the sources, the grades, the keyboard, every limit not named in the roadmap.
 
 **Settings to repeat it.** `window.PA={AZ:75}` with `a.js`; defaults `EL 30, DMIN 105, DMAX 230, MG 0.16`, phone `EL 44, DMIN 130, DMAX 460, MG 0.06`; `LEAD {3:20}` in `common.js`.
 
