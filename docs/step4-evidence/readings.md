@@ -7707,3 +7707,267 @@ How the First Survey's signs were told apart, by both readers: closed wood is ro
 - **does not settle**: the communes not read (Pratzen, Puntowitz, Blasowitz, Krzenowitz, Augezd and others); how much ground had no strips at all; 1805 itself: no change of the field system between 1805 and 1825 is read, nor looked for.
 - **bears on**: the field strips of the ground's shader (`GRAPHICS.md` F-45, PR 12).
 - **status**: worked out from the two sets of measurements, 1 January 2027. Not read by a person.
+
+## S22: where the field's streams ran, for "The streams' true courses" (1 January 2027)
+
+The readings behind "The streams' true courses" (`docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md`, "Later, and why"; CL-GEO-03, CL-GEO-04): on which bank of the Goldbach each village stood, where the brooks ran, and which of two channels north of Sokolnitz castle was the brook. The report, with the table for the owner, the proposed courses in map units, the pictures, the scripts, every address and checksum, is `docs/streams-evidence/README.md`. Nothing on the map is changed by this section, and no earlier entry.
+Every reader was a machine reader: nothing here was read by a person. Every map was read twice, the second time by a reader that saw neither the first reading nor this register; where the two differ, both stand. The passages of the accounts that bear on banks and crossings were searched in the registers, not read anew: `docs/streams-evidence/accounts.md`.
+The sketches in the Moravian Land Archive (`cadastre1825kobelnitz` and its sisters, S21) and the fair copies here are two drawings of one survey, not two witnesses.
+
+| key | work | kind | where |
+|---|---|---|---|
+| `cadastreimprints` | Stable cadastre of Moravia, the emperor's fair copies ("císařské povinné otisky"), 1:2880, 1825 and 1826 | lithographed map, hand coloured | https://ags.cuzk.gov.cz/archiv/ |
+| `firstsurvey1764`, `secondsurvey1836`, `thirdsurvey1918` | as in S21 | | |
+
+### S22.1 `firstsurvey1764.goldbach-banks`
+
+- **source**: `firstsurvey1764`, sheets 78 and 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091 (and m078). Crop: `docs/streams-evidence/fig/15-first-survey-kobelnitz-sokolnitz.jpg`, `fig/16`, `fig/18`
+- **quote** (read on: page image, a map): lettering along it «Belatitz», «Lescher W. Haus», «Irschikowitz», «Puntowitze», «Kobelnitz», «Sokolnitz», «Tellnitz», «Menitz»; none names the brook
+- **seen**: one brook or meadow strip from above Belatitz to Menitz. It runs through Belatitz, west of the Santon's chapel hill, crosses the high road just east of the inn, and passes Irschikowitz (Girzikowitz), Kobelnitz and Tellnitz on their west and Puntowitz on its north and west: all four stand on its left, eastern bank. Sokolnitz and its castle stand on its right, western bank.
+- **grade**: B for 1764-83 (a period map read directly); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: on which bank of the Goldbach the villages stood twenty to forty years before the battle: Girzikowitz, Puntowitz, Kobelnitz, Telnitz east, Sokolnitz west.
+- **does not settle**: 1805 itself; any distance better than a few hundred metres; the exact bed where only meadow and trees are drawn (by Puntowitz, and from Sokolnitz to Menitz).
+- **bears on**: world.js GOLDBACH_M; CL-GEO-04.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: both have the same bank for every village. The second puts the nearest house about 95 m from the brook at Girzikowitz, 60 at Puntowitz, 55 to 80 at Kobelnitz, 120 at Sokolnitz, 115 at Telnitz (rough), and sees only meadow and trees, no certain line, by Puntowitz and below Sokolnitz. Not read by a person.
+
+### S22.2 `firstsurvey1764.m91.ponds-at-kobelnitz`
+
+- **source**: `firstsurvey1764`, sheet 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091 (and m078). Crop: `docs/streams-evidence/fig/15-first-survey-kobelnitz-sokolnitz.jpg`
+- **quote** (read on: page image, a map): none names a pond there
+- **seen**: a great pond, blue, west of Kobelnitz (by the second reader's rough scale 370 x 670 m), a second north-west of it beyond the road (260 x 310 m), a small one on the brook north-east of Puntowitz, two on the brook of Pratzen. The brook and a mill arm run between the great pond and the village; a mill wheel at the village's north end.
+- **grade**: B for 1764-83 (a period map read directly); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that a large pond lay west of Kobelnitz, with the brook between it and the village, in 1764-83.
+- **does not settle**: the ponds' state, or outline, in 1805.
+- **bears on**: world.js (no pond is drawn there); data.js, the III Column's end.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree; the sizes are the second's. Not read by a person.
+
+### S22.3 `firstsurvey1764.m91.avenue-the-only-channel`
+
+- **source**: `firstsurvey1764`, sheet 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091 (and m078). Crop: `docs/streams-evidence/fig/15-first-survey-kobelnitz-sokolnitz.jpg`
+- **quote** (read on: page image, a map): lettering near it «Sokolnitz»
+- **seen**: one watercourse in the walled garden north of the castle, blue and straight, in the middle walk, with a small islet; short blue pieces carry it on past the castle's north-east corner to a mill wheel. No water along the garden's west or east edge.
+- **grade**: B for 1764-83 (a period map read directly); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that the channel in the avenue carried the water in 1764-83, and that no other was drawn.
+- **does not settle**: which of two arms below the castle was the larger; whether the western race of 1825 existed in 1805.
+- **bears on**: world.js GOLDBACH_M, the reach of Stage 8J; the question 8J left open.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree; the second notes loose brown strokes outside the garden's west wall and does not read them as water (medium). Not read by a person.
+
+### S22.4 `firstsurvey1764.m78.brook-of-bosenitz`
+
+- **source**: `firstsurvey1764`, sheet 78 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091 (and m078). Crop: `docs/streams-evidence/fig/16-first-survey-santon-girzikowitz-schlapanitz.jpg`
+- **quote** (read on: page image, a map): «Siwitz», «Dwaroschna», in another hand «Bosenitz», «Maria Schnee»
+- **seen**: a clear blue line from Siwitz through the middle of Dwaroschna (Bosenitz), west along the north side of the chapel hill, into a small pond with a dam about 330 m west of the chapel, where the brook from Belatitz comes in.
+- **grade**: B for 1764-83 (a period map read directly); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that the brook of Bosenitz existed, ran through the village and passed the Santon on its north.
+- **does not settle**: the pond in 1805.
+- **bears on**: world.js (the brook is not drawn); CL-GEO-03.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree. Not read by a person.
+
+### S22.5 `firstsurvey1764.m78.brook-of-schlapanitz`
+
+- **source**: `firstsurvey1764`, sheet 78 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091 (and m078). Crop: `docs/streams-evidence/fig/16-first-survey-santon-girzikowitz-schlapanitz.jpg`
+- **quote** (read on: page image, a map): «Wonke M.», «Kritschen», «Bellowitz», «Slapanitz»
+- **seen**: the strongest blue line of the field's west: through Kritschen, a pond at the high road, along the east side of Bellowitz, winding, through the middle of Slapanitz; then a meadow strip that joins the Irschikowitz brook just west of Puntowitz.
+- **grade**: B for 1764-83 (a period map read directly); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that the Ricka ran through Schlapanitz and joined the Goldbach by Puntowitz.
+- **does not settle**: its bends; its width.
+- **bears on**: world.js (the Ricka is not drawn; BROOKS[3]); CL-GEO-03.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree. Not read by a person.
+
+### S22.6 `firstsurvey1764.brooks-of-blasowitz-and-pratzen`
+
+- **source**: `firstsurvey1764`, sheets 78 and 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091 (and m078). Crop: `docs/streams-evidence/fig/16-first-survey-santon-girzikowitz-schlapanitz.jpg`, `fig/15`
+- **quote** (read on: page image, a map): «Blasowitz», «Irschikowitz», «Pratze»
+- **seen**: from a pond east of Blasowitz through that village, two more ponds, through the middle of Irschikowitz (Girzikowitz) into the Goldbach on its west side. From east of Pratzen through that village, two ponds, into the Goldbach's meadow between Puntowitz and Kobelnitz. A third, smaller one comes off the western slope to just south of Kobelnitz.
+- **grade**: B for 1764-83 (a period map read directly); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: where these two brooks went: Blasowitz's to Girzikowitz, Pratzen's to below Puntowitz.
+- **does not settle**: their course in metres.
+- **bears on**: world.js BROOKS[0], BROOKS[1].
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree. Not read by a person.
+
+### S22.7 `firstsurvey1764.m91.no-stream-south-of-the-pratzeberg`
+
+- **source**: `firstsurvey1764`, sheet 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091 (and m078). Crop: `docs/streams-evidence/fig/15-first-survey-kobelnitz-sokolnitz.jpg`
+- **quote** (read on: page image, a map): «hopfen» (hops), «Zieglofen» (brick kiln)
+- **seen**: no stream in the hollow that comes down to Sokolnitz from the south of the Pratzeberg: a tongue of meadow about 230 m long by the brick kiln, then hill shading and single trees.
+- **grade**: B for 1764-83 (a period map read directly); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that no stream was drawn there in 1764-83.
+- **does not settle**: a ditch or a wet hollow too small for the survey.
+- **bears on**: world.js BROOKS[2].
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree. Not read by a person.
+
+### S22.8 `firstsurvey1764.m91.below-telnitz`
+
+- **source**: `firstsurvey1764`, sheet 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091 (and m078). Crop: `docs/streams-evidence/fig/18-first-survey-telnitz-menitz-satschan.jpg`
+- **quote** (read on: page image, a map): «Tellnitz», «Menitz», «Menitzer Teich», «Satschan»
+- **seen**: below Tellnitz the brook goes south-west in a narrow meadow to Menitz and passes its west side. One great mere lies south and east of Menitz. There is no mere at Satschan, nor between Tellnitz and Satschan: meadow. A mill stands on the west bank by Tellnitz. Whether the brook entered the Menitz mere the sheet does not show; it ends there.
+- **grade**: B for 1764-83 (a period map read directly); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that the Goldbach did not run to Satschan; that Menitz had a mere and Satschan none at that date.
+- **does not settle**: the meres in 1805: the cadastre of 1825 has the reverse (S22.15).
+- **bears on**: world.js GOLDBACH_M below [214,410]; the meres.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree; the second adds that the eastern water runs west along the mere's north shore (medium). Not read by a person.
+
+### S22.9 `firstsurvey1764.m91.littawa-several-beds`
+
+- **source**: `firstsurvey1764`, sheet 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091 (and m078). Crop: `docs/streams-evidence/fig/18-first-survey-telnitz-menitz-satschan.jpg`
+- **quote** (read on: page image, a map): «Austerlitz», «Krenowitz», «Birnbaum», «Zbetzau», «Klein Hostieradek», «Scharaditz», «Aujest»
+- **seen**: several broad beds south of Austerlitz, uniting by Birnbaum; one past Zbetzau; two or three again between Klein Hostieradek and Scharaditz. Austerlitz, Birnbaum, Zbetzau, Klein Hostieradek and Aujest stand on the right bank, Scharaditz and Satschan on the left. The brook from the north runs through Krenowitz.
+- **grade**: B for 1764-83 (a period map read directly); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: the side of each village; that the Littawa had more than one bed.
+- **does not settle**: which bed was the main one.
+- **bears on**: world.js LITAVA_M, BROOKS[4].
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree. Not read by a person.
+
+### S22.10 `imprints1825.girzikowitz-west-of-the-village`
+
+- **source**: `cadastreimprints`, Girzikowitz 1826, sheet 1119-1_2, and Schlapanitz 1826, sheet 3027-1_4; image: https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1119-1_2. Crop: `docs/streams-evidence/fig/02-girzikowitz-1826.jpg`
+- **quote** (read on: page image, a map): «Girzikowitz», «Za Dworem»
+- **seen**: the brook is the winding boundary with Schlapanitz, with trees along it, in a meadow west of the village: about 135 m from the nearest house, 200 m from the middle of the houses. East of the village a pond with reeds, fed by the brook of Blasowitz; its outlet crosses the village's north. A mill north of the village on a race.
+- **grade**: B for 1826 (a period map read directly, placed by its own frame to about 15 m); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that Girzikowitz stood east of the Goldbach in 1826, and by how much.
+- **does not settle**: water drawn in the old bed beside the mill race, about 250 m; 1805 itself.
+- **bears on**: world.js GOLDBACH_M, y 109 to 190; CL-GEO-03, CL-GEO-04.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree on the brook and the bank (the two traces 4 m apart, median); the second has 105 and 170 m. They differ on the pond: the first reads an outlet through the north of the village, the second sees none. Not read by a person.
+
+### S22.11 `imprints1825.puntowitz-and-the-mouth`
+
+- **source**: `cadastreimprints`, Puntowitz 1825, sheets 2361-1_1 and _2, Schlapanitz 1826, 3027-1_6; image: https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2361-1_1. Crop: `docs/streams-evidence/fig/03-puntowitz-1825.jpg`
+- **quote** (read on: page image, a map): «Puntowitz», «von Schlapanitz», «Mühlbach»
+- **seen**: the village lies south and east of the brook, about 60 m from it; the Ricka comes in from the north-west in a dead straight channel, 90 m west of the first house; below the mouth the brook is lettered «Mühlbach».
+- **grade**: B for 1825-26 (a period map read directly, placed by its own frame to about 15 m); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: the bank of Puntowitz; the place where the two brooks join.
+- **does not settle**: when the Ricka was straightened.
+- **bears on**: world.js GOLDBACH_M, BROOKS[3].
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree (3 to 5 m apart); the second has 48 m to the nearest house on the north, 75 on the west, and adds an older winding bed beside the Ricka's straight channel. Not read by a person.
+
+### S22.12 `imprints1825.kobelnitz-pond-and-mill-brook`
+
+- **source**: `cadastreimprints`, Kobelnitz 1825, sheets 1227-1_1 and _3; image: https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1227-1_1. Crop: `docs/streams-evidence/fig/04-kobelnitz-1825.jpg`
+- **quote** (read on: page image, a map): «Kobelnitz», «Mühlbach» (three times), «Za Ribniky» (behind the ponds), «Nad Ribniky»
+- **seen**: the brook runs along the village's west side, 35 m from the manor and about 60 m from the nearest farm, between it and a large basin of 49 ha with a pale wash and tufts of reed in its north. At the basin's south-east corner an arrow marks where a broad overflow leaves the mill brook toward the pheasantry.
+- **grade**: B for 1825 (a period map read directly, placed by its own frame to about 15 m); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: the bank of Kobelnitz; the shape of the basin in 1825.
+- **does not settle**: whether the basin stood under water that year: the sketch of the same survey was read as grass (8G), Wolny has a large pond in 1837; its shore in 1805.
+- **bears on**: world.js GOLDBACH_M, y 250 to 310; the Kobelnitz pond, which is not drawn.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree (5 m apart); the second has 13 m to the nearest building and 84 to the middle of the houses, and a pool where the eastern arm ends. Not read by a person.
+
+### S22.13 `imprints1825.goldbach-in-the-avenue-muehlbach-west`
+
+- **source**: `cadastreimprints`, Sokolnitz 1825, sheets 2814-1_2 and _6; image: https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2814-1_2. Crops: `docs/streams-evidence/fig/05-pheasantry-1825.jpg`, `fig/17-printed-names-1825.jpg`
+- **quote** (read on: page image, a map): «Goldbach» along the avenue's channel and again below the castle; «Mühlbach» along the channel on the pheasantry's west edge; «Fasangarten»
+- **seen**: two channels from the weir at Kobelnitz: the broad one down the avenue, round the oval, past the castle's east side and the village; the narrow one along the west edge to the garden by the castle.
+- **grade**: B for 1825 (a period map read directly, placed by its own frame to about 15 m); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: **the question Stage 8J left open** (`docs/stage8-evidence/8h/geo/README.md`, sections 7.3 and 9): of the two channels north of the castle the avenue's bore the brook's name in 1825, and the western was the mill race. 8J's line lies a median 8 m from it.
+- **does not settle**: 1805 itself; with S22.3 the avenue is the likely bed then too (an inference).
+- **bears on**: world.js GOLDBACH_M, y 309.8 to 377.9.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree, names included (4 and 6 m apart). Not read by a person.
+
+### S22.14 `imprints1825.telnitz-two-arms`
+
+- **source**: `cadastreimprints`, Telnitz 1825, sheet 3090-1_2; image: https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3090-1_2. Crop: `docs/streams-evidence/fig/06-telnitz-1825.jpg`
+- **quote** (read on: page image, a map): «Goldbach» on the western arm, «Gold Bach» on the eastern, «Goldbach» twice below the village; «Tellnitz», «Augarty», «Za Mlegnem» (behind the mill)
+- **seen**: two arms round a meadow, both north-west of the village: the eastern passes its back gardens, 10 to 30 m from the nearest buildings, 125 m from the middle of the houses; on the western stands a mill. Both go on south-west side by side.
+- **grade**: B for 1825 (a period map read directly, placed by its own frame to about 15 m); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that Telnitz stood on the left, eastern bank in 1825.
+- **does not settle**: where the eastern arm leaves the other: the seam of two sheets; which arm was the larger.
+- **bears on**: world.js GOLDBACH_M, y 378 to 410.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree, names included (2 and 3 m apart); the second finds small buildings on the very bank. Not read by a person.
+
+### S22.15 `imprints1825.menitz-and-the-satschan-pond`
+
+- **source**: `cadastreimprints`, Menitz 1825, sheet 1763-1_3, Telnitz 1825, 3090-1_3, and the office's joined picture; image: https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1763-1_3. Crop: `docs/streams-evidence/fig/07-telnitz-to-the-meres-1825-26.jpg`
+- **quote** (read on: page image, a map): «Goldbach», «Mönitz», «Satczan»; the river from the Satschan pond «Cezawa» or «Cesawa Fluss»; the fields south of Menitz «Nesselteich», or «Neuseteich» (the letters are not certain)
+- **seen**: the brook goes on from Telnitz to Menitz and passes it on the west. A pond of 171 ha lies round Satschan's north, with tufts of reed; the Littawa runs into it from Augezd and leaves it at its south-west corner for Menitz. South of Menitz, where the survey of the 1760s has the great mere, are fields.
+- **grade**: B for 1825-26 (a period map read directly, in the office's joined picture, good to about 30 m); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that the Goldbach did not run into the Satschan pond; the pond's outline at that date.
+- **does not settle**: the meres' outlines in 1805: the First Survey has the reverse (S22.8).
+- **bears on**: world.js GOLDBACH_M below [214,410], SATS and MENI, MARSH.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree (6 m apart on the brook, 16 on the outlet); the second sees the two arms meet and part again below Telnitz, one going as a race to the head of Menitz. Not read by a person.
+
+### S22.16 `imprints1825.brook-of-bosenitz`
+
+- **source**: `cadastreimprints`, Bosenitz 1826, sheets 3175-1_3 and _4, and the joined picture; image: https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3175-1_4. Crop: `docs/streams-evidence/fig/08-bosenitz-santon-1826.jpg`
+- **quote** (read on: page image, a map): «Bosenitz», «Pod Kaplau» (below the chapel), «Ssiroky Lauky»
+- **seen**: the brook runs down the middle of the village's long green, then west at the Santon's north foot, and joins the brook from Wellatitz about 600 m west of the hill. No pond at the junction.
+- **grade**: B for 1826 (a period map read directly, in the office's joined picture, good to about 30 m); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: its course in metres.
+- **does not settle**: above the village, where only a strip of meadow shows.
+- **bears on**: world.js (not drawn); CL-GEO-03.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree on the course (4 m apart). The second took the field north of the brook for the hill and wrote that the brook rounds its south foot; the chapel's place today lies 110 m south of the brook. Not read by a person.
+
+### S22.17 `imprints1825.rzeka-through-schlapanitz`
+
+- **source**: `cadastreimprints`, Schlapanitz 1826, sheets 3027-1_3 and _5, and the joined picture; image: https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3027-1_3. Crop: `docs/streams-evidence/fig/09-schlapanitz-1826.jpg`
+- **quote** (read on: page image, a map): «Rzeka» (river) below the town; «Markt Schlapanitz», «Nad Pustim Mlegnem» (above the deserted mill)
+- **seen**: the brook winds through the middle of the town past the castle, then runs straight to Puntowitz. Above, past three lettered mills, Kritschen and Bellowitz.
+- **grade**: B for 1826 (a period map read directly, placed by its own frame to about 15 m); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: its course in metres; its local name.
+- **does not settle**: whether the straight reach is older than 1805.
+- **bears on**: world.js (not drawn), BROOKS[3]; CL-GEO-03.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree (2 to 4 m apart); «Rzeka» was read by the first alone, on an enlargement. Not read by a person.
+
+### S22.18 `imprints1825.brooks-of-blasowitz-pratzen-krzenowitz`
+
+- **source**: `cadastreimprints`, Blasowitz 1826 (114-1_1, _2), Pratzen 1826 (2398-1_1, _2), Puntowitz 1825 (2361-1_2), Krzenowitz 1826 (1387-1_2, _4); image: https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2398-1_2. Crops: `docs/streams-evidence/fig/10-pratzen-1825-26.jpg`, `fig/11-blasowitz-1826.jpg`, `fig/13-krzenowitz-1826.jpg`
+- **quote** (read on: page image, a map): «Mühlbach» on the brook of Pratzen; «Nad Ribniczkama» (above the little ponds), «Ribniczky»
+- **seen**: Blasowitz's brook runs west to the pond at Girzikowitz. Pratzen's bends north-west past two old pond dams and joins the Goldbach south-west of Puntowitz. Krzenowitz's winds down a meadow with a race beside it and runs between the village's two halves.
+- **grade**: B for 1825-26 (a period map read directly, placed by its own frame to about 15 m); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: the courses of the three brooks in metres.
+- **does not settle**: water between the houses of Pratzen and Blasowitz, where none is drawn.
+- **bears on**: world.js BROOKS[0], BROOKS[1], BROOKS[4].
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree for Pratzen and Krzenowitz (8 and 4 m apart) and for Blasowitz's brook west of the village (8 m); above the two villages they lie 12 to 22 m apart. Not read by a person.
+
+### S22.19 `imprints1825.no-stream-south-of-the-pratzeberg`
+
+- **source**: `cadastreimprints`, Sokolnitz and Augezd 1825, the joined picture; image: https://ags.cuzk.gov.cz/archiv/. Crop: `docs/streams-evidence/fig/12-hollow-south-of-the-pratzeberg-1825-26.jpg`
+- **quote** (read on: page image, a map): «Pranty», «Zlata hora», «Obrigkeitliche Lahnen»
+- **seen**: the hollow from the south of the Pratzeberg to Sokolnitz has paths, field edges, small gardens and vineyards, a brick kiln's pit, and no stream. Further north a strip of meadow with a fine line comes down to the pheasantry's road.
+- **grade**: B for 1825-26 (a period map read directly, in the office's joined picture, good to about 30 m); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that no stream was drawn where BROOKS[2] runs.
+- **does not settle**: a ditch or a wet hollow.
+- **bears on**: world.js BROOKS[2].
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree: no stream. The second reads the fine line in the northern strip as a path. Not read by a person.
+
+### S22.20 `secondsurvey1836.littawa`
+
+- **source**: `secondsurvey1836`; image: https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms, the frames in `docs/streams-evidence/data/sources.json`. Crop: `docs/streams-evidence/fig/14-littawa-1836-52.jpg`
+- **quote** (read on: page image, a map): «Littawa B.» on the southern channel below Austerlitz, «Mühlbach» on the northern, «Birnbaum», «Zbeischow», «Scharaditz»
+- **seen**: south of Austerlitz a straight southern channel and a winding northern one; from Wažan one river past Birnbaum and Zbeischow; then channels again toward Klein Hostieradek, where the sheet ends.
+- **grade**: B for 1836-52 (a period map read directly, good to about 50 m); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: the beds of the Littawa east of the missing sheet, at that date.
+- **does not settle**: 1805: this river's channels were altered more than any other's; the course west of the sheet's edge.
+- **bears on**: world.js LITAVA_M.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree on the straight southern channel (14 m apart) and its name, written «Littawa R.» by the second; by Birnbaum they follow different channels for a fifth of the way. The second letters the northern channel «Posrana Graben» by the town and «Mühlbach» further west. Not read by a person.
+
+### S22.21 `thirdsurvey1918.zlaty-potok`
+
+- **source**: `thirdsurvey1918`; image: https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms, the frames in `docs/streams-evidence/data/sources.json`
+- **quote** (read on: page image, a map): «Zlatý p.» (golden brook) by Kobylnice and by Telnice, «Roketnice» by Jiříkovice, «Říčka» by Šlapanice
+- **seen**: the brook passes Jiříkovice, Ponětovice, Kobylnice and Telnice on their west and Sokolnice on its east, and goes to Měnín. No pond at Kobylnice, Žatčany or Měnín.
+- **grade**: C for 1805 (printed after 1918). **label**: fact (what the sheet shows)
+- **settles**: that the name Goldbach lived on, in Czech, for this brook; that the banks were the same a century later.
+- **does not settle**: anything about 1805.
+- **bears on**: world.js GOLDBACH_M.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree on the villages; the second cannot say on which side the castle stands. Not read by a person.
+
+### S22.22 `schoenhals1873.p155.west-against-the-maps`
+
+- **source**: `schoenhals1873`, p. 155, as quoted in `docs/stage8-evidence/8g/readings-texts.md` T6.1 (that entry is not changed), against S22.1, S22.5, S22.10 and S22.11
+- **quote** (read on: page image): „Etwa 3000 Schritte westlich von diesem läuft ein anderer, weniger bedeutender Bach, parallel mit ersterem, der sich bei dem Dorfe Puntowitz mit diesem vereinigt und in den Teich von Kobelnitz fällt“
+- **seen**: his first brook passes Bellowitz and Schlapanitz. The maps of 1764-83 and 1825-26 have the second, parallel one, which joins it at Puntowitz, about 2 km to its **east**, by Girzikowitz, and none to its west. The same page then speaks of „den erwähnten östlichen Bach“.
+- **grade**: B (the page, by the earlier reading); the comparison is this task's. **label**: disputed (the word against the maps)
+- **settles**: that „westlich“ cannot be used to place a brook; the rest of the sentence agrees with the maps: two brooks, joined at Puntowitz, falling into the Kobelnitz pond.
+- **does not settle**: whether the slip is the author's or the printer's.
+- **bears on**: the accounts' disagreements D1 and D3 in `docs/streams-evidence/accounts.md`.
+- **status**: compared with the maps by a machine reader, 1 January 2027; the page itself was not opened again. Not read by a person.
+
+### S22.23 `sketches1825.kobelnitz-bosenitz-telnitz`
+
+- **source**: `cadastre1825kobelnitz`, `cadastre1826bosenitz` and `cadastre1825telnitz` (S21), the pictures held in the repository; put together by `docs/streams-evidence/scripts/sketch.py`
+- **quote** (read on: page image, a map): «Kobelnitz», «Ssiroky Lauky», «Pod Kaplau»; no watercourse is named
+- **seen**: Kobelnitz lies east of a large basin and its meadow, with a line along its western gardens. By Bosenitz a thin winding line crosses the meadow at the Santon's north foot toward a darker strip on the Goldbach. At Telnitz one blue band runs along the village's north-western gardens, with two bridges. Puntowitz and the village of Bosenitz are only on the blurred whole-sheet pictures.
+- **grade**: B for 1825-26 (period maps read directly, in coarse pictures); for 1805 an inference (C). **label**: fact (what the sheets show)
+- **settles**: the bank of Kobelnitz and of Telnitz, as the fair copies have them; they are drawings of the same survey, not a second witness.
+- **does not settle**: the brook's own bed at Kobelnitz; whether the basin held water; the brook inside Bosenitz; the western arm at Telnitz, outside the picture.
+- **bears on**: world.js GOLDBACH_M.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree on the banks of Kobelnitz and Telnitz (high) and on the line by the Santon (medium). At Kobelnitz the second calls the line by the gardens "brook, ditch or path", low to medium, and sees reeds and a grey-green wash in the basin; for Puntowitz it has the same side, low to medium. Not read by a person.
