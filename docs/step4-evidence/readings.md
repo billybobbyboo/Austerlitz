@@ -7401,3 +7401,309 @@ Found there and not applied, as no text is wrong by it:
 - **does not settle**: how much of it is men who later came back, whom he counts as lost for the time.
 - **bears on**: PHASES[#9].lede.
 - **status**: noted by C5.23's source skeptic, 14 October 2026; read on the page image by the release audit's history reader, 30 December 2026, and again by a second machine reader, 31 December 2026. Not read by a person.
+
+## S21: woods, field strips and the pheasantry's trees, for the plan's PR 11 (1 January 2027)
+
+The readings behind PR 11, "Woods that have a source" (`docs/ui-ux-audit-2026-12-31-dcf01b4/GRAPHICS.md`): what maps of four dates show where `WOODS` in world.js draws its seven woods without a source, how wide the field strips of 1825-26 are, and which trees the pheasantry's one book names. The report, with the table for the owner, the pictures, the scripts, every address and checksum, is `docs/pr11-woods-evidence/README.md`. Nothing on the map is changed by this section.
+Every reader was a machine reader: nothing here was read by a person. Every map and every measurement was read twice, the second time by a reader that saw neither the first reading nor this register; where the two differ, both stand.
+
+The seven woods, by the comment beside each in world.js: **W1** Raigern woods, **W2** copse west of the plateau, **W3** copse behind the Santon, **W4** east of Krzenowitz, **W5** below the Menitz mere, **W6** far east, **W7** south-east. Each was laid on the maps as the landscape draws it (`drawnCover`), not as its ellipse is declared.
+
+| key | work | kind | where |
+|---|---|---|---|
+| `firstsurvey1764` | First Military Survey, Moravia, 1764-68, corrected 1780-83, 1:28,800, sheets 78, 90, 91 | manuscript map, hand coloured | https://geolab.cz/stare-mapy/1vm-mo |
+| `secondsurvey1836` | Second Military Survey, Moravia, 1836-52, 1:28,800 | manuscript map, hand coloured | https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts |
+| `thirdsurvey1918` | Third Military Survey, 1:75,000, an edition with Czech names, printed after 1918 | printed map | https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wmts |
+| `cadastre1825kobelnitz` | Indication sketch of the stable cadastre, Kobelnitz with Puntowitz, 1825 (MZA D9 MOR102418250) | manuscript map, hand coloured | `docs/stage8-evidence/8h/geo/raw/mza/MOR102418250` |
+| `cadastre1826bosenitz` | the same, Bosenitz, 1826 (MOR273018260) | the same | `docs/stage8-evidence/8h/geo/raw/mza/MOR273018260` |
+| `cadastre1825sokolnitz` | the same, Sokolnitz, 1825 (MOR246318250) | the same | `docs/stage8-evidence/8h/geo/raw/mza/MOR246318250` |
+| `cadastre1825telnitz` | the same, Telnitz, 1825 (8G's picture) | the same | `docs/stage8-evidence/8g/cadastre/telnice_A02D-A03D_L4_village-rotated37.jpg` |
+| `cadastre1826kowalowitz` | the same, Kowalowitz, 1826 (MOR108718260) | the same | `docs/stage8-evidence/8h/geo/raw/mza/MOR108718260` |
+
+How the First Survey's signs were told apart, by both readers: closed wood is round tree crowns with a shadow on a grey to buff ground; rows of short upright stakes on yellow-green are not that sign, and both read them as vines. No key is on the sheets, so "vines" is an inference (from the sign, the slopes, the hop garden by Sokolnitz that the sheet itself labels «hopfen»).
+
+### S21.1 `firstsurvey1764.m90.open-and-vines-by-rebeschowitz`
+
+- **source**: `firstsurvey1764`, sheet 90 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m090. Crop with the outline: `docs/pr11-woods-evidence/fig/W1_1-first-survey.jpg` (the outline good to about 280 to 410 m)
+- **quote** (read on: page image, a map): lettering near it «Rebeschowitz», «Chirlitz»; none names a wood or vines
+- **seen**: open ground about nine tenths, two or three small groups of trees; at the southern edge the tip of a patch of about 1.0 x 1.2 km with the stake sign (vines, by inference). No wood sign inside, nor within the outline's error.
+- **grade**: B for 1764-83 (a period map read directly; its place found by villages); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that the map of 1764-83 has no wood where the map draws the Raigern woods; a planted patch, not a wood, lay just south of it.
+- **does not settle**: 1805 itself; what the patch was in 1805; the patch's crop, beyond the inference from its sign.
+- **bears on**: world.js WOODS, W1.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: both find no wood; the patch's share is 8 % (second) and "the northern tip" (first). Not read by a person.
+
+### S21.2 `firstsurvey1764.m91.open-slopes-two-ponds`
+
+- **source**: `firstsurvey1764`, sheet 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091. Crop with the outline: `docs/pr11-woods-evidence/fig/W2_1-first-survey.jpg` (the outline good to about 500, by the three villages round it 25 m)
+- **quote** (read on: page image, a map): lettering round it «Kobelnitz», «Puntowitze», «Pratze»; none names a wood
+- **seen**: open slopes 71 to 80 %, two small ponds and the meadow strip of the brook that comes down from Pratzen; bushes and a few trees on the strip further up. No wood sign inside, nor anywhere between Kobelnitz, Puntowitz and Pratzen.
+- **grade**: B for 1764-83 (a period map read directly; its place found by villages); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that the map of 1764-83, twenty to forty years before the battle, has open ground in front of the plateau's western slope where the map draws a copse.
+- **does not settle**: 1805 itself; whether single trees or bushes stood by the brook then; the ponds' state in 1805.
+- **bears on**: world.js WOODS, W2.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree; the second notes one group of trees by the brook (3 to 4 ha at most), 300 m and more east of the outline, and cannot say whether it is a tiny copse. Not read by a person.
+
+### S21.3 `firstsurvey1764.m78.three-plots-of-stakes`
+
+- **source**: `firstsurvey1764`, sheet 78 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m078. Crop with the outline: `docs/pr11-woods-evidence/fig/W3_1-first-survey.jpg` (the outline good to about 260 m)
+- **quote** (read on: page image, a map): lettering near it «Dwaroschna», in another hand «Bosenitz», «Maria Schnee» (the Santon's chapel); none names a wood or vines
+- **seen**: the western piece lies on the eastern of three plots north-west of the village (14, 20 and 9 ha) with the stake sign, looser than elsewhere and with dark trees or bushes among it; the eastern piece lies on open slope and on the village's own houses. No closed-wood sign. Elsewhere, 400 to 600 m south-west of the outline, a band of trees and bushes (about 6 ha, second reader) stands on the north slope of the Santon itself.
+- **grade**: B for 1764-83 (a period map read directly; its place found by villages); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that in 1764-83 the ground north-west of Bosenitz was planted, by its sign with vines among which trees stood, and was not drawn as a wood.
+- **does not settle**: whether trees or scrub there would have looked like a small wood to a soldier; 1805 itself; whether this is «the wood and the vineyards» of S15.9.
+- **bears on**: world.js WOODS, W3.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: both read vines with trees, "medium" (first) and "medium to high" (second): an open vineyard mixed with trees or scrub is not excluded. Not read by a person.
+
+### S21.4 `firstsurvey1764.m91.road-meadow-austerlitz`
+
+- **source**: `firstsurvey1764`, sheet 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091. Crop with the outline: `docs/pr11-woods-evidence/fig/W4_1-first-survey.jpg` (the outline good to about 480 m)
+- **quote** (read on: page image, a map): lettering near it «Krenowitz», «Austerlitz»; «Phasanen Garten» and a «Remise» (game covert) lie further off
+- **seen**: open slope about half, meadow about 40 %, the road to Austerlitz and water channels with rows of trees. No wood sign.
+- **grade**: B for 1764-83 (a period map read directly; its place found by villages); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: no wood there in 1764-83.
+- **does not settle**: 1805 itself.
+- **bears on**: world.js WOODS, W4.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree. Not read by a person.
+
+### S21.5 `firstsurvey1764.m91.hill-and-loose-trees-menitz`
+
+- **source**: `firstsurvey1764`, sheet 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091. Crop with the outline: `docs/pr11-woods-evidence/fig/W5_1-first-survey.jpg` (the outline good to about 520 m)
+- **quote** (read on: page image, a map): lettering on it «Menitz»
+- **seen**: open ground on a hill, the village's edge, a road, a scatter of 10 to 25 single trees in the east. No wood sign; a meadow thick with bushes (0.7 to 0.9 km across) begins 100 to 200 m east.
+- **grade**: B for 1764-83 (a period map read directly; its place found by villages); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: no wood there in 1764-83.
+- **does not settle**: 1805 itself; whether the loose trees were an orchard.
+- **bears on**: world.js WOODS, W5.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: both find no wood; they count the trees (about 25 and about 16) and the meadow's distance (200 and 100 m) differently. Not read by a person.
+
+### S21.6 `firstsurvey1764.m91.open-with-great-wood-at-edge`
+
+- **source**: `firstsurvey1764`, sheet 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091. Crop with the outline: `docs/pr11-woods-evidence/fig/W6_1-first-survey.jpg` (the outline good to about 440 m)
+- **quote** (read on: page image, a map): lettering near it «Koberschitz», «Niskowitz», «Beym Weisen Wolfen»
+- **seen**: open ground 90 to 99 %; the edge of a great wood that runs on east and south for over 2 km takes 1 to 10 % in the south-east, by how the outline is laid.
+- **grade**: B for 1764-83 (a period map read directly; its place found by villages); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that the great wood south-east of Koberschitz stood in 1764-83 about where the survey of 1836-52 has it, and that nine tenths of the drawn wood were open.
+- **does not settle**: 1805 itself; the wood's exact edge at either date.
+- **bears on**: world.js WOODS, W6.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree. Not read by a person.
+
+### S21.7 `firstsurvey1764.m91.meadow-bottom-ottnitz`
+
+- **source**: `firstsurvey1764`, sheet 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091. Crop with the outline: `docs/pr11-woods-evidence/fig/W7_1-first-survey.jpg` (the outline good to about 570 m)
+- **quote** (read on: page image, a map): lettering near it «Silberne Kugel» (an inn), «Neschwasill oder Neudorff», «Ottnitz»
+- **seen**: open ground 65 to 80 %, a meadow bottom with its brook for the rest, roads. No wood sign within a kilometre.
+- **grade**: B for 1764-83 (a period map read directly; its place found by villages); for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: no wood there in 1764-83.
+- **does not settle**: 1805 itself.
+- **bears on**: world.js WOODS, W7.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree; the meadow's share is 30 % (first) and 20 % (second). Not read by a person.
+
+### S21.8 `secondsurvey1836.open-east-of-krzenowitz`
+
+- **source**: `secondsurvey1836`, CENIA's mosaic at 2 m a pixel; the address of the frame is in `docs/pr11-woods-evidence/data/sources.json`. Crop: `docs/pr11-woods-evidence/fig/W4_2-second-survey.jpg`
+- **quote** (read on: page image, a map): lettering «Spitalgasse», «...nowitz»
+- **seen**: arable 65 to 72 %, meadow 21 to 29 %, pinkish plots with rows of dots (vines, by their tint) 2 to 3 %, the tree-lined road. No wood wash.
+- **grade**: B for 1836-52; for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: no wood there in 1836-52: with S21.4, none at two dates on either side of 1805.
+- **does not settle**: 1805 itself.
+- **bears on**: world.js WOODS, W4.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree. Not read by a person.
+
+### S21.9 `secondsurvey1836.open-by-the-canal-menitz`
+
+- **source**: `secondsurvey1836`, CENIA's mosaic at 2 m a pixel; the address of the frame is in `docs/pr11-woods-evidence/data/sources.json`. Crop: `docs/pr11-woods-evidence/fig/W5_2-second-survey.jpg`
+- **quote** (read on: page image, a map): lettering «Winohrad B.» on the hill north of it, «Cesawa Bach», «Gold-Bach», «Moenitz»
+- **seen**: arable 72 to 75 %, meadow or pasture 15 to 16 %, a straight canal and dykes with rows of trees; one clump of about eight trees, 60 m across. No wood wash in the whole frame.
+- **grade**: B for 1836-52; for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: no wood there in 1836-52: with S21.5, none at two dates on either side of 1805.
+- **does not settle**: 1805 itself.
+- **bears on**: world.js WOODS, W5.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree. Not read by a person.
+
+### S21.10 `secondsurvey1836.great-wood-south-east-tenth`
+
+- **source**: `secondsurvey1836`, CENIA's mosaic at 2 m a pixel; the address of the frame is in `docs/pr11-woods-evidence/data/sources.json`. Crop: `docs/pr11-woods-evidence/fig/W6_2-second-survey.jpg`
+- **quote** (read on: page image, a map): lettering «Wolfsberg» on it, «Zum weissen Wolf», «Koberzitz»
+- **seen**: arable 86 to 88 %; a closed wood in the south-east, 9 % of the outline (0.136 km2, traced), one body with the great wood that runs on south and east.
+- **grade**: B for 1836-52; for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that the drawn wood of 1.45 km2 is nine tenths field in 1836-52, and that a real wood begins at its south-eastern edge.
+- **does not settle**: 1805 itself.
+- **bears on**: world.js WOODS, W6.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree to half a point (9.3 % and 9 %, 7.5 to 11). Not read by a person.
+
+### S21.11 `secondsurvey1836.open-south-of-ottnitz`
+
+- **source**: `secondsurvey1836`, CENIA's mosaic at 2 m a pixel; the address of the frame is in `docs/pr11-woods-evidence/data/sources.json`. Crop: `docs/pr11-woods-evidence/fig/W7_2-second-survey.jpg`
+- **quote** (read on: page image, a map): lettering «Unter-Schinkwitz», «Satkow...»
+- **seen**: arable 87 to 91 %, meadow or pasture 6 to 7 %; two grey spots of together about 1 ha that neither reader can name (a hollow, a bank or scrub). No wood of any size.
+- **grade**: B for 1836-52; for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: no wood there in 1836-52: with S21.7, none at two dates on either side of 1805.
+- **does not settle**: what the two grey spots are; 1805 itself.
+- **bears on**: world.js WOODS, W7.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree. Not read by a person.
+
+### S21.12 `secondsurvey1836.missing-sheet`
+
+- **source**: `secondsurvey1836`, the sheet O_10_II; images: https://geolab.cz/stare-mapy/2vm-mo?list=O_10_II (the holder's index), and CENIA's mosaic, `docs/pr11-woods-evidence/fig/second-survey-gap.jpg`
+- **quote** (read on: page image, a map): the holder's index: «list O_10_II – list není k dispozici», and «3 listů z kladu se zatím nepodařilo dohledat nebo naskenovat»
+- **seen**: CENIA's mosaic is empty over W1, W2 and W3. The holder of the scans marks the sheet O_10_II, west of the one that covers Austerlitz, as one of three not yet found or not scanned.
+- **grade**: A (the holder's own statement). **label**: fact
+- **settles**: that the gap at the west of the field is a sheet the holder does not have, not a fault of one service.
+- **does not settle**: what the sheet shows: **a missing sheet is no evidence against a wood**. That O_10_II alone covers all three places is an inference from the index.
+- **bears on**: world.js WOODS, W1, W2, W3.
+- **status**: read on the page and the tiles by a machine reader, 1 January 2027; the gap over the three woods was read again by the second reader: agree. Not read by a person.
+
+### S21.13 `thirdsurvey1918.seven-woods`
+
+- **source**: `thirdsurvey1918`, CENIA's mosaic; the address of the frame is in `docs/pr11-woods-evidence/data/sources.json`. Crops: `docs/pr11-woods-evidence/fig/W1_3-third-survey.jpg` to `W7_3-third-survey.jpg`
+- **quote** (read on: page image, a map): lettering by the woods «Kobylnice», «cih.» (brickworks) by Tvarožná, «Vlčí h.», «mysl.» (gamekeeper's lodge)
+- **seen**: no green wood tint at W1, W2, W3, W4, W5 and W7; W3's eastern piece lies on Tvarožná's streets; at W6 the green takes 5.7 % in the south-east, the same great wood.
+- **grade**: C for 1805 (printed after 1918, more than a century late). **label**: fact (what the edition shows)
+- **settles**: that none of the seven stood in the twentieth century but W6's south-eastern edge.
+- **does not settle**: 1805.
+- **bears on**: world.js WOODS, all but the first.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree (W6: 5.7 % counted, 6 % read). Not read by a person.
+
+### S21.14 `cadastre1825kobelnitz.w2`
+
+- **source**: `cadastre1825kobelnitz`, the whole-sheet picture (17.2 m a pixel), placed by today's commune boundary (median 27 m off). Crop: `docs/pr11-woods-evidence/fig/sketches-W2-W3.jpg`
+- **quote** (read on: page image, a map): no writing can be read at this scale
+- **seen**: arable in lettered strips for about two thirds to four fifths, a green band of meadow along the brook for 17 to 22 %. No pixel of the dark grey wash that marks wood on these sketches (57 to 97 % of three sure woods). No wood anywhere on the sheet.
+- **grade**: B for 1825; for 1805 an inference (C). **label**: fact (what the sketch shows)
+- **settles**: that no copse of about 2 ha or more, let alone the 28 ha drawn, stood west of the plateau in 1825: with S21.2, none at two dates on either side of 1805.
+- **does not settle**: a copse under about 1 ha, which could not be seen at this scale (the finer pieces were refused, HTTP 403); single trees; 1805 itself.
+- **bears on**: world.js WOODS, W2.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree; the second painted trial copses into the picture and found those of 2 ha every time, those of 1 ha in 82 to 92 % of trials. Not read by a person.
+
+### S21.15 `cadastre1826bosenitz.w3`
+
+- **source**: `cadastre1826bosenitz`, the whole-sheet picture (17.35 m a pixel), placed by today's commune boundary (median 21 m off). Crop: the same picture
+- **quote** (read on: page image, a map): no writing can be read at this scale
+- **seen**: arable in narrow lettered strips, 94 to 98 %, a little green at the village gardens. No dark grey wash inside. The sheet's one wood is the great one in the north, its nearest edge 1.5 km from the western piece.
+- **grade**: B for 1826; for 1805 an inference (C). **label**: fact (what the sketch shows)
+- **settles**: that in 1826 the ground behind the Santon was ploughland, not wood; the plots of S21.3 were gone.
+- **does not settle**: when they went, before or after 1805; a copse under about 1 ha; a grey-green strip of about 1 ha on the boundary 40 to 70 m from the eastern piece, which the second reader cannot name (a road with a verge is likelier than wood).
+- **bears on**: world.js WOODS, W3.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree inside the outline; only the second reports the strip on the boundary. They put the great wood's edge 2.4 km (first) and 1.9 km (second) north of the village. Not read by a person.
+
+### S21.16 `materialien1806.plan.seven-woods`
+
+- **source**: `materialien1806`, the plan bound with the book, «Plan der Schlacht von Austerlitz am 2ten December 1805»; image: https://commons.wikimedia.org/wiki/File:PlanSchlachtAusterlitz.jpg. With the outlines (good to 700 to 1,200 m only): `docs/pr11-woods-evidence/fig/plan-1806.jpg`
+- **quote** (read on: page image, a map): «Nach mehreren Original zeichnungen und Planen von dortiger Gegend und der Schlacht entworfen»; at a wood east of Turas «Wald Stany» (the last letter is unsure)
+- **seen**: no wood at W1, W2, W3, W4, W5 and W7. At W6 the great eastern wood. Elsewhere it draws woods that the captures of the First Survey do not show: a large one between Oppatowitz and Telnitz, small ones west and south-east of Sokolnitz and east of Pratzen.
+- **grade**: B for what a compiler drew in 1806; C for the ground (no scale or survey behind it is named). **label**: disputed (its woods near Telnitz, Sokolnitz and Pratzen against the First Survey and the sketches of 1825)
+- **settles**: that the one plan of the time read here supports none of the six; that it cannot serve as a source for a wood's place.
+- **does not settle**: whether its woods near Sokolnitz and Telnitz rest on anything seen: no survey read has them, but the First Survey's ground next to the join of sheets 90 and 91 was not all captured.
+- **bears on**: world.js WOODS, all but the first.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: differ on W6: the first has the wood's edge near the outline, the second about 40 % of the outline in it. The second is right by the picture; the plan's place error is as large as the wood. Not read by a person.
+
+### S21.17 `firstsurvey1764.m90.turas-wood`
+
+- **source**: `firstsurvey1764`, sheet 90 of Moravia, upper edge; image: https://geolab.cz/stare-mapy/1vm-mo?list=m090
+- **quote** (read on: page image, a map): «Turas»; the wood itself has no name on this sheet
+- **seen**: a closed wood east and north-east of Turas, at least 1.1 x 0.8 km, cut by the sheet's upper frame, its middle about 1.7 km from the village (good to some 500 m); a smaller one of about 9 ha south-west of it.
+- **grade**: B for 1764-83; for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: a place for a wood at Turas, which C6.19 left open («Where the Turas wood lay»): with the plan of 1806 («Wald Stany», S21.16) the disposition's wood (C6.19 to C6.21, S7.47) lay east of the village, between it and Schlapanitz (an inference from the two maps and the text together).
+- **does not settle**: its northern edge; its outline in 1805. It is none of the seven: its middle lies 3 to 4 km north of W1's, by the way the outline is laid.
+- **bears on**: C6.19; world.js WOODS (none of them).
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree. Not read by a person.
+
+### S21.18 `accounts.three-woods`
+
+- **source**: `schoenhals1873` (S15.9), `materialien1806` (C6.19 to C6.21), `davout1885` and `friant1857` (S7.64, S17.13), set against S21.1 to S21.17
+- **quote** (read on: page image, a map): S15.9 «gegen den Wald und die Weingärten»; C6.19 «den Turasschen Wald»; S7.64 «le petit bois qui se trouve à la gauche du village»
+- **seen**: **By Bosenitz**: a wood and vineyards together, with French posts who fell back on the guns of Twarožna. The maps offer the three plots of vines and trees north-west of the village (S21.3, one of them under W3) and the great wood about 2 km north. **At Turas**: S21.17. **Left of Sokolnitz**: on the First Survey no wood in the captures, only the castle's planted garden north of the village (S21.19), which is the left for troops who come from the west; the plan of 1806 has a small wood to the west. A strip of sheet 91 along its western frame, west of the road that passes the castle, was not captured.
+- **grade**: B for the accounts as registered; the identifications are inferences (C). **label**: disputed (Davout has Heudelet's fight at Telnitz, C2.14, C2.15, S7.62; Friant at Sokolnitz)
+- **settles**: that none of the three accounts places one of the seven. W3 comes nearest, and there the maps show vines with trees, later ploughland.
+- **does not settle**: which wood Schönhals means; whether Friant's small wood is the pheasantry, already drawn; the quarrel over Sokolnitz and Telnitz.
+- **bears on**: world.js WOODS; S15.9; S7.64.
+- **status**: the accounts' entries were read again in this register, their pages not; the maps as in S21.3, S21.16, S21.17, 1 January 2027. Not read by a person.
+
+### S21.19 `firstsurvey1764.m91.sokolnitz-garden`
+
+- **source**: `firstsurvey1764`, sheet 91 of Moravia; image: https://geolab.cz/stare-mapy/1vm-mo?list=m091. Crop: `docs/pr11-woods-evidence/fig/first-survey-sokolnitz-garden.jpg`
+- **quote** (read on: page image, a map): near it «hopfen g:»; the garden has no name on the sheet
+- **seen**: north of the castle a walled garden about 1.1 km long and 0.5 km wide, almost to Kobelnitz: some 27 square beds in three columns east of a watercourse and about nine larger ones west of it, each filled with dots, round trees along the water. Not the closed-wood sign.
+- **grade**: B for 1764-83; for 1805 an inference (C). **label**: fact (what the sheet shows)
+- **settles**: that a planted garden lay on the pheasantry's ground forty years before the battle; its length then was greater than the Fasangarten's of 1825 (882 m, `docs/stage8-evidence/8h/geo/README.md`).
+- **does not settle**: which trees: the sign is the general one; whether it was the pheasantry already; its outline in 1805.
+- **bears on**: world.js WOODS, the first entry (the pheasantry): its place is supported, its outline stays that of 1825.
+- **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree. Not read by a person.
+
+### S21.20 `wolny1837.p463-465.pheasantry-species`
+
+- **source**: `wolny1837`, pp. 463-465, as registered in `docs/stage8-evidence/8g/readings-texts.md`, T1.1 and T1.3 (read there on the page images)
+- **quote** (read on: page image, a map): T1.1 «die breite Hauptallee von hochbejahrten wilden Kastanienbäumen»; «Gruppen von Bäumen»; T1.3 «Der mit vielen Roßkastanienbäumen besetzte obrgktl. Fasangarten»
+- **seen**: one kind of tree is named, twice: the horse chestnut, "many", in the main avenue "of great age". Fruit trees and vines are named for the walled orchard beside it. No conifer is named, and no other kind for the groups of trees.
+- **grade**: B for 1837; for 1805 an inference (C). **label**: fact (what the book says)
+- **settles**: that the one text read names broadleaved trees and no conifer. Trees «hochbejahrt» in 1837 stood in 1805 (an inference).
+- **does not settle**: that there was no conifer: he does not say so, and names no species for the groups of trees. Neither the sketch of 1825 nor the First Survey (S21.19) tells a tree's kind.
+- **bears on**: world.js WOODS[0].conifer (0.12); `woodsPlan`.
+- **status**: read in the register by a machine reader, 1 January 2027; the pages were not opened again. Not read by a person.
+
+### S21.21 `cadastre1825kobelnitz.strips`
+
+- **source**: `cadastre1825kobelnitz`, pieces A04C (8G's picture) and A05D. Widths: `docs/pr11-woods-evidence/data/strips-compared.json`; pictures `docs/pr11-woods-evidence/fig/strips-*.jpg`
+- **quote** (read on: page image, a map): owners' names and parcel numbers in every strip
+- **seen**: north of the village 11 / 10 strips, median 15.2 / 14.9 m, 8.3 to 16.5 / 7.2 to 16.4; east of it 5 / 4, median 36.9 / 37.1, 22 to 64; south-east (Za Owczirnau) 18 / 20, median 14.4 / 13.2, in two sizes, 9 to 18 m and 31 to 42. Together 34 / 34 strips, median 15.6 / 15.2. One width is good to about 1 m, a block's median to 0.5 to 1 m, both for the line's place and 2 to 3 % of scale.
+- **grade**: B for 1825; for 1805 an inference (C). **label**: fact (a measurement on the sketch)
+- **settles**: GRAPHICS.md's "about 15 m in one block and 20 to 66 m in the next": both hold.
+- **does not settle**: the fields without strips: large parcels of Count Dietrichstein lie beside them on both pieces, not measured.
+- **bears on**: the field strips of the ground's shader (`GRAPHICS.md` F-45, PR 12).
+- **status**: measured by a machine reader, 1 January 2027, and again with another method by a second who did not see the first numbers: both are given, first / second. Not read by a person.
+
+### S21.22 `cadastre1825telnitz.strips`
+
+- **source**: `cadastre1825telnitz`, pieces A02D and A03D, 8G's picture turned by 37 degrees. Widths: `docs/pr11-woods-evidence/data/strips-compared.json`; pictures `docs/pr11-woods-evidence/fig/strips-*.jpg`
+- **quote** (read on: page image, a map): «Draka»; an owner's name in every strip
+- **seen**: Draka, east of the village, 18 / 18 strips, median 17.4 / 17.2 m, 12 to 22; west of the brook 8 / 10, median 23.4 / 22.7, 10 to 38. Together 26 / 28, median 18.4 / 19.6. Green strips south-west of the village (gardens or meadow) 8 / 9, median 26.4 / 24.9, not counted as fields. One width is good to about 1 m, a block's median to 0.5 to 1 m, both for the line's place and 2 to 3 % of scale.
+- **grade**: B for 1825; for 1805 an inference (C). **label**: fact (a measurement on the sketch)
+- **settles**: GRAPHICS.md's "about 20 m at Telnitz": it holds.
+- **does not settle**: the commune's other fields: only the village's surroundings are in the repository.
+- **bears on**: the field strips of the ground's shader (`GRAPHICS.md` F-45, PR 12).
+- **status**: measured by a machine reader, 1 January 2027, and again with another method by a second who did not see the first numbers: both are given, first / second. Not read by a person.
+
+### S21.23 `cadastre1826bosenitz.strips`
+
+- **source**: `cadastre1826bosenitz`, pieces A07C, A08C and A08D at 1.45 m a pixel. Widths: `docs/pr11-woods-evidence/data/strips-compared.json`; pictures `docs/pr11-woods-evidence/fig/strips-*.jpg`
+- **quote** (read on: page image, a map): «Za Kostelem», «V Studinky», «Zadny Smolesy», «Przedny Dily», «Przedj Smolesy»
+- **seen**: five blocks with medians of 8.5 / 9.0, 9.8 / 9.0, 5.8 / 5.8, 14.0 / 14.2 and 5.2 / 4.6 m; together 126 / 135 strips, median 8.2 / 8.5, 3 to 31. One width is good to about 1 m, a block's median to 0.5 to 1 m, both for the line's place and 2 to 3 % of scale. The two narrowest blocks are at the limit of the picture (3 to 4 pixels a strip).
+- **grade**: B for 1826; for 1805 an inference (C). **label**: fact (a measurement on the sketch)
+- **settles**: that by Bosenitz, south of the Santon and across the highway, the strips were half as wide as at Kobelnitz and Telnitz.
+- **does not settle**: 1805 itself.
+- **bears on**: the field strips of the ground's shader (`GRAPHICS.md` F-45, PR 12).
+- **status**: measured by a machine reader, 1 January 2027, and again with another method by a second who did not see the first numbers: both are given, first / second. Not read by a person.
+
+### S21.24 `cadastre1825sokolnitz.strips`
+
+- **source**: `cadastre1825sokolnitz`, pieces A03D and A05D at 1.45 m a pixel. Widths: `docs/pr11-woods-evidence/data/strips-compared.json`; pictures `docs/pr11-woods-evidence/fig/strips-*.jpg`
+- **quote** (read on: page image, a map): «Schlapanska trat», «Mala trat»
+- **seen**: three blocks with medians of 16.9 / 16.1, 11.9 / 11.5 and 8.6 / 8.1 m; together 93 / 100 strips, median 13.0 / 12.1, 4 to 34. One width is good to about 1 m, a block's median to 0.5 to 1 m, both for the line's place and 2 to 3 % of scale.
+- **grade**: B for 1825; for 1805 an inference (C). **label**: fact (a measurement on the sketch)
+- **settles**: that west of Sokolnitz the widths lie between those of Bosenitz and Telnitz.
+- **does not settle**: the block «Padelky», narrower than any other, whose lines cannot be told from the writing at this scale.
+- **bears on**: the field strips of the ground's shader (`GRAPHICS.md` F-45, PR 12).
+- **status**: measured by a machine reader, 1 January 2027, and again with another method by a second who did not see the first numbers: both are given, first / second. Not read by a person.
+
+### S21.25 `cadastre1826kowalowitz.strips`
+
+- **source**: `cadastre1826kowalowitz`, piece A06B at 1.5 m a pixel. Widths: `docs/pr11-woods-evidence/data/strips-compared.json`; pictures `docs/pr11-woods-evidence/fig/strips-*.jpg`
+- **quote** (read on: page image, a map): «W Znanowi»
+- **seen**: one block by the Posoritz post, 24 / 26 strips, median 11.2 / 11.1 m, 9 to 39. One width is good to about 1 m, a block's median to 0.5 to 1 m, both for the line's place and 2 to 3 % of scale.
+- **grade**: B for 1826; for 1805 an inference (C). **label**: fact (a measurement on the sketch)
+- **settles**: the strips' width at the field's north-eastern corner.
+- **does not settle**: 1805 itself.
+- **bears on**: the field strips of the ground's shader (`GRAPHICS.md` F-45, PR 12).
+- **status**: measured by a machine reader, 1 January 2027, and again with another method by a second who did not see the first numbers: both are given, first / second. Not read by a person.
+
+### S21.26 `cadastres1825.strips-together`
+
+- **source**: `cadastre1825kobelnitz`, `cadastre1825telnitz`, `cadastre1825sokolnitz`, `cadastre1826bosenitz`, `cadastre1826kowalowitz`: S21.21 to S21.25
+- **quote** (read on: page image, a map): none
+- **seen**: fourteen blocks in five communes, 303 / 323 strips: median 11.8 / 11.4 m, middle half 8 to 17, range 3 to 64. Under 12 m 54 / 54 %, 12 to 22 m 34 / 34 %, over 22 m 12 / 12 %. Half the striped ground lies in strips of up to 16 m. The blocks' medians run from 5 to 37 m, their own median 12.9 / 12.3.
+- **grade**: B for 1825-26; for 1805 an inference (C). **label**: derived
+- **settles**: that two villages do not speak for the rest: GRAPHICS.md's "mostly 15 to 20 m" is right for two blocks by Kobelnitz and Telnitz and too wide for most others, and its test for PR 12, "most 12 to 22 m", fails on these numbers (one strip in three).
+- **does not settle**: the communes not read (Pratzen, Puntowitz, Blasowitz, Krzenowitz, Augezd and others); how much ground had no strips at all; 1805 itself: no change of the field system between 1805 and 1825 is read, nor looked for.
+- **bears on**: the field strips of the ground's shader (`GRAPHICS.md` F-45, PR 12).
+- **status**: worked out from the two sets of measurements, 1 January 2027. Not read by a person.

@@ -1,0 +1,301 @@
+{
+ "what": "every map picture read for PR 11's reading part: where it comes from and the checksum of the picture read. The captures themselves are not committed (57 MB); fig/ holds crops of them with the outlines drawn over",
+ "captured": "1 January 2027, 07:09 to 07:24 UTC",
+ "rights": {
+  "First Military Survey": "© 1st Military Survey, Section No. 78, 90, 91, Austrian State Archive/Military Archive, Vienna; © Laboratoř geoinformatiky, Univerzita J. E. Purkyně, http://www.geolab.cz; © Ministerstvo životního prostředí ČR, http://www.env.cz (the citation the holder asks for)",
+  "Second and Third Military Survey": "CENIA, gis.cenia.cz",
+  "sketches": "Moravský zemský archiv, fund D9",
+  "plan of 1806": "Wikimedia Commons, File:PlanSchlachtAusterlitz.jpg, marked CC0"
+ },
+ "captures": [
+  {
+   "capture": "W1_III.png",
+   "address": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-596360,-1170800,-593880,-1168880&WIDTH=1240&HEIGHT=960&FORMAT=image/png",
+   "what": "Third Military Survey, 1:75,000 special map, an edition with Czech names, printed after 1918, the frame of W1",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept; 1240 x 960 pixels, 2 m a pixel",
+   "bytes": 1693744,
+   "sha256": "20cc64f5b7538180b26b58598a4f89ef0165486a9c0461574574a26dbf5d2082"
+  },
+  {
+   "capture": "W2_III.png",
+   "address": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-590100,-1168580,-587620,-1166660&WIDTH=1240&HEIGHT=960&FORMAT=image/png",
+   "what": "Third Military Survey, 1:75,000 special map, an edition with Czech names, printed after 1918, the frame of W2",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept; 1240 x 960 pixels, 2 m a pixel",
+   "bytes": 1836623,
+   "sha256": "b8e50fd2bacc17bb82c2e3fdff0c33d10fb5391d5f96fe0099acebb5aeb51d36"
+  },
+  {
+   "capture": "W3_III.png",
+   "address": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587550,-1163150,-585070,-1161230&WIDTH=1240&HEIGHT=960&FORMAT=image/png",
+   "what": "Third Military Survey, 1:75,000 special map, an edition with Czech names, printed after 1918, the frame of W3",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept; 1240 x 960 pixels, 2 m a pixel",
+   "bytes": 1942935,
+   "sha256": "335fbea6a85f2d0cb3dd3bc7b1797abe72d72ca9bf5708acce66ec50372492d2"
+  },
+  {
+   "capture": "W4_II.png",
+   "address": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-582090,-1168550,-579610,-1166630&WIDTH=1240&HEIGHT=960&FORMAT=image/png",
+   "what": "Second Military Survey, 1836 to 1852 (CENIA's dates), the frame of W4",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept; 1240 x 960 pixels, 2 m a pixel",
+   "bytes": 2313176,
+   "sha256": "17e05c4c31abd5c3939afa505346c002cd67653f1b0fb0751deebe198dac6293"
+  },
+  {
+   "capture": "W4_III.png",
+   "address": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-582090,-1168550,-579610,-1166630&WIDTH=1240&HEIGHT=960&FORMAT=image/png",
+   "what": "Third Military Survey, 1:75,000 special map, an edition with Czech names, printed after 1918, the frame of W4",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept; 1240 x 960 pixels, 2 m a pixel",
+   "bytes": 1733089,
+   "sha256": "6daa8d3e522a165be18923a74a6e80d6d524218464f6cb20b907340fa8233bd7"
+  },
+  {
+   "capture": "W5_II.png",
+   "address": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-593840,-1174770,-591360,-1172850&WIDTH=1240&HEIGHT=960&FORMAT=image/png",
+   "what": "Second Military Survey, 1836 to 1852 (CENIA's dates), the frame of W5",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept; 1240 x 960 pixels, 2 m a pixel",
+   "bytes": 2321635,
+   "sha256": "5c167b23c2fad5cecddae266755592cfb8d0531c812a4af63b8a8f47bc517a25"
+  },
+  {
+   "capture": "W5_III.png",
+   "address": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-593840,-1174770,-591360,-1172850&WIDTH=1240&HEIGHT=960&FORMAT=image/png",
+   "what": "Third Military Survey, 1:75,000 special map, an edition with Czech names, printed after 1918, the frame of W5",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept; 1240 x 960 pixels, 2 m a pixel",
+   "bytes": 1786768,
+   "sha256": "0aacc8b17e6d3120b088c454c156346b837dcd6eee4976d7e4360a93858f9852"
+  },
+  {
+   "capture": "W6_II.png",
+   "address": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-579660,-1174900,-577180,-1172980&WIDTH=1240&HEIGHT=960&FORMAT=image/png",
+   "what": "Second Military Survey, 1836 to 1852 (CENIA's dates), the frame of W6",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept; 1240 x 960 pixels, 2 m a pixel",
+   "bytes": 2554482,
+   "sha256": "fc7ac45b54d365951aad32715650b5199ca4c763ac0352ac193c7243e6100e31"
+  },
+  {
+   "capture": "W6_III.png",
+   "address": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-579660,-1174900,-577180,-1172980&WIDTH=1240&HEIGHT=960&FORMAT=image/png",
+   "what": "Third Military Survey, 1:75,000 special map, an edition with Czech names, printed after 1918, the frame of W6",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept; 1240 x 960 pixels, 2 m a pixel",
+   "bytes": 1847033,
+   "sha256": "648591292a20d4eb7f432c53912443628dd39d78c828c1b951a9f19ae5c98e5f"
+  },
+  {
+   "capture": "W7_II.png",
+   "address": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587450,-1175590,-584970,-1173670&WIDTH=1240&HEIGHT=960&FORMAT=image/png",
+   "what": "Second Military Survey, 1836 to 1852 (CENIA's dates), the frame of W7",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept; 1240 x 960 pixels, 2 m a pixel",
+   "bytes": 2250477,
+   "sha256": "d9f2fc199ce77af51114e24ba55722ba350a8e3db0560f6cf4b01ac64fd227e2"
+  },
+  {
+   "capture": "W7_III.png",
+   "address": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587450,-1175590,-584970,-1173670&WIDTH=1240&HEIGHT=960&FORMAT=image/png",
+   "what": "Third Military Survey, 1:75,000 special map, an edition with Czech names, printed after 1918, the frame of W7",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept; 1240 x 960 pixels, 2 m a pixel",
+   "bytes": 1856565,
+   "sha256": "17fcda5505dd858e04428bc713ddf98baf2badca781e76647ddaa60b3dbba08b"
+  },
+  {
+   "capture": "II_7_60_80_blank.png",
+   "address": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/7/60/80.jpgpng",
+   "what": "Second Military Survey, level 7: an empty tile",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept",
+   "bytes": 2184,
+   "sha256": "7455768c304b80204b1b538a73cf259c8b39dc0ed69c5ca5fbff790064d5dbe1"
+  },
+  {
+   "capture": "II_7_61_80.png",
+   "address": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wmts/1.0.0/II_vojenske_mapovani/default/jtsk:epsg:5514/7/61/80.jpgpng",
+   "what": "Second Military Survey, level 7",
+   "how": "a screen picture of the tile or frame as the service sent it, in the session's cloud browser; the service's own file was not kept",
+   "bytes": 261941,
+   "sha256": "1f305dd4a87e185564dbbb3f3bc75f2de4f6f6e1d2f606e73443be0a28b93f7c"
+  },
+  {
+   "capture": "m078_a_dwaroschna-holubitz.png",
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m078",
+   "what": "First Military Survey, Moravia, sheet 78",
+   "how": "a screen picture of a part of the sheet in the holder's viewer, 1480 x 800 pixels (the viewer's small overview covers one corner)",
+   "bytes": 2257533,
+   "sha256": "7f557d0743b411c3bfc2467e6a1022aac8c2d18ca838d6cb252294f1c8248966"
+  },
+  {
+   "capture": "m078_b_dwaroschna.png",
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m078",
+   "what": "First Military Survey, Moravia, sheet 78",
+   "how": "a screen picture of a part of the sheet in the holder's viewer, 1480 x 800 pixels (the viewer's small overview covers one corner)",
+   "bytes": 2446438,
+   "sha256": "261898db76f377d890ed11af23ddb2485c10f09fffe062ae375ead0924e2d9c8"
+  },
+  {
+   "capture": "m078_overview.png",
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m078",
+   "what": "First Military Survey, Moravia, sheet 78",
+   "how": "a screen picture of a part of the sheet in the holder's viewer, 1480 x 800 pixels (the viewer's small overview covers one corner)",
+   "bytes": 1128630,
+   "sha256": "e82f29bbc106708e807c66bec64a0cbf1ed108b4498f9e207f25567da8f9d0a7"
+  },
+  {
+   "capture": "m090_a_turas-rebeschowitz.png",
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m090",
+   "what": "First Military Survey, Moravia, sheet 90",
+   "how": "a screen picture of a part of the sheet in the holder's viewer, 1480 x 800 pixels (the viewer's small overview covers one corner)",
+   "bytes": 1918596,
+   "sha256": "be57b4a2318377059e73e27c016779e93a1cef77e3be9b931ab60a09336662fe"
+  },
+  {
+   "capture": "m090_b_chirlitz-rebeschowitz.png",
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m090",
+   "what": "First Military Survey, Moravia, sheet 90",
+   "how": "a screen picture of a part of the sheet in the holder's viewer, 1480 x 800 pixels (the viewer's small overview covers one corner)",
+   "bytes": 2446733,
+   "sha256": "ac980bd86b9aa2ed3112e81ecdccf431a63a65a86f0d80188f8c7e0a61d4d914"
+  },
+  {
+   "capture": "m091_a_kobelnitz-pratze.png",
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "what": "First Military Survey, Moravia, sheet 91",
+   "how": "a screen picture of a part of the sheet in the holder's viewer, 1480 x 800 pixels (the viewer's small overview covers one corner)",
+   "bytes": 2078262,
+   "sha256": "fb293ba706b2d5b1d779665428c16690045485020847a3f8b3ab792e7f963d4d"
+  },
+  {
+   "capture": "m091_b_telnitz-aujest.png",
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "what": "First Military Survey, Moravia, sheet 91",
+   "how": "a screen picture of a part of the sheet in the holder's viewer, 1480 x 800 pixels (the viewer's small overview covers one corner)",
+   "bytes": 2233167,
+   "sha256": "33446b9401519fb1c3cb66b66564f38596a23d7667526de7fcfe113dce42590f"
+  },
+  {
+   "capture": "m091_c_menitz-neudorf.png",
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "what": "First Military Survey, Moravia, sheet 91",
+   "how": "a screen picture of a part of the sheet in the holder's viewer, 1480 x 800 pixels (the viewer's small overview covers one corner)",
+   "bytes": 2157786,
+   "sha256": "bb3546db7493d2f2baf3c054184b9369f00827b933a3e43aaa5e384e9e2fce23"
+  },
+  {
+   "capture": "m091_d_neudorf-ottnitz.png",
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "what": "First Military Survey, Moravia, sheet 91",
+   "how": "a screen picture of a part of the sheet in the holder's viewer, 1480 x 800 pixels (the viewer's small overview covers one corner)",
+   "bytes": 2257891,
+   "sha256": "9cc9facc2b96362941c30fb1f1b82e361b978a90ceb1e36856af8042608da3ea"
+  },
+  {
+   "capture": "m091_e_milleschowitz-koberschitz.png",
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "what": "First Military Survey, Moravia, sheet 91",
+   "how": "a screen picture of a part of the sheet in the holder's viewer, 1480 x 800 pixels (the viewer's small overview covers one corner)",
+   "bytes": 2339810,
+   "sha256": "4fe91c7783f8207ec937e590c311b1e9ec5fe8a1e7a552db1775afb3a3dccf0e"
+  },
+  {
+   "capture": "m091_f_koberschitz-niskowitz.png",
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "what": "First Military Survey, Moravia, sheet 91",
+   "how": "a screen picture of a part of the sheet in the holder's viewer, 1480 x 800 pixels (the viewer's small overview covers one corner)",
+   "bytes": 2431463,
+   "sha256": "b2787f9713181013a2275d6b893cd83f6ecc53a6dafcccad000553e849076af6"
+  },
+  {
+   "capture": "m091_g_krenowitz-austerlitz.png",
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "what": "First Military Survey, Moravia, sheet 91",
+   "how": "a screen picture of a part of the sheet in the holder's viewer, 1480 x 800 pixels (the viewer's small overview covers one corner)",
+   "bytes": 2375757,
+   "sha256": "dd78188b1a30d81d3215305baa99016f63c9a305acb9455b0e6e61926eac2de4"
+  },
+  {
+   "capture": "plan1806_nw.png",
+   "address": "https://upload.wikimedia.org/wikipedia/commons/6/67/PlanSchlachtAusterlitz.jpg",
+   "what": "Plan der Schlacht von Austerlitz am 2ten December 1805, 1806: a quarter of the picture",
+   "how": "a screen picture at the file's own resolution (2187 x 1690)",
+   "bytes": 2083948,
+   "sha256": "e48300debdae603a3063c4e9cdd3f8aa1717ee9e6935510e37821e23f4336caa"
+  },
+  {
+   "capture": "plan1806_ne.png",
+   "address": "https://upload.wikimedia.org/wikipedia/commons/6/67/PlanSchlachtAusterlitz.jpg",
+   "what": "Plan der Schlacht von Austerlitz am 2ten December 1805, 1806: a quarter of the picture",
+   "how": "a screen picture at the file's own resolution (2187 x 1690)",
+   "bytes": 1946363,
+   "sha256": "02fca03a2558ac2b0de4f84702aa18ff5a8cc950fc49b4ded1d4467216359eef"
+  },
+  {
+   "capture": "plan1806_sw.png",
+   "address": "https://upload.wikimedia.org/wikipedia/commons/6/67/PlanSchlachtAusterlitz.jpg",
+   "what": "Plan der Schlacht von Austerlitz am 2ten December 1805, 1806: a quarter of the picture",
+   "how": "a screen picture at the file's own resolution (2187 x 1690)",
+   "bytes": 2067452,
+   "sha256": "4f0c11c7d594daa1926b43f5f2defdf59ac9361f416da3b92ca6bb310b3f0d20"
+  },
+  {
+   "capture": "plan1806_se.png",
+   "address": "https://upload.wikimedia.org/wikipedia/commons/6/67/PlanSchlachtAusterlitz.jpg",
+   "what": "Plan der Schlacht von Austerlitz am 2ten December 1805, 1806: a quarter of the picture",
+   "how": "a screen picture at the file's own resolution (2187 x 1690)",
+   "bytes": 2008476,
+   "sha256": "4d9af457dc1705795d511fe8bf2f60f1b76f8eec2ac318803340f700c84d0662"
+  }
+ ],
+ "from_the_repository": [
+  {
+   "file": "docs/stage8-evidence/8h/geo/raw/mza/MOR102418250/map.jpg",
+   "what": "the sketch of 1825, Kobelnitz with Puntowitz, whole sheet",
+   "sha256": "6138cbd11ac3bbd3c276a83de8e5259178ce05f0e8fdab08851f80164e9aac5d"
+  },
+  {
+   "file": "docs/stage8-evidence/8h/geo/raw/mza/MOR273018260/map.jpg",
+   "what": "the sketch of 1826, Bosenitz, whole sheet",
+   "sha256": "8a49e5b0aea3d9a3606382c6057be3fc7c287e4f38c256229965ec2d72f7bad8"
+  },
+  {
+   "file": "docs/stage8-evidence/8h/geo/raw/mza/*/little/*.jpg",
+   "what": "the finer pieces the strips were measured on",
+   "sha256": "in docs/stage8-evidence/8h/geo/raw/manifest.json"
+  },
+  {
+   "file": "docs/stage8-evidence/8g/cadastre/kobylnice_A04C_L4_village-north.jpg",
+   "sha256": "5e28a7fad64500115745c9c6358d884c308db016d8f74c2a11d67b49144c806e"
+  },
+  {
+   "file": "docs/stage8-evidence/8g/cadastre/telnice_A02D-A03D_L4_village-rotated37.jpg",
+   "sha256": "fcf51a82dfbbca492e6d9a640ff34c534eddd3ec1c113caa272e9e6cd9fc13cb"
+  }
+ ],
+ "refused_or_not_reached": [
+  {
+   "address": "https://www.mza.cz/indikacniskici/skica/detail/MOR102418250",
+   "answer": "HTTP 403 Forbidden (nginx)",
+   "so": "the finer pieces over W2 and W3 are not read; only the archived whole-sheet pictures"
+  },
+  {
+   "address": "https://geolab.cz/stare-mapy/2vm-mo?list=O_10_II",
+   "answer": "the holder's index: 'list není k dispozici', one of three sheets not found or not scanned",
+   "so": "the missing sheet of the Second Survey is missing at its holder too"
+  },
+  {
+   "address": "https://gallica.bnf.fr/ark:/12148/btv1b7200118d/f1.item",
+   "answer": "HTTP 403 (Cloudflare: you have been blocked)",
+   "so": "Calmet-Beauvoisin's plan of the battle, 1:11,300, catalogued 1805, is not read"
+  },
+  {
+   "address": "https://www.oldmapsonline.org/en/Sokolnice",
+   "answer": "its viewer needs WebGL, which the browser here lacks, and its pages ask not to be harvested",
+   "so": "used only as far as a web search showed its titles"
+  },
+  {
+   "address": "https://archive.org/stream/10011828bsb/10011828bsb_djvu.txt",
+   "answer": "not opened: the session's permission for the address was not given in time",
+   "so": "Wolny 1837 was not searched for a wood or vines by Rebeschowitz"
+  },
+  {
+   "address": "gis.cenia.cz from the shell",
+   "answer": "refused by this session's own network settings, not by the site",
+   "so": "its pictures were opened in the cloud browser"
+  }
+ ]
+}

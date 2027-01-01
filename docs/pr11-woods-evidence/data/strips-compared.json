@@ -1,0 +1,789 @@
+{
+ "what": "the strips' widths by two readers that did not see each other's numbers; widths in metres, square to the strip",
+ "blocks": {
+  "K1": {
+   "place": "Kobelnitz",
+   "block": "north of the village",
+   "first": {
+    "n": 11,
+    "median": 15.2,
+    "middle_half": [
+     14.1,
+     15.9
+    ],
+    "range": [
+     8.3,
+     16.5
+    ],
+    "half_the_ground_in_strips_up_to": 15.3,
+    "under_12": 0.182,
+    "12_to_22": 0.818,
+    "over_22": 0.0
+   },
+   "second": {
+    "n": 10,
+    "median": 14.9,
+    "middle_half": [
+     14.0,
+     15.7
+    ],
+    "range": [
+     7.2,
+     16.4
+    ],
+    "half_the_ground_in_strips_up_to": 15.0,
+    "under_12": 0.1,
+    "12_to_22": 0.9,
+    "over_22": 0.0
+   }
+  },
+  "K2": {
+   "place": "Kobelnitz",
+   "block": "east of the village",
+   "first": {
+    "n": 5,
+    "median": 36.9,
+    "middle_half": [
+     33.3,
+     37.6
+    ],
+    "range": [
+     22.4,
+     63.8
+    ],
+    "half_the_ground_in_strips_up_to": 37.6,
+    "under_12": 0.0,
+    "12_to_22": 0.0,
+    "over_22": 1.0
+   },
+   "second": {
+    "n": 4,
+    "median": 37.1,
+    "middle_half": [
+     33.0,
+     44.5
+    ],
+    "range": [
+     22.6,
+     64.5
+    ],
+    "half_the_ground_in_strips_up_to": 37.8,
+    "under_12": 0.0,
+    "12_to_22": 0.0,
+    "over_22": 1.0
+   }
+  },
+  "T1": {
+   "place": "Telnitz",
+   "block": "Draka, east of the village",
+   "first": {
+    "n": 18,
+    "median": 17.4,
+    "middle_half": [
+     15.7,
+     19.6
+    ],
+    "range": [
+     11.9,
+     22.1
+    ],
+    "half_the_ground_in_strips_up_to": 18.1,
+    "under_12": 0.056,
+    "12_to_22": 0.889,
+    "over_22": 0.056
+   },
+   "second": {
+    "n": 18,
+    "median": 17.2,
+    "middle_half": [
+     16.1,
+     19.8
+    ],
+    "range": [
+     13.0,
+     21.9
+    ],
+    "half_the_ground_in_strips_up_to": 18.2,
+    "under_12": 0.0,
+    "12_to_22": 1.0,
+    "over_22": 0.0
+   }
+  },
+  "T2": {
+   "place": "Telnitz",
+   "block": "west of the brook",
+   "first": {
+    "n": 8,
+    "median": 23.4,
+    "middle_half": [
+     19.0,
+     25.2
+    ],
+    "range": [
+     9.6,
+     33.1
+    ],
+    "half_the_ground_in_strips_up_to": 24.0,
+    "under_12": 0.125,
+    "12_to_22": 0.25,
+    "over_22": 0.625
+   },
+   "second": {
+    "n": 10,
+    "median": 22.7,
+    "middle_half": [
+     20.1,
+     24.2
+    ],
+    "range": [
+     9.9,
+     38.3
+    ],
+    "half_the_ground_in_strips_up_to": 23.9,
+    "under_12": 0.1,
+    "12_to_22": 0.3,
+    "over_22": 0.6
+   }
+  },
+  "T3": {
+   "place": "Telnitz",
+   "block": "green strips south-west of the village (gardens or meadow, not ploughland)",
+   "first": {
+    "n": 8,
+    "median": 26.4,
+    "middle_half": [
+     18.5,
+     30.6
+    ],
+    "range": [
+     13.3,
+     32.9
+    ],
+    "half_the_ground_in_strips_up_to": 27.4,
+    "under_12": 0.0,
+    "12_to_22": 0.375,
+    "over_22": 0.625
+   },
+   "second": {
+    "n": 9,
+    "median": 24.9,
+    "middle_half": [
+     20.5,
+     30.2
+    ],
+    "range": [
+     11.9,
+     36.6
+    ],
+    "half_the_ground_in_strips_up_to": 25.5,
+    "under_12": 0.111,
+    "12_to_22": 0.222,
+    "over_22": 0.667
+   }
+  },
+  "K3": {
+   "place": "Kobelnitz",
+   "block": "Za Owczirnau, south-east of the village",
+   "first": {
+    "n": 18,
+    "median": 14.4,
+    "middle_half": [
+     11.4,
+     32.2
+    ],
+    "range": [
+     8.7,
+     41.9
+    ],
+    "half_the_ground_in_strips_up_to": 31.4,
+    "under_12": 0.389,
+    "12_to_22": 0.222,
+    "over_22": 0.389
+   },
+   "second": {
+    "n": 20,
+    "median": 13.2,
+    "middle_half": [
+     11.0,
+     31.4
+    ],
+    "range": [
+     8.5,
+     41.9
+    ],
+    "half_the_ground_in_strips_up_to": 31.0,
+    "under_12": 0.4,
+    "12_to_22": 0.25,
+    "over_22": 0.35
+   }
+  },
+  "B1": {
+   "place": "Bosenitz",
+   "block": "Za Kostelem (III), south of the highway",
+   "first": {
+    "n": 42,
+    "median": 8.5,
+    "middle_half": [
+     7.5,
+     10.8
+    ],
+    "range": [
+     4.1,
+     25.4
+    ],
+    "half_the_ground_in_strips_up_to": 10.1,
+    "under_12": 0.762,
+    "12_to_22": 0.19,
+    "over_22": 0.048
+   },
+   "second": {
+    "n": 44,
+    "median": 9.0,
+    "middle_half": [
+     8.1,
+     10.7
+    ],
+    "range": [
+     4.7,
+     25.0
+    ],
+    "half_the_ground_in_strips_up_to": 10.2,
+    "under_12": 0.773,
+    "12_to_22": 0.182,
+    "over_22": 0.045
+   }
+  },
+  "B2": {
+   "place": "Bosenitz",
+   "block": "V Studinky (II)",
+   "first": {
+    "n": 19,
+    "median": 9.8,
+    "middle_half": [
+     7.6,
+     11.9
+    ],
+    "range": [
+     5.1,
+     20.2
+    ],
+    "half_the_ground_in_strips_up_to": 10.8,
+    "under_12": 0.789,
+    "12_to_22": 0.211,
+    "over_22": 0.0
+   },
+   "second": {
+    "n": 20,
+    "median": 9.0,
+    "middle_half": [
+     8.1,
+     10.8
+    ],
+    "range": [
+     5.6,
+     21.2
+    ],
+    "half_the_ground_in_strips_up_to": 9.7,
+    "under_12": 0.85,
+    "12_to_22": 0.15,
+    "over_22": 0.0
+   }
+  },
+  "B3": {
+   "place": "Bosenitz",
+   "block": "Zadny Smolesy (V), between the numbering and the track",
+   "first": {
+    "n": 24,
+    "median": 5.8,
+    "middle_half": [
+     4.7,
+     6.9
+    ],
+    "range": [
+     3.6,
+     10.5
+    ],
+    "half_the_ground_in_strips_up_to": 6.1,
+    "under_12": 1.0,
+    "12_to_22": 0.0,
+    "over_22": 0.0
+   },
+   "second": {
+    "n": 25,
+    "median": 5.8,
+    "middle_half": [
+     5.4,
+     6.5
+    ],
+    "range": [
+     4.6,
+     11.2
+    ],
+    "half_the_ground_in_strips_up_to": 6.0,
+    "under_12": 1.0,
+    "12_to_22": 0.0,
+    "over_22": 0.0
+   }
+  },
+  "B4": {
+   "place": "Bosenitz",
+   "block": "Przedny Dily (IV)",
+   "first": {
+    "n": 23,
+    "median": 14.0,
+    "middle_half": [
+     12.2,
+     15.8
+    ],
+    "range": [
+     7.2,
+     30.7
+    ],
+    "half_the_ground_in_strips_up_to": 15.1,
+    "under_12": 0.261,
+    "12_to_22": 0.696,
+    "over_22": 0.043
+   },
+   "second": {
+    "n": 24,
+    "median": 14.2,
+    "middle_half": [
+     13.4,
+     15.9
+    ],
+    "range": [
+     11.0,
+     30.0
+    ],
+    "half_the_ground_in_strips_up_to": 15.1,
+    "under_12": 0.083,
+    "12_to_22": 0.75,
+    "over_22": 0.167
+   }
+  },
+  "B5": {
+   "place": "Bosenitz",
+   "block": "Przedj Smolesy (VI), south of the highway, west edge",
+   "first": {
+    "n": 18,
+    "median": 5.2,
+    "middle_half": [
+     4.0,
+     6.9
+    ],
+    "range": [
+     3.6,
+     10.8
+    ],
+    "half_the_ground_in_strips_up_to": 6.1,
+    "under_12": 1.0,
+    "12_to_22": 0.0,
+    "over_22": 0.0
+   },
+   "second": {
+    "n": 22,
+    "median": 4.6,
+    "middle_half": [
+     4.1,
+     6.6
+    ],
+    "range": [
+     2.7,
+     8.3
+    ],
+    "half_the_ground_in_strips_up_to": 4.8,
+    "under_12": 1.0,
+    "12_to_22": 0.0,
+    "over_22": 0.0
+   }
+  },
+  "S1": {
+   "place": "Sokolnitz",
+   "block": "Schlapanska trat (I), east part",
+   "first": {
+    "n": 38,
+    "median": 16.9,
+    "middle_half": [
+     13.3,
+     21.9
+    ],
+    "range": [
+     10.5,
+     34.0
+    ],
+    "half_the_ground_in_strips_up_to": 19.1,
+    "under_12": 0.184,
+    "12_to_22": 0.553,
+    "over_22": 0.263
+   },
+   "second": {
+    "n": 40,
+    "median": 16.1,
+    "middle_half": [
+     13.8,
+     20.6
+    ],
+    "range": [
+     10.3,
+     33.5
+    ],
+    "half_the_ground_in_strips_up_to": 18.0,
+    "under_12": 0.15,
+    "12_to_22": 0.6,
+    "over_22": 0.25
+   }
+  },
+  "S2": {
+   "place": "Sokolnitz",
+   "block": "Schlapanska trat (I), west part",
+   "first": {
+    "n": 25,
+    "median": 11.9,
+    "middle_half": [
+     10.9,
+     14.8
+    ],
+    "range": [
+     9.4,
+     22.4
+    ],
+    "half_the_ground_in_strips_up_to": 12.6,
+    "under_12": 0.52,
+    "12_to_22": 0.44,
+    "over_22": 0.04
+   },
+   "second": {
+    "n": 27,
+    "median": 11.5,
+    "middle_half": [
+     11.1,
+     16.4
+    ],
+    "range": [
+     10.0,
+     21.5
+    ],
+    "half_the_ground_in_strips_up_to": 12.2,
+    "under_12": 0.593,
+    "12_to_22": 0.407,
+    "over_22": 0.0
+   }
+  },
+  "S3": {
+   "place": "Sokolnitz",
+   "block": "Mala trat (XII)",
+   "first": {
+    "n": 30,
+    "median": 8.6,
+    "middle_half": [
+     6.4,
+     13.1
+    ],
+    "range": [
+     4.4,
+     19.1
+    ],
+    "half_the_ground_in_strips_up_to": 11.8,
+    "under_12": 0.7,
+    "12_to_22": 0.3,
+    "over_22": 0.0
+   },
+   "second": {
+    "n": 33,
+    "median": 8.1,
+    "middle_half": [
+     5.9,
+     11.6
+    ],
+    "range": [
+     4.6,
+     18.5
+    ],
+    "half_the_ground_in_strips_up_to": 11.3,
+    "under_12": 0.788,
+    "12_to_22": 0.212,
+    "over_22": 0.0
+   }
+  },
+  "KW1": {
+   "place": "Kowalowitz",
+   "block": "W Znanowi, by the post house",
+   "first": {
+    "n": 24,
+    "median": 11.2,
+    "middle_half": [
+     10.2,
+     17.1
+    ],
+    "range": [
+     9.0,
+     39.2
+    ],
+    "half_the_ground_in_strips_up_to": 12.4,
+    "under_12": 0.667,
+    "12_to_22": 0.167,
+    "over_22": 0.167
+   },
+   "second": {
+    "n": 26,
+    "median": 11.1,
+    "middle_half": [
+     10.4,
+     16.9
+    ],
+    "range": [
+     9.5,
+     39.1
+    ],
+    "half_the_ground_in_strips_up_to": 12.2,
+    "under_12": 0.654,
+    "12_to_22": 0.192,
+    "over_22": 0.154
+   }
+  }
+ },
+ "places": {
+  "Kobelnitz": {
+   "first": {
+    "n": 34,
+    "median": 15.6,
+    "middle_half": [
+     12.1,
+     32.2
+    ],
+    "range": [
+     8.3,
+     63.8
+    ],
+    "half_the_ground_in_strips_up_to": 31.4,
+    "under_12": 0.265,
+    "12_to_22": 0.382,
+    "over_22": 0.353
+   },
+   "second": {
+    "n": 34,
+    "median": 15.2,
+    "middle_half": [
+     11.7,
+     31.0
+    ],
+    "range": [
+     7.2,
+     64.5
+    ],
+    "half_the_ground_in_strips_up_to": 30.9,
+    "under_12": 0.265,
+    "12_to_22": 0.412,
+    "over_22": 0.324
+   }
+  },
+  "Telnitz": {
+   "first": {
+    "n": 26,
+    "median": 18.4,
+    "middle_half": [
+     15.7,
+     21.5
+    ],
+    "range": [
+     9.6,
+     33.1
+    ],
+    "half_the_ground_in_strips_up_to": 19.8,
+    "under_12": 0.077,
+    "12_to_22": 0.692,
+    "over_22": 0.231
+   },
+   "second": {
+    "n": 28,
+    "median": 19.6,
+    "middle_half": [
+     16.1,
+     21.9
+    ],
+    "range": [
+     9.9,
+     38.3
+    ],
+    "half_the_ground_in_strips_up_to": 19.9,
+    "under_12": 0.036,
+    "12_to_22": 0.75,
+    "over_22": 0.214
+   }
+  },
+  "Bosenitz": {
+   "first": {
+    "n": 126,
+    "median": 8.2,
+    "middle_half": [
+     6.1,
+     11.9
+    ],
+    "range": [
+     3.6,
+     30.7
+    ],
+    "half_the_ground_in_strips_up_to": 10.8,
+    "under_12": 0.754,
+    "12_to_22": 0.222,
+    "over_22": 0.024
+   },
+   "second": {
+    "n": 135,
+    "median": 8.5,
+    "middle_half": [
+     5.8,
+     12.2
+    ],
+    "range": [
+     2.7,
+     30.0
+    ],
+    "half_the_ground_in_strips_up_to": 11.0,
+    "under_12": 0.741,
+    "12_to_22": 0.215,
+    "over_22": 0.044
+   }
+  },
+  "Sokolnitz": {
+   "first": {
+    "n": 93,
+    "median": 13.0,
+    "middle_half": [
+     10.5,
+     17.7
+    ],
+    "range": [
+     4.4,
+     34.0
+    ],
+    "half_the_ground_in_strips_up_to": 16.3,
+    "under_12": 0.441,
+    "12_to_22": 0.441,
+    "over_22": 0.118
+   },
+   "second": {
+    "n": 100,
+    "median": 12.1,
+    "middle_half": [
+     10.8,
+     17.7
+    ],
+    "range": [
+     4.6,
+     33.5
+    ],
+    "half_the_ground_in_strips_up_to": 16.1,
+    "under_12": 0.48,
+    "12_to_22": 0.42,
+    "over_22": 0.1
+   }
+  },
+  "Kowalowitz": {
+   "first": {
+    "n": 24,
+    "median": 11.2,
+    "middle_half": [
+     10.2,
+     17.1
+    ],
+    "range": [
+     9.0,
+     39.2
+    ],
+    "half_the_ground_in_strips_up_to": 12.4,
+    "under_12": 0.667,
+    "12_to_22": 0.167,
+    "over_22": 0.167
+   },
+   "second": {
+    "n": 26,
+    "median": 11.1,
+    "middle_half": [
+     10.4,
+     16.9
+    ],
+    "range": [
+     9.5,
+     39.1
+    ],
+    "half_the_ground_in_strips_up_to": 12.2,
+    "under_12": 0.654,
+    "12_to_22": 0.192,
+    "over_22": 0.154
+   }
+  }
+ },
+ "all_fields": {
+  "first": {
+   "n": 303,
+   "median": 11.8,
+   "middle_half": [
+    8.2,
+    16.6
+   ],
+   "range": [
+    3.6,
+    63.8
+   ],
+   "half_the_ground_in_strips_up_to": 15.8,
+   "under_12": 0.538,
+   "12_to_22": 0.343,
+   "over_22": 0.119
+  },
+  "second": {
+   "n": 323,
+   "median": 11.4,
+   "middle_half": [
+    8.1,
+    17.1
+   ],
+   "range": [
+    2.7,
+    64.5
+   ],
+   "half_the_ground_in_strips_up_to": 16.0,
+   "under_12": 0.542,
+   "12_to_22": 0.344,
+   "over_22": 0.115
+  }
+ },
+ "block_medians": {
+  "first": [
+   5.2,
+   5.8,
+   8.5,
+   8.6,
+   9.8,
+   11.2,
+   11.9,
+   14.0,
+   14.4,
+   15.2,
+   16.9,
+   17.4,
+   23.4,
+   36.9
+  ],
+  "second": [
+   4.6,
+   5.8,
+   8.1,
+   9.0,
+   9.0,
+   11.1,
+   11.5,
+   13.2,
+   14.2,
+   14.9,
+   16.1,
+   17.2,
+   22.7,
+   37.1
+  ]
+ },
+ "median_of_block_medians": {
+  "first": 12.9,
+  "second": 12.3
+ }
+}

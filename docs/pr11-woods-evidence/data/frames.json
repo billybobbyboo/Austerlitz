@@ -1,0 +1,14 @@
+{
+ "what": "the map frames read for the seven woods: one box a wood in EPSG:5514 (S-JTSK / Krovak East North), 1240 x 960 pixels at 2 m a pixel, the same box on both surveys",
+ "address": "https://gis.cenia.cz/mapcache/{S}_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS={S}_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX={box}&WIDTH=1240&HEIGHT=960&FORMAT=image/png",
+ "surveys": {"II": "Second Military Survey, 1836 to 1852 (CENIA's dates)", "III": "Third Military Survey, 1:75,000 special map, an edition with Czech names, printed after 1918"},
+ "boxes": {
+  "W1": [-596360,-1170800,-593880,-1168880],
+  "W2": [-590100,-1168580,-587620,-1166660],
+  "W3": [-587550,-1163150,-585070,-1161230],
+  "W4": [-582090,-1168550,-579610,-1166630],
+  "W5": [-593840,-1174770,-591360,-1172850],
+  "W6": [-579660,-1174900,-577180,-1172980],
+  "W7": [-587450,-1175590,-584970,-1173670]
+ }
+}
