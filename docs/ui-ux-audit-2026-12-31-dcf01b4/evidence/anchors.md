@@ -1,0 +1,8 @@
+Scoring anchors, fixed 2027-01-01 00:45 UTC. Seen before fixing: desktop stills of A and B at 08:45 to 09:00 and the baseline's. Not seen: every phone still, 10:30, the other phases, the motion traces, the frame costs, the combination.
+Each dimension 0 to 4; the total is the weighted mean out of 100.
+Tactical comprehension (30). Five yes/no questions per still, read from the picture with its names, caption and rail ignored: attacker named, in the free map, its block at least 24 px on both sides; defender the same; direction drawn (arrow or trail of 40 px or more in the free map); the high ground in the free map AND named; the objective named. Score = 4 x share of yes over the stills.
+Continuity (25). Four parts, one point each, over 08:40 to 09:05 and the ten phase views: the cast's names on screen at least 95% of frames; label jumps at most 2 a second; names appearing or vanishing at most 4 a second; the heading changes by at most 30 degrees between neighbouring phases. Half a point within twice the limit.
+Historical honesty (20). One point each: every drawn name keeps its grade; an event keeps its "disputed/interval/reconstruction" words; formations not named stay drawn with their side; nothing drawn that the data does not hold or that reads as a plan. 
+Visual distinction (15). Share of the free map the lead cast's box fills, as a proxy: under 10% 0, 10-15% 1, 15-25% 2, 25-35% 3, over 35% 4. (A picture's beauty is a judgement and is given in words, not scored.)
+Performance (10). Median software frame against the baseline at the same clock: at most 1.05 4, 1.15 3, 1.3 2, 1.5 1, else 0. Says nothing about a real GPU.
+Reject outright: hides a grade or a dispute, removes the only way to something, moves data, or breaks a hard constraint.

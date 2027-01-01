@@ -1,5 +1,14 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · An independent audit of the interface, the cartography and the picture, with a roadmap (documents only)
+
+**Status: #142.** It starts from `main` with #141 merged (`dcf01b4`). The owner asked for an independent audit with an implementation roadmap, and for nothing to be implemented. Only `docs/ui-ux-audit-2026-12-31-dcf01b4/` and this entry are added; the page, its sources, the tests and every recorded number are as they were.
+
+- **What it says.** The reconstruction and its evidence trail hold up. The camera and the labels do not: from 09:30 to 14:30 five phase views look past the fighting, Play backs away from the assault as it starts, and 15 to 47 labels stand on the map at once. Two directions were tried on the real page as scripts laid over it, and a combination of them is recommended. The roadmap has seven pull requests, each its own decision for the owner; the first three have prompts ready to use.
+- **Verified** (Chromium 159 here; the finished full visual run of this same page on GitHub's 141): the build is byte for byte the committed one and the public page; `npm test`, `check:data`, `check:chronology` and `check:baseline` pass.
+- **Not verified**: no person, real phone, real graphics card or screen reader was used. The prototypes ran on software drawing only. Nothing in the roadmap is begun.
+- **Build**: unchanged, `austerlitz-command-map.html` 3,597,303 bytes, md5 `e96731460cf39c6bdc05638c88185f37`.
+
 ## 2026-12 · A card says "Doing now" and gives an objective only while they hold
 
 **Status: #141.** It starts from `main` with #140 merged (`6a60d95`). The owner's "Yes" of 31 December 2026, twice, to rows 12 and 13 of the release audit (`docs/release-audit-2026-12/README.md`): show an objective only during the hours it was written for; and put words of an earlier hour under that hour, not under "Doing now". **Presentation only**: no data, text, position, grade, hour or limit changes; `check:data`'s reference stays `archive/release-audit-5b60c729.html`.
