@@ -1,0 +1,95 @@
+{
+ "what": "control points for placing the seven outlines on the First Military Survey (sheets 78, 90 and 91 of Moravia). px: the place in a capture of geolab.cz's viewer (origin: the capture's top left corner); joins: each capture's origin in its sheet's frame, from the viewer's own pans (checked by matching features where captures overlap). at: WGS 84 [lat, lon] (RUIAN buildings of docs/stage8-evidence/8h/geo/README.md section 5, or geo.js GEOREF.GT) or EPSG:5514 [E, N] read on the Third Survey's map at 8 m a pixel (a village's middle, +-60 m). A village's middle on a hand-drawn sheet is good to about 50 to 100 m",
+ "sheets": {
+  "91": {
+   "captures": {
+    "m091_a_kobelnitz-pratze": [0,0],
+    "m091_b_telnitz-aujest": [0,860],
+    "m091_c_menitz-neudorf": [0,1540],
+    "m091_d_neudorf-ottnitz": [740,1540],
+    "m091_e_milleschowitz-koberschitz": [1780,1340],
+    "m091_f_koberschitz-niskowitz": [2480,1400],
+    "m091_g_krenowitz-austerlitz": [1580,110]
+   },
+   "points": [
+    {"n": "Kobelnitz, village", "c": "m091_a_kobelnitz-pratze", "px": [372,400], "wgs": [49.138134,16.73193]},
+    {"n": "Puntowitz, village", "c": "m091_a_kobelnitz-pratze", "px": [705,122], "wgs": [49.152257,16.742391]},
+    {"n": "Pratze, church", "c": "m091_a_kobelnitz-pratze", "px": [955,460], "wgs": [49.137777,16.764355]},
+    {"n": "Sokolnitz, castle", "c": "m091_a_kobelnitz-pratze", "px": [210,778], "wgs": [49.119172,16.726282]},
+    {"n": "Sokolnitz, village", "c": "m091_b_telnitz-aujest", "px": [130,155], "wgs": [49.114041,16.721233]},
+    {"n": "Telnitz, church", "c": "m091_b_telnitz-aujest", "px": [342,412], "wgs": [49.102113,16.718287]},
+    {"n": "St Anthony, chapel", "c": "m091_b_telnitz-aujest", "px": [757,222], "wgs": [49.108974,16.75685]},
+    {"n": "Aujest, church", "c": "m091_b_telnitz-aujest", "px": [823,342], "wgs": [49.104498,16.756527]},
+    {"n": "Klein Hostieradek, village", "c": "m091_b_telnitz-aujest", "px": [1110,85], "wgs": [49.117751,16.784406]},
+    {"n": "Satschan, village", "c": "m091_b_telnitz-aujest", "px": [660,725], "wgs": [49.087986,16.733849]},
+    {"n": "Menitz, village", "c": "m091_c_menitz-neudorf", "px": [65,255], "wgs": [49.082495,16.694343]},
+    {"n": "Silberne Kugel, inn", "c": "m091_c_menitz-neudorf", "px": [1230,37], "jtsk": [-585964,-1173300]},
+    {"n": "Ottnitz, village", "c": "m091_d_neudorf-ottnitz", "px": [935,400], "jtsk": [-584380,-1174380]},
+    {"n": "Scharatitz, village", "c": "m091_b_telnitz-aujest", "px": [1410,235], "jtsk": [-584940,-1170940]},
+    {"n": "Milleschowitz, village", "c": "m091_e_milleschowitz-koberschitz", "px": [485,620], "jtsk": [-581620,-1175140]},
+    {"n": "Koberschitz, village", "c": "m091_f_koberschitz-niskowitz", "px": [410,530], "jtsk": [-579260,-1174380]},
+    {"n": "Niskowitz, village", "c": "m091_f_koberschitz-niskowitz", "px": [790,225], "jtsk": [-577820,-1172540]},
+    {"n": "Krenowitz, church", "c": "m091_g_krenowitz-austerlitz", "px": [366,620], "wgs": [49.140967,16.828778]},
+    {"n": "Austerlitz, chateau", "c": "m091_g_krenowitz-austerlitz", "px": [1015,347], "wgs": [49.154794,16.874864]}
+   ]
+  },
+  "90": {
+   "captures": {
+    "m090_a_turas-rebeschowitz": [0,0]
+   },
+   "points": [
+    {"n": "Turas, village", "c": "m090_a_turas-rebeschowitz", "px": [600,172], "wgs": [49.147242,16.662997]},
+    {"n": "Chirlitz, village", "c": "m090_a_turas-rebeschowitz", "px": [465,300], "jtsk": [-595600,-1167920]},
+    {"n": "Medritz, town", "c": "m090_a_turas-rebeschowitz", "px": [140,320], "jtsk": [-598280,-1168200]},
+    {"n": "Poppowitz, village", "c": "m090_a_turas-rebeschowitz", "px": [230,575], "jtsk": [-598560,-1170600]},
+    {"n": "Rebeschowitz, village", "c": "m090_a_turas-rebeschowitz", "px": [450,583], "jtsk": [-597240,-1170880]}
+   ]
+  },
+  "78": {
+   "captures": {
+    "m078_a_dwaroschna-holubitz": [0,0]
+   },
+   "points": [
+    {"n": "Dwaroschna (Bosenitz), church", "c": "m078_a_dwaroschna-holubitz", "px": [770,377], "wgs": [49.190328,16.775753]},
+    {"n": "Santon, chapel Maria Schnee", "c": "m078_a_dwaroschna-holubitz", "px": [585,440], "wgs": [49.188388,16.763744]},
+    {"n": "Belatitz (Velatice), village", "c": "m078_a_dwaroschna-holubitz", "px": [312,147], "jtsk": [-587620,-1161620]},
+    {"n": "Siwitz (Sivice), village", "c": "m078_a_dwaroschna-holubitz", "px": [740,65], "jtsk": [-585340,-1161140]},
+    {"n": "Kritschen (Podoli), village", "c": "m078_a_dwaroschna-holubitz", "px": [40,410], "jtsk": [-589560,-1162060]},
+    {"n": "Kowalowitz, village", "c": "m078_a_dwaroschna-holubitz", "px": [1385,25], "wgs": [49.204721,16.81914]},
+    {"n": "Holubitz, chapel", "c": "m078_a_dwaroschna-holubitz", "px": [1215,785], "wgs": [49.177748,16.81219]}
+   ]
+  },
+  "1806": {
+   "what": "Plan der Schlacht von Austerlitz am 2ten December 1805, in Materialien zu der Geschichte der Schlacht bei Austerlitz, 1806; pixels of Wikimedia Commons' picture, 2187 x 1690",
+   "captures": {
+    "plan1806_full": [0,0]
+   },
+   "points": [
+    {"n": "Turas", "c": "plan1806_full", "px": [299,736], "wgs": [49.147242,16.662997]},
+    {"n": "Rebeschowitz", "c": "plan1806_full", "px": [270,940], "jtsk": [-597240,-1170880]},
+    {"n": "Chirlitz", "c": "plan1806_full", "px": [190,846], "jtsk": [-595600,-1167920]},
+    {"n": "Telnitz", "c": "plan1806_full", "px": [663,1067], "wgs": [49.101969,16.71785]},
+    {"n": "Sokolnitz", "c": "plan1806_full", "px": [660,921], "wgs": [49.11402,16.721665]},
+    {"n": "Menitz", "c": "plan1806_full", "px": [697,1203], "wgs": [49.082495,16.694343]},
+    {"n": "Satschan", "c": "plan1806_full", "px": [919,1130], "wgs": [49.087986,16.733849]},
+    {"n": "Aujest", "c": "plan1806_full", "px": [929,1006], "wgs": [49.104448,16.757474]},
+    {"n": "Kobelnitz", "c": "plan1806_full", "px": [650,849], "wgs": [49.138134,16.73193]},
+    {"n": "Puntowitz", "c": "plan1806_full", "px": [707,729], "wgs": [49.152257,16.742391]},
+    {"n": "Pratzen", "c": "plan1806_full", "px": [841,860], "wgs": [49.141161,16.765498]},
+    {"n": "Krzenowitz", "c": "plan1806_full", "px": [1225,849], "wgs": [49.142261,16.829426]},
+    {"n": "Austerlitz", "c": "plan1806_full", "px": [1534,853], "wgs": [49.153354,16.876598]},
+    {"n": "Ottnitz", "c": "plan1806_full", "px": [1283,1378], "jtsk": [-584380,-1174380]},
+    {"n": "Milleschowitz", "c": "plan1806_full", "px": [1422,1263], "jtsk": [-581620,-1175140]},
+    {"n": "Koberschitz", "c": "plan1806_full", "px": [1652,1250], "jtsk": [-579260,-1174380]},
+    {"n": "Niskowitz", "c": "plan1806_full", "px": [1742,1159], "jtsk": [-577820,-1172540]},
+    {"n": "Bosenitz od. Dwaroschna", "c": "plan1806_full", "px": [955,359], "wgs": [49.19187,16.771563]},
+    {"n": "Belatitz", "c": "plan1806_full", "px": [787,178], "jtsk": [-587620,-1161620]},
+    {"n": "Kowalowitz", "c": "plan1806_full", "px": [1191,211], "wgs": [49.204721,16.81914]},
+    {"n": "Holubitz", "c": "plan1806_full", "px": [1159,532], "wgs": [49.177588,16.812243]},
+    {"n": "Kritschen", "c": "plan1806_full", "px": [644,353], "jtsk": [-589560,-1162060]},
+    {"n": "Blasowitz", "c": "plan1806_full", "px": [974,627], "wgs": [49.165785,16.786216]},
+    {"n": "Scharatitz", "c": "plan1806_full", "px": [1159,989], "jtsk": [-584940,-1170940]}
+   ]
+  }
+ }
+}

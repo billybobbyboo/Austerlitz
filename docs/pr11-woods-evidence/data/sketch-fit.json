@@ -1,0 +1,46 @@
+{
+ "MOR102418250": {
+  "title": "Kobelnitz samt Enclave Puntowitz, 1825",
+  "px_per_m_level4": 2.79,
+  "turn_deg": 0.08,
+  "origin_px": [
+   114.53,
+   278.1
+  ],
+  "origin_wgs84": [
+   49.119172,
+   16.726282
+  ],
+  "m_per_px": 17.2,
+  "samples": 853,
+  "samples_with_an_edge": 851,
+  "residual_m": {
+   "median_signed": -3.0,
+   "median_abs": 27.0,
+   "p75_abs": 54.0,
+   "p90_abs": 93.0
+  }
+ },
+ "MOR273018260": {
+  "title": "Bosenitz (Tvarožná), 1826",
+  "px_per_m_level4": 2.766,
+  "turn_deg": -0.94,
+  "origin_px": [
+   144.25,
+   245.5
+  ],
+  "origin_wgs84": [
+   49.19187,
+   16.771563
+  ],
+  "m_per_px": 17.35,
+  "samples": 653,
+  "samples_with_an_edge": 649,
+  "residual_m": {
+   "median_signed": -3.0,
+   "median_abs": 21.0,
+   "p75_abs": 39.0,
+   "p90_abs": 87.0
+  }
+ }
+}

@@ -2,7 +2,7 @@
 
 ## 2027-01 · The way in: the first card keeps its buttons in sight, and a key that scrolls text scrolls its text
 
-**Status: #144.** It starts from `main` with #143 merged (`7f8e754`). The owner's "Start on PR 0" of 1 January 2027: PR 0 of `docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md`, its findings F-29 and F-30, nothing else of the roadmap. **Interface only**: no data, text on the card, position, hour, camera or limit changes; `check:data`'s reference stays `archive/release-audit-5b60c729.html`.
+**Status: #144.** It starts from `main` with #143 merged (`7f8e754`); `main` with #145 (`be31705`) is merged in. The owner's "Start on PR 0" of 1 January 2027: PR 0 of `docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md`, its findings F-29 and F-30, nothing else of the roadmap. **Interface only**: no data, text on the card, position, hour, camera or limit changes; `check:data`'s reference stays `archive/release-audit-5b60c729.html`.
 
 **The buttons (F-29)**
 
@@ -25,6 +25,20 @@
 - **Verified** (Chromium 159 here): `npm test` (all nine suites), `check:data` (143 of 143 identical), `check:chronology` (0 errors), `check:baseline` (moved to this build), the whole block `ux4` and the block `smallwin`, and the eight negative controls. The first frame's free shares and light are as they were recorded. `check:contrast`, `check:selftest` and the full visual check are GitHub's to run on this pull request.
 - **Not verified**: no real phone, no person and no screen reader. The phones here are emulated. Safari was not run.
 - **Build**: `austerlitz-command-map.html` 3,601,527 bytes, md5 `66f19b10b55d4a6a2384e18be401f161`. Pictures before and after: `docs/pr0-way-in/README.md`.
+
+## 2027-01 · The woods, the field strips and the pheasantry's trees read in the maps and the books (documents only)
+
+**Status: #145.** It starts from `main` with #143 merged (`7f8e754`). The reading part of PR 11 of `docs/ui-ux-audit-2026-12-31-dcf01b4/GRAPHICS.md` (F-43 to F-45), and nothing else. Only `docs/pr11-woods-evidence/` (new), section S21 at the end of `docs/step4-evidence/readings.md` (26 entries; no existing entry touched) and this entry are added; the page, its sources, the tests and every recorded number are as they were. **Nothing is decided**: the table for the owner is at the end of `docs/pr11-woods-evidence/README.md`.
+
+- **What was read.** The seven woods of `WOODS` that name no source, as the landscape draws them, on the First Military Survey (1764-83, sheets 78, 90 and 91; not reached in October), the Second (1836-52), the Third (an edition printed after 1918), the sketches of 1825 for Kobelnitz and of 1826 for Bosenitz, and the plan of 1806 in the *Materialien*. Every map and every measurement twice, the second time by a reader that saw only the pictures; where the two differ, both stand.
+- **The woods.** No survey read has a wood at six of the seven. At the far-eastern one nine tenths are open and the south-eastern corner lies on the edge of a real great wood (9% of the outline in 1836-52). West of the plateau: an open slope with a brook in 1764-83, arable and meadow in 1825. Behind the Santon: plots of vines with trees among them in 1764-83 (the vines by their sign, an inference), ploughland in 1826.
+- **The woods that the accounts name.** None of the three places one of the seven. The Turas wood, whose place C6.19 left open, is on the First Survey east of Turas and on the plan of 1806 as "Wald Stany". Which wood by Bosenitz, and which small wood left of Sokolnitz, stays open; so does the quarrel between Friant and Davout.
+- **The strips.** 303 / 323 strips (first / second reader) in fourteen blocks of five communes: median 11.8 / 11.4 m, middle half 8 to 17; by commune from 8 m at Bosenitz to 18-20 at Telnitz. The audit's figures hold for Kobelnitz and Telnitz, not for the rest, and its test for PR 12 ("most 12 to 22 m") would fail on the sketches themselves.
+- **The pheasantry.** Wolny (1837) names horse chestnuts, no conifer, and does not say that there was none.
+- **Historical uncertainty.** No map read was drawn in 1805: everything about 1805 is an inference. The sheet of the Second Survey over the three western woods is missing at its holder too, which is no evidence against a wood. A copse under about 1 ha could not have been seen on the two sketches.
+- **Verified** (here): the build is byte for byte `main`'s; `npm test`, `check:data`, `check:chronology` and `check:baseline` pass; the scripts that need no capture write the same data files again.
+- **Not verified**: no person has read any of it. Not reached: the sketches' finer pieces at www.mza.cz (403), Calmet-Beauvoisin's plan at gallica.bnf.fr (403), a text of the time on the ground by Raigern. `check:contrast`, `check:selftest` and the full visual check were not run here: the page is `main`'s.
+- **Build**: unchanged, `austerlitz-command-map.html` 3,597,303 bytes, md5 `e96731460cf39c6bdc05638c88185f37`.
 
 ## 2027-01 · A second audit checked claim by claim, the roadmap in a new order, and a track for the picture (documents only)
 

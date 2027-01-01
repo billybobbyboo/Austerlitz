@@ -1,0 +1,366 @@
+{
+ "what": "first reading of the two military surveys inside the seven outlines, by a machine reader, 1 January 2027, on the frames of frames.json; written before the second reading was opened. Shares are of the outline's area, by eye and by traced polygons, +-5 points unless stated",
+ "signs": "II (hand coloured; no key on the frames): arable pale yellow to buff, meadow green-yellow, garden blue-green with plots, vineyard pinkish-brown with rows of dots, wood an even grey to grey-green wash under the hachures (sure from the large wood south-east of Koberzitz), trees singly as dots with a shadow. III: wood a printed light green with small rings; trees along roads as rings or dots; the commune boundary as big dots; fields have no sign; hachures are slope.",
+ "W1": {
+  "II": {
+   "image": "none: the mosaic has no sheet here",
+   "wood": "cannot be read"
+  },
+  "III": {
+   "inside": "open ground without a sign (fields), hachured slopes round a flat top, height 226; field tracks, a commune boundary across it, a shallow valley with a track or ditch in the east; the Brno road with its trees touches the west edge",
+   "wood": "none",
+   "nearest_wood": "a green strip with rings on the railway, about 25 x 240 m, some 350 m north-east of the outline",
+   "sure": "high for this edition"
+  }
+ },
+ "W2": {
+  "II": {
+   "image": "none: the mosaic has no sheet here",
+   "wood": "cannot be read"
+  },
+  "III": {
+   "inside": "open ground without a sign, slopes, a brook or track in a shallow bottom across the northern part with a few dots beside it (meadow or single bushes: cannot tell), the name Kobylnice",
+   "wood": "none",
+   "nearest_wood": "none in the frame",
+   "sure": "high for this edition"
+  }
+ },
+ "W3": {
+  "II": {
+   "image": "none: the mosaic has no sheet here (its eastern edge runs 0.5 to 0.7 km east)",
+   "wood": "cannot be read"
+  },
+  "III": {
+   "inside": "west piece: hachured open slope, a track, two roads and the brickworks (cih.) of Tvarozna; east piece: slope, then the village's own streets and house rows",
+   "wood": "none",
+   "nearest_wood": "a green wood on the Santon's north side, about 350 x 100 m, some 300 m south-west of the west piece",
+   "sure": "high for this edition"
+  }
+ },
+ "W4": {
+  "II": {
+   "inside": "arable 65 %, meadow cut by ditches 29 %, pinkish plots with rows of dots (vineyard, by the tint) 3 %, roads with rows of trees and ditch banks 3 %",
+   "wood": "none",
+   "nearest_wood": "no wood in the frame; two small grey-green plots of under 1 ha, 150 to 250 m north; the gardens of Austerlitz 300 m east",
+   "labels": [
+    "Spitalgasse (read Spitaelgasse or Spitalgasse)",
+    "...nowitz (Krzenowitz)"
+   ],
+   "vineyard_px": [
+    [
+     [
+      489.0,
+      250.0
+     ],
+     [
+      529.0,
+      244.0
+     ],
+     [
+      594.0,
+      254.0
+     ],
+     [
+      611.5,
+      294.0
+     ],
+     [
+      606.5,
+      304.0
+     ],
+     [
+      586.5,
+      303.0
+     ],
+     [
+      576.5,
+      279.0
+     ],
+     [
+      549.0,
+      274.0
+     ],
+     [
+      534.0,
+      254.0
+     ]
+    ],
+    [
+     [
+      624.0,
+      261.5
+     ],
+     [
+      659.0,
+      279.0
+     ],
+     [
+      674.0,
+      324.0
+     ],
+     [
+      666.5,
+      329.0
+     ],
+     [
+      651.5,
+      294.0
+     ],
+     [
+      629.0,
+      289.0
+     ],
+     [
+      621.5,
+      306.5
+     ]
+    ],
+    [
+     [
+      681.5,
+      284.0
+     ],
+     [
+      694.0,
+      286.5
+     ],
+     [
+      701.5,
+      319.0
+     ],
+     [
+      684.0,
+      324.0
+     ]
+    ]
+   ],
+   "sure": "high"
+  },
+  "III": {
+   "inside": "open ground without a sign; the road with trees; meadow signs in the south-east",
+   "wood": "none",
+   "nearest_wood": "the green plots of the chateau garden, 250 m east",
+   "sure": "high for this edition"
+  }
+ },
+ "W5": {
+  "II": {
+   "inside": "arable 75 %, meadow 15 %, the straight canal, the old bed and their dykes with rows of trees 10 %; one cluster of about eight dots (trees or bushes), 60 m across",
+   "wood": "none",
+   "nearest_wood": "none in the frame: only gardens and rows of trees",
+   "labels": [
+    "Moenitz",
+    "Cesawa Bach",
+    "Gold-Bach",
+    "Winohrad B."
+   ],
+   "sure": "high"
+  },
+  "III": {
+   "inside": "open ground without a sign, the canal and dykes, trees along a road and a few single trees",
+   "wood": "none",
+   "nearest_wood": "none in the frame",
+   "sure": "high for this edition"
+  }
+ },
+ "W6": {
+  "II": {
+   "inside": "arable about 88 %, a garden edge and a hollow way in the west 2 to 3 %, WOOD in the south-east about 9 % (the traced polygon: 9.3 %): a closed grey wash with its own edge, one body with the great wood that runs on south and east of the outline, and a tongue of it north of the sheets' join",
+   "wood": "part, the south-east",
+   "nearest_wood": "the same wood goes on beyond the outline; another begins 200 m south at Koberzitz and a third about 300 m north-east",
+   "labels": [
+    "Wolfsberg",
+    "Zum weissen Wolf",
+    "Koberzitz"
+   ],
+   "sure": "high for fields and wood; the edge +-15 m",
+   "wood_px": [
+    [
+     [
+      780.0,
+      597.0
+     ],
+     [
+      800.0,
+      577.0
+     ],
+     [
+      815.0,
+      557.0
+     ],
+     [
+      835.0,
+      544.5
+     ],
+     [
+      855.0,
+      543.5
+     ],
+     [
+      880.0,
+      557.0
+     ],
+     [
+      910.0,
+      584.5
+     ],
+     [
+      927.5,
+      604.5
+     ],
+     [
+      945.0,
+      629.5
+     ],
+     [
+      970.0,
+      654.5
+     ],
+     [
+      1005.0,
+      677.0
+     ],
+     [
+      1040.0,
+      687.0
+     ],
+     [
+      1080.0,
+      687.0
+     ],
+     [
+      1115.0,
+      742.0
+     ],
+     [
+      1115.0,
+      912.0
+     ],
+     [
+      747.5,
+      912.0
+     ],
+     [
+      749.0,
+      842.0
+     ],
+     [
+      755.0,
+      792.0
+     ],
+     [
+      742.5,
+      752.0
+     ],
+     [
+      744.0,
+      712.0
+     ],
+     [
+      767.5,
+      706.0
+     ],
+     [
+      775.0,
+      657.0
+     ],
+     [
+      777.5,
+      622.0
+     ]
+    ]
+   ]
+  },
+  "III": {
+   "inside": "open ground without a sign, the same wood in green in the south-east",
+   "wood": "part, the south-east",
+   "nearest_wood": "the same wood goes on; 100 to 150 m east another",
+   "labels": [
+    "Vlci h. 379",
+    "mysl. (a gamekeeper's house)",
+    "Koberice"
+   ],
+   "sure": "high for this edition"
+  }
+ },
+ "W7": {
+  "II": {
+   "inside": "arable 91 %, meadow 7 %, two grey-green spots of together about 1 ha (1 to 2 %)",
+   "wood": "none that is sure: the two spots carry a grey-green wash like the wood's but may be a hollow or scrub; cannot tell",
+   "nearest_wood": "none; one more brownish-grey spot of about 0.8 ha, 200 m north",
+   "labels": [
+    "Unter-Schinkwitz",
+    "Satkow..."
+   ],
+   "sure": "high that there is no wood of the drawn size; low on what the two spots are",
+   "wood_px": [
+    [
+     [
+      639.0,
+      344.0
+     ],
+     [
+      661.5,
+      344.0
+     ],
+     [
+      656.5,
+      364.0
+     ],
+     [
+      641.5,
+      399.0
+     ],
+     [
+      631.5,
+      434.0
+     ],
+     [
+      619.0,
+      436.5
+     ],
+     [
+      614.0,
+      424.0
+     ],
+     [
+      620.0,
+      384.0
+     ],
+     [
+      629.0,
+      364.0
+     ]
+    ],
+    [
+     [
+      624.0,
+      464.0
+     ],
+     [
+      629.0,
+      466.5
+     ],
+     [
+      636.5,
+      486.5
+     ],
+     [
+      629.0,
+      489.0
+     ],
+     [
+      623.0,
+      476.5
+     ]
+    ]
+   ]
+  },
+  "III": {
+   "inside": "open ground without a sign, slopes",
+   "wood": "none",
+   "nearest_wood": "none in the frame",
+   "sure": "high for this edition"
+  }
+ }
+}
