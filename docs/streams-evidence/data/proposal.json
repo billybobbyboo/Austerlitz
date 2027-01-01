@@ -1,0 +1,581 @@
+{
+ "what": "the courses proposed, in map units (GEOREF); every point was read on a map of 1825-26 (1836-52 for LI-1 and LI-2); for 1805 each is an inference",
+ "reaches": [
+  {
+   "key": "GB-A",
+   "name": "Goldbach, by Horrakow and Wellatitz to the high road",
+   "points": [
+    [164.5,3],[168.4,7.6],[175.8,12.9],[178.8,16.1],[176.8,23.3],[173.7,28.7],[173.6,34.1],[178.7,42.2],[180.1,46.1],[183.2,49.2],[188.3,58.8],[189.8,59.6],[193,65.5],[192.7,69.7],[195.8,73.1],[198.6,79.2],[199.3,83.5],[201.8,91.9],[202.1,97],[206.8,102],[209.7,107.3]
+   ],
+   "km": 3.88,
+   "source": [
+    "goldbach.0-horrakow",
+    "goldbach.1-wellatitz"
+   ],
+   "windows": [
+    "A0",
+    "A1"
+   ],
+   "error_m": 30,
+   "simplified_by_at_most_m": 11,
+   "from_the_drawn_line_m": {
+    "against": [
+     "goldbach"
+    ],
+    "median": 2743,
+    "p90": 3935,
+    "largest": 4303
+   },
+   "note": "its springs lie north of the frame; a second head comes in from the east, goldbach.0e-head, not proposed"
+  },
+  {
+   "key": "GB-B",
+   "name": "Goldbach, high road to the mill north of Girzikowitz",
+   "points": [
+    [209.4,107.7],[209.9,107.5],[211.1,108.6],[215.4,116.8],[212.9,124.1],[213.6,133.3],[212.3,133.9],[216.2,140.9]
+   ],
+   "km": 1.2,
+   "source": [
+    "goldbach.2-road-to-mill",
+    "goldbach.2b-oldbed"
+   ],
+   "windows": [
+    "A3"
+   ],
+   "error_m": 30,
+   "simplified_by_at_most_m": 10,
+   "from_the_drawn_line_m": {
+    "against": [
+     "goldbach"
+    ],
+    "median": 1043,
+    "p90": 1176,
+    "largest": 1267
+   },
+   "note": "its last 200 m are the commune boundary, where no water is drawn (the race beside it has it): low"
+  },
+  {
+   "key": "GB-C",
+   "name": "Goldbach, past Girzikowitz and Puntowitz to Kobelnitz's meadow",
+   "points": [
+    [215.6,140.7],[216.9,143.9],[218.2,144.6],[219.5,144.5],[220.5,145.6],[221.2,148.5],[220.4,152],[222.4,154.2],[224.3,158.2],[225.7,159.3],[226,160.7],[225.2,164.7],[225.3,167.4],[222.9,170.9],[221.7,174],[222.5,175.9],[224,176.3],[224.9,177.2],[223.6,181],[223.7,182.4],[224.3,184.4],[226.1,186.6],[224.7,189.5],[224.9,190.5],[223.9,190.5],[224.1,191.5],[222.7,194.6],[220.6,196.5],[220.2,198.5],[219.3,199.3],[220.6,203],[220.2,203.7],[218.7,205],[217.4,205.1],[214.8,208.1],[213.9,210.4],[211.7,212.1],[210.5,216],[209.3,217.7],[203.2,223.1],[204.1,233.5],[203.4,237.3],[204.2,238],[204.3,240.4],[205.6,241.5],[207.4,248.7]
+   ],
+   "km": 4.09,
+   "source": [
+    "goldbach.3-girzikowitz",
+    "goldbach.4-puntowitz",
+    "goldbach.5-below-ricka",
+    "goldbach.5b"
+   ],
+   "windows": [
+    "G1",
+    "W1"
+   ],
+   "error_m": 15,
+   "simplified_by_at_most_m": 11,
+   "from_the_drawn_line_m": {
+    "against": [
+     "goldbach"
+    ],
+    "median": 179,
+    "p90": 653,
+    "largest": 874
+   },
+   "note": ""
+  },
+  {
+   "key": "GB-D",
+   "name": "Goldbach, west of Kobelnitz to the head of the avenue",
+   "points": [
+    [207.6,248.1],[202.7,248.6],[199.8,255.6],[196.6,256],[195.7,258.7],[197.9,264.4],[199.8,272.9],[201.3,275.9],[204.3,277.9],[204.7,279.6],[204,280.9],[206.4,287.6],[206.7,290.1],[205.9,293],[203.1,298.4],[202.8,300.1],[203.6,301.3],[205,301.4],[205.8,302.9],[206.7,303],[207.5,307.1],[211.6,309.9]
+   ],
+   "km": 2.49,
+   "source": [
+    "goldbach.6w-kobelnitz-mill",
+    "goldbach.7-weir-to-avenue"
+   ],
+   "windows": [
+    "W2"
+   ],
+   "error_m": 15,
+   "simplified_by_at_most_m": 11,
+   "from_the_drawn_line_m": {
+    "against": [
+     "goldbach"
+    ],
+    "median": 131,
+    "p90": 327,
+    "largest": 387
+   },
+   "note": ""
+  },
+  {
+   "key": "GB-E",
+   "name": "Goldbach, avenue and castle to below Sokolnitz (drawn since 8J)",
+   "points": [
+    [211.7,309.7],[211.3,310.3],[211.8,320.9],[212.8,321.5],[213.5,323.2],[213.4,325.3],[212.2,326.6],[212.8,338.3],[216.6,338.3],[217.4,339.2],[217.7,342.1],[220.6,347.5],[220.7,349.5],[219.5,353.3],[218.6,354.2],[215.4,364.2],[213.7,366.1],[213.1,367.7],[213.5,373.2],[212.7,374.4],[212.6,376.2],[213.5,379.9],[211.4,383.5]
+   ],
+   "km": 2.62,
+   "source": [
+    "goldbach.8-avenue",
+    "goldbach.9-sokolnitz"
+   ],
+   "windows": [
+    "W3",
+    "W4"
+   ],
+   "error_m": 15,
+   "simplified_by_at_most_m": 9,
+   "from_the_drawn_line_m": {
+    "against": [
+     "goldbach"
+    ],
+    "median": 11,
+    "p90": 21,
+    "largest": 40
+   },
+   "note": "a check of the line in place, not a proposal"
+  },
+  {
+   "key": "GB-F",
+   "name": "Goldbach, eastern arm past Telnitz",
+   "points": [
+    [211.7,384.7],[212.8,386],[213.4,388.9],[212.2,389.9],[211.1,394.6],[210,395.6],[209.4,401],[209.8,405],[202.8,415.5],[201.5,420],[201.8,422.3],[201,423.2],[200.6,426.6],[198.9,428.7],[198.4,431],[193.9,440.5]
+   ],
+   "km": 1.96,
+   "source": [
+    "goldbach.10e",
+    "goldbach.11e-village"
+   ],
+   "windows": [
+    "T1",
+    "W4"
+   ],
+   "error_m": 15,
+   "simplified_by_at_most_m": 10,
+   "from_the_drawn_line_m": {
+    "against": [
+     "goldbach"
+    ],
+    "median": 301,
+    "p90": 959,
+    "largest": 1154
+   },
+   "note": ""
+  },
+  {
+   "key": "GB-Fw",
+   "name": "Goldbach, western arm past Telnitz, with the mill",
+   "points": [
+    [210.3,384.9],[209.5,386.1],[209.4,388],[207.9,391.3],[205.6,399.5],[203.1,401.9],[200,403],[195.2,408.5],[197.5,411.3],[198.1,412.9],[197.9,417.4],[200,425.7],[193.1,440.3]
+   ],
+   "km": 2.04,
+   "source": [
+    "goldbach.10w",
+    "goldbach.11w-mill"
+   ],
+   "windows": [
+    "T1",
+    "W4"
+   ],
+   "error_m": 15,
+   "simplified_by_at_most_m": 10,
+   "from_the_drawn_line_m": {
+    "against": [
+     "goldbach"
+    ],
+    "median": 533,
+    "p90": 969,
+    "largest": 1163
+   },
+   "note": ""
+  },
+  {
+   "key": "GB-G",
+   "name": "Goldbach, below Telnitz to Menitz",
+   "points": [
+    [193.8,440.1],[191.1,442.3],[189.9,445.3],[190.2,446.5],[188.8,451],[188.5,455.3],[185,459.9],[179,466.3],[175.4,471.5],[175,473.6],[175.5,481.7]
+   ],
+   "km": 1.53,
+   "source": [
+    "goldbach.12-to-menitz",
+    "goldbach.13-menitz"
+   ],
+   "windows": [
+    "T2"
+   ],
+   "error_m": 15,
+   "simplified_by_at_most_m": 11,
+   "from_the_drawn_line_m": {
+    "against": [
+     "goldbach"
+    ],
+    "median": 1891,
+    "p90": 2435,
+    "largest": 2572
+   },
+   "note": "its last 330 m, along Menitz's west side: low"
+  },
+  {
+   "key": "BO",
+   "name": "brook of Bosenitz, through the village and past the Santon",
+   "points": [
+    [249.6,59.4],[249.2,62.7],[247.9,64.8],[243.4,68.7],[235.4,71.7],[222.6,78.6],[221.2,81.9],[218.8,84.2],[213.9,92.3],[211.1,94.2],[209.1,94],[204.5,92],[201.7,92]
+   ],
+   "km": 2.04,
+   "source": [
+    "bosenitz.1-village"
+   ],
+   "windows": [
+    "A2"
+   ],
+   "error_m": 30,
+   "simplified_by_at_most_m": 9,
+   "from_the_drawn_line_m": {
+    "against": [
+     "goldbach"
+    ],
+    "median": 1274,
+    "p90": 1496,
+    "largest": 1618
+   },
+   "note": "above the village only a strip of meadow was seen, as far as Siwitz"
+  },
+  {
+   "key": "RI",
+   "name": "Ricka, from the wooded valley north of Kritschen to its mouth west of Puntowitz",
+   "points": [
+    [95.6,32.5],[93.2,36.6],[89.4,37.2],[85.8,38.5],[84.6,42.9],[83.2,45.6],[82.6,49],[85.8,52.8],[89.5,54.3],[96.4,53.3],[100.6,54.6],[101.6,59.4],[100.4,66.1],[101.3,69.3],[104.2,74.8],[108.5,80.1],[111.8,91.1],[114.5,95.1],[119.7,97.5],[120.8,96.8],[122.3,98.7],[125.7,100.5],[127.9,102.5],[133.2,102.6],[134.5,103.3],[137.7,113],[139.2,120.2],[138,127.3],[137.9,133.9],[138.9,136.8],[141.1,139.1],[142.1,142.6],[139.1,156.4],[141.6,162],[142.9,162.2],[145.4,166],[146.4,168.7],[147.5,169.8],[153.6,170],[155.8,173.9],[158.3,175.4],[158.5,178.4],[159.9,179.9],[161.6,180.7],[164.5,177.9],[167.6,179.1],[168,181.1],[167.2,182.4],[167.2,184],[170.3,185.2],[174.4,189.1],[175.7,191.1],[179.9,204.3],[183.9,210.2],[203.1,225.5]
+   ],
+   "km": 8.64,
+   "source": [
+    "ricka.0-above-kritschen",
+    "ricka.1-kritschen",
+    "ricka.2-schlapanitz",
+    "ricka.3-to-mouth"
+   ],
+   "windows": [
+    "S0",
+    "S1",
+    "S2",
+    "S9"
+   ],
+   "error_m": 30,
+   "simplified_by_at_most_m": 11,
+   "from_the_drawn_line_m": {
+    "against": [
+     "brook3",
+     "goldbach"
+    ],
+    "median": 3166,
+    "p90": 5450,
+    "largest": 5647
+   },
+   "note": "below Schlapanitz the straight channel; an older winding bed lay beside it in 1826 (second reader, W1-8 and S2-2 in data/reading-2.json)"
+  },
+  {
+   "key": "PR-1",
+   "name": "brook of Pratzen, springs to the village",
+   "points": [
+    [298.1,248.8],[294,249],[289.6,247.5],[285.4,247.5],[282,248.3],[280.2,249.4],[279.8,250.3]
+   ],
+   "km": 0.62,
+   "source": [
+    "pratzen.1"
+   ],
+   "windows": [
+    "P1"
+   ],
+   "error_m": 15,
+   "simplified_by_at_most_m": 4,
+   "from_the_drawn_line_m": {
+    "against": [
+     "brook1"
+    ],
+    "median": 375,
+    "p90": 558,
+    "largest": 606
+   },
+   "note": ""
+  },
+  {
+   "key": "PR-2",
+   "name": "brook of Pratzen, village to the Goldbach",
+   "points": [
+    [274.1,252.8],[271,252.6],[263.8,250],[252.8,243.8],[247.7,242.6],[243.4,243.1],[240.9,244.4],[238,248.2],[235.6,249.7],[232.6,250.7],[222.9,250],[215.1,250.3],[212.2,248.9],[209.1,249.7],[207.7,250.8]
+   ],
+   "km": 2.29,
+   "source": [
+    "pratzen.2"
+   ],
+   "windows": [
+    "P1"
+   ],
+   "error_m": 15,
+   "simplified_by_at_most_m": 9,
+   "from_the_drawn_line_m": {
+    "against": [
+     "brook1",
+     "goldbach"
+    ],
+    "median": 302,
+    "p90": 440,
+    "largest": 497
+   },
+   "note": ""
+  },
+  {
+   "key": "BL-1",
+   "name": "brook of Blasowitz, east of the village",
+   "points": [
+    [319.1,149.8],[313.3,147],[301.2,146.9]
+   ],
+   "km": 0.59,
+   "source": [
+    "blasowitz.1"
+   ],
+   "windows": [
+    "B1"
+   ],
+   "error_m": 15,
+   "simplified_by_at_most_m": 11,
+   "from_the_drawn_line_m": {
+    "against": [
+     "brook0"
+    ],
+    "median": 1110,
+    "p90": 1328,
+    "largest": 1396
+   },
+   "note": ""
+  },
+  {
+   "key": "BL-2",
+   "name": "brook of Blasowitz, village to Girzikowitz's pond",
+   "points": [
+    [292.9,147.1],[284.2,149.7],[279.8,149.3],[276.7,149.9],[270.8,152.1],[263.3,150.5],[240.4,153.6]
+   ],
+   "km": 1.7,
+   "source": [
+    "blasowitz.2"
+   ],
+   "windows": [
+    "B1"
+   ],
+   "error_m": 15,
+   "simplified_by_at_most_m": 9,
+   "from_the_drawn_line_m": {
+    "against": [
+     "brook0"
+    ],
+    "median": 361,
+    "p90": 729,
+    "largest": 885
+   },
+   "note": ""
+  },
+  {
+   "key": "BL-3",
+   "name": "the same, pond to the Goldbach through Girzikowitz",
+   "points": [
+    [232.7,153.2],[224.1,157.6]
+   ],
+   "km": 0.31,
+   "source": [
+    "blasowitz.3"
+   ],
+   "windows": [
+    "G1"
+   ],
+   "error_m": 15,
+   "simplified_by_at_most_m": 7,
+   "from_the_drawn_line_m": {
+    "against": [
+     "goldbach"
+    ],
+    "median": 384,
+    "p90": 464,
+    "largest": 485
+   },
+   "note": "low: the first reader saw a line here in 1826, the second none; both have the brook running through the village on the survey of 1764-83"
+  },
+  {
+   "key": "KR",
+   "name": "brook of Krzenowitz",
+   "points": [
+    [384,151.7],[386.2,152.1],[387.1,154.5],[386.3,155.9],[387,158],[391.3,163.7],[391.4,165.7],[398.1,168.4],[398.7,167.4],[398.4,165.8],[399.2,165.5],[400.7,166.5],[400.5,167.7],[402.4,167.9],[406.1,171.1],[406.4,172.4],[405.1,175],[410.3,183.8],[410.1,185.9],[408.9,188.5],[408.9,191.3],[413.4,193.4],[415.6,195.3],[416.6,196.9],[416.8,199.6],[420.9,201.2],[424.9,204],[426.8,202.8],[427.9,204.7],[434.6,210.5],[437.1,211.5]
+   ],
+   "km": 3.12,
+   "source": [
+    "krzenowitz.1"
+   ],
+   "windows": [
+    "K1"
+   ],
+   "error_m": 15,
+   "simplified_by_at_most_m": 11,
+   "from_the_drawn_line_m": {
+    "against": [
+     "brook4"
+    ],
+    "median": 80,
+    "p90": 465,
+    "largest": 540
+   },
+   "note": ""
+  },
+  {
+   "key": "LI-1",
+   "name": "Littawa, Austerlitz to Birnbaum",
+   "points": [
+    [514.4,141.6],[513.9,142.4],[489.3,157.3],[483.2,166.8],[474.4,178.4],[469.2,188.4],[468,191.5],[470.2,202.6],[474.4,216.3],[474.8,223],[472.1,226.8],[466.4,239.6],[458.5,243],[455,241.1],[448.7,246.4],[443.8,246.8],[439.7,243.4],[432.6,244.8],[430,246.8],[425.5,244.4],[412.7,246.5],[406.1,249.3],[399.3,251.4]
+   ],
+   "km": 6.17,
+   "source": [
+    "littawa.1-austerlitz-wazan",
+    "littawa.2-birnbaum"
+   ],
+   "windows": [
+    "L1"
+   ],
+   "error_m": 50,
+   "simplified_by_at_most_m": 9,
+   "from_the_drawn_line_m": {
+    "against": [
+     "littawa"
+    ],
+    "median": 204,
+    "p90": 1014,
+    "largest": 1126
+   },
+   "note": ""
+  },
+  {
+   "key": "LI-2",
+   "name": "Littawa, Birnbaum to the survey sheet's edge by Klein Hostieradek",
+   "points": [
+    [431.3,245.4],[426.8,243.6],[420.7,247],[400.2,252.1],[385.6,250.1],[376.9,261.4],[376.4,265.5],[373,271.5],[362.1,283.1],[362.2,286.8],[357.3,291.2],[356,297.1],[353.3,301.3],[351.9,304.9]
+   ],
+   "km": 3.61,
+   "source": [
+    "littawa.3-zbeischow"
+   ],
+   "windows": [
+    "L2"
+   ],
+   "error_m": 50,
+   "simplified_by_at_most_m": 9,
+   "from_the_drawn_line_m": {
+    "against": [
+     "littawa"
+    ],
+    "median": 316,
+    "p90": 509,
+    "largest": 534
+   },
+   "note": ""
+  },
+  {
+   "key": "LI-3",
+   "name": "Littawa, Klein Hostieradek to Augezd",
+   "points": [
+    [346.3,314.9],[346,321.2],[342.4,330.3],[341.7,342.7],[343.2,349.7],[341.6,353.1],[323.1,352.3],[316.8,355.1],[315.2,361.8],[311.1,368.2],[301.8,379.8],[296.3,395.1],[292.8,401.1]
+   ],
+   "km": 3.71,
+   "source": [
+    "littawa.4-hostieradek-augezd",
+    "littawa.5-augezd"
+   ],
+   "windows": [
+    "L3"
+   ],
+   "error_m": 30,
+   "simplified_by_at_most_m": 6,
+   "from_the_drawn_line_m": {
+    "against": [
+     "littawa"
+    ],
+    "median": 264,
+    "p90": 516,
+    "largest": 636
+   },
+   "note": ""
+  },
+  {
+   "key": "LI-4",
+   "name": "Littawa, Augezd to the Satschan pond",
+   "points": [
+    [296.9,393.4],[295.1,399.5],[289.9,403.3],[285.9,408.1],[275.5,417.2],[274.6,418.7],[268.5,422]
+   ],
+   "km": 1.31,
+   "source": [
+    "littawa.6-into-pond"
+   ],
+   "windows": [
+    "M1"
+   ],
+   "error_m": 30,
+   "simplified_by_at_most_m": 8,
+   "from_the_drawn_line_m": {
+    "against": [
+     "littawa"
+    ],
+    "median": 165,
+    "p90": 309,
+    "largest": 326
+   },
+   "note": ""
+  },
+  {
+   "key": "LI-5",
+   "name": "the outlet of the Satschan pond to Menitz, «Cezawa»",
+   "points": [
+    [234.8,457.6],[227.8,459.1],[220.7,463.7],[213.2,470.8],[207.4,474.9],[201.8,475.8],[196.6,472.7],[192.5,475.3],[190.1,490.7],[187.4,495],[182.7,494.7],[179.5,497.7],[181.5,512.7]
+   ],
+   "km": 2.99,
+   "source": [
+    "littawa.7-out-of-pond"
+   ],
+   "windows": [
+    "M1"
+   ],
+   "error_m": 30,
+   "simplified_by_at_most_m": 8,
+   "from_the_drawn_line_m": {
+    "against": [
+     "littawa"
+    ],
+    "median": 830,
+    "p90": 984,
+    "largest": 1046
+   },
+   "note": ""
+  }
+ ],
+ "gaps": [
+  [
+   "GB-B / GB-C",
+   "by the mill north of Girzikowitz: bridged by the commune boundary only"
+  ],
+  [
+   "GB-E / GB-F",
+   "the head of the eastern arm, about 60 m at the seam of the Sokolnitz and Telnitz sheets: no sheet shows where it leaves the other arm"
+  ],
+  [
+   "PR-1 / PR-2",
+   "through Pratzen village, about 200 m: no water is drawn between the houses"
+  ],
+  [
+   "BL-1 / BL-2",
+   "through Blasowitz village, about 260 m"
+  ],
+  [
+   "BL-2 / BL-3",
+   "the pond at Girzikowitz"
+  ],
+  [
+   "LI-2 / LI-3",
+   "at Klein Hostieradek, between the survey's edge and the joined picture, about 350 m"
+  ]
+ ]
+}

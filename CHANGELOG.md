@@ -1,5 +1,21 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · Where the streams ran: the Goldbach, its brooks and the Littawa read on the old maps (documents only)
+
+**Status: #146.** It starts from `main` with #145 merged (`be31705`). The reading part of "The streams' true courses" (`docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md`, "Later, and why"; CL-GEO-03, CL-GEO-04), and nothing else. Only `docs/streams-evidence/` (new), section S22 at the end of `docs/step4-evidence/readings.md` (23 entries; no existing entry touched) and this entry are added; the page, its sources, the tests and every recorded number are as they were. **Nothing is decided**: the table for the owner is in section 12 of `docs/streams-evidence/README.md`.
+
+- **A source not reached before.** The Czech survey office shows the fair copies of the cadastre of 1825 and 1826 (1:2880) in its public viewer. 28 sheets were placed by their own printed frames, good to about 15 m; five buildings that still stand are met to 4 m. Beside them the First Military Survey (1764-83), the Second (1836-52, the Littawa only), the Third (after 1918), and the sketches held here of Kobelnitz, Bosenitz and Telnitz. Every map twice, the second time by a reader that saw only the pictures; where the two differ, both stand.
+- **The banks.** At all dates Girzikowitz, Puntowitz, Kobelnitz and Telnitz stand on the Goldbach's east bank, Sokolnitz and its castle on the west. The page has Girzikowitz, Kobelnitz and Telnitz on the wrong one; Telnitz is a new finding.
+- **Below Telnitz** the brook went to Menitz, never to the Satschan mere.
+- **The question 8J left open**: in 1825 the avenue's channel is lettered «Goldbach» and the western one «Mühlbach»; the survey of 1764-83 draws the avenue's alone. 8J's line stands.
+- **The other brooks.** Those of Bosenitz and Schlapanitz exist on every map and are not drawn; BROOKS[2], south of the Pratzeberg, is on none; BROOKS[0] and [1] run elsewhere; BROOKS[3] is a misplaced piece of the Ricka.
+- **Found beside it.** A pond of 49 ha west of Kobelnitz in 1825, smaller in 1764-83, which the accounts name and the page lacks. The meres of Satschan and Menitz are full at opposite dates: no map read settles them for 1805.
+- **What a corrected course would disturb** (measured on a copy): five of 178 placed positions change bank, Saint-Hilaire's before the attack among them; 88 of 387 planned buildings; 17 road crossings become 15, elsewhere; the relief must be fitted again.
+- **Historical uncertainty.** No map read was drawn in 1805: everything about 1805 is an inference. The accounts give away one bank only, Telnitz's, and agree with the maps.
+- **Verified** (here): the build is byte for byte `main`'s; `npm test`, `check:data`, `check:chronology` and `check:baseline` pass.
+- **Not verified**: no person has read any of it. Not reached: the sketches of Telnitz, Girzikowitz and Schlapanitz at www.mza.cz (403), whose fair copies were read instead; Calmet-Beauvoisin's plan at gallica.bnf.fr (403), still the best lead for 1805 itself. `check:contrast`, `check:selftest` and the full visual check were not run here: the page is `main`'s.
+- **Build**: unchanged, `austerlitz-command-map.html` 3,597,303 bytes, md5 `e96731460cf39c6bdc05638c88185f37`.
+
 ## 2027-01 · The woods, the field strips and the pheasantry's trees read in the maps and the books (documents only)
 
 **Status: #145.** It starts from `main` with #143 merged (`7f8e754`). The reading part of PR 11 of `docs/ui-ux-audit-2026-12-31-dcf01b4/GRAPHICS.md` (F-43 to F-45), and nothing else. Only `docs/pr11-woods-evidence/` (new), section S21 at the end of `docs/step4-evidence/readings.md` (26 entries; no existing entry touched) and this entry are added; the page, its sources, the tests and every recorded number are as they were. **Nothing is decided**: the table for the owner is at the end of `docs/pr11-woods-evidence/README.md`.

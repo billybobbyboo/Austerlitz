@@ -1,0 +1,2127 @@
+{
+ "what": "every map picture read for \"The streams' true courses\", 1 January 2027: its address, what it is, how it was taken, and the checksum of the picture read. The captures are not committed (about 120 MB); fig/ holds crops of them with lines and labels drawn over",
+ "rights": {
+  "cadastre, 1825-26": "© ČÚZK, Ústřední archiv zeměměřictví a katastru (the office's watermark is left in the pictures)",
+  "First Military Survey": "© 1st Military Survey, Section No. 77, 78, 90, 91, Austrian State Archive/Military Archive, Vienna; © Laboratoř geoinformatiky, Univerzita J. E. Purkyně, http://www.geolab.cz; © Ministerstvo životního prostředí ČR, http://www.env.cz",
+  "Second and Third Military Survey": "CENIA, gis.cenia.cz",
+  "sketches": "Moravský zemský archiv, fund D9",
+  "today's watercourses": "ČÚZK, ZABAGED"
+ },
+ "how": {
+  "cadastre, joined": "https://ags.cuzk.gov.cz/archiv/, the survey office's own public viewer, its layer \"Imperial imprints\" (Císařské otisky spojené, 1824-1843) switched on; screen pictures at 2 m a pixel; xmin to ymax are the viewer's own corners in EPSG:5514 (scripts/capture-joined.js)",
+  "cadastre, single sheets": "the office's public page for one sheet; a screen picture of the whole sheet, 2400 x 2000 (scripts/capture-sheets.js)",
+  "First Military Survey": "https://geolab.cz/stare-mapy/1vm-mo, the holder's own viewer; screen pictures; x, y, w, h are the part shown, in pixels of the sheet's full picture (scripts/capture-first-survey.js)",
+  "Second and Third": "gis.cenia.cz, its open WMS, each frame asked in two halves (scripts/capture-cenia.py)"
+ },
+ "cadastre_single_sheets": [
+  {
+   "capture": "sheets/B2_a_6MS_1119-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1119-1_1",
+   "at": "2027-01-01T10:41:30.937Z",
+   "bytes": 224587,
+   "sha256": "453e6324a15e1f721e5616f5a0ae3b675b0791de35d169c3d20876fe89ee2f03",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1119-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1119-1_2",
+   "at": "2027-01-01T10:41:25.645Z",
+   "bytes": 255768,
+   "sha256": "70af0b19af69526f1d9a14a79ab6bf6ee996cb51d9695642d2320f27f11d0604",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1119-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1119-1_3",
+   "at": "2027-01-01T10:41:42.769Z",
+   "bytes": 253541,
+   "sha256": "c1385fc8fb63a36d829d8e89b4cfefe5143bb06d2efda080ef71ea53afd7564d",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1119-1_4.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1119-1_4",
+   "at": "2027-01-01T10:41:53.077Z",
+   "bytes": 239980,
+   "sha256": "b9864923b56225f00d09dd3cf1010cc5bbd52fdede5fc10130255c8f667e7836",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_114-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_114-1_1",
+   "at": "2027-01-01T10:36:09.889Z",
+   "bytes": 275695,
+   "sha256": "b487715a08d977e1793aee732cd3734152af5eedb30a89e132b3ce88ddce1178",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_114-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_114-1_2",
+   "at": "2027-01-01T10:36:23.380Z",
+   "bytes": 303558,
+   "sha256": "cca3ac27e8c458890dbd1e7b57197eb7e345fed2a0b36ca974191df264f54938",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_114-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_114-1_3",
+   "at": "2027-01-01T10:36:26.098Z",
+   "bytes": 278029,
+   "sha256": "c701a93f870505d9f5e20fc5e5dfa5c4adca3f3690077e2022c1bb19751f1409",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_114-1_4.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_114-1_4",
+   "at": "2027-01-01T10:36:37.543Z",
+   "bytes": 228676,
+   "sha256": "0a4779023a4695b69a2c21f02766b6c4b1a35dcbcbe253ee6cb8aa1fc455eb28",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1227-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1227-1_1",
+   "at": "2027-01-01T10:35:02.911Z",
+   "bytes": 265372,
+   "sha256": "9f2f3147c9b11b89db172a82b7bdbe1a9e8ece813025a3e873d04f3824f8867a",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1227-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1227-1_2",
+   "at": "2027-01-01T10:35:01.691Z",
+   "bytes": 200853,
+   "sha256": "b6d6eb7a7c62b50ca7ccc6bda733407c09bafa485404bb9cbbbdab913c977339",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1227-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1227-1_3",
+   "at": "2027-01-01T10:35:22.434Z",
+   "bytes": 189418,
+   "sha256": "ff4f16be3c19728e8a99294cf34bee2abecb3d6be471a52e4540a63a4ac62a8e",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1227-1_4.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1227-1_4",
+   "at": "2027-01-01T10:35:16.356Z",
+   "bytes": 179676,
+   "sha256": "7123c35c9ed23daf1348d0b18da7b7aa930ca3d67e7c959a83ea5784e82d6f47",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1387-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1387-1_1",
+   "at": "2027-01-01T10:42:50.744Z",
+   "bytes": 241335,
+   "sha256": "07ea9d84aba8914049dafb47f27924b0603178caa439dddf324e0056e370af79",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1387-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1387-1_2",
+   "at": "2027-01-01T10:43:12.698Z",
+   "bytes": 334126,
+   "sha256": "ac6f1504808e956b3c9e95fd28c13b84c05bceba99a01fd063715300c2981b8d",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1387-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1387-1_3",
+   "at": "2027-01-01T10:43:07.904Z",
+   "bytes": 251733,
+   "sha256": "1dfab3862da700e4341aa3b7435f0a841e51b1e65755a6ccd6b0fd7f8aaa1fd2",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1387-1_4.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1387-1_4",
+   "at": "2027-01-01T10:43:23.504Z",
+   "bytes": 442059,
+   "sha256": "79c072d1b409ad2d6102b9a63490461739f3fe4ac2a8a98d38d7c8cd62b742a5",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1387-1_5.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1387-1_5",
+   "at": "2027-01-01T10:43:44.270Z",
+   "bytes": 250853,
+   "sha256": "848ffae05177169bebc8933fc1e5986c07ea0bfd04780ac4d2b66f6d3416ac9c",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1387-1_6.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1387-1_6",
+   "at": "2027-01-01T10:43:38.636Z",
+   "bytes": 144309,
+   "sha256": "66c74f0555c0927a712a6b9b47df6cac292c278ba312bafe3d6475dc9d5cac24",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1763-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1763-1_1",
+   "at": "2027-01-01T10:43:54.611Z",
+   "bytes": 234056,
+   "sha256": "475c1535ee090e6d783de095c9c3d38276d0b6f8940d62daf21e138cbb33eee4",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1763-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1763-1_2",
+   "at": "2027-01-01T10:44:12.674Z",
+   "bytes": 247136,
+   "sha256": "32da048fea6d3e33d97c4247436ce0c0e8705a1d418d4e6764cc851c84dd6242",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1763-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1763-1_3",
+   "at": "2027-01-01T10:44:09.646Z",
+   "bytes": 271400,
+   "sha256": "7e4028ad9a62a85e854c594fb676440af831400c54261440a467a43e271c5960",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1763-1_4.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1763-1_4",
+   "at": "2027-01-01T10:44:23.575Z",
+   "bytes": 228190,
+   "sha256": "8e76c8b04a9d25217dd95d003e9d721a5c3901b1f90b1cf6acb5c5ed51d9e6f0",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1763-1_5.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1763-1_5",
+   "at": "2027-01-01T10:44:28.357Z",
+   "bytes": 243447,
+   "sha256": "769d9d93b133b7989f53fe26531ded1916afeb6ee22c693596da579ed7e17110",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_1763-1_6.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_1763-1_6",
+   "at": "2027-01-01T10:44:40.363Z",
+   "bytes": 239392,
+   "sha256": "81cb9fd43d50995d35dd7a613638d32ff96b21b0c80f3839d6aeb2b0eb313cb3",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2326-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2326-1_1",
+   "at": "2027-01-01T10:45:31.225Z",
+   "bytes": 407313,
+   "sha256": "77703807758a1d4e3469bf7a17943f26d546fd14ec159a9d9377eb5191d9ad7d",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2326-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2326-1_2",
+   "at": "2027-01-01T10:45:39.018Z",
+   "bytes": 265730,
+   "sha256": "951f38c27151238515e021efc4643d80320fb787166d106d0cea9290681aa4b5",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2326-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2326-1_3",
+   "at": "2027-01-01T10:45:45.369Z",
+   "bytes": 272313,
+   "sha256": "889ee0bc2a16006a1f923fe74d36e9ff28728cde8b15e6e34f4b12589a371474",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2326-1_4.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2326-1_4",
+   "at": "2027-01-01T10:46:02.864Z",
+   "bytes": 340563,
+   "sha256": "1006b61725efd3cbbf5284abb3dcf6bce98ad15021c2ea0f5469999bfc2fb946",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2361-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2361-1_1",
+   "at": "2027-01-01T10:34:35.058Z",
+   "bytes": 268878,
+   "sha256": "5552b3525d9afafad9faad450bb61d465c99ecd4d375fff614038209108d0301",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2361-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2361-1_2",
+   "at": "2027-01-01T10:34:41.412Z",
+   "bytes": 248410,
+   "sha256": "1c437cb04bece5efd6ce682355869cbb5074b4ee5c9e374eda00d67306775b0f",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2398-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2398-1_1",
+   "at": "2027-01-01T10:35:33.661Z",
+   "bytes": 286562,
+   "sha256": "e907545d5d5fec467f24569deee98728f15aad26395c7dab219dbd1829563a73",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2398-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2398-1_2",
+   "at": "2027-01-01T10:35:47.448Z",
+   "bytes": 426662,
+   "sha256": "c4db51fe3804189fb4bd73dcf8bf344afe0e68d7f34dcd6300337dc1513a5fe3",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2398-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2398-1_3",
+   "at": "2027-01-01T10:35:52.107Z",
+   "bytes": 230091,
+   "sha256": "8517ad66875a9fe462440fc8cfce374338df27f2054a97db3a466addf7c372d6",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2398-1_4.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2398-1_4",
+   "at": "2027-01-01T10:36:09.849Z",
+   "bytes": 356542,
+   "sha256": "61a6d314059b6637e82581c6875771df9efe3d75ca89aff741ad68c7a018879c",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2814-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2814-1_1",
+   "at": "2027-01-01T10:36:51.601Z",
+   "bytes": 327190,
+   "sha256": "d3a15899434832990327dcff2770e6cd21fd9131c68a9a576f2d2c1fc40e51ad",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2814-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2814-1_2",
+   "at": "2027-01-01T10:37:05.216Z",
+   "bytes": 313239,
+   "sha256": "940ae9d64d1122e7169f79fead943c8da687d8684c9e634dea37273afb7cbcd1",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2814-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2814-1_3",
+   "at": "2027-01-01T10:37:04.066Z",
+   "bytes": 215626,
+   "sha256": "9b875bdbff49ada320fc1fe35ea555ff2ae4c65e37b0513a51861a8dd546f343",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2814-1_4.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2814-1_4",
+   "at": "2027-01-01T10:37:20.616Z",
+   "bytes": 263658,
+   "sha256": "6f3ceaa4a16e83899a0e90c12fb5d7624f8be1d72a95006def7ffc258853a452",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2814-1_5.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2814-1_5",
+   "at": "2027-01-01T10:37:17.787Z",
+   "bytes": 467403,
+   "sha256": "af9e61351c629f628dd6e5e45b4566ba691e7590e761e5c8b8501377b408792b",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_2814-1_6.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_2814-1_6",
+   "at": "2027-01-01T10:37:32.019Z",
+   "bytes": 473438,
+   "sha256": "e2ae3839cf5117e76c3cdefaeae04a38a0770a13587e49ffbc1a59ec72621c16",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3027-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3027-1_2",
+   "at": "2027-01-01T10:36:39.645Z",
+   "bytes": 353305,
+   "sha256": "6d76a6ffb210a1972b8ea2a13d072950786e1e73a2df7dbdf5a2efc52bce2e1f",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3027-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3027-1_3",
+   "at": "2027-01-01T10:32:54.826Z",
+   "bytes": 574362,
+   "sha256": "25e1f5214a2462dad1fe2efb6a4352a80c2d2224bc4b7e8d9b77545989f24aff",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3027-1_4.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3027-1_4",
+   "at": "2027-01-01T10:32:53.854Z",
+   "bytes": 382577,
+   "sha256": "bd1b387f9316397acfa3ea9ad667830c8521b8a33370cd51d3b2d286244572e7",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3027-1_5.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3027-1_5",
+   "at": "2027-01-01T10:33:22.245Z",
+   "bytes": 477606,
+   "sha256": "05fdccc92d3ec6eb64fdc9f397c11a9614ae2845c252c951475e10e4145d7911",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3027-1_6.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3027-1_6",
+   "at": "2027-01-01T10:33:08.930Z",
+   "bytes": 320971,
+   "sha256": "3850981b9f0a93229eda61d2a75d2eed277637fee85e07ee4553bd5e6f263b70",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3027-1_7.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3027-1_7",
+   "at": "2027-01-01T10:36:50.985Z",
+   "bytes": 234031,
+   "sha256": "3b3bb87f277b551a1fbb124ed0a20fbc423215637ab8a7cb0e31fe56fc137b52",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3090-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3090-1_1",
+   "at": "2027-01-01T10:37:35.569Z",
+   "bytes": 472214,
+   "sha256": "ca69aba517e14441cff6bfda367d634461dad9d435060a0ebbc3ff7925542ce8",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3090-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3090-1_2",
+   "at": "2027-01-01T10:37:44.151Z",
+   "bytes": 325165,
+   "sha256": "2c6ed30b96affbb359a6c27cd6b98b3a2b0207ce2514b6f636118b22d57f1b34",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3090-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3090-1_3",
+   "at": "2027-01-01T10:37:56.222Z",
+   "bytes": 332356,
+   "sha256": "6489450aaffe4d5ce2517cceef859a2efea534df6046ca5bf148825e1c1ac271",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3090-1_4.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3090-1_4",
+   "at": "2027-01-01T10:37:56.320Z",
+   "bytes": 263242,
+   "sha256": "a78ac45e73cb7f09a4781848e8773d9bda7df5740a1bbd4b83f282a81e6892f8",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3090-1_5.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3090-1_5",
+   "at": "2027-01-01T10:38:09.300Z",
+   "bytes": 162943,
+   "sha256": "77044ae9af269ac28e7d7e567b97abf7fdb325d7d9fc328cbedb7966d33d1607",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3154-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3154-1_1",
+   "at": "2027-01-01T10:44:45.630Z",
+   "bytes": 274938,
+   "sha256": "a5ac8f917c4771672d58f37e1404e220bee1d933b9da3ee5a2b87fdea31127b5",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3154-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3154-1_2",
+   "at": "2027-01-01T10:45:02.707Z",
+   "bytes": 511328,
+   "sha256": "fb07d690ef239827801e32b01fffc68b27ec9f27bee0154f49ab30bd56e2f02e",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3154-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3154-1_3",
+   "at": "2027-01-01T10:45:00.394Z",
+   "bytes": 267726,
+   "sha256": "7f5be14a373d1f9c3a2de5d59b49fdbbfe2757b8bfebcc70e66b4c7da28b7326",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3175-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3175-1_1",
+   "at": "2027-01-01T10:41:58.251Z",
+   "bytes": 192120,
+   "sha256": "d0355e2e1aed9eb03e9ea36b26d67138dbb0bda2f8c35890734ccfa1cfdef985",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3175-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3175-1_2",
+   "at": "2027-01-01T10:42:07.942Z",
+   "bytes": 256086,
+   "sha256": "96cb530730ee35456e1aa697808191d8ddc0294caa3cdf8d2ec3fe80ceb44f22",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3175-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3175-1_3",
+   "at": "2027-01-01T10:42:23.997Z",
+   "bytes": 253947,
+   "sha256": "67c53f04e12438127f6512c2e8ac2534ab1218c8e0603ad2a710540e17c68d45",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3175-1_4.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3175-1_4",
+   "at": "2027-01-01T10:42:21.340Z",
+   "bytes": 387832,
+   "sha256": "e22d6c71c979c146be7337f2610994ba8605c32201972379ad8f98709472ea14",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3175-1_5.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3175-1_5",
+   "at": "2027-01-01T10:42:35.542Z",
+   "bytes": 471936,
+   "sha256": "9d50c542f0cc1400e30a471a44d491f223a2d681b21b26af2379dda97aca6570",
+   "used": "yes"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3175-1_6.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3175-1_6",
+   "at": "2027-01-01T10:42:54.007Z",
+   "bytes": 271876,
+   "sha256": "742a9ef7da133aaf73d508528e5ba44bd74b60fabdba8311bfbf554bc93535a6",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3219-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3219-1_1",
+   "at": "2027-01-01T10:46:04.515Z",
+   "bytes": 334656,
+   "sha256": "e2824084dc32b9963c17e4d92d2d0da6bf823c05bf602770dbf8fbf55c6a46e8",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3219-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3219-1_2",
+   "at": "2027-01-01T10:46:19.456Z",
+   "bytes": 274234,
+   "sha256": "4d88ba6fd0829e2fc04f8ef608d436a6c53d833de19e619672a7a0a0adcc962a",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3219-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3219-1_3",
+   "at": "2027-01-01T10:46:17.745Z",
+   "bytes": 253982,
+   "sha256": "14678016a766abd36e92735813ce60d8dea4787dc569ed9f68ce57209fd43fd6",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3219-1_4.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3219-1_4",
+   "at": "2027-01-01T10:46:30.710Z",
+   "bytes": 447183,
+   "sha256": "5ca657a4c3491e45d841c1eb2b658586ff8fc7f66f0aba3edd9a613c3bdee9db",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3219-1_5.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3219-1_5",
+   "at": "2027-01-01T10:46:32.166Z",
+   "bytes": 342135,
+   "sha256": "68317a45407c46e54b70369ef29e4c6e204360ca992e6930f41f2f980c672601",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3219-1_6.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3219-1_6",
+   "at": "2027-01-01T10:46:49.925Z",
+   "bytes": 444445,
+   "sha256": "afc9337ff0b566dc2e5a9b706760370a68e5309c2112d74f4bd0f104ae1daf9d",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3219-1_7.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3219-1_7",
+   "at": "2027-01-01T10:46:47.128Z",
+   "bytes": 256891,
+   "sha256": "89f5530f5239147c11cf06c2e1032acc57d1df762c5f76cd4278d7d34ad5ee28",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3295-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3295-1_1",
+   "at": "2027-01-01T10:45:14.221Z",
+   "bytes": 264999,
+   "sha256": "384266b9c5cfb3f133edbfa751f73015db1c9fae97897d874c2142ceabd5e920",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_3295-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_3295-1_2",
+   "at": "2027-01-01T10:45:14.326Z",
+   "bytes": 342205,
+   "sha256": "9d79e107ed3204ab2ace5c0f2a6355349143aa5badf31961066e597f438cb2d8",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_853-1_1.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_853-1_1",
+   "at": "2027-01-01T10:47:00.872Z",
+   "bytes": 391789,
+   "sha256": "4eb987ce273c66ecc906dd0f69a2a1114d294cad5747d12cff6808bccc8eaa7a",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_853-1_2.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_853-1_2",
+   "at": "2027-01-01T10:47:02.981Z",
+   "bytes": 359879,
+   "sha256": "55d2b935551f3c9b189cd42cd055ed086d82ec8f7a747b52d038084b9a8dcc93",
+   "used": "looked at only"
+  },
+  {
+   "capture": "sheets/B2_a_6MS_853-1_3.jpg",
+   "address": "https://ags.cuzk.gov.cz/archiv/openmap.html?typ=ciom&idrastru=B2_a_6MS_853-1_3",
+   "at": "2027-01-01T10:47:13.727Z",
+   "bytes": 379351,
+   "sha256": "c35369c477d671f6092ed2ee16f3bdb7a65661fc6ce251c8144b4f411375b9be",
+   "used": "looked at only"
+  }
+ ],
+ "cadastre_joined": [
+  {
+   "capture": "imp/g0_1.jpg",
+   "corners": [
+    -598852,
+    -1164200,
+    -594148,
+    -1161000
+   ],
+   "at": "2027-01-01T10:23:04.068Z",
+   "bytes": 1942455,
+   "sha256": "651f84b4d8919654a543ae0ac233dd9e86adbb98f50d1fa141258147daa601fd"
+  },
+  {
+   "capture": "imp/g0_2.jpg",
+   "corners": [
+    -598852,
+    -1167300,
+    -594148,
+    -1164100
+   ],
+   "at": "2027-01-01T10:24:16.100Z",
+   "bytes": 1112731,
+   "sha256": "de8e0a3b8b9e051512a8b7fca3f84c7bfd221f2e716d5ba3b62be31451cee743"
+  },
+  {
+   "capture": "imp/g0_3.jpg",
+   "corners": [
+    -598852,
+    -1170400,
+    -594148,
+    -1167200
+   ],
+   "at": "2027-01-01T10:25:13.006Z",
+   "bytes": 1286271,
+   "sha256": "8f68f817d93514f79cae015411d11343bd7d1ff0102618dba1e775402a4dea29"
+  },
+  {
+   "capture": "imp/g0_4.jpg",
+   "corners": [
+    -598852,
+    -1173500,
+    -594148,
+    -1170300
+   ],
+   "at": "2027-01-01T10:26:18.071Z",
+   "bytes": 1540163,
+   "sha256": "f6746e02ec3de55e3b8ab27c2ed764f897fe6857acce6d31b9651528962518c4"
+  },
+  {
+   "capture": "imp/g0_5.jpg",
+   "corners": [
+    -598852,
+    -1176600,
+    -594148,
+    -1173400
+   ],
+   "at": "2027-01-01T10:27:16.724Z",
+   "bytes": 1324316,
+   "sha256": "7fbe36fb5817eecacf99858fecfb074c92af5acd504f2ec63e175dbd492237b4"
+  },
+  {
+   "capture": "imp/g1_0.jpg",
+   "corners": [
+    -594152,
+    -1161100,
+    -589448,
+    -1157900
+   ],
+   "at": "2027-01-01T10:22:18.764Z",
+   "bytes": 1479679,
+   "sha256": "62cc157befe2c03cfcb6442669f657a3d5c2bdf822b12f2bdb079e5de8e1d4e0"
+  },
+  {
+   "capture": "imp/g1_1.jpg",
+   "corners": [
+    -594152,
+    -1164200,
+    -589448,
+    -1161000
+   ],
+   "at": "2027-01-01T10:23:17.513Z",
+   "bytes": 1759601,
+   "sha256": "f5c158314e70954c1a5f2fe1c9a9c9009cdf4c9eb296654909a77850c8e627cb"
+  },
+  {
+   "capture": "imp/g1_2.jpg",
+   "corners": [
+    -594152,
+    -1167300,
+    -589448,
+    -1164100
+   ],
+   "at": "2027-01-01T10:21:19.287Z",
+   "bytes": 733638,
+   "sha256": "832a07172793bed0d9648176ae84941d56e574175b36502efc3f21e30122beae"
+  },
+  {
+   "capture": "imp/g1_3.jpg",
+   "corners": [
+    -594152,
+    -1170400,
+    -589448,
+    -1167200
+   ],
+   "at": "2027-01-01T10:25:26.513Z",
+   "bytes": 1772871,
+   "sha256": "fb1cf4e745032b7003598287b8d7043bbc55e14f6f7abc202436ede29142e5b4"
+  },
+  {
+   "capture": "imp/g1_4.jpg",
+   "corners": [
+    -594152,
+    -1173500,
+    -589448,
+    -1170300
+   ],
+   "at": "2027-01-01T10:26:28.820Z",
+   "bytes": 1715891,
+   "sha256": "ab7088c4d15c04a766f2a478dbe9c6adc8f94ae5f661d481ff3fdea3ed750a5f"
+  },
+  {
+   "capture": "imp/g1_5.jpg",
+   "corners": [
+    -594152,
+    -1176600,
+    -589448,
+    -1173400
+   ],
+   "at": "2027-01-01T10:27:28.311Z",
+   "bytes": 1416613,
+   "sha256": "25ca600fe6694cccfe6cd2e5f2be022a96f089ec9fa31e96be37920ceb3e236a"
+  },
+  {
+   "capture": "imp/g2_0.jpg",
+   "corners": [
+    -589452,
+    -1161100,
+    -584748,
+    -1157900
+   ],
+   "at": "2027-01-01T10:22:33.159Z",
+   "bytes": 1717367,
+   "sha256": "fcd1d1a2f12df1bc450345fa38662575801f63c11879d1e12d6f45c499859c11"
+  },
+  {
+   "capture": "imp/g2_1.jpg",
+   "corners": [
+    -589452,
+    -1164200,
+    -584748,
+    -1161000
+   ],
+   "at": "2027-01-01T10:23:31.665Z",
+   "bytes": 1793559,
+   "sha256": "e450bdfd6d21ceb80fef91b42d43b4efbed8ad6001ec2c5d95e3dc7277b84ab9"
+  },
+  {
+   "capture": "imp/g2_2.jpg",
+   "corners": [
+    -589452,
+    -1167300,
+    -584748,
+    -1164100
+   ],
+   "at": "2027-01-01T10:24:30.813Z",
+   "bytes": 537799,
+   "sha256": "0bcd2afec4fde6c3d2d3864b370fb13d48bc509bbf48953e2aa424b43adf4467"
+  },
+  {
+   "capture": "imp/g2_3.jpg",
+   "corners": [
+    -589452,
+    -1170400,
+    -584748,
+    -1167200
+   ],
+   "at": "2027-01-01T10:25:39.607Z",
+   "bytes": 709759,
+   "sha256": "d53a1016d5e62fdf13f617fc9400a27daede6cab3c2eb8253a67dabf2b88a06d"
+  },
+  {
+   "capture": "imp/g2_4.jpg",
+   "corners": [
+    -589452,
+    -1173500,
+    -584748,
+    -1170300
+   ],
+   "at": "2027-01-01T10:26:39.509Z",
+   "bytes": 1867267,
+   "sha256": "605e393c5020a69c577d700559c975c853040bfc38f3bbdfd301ca7c817c8546"
+  },
+  {
+   "capture": "imp/g2_5.jpg",
+   "corners": [
+    -589452,
+    -1176600,
+    -584748,
+    -1173400
+   ],
+   "at": "2027-01-01T10:27:39.849Z",
+   "bytes": 1896558,
+   "sha256": "33583ffc29cdd76df1e8ac14218a3771e31a634a1cb7f224b45d3d983335c674"
+  },
+  {
+   "capture": "imp/g3_0.jpg",
+   "corners": [
+    -584752,
+    -1161100,
+    -580048,
+    -1157900
+   ],
+   "at": "2027-01-01T10:22:46.770Z",
+   "bytes": 1333215,
+   "sha256": "11ba5f446693662cb0e684006bd0256d502908b93da084c56982a185dd3656af"
+  },
+  {
+   "capture": "imp/g3_1.jpg",
+   "corners": [
+    -584752,
+    -1164200,
+    -580048,
+    -1161000
+   ],
+   "at": "2027-01-01T10:23:45.475Z",
+   "bytes": 1792285,
+   "sha256": "b7420e7aaf7ea319e105626a32fcde9583cf6144a7e0196dd5497de6b64f02a5"
+  },
+  {
+   "capture": "imp/g3_2.jpg",
+   "corners": [
+    -584752,
+    -1167300,
+    -580048,
+    -1164100
+   ],
+   "at": "2027-01-01T10:24:42.893Z",
+   "bytes": 1422059,
+   "sha256": "ad802622c0c32b6254529d2ecbb83d7a5c74ea0a763f24ce893262c66465a1cc"
+  },
+  {
+   "capture": "imp/g3_3.jpg",
+   "corners": [
+    -584752,
+    -1170400,
+    -580048,
+    -1167200
+   ],
+   "at": "2027-01-01T10:25:52.355Z",
+   "bytes": 1129708,
+   "sha256": "60be11841cebe1acd666321c2910413483b3f3683a24b82d8c485ff29734331b"
+  },
+  {
+   "capture": "imp/g3_4.jpg",
+   "corners": [
+    -584752,
+    -1173500,
+    -580048,
+    -1170300
+   ],
+   "at": "2027-01-01T10:26:50.992Z",
+   "bytes": 1229356,
+   "sha256": "75c7577c70a224c02d796952daaddac4d91939d4ca9987ad64b4bde06f3bd696"
+  },
+  {
+   "capture": "imp/g3_5.jpg",
+   "corners": [
+    -584752,
+    -1176600,
+    -580048,
+    -1173400
+   ],
+   "at": "2027-01-01T10:27:50.666Z",
+   "bytes": 1366364,
+   "sha256": "91ecc2e98ee491da15e0f0a740e7551f0225ecf70fef80512b1a7267c3da0848"
+  },
+  {
+   "capture": "imp/g4_1.jpg",
+   "corners": [
+    -580052,
+    -1164200,
+    -575348,
+    -1161000
+   ],
+   "at": "2027-01-01T10:23:59.590Z",
+   "bytes": 1967673,
+   "sha256": "c40f7759c8800c5df9150350b3e505f24c61dcd79ce594f525164e999d7cc008"
+  },
+  {
+   "capture": "imp/g4_2.jpg",
+   "corners": [
+    -580052,
+    -1167300,
+    -575348,
+    -1164100
+   ],
+   "at": "2027-01-01T10:24:56.389Z",
+   "bytes": 1867091,
+   "sha256": "6095b863bbd90fc29c664de655282e10a7c84f8a31f80f5aaa4a6a806c6b641b"
+  },
+  {
+   "capture": "imp/g4_3.jpg",
+   "corners": [
+    -580052,
+    -1170400,
+    -575348,
+    -1167200
+   ],
+   "at": "2027-01-01T10:26:04.874Z",
+   "bytes": 2002763,
+   "sha256": "00b51fe19a9bcb365532311e585512bcc63d09b961afdefa616830be95055d84"
+  },
+  {
+   "capture": "imp/g4_4.jpg",
+   "corners": [
+    -580052,
+    -1173500,
+    -575348,
+    -1170300
+   ],
+   "at": "2027-01-01T10:27:03.668Z",
+   "bytes": 2091963,
+   "sha256": "f5db9b3ef3d1e1fcb3685e2f5304aa222ab340af0efa1114f43ee74e9140a798"
+  }
+ ],
+ "cadastre_enlargements": [
+  {
+   "capture": "zoom/avenue.jpg",
+   "sheet": "2814-1_2",
+   "what": "the two names in the pheasantry",
+   "bytes": 248328,
+   "sha256": "d198db42ad5d3f9f39bd280e89526a53a18ad53d60b30f149511508bfe7c3b8e"
+  },
+  {
+   "capture": "zoom/westedge.jpg",
+   "sheet": "2814-1_2",
+   "what": "the same, further west",
+   "bytes": 259908,
+   "sha256": "34601936c0c163186703bcf9adb8903d49211406a8710a4872c322c13acc1671"
+  },
+  {
+   "capture": "zoom/kob_north.jpg",
+   "sheet": "1227-1_1",
+   "what": "the arms north of Kobelnitz",
+   "bytes": 198160,
+   "sha256": "fceec538386615c7126c4b40e27a7a021539b4102e3693951c84b032f5a0e544"
+  },
+  {
+   "capture": "zoom/kob_south.jpg",
+   "sheet": "1227-1_3",
+   "what": "the weir and its arrow",
+   "bytes": 188488,
+   "sha256": "1a30aacb2bc7bfa5b4208ad138a0029f8c7d4a568cde30ac1c8b7608b1740635"
+  },
+  {
+   "capture": "zoom/sokgold.jpg",
+   "sheet": "2814-1_6",
+   "what": "the name below the castle",
+   "bytes": 117970,
+   "sha256": "5cb3b08b2eea569b7f04f222e864796c32b6e99a0a57910ea9f4fb1f9123b0b8"
+  },
+  {
+   "capture": "zoom/r2.jpg",
+   "sheet": "3027-1_5",
+   "what": "«Rzeka»",
+   "bytes": 226128,
+   "sha256": "6f6ea0620eb526725490bee526568b51ff9aed6165c5392b395a5ddc9c7cb0f5"
+  },
+  {
+   "capture": "zoom/fork_t.jpg",
+   "sheet": "3090-1_2",
+   "what": "the two arms at the head of Telnitz's sheet",
+   "bytes": 63392,
+   "sha256": "bf38fdc0d6478b9dc9de0932071360ff67891fab12a29901f4ded03a1cb419bb"
+  },
+  {
+   "capture": "zoom/fork_s.jpg",
+   "sheet": "2814-1_6",
+   "what": "the brook at the foot of Sokolnitz's sheet",
+   "bytes": 230987,
+   "sha256": "75357136e0a56e8bf2ce6cb2494ff1538a3335ebafce45007ea9acc1de50314c"
+  },
+  {
+   "capture": "zoom/cez1.jpg",
+   "sheet": "1763-1_3",
+   "what": "the river by Menitz",
+   "bytes": 151921,
+   "sha256": "c812d63dfd3d5ad608fc9b2692e8ce56a33823585f214cf3d728410dbaafd225"
+  }
+ ],
+ "first_survey": [
+  {
+   "capture": "first/m077_s6_0_0.jpg",
+   "sheet": "m077",
+   "part": [
+    0,
+    0,
+    14400,
+    9600
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m077",
+   "at": "2027-01-01T10:25:57.614Z",
+   "bytes": 906292,
+   "sha256": "9848b9c90b240ca028816fe149883746164bae9d7df7f065cbd44a67a2730b5f"
+  },
+  {
+   "capture": "first/m078_s2_5400_1500.jpg",
+   "sheet": "m078",
+   "part": [
+    5400,
+    1500,
+    4800,
+    3200
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m078",
+   "at": "2027-01-01T10:48:17.795Z",
+   "bytes": 1478267,
+   "sha256": "ba6955e55b77f049ea9b94c1d254832b4c28325bb1b2353508c6bc649fcfd532"
+  },
+  {
+   "capture": "first/m078_s2_5400_4700.jpg",
+   "sheet": "m078",
+   "part": [
+    5400,
+    4700,
+    4800,
+    3200
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m078",
+   "at": "2027-01-01T10:48:32.321Z",
+   "bytes": 1426460,
+   "sha256": "b65520e000d50699fd8473948b6894385fbb705c2115d6330fa6e7629258adec"
+  },
+  {
+   "capture": "first/m078_s2_600_1500.jpg",
+   "sheet": "m078",
+   "part": [
+    600,
+    1500,
+    4800,
+    3200
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m078",
+   "at": "2027-01-01T10:48:05.332Z",
+   "bytes": 1606495,
+   "sha256": "462f1f08e30425c8a343d6cc10f0e4971cf447f9044b047f095421be31dcec95"
+  },
+  {
+   "capture": "first/m078_s2_600_4700.jpg",
+   "sheet": "m078",
+   "part": [
+    600,
+    4700,
+    4800,
+    3200
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m078",
+   "at": "2027-01-01T10:48:23.129Z",
+   "bytes": 1213096,
+   "sha256": "8d15723b99caf980d18eba64b773f51e8d1d7acf3f11065472cadc79efcfeafd"
+  },
+  {
+   "capture": "first/m078_s2_600_7900.jpg",
+   "sheet": "m078",
+   "part": [
+    600,
+    7900,
+    4800,
+    3200
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m078",
+   "at": "2027-01-01T10:48:37.798Z",
+   "bytes": 95032,
+   "sha256": "8cb7d7983564bc48d5d191c25fca56d38e01ddf02028cf7cb55f05364ed0c8bc"
+  },
+  {
+   "capture": "first/m078_s6_0_0.jpg",
+   "sheet": "m078",
+   "part": [
+    0,
+    0,
+    14400,
+    9600
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m078",
+   "at": "2027-01-01T10:24:40.869Z",
+   "bytes": 985287,
+   "sha256": "8275665334c67918b9148d6e24654ba2af265ef8d9a9ea61425dc07472a96ce4"
+  },
+  {
+   "capture": "first/m090_s6_0_0.jpg",
+   "sheet": "m090",
+   "part": [
+    0,
+    0,
+    14400,
+    9600
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m090",
+   "at": "2027-01-01T10:24:53.253Z",
+   "bytes": 991835,
+   "sha256": "cf1edc6758ff0b5c7eeef88b3470c75e836bff7567502b52216ab5a654c623de"
+  },
+  {
+   "capture": "first/m091_s2_5400_1600.jpg",
+   "sheet": "m091",
+   "part": [
+    5400,
+    1600,
+    4800,
+    3200
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "at": "2027-01-01T10:25:13.120Z",
+   "bytes": 1348618,
+   "sha256": "c9971b0ac58e41b909da5b969fde4d396e25abb067aec7a53b4a668575bc04e2"
+  },
+  {
+   "capture": "first/m091_s2_5400_4800.jpg",
+   "sheet": "m091",
+   "part": [
+    5400,
+    4800,
+    4800,
+    3200
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "at": "2027-01-01T10:25:30.065Z",
+   "bytes": 1526317,
+   "sha256": "82cc199b2b65205a568c3fffcc2a2fd26825470469f6a5548b2c263bc7f899c4"
+  },
+  {
+   "capture": "first/m091_s2_5400_8000.jpg",
+   "sheet": "m091",
+   "part": [
+    5400,
+    8000,
+    4800,
+    3200
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "at": "2027-01-01T10:25:38.869Z",
+   "bytes": 120934,
+   "sha256": "4617f0c86455d5e353cfe0b1cab488852dfe0a0d8ab0618eb26332a30744bb50"
+  },
+  {
+   "capture": "first/m091_s2_600_1600.jpg",
+   "sheet": "m091",
+   "part": [
+    600,
+    1600,
+    4800,
+    3200
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "at": "2027-01-01T10:25:07.374Z",
+   "bytes": 1197540,
+   "sha256": "88e63dce58a2bfb0247705212619b5e055ed027e990f736696f3435e82d0c3dc"
+  },
+  {
+   "capture": "first/m091_s2_600_4800.jpg",
+   "sheet": "m091",
+   "part": [
+    600,
+    4800,
+    4800,
+    3200
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "at": "2027-01-01T10:25:23.139Z",
+   "bytes": 1173242,
+   "sha256": "86f12ed20bde6fa5ea7045fea5a27b0d36deb4aba735b8ed8ca5903e807aafb6"
+  },
+  {
+   "capture": "first/m091_s2_600_8000.jpg",
+   "sheet": "m091",
+   "part": [
+    600,
+    8000,
+    4800,
+    3200
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "at": "2027-01-01T10:25:34.053Z",
+   "bytes": 98978,
+   "sha256": "871fa6feaa434f3a6dd74b4b4b2923b757cdf23419971518c476203bcab3c535"
+  },
+  {
+   "capture": "first/m091_s6_0_0.jpg",
+   "sheet": "m091",
+   "part": [
+    0,
+    0,
+    14400,
+    9600
+   ],
+   "address": "https://geolab.cz/stare-mapy/1vm-mo?list=m091",
+   "at": "2027-01-01T10:24:12.391Z",
+   "bytes": 874197,
+   "sha256": "e11bc74643f0b3f8148dc957c4e0f1bb727f48fe32a8430e7f4ec9af5a0739c3"
+  }
+ ],
+ "second_survey": [
+  {
+   "capture": "II/g1_1.jpg",
+   "corners": [
+    -594200,
+    -1164200,
+    -589400,
+    -1161000
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-594200,-1164200,-591800,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": null,
+     "answer": "HTTP 404: no picture here (left white)"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-591800,-1164200,-589400,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": null,
+     "answer": "HTTP 404: no picture here (left white)"
+    }
+   ],
+   "at": "2027-01-01T10:25:47.552718+00:00",
+   "bytes": 60627,
+   "sha256": "7b326f3f8ba8534331c54e3d216a9c8602a0570963df9f5847b83e0555d8239a"
+  },
+  {
+   "capture": "II/g1_2.jpg",
+   "corners": [
+    -594200,
+    -1167300,
+    -589400,
+    -1164100
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-594200,-1167300,-591800,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": null,
+     "answer": "HTTP 404: no picture here (left white)"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-591800,-1167300,-589400,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": null,
+     "answer": "HTTP 404: no picture here (left white)"
+    }
+   ],
+   "at": "2027-01-01T10:25:47.551317+00:00",
+   "bytes": 60627,
+   "sha256": "7b326f3f8ba8534331c54e3d216a9c8602a0570963df9f5847b83e0555d8239a"
+  },
+  {
+   "capture": "II/g1_3.jpg",
+   "corners": [
+    -594200,
+    -1170400,
+    -589400,
+    -1167200
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-594200,-1170400,-591800,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": null,
+     "answer": "HTTP 404: no picture here (left white)"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-591800,-1170400,-589400,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": null,
+     "answer": "HTTP 404: no picture here (left white)"
+    }
+   ],
+   "at": "2027-01-01T10:25:48.808144+00:00",
+   "bytes": 60627,
+   "sha256": "7b326f3f8ba8534331c54e3d216a9c8602a0570963df9f5847b83e0555d8239a"
+  },
+  {
+   "capture": "II/g1_4.jpg",
+   "corners": [
+    -594200,
+    -1173500,
+    -589400,
+    -1170300
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-594200,-1173500,-591800,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "8dd1c6658acfbd4405f16ce6dcaec14845b699b309fad9a4c58a4f9d83c84260"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-591800,-1173500,-589400,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "0b826e46981d57ed13a68a55b73ddd88c6c25a87300abc83e71b558e3e06fb2c"
+    }
+   ],
+   "at": "2027-01-01T10:25:51.717209+00:00",
+   "bytes": 446859,
+   "sha256": "4ed668a6867dac756772c869a5139fb99e651b4f08b7efa14effcc4199a45ec9"
+  },
+  {
+   "capture": "II/g1_5.jpg",
+   "corners": [
+    -594200,
+    -1176600,
+    -589400,
+    -1173400
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-594200,-1176600,-591800,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "50ba34a5c53b915b85c3bdf1a394fc61dbc2861a16bddf1150d1bfccedb7ccc8"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-591800,-1176600,-589400,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "d40522e6d314836748d10870ace05e4a1ad52911975ec7d3b7c79f7b60998527"
+    }
+   ],
+   "at": "2027-01-01T10:25:55.646591+00:00",
+   "bytes": 1420370,
+   "sha256": "778e22dda2baf202a7f116b849b370d5c9ed3b1f810e5041ba5e10b35c0420f7"
+  },
+  {
+   "capture": "II/g2_1.jpg",
+   "corners": [
+    -589500,
+    -1164200,
+    -584700,
+    -1161000
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-589500,-1164200,-587100,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": null,
+     "answer": "HTTP 404: no picture here (left white)"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587100,-1164200,-584700,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "0f10ed6e3801ee7f6cdba60e4fc8af3ecff5bfd002ae32594cc1772418d6ea22"
+    }
+   ],
+   "at": "2027-01-01T10:25:48.017306+00:00",
+   "bytes": 175566,
+   "sha256": "7f35ceb33d9ac9bd223b4f12184998cd0293b53f318914d6f6704af2cea85166"
+  },
+  {
+   "capture": "II/g2_2.jpg",
+   "corners": [
+    -589500,
+    -1167300,
+    -584700,
+    -1164100
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-589500,-1167300,-587100,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": null,
+     "answer": "HTTP 404: no picture here (left white)"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587100,-1167300,-584700,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "4e15854de1a3253d05d3c1cc1f89572030360bd92f2511dd4786277e14ed9c98"
+    }
+   ],
+   "at": "2027-01-01T10:25:48.579774+00:00",
+   "bytes": 274779,
+   "sha256": "9679843617110900fad2ef6950926e8449719c4ed35f4fac7a23eb487db822c5"
+  },
+  {
+   "capture": "II/g2_3.jpg",
+   "corners": [
+    -589500,
+    -1170400,
+    -584700,
+    -1167200
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-589500,-1170400,-587100,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": null,
+     "answer": "HTTP 404: no picture here (left white)"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587100,-1170400,-584700,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "f57c71ad271c8834f54afd9349d4edede4e00069b8bc3c670d75f455122b9e6f"
+    }
+   ],
+   "at": "2027-01-01T10:25:49.996093+00:00",
+   "bytes": 381031,
+   "sha256": "1af0513bde3bbcd2043ee9dcd4463166f80d29e987d982d684506ad8ee3bbd75"
+  },
+  {
+   "capture": "II/g2_4.jpg",
+   "corners": [
+    -589500,
+    -1173500,
+    -584700,
+    -1170300
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-589500,-1173500,-587100,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "3361548368978d06c96a08947a211dcccc662d6d5f38e302655066083f052881"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587100,-1173500,-584700,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "12770dc39a561132304addb55b768feee1c4b0394d29f1fa495f961d57e8daaf"
+    }
+   ],
+   "at": "2027-01-01T10:25:53.557281+00:00",
+   "bytes": 612244,
+   "sha256": "d1fbacc0d0c27956d7b0131c4845a9aba9a7b7d86ba3af81db0a1fc42cbfdfa4"
+  },
+  {
+   "capture": "II/g2_5.jpg",
+   "corners": [
+    -589500,
+    -1176600,
+    -584700,
+    -1173400
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-589500,-1176600,-587100,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "d7e19e35cbef1a67358ec12c82120acac9a4c52d53a7cb36e90c4047d0f70851"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587100,-1176600,-584700,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "4339faa6267eff3db722db5ca478fac0c25569c19bab45a05f581fc202aaf27d"
+    }
+   ],
+   "at": "2027-01-01T10:25:56.091382+00:00",
+   "bytes": 1439967,
+   "sha256": "faa695ec00856b11f13edf0aa17a90f3782e46028908a1d4c2d54660a3885dc7"
+  },
+  {
+   "capture": "II/g3_1.jpg",
+   "corners": [
+    -584800,
+    -1164200,
+    -580000,
+    -1161000
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-584800,-1164200,-582400,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "ada96654eecfa0790db1d21723b9a9681b90e556fb01e0088729c839a06432c3"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-582400,-1164200,-580000,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "27d455e33fe8e2a74060d68cc6d85bf93a6401ef5bf10524efc298d252dfd76e"
+    }
+   ],
+   "at": "2027-01-01T10:25:32.366052+00:00",
+   "bytes": 1398066,
+   "sha256": "8197e69a61613af2d9703e75a8009985bb6327e9f0c84210f35fc11078443cf8"
+  },
+  {
+   "capture": "II/g3_2.jpg",
+   "corners": [
+    -584800,
+    -1167300,
+    -580000,
+    -1164100
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-584800,-1167300,-582400,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "836ad24bffd1420a23df3e773db3f6b1d69eb372bb8936671214ad23c80f6ad9"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-582400,-1167300,-580000,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "f68da54f1f8f77ae55656b88b7147b9c41aec2a0adf3dde732af5b6e9baab4ec"
+    }
+   ],
+   "at": "2027-01-01T10:25:49.991019+00:00",
+   "bytes": 1368068,
+   "sha256": "9766ade94c60217f0a02876b762400a83f0b5735a12309515db2ac19cbe2a139"
+  },
+  {
+   "capture": "II/g3_3.jpg",
+   "corners": [
+    -584800,
+    -1170400,
+    -580000,
+    -1167200
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-584800,-1170400,-582400,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "5acbcdd4dc33e06580ddfb8963537a299b6bc5ae6096414461e3f3c7c7ec85db"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-582400,-1170400,-580000,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "047a346dff8db2933dcd0ccebcd4e490a2b8dbddfd6acc2073b46b16887db014"
+    }
+   ],
+   "at": "2027-01-01T10:25:51.958641+00:00",
+   "bytes": 1406118,
+   "sha256": "4c43854fcaa66ce67f09579ecb1d50d38d3e22d9c80dc9ae56af07a8097555e1"
+  },
+  {
+   "capture": "II/g3_4.jpg",
+   "corners": [
+    -584800,
+    -1173500,
+    -580000,
+    -1170300
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-584800,-1173500,-582400,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "22ca20f81c49f733fcc898f884d915189c1d2adaed08a2487746da3bb613f8f9"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-582400,-1173500,-580000,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "234fdf2f48d90e60ff1276c65b646c430e9356a92fe788f107c93f882ae9e8ad"
+    }
+   ],
+   "at": "2027-01-01T10:25:54.278396+00:00",
+   "bytes": 1390407,
+   "sha256": "aa9aeae1f0816f285260466c8641b59f333f198859e8a3987ad5849410f93f67"
+  },
+  {
+   "capture": "II/g3_5.jpg",
+   "corners": [
+    -584800,
+    -1176600,
+    -580000,
+    -1173400
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-584800,-1176600,-582400,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "9dc89f9158a7262f7228f3e8af3bf9e86bd161d9a6ba78e19ba4d801b357709d"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-582400,-1176600,-580000,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "90ca22537ea892522d5c849e570ac7b570200f8089b4b6f878d0f95c907fb549"
+    }
+   ],
+   "at": "2027-01-01T10:25:57.088603+00:00",
+   "bytes": 1720218,
+   "sha256": "880de535f7f9c29f2e354c2452358b97f8c7274593a704303456097c37c8fe61"
+  },
+  {
+   "capture": "II/g4_1.jpg",
+   "corners": [
+    -580100,
+    -1164200,
+    -575300,
+    -1161000
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-580100,-1164200,-577700,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "61e99c84d82de77a090a1a9c54283ec048244ef3c9ff5884387618a5aeb5285b"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-577700,-1164200,-575300,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "6ae63bd56284141c93c171f761cb938862782571297170048a1bd9ff29c55e18"
+    }
+   ],
+   "at": "2027-01-01T10:25:32.480546+00:00",
+   "bytes": 1615844,
+   "sha256": "3604be69a13084f38cb42bc1f5cbcbbbeb656b6c1c5aa07b0a508a763a556990"
+  },
+  {
+   "capture": "II/g4_2.jpg",
+   "corners": [
+    -580100,
+    -1167300,
+    -575300,
+    -1164100
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-580100,-1167300,-577700,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "8294b86a7a482f9736a14cd1f053d5d017db63b6e609a40f18a91ab5b27bdf03"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-577700,-1167300,-575300,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "94884d7bfbc15a404075d37fa381faa963521cd4a3632b2237b7c7057962b906"
+    }
+   ],
+   "at": "2027-01-01T10:25:50.455209+00:00",
+   "bytes": 1559738,
+   "sha256": "603c9b7178bf0a49117be1d66f202ed55980960a6edcd3f11fcb056ccbc3086b"
+  },
+  {
+   "capture": "II/g4_3.jpg",
+   "corners": [
+    -580100,
+    -1170400,
+    -575300,
+    -1167200
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-580100,-1170400,-577700,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "6abd3454565256790fe412692e00d8795cb928a061b61487cfb2d7944efe75bc"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-577700,-1170400,-575300,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "bcdb064b944658fcebb71a2fd27b543567e3f983cb84d0c627bd424ecad9692e"
+    }
+   ],
+   "at": "2027-01-01T10:25:52.893285+00:00",
+   "bytes": 1488585,
+   "sha256": "23aedbfb642741e9c488210d477c813dce89541f224a7205194146316fc0ded8"
+  },
+  {
+   "capture": "II/g4_4.jpg",
+   "corners": [
+    -580100,
+    -1173500,
+    -575300,
+    -1170300
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-580100,-1173500,-577700,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "bddcb63b21b3445b557c75ba2f2c8e6c454bdf79793f8a1b886c01b59b15b981"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=II_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-577700,-1173500,-575300,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "9fbb40d67b5cf9b01bd30a3ca22deda53b156ecd20ab846e29fd38a643f8eafb"
+    }
+   ],
+   "at": "2027-01-01T10:25:54.366128+00:00",
+   "bytes": 1648157,
+   "sha256": "a92d8f0ee299902f1707278f615b61b8139d9385708f84f5a9d56ff2bec4aaf2"
+  }
+ ],
+ "third_survey": [
+  {
+   "capture": "III/g0_1.jpg",
+   "corners": [
+    -598900,
+    -1164200,
+    -594100,
+    -1161000
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-598900,-1164200,-596500,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "d7d72de7e29b16927a6588a708a6db5c0db5c36aebe718a46927c86803d90a89"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-596500,-1164200,-594100,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "a057efc5ed23e3b834b754233ac00920080c9d0f9f592363d08c35e5314cc0d6"
+    }
+   ],
+   "at": "2027-01-01T10:25:31.660934+00:00",
+   "bytes": 1261112,
+   "sha256": "270094d337146ac90772fc71b98938be9f7906e6602e5d04622f7ee2388c5f53"
+  },
+  {
+   "capture": "III/g0_2.jpg",
+   "corners": [
+    -598900,
+    -1167300,
+    -594100,
+    -1164100
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-598900,-1167300,-596500,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "4f017b97a7f1cc02b4f4495a164655a7c3f121b8e5e315aad3f0563983a643e9"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-596500,-1167300,-594100,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "acd5c792c760a2efabe26e0082bd1d2fe04be75fa181d14eb651c21a8abba20e"
+    }
+   ],
+   "at": "2027-01-01T10:25:33.992005+00:00",
+   "bytes": 1115116,
+   "sha256": "36496d1590533a94d22725021c04724d4b89e6806302a5b2f05c931ec45f8a8b"
+  },
+  {
+   "capture": "III/g0_3.jpg",
+   "corners": [
+    -598900,
+    -1170400,
+    -594100,
+    -1167200
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-598900,-1170400,-596500,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "52f01ac6eb65c1072664fdd8af138e7584aad11b5fc55df9601d9f4e845af41a"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-596500,-1170400,-594100,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "bc92129f43e659cb55df06cfbe49ed2bbd1ea3c1f1b3c52320a8c26b0c4fda1e"
+    }
+   ],
+   "at": "2027-01-01T10:25:35.971030+00:00",
+   "bytes": 1025377,
+   "sha256": "bffa4d2937d01ba532491321b7ac7dab1730823fce0e08d94c4746e40c1b5cec"
+  },
+  {
+   "capture": "III/g0_4.jpg",
+   "corners": [
+    -598900,
+    -1173500,
+    -594100,
+    -1170300
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-598900,-1173500,-596500,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "00a4a0bd566703afd962f65cc9f8c5cbe8c49128bd87c6ba3566f5ee01d7686a"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-596500,-1173500,-594100,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "22980a414b7b1dbb34ecc417e4a0e4b10c2d6c1a8b5d105f47ce7f94c57c2e4a"
+    }
+   ],
+   "at": "2027-01-01T10:25:38.713047+00:00",
+   "bytes": 1140457,
+   "sha256": "5359297ce5f719b9384734421bfc2d90718d09ff759d65de38f350fa44d2959e"
+  },
+  {
+   "capture": "III/g0_5.jpg",
+   "corners": [
+    -598900,
+    -1176600,
+    -594100,
+    -1173400
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-598900,-1176600,-596500,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "94d9941df2fec81fce42e230c6eec01908c66cca96cf8b25654037577c6dabca"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-596500,-1176600,-594100,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "f95488eed744f0df3f12b16a5a44a74567ce84a3e6b30b4949a12657416e2fc2"
+    }
+   ],
+   "at": "2027-01-01T10:25:41.500121+00:00",
+   "bytes": 1075199,
+   "sha256": "9fef012756c0258b5144d2c1f3e07a01ff2689e33be3e0901d6b5b797237c566"
+  },
+  {
+   "capture": "III/g1_1.jpg",
+   "corners": [
+    -594200,
+    -1164200,
+    -589400,
+    -1161000
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-594200,-1164200,-591800,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "edac82d8af99ff85111fcc224de10960600fac70f504a74168a2e8f47cf44b94"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-591800,-1164200,-589400,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "532cc9145b13cbf6ea30667d7528d894ae4d5daf339fd1ce97a6d3a973feb277"
+    }
+   ],
+   "at": "2027-01-01T10:25:31.400048+00:00",
+   "bytes": 1415573,
+   "sha256": "e582e08bd72d7351e68b45ea4c9b38d3e7aca5dc973a531b4f5c5ce39111c789"
+  },
+  {
+   "capture": "III/g1_2.jpg",
+   "corners": [
+    -594200,
+    -1167300,
+    -589400,
+    -1164100
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-594200,-1167300,-591800,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "9821d1c621a66eff45c9a75bec3ea73c70139c565d3172c768996e0b51c7375e"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-591800,-1167300,-589400,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "d2852049e7a63571a25f39bfb831b54e7bb2d52c9ad23f92cb02473a47371d56"
+    }
+   ],
+   "at": "2027-01-01T10:25:34.291108+00:00",
+   "bytes": 1149211,
+   "sha256": "cf64d9c653a6f83bd656991b0a9eb119c3c8ad0dc4e0c140bd3ffeaac9aac92c"
+  },
+  {
+   "capture": "III/g1_3.jpg",
+   "corners": [
+    -594200,
+    -1170400,
+    -589400,
+    -1167200
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-594200,-1170400,-591800,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "5a895df07b9bc55a6e96543f7c993a3150fd239237ccd6fc081071497d66c69d"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-591800,-1170400,-589400,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "552f7e4aa6c9cf14b78f82f24b7beabe9c7f221b71aa14a63c92f14b0141babd"
+    }
+   ],
+   "at": "2027-01-01T10:25:36.626456+00:00",
+   "bytes": 1167302,
+   "sha256": "dac4a65a29d309840f986353c50c8e35d0414968ff08642e8220b970753f6fc5"
+  },
+  {
+   "capture": "III/g1_4.jpg",
+   "corners": [
+    -594200,
+    -1173500,
+    -589400,
+    -1170300
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-594200,-1173500,-591800,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "481fd0f0b13ebb3ab77148bb8d673e4fa2b5c2ebcc6bab4680ce4b34c9879bd9"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-591800,-1173500,-589400,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "1e8770cc4d3d3f80a22d39406e0ea08377c8ad4f94de7bf31c8bb4e19a6651fb"
+    }
+   ],
+   "at": "2027-01-01T10:25:38.721160+00:00",
+   "bytes": 1242780,
+   "sha256": "b6baaa2080637ee138995ea4f1b267e80c7788caa0da72cfa2f0c2e72ef7aeec"
+  },
+  {
+   "capture": "III/g1_5.jpg",
+   "corners": [
+    -594200,
+    -1176600,
+    -589400,
+    -1173400
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-594200,-1176600,-591800,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "35c3b227bd982f9c7472c5029241656b51596734a1f127995f19857b79c9af61"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-591800,-1176600,-589400,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "3dfcf3ec9b91201046599f45992f8201cdd47a6b5f51f13ffeebf3f60b541a0c"
+    }
+   ],
+   "at": "2027-01-01T10:25:41.541707+00:00",
+   "bytes": 1231106,
+   "sha256": "ac192bfdee1c5c5dd1314f022c08f73739160b6cb5c32d22d51febee426d15a5"
+  },
+  {
+   "capture": "III/g2_1.jpg",
+   "corners": [
+    -589500,
+    -1164200,
+    -584700,
+    -1161000
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-589500,-1164200,-587100,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "ccebcd4ba43a529209be153f01254cd39580b9c17efbb13f896f415bf23f962e"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587100,-1164200,-584700,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "d134988e67788f335d38217292f1a5c36b153b14eb9b44c7cbfa83732c95da2a"
+    }
+   ],
+   "at": "2027-01-01T10:25:31.811342+00:00",
+   "bytes": 1334664,
+   "sha256": "0d7ec297d642aec15b23194a7533b524f9ec313a3d2381745dab63a9fabfa5c1"
+  },
+  {
+   "capture": "III/g2_2.jpg",
+   "corners": [
+    -589500,
+    -1167300,
+    -584700,
+    -1164100
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-589500,-1167300,-587100,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "78f3a3fdddafccb75bdbbb559b344bf1b8c400b2ca4367fe1d090844f9735758"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587100,-1167300,-584700,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "73d6beafa74f68f2ea1c65b7e18032089a24a4d710851e0b6613e9347092e3e7"
+    }
+   ],
+   "at": "2027-01-01T10:25:34.364523+00:00",
+   "bytes": 1265858,
+   "sha256": "ec466f7599311e237d92516022a6549adfb10555d4fba920df5e2c6ebce4dbd6"
+  },
+  {
+   "capture": "III/g2_3.jpg",
+   "corners": [
+    -589500,
+    -1170400,
+    -584700,
+    -1167200
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-589500,-1170400,-587100,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "d983e4e5bf6f61513949326eebc07c426a55b2c9d63f60ff933390b24de93663"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587100,-1170400,-584700,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "ee2ad99cadf736871b7b47e7c6c266738039d35e8812f45b05b5e2ad79fe081c"
+    }
+   ],
+   "at": "2027-01-01T10:25:36.743471+00:00",
+   "bytes": 1232724,
+   "sha256": "cb5d35174a885a3c63981087c9a5c9630cbd6a97b79fe924b10d5a270d06a972"
+  },
+  {
+   "capture": "III/g2_4.jpg",
+   "corners": [
+    -589500,
+    -1173500,
+    -584700,
+    -1170300
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-589500,-1173500,-587100,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "c0ea08f43c628c640cd3da2838a752c709c496ba567995a2a17170fb8bac414d"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587100,-1173500,-584700,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "d19d527d74dc4efe8d57347d2bba4f3f668279f118f78a4e4bb66e4621d16b91"
+    }
+   ],
+   "at": "2027-01-01T10:25:39.202846+00:00",
+   "bytes": 1248176,
+   "sha256": "3fe529e3ee418dd94d4694e63b9969b0a407f6863cc16fae787f9161356397ed"
+  },
+  {
+   "capture": "III/g2_5.jpg",
+   "corners": [
+    -589500,
+    -1176600,
+    -584700,
+    -1173400
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-589500,-1176600,-587100,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "2041226cfafe667d80630e3ecd75671ae5f6008cf2efc7a4fad2b552569482d5"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-587100,-1176600,-584700,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "52732b45f40e4bb501559d0c4999c07cf327499fdba4403acae248de6c3fd6ba"
+    }
+   ],
+   "at": "2027-01-01T10:25:41.743173+00:00",
+   "bytes": 1318378,
+   "sha256": "7324980a85a30d28a4e88bfc57658035deb5580c0d2f9a9ae6866eef002f6c7e"
+  },
+  {
+   "capture": "III/g3_1.jpg",
+   "corners": [
+    -584800,
+    -1164200,
+    -580000,
+    -1161000
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-584800,-1164200,-582400,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "ff842a4c441cc32704b25b14d81840910b88b8ee0bb87b3e4d3d1ffaf03f4b87"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-582400,-1164200,-580000,-1161000&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "f2c9fbadbf69563bf3b2b292ef48fc2baae4a34114df8a49055c2ddc7cabea04"
+    }
+   ],
+   "at": "2027-01-01T10:25:31.698856+00:00",
+   "bytes": 1189636,
+   "sha256": "9f8c5f66665883a3d63a105ba67f0ab89b9d19877f8139667a1f1d972393e5d7"
+  },
+  {
+   "capture": "III/g3_2.jpg",
+   "corners": [
+    -584800,
+    -1167300,
+    -580000,
+    -1164100
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-584800,-1167300,-582400,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "742e8bbff3ff5e06ab5ba6dbc67db1d3282802a527c1337925e438f8a0ab95c4"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-582400,-1167300,-580000,-1164100&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "3729059d5e5cbd362f20df5adf7eb70b9348fb2121fb1d67380e1f0fcb4c0ad7"
+    }
+   ],
+   "at": "2027-01-01T10:25:34.143775+00:00",
+   "bytes": 1210719,
+   "sha256": "15779ad4fd71ae6e0d11e134e980672cc32506c706935a8fdaf258f08be6e207"
+  },
+  {
+   "capture": "III/g3_3.jpg",
+   "corners": [
+    -584800,
+    -1170400,
+    -580000,
+    -1167200
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-584800,-1170400,-582400,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "1832197c9d428f403240d2df02ae7a50d0972e00f56ea16d6a8f20ea856ea0d0"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-582400,-1170400,-580000,-1167200&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "21210386057da0783e393912e2aeb65c13016a77c876852c9cc0dcb550e16f1a"
+    }
+   ],
+   "at": "2027-01-01T10:25:36.652185+00:00",
+   "bytes": 1138600,
+   "sha256": "d791cacea11234df5839c30425d294b53bd26687e362fc514a5f0ac18e93fbea"
+  },
+  {
+   "capture": "III/g3_4.jpg",
+   "corners": [
+    -584800,
+    -1173500,
+    -580000,
+    -1170300
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-584800,-1173500,-582400,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "f14df87de29f9a44c6cb8e7b224910d925caf261ea9f88f8a9f6d93aed420c7a"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-582400,-1173500,-580000,-1170300&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "f0789e6159347d69721d4559ca941344e48f05dddc560e8d9a25698b47162e67"
+    }
+   ],
+   "at": "2027-01-01T10:25:39.282795+00:00",
+   "bytes": 1171156,
+   "sha256": "8df8836b805053feb788a75e2f78308d1243ce7a6281a0f22c176f4d337d492f"
+  },
+  {
+   "capture": "III/g3_5.jpg",
+   "corners": [
+    -584800,
+    -1176600,
+    -580000,
+    -1173400
+   ],
+   "halves": [
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-584800,-1176600,-582400,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "d1123b7ac607b82d0a144fbdd8ed1bf34be89d79937a4cb2b925ee90e8d022db"
+    },
+    {
+     "url": "https://gis.cenia.cz/mapcache/III_vojenske_mapovani/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=III_vojenske_mapovani&STYLES=&SRS=EPSG:5514&BBOX=-582400,-1176600,-580000,-1173400&WIDTH=1200&HEIGHT=1600&FORMAT=image/png",
+     "sha256": "36caf787906fbcc7878ddf467342b6bfd52471a275f4681673f053768f642045"
+    }
+   ],
+   "at": "2027-01-01T10:25:41.648202+00:00",
+   "bytes": 1336541,
+   "sha256": "bcc37b774c2c72dccdb9401451df338311b23b95b39cdef43d60379a03b3c72f"
+  }
+ ],
+ "today": [
+  {
+   "address": "https://ags.cuzk.cz/arcgis/rest/services/ZABAGED_POLOHOPIS/MapServer/93/query?where=1%3D1&geometry=-598700,-1176500,-575000,-1157300&geometryType=esriGeometryEnvelope&inSR=5514&outSR=5514&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&f=json",
+   "what": "ZABAGED, layer 93, watercourses",
+   "bytes": 1852069,
+   "sha256": "ac3fd09438985a6cf9cc824dc4162cd9eea83e93b2380c70e2cab706bf3e0f51"
+  }
+ ],
+ "from_the_repository": [
+  {
+   "file": "docs/stage8-evidence/8h/geo/raw/mza/MOR102418250",
+   "what": "the sketch of 1825, Kobelnitz with Puntowitz: the whole sheet and the pieces A04C to A06D"
+  },
+  {
+   "file": "docs/stage8-evidence/8h/geo/raw/mza/MOR246318250",
+   "what": "the sketch of 1825, Sokolnitz, by 8H's reading"
+  },
+  {
+   "file": "docs/stage8-evidence/8g/cadastre/telnice_A02D-A03D_L4_village-rotated37.jpg",
+   "what": "the sketch of 1825, Telnitz, 8G's picture"
+  }
+ ],
+ "refused_or_not_reached": [
+  {
+   "address": "https://www.mza.cz/indikacniskici/",
+   "answer": "HTTP 403 (nginx), one try",
+   "so": "no new piece of the sketches"
+  },
+  {
+   "address": "https://www.mza.cz/indikacniskici/data/obrazky/MOR265518250/Img/map.jpg",
+   "answer": "HTTP 403, one try",
+   "so": "the sketches of Telnitz, Girzikowitz and Schlapanitz were not opened; the fair copies of the same survey at the survey office were read instead"
+  },
+  {
+   "address": "https://oldmaps.geolab.cz/1vm/mo/…/ImageProperties.xml",
+   "answer": "HTTP 401 to a request from outside the holder's viewer",
+   "so": "not asked again: the sheets were read in the viewer, by screen pictures"
+  },
+  {
+   "address": "https://ags.cuzk.gov.cz/arcgis4/rest/services/Archiv/archiv_spojene_cisarske_otisky/MapServer",
+   "answer": "\"Token Required\" to a direct request",
+   "so": "not used directly: the maps were read in the office's own public viewer, which shows them to any visitor; no token was taken from it"
+  },
+  {
+   "address": "the same viewer, layer \"Original maps of stable cadastre\", joined",
+   "answer": "no picture over this district (404)",
+   "so": "not read; the single original maps are offered there and were not needed"
+  },
+  {
+   "address": "https://gallica.bnf.fr/ark:/12148/btv1b7200118d",
+   "answer": "HTTP 403, one try",
+   "so": "Calmet-Beauvoisin's plan of the battle, 1:11,300, catalogued 1805, is still not read: the best lead left for 1805 itself"
+  },
+  {
+   "address": "the Second Military Survey, sheet O_10_II",
+   "answer": "no picture (404), as its holder says",
+   "so": "the survey of 1836-52 has nothing west of about 16.80 E; that is no evidence against a stream"
+  }
+ ]
+}

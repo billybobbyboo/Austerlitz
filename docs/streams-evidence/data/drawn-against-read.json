@@ -1,0 +1,148 @@
+{
+ "what": "metres from each drawn stream to the nearest stream read and to the nearest of today",
+ "rows": {
+  "Goldbach, y 109 to 176": {
+   "km": 2.2,
+   "read": {
+    "median_m": 367,
+    "largest_m": 1121,
+    "share_over_300m": 0.67
+   },
+   "today": {
+    "median_m": 87,
+    "largest_m": 329
+   },
+   "nearest": "blasowitz.2"
+  },
+  "Goldbach, y 176 to 309.8": {
+   "km": 4.4,
+   "read": {
+    "median_m": 87,
+    "largest_m": 270,
+    "share_over_300m": 0.0
+   },
+   "today": {
+    "median_m": 99,
+    "largest_m": 339
+   },
+   "nearest": "goldbach.4-puntowitz"
+  },
+  "Goldbach, y 309.8 to 377.9 (8J)": {
+   "km": 2.4,
+   "read": {
+    "median_m": 9,
+    "largest_m": 27,
+    "share_over_300m": 0.0
+   },
+   "today": {
+    "median_m": 3,
+    "largest_m": 16
+   },
+   "nearest": "goldbach.8-avenue"
+  },
+  "Goldbach, y 377.9 to 410": {
+   "km": 1.0,
+   "read": {
+    "median_m": 60,
+    "largest_m": 189,
+    "share_over_300m": 0.0
+   },
+   "today": {
+    "median_m": 62,
+    "largest_m": 183
+   },
+   "nearest": "goldbach.10e"
+  },
+  "Goldbach, y over 410, to the mere": {
+   "km": 2.0,
+   "read": {
+    "median_m": 490,
+    "largest_m": 963,
+    "share_over_300m": 0.72
+   },
+   "today": {
+    "median_m": 446,
+    "largest_m": 790
+   },
+   "nearest": "littawa.6-into-pond"
+  },
+  "brook0": {
+   "km": 3.2,
+   "read": {
+    "median_m": 672,
+    "largest_m": 983,
+    "share_over_300m": 0.84
+   },
+   "today": {
+    "median_m": 214,
+    "largest_m": 613
+   },
+   "nearest": "blasowitz.2"
+  },
+  "brook1": {
+   "km": 2.6,
+   "read": {
+    "median_m": 337,
+    "largest_m": 600,
+    "share_over_300m": 0.62
+   },
+   "today": {
+    "median_m": 346,
+    "largest_m": 608
+   },
+   "nearest": "pratzen.2"
+  },
+  "brook2": {
+   "km": 2.5,
+   "read": {
+    "median_m": 847,
+    "largest_m": 1762,
+    "share_over_300m": 0.78
+   },
+   "today": {
+    "median_m": 677,
+    "largest_m": 1493
+   },
+   "nearest": "goldbach.9-sokolnitz"
+  },
+  "brook3": {
+   "km": 1.7,
+   "read": {
+    "median_m": 98,
+    "largest_m": 430,
+    "share_over_300m": 0.1
+   },
+   "today": {
+    "median_m": 111,
+    "largest_m": 428
+   },
+   "nearest": "ricka.3-to-mouth"
+  },
+  "brook4": {
+   "km": 2.5,
+   "read": {
+    "median_m": 56,
+    "largest_m": 434,
+    "share_over_300m": 0.07
+   },
+   "today": {
+    "median_m": 55,
+    "largest_m": 434
+   },
+   "nearest": "krzenowitz.1"
+  },
+  "littawa": {
+   "km": 16.5,
+   "read": {
+    "median_m": 269,
+    "largest_m": 1266,
+    "share_over_300m": 0.43
+   },
+   "today": {
+    "median_m": 124,
+    "largest_m": 525
+   },
+   "nearest": "littawa.1-austerlitz-wazan"
+  }
+ }
+}

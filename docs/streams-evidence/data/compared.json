@@ -1,0 +1,1365 @@
+{
+ "what": "each line of one reader against the other's in the same window; medians and p90 over the parts within 60 m of the other's line",
+ "first_against_second": {
+  "goldbach.1-wellatitz": {
+   "km": 2.12,
+   "median_m": 4,
+   "p90_m": 12,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.2-road-to-mill": {
+   "km": 0.9,
+   "median_m": 4,
+   "p90_m": 8,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.2r-race": {
+   "km": 0.34,
+   "median_m": 3,
+   "p90_m": 7,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.2b-oldbed": {
+   "km": 0.3,
+   "median_m": 2,
+   "p90_m": 5,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.3-girzikowitz": {
+   "km": 2.39,
+   "median_m": 4,
+   "p90_m": 10,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.4-puntowitz": {
+   "km": 1.44,
+   "median_m": 3,
+   "p90_m": 8,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.5-below-ricka": {
+   "km": 0.48,
+   "median_m": 5,
+   "p90_m": 24,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.5b": {
+   "km": 0.29,
+   "median_m": 1,
+   "p90_m": 5,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.6w-kobelnitz-mill": {
+   "km": 2.03,
+   "median_m": 5,
+   "p90_m": 17,
+   "not_seen_by_the_other": 0.16
+  },
+  "goldbach.6e-kobelnitz-ditch": {
+   "km": 0.66,
+   "median_m": 10,
+   "p90_m": 16,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.7-weir-to-avenue": {
+   "km": 0.45,
+   "median_m": 3,
+   "p90_m": 5,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.8-avenue": {
+   "km": 1.72,
+   "median_m": 4,
+   "p90_m": 8,
+   "not_seen_by_the_other": 0.0
+  },
+  "millrace.8w-westedge": {
+   "km": 1.3,
+   "median_m": 6,
+   "p90_m": 13,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.9-sokolnitz": {
+   "km": 1.29,
+   "median_m": 4,
+   "p90_m": 10,
+   "not_seen_by_the_other": 0.05
+  },
+  "goldbach.10w": {
+   "km": 0.94,
+   "median_m": 3,
+   "p90_m": 6,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.10e": {
+   "km": 0.7,
+   "median_m": 3,
+   "p90_m": 9,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.11w-mill": {
+   "km": 1.77,
+   "median_m": 3,
+   "p90_m": 7,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.11e-village": {
+   "km": 1.74,
+   "median_m": 2,
+   "p90_m": 6,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.12-to-menitz": {
+   "km": 1.2,
+   "median_m": 6,
+   "p90_m": 14,
+   "not_seen_by_the_other": 0.0
+  },
+  "goldbach.13-menitz": {
+   "km": 0.33,
+   "median_m": 8,
+   "p90_m": 17,
+   "not_seen_by_the_other": 0.0
+  },
+  "bosenitz.1-village": {
+   "km": 2.04,
+   "median_m": 4,
+   "p90_m": 13,
+   "not_seen_by_the_other": 0.0
+  },
+  "ricka.1-kritschen": {
+   "km": 2.34,
+   "median_m": 4,
+   "p90_m": 14,
+   "not_seen_by_the_other": 0.0
+  },
+  "ricka.2-schlapanitz": {
+   "km": 2.47,
+   "median_m": 4,
+   "p90_m": 14,
+   "not_seen_by_the_other": 0.0
+  },
+  "ricka.3-to-mouth": {
+   "km": 1.4,
+   "median_m": 2,
+   "p90_m": 6,
+   "not_seen_by_the_other": 0.0
+  },
+  "pratzen.1": {
+   "km": 0.62,
+   "median_m": 22,
+   "p90_m": 30,
+   "not_seen_by_the_other": 0.1
+  },
+  "pratzen.2": {
+   "km": 2.29,
+   "median_m": 8,
+   "p90_m": 20,
+   "not_seen_by_the_other": 0.0
+  },
+  "blasowitz.1": {
+   "km": 0.59,
+   "median_m": 12,
+   "p90_m": 36,
+   "not_seen_by_the_other": 0.02
+  },
+  "blasowitz.2": {
+   "km": 1.7,
+   "median_m": 8,
+   "p90_m": 24,
+   "not_seen_by_the_other": 0.0
+  },
+  "blasowitz.3": {
+   "km": 0.31,
+   "median_m": 30,
+   "p90_m": 40,
+   "not_seen_by_the_other": 0.83
+  },
+  "krzenowitz.1": {
+   "km": 3.12,
+   "median_m": 4,
+   "p90_m": 10,
+   "not_seen_by_the_other": 0.0
+  },
+  "krzenowitz.1r-race": {
+   "km": 1.35,
+   "median_m": 6,
+   "p90_m": 10,
+   "not_seen_by_the_other": 0.0
+  },
+  "littawa.1-austerlitz-wazan": {
+   "km": 3.39,
+   "median_m": 14,
+   "p90_m": 23,
+   "not_seen_by_the_other": 0.0
+  },
+  "littawa.2-birnbaum": {
+   "km": 2.79,
+   "median_m": 30,
+   "p90_m": 50,
+   "not_seen_by_the_other": 0.23
+  },
+  "littawa.3-zbeischow": {
+   "km": 3.61,
+   "median_m": 15,
+   "p90_m": 42,
+   "not_seen_by_the_other": 0.2
+  },
+  "littawa.4-hostieradek-augezd": {
+   "km": 2.05,
+   "median_m": 15,
+   "p90_m": 32,
+   "not_seen_by_the_other": 0.0
+  },
+  "littawa.5-augezd": {
+   "km": 1.63,
+   "median_m": 18,
+   "p90_m": 49,
+   "not_seen_by_the_other": 0.7
+  },
+  "littawa.6-into-pond": {
+   "km": 1.32,
+   "median_m": 11,
+   "p90_m": 24,
+   "not_seen_by_the_other": 0.0
+  },
+  "littawa.7-out-of-pond": {
+   "km": 2.99,
+   "median_m": 16,
+   "p90_m": 40,
+   "not_seen_by_the_other": 0.02
+  },
+  "goldbach.0-horrakow": {
+   "km": 2.06,
+   "median_m": 8,
+   "p90_m": 26,
+   "not_seen_by_the_other": 0.22
+  },
+  "goldbach.0e-head": {
+   "km": 1.38,
+   "median_m": 12,
+   "p90_m": 46,
+   "not_seen_by_the_other": 0.04
+  },
+  "ricka.0-above-kritschen": {
+   "km": 2.97,
+   "median_m": 24,
+   "p90_m": 43,
+   "not_seen_by_the_other": 0.2
+  },
+  "bosenitz.0-siwitz": {
+   "km": 0.8,
+   "median_m": 13,
+   "p90_m": 31,
+   "not_seen_by_the_other": 0.4
+  }
+ },
+ "second_against_first": {
+  "A0-1": {
+   "what": "brook from the wood by Wielka Baba (top of the clearing) west, then south-west down the meadow valley to the blank by the road",
+   "km": 1.76,
+   "median_m": 11,
+   "p90_m": 25,
+   "not_seen_by_the_other": 0.36
+  },
+  "A0-2": {
+   "what": "continuation past the word Kukatnitz to the commune boundary",
+   "km": 0.17,
+   "median_m": 53,
+   "p90_m": 60,
+   "not_seen_by_the_other": 0.47
+  },
+  "A0-3": {
+   "what": "the brook on the commune boundary, south-west and south, in the wooded meadow",
+   "km": 0.6,
+   "median_m": 15,
+   "p90_m": 35,
+   "not_seen_by_the_other": 0.0
+  },
+  "A0-4": {
+   "what": "the same, next piece",
+   "km": 0.33,
+   "median_m": 6,
+   "p90_m": 13,
+   "not_seen_by_the_other": 0.0
+  },
+  "A0-5": {
+   "what": "the same, as a blue stream down to the head of A1-1 (north of Wellatitz)",
+   "km": 0.52,
+   "median_m": 7,
+   "p90_m": 14,
+   "not_seen_by_the_other": 0.0
+  },
+  "A0-6": {
+   "what": "narrow channel on its east side",
+   "km": 0.33,
+   "median_m": 17,
+   "p90_m": 19,
+   "not_seen_by_the_other": 0.0
+  },
+  "A0-7": {
+   "what": "side valley from Horrakow, commune boundary in a narrow green strip",
+   "km": 0.2,
+   "median_m": 6,
+   "p90_m": 51,
+   "not_seen_by_the_other": 0.0
+  },
+  "A0-8": {
+   "what": "NOT SHOWN AS WATER: white dotted strip west and south of Horrakow",
+   "km": 1.31,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "A0-9": {
+   "what": "NOT SHOWN AS WATER: long green strip from the wood down to Siwitz",
+   "km": 1.39,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "A1-1": {
+   "what": "the brook from the north, through Wellatitz and west of the mount",
+   "km": 1.56,
+   "median_m": 5,
+   "p90_m": 13,
+   "not_seen_by_the_other": 0.0
+  },
+  "A1-2": {
+   "what": "the joined brook below the meeting, to the high road; commune boundary in its last part",
+   "km": 0.56,
+   "median_m": 3,
+   "p90_m": 9,
+   "not_seen_by_the_other": 0.0
+  },
+  "A1-3": {
+   "what": "the brook below the high road (the head of the race to the mill north of Girzikowitz)",
+   "km": 0.36,
+   "median_m": 25,
+   "p90_m": 47,
+   "not_seen_by_the_other": 0.82
+  },
+  "A1-4": {
+   "what": "the brook from Bosenitz round the south foot of the mount",
+   "km": 1.02,
+   "median_m": 28,
+   "p90_m": 39,
+   "not_seen_by_the_other": 0.94
+  },
+  "A2-1": {
+   "what": "brook above Bosenitz: edge of a green hollow, then a double line",
+   "km": 0.5,
+   "median_m": 13,
+   "p90_m": 28,
+   "not_seen_by_the_other": 0.0
+  },
+  "A2-2": {
+   "what": "brook through Bosenitz and west past the mount, down to the brook of Wellatitz",
+   "km": 2.0,
+   "median_m": 5,
+   "p90_m": 13,
+   "not_seen_by_the_other": 0.0
+  },
+  "A2-3": {
+   "what": "brook of Wellatitz, east edge of Wellatitz to the boundary",
+   "km": 1.1,
+   "median_m": 30,
+   "p90_m": 41,
+   "not_seen_by_the_other": 0.95
+  },
+  "A2-4": {
+   "what": "east hollow above Bosenitz: dark line on the edge of a wooded meadow strip",
+   "km": 0.61,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "A3-1": {
+   "what": "brook from the mount (Santon) down to the mill north of Girzikowitz; straight in long reaches",
+   "km": 0.35,
+   "median_m": 40,
+   "p90_m": 40,
+   "not_seen_by_the_other": 0.9
+  },
+  "A3-2": {
+   "what": "the same below the high road, to the mill",
+   "km": 1.27,
+   "median_m": 4,
+   "p90_m": 8,
+   "not_seen_by_the_other": 0.0
+  },
+  "A3-3": {
+   "what": "ragged west edge of the commune (the white is another commune), like an old bed",
+   "km": 1.88,
+   "median_m": 21,
+   "p90_m": 48,
+   "not_seen_by_the_other": 0.39
+  },
+  "G1-1": {
+   "what": "the brook west of Girzikowitz: commune boundary line (red and yellow), strongly winding",
+   "km": 2.85,
+   "median_m": 5,
+   "p90_m": 13,
+   "not_seen_by_the_other": 0.0
+  },
+  "G1-2": {
+   "what": "mill race from the north to the mill",
+   "km": 0.11,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "G1-3": {
+   "what": "straight double-lined canal from the east along the dam foot to the pond",
+   "km": 0.43,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "W1-1": {
+   "what": "the Ricka, straightened double line with pale blue wash, down to the meeting with the Goldbach",
+   "km": 1.1,
+   "median_m": 27,
+   "p90_m": 43,
+   "not_seen_by_the_other": 0.93
+  },
+  "W1-2": {
+   "what": "the joined brook below the meeting, west of Puntowitz",
+   "km": 0.39,
+   "median_m": 5,
+   "p90_m": 7,
+   "not_seen_by_the_other": 0.0
+  },
+  "W1-3": {
+   "what": "the same after a gap between two sheets, to the fork above Kobelnitz",
+   "km": 0.28,
+   "median_m": 2,
+   "p90_m": 5,
+   "not_seen_by_the_other": 0.0
+  },
+  "W1-4": {
+   "what": "Goldbach from Girzikowitz to the Ricka: winding commune boundary",
+   "km": 1.56,
+   "median_m": 4,
+   "p90_m": 9,
+   "not_seen_by_the_other": 0.0
+  },
+  "W1-5": {
+   "what": "south and east arm below the fork: along the south edge of the meadow, then south",
+   "km": 0.57,
+   "median_m": 18,
+   "p90_m": 39,
+   "not_seen_by_the_other": 0.87
+  },
+  "W1-6": {
+   "what": "north and west arm below the fork: along the commune boundary, then the north edge of the meadow, then south",
+   "km": 0.75,
+   "median_m": 23,
+   "p90_m": 44,
+   "not_seen_by_the_other": 0.9
+  },
+  "W1-7": {
+   "what": "the brook from Pratzen, lower end",
+   "km": 0.61,
+   "median_m": 53,
+   "p90_m": 53,
+   "not_seen_by_the_other": 0.94
+  },
+  "W1-8": {
+   "what": "older winding bed beside the straightened Ricka",
+   "km": 0.52,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "W2-1": {
+   "what": "west arm: along the east dyke of the pond, past Kobelnitz on its west side, to the fork",
+   "km": 1.65,
+   "median_m": 5,
+   "p90_m": 16,
+   "not_seen_by_the_other": 0.0
+  },
+  "W2-2": {
+   "what": "east arm: south edge of the meadow, then straight south to a pool by the north house of Kobelnitz",
+   "km": 0.69,
+   "median_m": 10,
+   "p90_m": 17,
+   "not_seen_by_the_other": 0.0
+  },
+  "W2-3": {
+   "what": "west channel below the fork, from the fork to the boundary",
+   "km": 0.36,
+   "median_m": 28,
+   "p90_m": 47,
+   "not_seen_by_the_other": 0.78
+  },
+  "W2-4": {
+   "what": "the same below the commune boundary, along the west edge of the meadow into the pheasantry",
+   "km": 0.36,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "W2-5": {
+   "what": "east channel below the fork, winding, to the boundary",
+   "km": 0.46,
+   "median_m": 2,
+   "p90_m": 6,
+   "not_seen_by_the_other": 0.0
+  },
+  "W2-6": {
+   "what": "the same as a straight tree-lined canal below the boundary",
+   "km": 0.25,
+   "median_m": 24,
+   "p90_m": 36,
+   "not_seen_by_the_other": 0.83
+  },
+  "W2-7": {
+   "what": "narrow cross ditch from the west to the east channel",
+   "km": 0.2,
+   "median_m": 28,
+   "p90_m": 50,
+   "not_seen_by_the_other": 0.6
+  },
+  "W2-8": {
+   "what": "the brook from Pratzen, lower end",
+   "km": 0.42,
+   "median_m": 34,
+   "p90_m": 51,
+   "not_seen_by_the_other": 0.82
+  },
+  "W3-1": {
+   "what": "west channel, to the boundary",
+   "km": 0.27,
+   "median_m": 5,
+   "p90_m": 18,
+   "not_seen_by_the_other": 0.0
+  },
+  "W3-2": {
+   "what": "west channel through the west side of the pheasantry to a small house north of the castle",
+   "km": 1.01,
+   "median_m": 6,
+   "p90_m": 12,
+   "not_seen_by_the_other": 0.0
+  },
+  "W3-3": {
+   "what": "faint double line from that house across the yard to the castle farm",
+   "km": 0.13,
+   "median_m": 37,
+   "p90_m": 37,
+   "not_seen_by_the_other": 0.78
+  },
+  "W3-4": {
+   "what": "east channel, to the boundary",
+   "km": 0.39,
+   "median_m": 22,
+   "p90_m": 36,
+   "not_seen_by_the_other": 0.84
+  },
+  "W3-5": {
+   "what": "east channel: straight tree-lined canal, round the east side of an oval, then straight to the south wall of the pheasantry",
+   "km": 0.93,
+   "median_m": 4,
+   "p90_m": 6,
+   "not_seen_by_the_other": 0.0
+  },
+  "W3-6": {
+   "what": "the same: two sharp bends round the garden, then through the castle park, east of the castle, and out to the south-west",
+   "km": 0.79,
+   "median_m": 5,
+   "p90_m": 12,
+   "not_seen_by_the_other": 0.0
+  },
+  "W3-7": {
+   "what": "narrow cross ditch",
+   "km": 0.2,
+   "median_m": 22,
+   "p90_m": 48,
+   "not_seen_by_the_other": 0.58
+  },
+  "W4-1": {
+   "what": "Goldbach past Sokolnitz",
+   "km": 1.24,
+   "median_m": 4,
+   "p90_m": 9,
+   "not_seen_by_the_other": 0.0
+  },
+  "W4-2": {
+   "what": "west arm below the boundary, first as a commune boundary, then a dug line to the south-west and west, then south",
+   "km": 1.01,
+   "median_m": 3,
+   "p90_m": 6,
+   "not_seen_by_the_other": 0.04
+  },
+  "W4-3": {
+   "what": "east arm along the foot of the slope to the north end of Telnitz",
+   "km": 0.72,
+   "median_m": 4,
+   "p90_m": 11,
+   "not_seen_by_the_other": 0.0
+  },
+  "T1-1": {
+   "what": "west arm: from the north-east, west, then south past the mill and on to the meeting",
+   "km": 1.76,
+   "median_m": 3,
+   "p90_m": 7,
+   "not_seen_by_the_other": 0.0
+  },
+  "T1-2": {
+   "what": "east arm along the gardens of Telnitz",
+   "km": 1.73,
+   "median_m": 2,
+   "p90_m": 5,
+   "not_seen_by_the_other": 0.0
+  },
+  "T2-1": {
+   "what": "west arm below Telnitz",
+   "km": 0.44,
+   "median_m": 16,
+   "p90_m": 40,
+   "not_seen_by_the_other": 0.8
+  },
+  "T2-2": {
+   "what": "east arm below Telnitz",
+   "km": 0.47,
+   "median_m": 19,
+   "p90_m": 42,
+   "not_seen_by_the_other": 0.85
+  },
+  "T2-3": {
+   "what": "west arm on the next sheet, to the meeting of the arms",
+   "km": 0.09,
+   "median_m": 19,
+   "p90_m": 22,
+   "not_seen_by_the_other": 0.0
+  },
+  "T2-4": {
+   "what": "east arm on the next sheet, to the meeting",
+   "km": 0.11,
+   "median_m": 3,
+   "p90_m": 6,
+   "not_seen_by_the_other": 0.0
+  },
+  "T2-5": {
+   "what": "joined brook to the next fork",
+   "km": 0.28,
+   "median_m": 2,
+   "p90_m": 5,
+   "not_seen_by_the_other": 0.0
+  },
+  "T2-6": {
+   "what": "north arm below the fork",
+   "km": 0.74,
+   "median_m": 10,
+   "p90_m": 23,
+   "not_seen_by_the_other": 0.0
+  },
+  "T2-7": {
+   "what": "south arm below the fork, commune boundary in its lower part",
+   "km": 0.61,
+   "median_m": 42,
+   "p90_m": 52,
+   "not_seen_by_the_other": 0.31
+  },
+  "T2-8": {
+   "what": "the brook in the sheet of Menitz, to the road",
+   "km": 0.08,
+   "median_m": 17,
+   "p90_m": 27,
+   "not_seen_by_the_other": 0.0
+  },
+  "T2-9": {
+   "what": "broken line through the meadow north of Menitz to the head of the village",
+   "km": 0.33,
+   "median_m": 9,
+   "p90_m": 17,
+   "not_seen_by_the_other": 0.0
+  },
+  "T2-10": {
+   "what": "mill race along the edge of the field to the pool and the building at the head of Menitz",
+   "km": 0.45,
+   "median_m": 53,
+   "p90_m": 53,
+   "not_seen_by_the_other": 0.97
+  },
+  "T2-11": {
+   "what": "from the building west and south along the garden of the big farm",
+   "km": 0.24,
+   "median_m": 34,
+   "p90_m": 55,
+   "not_seen_by_the_other": 0.5
+  },
+  "T2-12": {
+   "what": "side ditch from the north",
+   "km": 0.49,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "T2-13": {
+   "what": "the river east and south of Menitz",
+   "km": 1.37,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "T2-14": {
+   "what": "long straight ditch in the south-east",
+   "km": 0.37,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "P1-1": {
+   "what": "brook of Pratzen above the village, to the upper pond",
+   "km": 0.22,
+   "median_m": 18,
+   "p90_m": 48,
+   "not_seen_by_the_other": 0.0
+  },
+  "P1-2": {
+   "what": "narrow channel along the south side of the pond to the building",
+   "km": 0.23,
+   "median_m": 27,
+   "p90_m": 30,
+   "not_seen_by_the_other": 0.0
+  },
+  "P1-3": {
+   "what": "from the lower pond west into the gardens",
+   "km": 0.09,
+   "median_m": 12,
+   "p90_m": 13,
+   "not_seen_by_the_other": 0.0
+  },
+  "P1-4": {
+   "what": "across the street of Pratzen",
+   "km": 0.21,
+   "median_m": 16,
+   "p90_m": 54,
+   "not_seen_by_the_other": 0.45
+  },
+  "P1-5": {
+   "what": "from below Pratzen to the boundary of Puntowitz",
+   "km": 0.89,
+   "median_m": 13,
+   "p90_m": 33,
+   "not_seen_by_the_other": 0.0
+  },
+  "P1-6": {
+   "what": "from the boundary to the Mühlbach",
+   "km": 1.33,
+   "median_m": 4,
+   "p90_m": 12,
+   "not_seen_by_the_other": 0.0
+  },
+  "P1-7": {
+   "what": "the Mühlbach at the window edge",
+   "km": 0.13,
+   "median_m": 33,
+   "p90_m": 51,
+   "not_seen_by_the_other": 0.18
+  },
+  "B1-1": {
+   "what": "brook from Blasowitz west to the boundary of Girzikowitz: thin winding line in the meadow",
+   "km": 1.31,
+   "median_m": 10,
+   "p90_m": 25,
+   "not_seen_by_the_other": 0.0
+  },
+  "B1-2": {
+   "what": "straight canal to the pond of Girzikowitz",
+   "km": 0.43,
+   "median_m": 3,
+   "p90_m": 5,
+   "not_seen_by_the_other": 0.05
+  },
+  "B1-3": {
+   "what": "side rill from the south, opposite the word Blaziowitz",
+   "km": 0.33,
+   "median_m": 27,
+   "p90_m": 39,
+   "not_seen_by_the_other": 0.86
+  },
+  "B1-4": {
+   "what": "side rill from the south, west of it",
+   "km": 0.21,
+   "median_m": 37,
+   "p90_m": 37,
+   "not_seen_by_the_other": 0.82
+  },
+  "B1-5": {
+   "what": "brook above Blasowitz, from the south-east to the small pond",
+   "km": 0.14,
+   "median_m": 14,
+   "p90_m": 28,
+   "not_seen_by_the_other": 0.0
+  },
+  "B1-6": {
+   "what": "from the small pond down to the east meadow of Blasowitz",
+   "km": 0.09,
+   "median_m": 5,
+   "p90_m": 10,
+   "not_seen_by_the_other": 0.0
+  },
+  "B1-7": {
+   "what": "narrow green strip with two edges, the same brook lower down",
+   "km": 0.18,
+   "median_m": 5,
+   "p90_m": 21,
+   "not_seen_by_the_other": 0.0
+  },
+  "S1-1": {
+   "what": "west head arm of the Ricka",
+   "km": 0.18,
+   "median_m": 26,
+   "p90_m": 40,
+   "not_seen_by_the_other": 0.0
+  },
+  "S1-2": {
+   "what": "east head arm",
+   "km": 0.15,
+   "median_m": 2,
+   "p90_m": 13,
+   "not_seen_by_the_other": 0.0
+  },
+  "S1-3": {
+   "what": "the Ricka down to the north-west end of Schlapanitz, round the big farm and through the gardens to the weir",
+   "km": 1.46,
+   "median_m": 5,
+   "p90_m": 24,
+   "not_seen_by_the_other": 0.02
+  },
+  "S1-4": {
+   "what": "the Ricka from the weir round the west of the mill yard, under the road and out to the south, straightened",
+   "km": 1.04,
+   "median_m": 5,
+   "p90_m": 16,
+   "not_seen_by_the_other": 0.0
+  },
+  "S1-5": {
+   "what": "mill race through the yard to the building and back to the brook",
+   "km": 0.19,
+   "median_m": 6,
+   "p90_m": 19,
+   "not_seen_by_the_other": 0.0
+  },
+  "S1-6": {
+   "what": "old winding bed beside the straight channel",
+   "km": 0.49,
+   "median_m": 22,
+   "p90_m": 35,
+   "not_seen_by_the_other": 0.0
+  },
+  "S2-1": {
+   "what": "the Ricka below Schlapanitz, straight, to the meeting with the Goldbach",
+   "km": 1.4,
+   "median_m": 2,
+   "p90_m": 6,
+   "not_seen_by_the_other": 0.0
+  },
+  "S2-2": {
+   "what": "old winding bed beside it",
+   "km": 0.76,
+   "median_m": 25,
+   "p90_m": 35,
+   "not_seen_by_the_other": 0.0
+  },
+  "S2-3": {
+   "what": "the Goldbach from the east",
+   "km": 0.46,
+   "median_m": 26,
+   "p90_m": 42,
+   "not_seen_by_the_other": 0.86
+  },
+  "S2-4": {
+   "what": "the joined brook west of Puntowitz",
+   "km": 0.39,
+   "median_m": 30,
+   "p90_m": 40,
+   "not_seen_by_the_other": 0.85
+  },
+  "S0-1": {
+   "what": "the Ricka along the west edge of the meadow, then west of Kritschen castle and straight south to the pool at the high road",
+   "km": 1.94,
+   "median_m": 4,
+   "p90_m": 16,
+   "not_seen_by_the_other": 0.06
+  },
+  "S0-2": {
+   "what": "east channel (mill race) from the north to the isolated building",
+   "km": 0.37,
+   "median_m": 54,
+   "p90_m": 58,
+   "not_seen_by_the_other": 0.79
+  },
+  "S0-3": {
+   "what": "the race from that building through the gardens to the castle of Kritschen and back to the Ricka",
+   "km": 1.13,
+   "median_m": 21,
+   "p90_m": 54,
+   "not_seen_by_the_other": 0.61
+  },
+  "S0-4": {
+   "what": "from the pool under the high road along the east side of Bellowitz, dug, to the south",
+   "km": 0.56,
+   "median_m": 6,
+   "p90_m": 13,
+   "not_seen_by_the_other": 0.0
+  },
+  "S0-5": {
+   "what": "west arm from the high road past the houses of Bellowitz",
+   "km": 0.48,
+   "median_m": 31,
+   "p90_m": 46,
+   "not_seen_by_the_other": 0.72
+  },
+  "S0-6": {
+   "what": "rill through the street of Bellowitz",
+   "km": 0.21,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "S9-1": {
+   "what": "the brook in the meadow valley, first bend at the top right",
+   "km": 0.66,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "S9-2": {
+   "what": "the same where it comes back into the window",
+   "km": 0.37,
+   "median_m": 60,
+   "p90_m": 60,
+   "not_seen_by_the_other": 0.97
+  },
+  "S9-3": {
+   "what": "mill race on the west edge of the meadow to the Parzizek Muehle",
+   "km": 0.66,
+   "median_m": 19,
+   "p90_m": 42,
+   "not_seen_by_the_other": 0.75
+  },
+  "S9-4": {
+   "what": "the brook along the east edge of the meadow, commune boundary, past the three mills to the next fork",
+   "km": 2.1,
+   "median_m": 26,
+   "p90_m": 47,
+   "not_seen_by_the_other": 0.19
+  },
+  "S9-5": {
+   "what": "race of the Alt Muehle",
+   "km": 0.36,
+   "median_m": 28,
+   "p90_m": 48,
+   "not_seen_by_the_other": 0.21
+  },
+  "S9-6": {
+   "what": "west arm below the Hanacker Muehle: the Ricka towards Kritschen",
+   "km": 0.82,
+   "median_m": 26,
+   "p90_m": 37,
+   "not_seen_by_the_other": 0.17
+  },
+  "S9-7": {
+   "what": "east arm: race to the isolated building by Kritschen, and on",
+   "km": 0.46,
+   "median_m": 42,
+   "p90_m": 50,
+   "not_seen_by_the_other": 0.33
+  },
+  "S9-8": {
+   "what": "the race below that building",
+   "km": 0.13,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "S9-9": {
+   "what": "brook of Markt Loesch from the meadow in the north through the gardens, then along the wood to the Alt Muehle",
+   "km": 1.71,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "S9-10": {
+   "what": "last piece to the Alt Muehle",
+   "km": 0.1,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "S9-11": {
+   "what": "NOT SHOWN AS WATER: grassy strip west of Kritschen down to the high road",
+   "km": 0.91,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "K1-1": {
+   "what": "the river through Krzenowitz, to the fork below the village",
+   "km": 2.82,
+   "median_m": 5,
+   "p90_m": 11,
+   "not_seen_by_the_other": 0.0
+  },
+  "K1-2": {
+   "what": "mill race on the east side of the meadow",
+   "km": 1.37,
+   "median_m": 6,
+   "p90_m": 11,
+   "not_seen_by_the_other": 0.0
+  },
+  "K1-3": {
+   "what": "the river below the fork, south-east",
+   "km": 0.45,
+   "median_m": 3,
+   "p90_m": 7,
+   "not_seen_by_the_other": 0.0
+  },
+  "K1-4": {
+   "what": "straight ditch from or to the east at the fork",
+   "km": 0.23,
+   "median_m": 31,
+   "p90_m": 48,
+   "not_seen_by_the_other": 0.68
+  },
+  "K1-5": {
+   "what": "narrow green strip with two edges on the west slope",
+   "km": 0.4,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "K1-6": {
+   "what": "pale strip with strokes on the west slope",
+   "km": 0.48,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "Q1-1": {
+   "what": "west channel, to the small house north of the castle"
+  },
+  "Q1-2": {
+   "what": "east channel, upper part"
+  },
+  "Q1-3": {
+   "what": "east channel: canal, oval, park, past the castle"
+  },
+  "Q1-4": {
+   "what": "dark single line in the axis of a green strip, north-east corner, by the word Kobzuch or Kobsuch"
+  },
+  "Q1-5": {
+   "what": "the same as an edge line farther south"
+  },
+  "Q1-6": {
+   "what": "NOT A STREAM: dashed line in the axis of the long grass strip north of Obrigkeitliche Lahnen"
+  },
+  "Q1-7": {
+   "what": "NOT SHOWN AS WATER: narrow green strip with two edges through the hollow by Prunty, from a white dotted patch to the field road"
+  },
+  "L1-1": {
+   "what": "the river from the north into Krzenowitz, winding in the meadow, and through the village",
+   "km": 1.08,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L1-2": {
+   "what": "race on the east side of the meadow into the north end of Krzenowitz",
+   "km": 1.11,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L1-3": {
+   "what": "the river below Krzenowitz to the meeting with the channel from the Muehlbach",
+   "km": 1.16,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L1-4": {
+   "what": "the river from there round the east end of Birnbaum and along its south side",
+   "km": 1.12,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L1-5": {
+   "what": "the river from Birnbaum to the isolated red building",
+   "km": 1.33,
+   "median_m": 31,
+   "p90_m": 53,
+   "not_seen_by_the_other": 0.16
+  },
+  "L1-6": {
+   "what": "north arm from the red building to Zbeischow",
+   "km": 0.69,
+   "median_m": 54,
+   "p90_m": 54,
+   "not_seen_by_the_other": 0.96
+  },
+  "L1-7": {
+   "what": "south arm from the red building",
+   "km": 0.95,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L1-8": {
+   "what": "channel from the east past the mill group south-east of Austerlitz and along the town, then round the north of the big meadow and south-west",
+   "km": 5.83,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L1-9": {
+   "what": "from the west end of the Muehlbach south-west to the river",
+   "km": 0.37,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L1-10": {
+   "what": "straight strip from the river below Krzenowitz to the west end of the Muehlbach",
+   "km": 0.63,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L1-11": {
+   "what": "branch of the Muehlbach south to the building by Wazan and to the Littawa",
+   "km": 1.12,
+   "median_m": 26,
+   "p90_m": 47,
+   "not_seen_by_the_other": 0.94
+  },
+  "L1-12": {
+   "what": "the Littawa from the east to the long straight reach",
+   "km": 1.89,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L1-13": {
+   "what": "the Littawa, dead straight between trees from the mill group past the high road, then south",
+   "km": 3.99,
+   "median_m": 13,
+   "p90_m": 23,
+   "not_seen_by_the_other": 0.15
+  },
+  "L1-14": {
+   "what": "winding bed from the meeting by Wazan west below the slope to Birnbaum",
+   "km": 2.15,
+   "median_m": 35,
+   "p90_m": 55,
+   "not_seen_by_the_other": 0.44
+  },
+  "L1-15": {
+   "what": "brook from the south-east valley to the Littawa",
+   "km": 2.14,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L2-1": {
+   "what": "the river from Birnbaum to the isolated red building",
+   "km": 1.44,
+   "median_m": 28,
+   "p90_m": 55,
+   "not_seen_by_the_other": 0.49
+  },
+  "L2-2": {
+   "what": "north arm past the south end of Zbeischow and on along the meadow",
+   "km": 2.66,
+   "median_m": 12,
+   "p90_m": 39,
+   "not_seen_by_the_other": 0.14
+  },
+  "L2-3": {
+   "what": "south arm",
+   "km": 1.19,
+   "median_m": 45,
+   "p90_m": 52,
+   "not_seen_by_the_other": 0.96
+  },
+  "L2-4": {
+   "what": "arm leaving the north arm to the south-west",
+   "km": 1.09,
+   "median_m": 40,
+   "p90_m": 52,
+   "not_seen_by_the_other": 0.94
+  },
+  "L2-5": {
+   "what": "ditch along the meadow north-west of Scharaditz",
+   "km": 1.26,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L2-6": {
+   "what": "brook from the south-east through the south end of Scharaditz",
+   "km": 3.25,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L2-7": {
+   "what": "brook farther south",
+   "km": 1.43,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L3-1": {
+   "what": "the river at Birnbaum, from the south-east",
+   "km": 1.35,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L3-2": {
+   "what": "branch along the south side of Birnbaum",
+   "km": 0.33,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L3-3": {
+   "what": "northern channel: from Scharaditz commune past Klein Hostieradek and Reschow to the buildings north of Reichmannsdorf",
+   "km": 3.63,
+   "median_m": 16,
+   "p90_m": 37,
+   "not_seen_by_the_other": 0.4
+  },
+  "L3-4": {
+   "what": "middle channel",
+   "km": 3.33,
+   "median_m": 33,
+   "p90_m": 52,
+   "not_seen_by_the_other": 0.98
+  },
+  "L3-5": {
+   "what": "southern channel past the south side of Reichmannsdorf",
+   "km": 1.68,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L3-6": {
+   "what": "brook of Scharaditz",
+   "km": 1.06,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L3-7": {
+   "what": "brook from the south-east",
+   "km": 1.0,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "L3-8": {
+   "what": "from the buildings north of Reichmannsdorf towards Augezd",
+   "km": 0.47,
+   "median_m": 13,
+   "p90_m": 49,
+   "not_seen_by_the_other": 0.15
+  },
+  "M1-1": {
+   "what": "northern channel, from the buildings north of Reichmannsdorf south-west past the Sternhof to the mere",
+   "km": 2.61,
+   "median_m": 12,
+   "p90_m": 24,
+   "not_seen_by_the_other": 0.64
+  },
+  "M1-2": {
+   "what": "the same on the next sheet, mouth into the mere",
+   "km": 0.47,
+   "median_m": 11,
+   "p90_m": 33,
+   "not_seen_by_the_other": 0.0
+  },
+  "M1-3": {
+   "what": "middle channel",
+   "km": 0.74,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "M1-4": {
+   "what": "southern channel past Reichmannsdorf and along the foot of the slope",
+   "km": 1.85,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "M1-5": {
+   "what": "the outflow of the mere, past Menitz and through the village",
+   "km": 3.31,
+   "median_m": 17,
+   "p90_m": 40,
+   "not_seen_by_the_other": 0.23
+  },
+  "M1-6": {
+   "what": "ditch from the building on the dam through the old pond field",
+   "km": 2.66,
+   "median_m": 13,
+   "p90_m": 38,
+   "not_seen_by_the_other": 0.82
+  },
+  "M1-7": {
+   "what": "brook in the meadow south of Satschan",
+   "km": 1.48,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "M1-8": {
+   "what": "loop ditch in the field Neuteich",
+   "km": 1.18,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "M1-9": {
+   "what": "brook in the south-east corner",
+   "km": 0.82,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "M1-10": {
+   "what": "Goldbach, west arm at Telnitz",
+   "km": 1.77,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "M1-11": {
+   "what": "Goldbach, east arm at Telnitz",
+   "km": 1.73,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "M1-12": {
+   "what": "Goldbach below Telnitz to the high road north of Menitz",
+   "km": 1.02,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  },
+  "M1-13": {
+   "what": "race to the head of Menitz",
+   "km": 0.45,
+   "median_m": null,
+   "p90_m": null,
+   "not_seen_by_the_other": 1.0
+  }
+ }
+}

@@ -1,0 +1,2207 @@
+{
+ "tool": "docs/streams-evidence/scripts/disturb.js",
+ "note": "measured on the sources of the copy; nothing was changed in the repository",
+ "frame": {
+  "drawn_goldbach_y": [109,415]
+ },
+ "villages": [
+  {
+   "n": "Bosenitz",
+   "today": null,
+   "proposed": {
+    "side": "east/left",
+    "m": 1225,
+    "at": [198.6,79.2]
+   },
+   "bank_changes": null
+  },
+  {
+   "n": "Girzikowitz",
+   "today": {
+    "side": "west/right",
+    "m": 172,
+    "at": [237.9,164.4]
+   },
+   "proposed": {
+    "side": "east/left",
+    "m": 225,
+    "at": [226,160.7]
+   },
+   "bank_changes": true
+  },
+  {
+   "n": "Puntowitz",
+   "today": {
+    "side": "east/left",
+    "m": 45,
+    "at": [211.6,221.9]
+   },
+   "proposed": {
+    "side": "east/left",
+    "m": 179,
+    "at": [209.2,217.8]
+   },
+   "bank_changes": false
+  },
+  {
+   "n": "Kobelnitz",
+   "today": {
+    "side": "west/right",
+    "m": 79,
+    "at": [207.5,277.1]
+   },
+   "proposed": {
+    "side": "east/left",
+    "m": 36,
+    "at": [204.3,277.9]
+   },
+   "bank_changes": true
+  },
+  {
+   "n": "Sokolnitz",
+   "today": {
+    "side": "west/right",
+    "m": 207,
+    "at": [214.3,366.8]
+   },
+   "proposed": {
+    "side": "west/right",
+    "m": 207,
+    "at": [214.3,366.8]
+   },
+   "bank_changes": false
+  },
+  {
+   "n": "Telnitz",
+   "today": {
+    "side": "west/right",
+    "m": 60,
+    "at": [213.9,407.9]
+   },
+   "proposed": {
+    "side": "east/left",
+    "m": 110,
+    "at": [209.1,406.1]
+   },
+   "bank_changes": true
+  },
+  {
+   "n": "Bellowitz",
+   "today": {
+    "side": "west/right",
+    "m": 2642,
+    "at": [246.1,129.1]
+   },
+   "proposed": {
+    "side": "west/right",
+    "m": 1306,
+    "at": [202.1,97]
+   },
+   "bank_changes": false
+  },
+  {
+   "n": "Menitz",
+   "today": {
+    "side": "west/right",
+    "m": 2705,
+    "at": [214,410]
+   },
+   "proposed": {
+    "side": "east/left",
+    "m": 289,
+    "at": [175.5,481.7]
+   },
+   "bank_changes": true
+  },
+  {
+   "n": "Satschan",
+   "today": {
+    "side": "west/right",
+    "m": 916,
+    "at": [262,415]
+   },
+   "proposed": {
+    "side": "east/left",
+    "m": 2017,
+    "at": [200.6,426.6]
+   },
+   "bank_changes": true
+  },
+  {
+   "n": "Sokolnitz castle",
+   "today": {
+    "side": "west/right",
+    "m": 146,
+    "at": [217,342.2]
+   },
+   "proposed": {
+    "side": "west/right",
+    "m": 146,
+    "at": [217,342.2]
+   },
+   "bank_changes": false
+  },
+  {
+   "n": "Santon",
+   "today": null,
+   "proposed": {
+    "side": "east/left",
+    "m": 661,
+    "at": [201.8,91.9]
+   },
+   "bank_changes": null
+  }
+ ],
+ "anchors": [
+  {
+   "id": "sthilaire",
+   "name": "Saint-Hilaire's Division",
+   "army": "fr",
+   "arm": "inf",
+   "ph": 2,
+   "p": [206,231],
+   "grade": "B",
+   "st": "forming",
+   "act": "Forms in the Goldbach valley for the attack",
+   "today": "west/right 146 m",
+   "proposed": "east/left 67 m"
+  },
+  {
+   "id": "friant",
+   "name": "Friant's Division",
+   "army": "fr",
+   "arm": "inf",
+   "ph": 9,
+   "p": [222,412],
+   "grade": "B",
+   "st": "holding",
+   "act": "Where it stood at nightfall is disputed: Davout's report takes his divisions through Menitz to a league beyond on the Ne",
+   "today": "west/right 8 m",
+   "proposed": "east/left 444 m"
+  },
+  {
+   "id": "caffarelli",
+   "name": "Caffarelli's Division",
+   "army": "fr",
+   "arm": "inf",
+   "ph": 0,
+   "p": [240,115],
+   "grade": "B",
+   "st": "holding",
+   "act": "Forward, to the right of the road and level with the Santon, by the order of 1 December; in second line behind Suchet, a",
+   "today": "west/right 274 m",
+   "proposed": "east/left 779 m"
+  },
+  {
+   "id": "kellermann",
+   "name": "Kellermann's Light Cavalry",
+   "army": "fr",
+   "arm": "cav",
+   "ph": 0,
+   "p": [242,135],
+   "grade": "B",
+   "st": "holding",
+   "act": "Forward of the infantry on the open ground",
+   "today": "west/right 90 m",
+   "proposed": "east/left 757 m"
+  },
+  {
+   "id": "nansouty",
+   "name": "Nansouty's Cuirassiers",
+   "army": "fr",
+   "arm": "cav",
+   "ph": 0,
+   "p": [219,138],
+   "grade": "B",
+   "st": "reserve",
+   "act": "",
+   "today": "west/right 785 m",
+   "proposed": "east/left 122 m"
+  }
+ ],
+ "legs": {
+  "today": 50,
+  "proposed": 40,
+  "rows": [
+   {
+    "id": "gqg",
+    "name": "Imperial Headquarters",
+    "army": "fr",
+    "arm": "hq",
+    "leg": "0->6",
+    "window": [
+     "11:20",
+     "12:00"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [237.2,165.7]
+     },
+     {
+      "s": "BROOKS[0]",
+      "at": [259.3,178.4]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [225.8,159.6]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "sthilaire",
+    "name": "Saint-Hilaire's Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "0->2",
+    "window": [
+     "04:00",
+     "08:00"
+    ],
+    "today": [],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [203.4,225.9]
+     }
+    ],
+    "goldbach": [0,1]
+   },
+   {
+    "id": "sthilaire",
+    "name": "Saint-Hilaire's Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "2->3",
+    "window": [
+     "08:45",
+     "09:15"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [210.7,230.6]
+     },
+     {
+      "s": "BROOKS[1]",
+      "at": [247.2,256.9]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "PR-2 brook of Pratzen, village to the Goldbach",
+      "at": [237.9,248.3]
+     }
+    ],
+    "goldbach": [1,0]
+   },
+   {
+    "id": "vandamme",
+    "name": "Vandamme's Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "2->3",
+    "window": [
+     "08:45",
+     "09:14"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [233.3,173.9]
+     },
+     {
+      "s": "BROOKS[0]",
+      "at": [253.8,188.7]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [224.1,179.4]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "vandamme",
+    "name": "Vandamme's Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "7->8",
+    "window": [
+     "13:24",
+     "14:30"
+    ],
+    "today": [
+     {
+      "s": "BROOKS[2]",
+      "at": [275,319.8]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "PR-1 brook of Pratzen, springs to the village",
+      "at": [288.2,247.5]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "legrand",
+    "name": "Legrand's Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "7->8",
+    "window": [
+     "14:00",
+     "15:00"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [212.5,380.6]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [212.5,380.6]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "friant",
+    "name": "Friant's Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "8->9",
+    "window": [
+     "14:30",
+     "17:00"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [212.5,380.1]
+     },
+     {
+      "s": "Goldbach",
+      "at": [221.9,411.7]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [212.5,380.1]
+     }
+    ],
+    "goldbach": [2,1]
+   },
+   {
+    "id": "bourcier",
+    "name": "Bourcier's Dragoons",
+    "army": "fr",
+    "arm": "cav",
+    "leg": "3->7",
+    "window": [
+     "08:45",
+     "12:45"
+    ],
+    "today": [],
+    "proposed": [
+     {
+      "s": "Goldbach, western arm at Telnitz",
+      "at": [197.9,416.7]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "caffarelli",
+    "name": "Caffarelli's Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "0->5",
+    "window": [
+     "09:30",
+     "10:30"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [248.6,116.1]
+     }
+    ],
+    "proposed": [],
+    "goldbach": [1,0]
+   },
+   {
+    "id": "kellermann",
+    "name": "Kellermann's Light Cavalry",
+    "army": "fr",
+    "arm": "cav",
+    "leg": "0->5",
+    "window": [
+     "04:00",
+     "10:30"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [244.9,134.9]
+     }
+    ],
+    "proposed": [],
+    "goldbach": [1,0]
+   },
+   {
+    "id": "nansouty",
+    "name": "Nansouty's Cuirassiers",
+    "army": "fr",
+    "arm": "cav",
+    "leg": "0->5",
+    "window": [
+     "04:00",
+     "10:30"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [243.6,141.4]
+     }
+    ],
+    "proposed": [],
+    "goldbach": [1,0]
+   },
+   {
+    "id": "dhautpoul",
+    "name": "d'Hautpoul's Cuirassiers",
+    "army": "fr",
+    "arm": "cav",
+    "leg": "0->5",
+    "window": [
+     "04:00",
+     "10:30"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [241.6,151.7]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [221.1,148.8]
+     },
+     {
+      "s": "BL-2 brook of Blasowitz, village to Girzikowitz's pond",
+      "at": [247.9,152.6]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "dhautpoul",
+    "name": "d'Hautpoul's Cuirassiers",
+    "army": "fr",
+    "arm": "cav",
+    "leg": "5->7",
+    "window": [
+     "11:00",
+     "12:45"
+    ],
+    "today": [
+     {
+      "s": "BROOKS[0]",
+      "at": [271.3,154.4]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "BL-2 brook of Blasowitz, village to Girzikowitz's pond",
+      "at": [284.6,149.6]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "walther",
+    "name": "Walther's Dragoons",
+    "army": "fr",
+    "arm": "cav",
+    "leg": "0->5",
+    "window": [
+     "04:00",
+     "10:30"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [246.4,127.6]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [213.1,126.1]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "rivaud",
+    "name": "Rivaud's Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "0->3",
+    "window": [
+     "08:45",
+     "09:25"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [236.6,167.1]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [225.5,163]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "rivaud",
+    "name": "Rivaud's Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "3->6",
+    "window": [
+     "09:25",
+     "11:15"
+    ],
+    "today": [
+     {
+      "s": "BROOKS[0]",
+      "at": [258.3,180.5]
+     }
+    ],
+    "proposed": [],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "drouet",
+    "name": "Drouet d'Erlon's Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "0->3",
+    "window": [
+     "08:45",
+     "09:26"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [224.3,192.6]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [223.7,192.5]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "drouet",
+    "name": "Drouet d'Erlon's Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "3->6",
+    "window": [
+     "09:26",
+     "11:15"
+    ],
+    "today": [
+     {
+      "s": "BROOKS[0]",
+      "at": [248.5,197.4]
+     }
+    ],
+    "proposed": [],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "guard_inf",
+    "name": "Guard Infantry",
+    "army": "fr",
+    "arm": "guard",
+    "leg": "0->6",
+    "window": [
+     "10:15",
+     "11:15"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [225,191.1]
+     },
+     {
+      "s": "BROOKS[0]",
+      "at": [245.2,202.7]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [225,167.8]
+     },
+     {
+      "s": "Goldbach",
+      "at": [225,185.3]
+     },
+     {
+      "s": "Goldbach",
+      "at": [225,188.9]
+     }
+    ],
+    "goldbach": [1,3]
+   },
+   {
+    "id": "guard_inf",
+    "name": "Guard Infantry",
+    "army": "fr",
+    "arm": "guard",
+    "leg": "7->9",
+    "window": [
+     "14:00",
+     "17:00"
+    ],
+    "today": [],
+    "proposed": [
+     {
+      "s": "PR-1 brook of Pratzen, springs to the village",
+      "at": [289.5,247.5]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "guard_cav",
+    "name": "Guard Cavalry",
+    "army": "fr",
+    "arm": "cav",
+    "leg": "0->6",
+    "window": [
+     "10:30",
+     "11:15"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [232.6,175.2]
+     },
+     {
+      "s": "BROOKS[0]",
+      "at": [250.5,194]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [225.8,160]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "c_gren",
+    "name": "Grenadier Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "0->6",
+    "window": [
+     "11:00",
+     "12:00"
+    ],
+    "today": [],
+    "proposed": [
+     {
+      "s": "RI Ricka, from the wooded valley north of Kritschen to its mouth west of Puntowitz",
+      "at": [183.9,210.2]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "c_gren",
+    "name": "Grenadier Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "6->7",
+    "window": [
+     "13:00",
+     "14:00"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [211.6,222.1]
+     },
+     {
+      "s": "BROOKS[0]",
+      "at": [226,234.4]
+     },
+     {
+      "s": "BROOKS[1]",
+      "at": [248.6,256.1]
+     },
+     {
+      "s": "BROOKS[3]",
+      "at": [200,222.5]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [204.1,222.3]
+     },
+     {
+      "s": "RI Ricka, from the wooded valley north of Kritschen to its mouth west of Puntowitz",
+      "at": [199.3,222.5]
+     },
+     {
+      "s": "PR-2 brook of Pratzen, village to the Goldbach",
+      "at": [239,246.9]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "c_gren",
+    "name": "Grenadier Division",
+    "army": "fr",
+    "arm": "inf",
+    "leg": "8->9",
+    "window": [
+     "14:30",
+     "17:00"
+    ],
+    "today": [
+     {
+      "s": "BROOKS[2]",
+      "at": [254.6,337.8]
+     }
+    ],
+    "proposed": [],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "ahq",
+    "name": "Allied Headquarters",
+    "army": "al",
+    "arm": "hq",
+    "leg": "6->9",
+    "window": [
+     "15:30",
+     "17:00"
+    ],
+    "today": [
+     {
+      "s": "Littawa",
+      "at": [349.6,314.6]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "LI-1 Littawa, Austerlitz to Birnbaum",
+      "at": [443.8,246.8]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "buxhowden",
+    "name": "Left Wing Command",
+    "army": "al",
+    "arm": "hq",
+    "leg": "7->8",
+    "window": [
+     "12:45",
+     "14:30"
+    ],
+    "today": [
+     {
+      "s": "Littawa",
+      "at": [299.7,369.1]
+     }
+    ],
+    "proposed": [],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "buxhowden",
+    "name": "Left Wing Command",
+    "army": "al",
+    "arm": "hq",
+    "leg": "8->9",
+    "window": [
+     "14:30",
+     "17:00"
+    ],
+    "today": [],
+    "proposed": [
+     {
+      "s": "LI-3 Littawa, Klein Hostieradek to Augezd",
+      "at": [307.2,373.1]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "kienmayer",
+    "name": "Kienmayer's Advance Guard",
+    "army": "al",
+    "arm": "mixed",
+    "leg": "7->8",
+    "window": [
+     "14:30",
+     "15:43"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [225.6,412.5]
+     },
+     {
+      "s": "Littawa",
+      "at": [259.5,447]
+     }
+    ],
+    "proposed": [],
+    "goldbach": [1,0]
+   },
+   {
+    "id": "dok",
+    "name": "First Column",
+    "army": "al",
+    "arm": "inf",
+    "leg": "8->9",
+    "window": [
+     "15:00",
+     "16:10"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [225.3,412.5]
+     },
+     {
+      "s": "Littawa",
+      "at": [259.5,447]
+     }
+    ],
+    "proposed": [],
+    "goldbach": [1,0]
+   },
+   {
+    "id": "lang",
+    "name": "Second Column",
+    "army": "al",
+    "arm": "inf",
+    "leg": "1->2",
+    "window": [
+     "07:20",
+     "08:00"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [214.3,366.8]
+     },
+     {
+      "s": "BROOKS[2]",
+      "at": [255.4,337.1]
+     },
+     {
+      "s": "BROOKS[2]",
+      "at": [237.6,350]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [214.3,366.8]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "lang",
+    "name": "Second Column",
+    "army": "al",
+    "arm": "inf",
+    "leg": "4->7",
+    "window": [
+     "10:30",
+     "12:45"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [214.3,366.9]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [214.3,366.9]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "lang",
+    "name": "Second Column",
+    "army": "al",
+    "arm": "inf",
+    "leg": "8->9",
+    "window": [
+     "14:30",
+     "17:00"
+    ],
+    "today": [
+     {
+      "s": "Littawa",
+      "at": [288.2,390.1]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "LI-3 Littawa, Klein Hostieradek to Augezd",
+      "at": [297.3,392.3]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "kamensky",
+    "name": "Kamensky's Brigade",
+    "army": "al",
+    "arm": "inf",
+    "leg": "7->9",
+    "window": [
+     "15:30",
+     "17:00"
+    ],
+    "today": [
+     {
+      "s": "Littawa",
+      "at": [347.5,316.8]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "LI-1 Littawa, Austerlitz to Birnbaum",
+      "at": [444,246.8]
+     },
+     {
+      "s": "LI-3 Littawa, Klein Hostieradek to Augezd",
+      "at": [346.2,316.1]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "prz",
+    "name": "Third Column",
+    "army": "al",
+    "arm": "inf",
+    "leg": "0->1",
+    "window": [
+     "07:00",
+     "07:11"
+    ],
+    "today": [
+     {
+      "s": "BROOKS[1]",
+      "at": [277.6,240]
+     }
+    ],
+    "proposed": [],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "prz",
+    "name": "Third Column",
+    "army": "al",
+    "arm": "inf",
+    "leg": "1->2",
+    "window": [
+     "07:11",
+     "08:00"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [216.4,338.8]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [216.4,338.8]
+     },
+     {
+      "s": "PR-2 brook of Pratzen, village to the Goldbach",
+      "at": [270.2,252.3]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "prz",
+    "name": "Third Column",
+    "army": "al",
+    "arm": "inf",
+    "leg": "7->8",
+    "window": [
+     "14:10",
+     "14:30"
+    ],
+    "today": [
+     {
+      "s": "Goldbach",
+      "at": [215.8,338.7]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "Goldbach",
+      "at": [215.8,338.7]
+     }
+    ],
+    "goldbach": [1,1]
+   },
+   {
+    "id": "milo",
+    "name": "Miloradovich's Russians",
+    "army": "al",
+    "arm": "inf",
+    "leg": "6->8",
+    "window": [
+     "12:04",
+     "14:30"
+    ],
+    "today": [
+     {
+      "s": "BROOKS[4]",
+      "at": [421.5,201.7]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "KR brook of Krzenowitz",
+      "at": [421.5,201.6]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "kollo",
+    "name": "Kollowrat's Austrians",
+    "army": "al",
+    "arm": "inf",
+    "leg": "6->8",
+    "window": [
+     "11:15",
+     "14:30"
+    ],
+    "today": [
+     {
+      "s": "BROOKS[4]",
+      "at": [416.4,197.2]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "KR brook of Krzenowitz",
+      "at": [416.6,197.2]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "lich",
+    "name": "Fifth Column (cavalry)",
+    "army": "al",
+    "arm": "cav",
+    "leg": "7->8",
+    "window": [
+     "12:45",
+     "14:30"
+    ],
+    "today": [],
+    "proposed": [
+     {
+      "s": "KR brook of Krzenowitz",
+      "at": [386.4,152.6]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "lich",
+    "name": "Fifth Column (cavalry)",
+    "army": "al",
+    "arm": "cav",
+    "leg": "8->9",
+    "window": [
+     "17:00",
+     "17:41"
+    ],
+    "today": [
+     {
+      "s": "BROOKS[4]",
+      "at": [409,176.2]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "KR brook of Krzenowitz",
+      "at": [407.1,178.3]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "rg_inf",
+    "name": "Guard Infantry",
+    "army": "al",
+    "arm": "guard",
+    "leg": "7->8",
+    "window": [
+     "13:30",
+     "14:30"
+    ],
+    "today": [
+     {
+      "s": "BROOKS[4]",
+      "at": [413.2,190.2]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "KR brook of Krzenowitz",
+      "at": [409.4,191.5]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "rg_cav",
+    "name": "Guard Cavalry",
+    "army": "al",
+    "arm": "cav",
+    "leg": "0->6",
+    "window": [
+     "04:00",
+     "11:15"
+    ],
+    "today": [
+     {
+      "s": "BROOKS[4]",
+      "at": [414,192.6]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "KR brook of Krzenowitz",
+      "at": [411.6,192.6]
+     }
+    ],
+    "goldbach": [0,0]
+   },
+   {
+    "id": "rg_cav",
+    "name": "Guard Cavalry",
+    "army": "al",
+    "arm": "cav",
+    "leg": "7->8",
+    "window": [
+     "13:12",
+     "14:30"
+    ],
+    "today": [
+     {
+      "s": "BROOKS[4]",
+      "at": [411.7,185]
+     }
+    ],
+    "proposed": [
+     {
+      "s": "KR brook of Krzenowitz",
+      "at": [410.1,185.9]
+     }
+    ],
+    "goldbach": [0,0]
+   }
+  ]
+ },
+ "roads": {
+  "today": [
+   {
+    "road": "Pratzen-Austerlitz road",
+    "stream": "BROOKS[4]",
+    "at": [407.8,172.2]
+   },
+   {
+    "road": "Krzenowitz road",
+    "stream": "BROOKS[4]",
+    "at": [415,196]
+   },
+   {
+    "road": "Krzenowitz road",
+    "stream": "BROOKS[4]",
+    "at": [415,196]
+   },
+   {
+    "road": "Telnitz-Augezd track",
+    "stream": "Goldbach",
+    "at": [213.9,407.4]
+   },
+   {
+    "road": "Telnitz-Augezd track",
+    "stream": "Littawa",
+    "at": [297,372]
+   },
+   {
+    "road": "Telnitz-Augezd track",
+    "stream": "Littawa",
+    "at": [297,372]
+   },
+   {
+    "road": "Augezd causeway",
+    "stream": "Littawa",
+    "at": [297,372]
+   },
+   {
+    "road": "Augezd causeway",
+    "stream": "Littawa",
+    "at": [297,372]
+   },
+   {
+    "road": "Augezd causeway",
+    "stream": "Littawa",
+    "at": [262,444]
+   },
+   {
+    "road": "Augezd causeway",
+    "stream": "Littawa",
+    "at": [262,444]
+   },
+   {
+    "road": "Telnitz-Satschan road over the dam",
+    "stream": "Littawa",
+    "at": [262,444]
+   },
+   {
+    "road": "Telnitz-Satschan road over the dam",
+    "stream": "Littawa",
+    "at": [262,444]
+   },
+   {
+    "road": "Kobelnitz-Sokolnitz track",
+    "stream": "Goldbach",
+    "at": [207.2,289.7]
+   },
+   {
+    "road": "Kobelnitz-Sokolnitz track",
+    "stream": "Goldbach",
+    "at": [209.6,304]
+   },
+   {
+    "road": "Puntowitz-Kobelnitz track",
+    "stream": "Goldbach",
+    "at": [207.7,268.9]
+   },
+   {
+    "road": "Blasowitz-Krzenowitz track",
+    "stream": "BROOKS[4]",
+    "at": [415,196]
+   },
+   {
+    "road": "Blasowitz-Krzenowitz track",
+    "stream": "BROOKS[4]",
+    "at": [415,196]
+   }
+  ],
+  "proposed": [
+   {
+    "road": "Brunn-Olmutz highway",
+    "stream": "Goldbach",
+    "at": [210.3,107.8]
+   },
+   {
+    "road": "Brunn-Olmutz highway",
+    "stream": "RI Ricka, from the wooded valley north of Kritschen to its mouth west of Puntowitz",
+    "at": [138,128.9]
+   },
+   {
+    "road": "Pratzen-Austerlitz road",
+    "stream": "KR brook of Krzenowitz",
+    "at": [406,173.2]
+   },
+   {
+    "road": "Sokolnitz-Telnitz track",
+    "stream": "Goldbach",
+    "at": [210.4,395.2]
+   },
+   {
+    "road": "Sokolnitz-Telnitz track",
+    "stream": "Goldbach, western arm at Telnitz",
+    "at": [209.4,387.4]
+   },
+   {
+    "road": "Augezd causeway",
+    "stream": "LI-4 Littawa, Augezd to the Satschan pond",
+    "at": [285.1,408.8]
+   },
+   {
+    "road": "Kobelnitz-Sokolnitz track",
+    "stream": "Goldbach",
+    "at": [210.5,309.2]
+   },
+   {
+    "road": "Puntowitz-Kobelnitz track",
+    "stream": "PR-2 brook of Pratzen, village to the Goldbach",
+    "at": [214.1,249.8]
+   },
+   {
+    "road": "Schlapanitz-Girzikowitz track",
+    "stream": "Goldbach",
+    "at": [225.7,162.1]
+   },
+   {
+    "road": "Bosenitz-Blasowitz track",
+    "stream": "BO brook of Bosenitz, through the village and past the Santon",
+    "at": [237.1,71]
+   },
+   {
+    "road": "Menitz track",
+    "stream": "Goldbach",
+    "at": [203.5,414.5]
+   },
+   {
+    "road": "Menitz track",
+    "stream": "Goldbach",
+    "at": [182.1,462.9]
+   },
+   {
+    "road": "Menitz track",
+    "stream": "Goldbach, western arm at Telnitz",
+    "at": [198.2,418.5]
+   },
+   {
+    "road": "Raigern-Telnitz road",
+    "stream": "Goldbach",
+    "at": [206.5,410]
+   },
+   {
+    "road": "Raigern-Telnitz road",
+    "stream": "Goldbach, western arm at Telnitz",
+    "at": [198.1,413]
+   }
+  ],
+  "along": [
+   {
+    "road": "Brunn-Olmutz highway",
+    "share_within_47m": 0.01,
+    "km": 0.19
+   },
+   {
+    "road": "Pratzen-Austerlitz road",
+    "share_within_47m": 0.02,
+    "km": 0.16
+   },
+   {
+    "road": "Sokolnitz-Telnitz track",
+    "share_within_47m": 0.33,
+    "km": 0.44
+   },
+   {
+    "road": "Augezd causeway",
+    "share_within_47m": 0.11,
+    "km": 0.28
+   },
+   {
+    "road": "Kobelnitz-Sokolnitz track",
+    "share_within_47m": 0.31,
+    "km": 0.88
+   },
+   {
+    "road": "Blasowitz-Krzenowitz track",
+    "share_within_47m": 0.1,
+    "km": 0.44
+   },
+   {
+    "road": "Menitz track",
+    "share_within_47m": 0.19,
+    "km": 0.41
+   },
+   {
+    "road": "Raigern-Telnitz road",
+    "share_within_47m": 0.04,
+    "km": 0.25
+   }
+  ]
+ },
+ "buildings": {
+  "planned": {
+   "Sokolnitz": 34,
+   "Bosenitz": 14,
+   "Girzikowitz": 17,
+   "Puntowitz": 19,
+   "Kobelnitz": 16,
+   "Telnitz": 26,
+   "Augezd": 17,
+   "Blasowitz": 21,
+   "Krug": 11,
+   "Holubitz": 14,
+   "Pratzen": 30,
+   "Bellowitz": 12,
+   "Schlapanitz": 18,
+   "Krzenowitz": 22,
+   "Austerlitz": 59,
+   "Menitz": 14,
+   "Satschan": 14,
+   "Turas": 10,
+   "Hostieradek": 13,
+   "Posoritz post house": 6
+  },
+  "on_the_ribbon_today": {},
+  "on_the_ribbon_proposed": {
+   "Bosenitz": {
+    "n": 5,
+    "by": {
+     "BO brook of Bosenitz, through the village and past the Santon": 5
+    }
+   },
+   "Girzikowitz": {
+    "n": 9,
+    "by": {
+     "BL-3 the same, pond to the Goldbach through Girzikowitz": 1,
+     "Goldbach": 8
+    }
+   },
+   "Puntowitz": {
+    "n": 10,
+    "by": {
+     "Goldbach": 10
+    }
+   },
+   "Kobelnitz": {
+    "n": 7,
+    "by": {
+     "Goldbach": 7
+    }
+   },
+   "Telnitz": {
+    "n": 12,
+    "by": {
+     "Goldbach": 9,
+     "Goldbach, western arm at Telnitz": 3
+    }
+   },
+   "Augezd": {
+    "n": 6,
+    "by": {
+     "LI-3 Littawa, Klein Hostieradek to Augezd": 6
+    }
+   },
+   "Blasowitz": {
+    "n": 8,
+    "by": {
+     "BL-1 brook of Blasowitz, east of the village": 4,
+     "BL-2 brook of Blasowitz, village to Girzikowitz's pond": 4
+    }
+   },
+   "Pratzen": {
+    "n": 7,
+    "by": {
+     "PR-1 brook of Pratzen, springs to the village": 2,
+     "PR-2 brook of Pratzen, village to the Goldbach": 5
+    }
+   },
+   "Schlapanitz": {
+    "n": 6,
+    "by": {
+     "RI Ricka, from the wooded valley north of Kritschen to its mouth west of Puntowitz": 6
+    }
+   },
+   "Krzenowitz": {
+    "n": 2,
+    "by": {
+     "KR brook of Krzenowitz": 2
+    }
+   },
+   "Austerlitz": {
+    "n": 7,
+    "by": {
+     "LI-1 Littawa, Austerlitz to Birnbaum": 7
+    }
+   },
+   "Menitz": {
+    "n": 6,
+    "by": {
+     "LI-5 the outlet of the Satschan pond to Menitz, «Cezawa»": 4,
+     "Goldbach": 2
+    }
+   },
+   "Hostieradek": {
+    "n": 3,
+    "by": {
+     "LI-3 Littawa, Klein Hostieradek to Augezd": 3
+    }
+   }
+  },
+  "within_the_clearance_today": {},
+  "within_the_clearance_proposed": {
+   "Bosenitz": {
+    "n": 6,
+    "by": {
+     "BO brook of Bosenitz, through the village and past the Santon": 6
+    }
+   },
+   "Girzikowitz": {
+    "n": 9,
+    "by": {
+     "BL-3 the same, pond to the Goldbach through Girzikowitz": 1,
+     "Goldbach": 8
+    }
+   },
+   "Puntowitz": {
+    "n": 10,
+    "by": {
+     "Goldbach": 10
+    }
+   },
+   "Kobelnitz": {
+    "n": 8,
+    "by": {
+     "Goldbach": 8
+    }
+   },
+   "Telnitz": {
+    "n": 12,
+    "by": {
+     "Goldbach": 9,
+     "Goldbach, western arm at Telnitz": 3
+    }
+   },
+   "Augezd": {
+    "n": 10,
+    "by": {
+     "LI-3 Littawa, Klein Hostieradek to Augezd": 10
+    }
+   },
+   "Blasowitz": {
+    "n": 9,
+    "by": {
+     "BL-1 brook of Blasowitz, east of the village": 5,
+     "BL-2 brook of Blasowitz, village to Girzikowitz's pond": 4
+    }
+   },
+   "Pratzen": {
+    "n": 9,
+    "by": {
+     "PR-1 brook of Pratzen, springs to the village": 4,
+     "PR-2 brook of Pratzen, village to the Goldbach": 5
+    }
+   },
+   "Schlapanitz": {
+    "n": 7,
+    "by": {
+     "RI Ricka, from the wooded valley north of Kritschen to its mouth west of Puntowitz": 7
+    }
+   },
+   "Krzenowitz": {
+    "n": 5,
+    "by": {
+     "KR brook of Krzenowitz": 5
+    }
+   },
+   "Austerlitz": {
+    "n": 7,
+    "by": {
+     "LI-1 Littawa, Austerlitz to Birnbaum": 7
+    }
+   },
+   "Menitz": {
+    "n": 9,
+    "by": {
+     "LI-5 the outlet of the Satschan pond to Menitz, «Cezawa»": 6,
+     "Goldbach": 3
+    }
+   },
+   "Hostieradek": {
+    "n": 3,
+    "by": {
+     "LI-3 Littawa, Klein Hostieradek to Augezd": 3
+    }
+   }
+  },
+  "clearance_world_units": 0.35
+ },
+ "marsh": {
+  "share_of_the_goldbach_inside_MARSH": {
+   "today": 0.55,
+   "proposed": 0.46,
+   "proposed_from_y109": 0.61
+  },
+  "cover_under_today": {
+   "Goldbach": {
+    "water": 0.95,
+    "wood": 0.05
+   },
+   "Littawa": {
+    "water": 0.81,
+    "village": 0.03,
+    "meadow": 0.15,
+    "marsh": 0.02
+   },
+   "BROOKS[0]": {
+    "meadow": 0.91,
+    "water": 0.09
+   },
+   "BROOKS[1]": {
+    "village": 0.29,
+    "meadow": 0.54,
+    "water": 0.18
+   },
+   "BROOKS[2]": {
+    "meadow": 0.63,
+    "water": 0.37
+   },
+   "BROOKS[3]": {
+    "water": 1
+   },
+   "BROOKS[4]": {
+    "meadow": 0.36,
+    "track": 0.11,
+    "village": 0.38,
+    "water": 0.15
+   }
+  },
+  "cover_under_proposed": {
+   "Goldbach": {
+    "field": 0.27,
+    "meadow": 0.08,
+    "track": 0.02,
+    "village": 0.12,
+    "water": 0.42,
+    "marsh": 0.07,
+    "wood": 0.04
+   },
+   "Goldbach, western arm at Telnitz": {
+    "water": 0.02,
+    "marsh": 0.37,
+    "village": 0.45,
+    "meadow": 0.03,
+    "field": 0.14
+   },
+   "BO brook of Bosenitz, through the village and past the Santon": {
+    "field": 0.59,
+    "wood": 0.03,
+    "village": 0.38
+   },
+   "RI Ricka, from the wooded valley north of Kritschen to its mouth west of Puntowitz": {
+    "field": 0.75,
+    "track": 0.04,
+    "village": 0.13,
+    "meadow": 0.05,
+    "water": 0.03
+   },
+   "PR-1 brook of Pratzen, springs to the village": {
+    "field": 0.42,
+    "village": 0.58
+   },
+   "PR-2 brook of Pratzen, village to the Goldbach": {
+    "village": 0.18,
+    "meadow": 0.11,
+    "field": 0.29,
+    "wood": 0.27,
+    "track": 0.08,
+    "water": 0.07
+   },
+   "BL-1 brook of Blasowitz, east of the village": {
+    "field": 0.33,
+    "track": 0.17,
+    "village": 0.5
+   },
+   "BL-2 brook of Blasowitz, village to Girzikowitz's pond": {
+    "village": 0.21,
+    "meadow": 0.7,
+    "water": 0.09
+   },
+   "BL-3 the same, pond to the Goldbach through Girzikowitz": {
+    "village": 1
+   },
+   "KR brook of Krzenowitz": {
+    "field": 0.26,
+    "meadow": 0.23,
+    "track": 0.1,
+    "village": 0.34,
+    "water": 0.06
+   },
+   "LI-1 Littawa, Austerlitz to Birnbaum": {
+    "village": 0.04,
+    "water": 0.26,
+    "meadow": 0.15,
+    "field": 0.38,
+    "marsh": 0.16
+   },
+   "LI-2 Littawa, Birnbaum to the survey sheet's edge by Klein Hostieradek": {
+    "marsh": 0.21,
+    "water": 0.12,
+    "meadow": 0.66,
+    "village": 0.01
+   },
+   "LI-3 Littawa, Klein Hostieradek to Augezd": {
+    "water": 0.12,
+    "meadow": 0.25,
+    "marsh": 0.47,
+    "village": 0.16
+   },
+   "LI-4 Littawa, Augezd to the Satschan pond": {
+    "meadow": 0.1,
+    "marsh": 0.27,
+    "water": 0.63
+   },
+   "LI-5 the outlet of the Satschan pond to Menitz, «Cezawa»": {
+    "marsh": 0.54,
+    "wood": 0.06,
+    "village": 0.27,
+    "field": 0.13
+   }
+  },
+  "ellipses": [
+   {
+    "c": [214,383],
+    "rx": 15,
+    "ry": 45,
+    "from_the_nearest_stream_today_m": 42,
+    "proposed_m": 43
+   },
+   {
+    "c": [227,418],
+    "rx": 38,
+    "ry": 26,
+    "from_the_nearest_stream_today_m": 160,
+    "proposed_m": 680
+   },
+   {
+    "c": [272,418],
+    "rx": 76,
+    "ry": 26,
+    "from_the_nearest_stream_today_m": 75,
+    "proposed_m": 59
+   },
+   {
+    "c": [188,457],
+    "rx": 62,
+    "ry": 24,
+    "from_the_nearest_stream_today_m": 1527,
+    "proposed_m": 20
+   },
+   {
+    "c": [202,273],
+    "rx": 13,
+    "ry": 44,
+    "from_the_nearest_stream_today_m": 176,
+    "proposed_m": 61
+   },
+   {
+    "c": [324,343],
+    "rx": 30,
+    "ry": 22,
+    "from_the_nearest_stream_today_m": 11,
+    "proposed_m": 295
+   },
+   {
+    "c": [202,271],
+    "rx": 12,
+    "ry": 44,
+    "from_the_nearest_stream_today_m": 178,
+    "proposed_m": 81
+   },
+   {
+    "c": [252,415],
+    "rx": 34,
+    "ry": 16,
+    "from_the_nearest_stream_today_m": 0,
+    "proposed_m": 566
+   },
+   {
+    "c": [415,243],
+    "rx": 34,
+    "ry": 14,
+    "from_the_nearest_stream_today_m": 0,
+    "proposed_m": 97
+   }
+  ]
+ },
+ "relief": {
+  "what": "metres of the model's own height, proposed minus today: the carve under each stream as world.js has it, its depths and the fitted relief unchanged. A data task would refit the relief, so these are what the refit must absorb, not what would be drawn",
+  "anchors": 178,
+  "cases": {
+   "the Goldbach north of the pheasantry (GB-A to GB-D)": {
+    "km2_changed_by_more_than_5m": 10,
+    "km2_by_more_than_10m": 6.1,
+    "largest_fall": [
+     192,
+     64,
+     -24.2
+    ],
+    "largest_rise": [
+     248,
+     120,
+     23.8
+    ],
+    "anchors_by_more_than_5m": 10,
+    "anchors_most": [
+     [
+      "kellermann@0",
+      20.8
+     ],
+     [
+      "nansouty@0",
+      -20.6
+     ],
+     [
+      "walther@5",
+      18.3
+     ],
+     [
+      "caffarelli@0",
+      15.8
+     ],
+     [
+      "dhautpoul@0",
+      -9.4
+     ]
+    ],
+    "heights_moved": {
+     "Santon": {
+      "sourced": 296,
+      "today": 295.9,
+      "proposed": 291.5
+     }
+    },
+    "goldbach_bed_rises_by_up_to_m": 8.6,
+    "at": [
+     202.8,
+     300.1,
+     219.1
+    ]
+   },
+   "the Goldbach from Sokolnitz to Menitz (GB-F, GB-G)": {
+    "km2_changed_by_more_than_5m": 3.9,
+    "km2_by_more_than_10m": 2.2,
+    "largest_fall": [
+     176,
+     480,
+     -24.2
+    ],
+    "largest_rise": [
+     232,
+     412,
+     19.4
+    ],
+    "anchors_by_more_than_5m": 10,
+    "anchors_most": [
+     [
+      "bourcier@7",
+      -12.9
+     ],
+     [
+      "bourcier@8",
+      -12.9
+     ],
+     [
+      "bourcier@9",
+      -12.9
+     ],
+     [
+      "friant@9",
+      12.8
+     ],
+     [
+      "kienmayer@7",
+      9.6
+     ]
+    ],
+    "heights_moved": {
+     "Telnitz": {
+      "sourced": 195,
+      "today": 196.3,
+      "proposed": 197.4
+     }
+    },
+    "goldbach_bed_rises_by_up_to_m": 5.5,
+    "at": [
+     207,
+     297,
+     218.6
+    ]
+   },
+   "the brooks: BO, RI, PR, BL, KR in, BROOKS[0] to [4] out": {
+    "km2_changed_by_more_than_5m": 14.6,
+    "km2_by_more_than_10m": 0.8,
+    "largest_fall": [
+     296,
+     148,
+     -15.1
+    ],
+    "largest_rise": [
+     208,
+     272,
+     9.7
+    ],
+    "anchors_by_more_than_5m": 17,
+    "anchors_most": [
+     [
+      "nansouty@6",
+      -10.1
+     ],
+     [
+      "lich@5",
+      -8.9
+     ],
+     [
+      "sthilaire@8",
+      8.4
+     ],
+     [
+      "lang@1",
+      8.3
+     ],
+     [
+      "lang@2",
+      8.2
+     ]
+    ],
+    "heights_moved": {
+     "Sokolnitz": {
+      "sourced": 207,
+      "today": 210.4,
+      "proposed": 216.6
+     },
+     "Kobelnitz": {
+      "sourced": 211,
+      "today": 210.2,
+      "proposed": 218.9
+     },
+     "Bosenitz": {
+      "sourced": 257,
+      "today": 257.9,
+      "proposed": 249.8
+     },
+     "Santon": {
+      "sourced": 296,
+      "today": 295.9,
+      "proposed": 288.4
+     }
+    },
+    "goldbach_bed_rises_by_up_to_m": 5.7,
+    "at": [
+     207,
+     297,
+     218.8
+    ]
+   },
+   "the Littawa (LI-1 to LI-4)": {
+    "km2_changed_by_more_than_5m": 29.4,
+    "km2_by_more_than_10m": 12.2,
+    "largest_fall": [
+     468,
+     244,
+     -28.4
+    ],
+    "largest_rise": [
+     232,
+     480,
+     38.8
+    ],
+    "anchors_by_more_than_5m": 14,
+    "anchors_most": [
+     [
+      "kamensky@9",
+      -19.3
+     ],
+     [
+      "ahq@9",
+      -16.8
+     ],
+     [
+      "bag@9",
+      15.1
+     ],
+     [
+      "kienmayer@9",
+      10.7
+     ],
+     [
+      "kollo@8",
+      10
+     ]
+    ],
+    "heights_moved": {
+     "Augezd": {
+      "sourced": 195,
+      "today": 189.9,
+      "proposed": 194.1
+     }
+    },
+    "goldbach_bed_rises_by_up_to_m": 5.5,
+    "at": [
+     207,
+     297,
+     218.6
+    ]
+   },
+   "all of it": {
+    "km2_changed_by_more_than_5m": 54.8,
+    "km2_by_more_than_10m": 21.6,
+    "largest_fall": [
+     204,
+     92,
+     -32.2
+    ],
+    "largest_rise": [
+     232,
+     480,
+     38.8
+    ],
+    "anchors_by_more_than_5m": 52,
+    "anchors_most": [
+     [
+      "nansouty@0",
+      -21.1
+     ],
+     [
+      "kellermann@0",
+      19.6
+     ],
+     [
+      "kamensky@9",
+      -19.3
+     ],
+     [
+      "walther@5",
+      18.1
+     ],
+     [
+      "ahq@9",
+      -16.6
+     ]
+    ],
+    "heights_moved": {
+     "Sokolnitz": {
+      "sourced": 207,
+      "today": 210.4,
+      "proposed": 216.6
+     },
+     "Kobelnitz": {
+      "sourced": 211,
+      "today": 210.2,
+      "proposed": 218.8
+     },
+     "Bosenitz": {
+      "sourced": 257,
+      "today": 257.9,
+      "proposed": 249.7
+     },
+     "Augezd": {
+      "sourced": 195,
+      "today": 189.9,
+      "proposed": 194.1
+     },
+     "Santon": {
+      "sourced": 296,
+      "today": 295.9,
+      "proposed": 284
+     }
+    },
+    "goldbach_bed_rises_by_up_to_m": 8.9,
+    "at": [
+     206.7,
+     290.1,
+     219.4
+    ]
+   }
+  }
+ },
+ "ponds": {
+  "kobelnitz-pond": {
+   "km2": 0.489,
+   "middle": [196.6,286.9]
+  },
+  "girzikowitz-pond": {
+   "km2": 0.027,
+   "middle": [236.7,153.8]
+  },
+  "satschan-pond": {
+   "km2": 1.714,
+   "middle": [243.9,430.8],
+   "against_the_drawn_mere": {
+    "drawn_ellipse_km2": 3.68,
+    "pond_of_1825_km2": 1.71,
+    "common_km2": 1.27,
+    "note": "the drawn mere taken as the ellipse the relief holds level for it (SATS, 28 x 10.5 world units)"
+   }
+  },
+  "telnitz-pond": {
+   "km2": 0.006,
+   "middle": [205.9,424.3]
+  }
+ },
+ "statements": {
+  "about_the_streams": 68,
+  "saying_cross_bank_or_beyond": [
+   "PHASES[#0].lede: Napoleon has let the Pratzen plateau go, on purpose by Thiébault's account, and his right, along the lower Gol",
+   "PHASES[#1].lede: Kienmayer's Austrian advance guard attacks Telnitz, the southernmost village on the Goldbach. Legrand's thin l",
+   "FORMATIONS.vandamme.track[\"0\"].act: In the Goldbach valley between Puntowitz and Girzikowitz, on Saint-Hilaire's left, hidden by the fog. Where it",
+   "FORMATIONS.friant.track[\"7\"].obj: Press east across the Goldbach",
+   "FORMATIONS.rivaud.track[\"3\"].act: Crosses the brook by Girzikowitz with Soult's attack, toward the heights by Blasowitz (Stutterheim); Mikhailov",
+   "FORMATIONS.drouet.track[\"0\"].act: Where I Corps stood at dawn is disputed: in the second line behind Soult on 1 December (Savary), behind Girzik",
+   "FORMATIONS.drouet.track[\"3\"].tm.note: this map holds the division at its dawn position until Soult's advance. Stutterheim (1806), an Austrian office",
+   "FORMATIONS.c_gren.track[\"6\"].act: Led about noon to a rise behind the brook and the plateau, by the Emperor's order (Ségur, who led them); Savar",
+   "FORMATIONS.c_gren.track[\"7\"].act: Crosses the brook; whom it supported is disputed",
+   "FORMATIONS.kienmayer.track[\"7\"].act: Its cavalry formed beyond the Telnitz defile, west of the Goldbach, its battalions and guns in Telnitz (Stutte",
+   "FORMATIONS.milo.track[\"8\"].act: Back across the brook, withdrawing on Austerlitz, where the Tsar orders Miloradovich to hold the town (his rep",
+   "FORMATIONS.rg_inf.track[\"5\"].act: Where it stood is divided: on the heights by Blasowitz and Krug, its jägers in Blasowitz, in Stutterheim, Schö",
+   "FEATURES[#pratzen].why[0]: The dominant ground of the central battlefield, well above the Goldbach crossings",
+   "FEATURES[#zuran].sub: Ancient barrow west of the Goldbach",
+   "SOURCE_NOTE.body[3]: Terrain relief is exaggerated about {EXAG} times: one map unit is {M_PER_UNIT} m on the ground, and heights fo",
+   "SOURCE_NOTE.body[4]: Villages are placed from the Czech municipality register; Turas, which it does not list, at the Czech address ",
+   "SOURCE_NOTE.body[5]: Open questions, left unresolved rather than guessed: the pattern of Russian infantry flags; whether Grenz infa",
+   "ANALYSIS[#deception].text: Napoleon's army had stood behind the Goldbach since 29 November; on 1 December he let the plateau go. He asked",
+   "ANALYSIS[#pratzen].text: Saint-Hilaire and Vandamme had been standing in fog in the Goldbach valley, invisible from the heights. At abo",
+   "COMMAND.al[\"0\"][0]: knew / doc / That the French had given up the Pratzen plateau and pulled back behind the Goldbach.",
+   "COMMAND.al[\"0\"][1]: didnt / doc / That French divisions stood across the stream. Smoke and fog hid them in the valley.",
+   "COMMAND.al[\"1\"][1]: ordered / doc / The left-hand columns to press on across the Goldbach and wheel north.",
+   "EVENTS[#sokolnitz].dispute: When the attack on Sokolnitz began: 08:00 on this map, with Przybyszewski's report (his column in action from ",
+   "TOUR[2].x: Napoleon's army had stood behind the Goldbach since 29 November; on 1 December its outposts left the plateau. "
+  ]
+ }
+}
