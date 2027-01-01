@@ -22,7 +22,7 @@
 
 - **What it costs, said plainly**: at 1280 x 720 the last lines of the text scroll, about 22 px, where the button did. On a phone held sideways about half of the text is in sight at first. Where the system hides its scroll bar only the cut line says that there is more, as on the upright phone since UI/UX step 4.
 - **The check** (the live block `ux4`, `tools/visual/ux4.js` and `checkCard` in `thresholds.js`): the thirteen sizes read before any tool scrolls to a button, a phone turned and turned back, a window made short, the reading keys, four idle keys, the seven keys that act, the opening's keys, and two windows at 400 %. New assertions; no limit, recorded count or baseline but the build's own md5 and size moved. `tools/post-audit/card-mutate.js` is its negative control: eight rules broken one at a time, each fails and says so. The page before this change fails every part of it.
-- **Verified** (Chromium 159 here): the build, `check:data` (143 of 143 identical), `check:chronology` (0 errors) and `check:baseline`, moved to this build.
+- **Verified** (Chromium 159 here): `npm test` (all nine suites), `check:data` (143 of 143 identical), `check:chronology` (0 errors), `check:baseline` (moved to this build), the whole block `ux4` and the block `smallwin`, and the eight negative controls. The first frame's free shares and light are as they were recorded. `check:contrast`, `check:selftest` and the full visual check are GitHub's to run on this pull request.
 - **Not verified**: no real phone, no person and no screen reader. The phones here are emulated. Safari was not run.
 - **Build**: `austerlitz-command-map.html` 3,601,527 bytes, md5 `66f19b10b55d4a6a2384e18be401f161`. Pictures before and after: `docs/pr0-way-in/README.md`.
 
