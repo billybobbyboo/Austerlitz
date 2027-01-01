@@ -1,0 +1,28 @@
+{
+ "what": "the windows both readers read, each cut by scripts/cut.py with a grid and nothing else on it. layer: cad = the single sheets of 1825-26 placed by their own frames; imp = the survey office's joined layer of the same maps; II = the Second Military Survey; III = the Third. box: west, south, east, north in EPSG:5514. px: metres a pixel. fix: metres east and north added to a place read on that window, where the layer itself lies off (imp only; measured against the placed sheets and standing buildings, good to about 15 m)",
+ "windows": {
+  "A0": {"layer":"imp","box":[-589000,-1161400,-584800,-1159200],"px":2.6,"fix":[45,-14],"about":"the heads of the brooks of Wellatitz and Siwitz, to the frame's north edge"},
+  "S9": {"layer":"imp","box":[-593000,-1162900,-590000,-1158800],"px":3,"fix":[45,-14],"about":"the Ricka above Kritschen, to the frame's north edge"},
+  "A1": {"layer":"imp","box":[-588400,-1163500,-586800,-1161100],"px":1.7,"fix":[45,-14],"about":"the brook from Wellatitz past the Santon's west"},
+  "A2": {"layer":"imp","box":[-587700,-1163100,-585300,-1161500],"px":1.8,"fix":[45,-14],"about":"the brook through Bosenitz"},
+  "A3": {"layer":"imp","box":[-588300,-1164800,-586800,-1162800],"px":1.5,"fix":[45,-14],"about":"from the Santon to Girzikowitz"},
+  "G1": {"layer":"cad","box":[-588500,-1166200,-586900,-1164200],"px":1.45,"about":"Girzikowitz"},
+  "W1": {"layer":"cad","box":[-590000,-1167500,-588200,-1165500],"px":1.4,"about":"Puntowitz and the mouth of the Ricka"},
+  "W2": {"layer":"cad","box":[-590700,-1169300,-589100,-1167100],"px":1.5,"about":"Kobelnitz and its pond"},
+  "W3": {"layer":"cad","box":[-591200,-1170500,-589800,-1168700],"px":1.3,"about":"the pheasantry and Sokolnitz castle"},
+  "W4": {"layer":"cad","box":[-591900,-1171800,-590200,-1170200],"px":1.3,"about":"Sokolnitz village to Telnitz"},
+  "T1": {"layer":"cad","box":[-592300,-1172700,-590900,-1171400],"px":1.1,"about":"Telnitz"},
+  "T2": {"layer":"cad","box":[-593700,-1174400,-591900,-1172300],"px":1.6,"about":"Telnitz to Menitz"},
+  "P1": {"layer":"cad","box":[-589600,-1168400,-586700,-1166900],"px":2.2,"about":"the brook of Pratzen"},
+  "B1": {"layer":"cad","box":[-587700,-1166100,-584700,-1164600],"px":2.2,"about":"the brook from Blasowitz to Girzikowitz"},
+  "S1": {"layer":"cad","box":[-590900,-1165700,-589000,-1163600],"px":1.5,"about":"Schlapanitz"},
+  "S2": {"layer":"cad","box":[-590300,-1167000,-588900,-1165200],"px":1.4,"about":"the Ricka below Schlapanitz"},
+  "S0": {"layer":"imp","box":[-591200,-1163900,-588900,-1161300],"px":1.9,"fix":[45,-14],"about":"the Ricka above Schlapanitz"},
+  "K1": {"layer":"cad","box":[-584300,-1169100,-582300,-1166300],"px":2,"about":"the brook through Krzenowitz"},
+  "Q1": {"layer":"imp","box":[-590700,-1171100,-587300,-1168500],"px":2.4,"fix":[70,0],"about":"the hollow south of the Pratzeberg down to Sokolnitz"},
+  "L1": {"layer":"II","box":[-584600,-1170600,-577400,-1166800],"px":5,"about":"the Littawa from Austerlitz to Birnbaum"},
+  "L2": {"layer":"II","box":[-588900,-1172900,-582600,-1168700],"px":4.4,"about":"the Littawa from Birnbaum to Augezd"},
+  "L3": {"layer":"imp","box":[-588900,-1172900,-582600,-1168700],"px":4.4,"fix":[20,0],"about":"the same in 1825-26"},
+  "M1": {"layer":"imp","box":[-593600,-1175900,-587300,-1171300],"px":4.4,"fix":[30,0],"about":"from Augezd and Telnitz to the meres"}
+ }
+}

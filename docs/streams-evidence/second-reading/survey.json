@@ -1,0 +1,1358 @@
+{
+ "reader": "second",
+ "metres_per_pixel_assumed": 2.75,
+ "pixel_places": "pixels of the named 2400 x 1600 picture",
+ "read_by_a_person": false,
+ "answers": [
+  {
+   "q": 1,
+   "place": "Belatitz",
+   "kind": "village",
+   "bank": "through",
+   "compass": "both, more W",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    645,
+    130
+   ],
+   "distance_m_rough": 20,
+   "note": "blue line between the houses"
+  },
+  {
+   "q": 1,
+   "place": "Lescher W.H.",
+   "kind": "village",
+   "bank": "right",
+   "compass": "W",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    915,
+    780
+   ],
+   "distance_m_rough": 170,
+   "note": "inn; line crosses the high road about 160 m east of it"
+  },
+  {
+   "q": 1,
+   "place": "Irschikowitz",
+   "kind": "village",
+   "bank": "left",
+   "compass": "E",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    1225,
+    1380
+   ],
+   "distance_m_rough": 95,
+   "note": "32-37 px to the line; meadow reaches the back gardens; the Blasowitz brook runs through its middle"
+  },
+  {
+   "q": 1,
+   "place": "Puntowitz",
+   "kind": "village",
+   "bank": "left",
+   "compass": "S of the pond arm, E of the united brook",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    1000,
+    300
+   ],
+   "distance_m_rough": 60,
+   "note": "to the middle of the meadow on its north; about 200 m to the united brook on its west; no single water line drawn north of it"
+  },
+  {
+   "q": 1,
+   "place": "Kobelnitz",
+   "kind": "village",
+   "bank": "left",
+   "compass": "E",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    600,
+    640
+   ],
+   "distance_m_rough": 70,
+   "note": "mill about 30 m; great pond on the other side of the brook"
+  },
+  {
+   "q": 1,
+   "place": "Sokolnitz castle",
+   "kind": "castle",
+   "bank": "right",
+   "compass": "W",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    405,
+    1120
+   ],
+   "distance_m_rough": 70,
+   "note": "mill water on its east side"
+  },
+  {
+   "q": 1,
+   "place": "Sokolnitz",
+   "kind": "village",
+   "bank": "right",
+   "compass": "W",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    310,
+    1390
+   ],
+   "distance_m_rough": 120,
+   "note": "to the pond or western arm; another arm further east"
+  },
+  {
+   "q": 1,
+   "place": "Tellnitz",
+   "kind": "village",
+   "bank": "left",
+   "compass": "E",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    530,
+    180
+   ],
+   "distance_m_rough": 115,
+   "note": "to the middle of the meadow; meadow edge about 30 m; mill on the west bank"
+  },
+  {
+   "q": 1,
+   "place": "Menitz",
+   "kind": "village",
+   "bank": "left",
+   "compass": "E",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    215,
+    760
+   ],
+   "distance_m_rough": 150,
+   "note": "to the middle of the wide meadow; an eastern arm touches the north end; another water passes through the south end"
+  },
+  {
+   "q": 2,
+   "place": "Siwitz",
+   "kind": "village",
+   "bank": "through",
+   "compass": "both",
+   "sure": "high",
+   "picture": "m078_s2_600_1500.jpg",
+   "px": [
+    1290,
+    1555
+   ],
+   "distance_m_rough": 20,
+   "note": ""
+  },
+  {
+   "q": 2,
+   "place": "Dwaroschna (Bosenitz)",
+   "kind": "village",
+   "bank": "through",
+   "compass": "both",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    1270,
+    430
+   ],
+   "distance_m_rough": 35,
+   "note": "brook then goes W along the N side of the chapel hill"
+  },
+  {
+   "q": 2,
+   "place": "pond W of Maria Schnee",
+   "kind": "pond",
+   "bank": "on stream",
+   "compass": "W of the hill, NW of its south end",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    918,
+    560
+   ],
+   "distance_m_rough": 0,
+   "note": "about 330 m W of the chapel; Belatitz and Bosenitz brooks meet here; outlet round its W end"
+  },
+  {
+   "q": 2,
+   "place": "pond at Poseritz",
+   "kind": "pond",
+   "bank": "on stream",
+   "compass": "SE of Poseritz",
+   "sure": "high",
+   "picture": "m078_s2_600_1500.jpg",
+   "px": [
+    1630,
+    1478
+   ],
+   "distance_m_rough": 0,
+   "note": "head of the Siwitz brook"
+  },
+  {
+   "q": 3,
+   "place": "Kritschen",
+   "kind": "village",
+   "bank": "through",
+   "compass": "both",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    245,
+    505
+   ],
+   "distance_m_rough": 20,
+   "note": "line not drawn between the houses"
+  },
+  {
+   "q": 3,
+   "place": "Bellowitz",
+   "kind": "village",
+   "bank": "right",
+   "compass": "W",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    345,
+    960
+   ],
+   "distance_m_rough": 40,
+   "note": "main brook on its E side; a small western brook joins along its N side"
+  },
+  {
+   "q": 3,
+   "place": "Slapanitz",
+   "kind": "village",
+   "bank": "through",
+   "compass": "both",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    535,
+    1308
+   ],
+   "distance_m_rough": 15,
+   "note": "mill at the north end; joins the Irschikowitz brook just W of Puntowitz"
+  },
+  {
+   "q": 3,
+   "place": "pond at Wonke mill",
+   "kind": "pond",
+   "bank": "on stream",
+   "compass": "NW of Kritschen",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    97,
+    373
+   ],
+   "distance_m_rough": 0,
+   "note": ""
+  },
+  {
+   "q": 3,
+   "place": "pond N of the high road",
+   "kind": "pond",
+   "bank": "on stream",
+   "compass": "between Kritschen and Bellowitz",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    405,
+    765
+   ],
+   "distance_m_rough": 0,
+   "note": "the high road is its dam"
+  },
+  {
+   "q": 4,
+   "place": "Blasowitz",
+   "kind": "village",
+   "bank": "through",
+   "compass": "both",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    1537,
+    1410
+   ],
+   "distance_m_rough": 20,
+   "note": "bridge in the village"
+  },
+  {
+   "q": 4,
+   "place": "Irschikowitz (Blasowitz brook)",
+   "kind": "village",
+   "bank": "through",
+   "compass": "both",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    1230,
+    1380
+   ],
+   "distance_m_rough": 15,
+   "note": "joins the main brook at about 1180,1400"
+  },
+  {
+   "q": 4,
+   "place": "pond E of Blasowitz",
+   "kind": "pond",
+   "bank": "on stream",
+   "compass": "E",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    1765,
+    1465
+   ],
+   "distance_m_rough": 0,
+   "note": "head of the brook"
+  },
+  {
+   "q": 4,
+   "place": "pond W of Blasowitz",
+   "kind": "pond",
+   "bank": "on stream",
+   "compass": "between the villages",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    1450,
+    1412
+   ],
+   "distance_m_rough": 0,
+   "note": ""
+  },
+  {
+   "q": 4,
+   "place": "pond E of Irschikowitz",
+   "kind": "pond",
+   "bank": "on stream",
+   "compass": "E",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    1325,
+    1385
+   ],
+   "distance_m_rough": 0,
+   "note": ""
+  },
+  {
+   "q": 5,
+   "place": "Pratze",
+   "kind": "village",
+   "bank": "through",
+   "compass": "both",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    1345,
+    672
+   ],
+   "distance_m_rough": 20,
+   "note": "joins the main meadow at about 815,470, between Puntowitz and Kobelnitz"
+  },
+  {
+   "q": 5,
+   "place": "small pond below Pratze",
+   "kind": "pond",
+   "bank": "on stream",
+   "compass": "W of Pratze",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    958,
+    575
+   ],
+   "distance_m_rough": 0,
+   "note": ""
+  },
+  {
+   "q": 5,
+   "place": "larger pond below Pratze",
+   "kind": "pond",
+   "bank": "on stream",
+   "compass": "E of the Kobelnitz-Puntowitz road",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    900,
+    530
+   ],
+   "distance_m_rough": 0,
+   "note": ""
+  },
+  {
+   "q": 5,
+   "place": "small brook S of Kobelnitz",
+   "kind": "stream",
+   "bank": "joins from the left",
+   "compass": "S end of Kobelnitz",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    600,
+    760
+   ],
+   "distance_m_rough": 0,
+   "note": "from 748,826; bridge 585,762"
+  },
+  {
+   "q": 6,
+   "place": "pond NE of Puntowitz",
+   "kind": "pond",
+   "bank": "on stream",
+   "compass": "NE of the village",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    1155,
+    240
+   ],
+   "distance_m_rough": 110,
+   "note": ""
+  },
+  {
+   "q": 6,
+   "place": "NW pond of Kobelnitz",
+   "kind": "pond",
+   "bank": "right",
+   "compass": "NW of the village",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    530,
+    410
+   ],
+   "distance_m_rough": 0,
+   "note": "beside, not on, the brook; about 260 x 310 m"
+  },
+  {
+   "q": 6,
+   "place": "great pond of Kobelnitz",
+   "kind": "pond",
+   "bank": "right",
+   "compass": "W of the village",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    460,
+    600
+   ],
+   "distance_m_rough": 125,
+   "note": "distance to the nearest house; about 370 x 670 m; brook between it and the village"
+  },
+  {
+   "q": 6,
+   "place": "garden channel, middle",
+   "kind": "channel",
+   "bank": "on stream",
+   "compass": "W side of the middle walk",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    490,
+    860
+   ],
+   "distance_m_rough": 0,
+   "note": "the only water channel in the garden; widens round an islet at 470,918"
+  },
+  {
+   "q": 6,
+   "place": "garden, west edge",
+   "kind": "no channel",
+   "bank": "unclear",
+   "compass": "W",
+   "sure": "medium",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    415,
+    880
+   ],
+   "distance_m_rough": 0,
+   "note": "red wall and loose brown strokes outside it; no blue, not read as water"
+  },
+  {
+   "q": 6,
+   "place": "garden, east edge",
+   "kind": "no channel",
+   "bank": "none",
+   "compass": "E",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    560,
+    900
+   ],
+   "distance_m_rough": 0,
+   "note": "wall or fence line; no water"
+  },
+  {
+   "q": 6,
+   "place": "north pond S of Sokolnitz castle",
+   "kind": "pond",
+   "bank": "right",
+   "compass": "between castle and village",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    395,
+    1290
+   ],
+   "distance_m_rough": 0,
+   "note": "net of small ditches beside it"
+  },
+  {
+   "q": 6,
+   "place": "south pond NE of Sokolnitz village",
+   "kind": "pond",
+   "bank": "right",
+   "compass": "NE of the village",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    412,
+    1345
+   ],
+   "distance_m_rough": 120,
+   "note": "outlet under bridge 397,1393"
+  },
+  {
+   "q": 7,
+   "place": "hollow E/SE of Sokolnitz",
+   "kind": "no stream",
+   "bank": "none",
+   "compass": "E",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    620,
+    1115
+   ],
+   "distance_m_rough": 0,
+   "note": "no stream line; only a meadow tongue about 230 m long"
+  },
+  {
+   "q": 8,
+   "place": "Satschan",
+   "kind": "village",
+   "bank": "left",
+   "compass": "inside a bend: water NE, N and W",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    930,
+    520
+   ],
+   "distance_m_rough": 90,
+   "note": "no pond here"
+  },
+  {
+   "q": 8,
+   "place": "Aujest",
+   "kind": "village",
+   "bank": "right",
+   "compass": "NW of the marshy meadow",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    1150,
+    110
+   ],
+   "distance_m_rough": 225,
+   "note": "meadow touches the houses"
+  },
+  {
+   "q": 8,
+   "place": "Menitzer Teich",
+   "kind": "mere",
+   "bank": "unclear",
+   "compass": "SE and S of Menitz",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    400,
+    1100
+   ],
+   "distance_m_rough": 0,
+   "note": "no mouth of the Tellnitz brook is drawn; the sheet ends"
+  },
+  {
+   "q": 8,
+   "place": "mere at Satschan",
+   "kind": "no pond",
+   "bank": "none",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    820,
+    500
+   ],
+   "distance_m_rough": 0,
+   "note": "none drawn"
+  },
+  {
+   "q": 8,
+   "place": "mere between Tellnitz and Satschan",
+   "kind": "no pond",
+   "bank": "none",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    700,
+    350
+   ],
+   "distance_m_rough": 0,
+   "note": "none drawn"
+  },
+  {
+   "q": 8,
+   "place": "empty basin E of Aujest",
+   "kind": "dry basin",
+   "bank": "on stream",
+   "compass": "between Aujest, Kl. Hostieradek and Scharaditz",
+   "sure": "medium",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    1500,
+    60
+   ],
+   "distance_m_rough": 0,
+   "note": "no blue; hatched bank on W and S; looks like a drained pond (inference)"
+  },
+  {
+   "q": 9,
+   "place": "Austerlitz",
+   "kind": "village",
+   "bank": "right",
+   "compass": "N",
+   "sure": "high",
+   "picture": "m091_s2_5400_1600.jpg",
+   "px": [
+    960,
+    780
+   ],
+   "distance_m_rough": 165,
+   "note": "several beds S of the town"
+  },
+  {
+   "q": 9,
+   "place": "Krenowitz (brook from the north)",
+   "kind": "village",
+   "bank": "through",
+   "compass": "N half on the left/E, S half and church on the right/W",
+   "sure": "high",
+   "picture": "m091_s2_5400_1600.jpg",
+   "px": [
+    150,
+    980
+   ],
+   "distance_m_rough": 15,
+   "note": ""
+  },
+  {
+   "q": 9,
+   "place": "Krenowitz (Littawa)",
+   "kind": "village",
+   "bank": "right",
+   "compass": "NW",
+   "sure": "high",
+   "picture": "m091_s2_5400_1600.jpg",
+   "px": [
+    150,
+    980
+   ],
+   "distance_m_rough": 740,
+   "note": "the river itself does not touch the village"
+  },
+  {
+   "q": 9,
+   "place": "Birnbaum",
+   "kind": "village",
+   "bank": "right",
+   "compass": "N and E of the river",
+   "sure": "high",
+   "picture": "m091_s2_5400_1600.jpg",
+   "px": [
+    150,
+    1460
+   ],
+   "distance_m_rough": 30,
+   "note": "Krenowitz brook on its E and S edges; meets the river at the SW corner"
+  },
+  {
+   "q": 9,
+   "place": "Zbetzau",
+   "kind": "village",
+   "bank": "right",
+   "compass": "N",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    2060,
+    1060
+   ],
+   "distance_m_rough": 40,
+   "note": "one bed"
+  },
+  {
+   "q": 9,
+   "place": "Klein Hostieradek",
+   "kind": "village",
+   "bank": "right",
+   "compass": "NW",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    1560,
+    1330
+   ],
+   "distance_m_rough": 80,
+   "note": "to a tree-lined arm; main bed about 235 m"
+  },
+  {
+   "q": 9,
+   "place": "Scharaditz",
+   "kind": "village",
+   "bank": "left",
+   "compass": "SE",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    1870,
+    1490
+   ],
+   "distance_m_rough": 105,
+   "note": "to the loop; main western bed about 550 m"
+  },
+  {
+   "q": 9,
+   "place": "pond at the head of the Krenowitz brook",
+   "kind": "pond",
+   "bank": "on stream",
+   "compass": "N of Krenowitz",
+   "sure": "high",
+   "picture": "m091_s2_5400_1600.jpg",
+   "px": [
+    230,
+    80
+   ],
+   "distance_m_rough": 0,
+   "note": ""
+  },
+  {
+   "q": 10,
+   "place": "Wonke M.",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    109,
+    382
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Kritschen",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    248,
+    490
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "S of the high road at Bellowitz",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    412,
+    872
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Slapanitz N end",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    462,
+    1249
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Slapanitz S manor",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "low",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    604,
+    1388
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "N of Irschikowitz",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    1157,
+    1219
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Kobelnitz N end",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    598,
+    588
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Sokolnitz E of the castle",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    474,
+    1105
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Littawa below Birnbaum",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    2240,
+    1275
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Tellnitz, W bank",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    419,
+    238
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Menitz N end",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "medium",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    207,
+    695
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Satschan SW",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    726,
+    682
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Aujest NE",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    1345,
+    33
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "pond dam above Walk M.",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_5400_1600.jpg",
+   "px": [
+    158,
+    70
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Walk M.",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_5400_1600.jpg",
+   "px": [
+    55,
+    175
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Krenowitz N end",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_5400_1600.jpg",
+   "px": [
+    82,
+    847
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 10,
+   "place": "Austerlitz SE",
+   "kind": "mill",
+   "bank": "on stream",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_5400_1600.jpg",
+   "px": [
+    1143,
+    945
+   ],
+   "distance_m_rough": 0,
+   "note": "wheel sign"
+  },
+  {
+   "q": 11,
+   "place": "Siwitz-Dwaroschna road",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    1292,
+    205
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Blasowitz",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    1537,
+    1410
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Slapanitz",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    535,
+    1308
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Kobelnitz NW road, first",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    597,
+    538
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Kobelnitz NW road, second",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    622,
+    567
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Kobelnitz S road",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    585,
+    762
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Sokolnitz castle road, W",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    445,
+    1241
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Sokolnitz castle road, E",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    503,
+    1255
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Sokolnitz village road, W",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    397,
+    1393
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Sokolnitz village road, E",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    432,
+    1398
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Tellnitz high road, W",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    487,
+    110
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Tellnitz high road, E",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    508,
+    120
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Tellnitz SW",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    405,
+    260
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Menitz N road, W",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    188,
+    624
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Menitz N road, middle",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    203,
+    645
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Menitz N road, E",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    224,
+    693
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Menitz S",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    220,
+    822
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Austerlitz S road, N",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_5400_1600.jpg",
+   "px": [
+    965,
+    910
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "Austerlitz S road, S",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "high",
+   "picture": "m091_s2_5400_1600.jpg",
+   "px": [
+    955,
+    990
+   ],
+   "distance_m_rough": 0,
+   "note": "drawn"
+  },
+  {
+   "q": 11,
+   "place": "high road at Lescher W.H.",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "medium",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    985,
+    790
+   ],
+   "distance_m_rough": 0,
+   "note": "not drawn"
+  },
+  {
+   "q": 11,
+   "place": "road W of Irschikowitz",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "medium",
+   "picture": "m078_s2_600_4700.jpg",
+   "px": [
+    1157,
+    1465
+   ],
+   "distance_m_rough": 0,
+   "note": "not drawn; water drawn over the road"
+  },
+  {
+   "q": 11,
+   "place": "road at the W end of Puntowitz",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "medium",
+   "picture": "m091_s2_600_1600.jpg",
+   "px": [
+    925,
+    270
+   ],
+   "distance_m_rough": 0,
+   "note": "not drawn"
+  },
+  {
+   "q": 11,
+   "place": "Satschan roads",
+   "kind": "bridge",
+   "bank": "",
+   "compass": "",
+   "sure": "medium",
+   "picture": "m091_s2_600_4800.jpg",
+   "px": [
+    1030,
+    475
+   ],
+   "distance_m_rough": 0,
+   "note": "not drawn"
+  }
+ ]
+}

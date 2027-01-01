@@ -1,0 +1,12 @@
+{
+ "what": "how far the sheets, placed by their frames alone, lay from buildings that still stand: the building's middle on the sheet minus its place today (RUIAN, docs/stage8-evidence/8h/geo/README.md section 5), metres east and north in EPSG:5514. shift_en_m is the mean with its sign turned; it is added to every sheet alike",
+ "controls": [
+  {"n":"Schlapanitz, church","sheet":"3027-1_3","de":15,"dn":13.5},
+  {"n":"Schlapanitz, chateau","sheet":"3027-1_3","de":16,"dn":12.5},
+  {"n":"Sokolnitz, castle court","sheet":"2814-1_6","de":9,"dn":19},
+  {"n":"Sokolnitz, granary","sheet":"2814-1_6","de":15,"dn":19},
+  {"n":"Telnitz, church","sheet":"3090-1_2","de":10.5,"dn":15}
+ ],
+ "shift_en_m": [-13.1, -15.8],
+ "left_over_m": {"rms": 3.9, "largest": 5.2}
+}
