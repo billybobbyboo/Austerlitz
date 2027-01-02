@@ -23,8 +23,10 @@ const COVER=0.25, HOURS=[240,540,960], MAPS=["hybrid","staff"];
    longer the southern edge of that ground, the map is drawn 2.4% larger, and the sideways phone's fourteenth counter no longer finds room, so that view measures 0.205 and keeps COVER again.
    GitHub's measure (Chromium 141), the same in two runs on faadcce. Every other view keeps COVER.
    On 2 January 2027, on the owner's word ("Yes", asked with both numbers named), 0.2561 to 0.2562: Vandamme forms across the redrawn Goldbach at phase 2, 0.22 km east, so at 09:00 his counter
-   stands elsewhere on his climb; the same 14 counters. GitHub's measure, the same in three runs (e8381cf1 twice, 373d2c02); 0.2557 on main */
-const COVER_AT={"390x844 staff 540":0.2562};
+   stands elsewhere on his climb; the same 14 counters. GitHub's measure, the same in three runs (e8381cf1 twice, 373d2c02); 0.2557 on main.
+   On 2 January 2027, the owner's word of 2 January 2027 ("yes to all six"), the sideways phone's Landscape with counters at 09:00 gets a line of its own, 0.2536: on the
+   real ground its 14 counters stand slightly otherwise. GitHub's measure 0.2535, the same in four runs (c6d942f the last) */
+const COVER_AT={"390x844 staff 540":0.2562, "844x390 hybrid 540":0.2536};
 const still=p=>p.evaluate(()=>{ if(window.__swr) return; window.__swr=renderer.render; renderer.render=function(s,c){ s.updateMatrixWorld(); if(c.parent===null) c.updateMatrixWorld(); }; });
 const stay=(p,n)=>p.evaluate(k=>AUSTERLITZ_DEBUG.settle(k),n||4);
 const close=async p=>{ const cx=p.context(); await p.close(); await cx.close().catch(()=>{}); };

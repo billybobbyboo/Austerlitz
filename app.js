@@ -91,8 +91,8 @@ var OVERLAYS = {
 
 8:{ arrows:[
      {leg:["dok",8,9],kind:"retreat",side:"al",label:"I Column by the dam"},   /* its own march since 24 December 2026; until then an arrow to the Augezd defile, which the French held */
-     {pts:[[297,374],[282,412],[261,436]],kind:"retreat",side:"al",label:"Over the Satschan mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
-     {pts:[[243,396],[226,422],[203,444]],kind:"retreat",side:"al",label:"Across the Menitz mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
+     {pts:[[297,374],[264,402],[259,435]],kind:"retreat",side:"al",label:"Over the Satschan mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
+     {pts:[[238,398],[212,430],[215,468],[239,497]],kind:"retreat",side:"al",label:"Across the Menitz mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
      {leg:["vandamme",8,9],kind:"attack",side:"fr",label:"Vandamme takes the height"},
      {pts:[[223,379],[244,388],[270,375]],kind:"attack",side:"fr",label:"Legrand and Friant",interp:"group: Legrand's and Friant's divisions together"},
      {leg:["bag",8,9],kind:"retreat",side:"al",label:"Bagration withdraws on Austerlitz"}],
@@ -2575,9 +2575,8 @@ function dayTrackEl(id){
     if(w.poly){ g+='<polygon points="'+polyWorld(w).map(function(q){ return dtNum(q[0])+","+dtNum(q[1]); }).join(" ")+'" fill="'+P.wood.fill+'" stroke="'+P.wood.edge+'" stroke-width="0.6" vector-effect="non-scaling-stroke"/>'; return; }   /* Stage 8, 8J: a wood traced from a period map, its outline */
     g+='<ellipse cx="'+dtNum(c[0])+'" cy="'+dtNum(c[1])+'" rx="'+dtNum(w.rx*0.5)+'" ry="'+dtNum(w.ry*0.5)+'" transform="rotate('+dtNum(w.rot*180/Math.PI)+' '+dtNum(c[0])+' '+dtNum(c[1])+')" fill="'+P.wood.fill+'" stroke="'+P.wood.edge+'" stroke-width="0.6" vector-effect="non-scaling-stroke"/>'; });
   VILLAGES.forEach(function(v){ var c=W(v[1],v[2]); g+='<circle cx="'+dtNum(c[0])+'" cy="'+dtNum(c[1])+'" r="'+dtNum(v[3]*0.5)+'" fill="'+P.village.fill+'" stroke="'+P.village.edge+'" stroke-width="0.6" vector-effect="non-scaling-stroke"/>'; });
-  [[SATS,28,10.5],[MENI,23,9]].forEach(function(m){ g+='<ellipse cx="'+dtNum(m[0][0])+'" cy="'+dtNum(m[0][1])+'" rx="'+m[1]+'" ry="'+m[2]+'" fill="'+P.ground.water+'"/>'; });
-  g+='<polygon points="'+polyWorld(POND).map(function(q){ return dtNum(q[0])+","+dtNum(q[1]); }).join(" ")+'" fill="'+P.ground.water+'"/>';   /* the Kobelnitz pond, its own outline */
-  goldbachShown().concat([LITAVA]).concat(BROOKS).forEach(function(l){ g+='<polyline points="'+l.map(function(q){ return dtNum(q[0])+","+dtNum(q[1]); }).join(" ")+'" fill="none" stroke="'+P.marsh+'" stroke-width="0.9" vector-effect="non-scaling-stroke"/>'; });
+  MERE.forEach(function(m){ g+='<path d="'+[m.shore].concat(m.isles).map(function(l){ return "M"+l.map(function(q){ return dtNum(q[0])+" "+dtNum(q[1]); }).join("L")+"Z"; }).join("")+'" fill-rule="evenodd" fill="'+P.ground.water+'"/>'; });   /* the three meres, islands left out */
+  streamShown(GOLDBACH).concat(streamShown(LITAVA),BROOKS).forEach(function(l){ g+='<polyline points="'+l.map(function(q){ return dtNum(q[0])+","+dtNum(q[1]); }).join(" ")+'" fill="none" stroke="'+P.marsh+'" stroke-width="0.9" vector-effect="non-scaling-stroke"/>'; });
   g+='</g>';
   function pl(pts){ return pts.map(function(q){ return dtNum(q[0])+","+dtNum(q[1]); }).join(" "); }
   M.leaves.forEach(function(L){ var nm=esc(FORMATIONS[L.id].name);
@@ -2906,7 +2905,7 @@ function drapedRibbon(mapPts,o,add,mats){
     var sc=layer[0], ly=lift+layer[3], v=[], idx=[], runsInfo=[], fs=[], bd=li===0&&!!o.border;
     var nRows=0;
     runs.forEach(function(r){
-      var u0=r[0]*uEnd, u1=o.full?1:Math.min(r[1],1)*uEnd, n=Math.max(2,Math.ceil((u1-u0)*L/1.0));   /* o.full (Stage 4D): the shaft built to the end, drawn to uEnd when whole */
+      var u0=r[0]*uEnd, u1=o.full?1:Math.min(r[1],1)*uEnd, n=Math.max(2,Math.ceil((u1-u0)*L/(o.ground?0.5:1.0)));   /* an overlay on the ground has a row every half unit since January 2027 (every unit until then): on the real ground at 10.33x a ribbon straight between rows a unit apart stood off the ground's line by more than a pixel or two. o.full (Stage 4D): the shaft built to the end, drawn to uEnd when whole */
       nRows=n;
       var wmax=Math.max(o.w0,o.w1)*sc, m=Math.max(2,Math.ceil(wmax/1.0)), first=v.length/3;
       runsInfo.push({r0:r[0],r1:r[1],n:n,first:first});
@@ -2953,10 +2952,10 @@ var ARROW_CAP={PX:16, Q:1.1, OP:0.62, M:0.97}, CAPPED=[], CAP={key:null, n:0, re
 /* the casing's own opacity: 8B keeps it (decision 241 lowers the fill; docs/STAGE8_SPEC.md 0.3.1 item 5 and section 14) */
 var ARROW_EDGE_OP=1;
 function capQuant(k){ return !(k<1)?1:Math.pow(ARROW_CAP.Q,Math.floor(Math.log(Math.max(k,1e-6))/Math.log(ARROW_CAP.Q)+1e-9)); }   /* not a number: 1, never capped */
-/* a capped ribbon's centre line, every unit of its length: its centre on the ground plane, its normal there and its casing's half-width as built
+/* a capped ribbon's centre line, every half unit of its length (every unit until January 2027: the real ground turns within one): its centre on the ground plane, its normal there and its casing's half-width as built
    (x, z, nx, nz, h each). Built once: the overlays are built again when the display factor changes */
 function capPts(R){
-  var o=R.o, n=Math.max(2,Math.ceil(R.len)), P=new Float32Array((n+1)*5), uT=o.uTaper||R.uEnd0;
+  var o=R.o, n=Math.max(2,Math.ceil(R.len*2)), P=new Float32Array((n+1)*5), uT=o.uTaper||R.uEnd0;
   for(var j=0;j<=n;j++){ var u=j/n, pt=R.curve.getPointAt(u), tg=R.curve.getTangentAt(u), nx=-tg.z, nz=tg.x, nl=Math.hypot(nx,nz)||1;
     P[j*5]=pt.x; P[j*5+1]=pt.z; P[j*5+2]=nx/nl; P[j*5+3]=nz/nl; P[j*5+4]=(o.w0+(o.w1-o.w0)*(uT>0?Math.min(1,u/uT):0))*1.34/2; }
   return P;
@@ -2964,7 +2963,7 @@ function capPts(R){
 /* the cap's factor along ribbon R at each of its points: the casing's two edges at a factor k, draped on the drawn ground at the ribbon's lift,
    projected through the eye (a casing seen across the line of sight, one seen receding off the axis and one across a slope alike), and k
    brought down until their distance on screen is at most ARROW_CAP.PX less the margin M (for a row between two points read): from k 1, then
-   by the ratio, again at most twice (the ground's shape across the casing changes as it narrows); quantised down; a row wholly behind the eye
+   by the ratio, again at most eleven times (the ground's shape across the casing changes as it narrows; twice until January 2027, which on the real ground at 10.33x left a casing 21 px across); quantised down; a row wholly behind the eye
    keeps 1, a row it passes through is as thin as the quantisation goes */
 var _capM=new THREE.Matrix4();
 function capFactors(R){
@@ -2978,7 +2977,7 @@ function capFactors(R){
   for(var j=0;j<n;j++){ var o=j*5, Lp=len(o,1);
     if(Lp<0){ K[j]=1; continue; } if(!isFinite(Lp)){ K[j]=capQuant(0); continue; }
     var k=1;
-    for(var it=0;it<3&&Lp>T;it++){ k*=T/Lp; Lp=len(o,k); if(!isFinite(Lp)){ k=0; break; } if(Lp<0) break; }
+    for(var it=0;it<12&&Lp>T;it++){ k*=T/Lp; Lp=len(o,k); if(!isFinite(Lp)){ k=0; break; } if(Lp<0) break; }
     K[j]=capQuant(k); }
   return K;
 }
@@ -3538,9 +3537,7 @@ var TACTICAL_RATE={inf:3.0, guard:3.0, cav:6.0, mixed:4.0},
    was the marshy bottom it ran through, and the meres in the south. */
 function wetAt(mx,my){
   var w=W(mx,my);
-  var pS=1-smoothstep(0.55,1.08,Math.sqrt(Math.pow((w[0]-SATS[0])/28,2)+Math.pow((w[1]-SATS[1])/10.5,2)));
-  var pM=1-smoothstep(0.55,1.08,Math.sqrt(Math.pow((w[0]-MENI[0])/23,2)+Math.pow((w[1]-MENI[1])/9,2)));
-  return {pond:Math.max(pS,pM,covAt(covPond,w[0],w[1])), marsh:covAt(covMarsh,w[0],w[1]), road:covAt(covRoad,w[0],w[1])};   /* covPond: the Kobelnitz pond (POND) */
+  return {pond:covAt(covPond,w[0],w[1]), marsh:covAt(covMarsh,w[0],w[1]), road:covAt(covRoad,w[0],w[1])};   /* covPond: the three meres (MERE) */
 }
 function nearSettlement(mx,my){
   for(var i=0;i<VILLAGES.length;i++){
@@ -5190,7 +5187,7 @@ function setMode(m){
   roadPresentation(staff);    /* the December 2026 audit's MA-10: the landscape's roads darker, the paper map's as they were */
   waterPresentation(staff);   /* Stage 8, 8F (decision 246 (a)): the landscape's ice and streams (8F's materials), or the paper map's (8E's) */
   world.water.forEach(function(w2){ if(w2.material.opacity!==undefined) w2.material.opacity=staff?1:0.94; });
-  (world.iceRims||[]).concat(world.mouths||[]).forEach(function(r2){ r2.visible=!staff; });   /* Stage 4E: the shore ice is the landscape's; since January 2027 the Goldbach's mouths at the Menitz mere too */
+  (world.iceRims||[]).forEach(function(r2){ r2.visible=!staff; });   /* Stage 4E: the shore ice is the landscape's */
 
   applyLight(true);   /* Stage 4B: the paper map's own light, or the landscape's light of the clock */
 
@@ -6543,8 +6540,8 @@ function paintLegend(){
           halt:A.some(function(a){ return a.kind==="halt"; }), bound:layerOn.arrows&&(O.bounds||[]).length>0, plan:!!planSide,
           badge:counters, analysis:!!layerOn.analysis, contours:!!layerOn.contours&&!cleanView,
           wood:!land, village:!land,   /* Stage 2E: the paper map's own symbology */
-          mere:true,   /* Stage 2F: the meres are drawn in every view, and their outlines are schematic (decision 27, section I.2) */
-          stream:true,   /* the final audits' Stage 4, WP-04b (CL-GEO-03, -04): the streams in every view, schematic but the Goldbach (since January 2027) */
+          mere:true,   /* Stage 2F: the meres are drawn in every view, and their outlines are no record of 1805 (decision 27, section I.2; since January 2027 the ground's own) */
+          stream:true,   /* the final audits' Stage 4, WP-04b (CL-GEO-03, -04): the streams in every view, from period maps since January 2027 */
           vine:true,   /* roadmap step 2 (decision 135): the vineyard cover is drawn in every view; whether vines stood there in 1805 is open */
           fog:land&&fogCap(fogAmount(clock))>0.01,   /* Stage 4C: while the valley fog is drawn */
           /* Stage 5B: one row per grade drawn on screen, and the sentence on their sizes; the badge also on the landscape's names */
@@ -10210,7 +10207,7 @@ function buildingNotes(){
     "Roofs: no source read names the roofing of the villages' houses, so the roofs are a convention: thatch, with about one farmstead in "+["","one","two","three","four","five","six","seven","eight","nine","ten"][Math.round(1/BLD8G.tile)]+" tiled. "+
       (ar?"The town of Austerlitz is drawn tiled ("+ar.en+": "+src(ar.src)+"), and so are the manors and the churches. ":"")+"A building's walls (masonry or timber on the sketches) never decide its roof.",
     "Churches stand where a source names one standing in 1805, each with its claim: "+chs.join("; ")+(chap.length?"; and a smaller chapel at "+chap.join("; "):"")+". None at "+Object.keys(B.noChurch||{}).join(", ")+
-      ", where this map drew one until now. Each stands by its village's point, moved off the roads and streams drawn through it, but where a source puts a church elsewhere and its site is read: Pratzen's, drawn beside its own site outside the village, moved about 160 m off the track this map draws past it (the track's course is not verified).",
+      ", where this map drew one until now. Each stands by its village's point, moved off the roads and streams drawn through it, but where a source puts a church elsewhere and its site is read: Pratzen's, drawn beside its own site outside the village, moved about 140 m off the track this map draws past it (the track's course is not verified).",
     cas?"The Sokolnitz castle: "+cas.en+" ("+src(cas.src)+", and the sketch of "+S.mza_sokolnitz1825.d+"), its farm south of it, drawn at the castle's own site, west of the Goldbach as that sketch has it"+castleSizeText()+"; its pheasantry north of it, drawn to the sketch's outline. "+
       (ow&&ow.lab==="disputed"?"Its walled orchard is not drawn, the sources disagreeing: "+ow.sides.map(function(s){ return s.en+" ("+src(s.src)+")"; }).join("; ")+". ":"")+"No wall round its pheasantry is drawn.":null,
     B.austerlitz&&B.austerlitz.chateau&&B.austerlitz.church?"Austerlitz: the church as the church topography describes it ("+B.austerlitz.church.en+", "+src(B.austerlitz.church.src)+") and the château ("+
@@ -10783,10 +10780,11 @@ function followStep(dtMs){
       sDir.set(Math.sin(z)*Math.cos(e),Math.sin(e),Math.cos(z)*Math.cos(e)); };
     /* the caps, by the move as the screen shows it, of the pose that will be drawn: the target's at most CAP px a second, every ground point's
        under the free map at most FLOW (when set); the step slowed, never cut short, its fraction k found again from the pose's own move until it is
-       within both (the move is nearly linear in k; at most six tries, the last fraction taken) */
+       within both (the move is nearly linear in k; at most fourteen tries, from the seventh on a third less each time: the target rides the drawn ground, and over a steep step
+       of the real ground the ratio alone did not close in six, 154 px a second under the 150 cap) */
     var sec=dtMs/1000, limT=FOLLOW.CAP*sec*(1-1e-3), limG=FOLLOW.FLOW>0?FOLLOW.FLOW*sec*(1-1e-3):0, k=1, ok=false;
-    for(var it=0;it<6&&!ok;it++){ at(k); var fm=followFlow(sT,sD,sDir,limG>0), r=Math.max(fm.t/limT,limG>0?fm.all/limG:0);
-      if(r>1) k*=1/r; else ok=true; }
+    for(var it=0;it<14&&!ok;it++){ at(k); var fm=followFlow(sT,sD,sDir,limG>0), r=Math.max(fm.t/limT,limG>0?fm.all/limG:0);
+      if(r>1) k*=(it<6?1:0.67)/r; else ok=true; }
     if(!ok) at(k);
     FOLLOW.T.copy(sT); FOLLOW.dist=sD; FOLLOW.dir.copy(sDir);
   }
@@ -11747,10 +11745,15 @@ function wp10gChecks(){
     try{
       /* near: a deciduous tree 7 units from the eye, at its crown's height (inside TREE8H's near band, 5 to 16), the eye's own view of it */
       setClock(900,{instant:true,force:true,camera:false}); updateVisibility();
-      var M4=new THREE.Matrix4(), tp=new THREE.Vector3(), im0=treeMesh.children[0]; im0.getMatrixAt(Math.floor(im0.count/2),M4); tp.setFromMatrixPosition(M4);
+      var M4=new THREE.Matrix4(), tp=new THREE.Vector3(), im0=treeMesh.children[0], all=[], alone=0, least=1e9;
+      /* the tree with the fewest others beyond it in this view (the eye east of it, looking west): a tree farther off is past the twigs' band, its closed crown fills the gaps, and the
+         share measured is then the wood's, not the near tree's. Until January 2027 the middle one of its list, whichever that was */
+      treeMesh.children.forEach(function(im){ for(var i=0;i<im.count;i++){ im.getMatrixAt(i,M4); all.push([M4.elements[12],M4.elements[14]]); } });
+      for(var ti=0;ti<im0.count;ti++){ im0.getMatrixAt(ti,M4); var tx=M4.elements[12], tz=M4.elements[14], nb=0; all.forEach(function(q){ var dx=tx-q[0], dz=Math.abs(q[1]-tz); if((dx||dz)&&dx>-7&&dx<80&&dz<(dx+7)*0.8+1) nb++; }); if(nb<least){ least=nb; alone=ti; } }
+      im0.getMatrixAt(alone,M4); tp.setFromMatrixPosition(M4);
       tween=null; camArc=null; freeCam=true; curVantage=null; landCam.position.set(tp.x+7,tp.y+3.2,tp.z+0.5); orbitTarget.set(tp.x,tp.y+2.6,tp.z); landCam.lookAt(orbitTarget); landCam.updateMatrixWorld(); only();
       TREE6.U.uTwig.value=0; var a=grab(); TREE6.U.uTwig.value=1; var b=grab(), ca=cover(a), cb=cover(b);
-      T.push("a tree 7 units off: the crowns cover "+cb+" px with the twigs, "+ca+" closed ("+(ca?(100*cb/ca).toFixed(0):"-")+"%)");
+      T.push("a tree 7 units off, "+least+" others beyond it: the crowns cover "+cb+" px with the twigs, "+ca+" closed ("+(ca?(100*cb/ca).toFixed(0):"-")+"%)");
       if(!(ca>2000)) bad.push("too few crown pixels near the eye to judge ("+ca+")"); else if(cb>0.8*ca) bad.push("near the eye the twigs cover "+(100*cb/ca).toFixed(0)+"% of the closed faces' pixels (at most 80%)");
       back(); aim([285,289],[-0.3,0.9,0.3],230); updateVisibility(); only();
       TREE6.U.uTwig.value=0; var c=grab(); TREE6.U.uTwig.value=1; var d=grab(), dd=diff(c,d), cc=cover(c);
@@ -11956,12 +11959,10 @@ function wp10Checks(){
   function ck(n,ok,d){ out.push({name:n,ok:!!ok,detail:d}); }
   function guard(n,fn){ try{ fn(); }catch(e){ ck(n,false,"threw: "+e.message+" "+String(e.stack||"").split("\n")[1]); } }
   function shownUp(o){ while(o){ if(!o.visible) return false; o=o.parent; } return true; }
-  function discs(){ return world.water.filter(function(m){ return m.userData.mere; }).map(function(m){ var q=m.userData.mere; return {c:q[0],rx:q[1],rz:q[2],y:m.position.y,name:q[0]===SATS?"Satschan":q[0]===MENI?"Menitz":"Kobelnitz",rim:q[4]?rimOf(m):null}; }); }
-  /* January 2027: the Kobelnitz pond's ice, whose outline is no ellipse, judged by its mesh's own corners (those on the rim of its unit circle, uv), a point
-     inside r times its outline where it lies inside the outline once brought r times nearer the middle */
-  function rimOf(m){ var P=m.geometry.attributes.position, U=m.geometry.attributes.uv, o=[], v=new THREE.Vector3(); m.updateMatrixWorld(true);
-    for(var i=0;i<P.count;i++){ if(Math.abs(2*Math.hypot(U.getX(i)-0.5,U.getY(i)-0.5)-1)>1e-6) continue; v.fromBufferAttribute(P,i).applyMatrix4(m.matrixWorld); o.push([v.x,v.z]); } return o; }
-  function inside(d,x,z,r){ if(d.rim) return inPolyW(d.c[0]+(x-d.c[0])/r,d.c[1]+(z-d.c[1])/r,d.rim); var dx=(x-d.c[0])/d.rx, dz=(z-d.c[1])/d.rz; return dx*dx+dz*dz<r*r; }
+  /* January 2027: the meres' shores are the ground's own (MERE). inside(d,x,z,by): a point at least by units inside the shore (by below 0: as far outside it), read on
+     the outlines themselves, islands left out */
+  function discs(){ return world.water.filter(function(m){ return m.userData.mere; }).map(function(m){ var q=m.userData.mere; return {shore:q.shore,isles:q.isles,y:m.position.y,name:q.n}; }); }
+  function inside(d,x,z,by){ var s=polySd(x,z,d.shore); if(s<20) d.isles.forEach(function(o){ s=Math.max(s,-polySd(x,z,o)); }); return s<-(by||0); }
   if(playing) stopPlay();
   try{
   if(mode!=="terrain") setMode("terrain"); if(presentation!=="study") setPresentation("study");
@@ -11977,8 +11978,12 @@ function wp10Checks(){
            were corrected (24 December 2026), and no track takes a headquarters onto a mere since: at 16:40 its block is put where it had stood
            there, by the app's own placing and seating (placeBlock, settleBlock), and judged with the others; the next clock puts it back */
         if(t===1000){ placeBlock(units.buxhowden,[283,421]); settleBlock(units.buxhowden); }
+        /* January 2027, the real shores: the marches by the dam keep off the ice but for 0.2 km, so at two of the three clocks no block stands on it. The two that stood there until then are
+           put on it in the same way, so that as many figures are judged as before: Kienmayer's riders on the Satschan mere at 06:30, Dokhturov's men on the Menitz mere at 12:00 */
+        if(t===390){ placeBlock(units.kienmayer,[246,421]); settleBlock(units.kienmayer); }
+        if(t===720){ placeBlock(units.dok,[212,500]); settleBlock(units.dok); }
         Object.keys(units).forEach(function(id){ var b=units[id].block, u=b&&b.userData; if(!b||!shownUp(b)) return;
-          if(!D.some(function(d){ return inside(d,b.position.x,b.position.z,1.6); })) return;
+          if(!D.some(function(d){ return inside(d,b.position.x,b.position.z,-6); })) return;
           if(u&&u.layout) u.layout(u.sw,u.sd,true);   /* the slopes taken, as the gait draws a block it animates */
           b.updateMatrixWorld(true);
           /* since CL-VIS-07 a headquarters' camp is struck while it moves, so none stands on the ice drawn; its meshes are still seated with the block, and
@@ -11986,14 +11991,14 @@ function wp10Checks(){
           var camp=(u&&u.camp)||[], up=function(o){ return shownUp(o)||camp.indexOf(o)>=0; };
           b.traverse(function(o){ if(o.isMesh&&!o.isInstancedMesh&&up(o)&&o.geometry){   /* a block's own meshes (the headquarters' marquee): their lowest point */
               if(!o.geometry.boundingBox) o.geometry.computeBoundingBox(); var bb=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld), cx=(bb.min.x+bb.max.x)/2, cz=(bb.min.z+bb.max.z)/2;
-              D.forEach(function(d){ if(!inside(d,cx,cz,1)) return; n++; nF++; nMesh++; var dep=d.y-bb.min.y;
+              D.forEach(function(d){ if(!inside(d,cx,cz)) return; n++; nF++; nMesh++; var dep=d.y-bb.min.y;
                 if(dep>0.05){ under++; uF++; if(dep>worst){ worst=dep; at=id+"'s "+(o.geometry===GEO.tent?"marquee":"mesh")+" at "+fmtClock(t)+", x"+F+" ("+d.name+")"; } } }); }
             if(!o.isInstancedMesh||!up(o)) return; var SA=o.geometry.attributes.aSl;
             for(var i=0;i<o.count;i++){ o.getMatrixAt(i,m); v.set(0,0,0).applyMatrix4(m).applyMatrix4(o.matrixWorld);
-              D.forEach(function(d){ if(!inside(d,v.x,v.z,1)) return; n++; nF++; var dep=d.y-v.y;
+              D.forEach(function(d){ if(!inside(d,v.x,v.z)) return; n++; nF++; var dep=d.y-v.y;
                 if(dep>0.01){ under++; uF++; if(dep>worst){ worst=dep; at=id+" at "+fmtClock(t)+", x"+F+" ("+d.name+")"; } }
-                if(SA&&i*3+1<SA.array.length&&inside(d,v.x,v.z,0.8)){ var level=true;
-                  for(var k=0;k<8&&level;k++){ var a=k*Math.PI/4, x=v.x+2.5*Math.cos(a), z=v.z+2.5*Math.sin(a); if(!inside(d,x,z,1)||groundY(x,z)>d.y-0.01) level=false; }
+                if(SA&&i*3+1<SA.array.length&&inside(d,v.x,v.z,2)){ var level=true;
+                  for(var k=0;k<8&&level;k++){ var a=k*Math.PI/4, x=v.x+2.5*Math.cos(a), z=v.z+2.5*Math.sin(a); if(!inside(d,x,z)||groundY(x,z)>d.y-0.01) level=false; }
                   if(level){ nSl++; var s=Math.max(Math.abs(SA.array[i*3]),Math.abs(SA.array[i*3+1])); if(s>1e-4){ slBad++; slWorst=Math.max(slWorst,s); } } } }); } }); }); });
       perF.push("x"+F+": "+nF+" inside, "+uF+" under");
     });
@@ -12007,7 +12012,7 @@ function wp10Checks(){
     var D=discs(), m=new THREE.Matrix4(), v=new THREE.Vector3(), n=0, bad=[];
     treeMesh.children.concat(coniferMesh.children,[scrubMesh]).forEach(function(im){ var kinds=im.userData.kinds||[];
       for(var i=0;i<im.count;i++){ im.getMatrixAt(i,m); v.setFromMatrixPosition(m); n++;
-        D.forEach(function(d){ if(inside(d,v.x,v.z,1)) bad.push((kinds[i]||"?")+" on the "+d.name+" mere"); }); } });
+        D.forEach(function(d){ if(inside(d,v.x,v.z)) bad.push((kinds[i]||"?")+" on the "+d.name+" mere"); }); } });
     ck("the meres (WP-10, CL-VIS-02): no tree or bush inside a mere's drawn disc",
       n>400&&!bad.length, n+" trees and bushes, "+(bad.length?"WRONG: "+bad.length+" on the ice ("+bad.slice(0,6).join(", ")+")":"none inside a disc"));
   });
@@ -12108,8 +12113,8 @@ function wp08cChecks(){
        as entered, where neither is laid out, and passed with nothing seen) */
     var bad=[], seen={};
     /* the views: each chapel's place laid out there on this build (measured: from 60 and 80 units St Anthony's on both maps at 09:30; the Santon's, crowded,
-       from 40 and 50 on the landscape at every clock tried, on the paper map from 90 and 110 at 12:00) */
-    [["chapel",[291,354],{terrain:[570,60,80],staff:[570,60,80]}],["santon",[222,87],{terrain:[570,40,50],staff:[720,90,110]}]].forEach(function(q){ ["terrain","staff"].forEach(function(md){
+       from 25 and 30 on the landscape at the three clocks tried since January 2027 (40 and 50 until then), on the paper map from 90 and 110 at 12:00) */
+    [["chapel",[291,354],{terrain:[570,60,80],staff:[570,60,80]}],["santon",[222,87],{terrain:[570,25,30],staff:[720,90,110]}]].forEach(function(q){ ["terrain","staff"].forEach(function(md){
       var v=q[2][md]; at(v[0],md,"study"); var w=W(q[1][0],q[1][1]), h=displayHeight(w[0],w[1]);
       AUSTERLITZ_DEBUG.placeCamera([w[0]+v[1],h+v[2],w[1]+v[1],w[0],h,w[1]]); endTw(); AUSTERLITZ_DEBUG.settle(4,true); mlReset("self-test"); mlLayout();
       for(var k in ML.items){ var it=ML.items[k]; if(it.eFrame!==ML.frame||it.mode!=="place"||it.state!=="on") continue; var m=mlPlaceMark(it), id=k.replace(/^t:/,"");
@@ -12672,8 +12677,8 @@ var AUSTERLITZ_DEBUG=(function(){
         if(row("conf")!==!!(CONF.shown.A||CONF.shown.B||CONF.shown.C||(mode!=="staff"&&(OUTLINE.shown.A||OUTLINE.shown.B||OUTLINE.shown.C)))) R.ctx.push(s.n+": the grade sizes' row");
         if(row("foot")!==(mode!=="staff"&&isTrueScale())) R.ctx.push(s.n+": the footprint rows");
         if(row("wood")!==(mode==="staff")||row("village")!==(mode==="staff")) R.ctx.push(s.n+": the paper map's wood and village rows");
-        if(!row("mere")) R.ctx.push(s.n+": the meres' row (pond outlines schematic)");
-        if(!row("stream")) R.ctx.push(s.n+": the streams' row (courses schematic but the Goldbach's)");   /* WP-04b (CL-GEO-03, -04) */
+        if(!row("mere")) R.ctx.push(s.n+": the meres' row (shores derived from today's ground)");
+        if(!row("stream")) R.ctx.push(s.n+": the streams' row (from period maps, an inference for 1805)");   /* WP-04b (CL-GEO-03, -04) */
         if(!row("vine")) R.ctx.push(s.n+": the vineyard row (presumed)");   /* roadmap step 2 (decision 135) */
         if((getComputedStyle(document.getElementById("goingkey")).display!=="none")!==goingOn) R.ctx.push(s.n+": the going rows"); }
       if(s.layers){ setPlan(planSide); if(goingOn) toggle("#going"); if(layerOn.analysis) toggle('.layer-btn[data-l="analysis"]'); }
@@ -13170,38 +13175,35 @@ var AUSTERLITZ_DEBUG=(function(){
   /* Stage 4E (docs/STAGE4_SPEC.md sections E.3 and F.1): smoke and ice. extrasChecks runs at each display factor, smokeDayChecks once. */
   function extrasChecks(ck,fct){
     var keep=clock, cam={p:landCam.position.clone(),t:orbitTarget.clone(),fc:freeCam};
-    /* the meres' ice, and its shore rim, under the lowest drawn ground along their own drawn edge (section F.1; roadmap step 1, T-2: the
-       rule terrain-test.js applies in node). Until step 1 this check read 96 points of the analytic ellipse and counted no meshes. Now the
-       edge is the mesh's own: its 48 outer vertices (local radius 1) under its matrixWorld, each once, in order. Along each chord between
-       two of them the drawn ground (groundY, linear on each of its triangles) less the mesh's drawn height (linear along the chord) is
-       lowest at an end or where the chord crosses a grid line or a cell's diagonal (groundY's split): chordLow reads it exactly there, just
-       either side of each crossing. One ice disc (world.water, no lift) and one ring of shore ice (world.iceRims, lifted) for each of the
-       two meres, SATS and MENI (read, not changed), and since January 2027 for the Kobelnitz pond (POND_C; the owner's line 6), whose 48 outer vertices are its
-       outline: the edge's vertices are found on the rim of the mesh's own unit circle (uv), the meres' at local radius 1 as before; the margin is strict, as before */
-    var worst=-1e9, where="", nAll=0, nIce=0, nRim=0, reads=0, edges=[], perMere=[[SATS,0,0],[MENI,0,0],[POND_C,0,0]], ev=new THREE.Vector3(), gcw=GROUND_W/GROUND_NX, gcd=GROUND_D/GROUND_NZ;
-    function chordLow(A,B){
-      var ax=(A.x+GROUND_W/2)/gcw, az=(A.z+GROUND_D/2)/gcd, bx=(B.x+GROUND_W/2)/gcw, bz=(B.z+GROUND_D/2)/gcd, ts=[0,1], lo={g:1e9,x:0,z:0};
+    /* the meres' ice, and its shore ice, under the lowest drawn ground along their own drawn edge (section F.1; roadmap step 1, T-2: the rule terrain-test.js applies
+       in node). Since January 2027 (the real ground) the shores are the ground's own and the edge is every edge of the mesh that one triangle alone has: all of an
+       ice's, and of a shore ice's those at or past the shore (its inner edges lie over the ice); until then the 48 corners of an ellipse or of the Kobelnitz pond's
+       outline. Along each the drawn ground (groundY, linear on each of its triangles) less the edge is lowest at an end or where it crosses a grid line or a cell's
+       diagonal: edgeLow reads it exactly there, just either side of each crossing. One ice (world.water, no lift) and one shore ice (world.iceRims, lifted) for each of
+       the three (MERE); the margin is strict, as before. And the ice shows: at 4x and 10.33x over at least 0.8 of each mere's own area */
+    var worst=-1e9, where="", nAll=0, nIce=0, nRim=0, reads=0, edges=[], perMere=MERE.map(function(q){ return [q,0,0]; }), shares=[], hid=0, gcw=GROUND_W/GROUND_NX, gcd=GROUND_D/GROUND_NZ;
+    function edgeLow(A,B){
+      var ax=(A[0]+GROUND_W/2)/gcw, az=(A[2]+GROUND_D/2)/gcd, bx=(B[0]+GROUND_W/2)/gcw, bz=(B[2]+GROUND_D/2)/gcd, ts=[0,1], lo=1e9;
       [[ax,bx],[az,bz],[ax+az,bx+bz]].forEach(function(pq){ var p=pq[0], q=pq[1]; if(p===q) return;
         for(var k=Math.ceil(Math.min(p,q));k<=Math.floor(Math.max(p,q));k++) ts.push((k-p)/(q-p)); });
       ts.forEach(function(t){ [t-1e-9,t,t+1e-9].forEach(function(u){ u=Math.max(0,Math.min(1,u)); reads++;
-        var x=A.x+(B.x-A.x)*u, z=A.z+(B.z-A.z)*u, g=groundY(x,z)-(A.y+(B.y-A.y)*u); if(g<lo.g){ lo.g=g; lo.x=x; lo.z=z; } }); });
+        lo=Math.min(lo,groundY(A[0]+(B[0]-A[0])*u,A[2]+(B[2]-A[2])*u)-(A[1]+(B[1]-A[1])*u)); }); });
       return lo; }
     world.water.concat(world.iceRims||[]).forEach(function(m){ var q=m.userData.mere; if(!q) return;
       var rim=m.userData.mereLift>0&&(world.iceRims||[]).indexOf(m)>=0, ice=!m.userData.mereLift&&world.water.indexOf(m)>=0, what=rim?"the shore ice":"the ice";
-      nAll++; if(rim) nRim++; else if(ice) nIce++; perMere.forEach(function(r){ if(r[0]===q[0]){ if(rim) r[2]++; else if(ice) r[1]++; } });
-      m.updateMatrixWorld(true);
-      var P=m.geometry.attributes.position, U=m.geometry.attributes.uv, seen={}, E=[], lo={g:1e9,x:0,z:0};
-      for(var k=0;k<P.count;k++){ var lx=P.getX(k), ly=P.getY(k); if(Math.abs(2*Math.hypot(U.getX(k)-0.5,U.getY(k)-0.5)-1)>1e-6) continue;
-        var w=ev.set(lx,ly,P.getZ(k)).applyMatrix4(m.matrixWorld).clone(), key=w.x.toFixed(6)+","+w.z.toFixed(6);
-        if(!seen[key]){ seen[key]=1; E.push({a:Math.atan2(w.z-q[0][1],w.x-q[0][0]),p:w}); } }
-      E.sort(function(x,y){ return x.a-y.a; }); edges.push(E.length);
-      for(var e=0;e<E.length;e++){ var c=chordLow(E[e].p,E[(e+1)%E.length].p); if(c.g<lo.g) lo=c; }
-      if(E.length!==48){ worst=1e9; where=what+" at "+q[0].join(",")+": its drawn edge has "+E.length+" vertices, not 48"; return; }
-      if(-lo.g>worst){ worst=-lo.g; where=what+" at "+lo.x.toFixed(1)+","+lo.z.toFixed(1); } });
-    var meresOK=nAll===2*perMere.length&&nIce===perMere.length&&nRim===perMere.length&&perMere.every(function(r){ return r[1]===1&&r[2]===1; });
-    ck("ice: the meres and their shore ice lie under the lowest drawn ground on their own edge (section F.1)", meresOK&&reads>0&&worst<0,
-      nIce+" ice discs and "+nRim+" shore-ice rings (one each for the Satschan and Menitz meres and the Kobelnitz pond: "+(meresOK?"yes":"NO")+"), drawn edges of "+edges.join(", ")+
-      " vertices, the drawn ground read exactly along every chord ("+reads+" reads); the highest, "+where+": "+(worst===-1e9?"-":worst.toFixed(4))+" units against the drawn ground under it");
+      nAll++; if(rim) nRim++; else if(ice) nIce++; perMere.forEach(function(r){ if(r[0]===q){ if(rim) r[2]++; else if(ice) r[1]++; } });
+      var P=m.geometry.attributes.position, I=m.geometry.index.array, E={}, n=0, lo=1e9;
+      function at(k){ return [P.getX(k)+m.position.x,P.getY(k)+m.position.y,P.getZ(k)+m.position.z]; }
+      for(var t=0;t<I.length;t+=3) for(var k=0;k<3;k++){ var a=I[t+k], b=I[t+(k+1)%3], key=Math.min(a,b)+"_"+Math.max(a,b); E[key]=E[key]===undefined?[a,b]:null; }
+      Object.keys(E).forEach(function(key){ if(!E[key]) return; var A=at(E[key][0]), B=at(E[key][1]); if(rim&&(mereSd(q,A[0],A[2])<0||mereSd(q,B[0],B[2])<0)) return; n++; lo=Math.min(lo,edgeLow(A,B)); });
+      edges.push(n); if(n<20) lo=-1e9; if(-lo>worst){ worst=-lo; where=what+" of "+q.n+(n<20?" ("+n+" edges: too few to judge)":""); }
+      if(ice&&fct>=4){ var all=0, seen=0, bx0=1e9, bz0=1e9, bx1=-1e9, bz1=-1e9; q.shore.forEach(function(s){ bx0=Math.min(bx0,s[0]); bx1=Math.max(bx1,s[0]); bz0=Math.min(bz0,s[1]); bz1=Math.max(bz1,s[1]); });
+        for(var x=bx0;x<bx1;x+=0.5) for(var z=bz0;z<bz1;z+=0.5) if(inPolyW(x,z,q.shore)&&!q.isles.some(function(o){ return inPolyW(x,z,o); })){ all++; if(groundY(x,z)<m.position.y) seen++; }
+        shares.push(q.n+" "+Math.round(100*seen/all)+"%"); if(!(seen/all>=0.8)) hid++; } });
+    var meresOK=nAll===2*perMere.length&&perMere.length===3&&nIce===3&&nRim===3&&perMere.every(function(r){ return r[1]===1&&r[2]===1; });
+    ck("ice: the meres and their shore ice lie under the lowest drawn ground on their own edge (section F.1)", meresOK&&reads>0&&worst<0&&!hid,
+      nIce+" ices and "+nRim+" shore ices (one each for the Satschan and Menitz meres and the Kobelnitz pond: "+(meresOK?"yes":"NO")+"), drawn edges "+edges.join(", ")+
+      ", the drawn ground read exactly along every one ("+reads+" reads); the highest, "+where+": "+(worst===-1e9?"-":worst.toFixed(4))+" units against the drawn ground under it"+(shares.length?"; the ice in sight over "+shares.join(", "):""));
     /* every smoke puff's lower edge above the drawn ground across its width, in the two views where smoke is thickest, at 09:50 */
     var bad=0, n=0, low=1e9;
     var sw=W(210,362), sy=displayHeight(sw[0],sw[1]), sd=new THREE.Vector3(-0.62,0.46,0.64).normalize().multiplyScalar(58);   /* the harness's close-sokolnitz aim */
@@ -13962,12 +13964,19 @@ var AUSTERLITZ_DEBUG=(function(){
     /* (3) hidden by the drawn ground alone, judged at the canvas's own size (a low eye sees the ribbons at a grazing angle: at a third of it
        they are threads) */
     var W0=Math.round(cw), H0=Math.round(chh), rt=new THREE.WebGLRenderTarget(W0,H0), rtD=new THREE.WebGLRenderTarget(W0,H0), buf=new Uint8Array(W0*H0*4), bufD=new Uint8Array(W0*H0*4);
-    var dmat=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}), O={hid:0,hidDrawn:[],vis:0,visGone:[],front:0,frontGone:0,amb:0,thin:0,views:[],casN:0,casUnder:[],casPx:0}, bufC=new Uint8Array(W0*H0*4);
+    var dmat=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}), O={hid:0,hidDrawn:[],vis:0,visGone:[],front:0,frontGone:0,amb:0,thin:0,views:[],casN:0,casUnder:[],casPx:0,casSelf:0}, bufC=new Uint8Array(W0*H0*4);
     function px(x,y,z){ V3.set(x,y,z).project(camera); return [Math.floor((V3.x+1)/2*W0),Math.floor((V3.y+1)/2*H0),V3.z]; }
     /* the ray from the eye to a point: its lowest clearance over the drawn ground, every 0.25 units, but for the first unit (the eye's own
        ground) and the last tenth (the point's own) */
     function clear(x,y,z){ var E=camera.position, dx=x-E.x, dy=y-E.y, dz=z-E.z, L=Math.hypot(dx,dy,dz), n=Math.ceil(L/0.25), lo=1e9;
       for(var i=1;i<n;i++){ var f=i/n; if(L*f<1) continue; if(L*(1-f)<0.1) break; var qx=E.x+dx*f, qy=E.y+dy*f, qz=E.z+dz*f; lo=Math.min(lo,qy-groundY(qx,qz)); } return lo; }
+    /* does the strip itself stand in front of its own centre line at p? On rolling ground its near edge, draped over a rise, can: the sight line from p toward the eye, as far
+       as it lies over the strip (within hw, the casing's half-width, of its curve), dips below the strip's own height there. The casing seen at p is then that edge, not a
+       casing under the fill, and the point is not judged (on the owner's word of 2 January 2027 ("yes to all six"): 2 of 93 points on the real ground, docs/ground-2027-01/README.md) */
+    function selfHid(R,p,y,hw,ly){ var E=camera.position, dx=E.x-p.x, dz=E.z-p.z, D=Math.hypot(dx,dz); if(D<1e-6) return false;
+      var P=R.selfPts||(R.selfPts=R.curve.getSpacedPoints(Math.max(8,Math.ceil(R.len*4))));
+      for(var s=0.1;s<D;s+=0.1){ var qx=p.x+dx*s/D, qz=p.z+dz*s/D, near=1e9; for(var k=0;k<P.length;k++) near=Math.min(near,Math.hypot(P[k].x-qx,P[k].z-qz));
+        if(near>hw) return false; if(groundY(qx,qz)+ly>y+(E.y-y)*s/D) return true; } return false; }
     function unpack(b,i){ return (b[i]/255/16777216+b[i+1]/255/65536+b[i+2]/255/256+b[i+3]/255)*255/256; }   /* three's unpackRGBAToDepth */
     function viewZ(dd){ return camera.near*camera.far/((camera.far-camera.near)*dd-camera.far); }
     [[510,"eye"],[590,"low"],[720,"behind"]].forEach(function(c){ if(!at(c[0],c[1])) { O.views.push(c[1]+": not entered"); return; } arrowCap();
@@ -14015,7 +14024,8 @@ var AUSTERLITZ_DEBUG=(function(){
           for(var dy=-1;dy<=1;dy++) for(var dx=-1;dx<=1;dx++){ var i5=((q[1]+dy)*W0+q[0]+dx)*4; if(buf[i5]>128&&buf[i5+1]>128&&buf[i5+2]>128) lit3=true; }
           if(c0<-0.5){ O.hid++; if(lit) O.hidDrawn.push(R.role+" at "+fmtClock(c[0])+" from "+c[1]+" (u "+u.toFixed(2)+")"); }
           else if(c0>0.5){ O.vis++; if(!lit3) O.visGone.push(R.role+" at "+fmtClock(c[0])+" from "+c[1]+" (u "+u.toFixed(2)+")");
-            if(cas){ O.casN++; if(bufC[i4]>128) O.casUnder.push("at "+fmtClock(c[0])+" from "+c[1]+" (u "+u.toFixed(2)+")"); }
+            if(cas&&selfHid(R,p,y,hwF*1.34,ly)) O.casSelf++;
+            else if(cas){ O.casN++; if(bufC[i4]>128) O.casUnder.push("at "+fmtClock(c[0])+" from "+c[1]+" (u "+u.toFixed(2)+")"); }
             var zs=-viewZ(unpack(bufD,i4)); if(zs<d-0.5){ O.front++; if(!lit3) O.frontGone++; } }
           else O.amb++; } });
       mats.forEach(function(m){ m[0].color.copy(m[1]); m[0].opacity=m[2]; });
@@ -14027,7 +14037,7 @@ var AUSTERLITZ_DEBUG=(function(){
       O.views.join("; ")+": "+O.hid+" points hidden by the ground ("+O.hidDrawn.length+" drawn"+(O.hidDrawn.length?": "+O.hidDrawn.slice(0,3).join("; "):"")+"), "+O.vis+" in sight ("+O.visGone.length+" not drawn"+(O.visGone.length?": "+O.visGone.slice(0,3).join("; "):"")+
       "), of them "+O.front+" behind a figure, a wood or a building ("+O.frontGone+" not drawn); "+O.amb+" within 0.5 units of the ground's edge and "+O.thin+" under 5 px across on screen, not judged"+
       (fct<2?" (at 1x the ribbons, lifted 1.6-2.4 units, stand over the true relief: a point hidden is not required)":"")+
-      "; the movement arrows' casings drawn alone: "+O.casPx+" px, a border: at "+O.casN+" points of their centre lines in sight "+(O.casUnder.length?O.casUnder.length+" UNDER THE FILL ("+O.casUnder.slice(0,3).join("; ")+")":"none under the fill"));
+      "; the movement arrows' casings drawn alone: "+O.casPx+" px, a border: at "+O.casN+" points of their centre lines in sight "+(O.casUnder.length?O.casUnder.length+" UNDER THE FILL ("+O.casUnder.slice(0,3).join("; ")+")":"none under the fill")+", and "+O.casSelf+" where the arrow's own near edge stands in front of its middle, not judged");
     layerOn.arrows=k0.lay; applyOverlayOpacity();
     setCommandView(k0.cv); setClock(k0.clock,{instant:true,force:true,camera:false}); finishTween(); if(mode!==k0.md) setMode(k0.md);
     landCam.position.copy(k0.pos); orbitTarget.copy(k0.tgt); landCam.lookAt(orbitTarget); freeCam=k0.fc; syncViewOffset(true); settle(2,true);
@@ -16478,7 +16488,10 @@ var AUSTERLITZ_DEBUG=(function(){
            (8F's prerequisite 2: the largest measured on its build, fresh, rounded up to the next half H_TOL: the men's planted edges 2.08 and 2.13
            at 4x and 10.33x, their drawn soles 3.19 and 3.18, the horses' edges 1.94 and 2.42, their drawn soles 2.13 and 2.59; docs/STAGE8_SPEC.md
            section 18) */
-        var H_OPEN={edges:{men:{4:2.5, "10.33":2.5}, horses:{4:2.5, "10.33":2.5}}, drawn:{men:{4:3.5, "10.33":3.5}, horses:{4:3, "10.33":3}}};
+        /* the real ground (docs/ground-2027-01/README.md): five bounds moved, on the owner's word of 2 January 2027 ("yes to all six"), each the largest measured, rounded up to the
+           next half H_TOL as before: the men's planted edges at 10.33x 2.5 to 3 (2.72: the Combined Grenadiers at 09:05), the horses' edges 2.5 to 3.5 at both factors (3.34
+           and 3.40) and their drawn soles at 4x 3 to 4.5 (4.25) and at 10.33x 3 to 3.5 (3.40): a mounted officer of the Allied headquarters */
+        var H_OPEN={edges:{men:{4:2.5, "10.33":3}, horses:{4:3.5, "10.33":3.5}}, drawn:{men:{4:3.5, "10.33":3.5}, horses:{4:4.5, "10.33":3.5}}};
         /* and the cases themselves: the poses found beyond H_TOL on the prerequisite's build, by factor, men or horses, the edges or the drawn
            soles, fresh or in motion and the level (every other: none). No more may be beyond H_TOL than were found, with a margin of a tenth (at
            least two poses); where none was found, none. A bound on the worst alone admitted 8E's soles back on the simple kit (mutate-8e.js's
@@ -16508,18 +16521,25 @@ var AUSTERLITZ_DEBUG=(function(){
            19 to 26; 4x horses edges 35 to 36 (both kits), drawn rich 33 to 34, simple 32 to 33; 10.33x men drawn rich 33 to 47, simple 23 to 34,
            edges rich 32 to 37, simple 19 to 21. Every case added is Dokhturov's or Kienmayer's at the Satschan shore, each within its group's
            proposed bound (tools/final-stage6/gait-cases.js; docs/final-stage6-evidence/wp10/gait-cases.json); H_TOL and every bound unchanged */
-        var H_CASES={"4|men|edges|fresh|rich":43, "4|men|edges|fresh|simple":22, "4|men|drawn|fresh|rich":50, "4|men|drawn|fresh|simple":26,
-          "4|men|edges|motion|rich":20, "4|men|drawn|motion|rich":21,
-          "4|horses|edges|fresh|rich":36, "4|horses|edges|fresh|simple":36, "4|horses|drawn|fresh|rich":34, "4|horses|drawn|fresh|simple":33, "4|horses|drawn|motion|rich":4,   /* 1 to 4 on the owner's word of 24 December 2026: below */
-          "4|horses|edges|motion|rich":3,
-          "10.33|men|edges|fresh|rich":37, "10.33|men|edges|fresh|simple":21, "10.33|men|drawn|fresh|rich":47, "10.33|men|drawn|fresh|simple":34, "10.33|men|drawn|motion|rich":19,
-          "10.33|men|edges|motion|rich":12,
+        /* the real ground (docs/ground-2027-01/README.md): 23 groups at this build's own counts, on the owner's word of 2 January 2027 ("yes to all six"): the ground is steeper and
+           more uneven. Was and is, at 4x: men edges fresh rich 43 to 160, simple 22 to 138, in motion rich 20 to 40, simple none to 1; drawn fresh rich 50 to 185, simple 26 to
+           169, in motion rich 21 to 45, simple 1 to 5; horses edges in motion rich 3 to 10, simple none to 37; drawn in motion rich 4 to 8, simple none to 42. At 10.33x: men
+           edges fresh rich 37 to 133, simple 21 to 116, in motion rich 12 to 41, simple none to 1; drawn fresh rich 47 to 181, simple 34 to 191, in motion rich 19 to 50, simple
+           1 to 4; horses edges in motion rich 9 to 15, simple none to 30; drawn in motion simple none to 32. A formation that never marches (hStill: the Santon's garrison, on
+           the steepest hill of the field) is not posed in the fresh part: the gait never animates it. The other groups hold and keep their counts */
+        var H_CASES={"4|men|edges|fresh|rich":160, "4|men|edges|fresh|simple":138, "4|men|drawn|fresh|rich":185, "4|men|drawn|fresh|simple":169,
+          "4|men|edges|motion|rich":40, "4|men|drawn|motion|rich":45, "4|men|edges|motion|simple":1, "10.33|men|edges|motion|simple":1,
+          "4|horses|edges|motion|simple":37, "4|horses|drawn|motion|simple":42, "10.33|horses|edges|motion|simple":30, "10.33|horses|drawn|motion|simple":32,
+          "4|horses|edges|fresh|rich":36, "4|horses|edges|fresh|simple":36, "4|horses|drawn|fresh|rich":34, "4|horses|drawn|fresh|simple":33, "4|horses|drawn|motion|rich":8,   /* 1 to 4 on the owner's word of 24 December 2026: below */
+          "4|horses|edges|motion|rich":10,
+          "10.33|men|edges|fresh|rich":133, "10.33|men|edges|fresh|simple":116, "10.33|men|drawn|fresh|rich":181, "10.33|men|drawn|fresh|simple":191, "10.33|men|drawn|motion|rich":50,
+          "10.33|men|edges|motion|rich":41,
           /* the final audits' Stage 4, WP-04b (owner decision 295 (a), 7 November 2026, extending 293 (a)): the simple kit in motion at 4x and
              10.33x, none to 1 each: CI's check:visual on 0d7212d found 1 pose beyond H_TOL in each (Drouet's division, #20, at 08:46 playing; at
              10.33x 0.0927 against 0.0774, its proposed bound 0.2711), where every earlier run measured it within (0.0742): the motion block's
              sample is not the same from run to run (4,188 to 4,304 poses judged), and the refit lowered Drouet's ground there by 15 m and
              steepened it (3.6 to 4.8 degrees within 2 units, tools/final-stage4-wp04b/gait-ground.js); H_TOL and every bound unchanged */
-          "4|men|drawn|motion|simple":1, "10.33|men|drawn|motion|simple":1,
+          "4|men|drawn|motion|simple":5, "10.33|men|drawn|motion|simple":4,
           /* the data task on the four positions (24 December 2026; the owner's word of that day, "Yep go for it", as decision 316): horses, the drawn soles, in
              motion, rich, at 4x, 1 to 4, the build's own count: with Vandamme's camp corrected his division has marched another distance by 13:59, and one
              mounted officer's phase there puts a hoof 0.0326 from the ground against 0.03, counted playing and paused, beside the headquarters' two; H_TOL and
@@ -16528,7 +16548,7 @@ var AUSTERLITZ_DEBUG=(function(){
              meres' build merged, the facings turn halted blocks to their enemy (Napoleon's headquarters among them), their horses across other creases of the
              ground; four fresh groups at 10.33x re-baselined at the merged build's counts, every case within its group's proposed bound, H_TOL and every
              bound unchanged: horses edges rich 38 to 49, simple 38 to 49, drawn rich 40 to 47, simple 38 to 46 */
-          "10.33|horses|edges|fresh|rich":49, "10.33|horses|edges|fresh|simple":49, "10.33|horses|edges|motion|rich":9, "10.33|horses|drawn|fresh|rich":47,
+          "10.33|horses|edges|fresh|rich":49, "10.33|horses|edges|fresh|simple":49, "10.33|horses|edges|motion|rich":15, "10.33|horses|drawn|fresh|rich":47,
           "10.33|horses|drawn|fresh|simple":46, "10.33|horses|drawn|motion|rich":13};
         function hSoles(g,horse){ var c=hSolC.get(g); if(c) return c; var P=g.attributes.position, K=g.attributes.aPart, seen={}, out=[];
           for(var i=0;i<P.count;i++){ var k=Math.round(K.array[i]); if(horse?(k<5||k>8):!(k===1||k===2||k===13||k===14)) continue; var y=P.array[i*3+1]; if(y>0.03) continue;
@@ -16559,10 +16579,14 @@ var AUSTERLITZ_DEBUG=(function(){
         DISPLAY.settings.forEach(function(fct){ setDisplayFactor(fct); var GHh=groundHeights();
           for(var q=0;q<3000;q++){ var qx=-GROUND_W/2+GROUND_W*((q*7919)%3001)/3000, qz=-GROUND_D/2+GROUND_D*((q*104729)%3011)/3010; hLk++;
             if(!Object.is(groundYFast(GHh,qx,qz),groundY(qx,qz))){ hBad.push("the slopes' lookup at "+qx.toFixed(2)+", "+qz.toFixed(2)+" ("+fmtFactor(fct)+"x): "+groundYFast(GHh,qx,qz)+" against the drawn ground's "+groundY(qx,qz)); break; } } });
+        /* the formations whose places never change over the day, read from the data: the gait never animates them, so they are not posed here. One today; another would have to be
+           named here first */
+        var hStill=Object.keys(FORMATIONS).filter(function(id){ var A=anchorList(id); return A.length>0&&!A.some(function(b,i){ return i>0&&Math.hypot(b.p[0]-A[i-1].p[0],b.p[1]-A[i-1].p[1])>0.05; }); });
+        if(hStill.join()!=="santon") hBad.push("the formations that never march: "+(hStill.join(", ")||"none")+", not the Santon's garrison alone");
         /* fresh: both levels, with the slopes the gait draws them with */
         DISPLAY.settings.forEach(function(fct){ setDisplayFactor(fct); if(isTrueScale()) return; var F=fmtFactor(fct);
           [545,640,830].forEach(function(t){ at(t,"terrain","watch"); settle(24,true);
-            shown().forEach(function(id){ var b=units[id].block, G=b.userData.gait, bu=b.userData; if(!G) return;
+            shown().forEach(function(id){ var b=units[id].block, G=b.userData.gait, bu=b.userData; if(!G||hStill.indexOf(id)>=0) return;
               bu.layout(bu.sw,bu.sd,true); b.updateMatrixWorld(true);   /* the slopes as the gait draws a block it animates */
               hMeshes(G).forEach(function(m){ var horse=m.userData.kit.part==="horse", ph=true, step=Math.max(1,Math.floor(m.count/24)), sc=b.scale.x||1, trot=m.userData.anim.uAnimTrot.value;   /* the horse's own gait */
                 [["simple",0],["rich",1]].forEach(function(LV){ var S2=[["drawn",hSoles(LV[1]?m.userData.lod.r:m.userData.lod.s,horse)],["edges",hEdges(horse,LV[1]===1)]];
@@ -16609,7 +16633,7 @@ var AUSTERLITZ_DEBUG=(function(){
           if(s.w>lim+1e-9) hBad.push(F+"x "+P[1]+" "+P[2]+" "+P[3]+" "+P[4]+": "+s.w.toFixed(4)+" ("+s.where+"), beyond "+(lim>TOL+1e-12?"its proposed bound ":"H_TOL ")+lim.toFixed(4));
           if(over>allow) hBad.push(F+"x "+P[1]+" "+P[2]+" "+P[3]+" "+P[4]+": "+over+" poses beyond H_TOL, "+(found?found+" found and kept open (at most "+allow+")":"none kept open")); });
         ["4","10.33"].forEach(function(F){ ["men","horses"].forEach(function(k){ ["edges","drawn"].forEach(function(d){ ["fresh|rich","fresh|simple","motion|rich","motion|simple"].forEach(function(w){ if(!HS[F+"|"+k+"|"+d+"|"+w]) hBad.push(F+"x "+k+" "+d+" "+w.replace("|"," ")+": nothing judged"); }); }); }); });
-        hT.push("the slopes' lookup the drawn ground's at "+hLk+" points; in motion "+hFr+" frames; the level switched along the dolly "+JSON.stringify(hLod)+"; Saint-Hilaire's turn "+hTurn.toFixed(3)+" rad");
+        hT.push("not posed, never marching: "+hStill.join(", ")+"; the slopes' lookup the drawn ground's at "+hLk+" points; in motion "+hFr+" frames; the level switched along the dolly "+JSON.stringify(hLod)+"; Saint-Hilaire's turn "+hTurn.toFixed(3)+" rad");
         if(!(hLod["4 sthilaire"]>0)) hBad.push("in motion the division's level never switched along the dolly"); if(!(hTurn>0.05)) hBad.push("in motion the division never turned");
         ck("the gait on the ground (decision 244 (a); 8F's prerequisite 2): each instance against itself at rest, both levels, at 4x and 10.33x, fresh and in motion (facets, a turn, the level switched, the pause), each kit's own soles planted on 8E's chords: the hook's edges and the soles the kit draws within 0.03 units (4x; in proportion to the relief at 10.33x) in every pose, but for the cases kept open, none beyond its proposed bound and no more of them than were found, every case beyond 0.03 counted with its pixels; the legacy seat and the lift reported; the slopes' lookup the drawn ground's at every factor; at 1x no figure",
           !hBad.length, hT.join("; ")+(hBad.length?"; WRONG ("+hBad.length+" in all"+(hBad.length>6?", the first six":"")+"): "+hBad.slice(0,6).join("; "):""));   /* WP-04b: the number in all (decision 293 (a)'s cause) */
@@ -16986,27 +17010,36 @@ var AUSTERLITZ_DEBUG=(function(){
         ck("the water still (8F, decision 246 (a): no animated water): the meres and the Goldbach drawn, then again after ten seconds of the app's frames with the clock standing, the same pixels; at rest no frame asked",
           sd===0&&(sIdle==="idle"||!HARNESS), sd+" pixels differ; the view at rest: "+sIdle);
         /* (c) the shore band, the margin and its brightness */
-        var cBad=[], S=world.iceRims[0], D=meres[0], q=S.userData.mere, cc=q[0], rx=q[1], rz=q[2], sy=S.position.y;
+        var cBad=[], S=world.iceRims[0], D=meres[0], q=S.userData.mere, cc=q.c, sy=S.position.y;
+        /* since January 2027 a mere's shore is the ground's own: 48 places evenly along it, each with the way in (the shore's inward normal); in(s,d): the point d units in from
+           the place s (d below 0: out on the field). Where a place's way in is not clear (an arm narrower than 6 units) it is left out */
+        function shoreAt(m){ var L=[0], l=m.shore, o=[], i, k=0; for(i=0;i<l.length;i++){ var b=l[(i+1)%l.length]; L.push(L[i]+Math.hypot(b[0]-l[i][0],b[1]-l[i][1])); }
+          for(i=0;i<48;i++){ var s=(i+0.5)/48*L[l.length]; while(L[k+1]<s) k++; var a=l[k], e=l[(k+1)%l.length], t=(s-L[k])/(L[k+1]-L[k]), x=a[0]+(e[0]-a[0])*t, z=a[1]+(e[1]-a[1])*t, n=Math.hypot(e[0]-a[0],e[1]-a[1]), nx=-(e[1]-a[1])/n, nz=(e[0]-a[0])/n;
+            if(polySd(x+nx,z+nz,m.shore)>0){ nx=-nx; nz=-nz; } if(polySd(x+nx*3,z+nz*3,m.shore)<-2.6&&polySd(x-nx*2,z-nz*2,m.shore)>1.6&&Math.abs(x)<178&&Math.abs(z)<153) o.push([x,z,nx,nz]); } return o; }
+        function inw(s,d){ return [s[0]+s[2]*d,s[1]+s[3]*d]; }
+        var SH=shoreAt(q);
         setClock(720,{instant:true,force:true,camera:false}); finishTween();
         tween=null; freeCam=true; curVantage=null; landCam.position.set(cc[0],sy+90,cc[1]+0.01); orbitTarget.set(cc[0],sy,cc[1]); landCam.lookAt(orbitTarget); clampCamera(); settle(4,true);
         var kv=[]; scene.children.forEach(function(o){ kv.push([o,o.visible]); o.visible=!!(o===S||o===D||o.isLight); });   /* a boolean: three draws an object whose visible is undefined */
         var bg=scene.background, fog=scene.fog; scene.background=null; scene.fog=null; renderer.setClearColor(0,1);
         var keepD=D.visible; D.visible=false; var rb=grab(); D.visible=keepD; S.visible=false; var db=grab(); S.visible=true;
         scene.background=bg; scene.fog=fog; renderer.setClearColor(keep8.cc,keep8.ca); kv.forEach(function(k){ k[0].visible=k[1]; });
-        var prof=[], peak=0; for(var ri=0;ri<=28;ri++){ var r=ICE.rim+(1-ICE.rim)*ri/28, o=pxAt(cc[0]+r*rx,sy,cc[1]); var L1=o<0?-1:lum(rb,o); prof.push(L1); peak=Math.max(peak,L1); }
+        var prof=[], peak=0, bw=(1-ICE.rim)*MERE_IN; for(var ri=0;ri<=28;ri++){ var sm=0, sn=0; SH.forEach(function(s){ var p=inw(s,bw*(1-ri/28)), o=pxAt(p[0],sy,p[1]); if(o>=0){ sm+=lum(rb,o); sn++; } }); var L1=sn?sm/sn:-1; prof.push(L1); peak=Math.max(peak,L1); }
         var inner=prof[0], shore=prof[prof.length-1];
         if(!(peak>20)) cBad.push("the shore band not drawn ("+peak.toFixed(1)+")"); if(inner>0.1*peak||shore>0.1*peak) cBad.push("a hard edge: at the inner edge "+inner.toFixed(1)+", at the shore "+shore.toFixed(1)+" of a peak "+peak.toFixed(1));
-        var mid=0, mar=0, nm=0, nr=0; for(var ai=0;ai<24;ai++){ var a=ai/24*2*Math.PI, o1=pxAt(cc[0]+0.15*rx*Math.cos(a),sy-ICE.rimLift,cc[1]+0.15*rz*Math.sin(a)), o2=pxAt(cc[0]+0.9*rx*Math.cos(a),sy-ICE.rimLift,cc[1]+0.9*rz*Math.sin(a));
+        var mid=0, mar=0, nm=0, nr=0, deep=[]; for(var gi=-60;gi<=60;gi++) for(var gj=-60;gj<=60;gj++){ var gp=[cc[0]+gi,cc[1]+gj]; if(mereSd(q,gp[0],gp[1])<-0.62*mereIn(q)) deep.push(gp); }   /* the clear middle: where the margin has not begun (ICE.margin) */
+        for(var ai=0;ai<SH.length;ai++){ var dp=deep[Math.floor(ai/SH.length*deep.length)]||cc, mp1=inw(SH[ai],0.1*mereIn(q)), o1=pxAt(dp[0],sy-ICE.rimLift,dp[1]), o2=pxAt(mp1[0],sy-ICE.rimLift,mp1[1]);
           if(o1>=0){ mid+=lum(db,o1); nm++; } if(o2>=0){ mar+=lum(db,o2); nr++; } }
         mid/=Math.max(1,nm); mar/=Math.max(1,nr); if(!(mar>mid)) cBad.push("the rimed margin ("+mar.toFixed(1)+") not lighter than the clear middle ("+mid.toFixed(1)+")");
         var ratios=[];
         [540,720,900].forEach(function(t){ setClock(t,{instant:true,force:true,camera:false}); finishTween(); aim([250,440],[0.10,0.80,0.59],90); settle(6,true);
-          var fb=grab(), R=[];
-          [0.92,0.8].forEach(function(rr){ var lm=0, lg=0, n1=0, n2=0;
-            meres.forEach(function(m){ var Q=m.userData.mere, c2=Q[0], y2=m.position.y;
-              for(var bi=0;bi<48;bi++){ var b=bi/48*2*Math.PI, cs=Math.cos(b), sn=Math.sin(b), pr=Q[4]?1/pondR(c2[0]+cs,c2[1]+sn):0, ex=Q[4]?pr*cs:Q[1]*cs, ez=Q[4]?pr*sn:Q[2]*sn,   /* the shore on this bearing: an ellipse's, or the Kobelnitz pond's */
-                o3=pxAt(c2[0]+rr*ex,y2,c2[1]+rr*ez), gx=c2[0]+1.12*ex, gz=c2[1]+1.12*ez, o4=pxAt(gx,groundY(gx,gz),gz);
-                if(o3>=0){ lm+=lum(fb,o3); n1++; } if(o4>=0){ lg+=lum(fb,o4); n2++; } } });
+          /* without the overlays and the formations: since January 2027 the retreat's arrows cross this very shore at 15:00, and its columns stand along it */
+          var hidV=[overlayRoot].concat(Object.keys(units).map(function(id){ return units[id].block; })).filter(function(o){ return o&&o.visible; }); hidV.forEach(function(o){ o.visible=false; });
+          var fb=grab(), R=[]; hidV.forEach(function(o){ o.visible=true; });
+          [0.08,0.2].forEach(function(rr){ var lm=0, lg=0, n1=0, n2=0;   /* the band 0.08 and the margin 0.2 of the margin's breadth in from the shore (0.92 and 0.8 of an ellipse's radii until January 2027), the field 1 unit out, just beyond the shore (1.12 of the radii: 1.1 units at the nearest) */
+            meres.forEach(function(m){ var y2=m.position.y;
+              shoreAt(m.userData.mere).forEach(function(s){ var p=inw(s,rr*mereIn(m.userData.mere)), g=inw(s,-1), o3=pxAt(p[0],y2,p[1]), o4=pxAt(g[0],groundY(g[0],g[1]),g[1]);
+                if(o3>=0){ lm+=lum(fb,o3); n1++; } if(o4>=0){ lg+=lum(fb,o4); n2++; } }); });
             R.push((lm/Math.max(1,n1))/Math.max(1,lg/Math.max(1,n2))); });
           ratios.push(fmtClock(t)+" "+R[0].toFixed(2)+" and "+R[1].toFixed(2));
           if(!(R[0]<=ICE8F.SHORE)) cBad.push("at "+fmtClock(t)+" the shore band "+R[0].toFixed(2)+" times the field beside it");
@@ -17027,7 +17060,11 @@ var AUSTERLITZ_DEBUG=(function(){
            of the brook removed (BROOKS[3]) is gone. GitHub's count on 4443b804 (Chromium 141), the same here on that build and on this one */
         /* the roadmap of 1 January 2027's PR 11 (the owner's word of 2 January 2027): wood 357 to 46, conifer 229 to 0 and edge 205 to 16, the seven woods without a
            source gone and the pheasantry without firs; village, stream and garden as before */
-        var WOODS8E={wood:46, village:177, conifer:0, edge:16, stream:195, garden:12}, KIT8E={broad:[560,380,560,380], conifer:[62,41], scrub:360};
+        /* the real ground (docs/ground-2027-01/README.md): wood 357 to 354, village 177 to 175, conifer 229 to 227, stream 195 to 214 and garden 12 to 6, on the owner's word of 2 January 2027 ("yes to all six").
+           No tree stands on the two meres' real ice, the bank scrub follows the Littawa and the side brooks on their read courses, and the chateau's garden is smaller where
+           the redrawn Littawa leaves it less room. GitHub's count on c6d942f (Chromium 141), the same in three runs of this ground */
+        /* the two together (the real ground's pull request with the woods' merged in): each kind as the word on it says, wood, conifer and edge the woods', village, stream and garden the real ground's */
+        var WOODS8E={wood:46, village:175, conifer:0, edge:16, stream:214, garden:6}, KIT8E={broad:[560,380,560,380], conifer:[62,41], scrub:360};
         var dBad=[], kit=treeKit(), tri=function(g){ return (g.index?g.index.count:g.attributes.position.count)/3; }, K={wood:0,village:0,edge:0,stream:0,conifer:0,garden:0};
         world.trees.children.forEach(function(im){ (im.userData.kinds||[]).forEach(function(k){ K[k]++; }); if(im.material.side!==THREE.DoubleSide) dBad.push("a deciduous habit not drawn on both faces"); if(!im.castShadow) dBad.push("a deciduous habit casts no shadow"); });
         world.conifers.children.forEach(function(im){ K.conifer+=(im.userData.kinds||[]).length; });
@@ -17211,7 +17248,7 @@ var AUSTERLITZ_DEBUG=(function(){
        never choose it), the town's and the landmarks' tile, the villages' tile within BLD8G.tile's binomial reach (three sigma) */
     (function(){
       /* the farmsteads the build's count asks for and a village's place cannot hold, each with its reason (docs/STAGE8_SPEC.md section 19) */
-      var FARMS8G={Satschan:{n:5, why:"half its place lies under the drawn Satschan mere's ice, the Littawa crosses the rest and its church stands in it"}};
+      var FARMS8G={};   /* none since January 2027: until then Satschan, five of its seven, which holds them all on the real shore */
       var keep={f:DISPLAY.factor, mode:mode, pres:presentation, t:clock, pos:landCam.position.clone(), tgt:orbitTarget.clone(), fc:freeCam};
       try{
         setDisplayFactor(DISPLAY.defaultFactor);   /* the plan is made at the default factor, as at boot (the meres' ice as drawn there) */
@@ -17241,10 +17278,10 @@ var AUSTERLITZ_DEBUG=(function(){
           all>0&&inP===all, inP+" of "+all+" in their place"+(pBad.length?" (outside: "+pBad.join(", ")+")":"")+"; their centres on the drawn village class "+inC+" of "+all+" ("+Math.round(100*inC/all)+"%; by village "+per.join(", ")+")");
 
         /* (c) clear of what is drawn */
-        var cBad=[], rib=[], minR=1e9, minRAt="", nTree=0, minT=1e9, minTAt="", ice=world.water.filter(function(m){ return m.userData.mere; }).map(function(m){ var q=m.userData.mere; return {c:q[0],rx:q[1],rz:q[2],pond:q[4],lev:mereLevel.apply(null,q)}; });
+        var cBad=[], rib=[], minR=1e9, minRAt="", nTree=0, minT=1e9, minTAt="", ice=world.water.filter(function(m){ return m.userData.mere; }).map(function(m){ var q=m.userData.mere; return {shore:q.shore,isles:q.isles,lev:mereLevel(q)}; });
         DRAPED.forEach(function(D0){ var D=D0.userData.drape; if(D.kind!=="road edge"&&D.kind!=="bank") return; var C=D.c, P=[];
           /* the centre line: each of the ribbon's rows holds one centre point, m+1 times */
-          for(var k=0;k<C.length;k+=2){ if(!P.length||C[k]!==P[P.length-1][0]||C[k+1]!==P[P.length-1][1]) P.push([C[k],C[k+1]]); }
+          for(var k=0;k<2*D.lat;k+=2){ if(!P.length||C[k]!==P[P.length-1][0]||C[k+1]!==P[P.length-1][1]) P.push([C[k],C[k+1]]); }
           rib.push({P:P, h:ribbonWidth(D)/2, kind:D.kind}); });
         /* the buildings that may touch: a farmstead's ranges (its L), a church's parts, the castle's ranges, its farm's, the château's */
         var group=function(b,i){ return b.farm!=null?"farm "+b.village+" "+b.farm:b.church||/^church /.test(b.part||"")?"church "+b.village:
@@ -17256,7 +17293,7 @@ var AUSTERLITZ_DEBUG=(function(){
         solids.forEach(function(b){ var R=b.R, rr=R.a+R.b;
           rib.forEach(function(r){ for(var k=0;k<r.P.length-1;k++){ var a=r.P[k], c=r.P[k+1]; if(Math.min(a[0],c[0])>R.x+rr+r.h+1||Math.max(a[0],c[0])<R.x-rr-r.h-1||Math.min(a[1],c[1])>R.z+rr+r.h+1||Math.max(a[1],c[1])<R.z-rr-r.h-1) continue;
             var d=v8SegBox(R,a[0],a[1],c[0],c[1])-r.h; if(d<minR){ minR=d; minRAt=(b.part||b.church)+" at "+(b.village||"")+" ("+r.kind+")"; } } });
-          R.pts.concat([[R.x,R.z]]).forEach(function(p){ ice.forEach(function(I){ if((I.pond?inPolyW(p[0],p[1],polyWorld(I.pond)):Math.hypot((p[0]-I.c[0])/I.rx,(p[1]-I.c[1])/I.rz)<1)&&groundY(p[0],p[1])<I.lev) cBad.push((b.part||b.church)+" at "+b.village+" on the ice"); }); });
+          R.pts.concat([[R.x,R.z]]).forEach(function(p){ ice.forEach(function(I){ if(inPolyW(p[0],p[1],I.shore)&&!I.isles.some(function(o){ return inPolyW(p[0],p[1],o); })&&groundY(p[0],p[1])<I.lev) cBad.push((b.part||b.church)+" at "+b.village+" on the ice"); }); });
           trees.forEach(function(t){ if(Math.abs(t[0]-R.x)>rr+2||Math.abs(t[1]-R.z)>rr+2) return; nTree++; var d=v8BoxPt(R,t[0],t[1])-0.45*t[2]; if(d<minT){ minT=d; minTAt=(b.part||b.church)+" at "+(b.village||""); } }); });
         var ov=0; for(var x1=0;x1<solids.length;x1++) for(var x2=x1+1;x2<solids.length;x2++){ var A=solids[x1], Bb=solids[x2];
           if(Math.abs(A.R.x-Bb.R.x)>A.R.a+A.R.b+Bb.R.a+Bb.R.b||Math.abs(A.R.z-Bb.R.z)>A.R.a+A.R.b+Bb.R.a+Bb.R.b) continue;

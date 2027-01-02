@@ -1,0 +1,152 @@
+{
+ "part": "plan",
+ "buildings": {
+  "same": [
+   "Puntowitz",
+   "Krug",
+   "Holubitz",
+   "Bellowitz",
+   "Turas",
+   "Posoritz post house"
+  ],
+  "changed": {
+   "Sokolnitz": {
+    "was": 176,
+    "is": 194,
+    "kept": 174
+   },
+   "Bosenitz": {
+    "was": 14,
+    "is": 11,
+    "kept": 1
+   },
+   "Girzikowitz": {
+    "was": 15,
+    "is": 15,
+    "kept": 2
+   },
+   "Kobelnitz": {
+    "was": 12,
+    "is": 12,
+    "kept": 0
+   },
+   "Telnitz": {
+    "was": 85,
+    "is": 72,
+    "kept": 72
+   },
+   "Augezd": {
+    "was": 17,
+    "is": 18,
+    "kept": 0
+   },
+   "Blasowitz": {
+    "was": 21,
+    "is": 20,
+    "kept": 6
+   },
+   "Pratzen": {
+    "was": 30,
+    "is": 19,
+    "kept": 0
+   },
+   "Schlapanitz": {
+    "was": 18,
+    "is": 16,
+    "kept": 0
+   },
+   "Krzenowitz": {
+    "was": 22,
+    "is": 18,
+    "kept": 4
+   },
+   "Austerlitz": {
+    "was": 59,
+    "is": 59,
+    "kept": 4
+   },
+   "Menitz": {
+    "was": 12,
+    "is": 8,
+    "kept": 0
+   },
+   "Satschan": {
+    "was": 7,
+    "is": 14,
+    "kept": 0
+   },
+   "Hostieradek": {
+    "was": 13,
+    "is": 16,
+    "kept": 0
+   }
+  }
+ },
+ "village_trees": {
+  "same": [
+   "Bosenitz",
+   "Girzikowitz",
+   "Puntowitz",
+   "Kobelnitz",
+   "Sokolnitz",
+   "Augezd",
+   "Blasowitz",
+   "Holubitz",
+   "Pratzen",
+   "Bellowitz",
+   "Schlapanitz",
+   "Krzenowitz",
+   "Austerlitz",
+   "Hostieradek"
+  ],
+  "changed": {
+   "Telnitz": {
+    "was": 12,
+    "is": 13,
+    "kept": 12
+   },
+   "Menitz": {
+    "was": 8,
+    "is": 6,
+    "kept": 6
+   },
+   "Satschan": {
+    "was": 5,
+    "is": 7,
+    "kept": 5
+   }
+  }
+ },
+ "woods": {
+  "same": [
+   "214.6,328.5",
+   "76,396",
+   "461,151",
+   "611,305",
+   "394,423"
+  ],
+  "changed": {
+   "229,253": {
+    "was": 48,
+    "is": 48,
+    "kept": 27
+   },
+   "235,64": {
+    "was": 50,
+    "is": 50,
+    "kept": 46
+   },
+   "198,478": {
+    "was": 66,
+    "is": 66,
+    "kept": 7
+   }
+  }
+ },
+ "churches_missing": [
+  [],
+  [
+   "Pratzen"
+  ]
+ ]
+}

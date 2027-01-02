@@ -13,7 +13,7 @@ function load(ROOT,opt){
   vm.createContext(sb);
   const run=f=>vm.runInContext(fs.readFileSync(path.join(ROOT,f),"utf8"),sb,{filename:f});
   run("geo.js");
-  for(const f of ["data.js","analysis.js","appearance.js","tokens.js","world.js"]) run(f);
+  for(const f of ["data.js","analysis.js","appearance.js","tokens.js","ground.js","world.js"]) if(f!=="ground.js"||fs.existsSync(path.join(ROOT,f))) run(f);   /* ground.js: the real ground, since January 2027 */
   if(opt.clock!==false && fs.existsSync(path.join(ROOT,"_clock.js"))){
     /* the leg logic reads leavesOf, as audit.js defines it */
     vm.runInContext("function leavesOf(id,out){ out=out||[]; var f=FORMATIONS[id]; if(f.track) out.push(id); if(f.children) f.children.forEach(function(k){ leavesOf(k,out); }); return out; }",sb);

@@ -1,0 +1,62 @@
+[
+ {
+  "control": "N0a the tree as it is, the ground",
+  "suite": "terrain-test.js",
+  "ok": true,
+  "line": "passed"
+ },
+ {
+  "control": "N0b the tree as it is, the streams",
+  "suite": "geo-test.js",
+  "ok": true,
+  "line": "passed"
+ },
+ {
+  "control": "N1 one height in the grid wrong, and so every one after it",
+  "suite": "terrain-test.js",
+  "ok": true,
+  "line": "the real ground: 600 control points of the laser model, the model's heights off by 53.40 m at the median (at most 0.6), 97.1 at the 95th percentile (at most 4), 120.3 at the most; read one unit east 53.32 and 99.8, which must fail  WRONG"
+ },
+ {
+  "control": "N2 the Satschan mere's ice a metre too high",
+  "suite": "terrain-test.js",
+  "ok": true,
+  "line": "the Satschan mere's shore on its level's line: the ground at its 83 points off 189.5 m by 1.11 m at the median (at most 0.3), 1.29 at nine in ten (at most 1)  WRONG"
+ },
+ {
+  "control": "N3 the dead ground where the fitted hills had it",
+  "suite": "terrain-test.js",
+  "ok": true,
+  "line": "the dead-ground line \"Dead ground north of Puntowitz\": 288 of its 498 points in sight of the Pratzeberg (at most 2%): DISAGREE"
+ },
+ {
+  "control": "N4 the Littawa on its old line",
+  "suite": "geo-test.js",
+  "ok": true,
+  "line": "! the Litava on the course read on the maps of 1825 and 1836-52 (within 50 m), past Augezd and Hostieradek (each within 0.5 km): 1183 m; Augezd 2 m"
+ },
+ {
+  "control": "N5 the Ricka 190 m off",
+  "suite": "geo-test.js",
+  "ok": true,
+  "line": "! the five side brooks and the Goldbach on the courses read (within 80 m): Bosenitz 0, Ricka 96, Pratzen 19, Blasowitz 0, Krzenowitz 0, Goldbach 45 m"
+ },
+ {
+  "control": "N6 the survey office not named",
+  "suite": "css-test.js",
+  "ok": true,
+  "line": "! SOURCE_NOTE does not name the ground's source, its licence and that it is today's"
+ },
+ {
+  "control": "N7 the key's meres schematic again",
+  "suite": "css-test.js",
+  "ok": true,
+  "line": "! the meres' legend row does not say that the shores are derived from today's ground, not recorded for 1805, and the Kobelnitz pond's size in 1805 not known"
+ },
+ {
+  "control": "N8 the key's streams as they were",
+  "suite": "css-test.js",
+  "ok": true,
+  "line": "! the streams' legend row does not say from which maps they are read and that 1805 is an inference: streams: the Goldbach from maps of 1825-26, its course in 1805 an inference; the others schematic"
+ }
+]

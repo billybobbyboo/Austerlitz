@@ -197,17 +197,19 @@ checks.forEach(([sel,need,why])=>{
 console.log("behaviour checks:",checks.length-cerrs+"/"+checks.length+" pass");
 if(cerrs) process.exitCode=1;
 
-/* the final audits' Stage 4, WP-04b (CL-GEO-03, CL-GEO-04): the streams labelled schematic, as the meres are (decision 27): the legend's row in
+/* the final audits' Stage 4, WP-04b (CL-GEO-03, CL-GEO-04): the streams labelled for what they are, as the meres are (decision 27; until January 2027 both schematic, since then from period maps and
+   from the ground): the legend's row in
    shell.html, shown in every view (paintLegend's own table, stream:true), and the sources sheet's sentence (SOURCE_NOTE) */
 {
   const sh=fs.readFileSync('shell.html','utf8'), app=fs.readFileSync('app.js','utf8'), dj=fs.readFileSync('data.js','utf8'), serr=[];
   const r=sh.match(/<div class="k" data-lg="stream"><span>([^<]*)<\/span><\/div>/);
-  if(!r) serr.push("shell.html has no legend row for the streams (data-lg=\"stream\")"); else if(!/the Goldbach from maps of 1825-26, its course in 1805 an inference; the others schematic/.test(r[1])) serr.push("the streams' legend row does not say which stream is read, that 1805 is an inference, and that the others are schematic: "+r[1]);
+  if(!r) serr.push("shell.html has no legend row for the streams (data-lg=\"stream\")"); else if(!/streams: from maps of 1825-26, the upper Littawa from one of 1836-52; their courses in 1805 an inference/.test(r[1])) serr.push("the streams' legend row does not say from which maps they are read and that 1805 is an inference: "+r[1]);
   /* January 2027 ("The streams' true courses", step one): the Kobelnitz pond named in the meres' row, its size in 1805 not known (the owner's line 3) */
-  const pr=sh.match(/<div class="k" data-lg="mere"><span>([^<]*)<\/span><\/div>/); if(!pr||!/pond outlines schematic/.test(pr[1])||!/Kobelnitz pond as on a map of 1825, its size in 1805 not known/.test(pr[1])) serr.push("the meres' legend row does not say that the outlines are schematic and the Kobelnitz pond's size in 1805 not known");
+  const pr=sh.match(/<div class="k" data-lg="mere"><span>([^<]*)<\/span><\/div>/); if(!pr||!/meres: shores derived from today's ground, not recorded for 1805/.test(pr[1])||!/Kobelnitz pond as on a map of 1825, its size in 1805 not known/.test(pr[1])) serr.push("the meres' legend row does not say that the shores are derived from today's ground, not recorded for 1805, and the Kobelnitz pond's size in 1805 not known");
   const i=app.indexOf("function paintLegend()"), j=app.indexOf("var key=JSON.stringify(on);",i);
   if(i<0||j<0||!/\bstream:true\b/.test(app.slice(i,j))) serr.push("paintLegend does not show the streams' row in every view (stream:true)");
-  if(!/Of the streams only the Goldbach is traced from period maps[^"]*That it all ran so in 1805 is an inference[^"]*The other streams are schematic/.test(dj)) serr.push("SOURCE_NOTE does not say which streams are read, that 1805 is an inference, and which are schematic");
+  if(!/The streams are traced from period maps[^"]*That it all ran so in 1805 is an inference[^"]*The Satschan and Menitz meres are not drawn from a record of 1805: each is the hollow of today's ground filled to one level/.test(dj)) serr.push("SOURCE_NOTE does not say that the streams are read, that 1805 is an inference, and that the meres are derived from the ground");
+  if(!/laser survey of the bare ground \(DMR 5G[^"]*Czech Office for Surveying, Mapping and Cadastre, CC BY 4\.0; changed as this note says\)[^"]*That is today's ground, not the ground of 1805/.test(dj)) serr.push("SOURCE_NOTE does not name the ground's source, its licence and that it is today's");   /* January 2027: the licence asks for the name and for the changes to be told */
   serr.forEach(e=>console.log("  ! "+e));
   console.log("the streams labelled (WP-04b): "+(serr.length?serr.length+" wrong":"the legend's row in every view and the sources sheet's sentence"));
   if(serr.length) process.exitCode=1;
@@ -662,14 +664,17 @@ if(cerrs) process.exitCode=1;
   if(!/^  iceClear:0x[0-9A-F]{6}, iceFrost:0x[0-9A-F]{6}, iceBand:0x[0-9A-F]{6}, bankLand:0x[0-9A-F]{6}, streamLand:0x[0-9A-F]{6}\};/m.test(wsrc)) ferr.push("the landscape's water colours are not in WATER_COL");
   if(!/^var ICE=\{roughness:0\.32, env:0\.42, rim:0\.86, rimLift:0\.02,/m.test(wsrc)) ferr.push("ICE's 4E values changed (the ice's material, the shore ring's width and lift)");
   const bw=wfn("buildWater"), wp=wfn("waterPresentation"), hooks=wfn("iceHook")+wfn("streamHook")+wvar("WATER_GLSL");
-  /* the Satschan mere's level number -3.85 to -4.64, on the owner's word of 2 January 2027 ("Go with your recommendations for all 3"): the old line of the Goldbach, whose cut held
-     this ice down, is gone, and without it the ice would rise by 2.9 m; with the new number it is drawn at the height it had (177.7 m). Its outline and the Menitz mere are 4E's */
-  if(!/mere\(SATS,28,10\.5,-4\.64\);\s*mere\(MENI,23,9,-3\.95\);/.test(bw)||!/new THREE\.CircleGeometry\(1,48\)/.test(bw)||!/new THREE\.RingGeometry\(ICE\.rim,1,48,1\)/.test(bw)) ferr.push("the meres' outlines, levels or shore ring are not 4E's");
+  /* January 2027, the real ground (the owner's word of 2 January 2027, "Let the ground shape them"): the meres' outlines and levels are ground.js's (MERES, KOBELNITZ_ICE) and POND's, one list
+     (MERE), each drawn once as ice and once as shore ice, laid by layMere; until then two ellipses and two typed levels (-4.64 and -3.95, 4E's outlines) */
+  { const gs=fs.readFileSync('ground.js','utf8');
+    if(!/MERE\.forEach\(function\(q\)\{/.test(bw)||!/mereGeometry\(q,band\)/.test(bw)||!/mereFlat\(q\)/.test(bw)||!/layMere\(m\)/.test(bw)||/CircleGeometry|RingGeometry/.test(bw)||
+       !/^var MERE=MERES\.map\(function\(m,i\)\{ return \{n:m\.n, c:i\?MENI:SATS, lev:m\.level, shore:M2W\(m\.shore\), isles:m\.isles\.map\(M2W\)\}; \}\)\.concat\(\[\{n:POND\.n, c:POND_C, lev:KOBELNITZ_ICE, shore:M2W\(POND\.poly\), isles:\[\]\}\]\);/m.test(wsrc)||
+       !/n:"Satschan",level:188\.5,/.test(gs)||!/n:"Menitz",level:186\.0?,/.test(gs)||!/^var KOBELNITZ_ICE=206\.4;/m.test(gs)) ferr.push("the meres' outlines or levels are not the real ground's (ground.js, MERE)"); }
   if(!/paper:\{ice:new THREE\.MeshStandardMaterial\(\{color:lin\(WATER_COL\.ice\),roughness:ICE\.roughness,metalness:0\.0,envMapIntensity:ICE\.env,transparent:true,opacity:0\.96\}\),\s*bank:matte\(\{color:WATER_COL\.bank,roughness:0\.96,side:THREE\.DoubleSide\}\),\s*stream:new THREE\.MeshStandardMaterial\(\{color:lin\(WATER_COL\.stream\),roughness:0\.48,metalness:0\.0,envMapIntensity:0\.18,side:THREE\.DoubleSide\}\)\}\};/.test(bw))
     ferr.push("the paper map's water materials are not 8E's (buildWater until 8F)");
   if(!/var S=staff\?WATER_MATS\.paper:WATER_MATS\.land;\s*waterMeshes\.forEach\(function\(m\)\{ var k=waterKind\(m\); if\(S\[k\]\) m\.material=S\[k\]; \}\);/.test(wp)) ferr.push("waterPresentation does not give each water mesh its presentation's materials");
   if(!/  waterPresentation\(staff\);[^\n]*\n  world\.water\.forEach\(function\(w2\)\{ if\(w2\.material\.opacity!==undefined\) w2\.material\.opacity=staff\?1:0\.94; \}\);/.test(src)) ferr.push("setMode does not put the water's materials in place before it sets their opacity as before");
-  if(!/transparent:true,opacity:0\.96,depthWrite:false\}\),false\);/.test(bw)||/polygonOffset/.test(bw)||!/r\.renderOrder=1;/.test(bw)) ferr.push("the landscape's ice writes its depth, or the shore band has a polygon offset or is not drawn after its ice");
+  if(!/transparent:true,opacity:0\.96,depthWrite:false\}\),false\);/.test(bw)||/polygonOffset/.test(bw)||!/m\.renderOrder=1;/.test(bw)) ferr.push("the landscape's ice writes its depth, or the shore band has a polygon offset or is not drawn after its ice");
   if((hooks.match(/atmoUniforms\(sh\)/g)||[]).length!==2||!/customProgramCacheKey=function\(\)\{ return band\?"ice8f-band":"ice8f"; \}/.test(hooks)||!/customProgramCacheKey=function\(\)\{ return "stream8f"; \}/.test(hooks)) ferr.push("the water's hooks do not chain the atmosphere's uniforms or have no program of their own");
   if(/uTime|performance|Date|clock|Math\.random|discard/.test(hooks)) ferr.push("the water reads a clock or a time (animated water) or cuts a hole (discard)");
   if(/uWaterLand|WATER_U/.test(wsrc)) ferr.push("a presentation's uniform in the water (the paper map's water is 8E's materials, not a branch)");
@@ -715,9 +720,10 @@ if(cerrs) process.exitCode=1;
   /* the self-test's bounds */
   if(!/var ICE8F=\{SHORE:1\.10, MARGIN:1\.25\};/.test(src)) ferr.push("the self-test's ice bounds (ICE8F) are not 1.10 at the shore and 1.25 at the margin");
   /* the final audits' Stage 6 (owner decision 313, 9 November 2026): village 184 to 180, stream 222 to 205, the trees and bushes on the Satschan mere's ice not drawn (CL-VIS-02); the owner's
-     word of 2 January 2027: village 180 to 177, stream 205 to 195, the Goldbach redrawn and the Kobelnitz pond drawn, and wood 357 to 46, conifer 229 to 0,
-     edge 205 to 16, the seven woods without a source gone and the pheasantry without firs (the reasons beside WOODS8E in app.js) */
-  if(!/var WOODS8E=\{wood:46, village:177, conifer:0, edge:16, stream:195, garden:12\}, KIT8E=\{broad:\[560,380,560,380\], conifer:\[62,41\], scrub:360\};/.test(src)) ferr.push("the self-test's woods pins (WOODS8E: since the follow-up 8J the counts of the woods' data tasks; KIT8E, 8E's triangles a tree) are not as recorded");
+     word of 2 January 2027: village 180 to 177, stream 205 to 195, the Goldbach redrawn and the Kobelnitz pond drawn; wood 357 to 46, conifer 229 to 0,
+     edge 205 to 16, the seven woods without a source gone and the pheasantry without firs; and village 177 to 175, stream 195 to 214, garden 12 to 6, the real
+     ground (the reasons beside WOODS8E in app.js) */
+  if(!/var WOODS8E=\{wood:46, village:175, conifer:0, edge:16, stream:214, garden:6\}, KIT8E=\{broad:\[560,380,560,380\], conifer:\[62,41\], scrub:360\};/.test(src)) ferr.push("the self-test's woods pins (WOODS8E: since the follow-up 8J the counts of the woods' data tasks; KIT8E, 8E's triangles a tree) are not as recorded");
   ferr.forEach(e=>console.log("  ! "+e));
   console.log("water, woods and the near ground (decisions 246 (a), 247 (a)): "+(ferr.length?ferr.length+" wrong":"the water's colours in WATER_COL, the paper map's water 8E's materials, the meres' outlines, levels and ring 4E's, the ice writing no depth, the band without an offset and after its ice, nothing animated; TREE8F, the crowns opaque on both faces, 8E's jitter and conifers; GDETAIL on the natural ground only, faded, anchored, a grey ratio, off under lowTier; the self-test's bounds"));
   if(ferr.length) process.exitCode=1;
@@ -833,7 +839,7 @@ if(cerrs) process.exitCode=1;
     if(!/\["barns","plinths","thatch","stone","fences"\]\.forEach\(function\(k\)\{ if\(world\[k\]\) world\[k\]\.visible=on; \}\);/.test(sl)) gerr.push("the 8G building meshes not shown and hidden with the landscape's layers (syncLandscapeLayers)"); }
   if(!/barns:barnMesh, plinths:plinthMesh, thatch:thatchMesh, stone:stoneMesh, fences:fenceMesh/.test(wfn("buildWorld"))) gerr.push("buildWorld does not hand the 8G meshes to the app");
   /* the self-test's exception, named with its reason */
-  if(!/var FARMS8G=\{Satschan:\{n:5, why:"half its place lies under the drawn Satschan mere's ice, the Littawa crosses the rest and its church stands in it"\}\};/.test(src)) gerr.push("the self-test's FARMS8G changed (Satschan's 5 of 7, with its reason: a shortfall needs its reason, with docs/STAGE8_SPEC.md section 19)");
+  if(!/var FARMS8G=\{\};/.test(src)) gerr.push("the self-test's FARMS8G changed (no village short: a shortfall needs its reason, with docs/STAGE8_SPEC.md section 19)");
   gerr.forEach(e=>console.log("  ! "+e));
   console.log("the buildings (decision 248 (a)): "+(gerr.length?gerr.length+" wrong":"VILL8G, BLD8G and CHAPEL8G as built; the rear buildings, the fences, the churches and the chapel read from BUILDINGS, CHURCHES and CHAPELS; the roofs a share, never the walls'; no wall but Telnitz's churchyard's; the plan seeded; the ground read exactly, laid again with it; shown with the landscape; FARMS8G"));
   if(gerr.length) process.exitCode=1;

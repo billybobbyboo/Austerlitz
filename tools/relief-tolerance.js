@@ -15,9 +15,9 @@ function check(elevAt, D, G){
       "the southern Pratzen plateau (map x "+D.southernBox.box.slice(0,2).join("-")+", y "+D.southernBox.box.slice(2).join("-")+", "+P.length+" cells of the audit's 300 m grid): model mean "+
       m.toFixed(1)+" m against GLO-90's "+d.toFixed(1)+" m, "+(dv>=0?"+":"")+dv.toFixed(1)+" m (limit "+D.limits.boxMeanM+")"); }
   /* (2) the four profiles across the southern plateau (16 points each): each profile's worst departure */
-  Object.keys(D.profiles).forEach(k=>{ const P=D.profiles[k], dd=P.map(p=>elevAt(p[0],p[1])-p[2]), w=dd.reduce((a,b)=>Math.abs(b)>Math.abs(a)?b:a,0);
-    add("profile "+k, w, D.limits.profileWorstM, Math.abs(w)<=D.limits.profileWorstM,
-      "profile "+k+" ("+P.length+" points): worst model-GLO-90 "+(w>=0?"+":"")+w.toFixed(1)+" m, mean "+mean(dd).toFixed(1)+" m (limit "+D.limits.profileWorstM+")"); });
+  Object.keys(D.profiles).forEach(k=>{ const LIM=(D.limits.profileWorstOf||{})[k]||D.limits.profileWorstM, P=D.profiles[k], dd=P.map(p=>elevAt(p[0],p[1])-p[2]), w=dd.reduce((a,b)=>Math.abs(b)>Math.abs(a)?b:a,0);
+    add("profile "+k, w, LIM, Math.abs(w)<=LIM,
+      "profile "+k+" ("+P.length+" points): worst model-GLO-90 "+(w>=0?"+":"")+w.toFixed(1)+" m, mean "+mean(dd).toFixed(1)+" m (limit "+LIM+")"); });
   /* (3) Slapanice, GT.schlapanitz: the model against GLO-90 at the point */
   { const s=D.slapanice, dv=elevAt(s.map[0],s.map[1])-s.dem;
     add("Slapanice", dv, D.limits.pointM, Math.abs(dv)<=D.limits.pointM, "Slapanice (GT.schlapanitz): model "+(s.dem+dv).toFixed(1)+" m against GLO-90's "+s.dem+" m, "+(dv>=0?"+":"")+dv.toFixed(1)+" m (limit "+D.limits.pointM+")"); }

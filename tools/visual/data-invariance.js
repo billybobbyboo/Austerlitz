@@ -18,16 +18,17 @@ const DATA={
     /* Stage 8, implementation PR 8G (decision 248 (a)): the claims the drawn buildings rest on, each with its scope (appearance.js) */
     "BUILDINGS"],
   "geography and relief model":["W","M2W","UNITS_PER_KM","GOLDBACH_M","LITAVA_M","BROOKS_M","GOLDBACH,LITAVA,BROOKS","ROADS","WOODS","MARSH",
-    "VINEYARD","VILLAGES","CHURCHES","CHAPELS","CREST_M","TERRAIN_LINES","hash2","vnoise","dist2","pnoise","segDist","polyDist","smoothstep","bump","ell",
-    "CREST","PRAT,VINO,PBERG,SANTON,ZURAN,SATS,MENI,SLAV,SCHLAP","RELIEF_DEM","tbump","regionalH","_RS,_RM","pondHold","regionalLevel","height","localHeight",
+    "VINEYARD","VILLAGES","CHURCHES","CHAPELS","CREST_M","TERRAIN_LINES","hash2","vnoise","dist2","pnoise","segDist","polyDist","smoothstep","ell",
+    /* January 2027, the real ground: the laser model's grid and the meres' shores (ground.js) and what reads them */
+    "GROUND5G","MERES","KOBELNITZ_ICE","_GG","groundGrid","height","FLOOR,FLOOR_RULE","buildFloor","floorAt","localHeight","SATS,MENI","MERE","mereTable","mereSd",
     "coverClass","hAt","COV_NX,COV_NZ,COV_X0,COV_Z0,COV_DX,COV_DZ","covWood,covMarsh,covVill,covRoad,covWater,covVine,covWoodP,covPond","buildCover","covAt",
     "G_NX,G_NZ,G_X0,G_Z0,G_DX,G_DZ","gridH,gridCurv","buildGrid","gridAt","CONTOUR_INTERVAL,CONTOUR_INDEX",
     /* Stage 8, the follow-up 8J (decision 259 (a)): the landmarks' own sites, the château's garden, and the outlines a period map gives */
     "LANDMARK_SITES","GARDENS","polyWorld","inPolyW","polySd",
     /* the final audits' Stage 4, WP-04b (CL-GEO-11): the castle's own ground */
-    "CASTLE_GROUND","castleGround",
-    /* January 2027 ("The streams' true courses", step one): the Kobelnitz pond's one definition and what reads it, and the Goldbach's fitted floor */
-    "POND","POND_C","pondIn","pondR","GOLDBACH_FLOOR","goldbachFloor","polyBoxes","SATS_HOLLOW"],
+    "CASTLE_GROUND","castleGround","CHURCH_GROUND",
+    /* January 2027 ("The streams' true courses", step one): the Kobelnitz pond's one definition */
+    "POND","POND_C","polyBoxes"],
   "movement, strength and confidence model":["stateAt","leavesOf","posOf","aggStrength","aggStatus","trackedDescendants","activeAt","ownStrengthAt",
     "sideOnFieldAt","GRADE_RANK","worseGrade","confAt","liveConf","aggConf","aggInterp","T_MIN,T_MAX","KM_PER_MAP","phaseAt","anchorList",
     "legPath","pointOnPath","legWindow","legAt","posAtClock","notYetAt","goneAt","headingAt","marchRate","posNow","SPEED_CEIL","TACTICAL_RATE,BATTLE_ORDER","wetAt",
@@ -73,7 +74,7 @@ function decls(src){
    always had, each in a guarded function whose text is itself compared byte for byte. The owner allowed exactly these
    (22 December 2026); any other fails. Not seen: a write through another name
    (var f=FORMATIONS.dok; f.x=1), a method that changes its object (push, Object.assign), eval. */
-const FILLS={"regionalLevel":["_RS","_RM"],"buildCover":["covWood","covMarsh","covVill","covRoad","covWater","covVine","covWoodP","covPond"],"buildGrid":["gridH","gridCurv"],"castleGround":["CASTLE_GROUND"]};
+const FILLS={"groundGrid":["_GG"],"buildFloor":["FLOOR"],"mereTable":["MERE"],"buildCover":["covWood","covMarsh","covVill","covRoad","covWater","covVine","covWoodP","covPond"],"buildGrid":["gridH","gridCurv"],"castleGround":["CASTLE_GROUND"]};
 function names(src,guarded){
   const ast=acorn.parse(src,{ecmaVersion:2020,sourceType:"script",locations:true}), G=new Set(guarded), decl=new Map(), writes=[], fills=[], all=new Map();
   const isFn=n=>n.type==="FunctionDeclaration"||n.type==="FunctionExpression"||n.type==="ArrowFunctionExpression";

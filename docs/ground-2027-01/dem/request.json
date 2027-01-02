@@ -1,0 +1,37 @@
+{
+ "what": "DMR 5G, the Czech laser model of the bare ground (2009-2013, mean error 0.18 m in the open, 0.3 m in woods), (c) ČÚZK, CC BY 4.0; asked for on 2 January 2027 in WGS84, about 10 m a pixel. The second request fills a corner the first answer left empty. The answers (31.7 MB) are not kept here: their checksums are",
+ "requests": [
+  {
+   "file": "dmr5g_10m.tif",
+   "bbox": [
+    16.596,
+    49.015,
+    16.986,
+    49.253
+   ],
+   "size": [
+    2840,
+    2650
+   ],
+   "url": "https://ags.cuzk.cz/arcgis2/rest/services/dmr5g/ImageServer/exportImage?bbox=16.5960,49.0150,16.9860,49.2530&bboxSR=4326&imageSR=4326&size=2840,2650&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&adjustAspectRatio=false&f=image",
+   "bytes": 31227519,
+   "sha256": "4361632b14463126ff59262247626b2efe5a8e2c155ce71072b493438e948264"
+  },
+  {
+   "file": "corner.tif",
+   "bbox": [
+    16.875,
+    49.015,
+    16.986,
+    49.026
+   ],
+   "size": [
+    808,
+    122
+   ],
+   "url": "https://ags.cuzk.cz/arcgis2/rest/services/dmr5g/ImageServer/exportImage?bbox=16.8750,49.0150,16.9860,49.0260&bboxSR=4326&imageSR=4326&size=808,122&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&adjustAspectRatio=false&f=image",
+   "bytes": 459614,
+   "sha256": "fc539ed22940a07c86f43a7864d361f98bfc925b9cb53ba88fa095a373838e14"
+  }
+ ]
+}

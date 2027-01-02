@@ -1,0 +1,290 @@
+{
+ "tops": {
+  "zuran": {
+   "map": [
+    175.6,
+    132.7
+   ],
+   "from_the_surveyed_point_m": 58,
+   "laser_m": 286.7,
+   "the_step_left_m": 285.1
+  },
+  "santon": {
+   "map": [
+    222.1,
+    86.3
+   ],
+   "from_the_surveyed_point_m": 15,
+   "laser_m": 296.1,
+   "the_step_left_m": 290.8
+  }
+ },
+ "beds": {
+  "Goldbach": {
+   "km": 18.74,
+   "from_m": 278.8,
+   "to_m": 185.3,
+   "ground_rises_against_it_m": 5.8,
+   "lowered_or_raised_m": {
+    "median": 0.6,
+    "p95": 2.5,
+    "most_cut": 9.3,
+    "most_filled": 0.1
+   }
+  },
+  "Littawa": {
+   "km": 18.78,
+   "from_m": 204.9,
+   "to_m": 185.2,
+   "ground_rises_against_it_m": 3.6,
+   "lowered_or_raised_m": {
+    "median": 0.5,
+    "p95": 2.5,
+    "most_cut": 3.6,
+    "most_filled": 1.1
+   }
+  },
+  "Bosenitz": {
+   "km": 2.04,
+   "from_m": 253.8,
+   "to_m": 239.9,
+   "ground_rises_against_it_m": 4.4,
+   "lowered_or_raised_m": {
+    "median": 0.8,
+    "p95": 2.8,
+    "most_cut": 5.7,
+    "most_filled": 0.5
+   }
+  },
+  "Ricka": {
+   "km": 8.66,
+   "from_m": 256.3,
+   "to_m": 213.4,
+   "ground_rises_against_it_m": 5.8,
+   "lowered_or_raised_m": {
+    "median": 0.6,
+    "p95": 3.6,
+    "most_cut": 8.2,
+    "most_filled": 0.1
+   }
+  },
+  "Pratzen": {
+   "km": 3.17,
+   "from_m": 253.8,
+   "to_m": 209.8,
+   "ground_rises_against_it_m": 0.5,
+   "lowered_or_raised_m": {
+    "median": 0.9,
+    "p95": 2.8,
+    "most_cut": 3.6,
+    "most_filled": -0.1
+   }
+  },
+  "Blasowitz": {
+   "km": 3.09,
+   "from_m": 248.0,
+   "to_m": 222.6,
+   "ground_rises_against_it_m": 0.5,
+   "lowered_or_raised_m": {
+    "median": 0.6,
+    "p95": 2.1,
+    "most_cut": 7.1,
+    "most_filled": -0.0
+   }
+  },
+  "Krzenowitz": {
+   "km": 4.55,
+   "from_m": 207.6,
+   "to_m": 197.9,
+   "ground_rises_against_it_m": 3.0,
+   "lowered_or_raised_m": {
+    "median": 0.3,
+    "p95": 1.6,
+    "most_cut": 3.1,
+    "most_filled": -0.0
+   }
+  }
+ },
+ "meres": {
+  "Satschan": {
+   "level_m": 188.5,
+   "ha": 169,
+   "islands": 0,
+   "points": 83,
+   "deepest_m": 3.7
+  },
+  "Menitz": {
+   "level_m": 186.0,
+   "ha": 550,
+   "islands": 3,
+   "points": 213,
+   "deepest_m": 4.6
+  }
+ },
+ "kobelnitz_outline_ground_m": {
+  "lowest": 205.4,
+  "p10": 205.8,
+  "median": 206.9,
+  "p90": 207.8,
+  "highest": 209.3
+ },
+ "kobelnitz_ground_inside_m": {
+  "lowest": 203.8,
+  "median": 205.8,
+  "highest": 207.1
+ },
+ "kobelnitz_level_m": 206.4,
+ "changed_from_the_laser_ground": {
+  ">1 m, km2": 13.1,
+  ">3 m, km2": 2.1,
+  "most, m": 20.5
+ },
+ "grid": {
+  "nodes": [
+   451,
+   389
+  ],
+  "step_m": 50.6,
+  "characters": 178859,
+  "escapes": 1710,
+  "lowest_m": 181.4,
+  "highest_m": 442.8
+ },
+ "anchors": {
+  "telnitz": {
+   "sourced_m": 195,
+   "laser_10m": 197.0,
+   "drawn": 195.2
+  },
+  "sokolnitz": {
+   "sourced_m": 207,
+   "laser_10m": 201.0,
+   "drawn": 200.8
+  },
+  "kobelnitz": {
+   "sourced_m": 211,
+   "laser_10m": 209.4,
+   "drawn": 206.6
+  },
+  "puntowitz": {
+   "sourced_m": null,
+   "laser_10m": 222.8,
+   "drawn": 222.7
+  },
+  "schlapanitz": {
+   "sourced_m": null,
+   "laser_10m": 220.0,
+   "drawn": 218.1
+  },
+  "girzikowitz": {
+   "sourced_m": null,
+   "laser_10m": 229.6,
+   "drawn": 230.0
+  },
+  "bosenitz": {
+   "sourced_m": 257,
+   "laser_10m": 253.1,
+   "drawn": 251.5
+  },
+  "blasowitz": {
+   "sourced_m": null,
+   "laser_10m": 237.0,
+   "drawn": 235.7
+  },
+  "holubitz": {
+   "sourced_m": null,
+   "laser_10m": 236.4,
+   "drawn": 237.0
+  },
+  "pratzen": {
+   "sourced_m": null,
+   "laser_10m": 247.0,
+   "drawn": 246.9
+  },
+  "krzenowitz": {
+   "sourced_m": null,
+   "laser_10m": 203.5,
+   "drawn": 202.2
+  },
+  "austerlitz": {
+   "sourced_m": null,
+   "laser_10m": 208.5,
+   "drawn": 208.1
+  },
+  "augezd": {
+   "sourced_m": 195,
+   "laser_10m": 192.1,
+   "drawn": 191.8
+  },
+  "satschan": {
+   "sourced_m": null,
+   "laser_10m": 194.2,
+   "drawn": 193.9
+  },
+  "menitz": {
+   "sourced_m": null,
+   "laser_10m": 191.3,
+   "drawn": 190.3
+  },
+  "hostieradek": {
+   "sourced_m": null,
+   "laser_10m": 200.1,
+   "drawn": 200.7
+  },
+  "turas": {
+   "sourced_m": null,
+   "laser_10m": 229.6,
+   "drawn": 229.6
+  },
+  "krug": {
+   "sourced_m": null,
+   "laser_10m": 280.4,
+   "drawn": 279.6
+  },
+  "rausnitz": {
+   "sourced_m": null,
+   "laser_10m": 235.3,
+   "drawn": 235.0
+  },
+  "kowalowitz": {
+   "sourced_m": null,
+   "laser_10m": 253.4,
+   "drawn": 252.5
+  },
+  "pratzeberg": {
+   "sourced_m": 324,
+   "laser_10m": 323.3,
+   "drawn": 323.1
+  },
+  "vinohrady": {
+   "sourced_m": 294,
+   "laser_10m": 295.2,
+   "drawn": 294.0
+  },
+  "zuran": {
+   "sourced_m": 290,
+   "laser_10m": 281.8,
+   "drawn": 284.2
+  },
+  "santon": {
+   "sourced_m": 296,
+   "laser_10m": 294.7,
+   "drawn": 296.0
+  },
+  "vinocol": {
+   "sourced_m": null,
+   "laser_10m": 277.7,
+   "drawn": 277.7
+  },
+  "chapel": {
+   "sourced_m": null,
+   "laser_10m": 242.9,
+   "drawn": 243.4
+  },
+  "posthouse": {
+   "sourced_m": null,
+   "laser_10m": 273.6,
+   "drawn": 272.3
+  }
+ }
+}

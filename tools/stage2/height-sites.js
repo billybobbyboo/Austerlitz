@@ -2,13 +2,13 @@
 /* Stage 2 Part A, section A: every call of the height functions in the bundled sources.
    node tools/stage2/height-sites.js [--json out.json]
    Parses each bundled source with acorn and lists every call to height(), hAt(), groundY(), groundYFast() (since 8F's prerequisite 2),
-   localHeight(), regionalLevel() and gridAt(gridH, ...) with file, line and the enclosing
+   localHeight() and gridAt(gridH, ...) with file, line and the enclosing
    top-level (and innermost named) function. The classification (model or presentation) is
    made by hand in docs/STAGE2_SPEC.md §A; this script only finds the sites, so that the
    inventory can be re-checked and 2B's guard can be tested against it. */
 const fs=require("fs"), path=require("path"), acorn=require("acorn");
 const ROOT=path.resolve(__dirname,"..",".."), FILES=["world.js","symbols.js","app.js","analysis.js","data.js","geo.js"];
-const NAMES=new Set(["height","hAt","groundY","groundYFast","localHeight","regionalLevel"]);   /* groundYFast since 8F's prerequisite 2: groundY on a compact copy */
+const NAMES=new Set(["height","hAt","groundY","groundYFast","localHeight"]);   /* groundYFast since 8F's prerequisite 2: groundY on a compact copy */
 const rows=[];
 for(const f of FILES){
   const src=fs.readFileSync(path.join(ROOT,f),"utf8");
@@ -42,6 +42,9 @@ const CLASS={
      ground, are re-framed from it; the ground mesh is built on the model surface (land cover, the elevation tint and
      the going classes are read from it) and then drawn at the display factor by scaleGround. Since roadmap step 1 (T-2)
      those lines are groundGeometry, which buildWorld calls (the same site, moved unchanged) */
+  /* January 2027, the real ground: the streams' level under the land and the height above it, read by the land cover; the ice's edge laid on the drawn ground, and
+     the self-test's reading of it */
+  "world.js:buildFloor":"model","world.js:localHeight":"model","world.js:layMere":"presentation","world.js:meshHeight":"presentation","app.js:extrasChecks > edgeLow":"test",
   "world.js:displayHeight":"model","world.js:authoredLift":"model","world.js:groundGeometry":"model",
   "world.js:groundY":"presentation","world.js:ribbon":"presentation","world.js:mereLevel":"presentation",
   "world.js:buildSettlements":"presentation","world.js:buildWoods":"presentation",
@@ -117,7 +120,7 @@ const CLASS={
      arrows' cap, each casing's two edges draped on the drawn ground and projected, and the ribbons laid again on it; the self-test's checks of
      both (its eye at Puntowitz on the drawn ground, a strip's breadth on screen at its lift, the outlines' bands projected at their lift) */
   "app.js:outlineReach":"presentation","app.js:capFactors > len":"presentation","app.js:ribbonRelayout":"presentation",
-  "app.js:arrowChecks":"test","app.js:arrowChecks > lowView":"test","app.js:arrowChecks > clear":"test","app.js:arrowChecks > behindView":"test","app.js:arrowChecks > sp2":"test",
+  "app.js:arrowChecks":"test","app.js:arrowChecks > lowView":"test","app.js:arrowChecks > clear":"test","app.js:arrowChecks > selfHid":"test","app.js:arrowChecks > behindView":"test","app.js:arrowChecks > sp2":"test",
   "app.js:kitDayChecks > hiddenFrom":"test","app.js:kitDayChecks > sp":"test",
   /* Stage 8, implementation PR 8E (decision 244 (a)): the slopes of the drawn ground under each animated man's or horse's feet (chords ahead
      and behind, fore and hind), which the gait's hook plants the feet on */
