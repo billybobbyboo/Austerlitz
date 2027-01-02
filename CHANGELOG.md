@@ -2,7 +2,7 @@
 
 ## 2027-01 · The Goldbach on its true course, and the Kobelnitz pond ("The streams' true courses", step one; a data task)
 
-**Status: #149.** It starts from `main` with #147 merged (`5863793`). The owner's eight decisions of 1 January 2027, under the table of section 12 of `docs/streams-evidence/README.md`; nothing of step two (the side brooks) or of the Littawa. The evidence is `docs/goldbach-2027-01/` (its README has each table in full), the readings register section S22 and the new S23. **Every reading was made by a machine reader; for 1805 the course is an inference**, strong for the banks, weaker for each bend.
+**Status: #149.** It starts from `main` with #147 merged (`5863793`); `main` with #148 (`7181895`) is merged in. The owner's eight decisions of 1 January 2027, under the table of section 12 of `docs/streams-evidence/README.md`; nothing of step two (the side brooks) or of the Littawa. The evidence is `docs/goldbach-2027-01/` (its README has each table in full), the readings register section S22 and the new S23. **Every reading was made by a machine reader; for 1805 the course is an inference**, strong for the banks, weaker for each bend.
 
 **What a visitor sees.** The Goldbach comes in from the north edge west of the Santon, winds past Girzikowitz, Puntowitz and Kobelnitz on their west and past Telnitz's north-west, and ends at the Menitz mere instead of the Satschan mere. Those four villages stand east of it, Sokolnitz and its castle west, as on the maps of 1764-83 and 1825-26; until now three of the four stood on the wrong bank. West of Kobelnitz lies its pond, frozen.
 
@@ -38,6 +38,7 @@
 - `css-test.js`'s pin on the ribbons' winding now also asks that a folded triangle be left out: where the brook bends sharper than it is drawn wide, a fold on the inside of the bend showed as a black speck.
 - **The negative controls** (`tools/goldbach/mutate.js`, `mutations.json`): the tree as it is passes; the old line, the relief without its new fit (7.5 m), the houses on any free ground (65 across), the pond without its ice, its ice too high, and each of the two key rows as they were: each fails with its own message.
 - **A pinned number moved, on the owner's word of 2 January 2027** ("Go with your recommendations for all 3"): `css-test.js`, the Satschan mere's level number -3.85 to -4.64. Cause: the old brook's cut held that ice down; with the new number it stays at the height it had, 177.7 m.
+- **Two recorded counts moved, on the same word**: the self-test's `WOODS8E`, village trees 180 to 177 and stream scrub 205 to 195. Cause: three of Kobelnitz's trees stood where the pond now lies; the bank scrub follows the new course, and that of the brook removed is gone. GitHub's count on the first build, the same here on it and on this one.
 - **Verified here**: `npm test`'s nine suites and its guards, `check:data` (all 150 declarations identical to the new reference), `check:chronology` (0 errors, 0 findings), `check:baseline`.
 - **One recorded number moved, on the owner's word of 2 January 2027**: in `redteam.js`, `KNOWN_WARN`, the acknowledged warning "cavalry mean rate 1.39 is not above infantry 1.66" now reads 1.65. Cause: Vandamme reaches phase 3 six minutes sooner, so his march to the Old Vineyards, still due at 09:30, is slower (2.33 km/h, was 3.21).
 - **To come, on GitHub's pinned browser**: `check:contrast`, `check:selftest` and the full visual check on this exact build. Recorded counts that the moved ground and scrub change are not moved without the owner's word.
@@ -47,7 +48,28 @@
 - **Historical**: everything above for 1805; the two low reaches (by the mill north of Girzikowitz, by Menitz); the pond's size (49 ha in 1825, about 20 and 6 in 1764-83); how wet any bottom was.
 - **Implementation choices**: the joints; the pond's ice, which on the landscape ends inside the outline by 46 m at the median and 138 at most; the bed by Telnitz and Menitz 3 to 6 m above the elevation data, because the Menitz mere is drawn about 7 m too high; the hills north of map y 80, never fitted.
 
-**Build**: `austerlitz-command-map.html` 3,644,917 bytes, md5 `373d2c020b7182e790ddc0f30b53e8af`; `check:baseline` moved to it, `check:data`'s reference to `archive/goldbach-373d2c02.html`. Pictures before and after: `docs/goldbach-2027-01/fig/`.
+**Build**: `austerlitz-command-map.html` 3,645,817 bytes, md5 `285ea9f9856673d4144f14811dda2922`; `check:baseline` moved to it, `check:data`'s reference to `archive/goldbach-285ea9f9.html`. Pictures before and after: `docs/goldbach-2027-01/fig/`.
+
+## 2027-01 · Four more texts that gave away an order: the words of 04:00 under "Whose eyes?"
+
+**Status: #148.** It starts from `main` with #147 merged (`5863793`) and finishes what that entry left for the owner, whose word is of 2 January 2027: "Yes, withhold both 04:00 texts after the merge", and "Yes" to the two found after it. **No data changes**: the texts stand in `data.js` as they were, `check:data`'s reference stays `archive/release-audit-5b60c729.html`, and with everyone's eyes 1,160 cards and dossiers (every formation, every half hour) are the same as `main`'s.
+
+Under the other side's reading these four now give way to "Its orders are not shown under this reading.", on the card and under "Now" in the full dossier. In "What changed", where a row names nobody, they fall under the list's one "Not known to ...".
+
+| whose words of 04:00 | what they gave away | clocks at which the other side's card gave them, was | is |
+|---|---|---|---|
+| Napoleon's headquarters | "The dispositions call his marshals to his bivouac for the morning's orders" | 16 (07:25-08:40) | 0 |
+| Allied headquarters | "The emperors join the 4th Column on the plateau about 08:30-09:00", a move to come | 16 (07:25-08:40) | 0 |
+| Liechtenstein's cavalry | "must ride north-west across the army's line of march", a move to come | 48 (04:00-07:55) | 0 |
+| Russian Guard infantry | "The disposition orders it at daybreak to the position behind Blasowitz and Kruh ..." | 78 (04:00-10:25) | 0 |
+
+(Every five minutes.) The sentence replaces the whole text, so where the troops camped goes with it; the map and the card still show where they stand.
+
+- **A correction.** #147 said that only the two headquarters' texts were left. That was wrong: no list of them had been made. This time every act that a headquarters can read was listed over the whole day, 103 of them, and read one by one. What is left tells what a troop is doing, sometimes with how long it lasts or what a source has follow: `docs/eyes-2027-01/README.md`, "Left open".
+- **The change** is four names in `ORDER_ACTS` (`app.js`), and the same four in the checks that hold the list: two dry runs and the known enemy's act in `runtime-test.js`, and the live block `eyes`. Each has a negative control of its own in `tools/post-audit/eyes-mutate.js`, in both sets.
+- **Verified** (Chromium 159 here): `npm test` (all nine suites), `check:data` (143 of 143 identical), `check:chronology` (0 errors), `check:baseline` (moved to this build), the whole block `eyes` on a desktop's page and a phone's (of 390 enemy cards and dossiers at the phases' starts 13 withhold an order, none tells one), and the five negative controls on orders, on the page and headless: each of the four names taken off the list alone fails, and so does the whole rule put back. The other controls of that script guard lines not touched here and were not run again.
+- **Not verified**: no person has read it in use; no real phone, Safari or screen reader. `check:contrast`, `check:selftest` and the full visual check are GitHub's to decide.
+- **Build**: `austerlitz-command-map.html` 3,612,205 bytes, md5 `85d93814c4f232722ce6d8c8269ca233`.
 
 ## 2027-01 · What a headquarters can know: "Whose eyes?" no longer says "Not known" and then tells
 

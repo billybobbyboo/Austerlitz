@@ -15168,8 +15168,10 @@ function readUnknown(){ return LABELS.reading.unknown.replace("%r",EYES.LABEL[co
 function isFoe(id){ var f=FORMATIONS[id]; return commandView!=="none"&&!!f&&sideOfNation(f.nation)!==commandView; }
 function moveAhead(id){ var L=isFoe(id)&&FORMATIONS[id].track?legAt(id,clock):null; return !!(L&&L.b&&L.w&&clock<L.w[0]-1e-9); }
 function eventAhead(e){ return commandView!=="none"&&!!e&&e.side!==commandView&&clock<evWindow(e)[0]-1e-9; }
-/* the three acts whose words are an order, by formation and phase (the owner's word of 1 January 2027): Napoleon's at 08:45 and 12:45, Kutuzov's at 08:45 */
-var ORDER_ACTS={"gqg@3":1,"gqg@7":1,"ahq@3":1};
+/* the acts whose words hold an order or a move to come, by formation and phase: Napoleon's at 08:45 and 12:45, Kutuzov's at 08:45 (the owner's word of 1 January 2027); four
+   of the words of 04:00 (the owner's word of 2 January): both headquarters', which stand until 08:45 (the marshals called for the morning's orders; the emperors with the 4th Column
+   about 08:30-09:00), Liechtenstein's until 08:00 ("must ride north-west") and the Russian Guard infantry's until 10:30 (what the disposition orders it) */
+var ORDER_ACTS={"gqg@0":1,"gqg@3":1,"gqg@7":1,"ahq@0":1,"ahq@3":1,"lich@0":1,"rg_inf@0":1};
 function orderAct(id,ph){ return isFoe(id)&&ORDER_ACTS.hasOwnProperty(id+"@"+ph); }
 function eventHidden(e){
   if(commandView==="none"||!e||e.side===commandView) return false;
@@ -27528,7 +27530,10 @@ var AUSTERLITZ_DEBUG=(function(){
            stream:202}, in 8J {wood:409, village:184, conifer:287, edge:244, stream:229, garden:12}. The triangles a tree stay 8E's (KIT8E) */
         /* the final audits' Stage 6, WP-10 (CL-VIS-02; owner decision 313, 9 November 2026): village 184 to 180 and stream 222 to 205, the four village trees
            and seventeen bank bushes inside the Satschan mere's drawn disc no longer drawn (every other tree and bush as before) */
-        var WOODS8E={wood:357, village:180, conifer:229, edge:205, stream:205, garden:12}, KIT8E={broad:[560,380,560,380], conifer:[62,41], scrub:360};
+        /* January 2027, the Goldbach redrawn ("The streams' true courses", step one): village 180 to 177 and stream 205 to 195, on the owner's word of 2 January 2027 ("Go with
+           your recommendations for all 3"). Three of Kobelnitz's ten trees stood where its pond now lies, and none is drawn on ice; the bank scrub follows the new course, and that
+           of the brook removed (BROOKS[3]) is gone. GitHub's count on 4443b804 (Chromium 141), the same here on that build and on this one */
+        var WOODS8E={wood:357, village:177, conifer:229, edge:205, stream:195, garden:12}, KIT8E={broad:[560,380,560,380], conifer:[62,41], scrub:360};
         var dBad=[], kit=treeKit(), tri=function(g){ return (g.index?g.index.count:g.attributes.position.count)/3; }, K={wood:0,village:0,edge:0,stream:0,conifer:0,garden:0};
         world.trees.children.forEach(function(im){ (im.userData.kinds||[]).forEach(function(k){ K[k]++; }); if(im.material.side!==THREE.DoubleSide) dBad.push("a deciduous habit not drawn on both faces"); if(!im.castShadow) dBad.push("a deciduous habit casts no shadow"); });
         world.conifers.children.forEach(function(im){ K.conifer+=(im.userData.kinds||[]).length; });

@@ -29,7 +29,8 @@ node tools/post-audit/eyes-mutate.js --set live|css|runtime     the negative con
 ## Left open
 
 - **The names on lines and group arrows** (F-19; decision 312 (a)): at 04:00 the Allied map still writes "Soult's assault · Legrand", and Napoleon's map draws the four ordered Allied routes by name. The owner's to look at again.
-- **Two more acts that hold an order or a coming move** (found while checking this pull request, not among the three the owner agreed, so left as they were): each headquarters' words of 04:00 stand on its
-  card until 08:45, and the other side knows it from 07:25. Napoleon's say that the dispositions call his marshals "for the morning's orders"; Kutuzov's that "the emperors join the 4th Column on the plateau
-  about 08:30-09:00", which is his enemy's next move an hour early. Adding them is one line (`ORDER_ACTS` in `app.js`: `gqg@0`, `ahq@0`). The owner's to decide.
+- **Four more acts that held an order or a coming move** are withheld since #148, on the owner's word of 2 January 2027: the words of 04:00 of both headquarters, of Liechtenstein's cavalry and of the
+  Russian Guard infantry. This page named only the first two; the other two were found by listing every act a headquarters can read, over the whole day.
+- **Acts that tell how long something lasts, or what a source has follow**, are left: they say what the troop is doing, in the account's words. Kutuzov's from 12:45 on ("until half past three in his report"),
+  Kamensky's then, the Russian Guard's at dusk ("almost until midnight"), Dokhturov's at dusk ("march on through the night"), and Bagration's at dawn, by the post house "from which Stutterheim has him advance".
 - No person has read the new wording in use.
