@@ -35,7 +35,7 @@ The owner's iPhone, Safari 26.6.1, on `main`'s page of that day (3,612,205 bytes
 
 **1. Where the phone is slow, it is the phone and not the view.** Ten of the ordinary route's 22 views fell under 55 frames a second in one of the two runs, and none in both; every view held 59 or more in at least one. By the rule of 28 December (slow in one order only is the running time, slow in both is the view) no view is too heavy. The phone slowed more than once in each run, at other views each time, and everything slowed with it: in such a spell the Overview's frame took 25.5 ms against 9.5, and the Overview held still needed 13 ms of script against 4.
 
-That answers what `docs/pr2-clean-ground/device/README.md` left open: Play holds 59.6 frames a second at half speed and 59.3 at 4x when the phone is not slowed. Whether the phone was cool is not in the reports, and the owner has not said.
+That answers what `docs/pr2-clean-ground/device/README.md` left open: Play holds 59.6 frames a second at half speed and 59.3 at 4x when the phone is not slowed. The phone was cool and in the shade for both runs (the owner's word), so it slows in a few minutes of steady drawing even then; what slows it is not in the reports.
 
 **2. At its normal speed the phone draws a frame in 7 to 10 ms**, of the 16.7 it has at 60 a second. In the two Overviews the ground and the rest of the world take about a third to two fifths each; at 1x, on the paper map and at eye level the ground takes two fifths to a half and the rest of the world next to nothing. The effects' passes cost nothing that could be measured, half a millisecond at most. Roughly: see 3.
 

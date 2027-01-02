@@ -9,7 +9,7 @@
 - **The check fails in 5 of the 14 views**: the draw calls and triangles add up exactly, the milliseconds come out up to 1.3 ms short. The tolerance is not moved and those views are marked as failed, so the table is not yet to be held against the track's budget. Why is an inference only (the chip works on two parts at once, or drawing anything has a price of its own); the desktop, which can be measured both ways, decides it.
 - **Found beside it**: the second run drew a picture of 402 x 874 in a window of 402 x 714. Not explained, and not looked into here.
 - **Verified**: both reports are whole (`route-check.js`), and each text is the route's own of its data, character for character; the build is byte for byte `main`'s; `npm test`, `check:data`, `check:chronology` and `check:baseline` pass.
-- **Not verified**: whether the phone was cool, which the reports do not record. No desktop or laptop run yet.
+- **Not verified**: what slows the phone. It was cool and in the shade for both runs, by the owner's word. No desktop or laptop run yet.
 - **Build**: `main`'s, unchanged, `austerlitz-command-map.html` 3,612,205 bytes, md5 `85d93814c4f232722ce6d8c8269ca233`.
 
 ## 2027-01 · What each part of a frame costs: the measuring tools, before the land is redrawn (tools and documents only)
