@@ -1,5 +1,37 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · One wood with a source: the seven others go, and the pheasantry has no firs (a data task)
+
+**Status: #154.** It starts from `main` with #149 merged (`966ac53`). PR 11 of `docs/ui-ux-audit-2026-12-31-dcf01b4/GRAPHICS.md` (F-43, F-44), on the reading of #145 (`docs/pr11-woods-evidence/README.md`, register section S21). The owner's word of 1 January 2027: "Agree, remove all seven woods" and "Yes, draw the pheasantry without firs".
+
+**Three guarded declarations changed**
+
+- **`WOODS` (`world.js`)**: was eight woods, is one, the Sokolnitz pheasantry. Gone are seven that named no source, 4.97 km² as drawn:
+
+  | wood | was | what the maps show there | readings |
+  |---|---|---|---|
+  | Raigern woods | c [76,396] | open in 1764-83 | S21.1, S21.12 |
+  | copse west of the plateau | c [229,253] | open slope, two ponds and a brook in 1764-83; arable and meadow in 1825 | S21.2, S21.14 |
+  | copse behind the Santon | c [235,64] | vines with trees, and houses, in 1764-83; ploughland in 1826 | S21.3, S21.15 |
+  | east of Krzenowitz | c [461,151] | slope and meadow in 1764-83; arable and meadow in 1836-52 | S21.4, S21.8 |
+  | below the Menitz mere | c [198,478] | open, loose trees, in 1764-83; arable in 1836-52 | S21.5, S21.9 |
+  | far east | c [611,305] | nine tenths open at both dates; the edge of a great wood at its south-east corner | S21.6, S21.10 |
+  | south-east | c [394,423] | open ground and meadow in 1764-83; arable in 1836-52 | S21.7, S21.11 |
+
+  That none stood in 1805 is an inference from the dates on either side; for Raigern's, from the earlier side alone. **The pheasantry's share of conifers** was 0.12, and the code drew a third (15 of 46), because `woodsPlan` never went under 28%; it is 0, and the code draws what the data say. Why: the one book read (Wolny, 1837) names many horse chestnuts and no conifer (S21.20). That is an inference from a book's silence, thirty years later. The wood now names its map (`src`, `at`) and its reading (`rd`).
+- **`SOURCE_NOTE.body[4]` (`data.js`)**: gains two sentences, on the one wood drawn and why its trees are broadleaved, and on the three woods that the accounts name by Bosenitz, at Turas and left of Sokolnitz, which are not drawn because their outlines are not known (S21.18).
+- **`STATEMENT_CLAIMS` (`narrative.js`)**: that paragraph's claim, its hash and four readings (Wolny, Schönhals, the disposition in the *Materialien*, Friant's report).
+
+**What did not move** (`tools/post-audit/woods-compare.js`, against the build before): the buildings of 19 of the 20 places, to the last coordinate; the villages' 177 trees and the garden's 12; the 195 bushes along the streams, which now start from a recorded state of their own (`WOODS_RS.banks`) and no longer depend on which woods are drawn; where every formation stands and who knows whom, in both readings, every ten minutes; `check:chronology`. The ground under the seven woods is now field, meadow or road, 1,235 of 102,641 points compared. The villages' trees keep their places and sizes, not their turn and habit.
+
+**One place did move: Menitz.** #149 laid it out again round the wood that stood below its mere. With that wood gone, two of its seven farmsteads stand a little elsewhere, and one of them gains its range along the street (12 parts to 13, nine the same). The plan for this pull request asked for no building to move. The layout is this map's convention, and the other way was to keep room for a wood that has no source.
+
+- **The recorded counts of trees** (`WOODS8E` in the self-test and `css-test.js`): on the owner's word of 2 January 2027 ("Yes"), wood 357 to 46, conifer 229 to 0, edge 205 to 16; village 177, stream 195 and garden 12 as #149 left them. On the same word the floor under the self-test's check that no tree or bush stands on the ice, which keeps it from passing on an empty list, goes from 1,000 to 400: the map had 1,175 trees and bushes and has 446.
+- **The checks.** `test.js` holds every wood to an outline, a map of the table of works and a reading of a register, and the code to the declared share; `runtime-test.js` counts the conifers drawn against those declared. Its older check demanded that conifers be drawn at all: it now demands that the kit keep both and that they stand where a wood declares some and nowhere else. `tools/post-audit/woods-mutate.js` breaks each rule on a copy: five, all failing as they must.
+- **Verified** (Chromium 159 here): `npm test` (all nine suites), `check:chronology` (0 errors), `check:baseline` (moved to this build), `check:data` (against the build before, `archive/goldbach-89d62a16.html`, these three declarations of 151 changed and no other; 151 of 151 against the new reference, `archive/woods-69bbe604.html`), the fixed view `overview-field` within its limits, and the negative controls. The self-test was run on this change laid on `main` before #149: it broke nothing of the woods' but the four numbers above. Two faults of Chromium 159 that the December audit recorded on the unchanged map (the label tiers' casing; the page lost in the motion block) stopped it there.
+- **Not verified**: no person has read any of the maps or the book; no real phone or other device. `check:contrast`, `check:selftest` and the full visual check are GitHub's to decide.
+- **Build**: `austerlitz-command-map.html` 3,649,756 bytes, md5 `69bbe604612bcbc11b325e72c8b8bb03`. Pictures before and after: `docs/pr11-woods/README.md`.
+
 ## 2027-01 · The Goldbach on its true course, and the Kobelnitz pond ("The streams' true courses", step one; a data task)
 
 **Status: #149.** It starts from `main` with #147 merged (`5863793`); `main` with #148, #151 and #150 (`a5857ea`) is merged in. The owner's eight decisions of 1 January 2027, under the table of section 12 of `docs/streams-evidence/README.md`; nothing of step two (the side brooks) or of the Littawa. The evidence is `docs/goldbach-2027-01/` (its README has each table in full), the readings register section S22 and the new S23. **Every reading was made by a machine reader; for 1805 the course is an inference**, strong for the banks, weaker for each bend.
