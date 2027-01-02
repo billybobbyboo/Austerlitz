@@ -1,5 +1,17 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · What a frame costs on the iPhone: two runs, and the parts that do not add up (documents only)
+
+**Status: #PRNUM.** It starts from `main` with #150 merged (`a5857ea`). The owner's first two reports by `docs/pr17-measure/PROTOCOL.md`, filed as pasted in `docs/pr17-measure/runs/` and read in the README beside it. Nothing else changes: the page, its sources, the tools, the tolerance, every limit and every recorded number are as they were. The desktop's and the laptop's tables stay empty.
+
+- **Where the phone is slow, it is the phone and not the view.** Ten of 22 views fell under 55 frames a second in one of the two orders, none in both, and every view held 59 or more in at least one. That answers the question left open on 28 December: Play holds 59.6 at half speed and 59.3 at 4x when the phone is not slowed.
+- **At its normal speed the phone draws a frame in 7 to 10 ms**, of the 16.7 it has. In the two Overviews the ground and the rest of the world take about a third to two fifths each; at 1x, on the paper map and at eye level the ground takes two fifths to a half. The effects' passes cost half a millisecond at most.
+- **The check fails in 5 of the 14 views**: the draw calls and triangles add up exactly, the milliseconds come out up to 1.3 ms short. The tolerance is not moved and those views are marked as failed, so the table is not yet to be held against the track's budget. Why is an inference only (the chip works on two parts at once, or drawing anything has a price of its own); the desktop, which can be measured both ways, decides it.
+- **Found beside it**: the second run drew a picture of 402 x 874 in a window of 402 x 714. Not explained, and not looked into here.
+- **Verified**: both reports are whole (`route-check.js`), and each text is the route's own of its data, character for character; the build is byte for byte `main`'s; `npm test`, `check:data`, `check:chronology` and `check:baseline` pass.
+- **Not verified**: whether the phone was cool, which the reports do not record. No desktop or laptop run yet.
+- **Build**: `main`'s, unchanged, `austerlitz-command-map.html` 3,612,205 bytes, md5 `85d93814c4f232722ce6d8c8269ca233`.
+
 ## 2027-01 · What each part of a frame costs: the measuring tools, before the land is redrawn (tools and documents only)
 
 **Status: #150.** It starts from `main` with #147 merged (`5863793`); `main` with #148 (`7181895`) and #151 (`28893de`) is merged in. Step 1 of PR 17 of `docs/ui-ux-audit-2026-12-31-dcf01b4/GRAPHICS.md`, and nothing else. The page, its sources, the data, the tests, every limit and every recorded number are as they were. **No real machine is measured yet**: the tables for the owner's iPhone, desktop and laptop stand empty in `docs/pr17-measure/README.md` until the reports are here. What to run: `PROTOCOL.md` beside it, whose addresses open only once this is merged.
