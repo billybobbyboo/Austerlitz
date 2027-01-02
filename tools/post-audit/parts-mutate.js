@@ -5,7 +5,7 @@
    lost or counted twice is more than the tolerance, which is worked out here beforehand. Where it is less than that in every view the line says NOT SEEN: that is
    the limit of a sum in time; a part lost whole is given away by its draw calls and by having no time at all.
    With --live (about four minutes of software drawing): copies of the route itself (tools/step6/perf-route.js), each broken in one way, run on the page.
-   Never beside another browser check.   node tools/post-audit/parts-mutate.js [--live]   Exit 1 if anything is not as expected */
+   Never beside another browser check.   node tools/post-audit/parts-mutate.js [--live [--only <words of a name>]]   Exit 1 if anything is not as expected */
 "use strict";
 const fs=require("fs"), os=require("os"), path=require("path"), vm=require("vm"), cp=require("child_process"), ROOT=path.resolve(__dirname,"..","..");
 const SRC=fs.readFileSync(path.join(ROOT,"tools","step6","perf-route.js"),"utf8"), box={console:{log(){},error(){}}}; vm.createContext(box); vm.runInContext(SRC,box);
@@ -42,9 +42,10 @@ if(!process.argv.includes("--live")){
     {name:"the ground's draws in no query", way:"timer", rep:[W,'if(off[k]) return; if(k==="ground") stop(); else enter(k); cur="world"; }'], word:"the parts miss the whole frame by"},
     {name:"the ground's draws not counted", way:"timer", rep:['if(N){ N[k][0]+=ri.calls-c;','if(N&&k!=="ground"){ N[k][0]+=ri.calls-c;'], word:"draw calls"},
     {name:"the route as it is", way:"switch", rep:null},
-    {name:"the ground off takes the woods and houses with it", way:"switch", rep:[W,'if(off[k]||(off.ground&&obj.isInstancedMesh)) return; enter(k); cur="world"; }'], word:"draw calls"},
+    {name:"the ground off takes every drawn line with it", way:"switch", rep:[W,'if(off[k]||(off.ground&&obj.isLine)) return; enter(k); cur="world"; }'], word:"draw calls"},
     {name:"the ground's depth stays on while the ground is off", way:"switch", rep:['if(off.ground){ GD.u.uGroundOn.value=0; return false; }',''], word:"draw calls went"}];
-  LIVE.forEach((L,i)=>{ let s=SRC; if(L.rep){ const n=s.split(L.rep[0]).length-1; if(n!==1){ say(false,L.way+", "+L.name,"NOT APPLIED ("+n+" times)"); return; } s=s.replace(L.rep[0],()=>L.rep[1]); }
+  const ONLY=(i=>i>0?process.argv[i+1]:null)(process.argv.indexOf("--only"));
+  LIVE.forEach((L,i)=>{ if(ONLY&&!(L.way+", "+L.name).includes(ONLY)) return; let s=SRC; if(L.rep){ const n=s.split(L.rep[0]).length-1; if(n!==1){ say(false,L.way+", "+L.name,"NOT APPLIED ("+n+" times)"); return; } s=s.replace(L.rep[0],()=>L.rep[1]); }
     const f=path.join(DIR,"route"+i+".js"), o=path.join(DIR,"live"+i+".json"); fs.writeFileSync(f,s);
     const r=cp.spawnSync("node",[path.join(ROOT,"tools","step6","perf-local.js"),"--way","paste","--device","iphone","--parts-only","--only","pratzen-low-1x","--parts",L.way,"--route",f,"--json",o],{encoding:"utf8",timeout:600000});
     if(r.status!==0){ say(false,L.way+", "+L.name,"the route did not run: "+(r.stdout+r.stderr).slice(-300)); return; }

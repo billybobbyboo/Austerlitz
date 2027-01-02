@@ -34,7 +34,7 @@ They need not be on one day. If you have time for only one run a machine, take A
 
 ## What to send back
 
-- The whole text of each report, from "Austerlitz step 6 frame-time route" to the end of the very long last line, with its name from the table. A desktop's is about 110,000 characters.
+- The whole text of each report, from "Austerlitz step 6 frame-time route" to the end of the very long last line, with its name from the table. It is long: a desktop's had 72,000 characters in December and has more now.
 - The laptop's model.
 - Anything that happened during a run: a notification, a fan, a dimmed screen, a warm phone.
 
