@@ -27,6 +27,18 @@
 - **Marches.** The movement audit: 0 findings. Kienmayer and Dokhturov cross 0.2 km of ice by the dam instead of 2.1 and 1.9.
 - **Speed.** A height costs a twenty-sixth of what it did (node, here); the ground's tables are made in a third of the time. The page grows by 180 KB.
 
+### The drawing made to fit the real ground (presentation only)
+
+The first self-test on this ground found these, and each is mended in the drawing, no limit touched:
+
+- **Roads and streams** (`ribbonSplit`): in the narrow northern valleys 62 edges of 257,000 cut under a fold of the ground at 4x, 710 at 10.33x. Each such edge gets a point on the ground at its middle; none is left, for 2% more points.
+- **The land cover's table** (`COVER_ML.near`): on the steeper slopes 1 node in 650 lay on the wrong side of a threshold and a meadow's edge 190 m out; now none of 250,000 tried, and the worst edge 13.7 m (the limit 20).
+- **The arrows**: the 16-pixel cap read every half unit and closed by more tries (21 px until then at 10.33x); a row every half unit (a ribbon straight between rows a unit apart left the ground's line).
+- **Follow** slows further where the target rides over a steep step (154 pixels a second at 10.33x until then, the cap 150).
+- **The ice**: its rimed margin as wide as each mere allows, so that the Satschan mere has its clear middle again; the margin and the shore band darker toward the shore, which now lies in the open. No conifer on the ice.
+- **Beyond the field** (`apronGeometry`, `height()`): the edge's hills and valleys ease out to 240 m over two kilometres, not ten, and the plain's mesh meets the field's own edge; until then each ran on as a streak to the horizon. No contour line and no marsh sign on the ice.
+- **The self-test's own set-ups**, where the scene moved from under them: Kienmayer's riders and Dokhturov's men are put on the ice to be judged there, since their marches by the dam now keep off it; the Santon's name is looked for from nearer; the twigs are judged on a tree with the fewest others behind it; the shore's light is measured without the arrows and the columns that now cross it.
+
 ### The checks
 
 - New in `terrain-test.js`: the heights held to the laser at 600 points, with a control that must fail; the two meres' shores on their level's line; the chapel's view of the ice in place of its view of the bed. The meres' check reads every edge of the real shores, islands too, and asks that the ice show over 0.8 of each mere. New in `geo-test.js`: the streams held to the courses read (the Littawa within 50 m, the others within 80), in place of the schematic Littawa's distance from Augezd's and Satschan's points. `css-test.js` holds the sources sheet to the survey office's name, the licence and "today's ground, not the ground of 1805".
@@ -45,7 +57,7 @@
 - **Historical**: everything above for 1805: the heights, every course, both meres' sizes and levels, the dam's place. The motorway, the railways, quarries and levelled fields of today are in the ground, softened.
 - **Implementation choices**: the 50 m step; the beds' depth and width; the dam's height; the beds under the ice; the churchyard's ground; the land cover's rule (on it meadow falls from 7.9% of the frame to 3.5).
 
-**Build**: `austerlitz-command-map.html` 3,832,772 bytes, md5 `c7cb7d23b46954bf2d58d3c9708711e9`; `check:baseline` moved to it. The reference build is frozen once the browser checks have passed.
+**Build**: `austerlitz-command-map.html` 3,840,058 bytes, md5 `58415c3a1cf947a395f730f8c11ba32d`; `check:baseline` moved to it. The reference build is frozen once the browser checks have passed. Pictures before and after: `docs/ground-2027-01/fig/`.
 
 ## 2027-01 · The Goldbach on its true course, and the Kobelnitz pond ("The streams' true courses", step one; a data task)
 

@@ -407,7 +407,7 @@ function height(x,z){
   var h=z0*(x0*a[r0+i0]+x1*a[r0+i]+x2*a[r0+i+1]+x3*a[r0+i3])+z1*(x0*a[r1+i0]+x1*a[r1+i]+x2*a[r1+i+1]+x3*a[r1+i3])+
          z2*(x0*a[r2+i0]+x1*a[r2+i]+x2*a[r2+i+1]+x3*a[r2+i3])+z3*(x0*a[r3+i0]+x1*a[r3+i]+x2*a[r3+i+1]+x3*a[r3+i3]);
   if(x>=-180&&x<=180&&z>=-155&&z<=155) return h;
-  var d=Math.hypot(Math.max(0,-180-x,x-180),Math.max(0,-155-z,z-155)); return h+(-0.5-h)*smoothstep(0,160,d);   /* beyond the field no relief is drawn (decision 80): its edge eases out to 240 m over ten kilometres */
+  var d=Math.hypot(Math.max(0,-180-x,x-180),Math.max(0,-155-z,z-155)); return h+(-0.5-h)*smoothstep(0,34,d);   /* beyond the field no relief is drawn (decision 80): its edge eases out to 240 m over two kilometres (over ten, each hill and valley of the edge ran on as a streak to the horizon) */
 }
 /* The streams' level under the land (model units): at each node of a coarse grid the beds' heights, the nearest counting most (the inverse fourth power of the
    distance), and how far the nearest lies. localHeight is then how high a point stands above its stream, on the scale the land cover's three thresholds were
@@ -450,6 +450,8 @@ function mereSd(m,x,z){
   var T=m.t||mereTable(m), fi=(x-T.x0)/T.s, fj=(z-T.z0)/T.s; if(fi<0||fj<0||fi>=T.nx-1||fj>=T.nz-1) return 9;
   var i=Math.floor(fi), j=Math.floor(fj), u=fi-i, v=fj-j, k=j*T.nx+i, a=T.a; return (a[k]*(1-u)+a[k+1]*u)*(1-v)+(a[k+T.nx]*(1-u)+a[k+T.nx+1]*u)*v;
 }
+/* is a point on a mere's ice, or within by units of it? */
+function onMere(x,z,by){ for(var i=0;i<MERE.length;i++) if(mereSd(MERE[i],x,z)<by) return true; return false; }
 /* The land-cover classifier: one definition, used by the terrain build and by the tests.
    ml is LOCAL relief, the height above the stream (localHeight): the thresholds are set on it.
    0 field, 1 meadow, 2 marsh, 3 water, 4 wood, 5 village, 6 vineyard, 7 track */
@@ -564,11 +566,12 @@ function gridAt(a,x,z){
    grid 44 m, bilinear on this grid 24.5 m (one island a centimetre of relief high), bicubic 7.2 m. So the
    grid is built coarse to fine: localHeight exactly every 1.0 unit; each node of the 0.5 and then the 0.25 lattice
    interpolated from the coarser one, and evaluated exactly where that value lies within COVER_ML.near of a threshold
-   (0.5, then 0.2). Every node then lies on the same side of every threshold as localHeight itself (checked against the
-   exact grid, all 1,809,801 nodes; tools/stage2/cover-2f.js), for 632,442 evaluations instead of 1.81 million.
+   (3, then 0.8; 0.5 and 0.2 on the fitted relief, whose slopes were gentler: on the real ground those put 1 node in 650 on the wrong side and the meadow's edge
+   190 m out). Every node then lies on the same side of every threshold as localHeight itself (250,000 nodes drawn at random, none wrong), for about 0.28
+   million evaluations instead of 1.81 million.
    drawnCover(x, z) is the same rule on the CPU, for what is placed by class (the trees and scrub of the woods, the paper
    map's woods). The going layer is not this: it stays per triangle, from FACE.cover and the model slope (decision 32). */
-var COVER_ML={step:0.25, nx:1449, nz:1249, x0:-181, z0:-156, near:[0.5,0.2], a:null, exact:0};   /* one node beyond the field all round */
+var COVER_ML={step:0.25, nx:1449, nz:1249, x0:-181, z0:-156, near:[3,0.8], a:null, exact:0};   /* one node beyond the field all round */
 function buildCoverMl(){
   var M=COVER_ML, nx=M.nx, nz=M.nz, a=new Float32Array(nx*nz), n=0, i, j;
   function exact(i,j){ n++; return localHeight(M.x0+i*M.step,M.z0+j*M.step); }
@@ -1497,6 +1500,27 @@ function clearViewshed(){ vsMask=null; vsOrigin=null; applyGround(); }
 var DRAPED=[], RIBBON_STEP=0.5;
 var RIBBON_W={land:{stream:0.5, road:0.5}, paper:{stream:0.5, road:0.5}};
 function ribbonWidth(D){ return D.base*RIBBON_W[DISPLAY.flat?"paper":"land"][D.group]; }
+/* January 2027, the real ground: in the narrow northern valleys a brook's ribbon lies over a steep foot, and there some of its edges, straight between two points on the ground, cut under
+   the fold between (62 edge midpoints of 257,000 at 4x, 710 at 10.33x). Each such edge gets a point at its middle, on the ground like every other, and both triangles on it are
+   divided there; again until no edge dips, six times at most. Read on the ground mesh at its full height (the largest factor), where a dip is deepest: what clears it there clears it at
+   every factor. A finer step everywhere would have needed 3.5 times the points and still left 180 */
+function meshHeight(x,z){ var s=displayScale(); return s>0?groundY(x,z)/s:0; }
+function ribbonSplit(C,N,idx,hw,lift){
+  var c=Array.prototype.slice.call(C), n=Array.prototype.slice.call(N), H=[], i;
+  function X(k){ return c[2*k]+n[2*k]*hw; } function Z(k){ return c[2*k+1]+n[2*k+1]*hw; }
+  function h(k){ if(H[k]===undefined) H[k]=meshHeight(X(k),Z(k)); return H[k]; }
+  for(var pass=0;pass<6&&displayScale()>0;pass++){ var mid={}, any=false, out=[];
+    var at=function(a,b){ var key=a<b?a+"_"+b:b+"_"+a; if(mid[key]!==undefined) return mid[key];
+      if(!(meshHeight((X(a)+X(b))/2,(Z(a)+Z(b))/2)+0.01>(h(a)+h(b))/2+lift)) return (mid[key]=-1);   /* divided only where it dips: on a ground with no heights, never */
+      var k=c.length/2; c.push((c[2*a]+c[2*b])/2,(c[2*a+1]+c[2*b+1])/2); n.push((n[2*a]+n[2*b])/2,(n[2*a+1]+n[2*b+1])/2); any=true; return (mid[key]=k); };
+    for(i=0;i<idx.length;i+=3){ var a=idx[i], b=idx[i+1], d=idx[i+2], p=at(a,b), q=at(b,d), r=at(d,a), m=(p>=0?1:0)+(q>=0?1:0)+(r>=0?1:0);
+      if(!m){ out.push(a,b,d); continue; }
+      if(m===3){ out.push(a,p,r,p,b,q,r,q,d,p,q,r); continue; }
+      while(p<0||(m===2&&r>=0)){ var t=a; a=b; b=d; d=t; t=p; p=q; q=r; r=t; }   /* turned, the winding kept: the one point on (a,b), or the two on (a,b) and (b,d) */
+      if(m===1) out.push(a,p,d,p,b,d); else out.push(a,p,d,p,b,q,p,q,d); }
+    idx=out; if(!any) break; }
+  return {c:new Float32Array(c),n:new Float32Array(n),idx:idx};
+}
 function ribbon(scene,pts,width,yoff,mat,store,kind,group,bank){
   pts=resample(pts,RIBBON_STEP);
   var wmax=width*Math.max(1,RIBBON_W.land[group],RIBBON_W.paper[group]), m=Math.max(1,Math.ceil(wmax/RIBBON_STEP)), nv=pts.length*(m+1);
@@ -1514,6 +1538,7 @@ function ribbon(scene,pts,width,yoff,mat,store,kind,group,bank){
      triangle faces down and is lit from below, a black speck on the water. Each lies over ground its neighbours cover, so it is left out */
   var hw=width*RIBBON_W.land[group]/2, X=function(i){ return C[2*i]+N[2*i]*hw; }, Z=function(i){ return C[2*i+1]+N[2*i+1]*hw; }, tri=function(a,b,c){ if((Z(b)-Z(a))*(X(c)-X(a))-(X(b)-X(a))*(Z(c)-Z(a))>1e-9) idx.push(a,b,c); };
   for(var j=0;j<pts.length-1;j++) for(k=0;k<m;k++){ var o=j*(m+1)+k, p=o+m+1; tri(o,o+1,p); tri(o+1,p+1,p); }
+  var R=ribbonSplit(C,N,idx,hw,yoff); C=R.c; N=R.n; idx=R.idx; nv=C.length/2;
   var g=new THREE.BufferGeometry();
   g.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(nv*3),3));
   g.setIndex(idx);
@@ -1558,7 +1583,7 @@ function iceTop(h,x,z){
 }
 /* the final audits' Stage 6, WP-10 (CL-VIS-02): inside a mere's drawn disc (its trunk or stem there), where no tree or bush stands on the ice */
 function inMereDisc(x,z){
-  for(var i=0;i<MERE_ICE.length;i++) if(mereSd(MERE_ICE[i].userData.mere,x,z)<0) return true;
+  for(var i=0;i<MERE_ICE.length;i++) if(mereSd(MERE_ICE[i].userData.mere,x,z)<0.3) return true;   /* 0.3: on a shore read from a table (mereSd), a foot of dry ground (19 m) to spare */
   return false;
 }
 /* Stage 4E (docs/STAGE4_SPEC.md sections F.1 and G.2; owner decision 79): the water's palette, one table. The meres are ice (the
@@ -1577,12 +1602,14 @@ function inMereDisc(x,z){
    draws no frame for them), darker and less blue (streamLand), their banks darker (bankLand), the sky reflected at a grazing view. Every value
    a design value. The paper map draws the water as before 8F (ice, stream, bank; waterPresentation) */
 var WATER_COL={ice:0x4E5C66, iceRim:0x75838B, bank:0x4E5A4C, stream:0x587A8E,   /* the paper map's (and the landscape's until 8F) */
-  iceClear:0x3E494F, iceFrost:0x5E6664, iceBand:0x5A615E, bankLand:0x454C40, streamLand:0x3E4A51};   /* the landscape's since 8F */
+  iceClear:0x3E494F, iceFrost:0x5E6664, iceBand:0x494F4C, bankLand:0x454C40, streamLand:0x3E4A51};   /* the landscape's since 8F; iceBand 0x5A615E until January 2027, two thirds of its light since: the real
+                              shore lies in the open, and the old band stood at 1.15 to 1.19 times the field beside it (the bound 1.10, decision 246 (a): the shore merges into the ground) */
 var ICE={roughness:0.32, env:0.42, rim:0.86, rimLift:0.02,
   clear:0.20, rime:0.62,   /* since 8F: the landscape's roughness over the clear middle and the rimed margin */
   margin:[0.38,1.0],       /* the rimed margin, from 0.38 of the mere's radius to its shore (the disc's and the ring's own radius) */
   patch:0.11, fine:0.37,   /* the broad patches' and the rime's scales, in cycles per world unit (anchored to the ground: nothing moves) */
   tone:0.10,               /* the broad variation of tone, its whole span */
+  shore:0.50,              /* January 2027: the rimed margin darker toward its very shore, from 0.6 of the way out, as the band over it (WATER_COL.iceBand) */
   sky:1.4,                 /* the sky's reflection added at a grazing view over the clear ice (its weight at the horizon) */
   band:[0.35,0.55]};       /* the shore band's opacity: up from its inner edge over 0.35 of its width, down to nothing at the shore from 0.55 */
 /* the final audits' Stage 6, WP-10 (CL-VIS-05): rough 0.30 to 0.60. At 0.30 the low sun's specular glint saturated the streams toward white in the
@@ -1609,7 +1636,7 @@ function iceHook(mat,band){
         "float iR=length(vIceUv-0.5)*2.0, iP=wFbm(vIceW.xz*"+glslF(ICE.patch)+"), iM=1.0;\n"+
         (band?"float iT=clamp((iR-"+glslF(ICE.rim)+")/"+glslF(1-ICE.rim)+",0.0,1.0); diffuseColor.a*=smoothstep(0.0,"+glslF(ICE.band[0])+",iT)*(1.0-smoothstep("+glslF(ICE.band[1])+",1.0,iT));\n"
              :"iM=clamp(smoothstep("+glslF(ICE.margin[0])+","+glslF(ICE.margin[1])+",iR)+0.40*(iP-0.5)+0.18*(wFbm(vIceW.xz*"+glslF(ICE.fine)+"+7.0)-0.5),0.0,1.0);\n")+
-        "diffuseColor.rgb=mix(uIceA,uIceF,iM)*("+glslF(1-ICE.tone/2)+"+"+glslF(ICE.tone)+"*iP);")
+        "diffuseColor.rgb=mix(uIceA,uIceF,iM)*("+glslF(1-ICE.tone/2)+"+"+glslF(ICE.tone)+"*iP);"+(band?"":"\ndiffuseColor.rgb*=1.0-"+glslF(ICE.shore)+"*smoothstep(0.6,1.0,iR);"))
       .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nroughnessFactor=mix("+glslF(ICE.clear)+","+glslF(ICE.rime)+",iM);")
       .replace("#include <lights_fragment_maps>","#include <lights_fragment_maps>\n"+
         "{ float iG=1.0-max(normalize(cameraPosition-vIceW).y,0.0); radiance*=1.0+"+glslF(ICE.sky)+"*(1.0-iM)*iG*iG*iG*iG; }");
@@ -1635,14 +1662,16 @@ function streamHook(mat){
    place). The landscape's: a net of MERE_NET units over the mere and one step past its shore, level on the ice; the vertices past the shore hang down under the
    lowest drawn ground round them, so that the ice goes into its bank and no edge of it can stand over the ground (the rule of docs/STAGE4_SPEC.md section F.1).
    So the drawn ground itself draws the shore. The paper map's: the shore's own line, islands cut out. uv carries how far in a point lies, 1 at the shore
-   and 0 MERE_IN units in, for the ice's margin and the band (iceHook) */
+   and 0 mereIn units in, for the ice's margin and the band (iceHook): MERE_IN, or in a narrower mere its deepest point's distance, so that each has its clear middle as the
+   ellipses had (the Satschan mere, 6 units, had none at 10); the shore band is as wide on each, 1.4 units */
 var MERE_NET=1.25, MERE_IN=10;
+function mereIn(m){ var T=mereTable(m); if(!T.deep){ var lo=0; for(var i=0;i<T.a.length;i++) lo=Math.min(lo,T.a[i]); T.deep=-lo; } return Math.min(MERE_IN,T.deep); }
 function mereGeometry(m,band){
-  var T=mereTable(m), s=MERE_NET, x0=T.x0+4-2*s, z0=T.z0+4-2*s, nx=Math.ceil((T.nx*T.s-8)/s)+5, nz=Math.ceil((T.nz*T.s-8)/s)+5, D=[], id={}, P=[], U=[], N=[], I=[], out=[], i, j;
+  var T=mereTable(m), IN=band?MERE_IN:mereIn(m), s=MERE_NET, x0=T.x0+4-2*s, z0=T.z0+4-2*s, nx=Math.ceil((T.nx*T.s-8)/s)+5, nz=Math.ceil((T.nz*T.s-8)/s)+5, D=[], id={}, P=[], U=[], N=[], I=[], out=[], i, j;
   for(j=0;j<nz;j++) for(i=0;i<nx;i++) D.push(mereSd(m,x0+i*s,z0+j*s));
   function v(i,j){ var k=j*nx+i; if(id[k]!==undefined) return id[k]; var x=x0+i*s, z=z0+j*s, d=D[k], n=P.length/3;
-    P.push(x-m.c[0],0,z-m.c[1]); N.push(0,1,0); U.push(0.5+0.5*Math.max(0,1+Math.min(d,MERE_IN)/MERE_IN),0.5); if(d>=0) out.push(n); return (id[k]=n); }
-  var in1=-(1-ICE.rim)*MERE_IN-s;   /* the band's net: the cells its width reaches */
+    P.push(x-m.c[0],0,z-m.c[1]); N.push(0,1,0); U.push(0.5+0.5*Math.max(0,1+Math.min(d,IN)/IN),0.5); if(d>=0) out.push(n); return (id[k]=n); }
+  var in1=-(1-ICE.rim)*IN-s;   /* the band's net: the cells its width reaches */
   function t(a,b,c){ var d=[D[a[1]*nx+a[0]],D[b[1]*nx+b[0]],D[c[1]*nx+c[0]]]; if(Math.min.apply(null,d)>=0||band&&Math.max.apply(null,d)<in1) return; I.push(v(a[0],a[1]),v(b[0],b[1]),v(c[0],c[1])); }
   for(j=0;j<nz-1;j++) for(i=0;i<nx-1;i++){ t([i,j],[i,j+1],[i+1,j]); t([i,j+1],[i+1,j+1],[i+1,j]); }
   var g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(P,3)); g.setAttribute("normal",new THREE.Float32BufferAttribute(N,3)); g.setAttribute("uv",new THREE.Float32BufferAttribute(U,2)); g.setIndex(I);
@@ -2428,16 +2457,19 @@ function buildWoods(scene){
   var EVER=LAND_COL.conifer;
   conVar.forEach(function(list,vi){
     var im=new THREE.InstancedMesh(kit.conifer[vi],matte({color:0xFFFFFF,flatShading:true}),Math.max(1,list.length));
-    im.castShadow=true; im.count=Math.max(1,list.length);
+    var keep=list.filter(function(t){ return !inMereDisc(t[0],t[2]); }), n=0;   /* none on the ice, as above (January 2027: the Menitz mere's real shore reaches the wood beside it) */
+    im.castShadow=true; im.count=Math.max(1,keep.length);
     list.forEach(function(t,k){
-      d.position.set(t[0],t[1],t[2]); d.rotation.set(0,rnd()*6.28,0);
-      d.scale.set(t[3],t[3]*(0.9+rnd()*0.3),t[3]); d.updateMatrix(); im.setMatrixAt(k,d.matrix);
+      var turn=rnd()*6.28, h=0.9+rnd()*0.3;
+      if(inMereDisc(t[0],t[2])) return;
+      d.position.set(t[0],t[1],t[2]); d.rotation.set(0,turn,0);
+      d.scale.set(t[3],t[3]*h,t[3]); d.updateMatrix(); im.setMatrixAt(n,d.matrix);
       tcol.setHex(EVER[(k*5+vi)%3]).convertSRGBToLinear().multiplyScalar(0.84+0.30*((k*13)%7)/7);
-      im.setColorAt(k,tcol);
+      im.setColorAt(n,tcol); n++;
     });
     if(im.instanceColor) im.instanceColor.needsUpdate=true;
-    im.userData.kinds=list.map(function(t){ return t[4]; });
-    if(list.length) coniferMesh.add(im);
+    im.userData.kinds=keep.map(function(t){ return t[4]; });
+    if(keep.length) coniferMesh.add(im);
   });
   /* scrub: low thorn and hazel along the water and at the wood edges */
   var scrub=[], B8=(BLDG||[]).filter(function(b){ return b&&b.R; });
@@ -2621,7 +2653,11 @@ function buildApron(scene){
   return m;
 }
 function apronGeometry(){
-  var X0=-860, X1=860, Z0=-760, Z1=760, NX=86, NZ=76;
+  /* January 2027: its lattice laid on the field's own edge, 6 units apart along it and close together just outside, so that the real ground's hills and valleys meet it there. Until then
+     20 units everywhere, its first cells reaching up to 15 units in under the field: on the fitted relief under it everywhere, on the real ground it would stand out of the valleys */
+  function lines(e,far){ var o=[], k; [0,5,11,18,26,35].forEach(function(d){ o.push(e+d); }); for(k=e+55;k<far;k+=20) o.push(k); o.push(far);
+    var n=Math.round(2*e/6), L=o.slice().reverse().map(function(q){ return -q; }); for(k=1;k<n;k++) L.push(-e+2*e*k/n); return L.concat(o); }
+  var LX=lines(180,860), LZ=lines(155,760), NX=LX.length-1, NZ=LZ.length-1;
   var P=[],N=[],U=[],C=[],COV=[],GN=[], s=displayScale();
   var base=lin(COVER_COL.natural[0]);
   function v(x,z){ return [x,displayHeight(x,z),z]; }
@@ -2640,11 +2676,10 @@ function apronGeometry(){
       P.push(q[0],q[1],q[2]); N.push(nx,ny,nz); U.push(q[0]/11,q[2]/11); C.push(r,g,bb); COV.push(0); GN.push(0,0,0,0);
     });
   }
-  var dx=(X1-X0)/NX, dz=(Z1-Z0)/NZ;
   for(var j=0;j<NZ;j++) for(var i=0;i<NX;i++){
-    var x0=X0+i*dx, x1=x0+dx, z0=Z0+j*dz, z1=z0+dz;
+    var x0=LX[i], x1=LX[i+1], z0=LZ[j], z1=LZ[j+1];
     var cx=(x0+x1)/2, cz=(z0+z1)/2;
-    if(Math.abs(cx)<168 && Math.abs(cz)<123) continue;     /* the field itself */
+    if(Math.abs(cx)<180 && Math.abs(cz)<155) continue;     /* the field itself */
     var a=v(x0,z0), b=v(x1,z0), c=v(x1,z1), d=v(x0,z1);
     push(a,c,b); push(a,d,c);          /* counter-clockwise seen from above */
   }
@@ -2697,7 +2732,7 @@ function marchLevel(L,out){
       var k=j*G_NX+i;
       var a=gridH[k], b=gridH[k+1], c=gridH[k+1+G_NX], d=gridH[k+G_NX];
       var idx=(a>L?1:0)|(b>L?2:0)|(c>L?4:0)|(d>L?8:0);
-      if(idx===0||idx===15) continue;
+      if(idx===0||idx===15||onMere((x0+x1)/2,(z0+z1)/2,0)) continue;   /* none on a mere's ice: a contour is the ground's (January 2027) */
       var t;
       t=(L-a)/((b-a)||1e-6); var ABx=x0+(x1-x0)*t, ABz=z0;
       t=(L-b)/((c-b)||1e-6); var BCx=x1,            BCz=z0+(z1-z0)*t;
@@ -2737,7 +2772,7 @@ function buildMarshSymbols(scene){
     if(covAt(covMarsh,x,z)<0.55) continue;
     if(rnd()>0.42) continue;
     var h=displayHeight(x,z), hl=localHeight(x,z);   /* where: the model's local relief; drawn on the display ground */
-    if(hl>0.6||hl<-4.4) continue;
+    if(hl>0.6||hl<-4.4||onMere(x,z,1)) continue;   /* none on a mere's ice (January 2027: the Satschan fringe's ellipse covers its real shore) */
     for(var r=0;r<3;r++){
       var len=1.5-r*0.42, zz=z+(r-1)*0.62;
       pts.push(x-len/2,h+0.34,zz, x+len/2,h+0.34,zz);

@@ -44,7 +44,7 @@ const CLASS={
      those lines are groundGeometry, which buildWorld calls (the same site, moved unchanged) */
   /* January 2027, the real ground: the streams' level under the land and the height above it, read by the land cover; the ice's edge laid on the drawn ground, and
      the self-test's reading of it */
-  "world.js:buildFloor":"model","world.js:localHeight":"model","world.js:layMere":"presentation","app.js:extrasChecks > edgeLow":"test",
+  "world.js:buildFloor":"model","world.js:localHeight":"model","world.js:layMere":"presentation","world.js:meshHeight":"presentation","app.js:extrasChecks > edgeLow":"test",
   "world.js:displayHeight":"model","world.js:authoredLift":"model","world.js:groundGeometry":"model",
   "world.js:groundY":"presentation","world.js:ribbon":"presentation","world.js:mereLevel":"presentation",
   "world.js:buildSettlements":"presentation","world.js:buildWoods":"presentation",

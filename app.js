@@ -2905,7 +2905,7 @@ function drapedRibbon(mapPts,o,add,mats){
     var sc=layer[0], ly=lift+layer[3], v=[], idx=[], runsInfo=[], fs=[], bd=li===0&&!!o.border;
     var nRows=0;
     runs.forEach(function(r){
-      var u0=r[0]*uEnd, u1=o.full?1:Math.min(r[1],1)*uEnd, n=Math.max(2,Math.ceil((u1-u0)*L/1.0));   /* o.full (Stage 4D): the shaft built to the end, drawn to uEnd when whole */
+      var u0=r[0]*uEnd, u1=o.full?1:Math.min(r[1],1)*uEnd, n=Math.max(2,Math.ceil((u1-u0)*L/(o.ground?0.5:1.0)));   /* an overlay on the ground has a row every half unit since January 2027 (every unit until then): on the real ground at 10.33x a ribbon straight between rows a unit apart stood off the ground's line by more than a pixel or two. o.full (Stage 4D): the shaft built to the end, drawn to uEnd when whole */
       nRows=n;
       var wmax=Math.max(o.w0,o.w1)*sc, m=Math.max(2,Math.ceil(wmax/1.0)), first=v.length/3;
       runsInfo.push({r0:r[0],r1:r[1],n:n,first:first});
@@ -2952,10 +2952,10 @@ var ARROW_CAP={PX:16, Q:1.1, OP:0.62, M:0.97}, CAPPED=[], CAP={key:null, n:0, re
 /* the casing's own opacity: 8B keeps it (decision 241 lowers the fill; docs/STAGE8_SPEC.md 0.3.1 item 5 and section 14) */
 var ARROW_EDGE_OP=1;
 function capQuant(k){ return !(k<1)?1:Math.pow(ARROW_CAP.Q,Math.floor(Math.log(Math.max(k,1e-6))/Math.log(ARROW_CAP.Q)+1e-9)); }   /* not a number: 1, never capped */
-/* a capped ribbon's centre line, every unit of its length: its centre on the ground plane, its normal there and its casing's half-width as built
+/* a capped ribbon's centre line, every half unit of its length (every unit until January 2027: the real ground turns within one): its centre on the ground plane, its normal there and its casing's half-width as built
    (x, z, nx, nz, h each). Built once: the overlays are built again when the display factor changes */
 function capPts(R){
-  var o=R.o, n=Math.max(2,Math.ceil(R.len)), P=new Float32Array((n+1)*5), uT=o.uTaper||R.uEnd0;
+  var o=R.o, n=Math.max(2,Math.ceil(R.len*2)), P=new Float32Array((n+1)*5), uT=o.uTaper||R.uEnd0;
   for(var j=0;j<=n;j++){ var u=j/n, pt=R.curve.getPointAt(u), tg=R.curve.getTangentAt(u), nx=-tg.z, nz=tg.x, nl=Math.hypot(nx,nz)||1;
     P[j*5]=pt.x; P[j*5+1]=pt.z; P[j*5+2]=nx/nl; P[j*5+3]=nz/nl; P[j*5+4]=(o.w0+(o.w1-o.w0)*(uT>0?Math.min(1,u/uT):0))*1.34/2; }
   return P;
@@ -2963,7 +2963,7 @@ function capPts(R){
 /* the cap's factor along ribbon R at each of its points: the casing's two edges at a factor k, draped on the drawn ground at the ribbon's lift,
    projected through the eye (a casing seen across the line of sight, one seen receding off the axis and one across a slope alike), and k
    brought down until their distance on screen is at most ARROW_CAP.PX less the margin M (for a row between two points read): from k 1, then
-   by the ratio, again at most twice (the ground's shape across the casing changes as it narrows); quantised down; a row wholly behind the eye
+   by the ratio, again at most eleven times (the ground's shape across the casing changes as it narrows; twice until January 2027, which on the real ground at 10.33x left a casing 21 px across); quantised down; a row wholly behind the eye
    keeps 1, a row it passes through is as thin as the quantisation goes */
 var _capM=new THREE.Matrix4();
 function capFactors(R){
@@ -2977,7 +2977,7 @@ function capFactors(R){
   for(var j=0;j<n;j++){ var o=j*5, Lp=len(o,1);
     if(Lp<0){ K[j]=1; continue; } if(!isFinite(Lp)){ K[j]=capQuant(0); continue; }
     var k=1;
-    for(var it=0;it<3&&Lp>T;it++){ k*=T/Lp; Lp=len(o,k); if(!isFinite(Lp)){ k=0; break; } if(Lp<0) break; }
+    for(var it=0;it<12&&Lp>T;it++){ k*=T/Lp; Lp=len(o,k); if(!isFinite(Lp)){ k=0; break; } if(Lp<0) break; }
     K[j]=capQuant(k); }
   return K;
 }
@@ -10780,10 +10780,11 @@ function followStep(dtMs){
       sDir.set(Math.sin(z)*Math.cos(e),Math.sin(e),Math.cos(z)*Math.cos(e)); };
     /* the caps, by the move as the screen shows it, of the pose that will be drawn: the target's at most CAP px a second, every ground point's
        under the free map at most FLOW (when set); the step slowed, never cut short, its fraction k found again from the pose's own move until it is
-       within both (the move is nearly linear in k; at most six tries, the last fraction taken) */
+       within both (the move is nearly linear in k; at most fourteen tries, from the seventh on a third less each time: the target rides the drawn ground, and over a steep step
+       of the real ground the ratio alone did not close in six, 154 px a second under the 150 cap) */
     var sec=dtMs/1000, limT=FOLLOW.CAP*sec*(1-1e-3), limG=FOLLOW.FLOW>0?FOLLOW.FLOW*sec*(1-1e-3):0, k=1, ok=false;
-    for(var it=0;it<6&&!ok;it++){ at(k); var fm=followFlow(sT,sD,sDir,limG>0), r=Math.max(fm.t/limT,limG>0?fm.all/limG:0);
-      if(r>1) k*=1/r; else ok=true; }
+    for(var it=0;it<14&&!ok;it++){ at(k); var fm=followFlow(sT,sD,sDir,limG>0), r=Math.max(fm.t/limT,limG>0?fm.all/limG:0);
+      if(r>1) k*=(it<6?1:0.67)/r; else ok=true; }
     if(!ok) at(k);
     FOLLOW.T.copy(sT); FOLLOW.dist=sD; FOLLOW.dir.copy(sDir);
   }
@@ -11744,10 +11745,15 @@ function wp10gChecks(){
     try{
       /* near: a deciduous tree 7 units from the eye, at its crown's height (inside TREE8H's near band, 5 to 16), the eye's own view of it */
       setClock(900,{instant:true,force:true,camera:false}); updateVisibility();
-      var M4=new THREE.Matrix4(), tp=new THREE.Vector3(), im0=treeMesh.children[0]; im0.getMatrixAt(Math.floor(im0.count/2),M4); tp.setFromMatrixPosition(M4);
+      var M4=new THREE.Matrix4(), tp=new THREE.Vector3(), im0=treeMesh.children[0], all=[], alone=0, least=1e9;
+      /* the tree with the fewest others beyond it in this view (the eye east of it, looking west): a tree farther off is past the twigs' band, its closed crown fills the gaps, and the
+         share measured is then the wood's, not the near tree's. Until January 2027 the middle one of its list, whichever that was */
+      treeMesh.children.forEach(function(im){ for(var i=0;i<im.count;i++){ im.getMatrixAt(i,M4); all.push([M4.elements[12],M4.elements[14]]); } });
+      for(var ti=0;ti<im0.count;ti++){ im0.getMatrixAt(ti,M4); var tx=M4.elements[12], tz=M4.elements[14], nb=0; all.forEach(function(q){ var dx=tx-q[0], dz=Math.abs(q[1]-tz); if((dx||dz)&&dx>-7&&dx<80&&dz<(dx+7)*0.8+1) nb++; }); if(nb<least){ least=nb; alone=ti; } }
+      im0.getMatrixAt(alone,M4); tp.setFromMatrixPosition(M4);
       tween=null; camArc=null; freeCam=true; curVantage=null; landCam.position.set(tp.x+7,tp.y+3.2,tp.z+0.5); orbitTarget.set(tp.x,tp.y+2.6,tp.z); landCam.lookAt(orbitTarget); landCam.updateMatrixWorld(); only();
       TREE6.U.uTwig.value=0; var a=grab(); TREE6.U.uTwig.value=1; var b=grab(), ca=cover(a), cb=cover(b);
-      T.push("a tree 7 units off: the crowns cover "+cb+" px with the twigs, "+ca+" closed ("+(ca?(100*cb/ca).toFixed(0):"-")+"%)");
+      T.push("a tree 7 units off, "+least+" others beyond it: the crowns cover "+cb+" px with the twigs, "+ca+" closed ("+(ca?(100*cb/ca).toFixed(0):"-")+"%)");
       if(!(ca>2000)) bad.push("too few crown pixels near the eye to judge ("+ca+")"); else if(cb>0.8*ca) bad.push("near the eye the twigs cover "+(100*cb/ca).toFixed(0)+"% of the closed faces' pixels (at most 80%)");
       back(); aim([285,289],[-0.3,0.9,0.3],230); updateVisibility(); only();
       TREE6.U.uTwig.value=0; var c=grab(); TREE6.U.uTwig.value=1; var d=grab(), dd=diff(c,d), cc=cover(c);
@@ -11972,6 +11978,10 @@ function wp10Checks(){
            were corrected (24 December 2026), and no track takes a headquarters onto a mere since: at 16:40 its block is put where it had stood
            there, by the app's own placing and seating (placeBlock, settleBlock), and judged with the others; the next clock puts it back */
         if(t===1000){ placeBlock(units.buxhowden,[283,421]); settleBlock(units.buxhowden); }
+        /* January 2027, the real shores: the marches by the dam keep off the ice but for 0.2 km, so at two of the three clocks no block stands on it. The two that stood there until then are
+           put on it in the same way, so that as many figures are judged as before: Kienmayer's riders on the Satschan mere at 06:30, Dokhturov's men on the Menitz mere at 12:00 */
+        if(t===390){ placeBlock(units.kienmayer,[246,421]); settleBlock(units.kienmayer); }
+        if(t===720){ placeBlock(units.dok,[212,500]); settleBlock(units.dok); }
         Object.keys(units).forEach(function(id){ var b=units[id].block, u=b&&b.userData; if(!b||!shownUp(b)) return;
           if(!D.some(function(d){ return inside(d,b.position.x,b.position.z,-6); })) return;
           if(u&&u.layout) u.layout(u.sw,u.sd,true);   /* the slopes taken, as the gait draws a block it animates */
@@ -12102,8 +12112,8 @@ function wp08cChecks(){
        as entered, where neither is laid out, and passed with nothing seen) */
     var bad=[], seen={};
     /* the views: each chapel's place laid out there on this build (measured: from 60 and 80 units St Anthony's on both maps at 09:30; the Santon's, crowded,
-       from 40 and 50 on the landscape at every clock tried, on the paper map from 90 and 110 at 12:00) */
-    [["chapel",[291,354],{terrain:[570,60,80],staff:[570,60,80]}],["santon",[222,87],{terrain:[570,40,50],staff:[720,90,110]}]].forEach(function(q){ ["terrain","staff"].forEach(function(md){
+       from 25 and 30 on the landscape at the three clocks tried since January 2027 (40 and 50 until then), on the paper map from 90 and 110 at 12:00) */
+    [["chapel",[291,354],{terrain:[570,60,80],staff:[570,60,80]}],["santon",[222,87],{terrain:[570,25,30],staff:[720,90,110]}]].forEach(function(q){ ["terrain","staff"].forEach(function(md){
       var v=q[2][md]; at(v[0],md,"study"); var w=W(q[1][0],q[1][1]), h=displayHeight(w[0],w[1]);
       AUSTERLITZ_DEBUG.placeCamera([w[0]+v[1],h+v[2],w[1]+v[1],w[0],h,w[1]]); endTw(); AUSTERLITZ_DEBUG.settle(4,true); mlReset("self-test"); mlLayout();
       for(var k in ML.items){ var it=ML.items[k]; if(it.eFrame!==ML.frame||it.mode!=="place"||it.state!=="on") continue; var m=mlPlaceMark(it), id=k.replace(/^t:/,"");
@@ -16994,16 +17004,18 @@ var AUSTERLITZ_DEBUG=(function(){
         var prof=[], peak=0, bw=(1-ICE.rim)*MERE_IN; for(var ri=0;ri<=28;ri++){ var sm=0, sn=0; SH.forEach(function(s){ var p=inw(s,bw*(1-ri/28)), o=pxAt(p[0],sy,p[1]); if(o>=0){ sm+=lum(rb,o); sn++; } }); var L1=sn?sm/sn:-1; prof.push(L1); peak=Math.max(peak,L1); }
         var inner=prof[0], shore=prof[prof.length-1];
         if(!(peak>20)) cBad.push("the shore band not drawn ("+peak.toFixed(1)+")"); if(inner>0.1*peak||shore>0.1*peak) cBad.push("a hard edge: at the inner edge "+inner.toFixed(1)+", at the shore "+shore.toFixed(1)+" of a peak "+peak.toFixed(1));
-        var mid=0, mar=0, nm=0, nr=0, deep=[]; for(var gi=-60;gi<=60;gi++) for(var gj=-60;gj<=60;gj++){ var gp=[cc[0]+gi,cc[1]+gj]; if(mereSd(q,gp[0],gp[1])<-0.62*MERE_IN) deep.push(gp); }   /* the clear middle: where the margin has not begun (ICE.margin) */
-        for(var ai=0;ai<SH.length;ai++){ var dp=deep[Math.floor(ai/SH.length*deep.length)]||cc, mp1=inw(SH[ai],0.1*MERE_IN), o1=pxAt(dp[0],sy-ICE.rimLift,dp[1]), o2=pxAt(mp1[0],sy-ICE.rimLift,mp1[1]);
+        var mid=0, mar=0, nm=0, nr=0, deep=[]; for(var gi=-60;gi<=60;gi++) for(var gj=-60;gj<=60;gj++){ var gp=[cc[0]+gi,cc[1]+gj]; if(mereSd(q,gp[0],gp[1])<-0.62*mereIn(q)) deep.push(gp); }   /* the clear middle: where the margin has not begun (ICE.margin) */
+        for(var ai=0;ai<SH.length;ai++){ var dp=deep[Math.floor(ai/SH.length*deep.length)]||cc, mp1=inw(SH[ai],0.1*mereIn(q)), o1=pxAt(dp[0],sy-ICE.rimLift,dp[1]), o2=pxAt(mp1[0],sy-ICE.rimLift,mp1[1]);
           if(o1>=0){ mid+=lum(db,o1); nm++; } if(o2>=0){ mar+=lum(db,o2); nr++; } }
         mid/=Math.max(1,nm); mar/=Math.max(1,nr); if(!(mar>mid)) cBad.push("the rimed margin ("+mar.toFixed(1)+") not lighter than the clear middle ("+mid.toFixed(1)+")");
         var ratios=[];
         [540,720,900].forEach(function(t){ setClock(t,{instant:true,force:true,camera:false}); finishTween(); aim([250,440],[0.10,0.80,0.59],90); settle(6,true);
-          var fb=grab(), R=[];
-          [0.08,0.2].forEach(function(rr){ var lm=0, lg=0, n1=0, n2=0;
+          /* without the overlays and the formations: since January 2027 the retreat's arrows cross this very shore at 15:00, and its columns stand along it */
+          var hidV=[overlayRoot].concat(Object.keys(units).map(function(id){ return units[id].block; })).filter(function(o){ return o&&o.visible; }); hidV.forEach(function(o){ o.visible=false; });
+          var fb=grab(), R=[]; hidV.forEach(function(o){ o.visible=true; });
+          [0.08,0.2].forEach(function(rr){ var lm=0, lg=0, n1=0, n2=0;   /* the band 0.08 and the margin 0.2 of the margin's breadth in from the shore (0.92 and 0.8 of an ellipse's radii until January 2027), the field 1 unit out, just beyond the shore (1.12 of the radii: 1.1 units at the nearest) */
             meres.forEach(function(m){ var y2=m.position.y;
-              shoreAt(m.userData.mere).forEach(function(s){ var p=inw(s,rr*MERE_IN), g=inw(s,-1.5), o3=pxAt(p[0],y2,p[1]), o4=pxAt(g[0],groundY(g[0],g[1]),g[1]);
+              shoreAt(m.userData.mere).forEach(function(s){ var p=inw(s,rr*mereIn(m.userData.mere)), g=inw(s,-1), o3=pxAt(p[0],y2,p[1]), o4=pxAt(g[0],groundY(g[0],g[1]),g[1]);
                 if(o3>=0){ lm+=lum(fb,o3); n1++; } if(o4>=0){ lg+=lum(fb,o4); n2++; } }); });
             R.push((lm/Math.max(1,n1))/Math.max(1,lg/Math.max(1,n2))); });
           ratios.push(fmtClock(t)+" "+R[0].toFixed(2)+" and "+R[1].toFixed(2));

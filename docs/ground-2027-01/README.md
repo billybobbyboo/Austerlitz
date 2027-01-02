@@ -4,6 +4,8 @@ A data task on the owner's word of 2 January 2027: "do the elevation". Until now
 
 **It is today's ground, not the ground of 1805.** No survey of heights of that year was found. The motorway, the railways, the quarries and levelled fields are in it, softened. **Every reading and measurement here was made by a machine; no person has checked any of it.**
 
+Before and after, the same views: `fig/field.jpg`, `pratzen.jpg`, `ponds.jpg`, `north.jpg`, and the paper map `paper.jpg`.
+
 ## 1. The source
 
 DMR 5G, the Digital Terrain Model of the Czech Republic of the 5th generation (ČÚZK, the Czech Office for Surveying, Mapping and Cadastre): flown 2009-2013, revised since; mean height error 0.18 m in the open and 0.3 m in woods by the office's own record; free, CC BY 4.0. The licence asks for the office's name and for the changes to be told: the sources sheet does both. Asked for in two pictures of about 10 m a point; `dem/request.json` has the addresses, sizes and checksums. The answers (31.7 MB) are not kept here. Nothing but coordinates was sent.

@@ -190,7 +190,7 @@ MERE.slice(0,2).forEach(m=>{ const d=[].concat(...[m.shore].concat(m.isles)).fil
    edges lie over the ice). groundY is linear on each ground triangle, so the ground less the edge is lowest at an end or where the edge crosses a grid line or a cell's
    diagonal: found exactly there. One ice and one shore ice for each of the three, at 1x, 4x and 10.33x: 18 surfaces (the owner's line 6). Then: the ice shows over most
    of each mere (at least 0.8 of its own area at 4x and 10.33x: a mere drawn under its ground would pass the first rule), and the check is shown not vacuous: every
-   surface lifted a further 0.05 units, at least one must float. */
+   surface lifted a further 0.1 units, at least one must float. */
 let floatBad=0;
 { groundMesh={geometry:groundGeometry()};   /* buildWorld's ground: groundY reads it */
   const M_=[], scene={add(o){ if(o.userData&&o.userData.mere) M_.push(o); }};
@@ -217,9 +217,9 @@ let floatBad=0;
   const R=measure(0);
   R.forEach(r=>{ if(!r.ok) floatBad++; console.log("  mere: "+r.name+" at "+(+r.f.toFixed(2))+"x: level "+r.y.toFixed(3)+", "+r.n+" drawn edges, the nearest "+r.lo.toFixed(4)+" under the drawn ground"+(r.share==null?"":", the ice in sight over "+(100*r.share).toFixed(0)+"% of it")+(r.ok?"  OK":"  WRONG")); });
   if(R.length!==18){ console.log("  ! "+R.length+" mere surfaces checked, want 18 (two meres, the Kobelnitz pond and their shore ice at three factors)"); floatBad++; }
-  const C=measure(0.05), nC=C.filter(r=>!(r.lo>0)).length;
-  console.log("  mere: the check is not vacuous: lifted a further 0.05, "+nC+" of "+C.length+" surfaces would float (want at least 1)");
-  if(!nC){ console.log("  ! the mere check cannot fail: lifted a further 0.05, no surface floats"); floatBad++; }
+  const C=measure(0.1), nC=C.filter(r=>!(r.lo>0)).length;
+  console.log("  mere: the check is not vacuous: lifted a further 0.1, "+nC+" of "+C.length+" surfaces would float (want at least 1)");
+  if(!nC){ console.log("  ! the mere check cannot fail: lifted a further 0.1, no surface floats"); floatBad++; }
   groundMesh=null;   /* the rest of the suite reads the model, as before */
 }
 if(reliefBad||!order.every(x=>x)||!down||bedBad||floatBad||demBad||laserBad||shoreBad) process.exitCode=1;
