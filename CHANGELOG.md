@@ -37,8 +37,8 @@
 - `css-test.js` holds the key's two rows and the sources sheet's sentence to the new words. `height-sites.js` classifies one new call.
 - `css-test.js`'s pin on the ribbons' winding now also asks that a folded triangle be left out: where the brook bends sharper than it is drawn wide, a fold on the inside of the bend showed as a black speck.
 - **The negative controls** (`tools/goldbach/mutate.js`, `mutations.json`): the tree as it is passes; the old line, the relief without its new fit (7.5 m), the houses on any free ground (65 across), the pond without its ice, its ice too high, and each of the two key rows as they were: each fails with its own message.
-- **Verified here**: eight of `npm test`'s nine suites and its guards, `check:data` (all 150 declarations identical to the new reference), `check:chronology` (0 errors, 0 findings), `check:baseline`.
-- **For the owner's word**: `redteam.js` fails on one number in `KNOWN_WARN`. The acknowledged warning "cavalry mean rate 1.39 is not above infantry 1.66" now reads 1.65. Cause: Vandamme reaches phase 3 six minutes sooner, so his march to the Old Vineyards, still due at 09:30, is slower (2.33 km/h, was 3.21). Not changed.
+- **Verified here**: `npm test`'s nine suites and its guards, `check:data` (all 150 declarations identical to the new reference), `check:chronology` (0 errors, 0 findings), `check:baseline`.
+- **One recorded number moved, on the owner's word of 2 January 2027**: in `redteam.js`, `KNOWN_WARN`, the acknowledged warning "cavalry mean rate 1.39 is not above infantry 1.66" now reads 1.65. Cause: Vandamme reaches phase 3 six minutes sooner, so his march to the Old Vineyards, still due at 09:30, is slower (2.33 km/h, was 3.21).
 - **To come, on GitHub's pinned browser**: `check:contrast`, `check:selftest` and the full visual check on this exact build. Recorded counts that the moved ground and scrub change are not moved without the owner's word.
 
 ### Uncertain
