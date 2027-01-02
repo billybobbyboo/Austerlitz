@@ -27,7 +27,7 @@ const DATA={
     /* the final audits' Stage 4, WP-04b (CL-GEO-11): the castle's own ground */
     "CASTLE_GROUND","castleGround",
     /* January 2027 ("The streams' true courses", step one): the Kobelnitz pond's one definition and what reads it, and the Goldbach's fitted floor */
-    "POND","POND_C","pondIn","pondR","GOLDBACH_FLOOR","goldbachFloor","polyBoxes"],
+    "POND","POND_C","pondIn","pondR","GOLDBACH_FLOOR","goldbachFloor","polyBoxes","SATS_HOLLOW"],
   "movement, strength and confidence model":["stateAt","leavesOf","posOf","aggStrength","aggStatus","trackedDescendants","activeAt","ownStrengthAt",
     "sideOnFieldAt","GRADE_RANK","worseGrade","confAt","liveConf","aggConf","aggInterp","T_MIN,T_MAX","KM_PER_MAP","phaseAt","anchorList",
     "legPath","pointOnPath","legWindow","legAt","posAtClock","notYetAt","goneAt","headingAt","marchRate","posNow","SPEED_CEIL","TACTICAL_RATE,BATTLE_ORDER","wetAt",

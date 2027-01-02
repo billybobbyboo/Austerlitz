@@ -6,7 +6,7 @@
 
 **What a visitor sees.** The Goldbach comes in from the north edge west of the Santon, winds past Girzikowitz, Puntowitz and Kobelnitz on their west and past Telnitz's north-west, and ends at the Menitz mere instead of the Satschan mere. Those four villages stand east of it, Sokolnitz and its castle west, as on the maps of 1764-83 and 1825-26; until now three of the four stood on the wrong bank. West of Kobelnitz lies its pond, frozen.
 
-### The data declarations changed (`check:data` against `archive/release-audit-5b60c729.html`: 17 changed, 7 added)
+### The data declarations changed (`check:data` against `archive/release-audit-5b60c729.html`: 17 changed, 8 added)
 
 - **`GOLDBACH_M`** (S22.1, S22.10 to S22.15). *Was* [250,109], [240,160], [212,218], [208,256], [207,297], 8J's reach, [214,410], [237,415], [276,415]. *Is* GB-A to GB-D, 8J's reach unchanged, the last two points of GB-E, GB-F and GB-G: 137 points, each reach's error and "low" parts beside it. *Why*: the old line is on no map; it began east of the Santon, had Girzikowitz, Kobelnitz and Telnitz on the wrong bank and ran into the Satschan mere, which no map has. The six joints (7 to 39 m) are joined, not read. The comment that left the channel at the castle open now says that S22.13 settles it for 1825.
 - **`BROOKS_M`** (S22.11, S22.17). [[199,205],[201,239],[201,260]] removed: a misplaced piece of the Ricka that would have crossed the new line. The other four are as they were; Krzenowitz's brook is still the last.
@@ -29,7 +29,7 @@
 - **The marches.** Saint-Hilaire and Vandamme cross in the night, not at the attack; Caffarelli, Kellermann, Nansouty, Kienmayer and Dokhturov no longer cross; the Guard infantry crosses three times within 0.7 km, because the bed winds about its route. The movement audit: 0 findings.
 - **The roads.** None moved, no bridge drawn. Seven crossings where there were four; the Kobelnitz-Sokolnitz track runs beside the brook for 1.2 km (1.55).
 - **"Whose eyes?"**: 24 of 1,185 French readings and 11 of 1,975 Allied change.
-- **The Satschan mere stays as it was**: its ice at 177.7 m over 69 % of its outline. The old line's cut held that ice down and hollowed its bed, so its level is now set in `buildWater` and its bed keeps the cut's depth inside the shore in `localHeight`, all but the west end by Telnitz. On the first build the ice had risen by 2.9 m, which cost Telnitz its church and churchyard wall (one free place east of the brook, too near that ice); the self-test on GitHub found it.
+- **The Satschan mere** keeps its ice at 177.7 m; it shows over 57 % of its outline (69 until now), the loss at its west end by Telnitz. The old line's cut held that ice down and hollowed its bed, so its level is now set in `buildWater` and the hollow is kept as the mere's own, **`SATS_HOLLOW`** (new, guarded) in `localHeight`, all but that end, where the church now stands. On the first build the ice had risen by 2.9 m, which cost Telnitz its church and churchyard wall (one free place east of the brook, too near that ice); the self-test on GitHub found it.
 - **Two rules of the drawing mended with it.** The planner keeps Telnitz's plots off the outer face of the churchyard's wall, which stands half its thickness outside the church's rectangle. In a dossier's small day map, marks whose targets cannot be parted are one mark: Vandamme's of 09:30 and 11:15 lay 8.05 px apart, and under 8 px they merge (`dayTrackModel`).
 
 ### The checks
@@ -41,7 +41,7 @@
 - **A pinned number moved, on the owner's word of 2 January 2027** ("Go with your recommendations for all 3"): `css-test.js`, the Satschan mere's level number -3.85 to -4.64. Cause: the old brook's cut held that ice down; with the new number it stays at the height it had, 177.7 m.
 - **One limit moved, on the owner's word of 2 January 2027** ("Yes", asked with both numbers named): `tools/visual/phonemap.js`, the upright phone's paper map at 09:00, 25.61% of the free map covered to 25.62 (25.57 on `main`). Cause: Vandamme's move; the same 14 counters.
 - **Two recorded counts moved, on the word for the level number**: the self-test's `WOODS8E`, village trees 180 to 177 and stream scrub 205 to 195. Cause: three of Kobelnitz's trees stood where the pond now lies; the bank scrub follows the new course, and that of the brook removed is gone. GitHub's count on the first build, the same here on it and on this one.
-- **Verified here**: `npm test`'s nine suites and its guards, `check:data` (all 150 declarations identical to the new reference), `check:chronology` (0 errors, 0 findings), `check:baseline`.
+- **Verified here**: `npm test`'s nine suites and its guards, `check:data` (all 151 declarations identical to the new reference), `check:chronology` (0 errors, 0 findings), `check:baseline`.
 - **One recorded number moved, on the owner's word of 2 January 2027**: in `redteam.js`, `KNOWN_WARN`, the acknowledged warning "cavalry mean rate 1.39 is not above infantry 1.66" now reads 1.65. Cause: Vandamme reaches phase 3 six minutes sooner, so his march to the Old Vineyards, still due at 09:30, is slower (2.33 km/h, was 3.21).
 - **To come, on GitHub's pinned browser**: `check:contrast`, `check:selftest` and the full visual check on this exact build. Recorded counts that the moved ground and scrub change are not moved without the owner's word.
 
