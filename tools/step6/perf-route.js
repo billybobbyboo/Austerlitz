@@ -20,11 +20,13 @@
      unless the timer query below is offered;
    - the GPU's own time per drawn frame where the browser offers WebGL2's timer query (EXT_disjoint_timer_query_webgl2); else "-";
    - draw calls and triangles of each drawn frame (renderer.info, which the app resets at the start of each frame: every pass, the shadow
-     map's included).
+     map's included);
+   - after the segments, since version 6, what each of four parts of a frame costs in each view: the shadow map, the ground, the rest of the
+     world and the effects (PARTS below; the report's "parts"). No field above changed its name or its meaning.
    The developer readout's "frames drawn/s" (the ` key) is not a frame rate: the app renders on demand and idles; it is not used. */
 (function(root){
   "use strict";
-  var VERSION="step6-perf-route 5";   /* 4: the final audits' Stage 7, WP-12 (CL-PERF-03, -05, -07; below); 5: the December 2026 audit's PR 2: the order (routePlan) */
+  var VERSION="step6-perf-route 6";   /* 6: the four parts of a frame (PARTS, below) in a field of their own, "parts"; 4: the final audits' Stage 7, WP-12 (CL-PERF-03, -05, -07; below); 5: the December 2026 audit's PR 2: the order (routePlan) */
   /* the route: the views of the brief, with the harness's own camera for each (tools/visual/cases.js) */
   var OV=[-27,272,41,-27,0,9], FIELD=[-195,92,156,-33,4,-2];
   var PRATZEN={map:[285,289], dir:[-1.0,0.13,0.18], r:70};
@@ -95,6 +97,55 @@
       on:function(G){ return G("GAIT.KMH")<1e9; }, A:"the gait as built (Play at half speed)", B:"the gait at rest (every amplitude 0, no slope written)",
       faster:"the gait costs nothing (A faster)", slower:"the gait costs", none:"this build has no gait (before Stage 8's 8E): block A only, nothing compared"}};
 
+  /* Version 6, the picture's own track (docs/ui-ux-audit-2026-12-31-dcf01b4/GRAPHICS.md, PR 17, step 1; docs/pr17-measure/README.md): what each part
+     of a frame costs, so that the track can be held to its one budget. Four parts, told apart from outside the page by wrapping what every
+     draw goes through (three r128's renderBufferDirect and shadowMap.render, the page's gdepthPass and pass), for the length of one block and no longer:
+     - shadow: drawing the shadow map (its clear and every mesh that casts). Reading it is in the shaders of what it falls on;
+     - ground: the field and the apron round it, and the ground's own depth, drawn a second time for the overlays (gdepthPass; "depth", of which);
+     - world: every other draw: sky, water, roads, woods, buildings, troops, smoke, overlays, map symbols, and the clears of the picture itself;
+     - fx: the seven passes over the finished picture (pass).
+     Two methods, and the report says which one it used and why:
+     - "timer", where the browser offers the graphics card's timer: of every four frames drawn as a visitor's are, two are timed whole by one query and two are cut into
+       the parts by one query after another (one query may run at a time, so a frame cannot be both). Milliseconds of the card's own time;
+     - "switch", where it does not (Safari): after each frame of the page, the same frame is drawn again whole, without each part in turn, without all four, and whole
+       again, each to its last pixel (one pixel read back), so that a screen that waits for its refresh cannot hide a cost. A part's cost is
+       the whole less the frame without it: milliseconds of script and card together. What is left with all four off ("rest") is the script, the
+       clears, the wait, and one plain copy of the picture to the screen, which stands in for the effects when they are off.
+       The order of the middle frames turns round from one cycle to the next, and a cycle ends on the whole frame, so nobody sees a part missing.
+     Each view is measured as it moves (orbit, pan, look): a moving frame draws the ground's depth, a still one keeps it. Play is not measured in parts.
+     A time is the mean of the middle eight tenths of its frames (mid): a mean, because parts have to add up and medians do not, and because Safari's clock ticks in
+     whole milliseconds, which a median cannot see past.
+     The sum: the parts, and the rest where there is one, against the whole frame, which was timed on frames of its own. They must agree within a tenth of the
+     whole frame, or 0.5 ms where that is more (tolPct, tolMs). A tenth, because the parts are there to hold the track to "at most 10% more" and a table that loses more than that cannot say who used
+     it; 0.5 ms, half the one limit in milliseconds this project has put on a frame (the December plan's PR 2: 1 ms). The draw calls and triangles of
+     one frame must add up exactly, a part that draws must have been measured, and a part switched off must have taken its own draw calls and no others with it: a sum in
+     time alone would let a part smaller than the tolerance go missing. Design values, stated before any device ran them; the secs and the least counts too */
+  var PARTS={version:"parts 1", names:["shadow","ground","world","fx"], secs:6, tolPct:10, tolMs:0.5, least:{timer:8, cycles:3}, giveUp:300, pattern:[false,true,true,false]};
+  /* the mean of the middle eight tenths; by: the order taken from another list (the split frames are kept or dropped whole, by their sum) */
+  function mid(a,by){ var n=a.length; if(!n) return null; var ix=a.map(function(x,i){ return i; }), b=by||a; ix.sort(function(x,y){ return b[x]-b[y]; });
+    var c=Math.floor(n*0.1); ix=ix.slice(c,n-c); return ix.reduce(function(s,i){ return s+a[i]; },0)/ix.length; }
+  /* a view's times (ms) from its raw ones (hundredths of a ms), by method: what the report prints and a reader can work out again */
+  function partsTimes(method,raw){
+    var h=function(a){ return (a||[]).map(function(x){ return x/100; }); }, o={whole:mid(h(raw.whole))};
+    if(method==="timer"){ var P={}; PARTS.names.concat("depth").forEach(function(k){ P[k]=h(raw[k]); });
+      var sum=P.world.map(function(x,i){ return PARTS.names.reduce(function(s,k){ return s+P[k][i]; },0); });
+      Object.keys(P).forEach(function(k){ o[k]=mid(P[k],sum); }); o.rest=0;
+    } else { PARTS.names.forEach(function(k){ o[k]=raw[k]&&raw[k].length?o.whole-mid(h(raw[k])):0; }); o.rest=mid(h(raw.none)); }
+    o.sum=PARTS.names.reduce(function(s,k){ return s+o[k]; },o.rest); o.left=o.whole-o.sum; o.tol=Math.max(PARTS.tolMs,o.whole*PARTS.tolPct/100);
+    return o;
+  }
+  /* why a view's parts do not add up, or nothing */
+  function partsFault(method,v){
+    var t=partsTimes(method,v.raw), n=v.counts, bad=[], lack=method==="timer"?Math.min(v.raw.whole.length,v.raw.world.length)<PARTS.least.timer:v.cycles<PARTS.least.cycles;
+    if(v.hidden) bad.push("the page was hidden"); if(lack) bad.push("too few frames");
+    if(!(Math.abs(t.left)<=t.tol)) bad.push("the parts miss the whole frame by "+r2(t.left)+" ms, more than "+r2(t.tol));
+    PARTS.names.forEach(function(k){ var a=v.raw[k]; if(n[k][0]&&!a.some(function(x){ return x>0; })) bad.push("the "+k+" draws and was never measured");
+      if(n.own&&n.own[k][0]-(k==="fx"&&n.own.fx[0]?1:0)!==n[k][0]) bad.push("with the "+k+" off "+n[k][0]+" draw calls went, of its "+n.own[k][0]); });
+    [0,1].forEach(function(i){ var s=PARTS.names.concat("rest").reduce(function(a,k){ return a+n[k][i]; },0); if(s!==n.whole[i]) bad.push("the parts hold "+s+" of the frame's "+n.whole[i]+(i?" triangles":" draw calls")); });
+    return bad;
+  }
+  function r2(v){ return v==null?null:Math.round(v*100)/100; }
+
   /* WP-12: the refresh measures of a segment's intervals dt against the refresh R (ms), pure, so that a check can run it on known intervals
      (tools/final-stage7/route-check.js --unit): over12R, over15R and missedPct in percent (none without R), iv (0.1 ms) and hist (1 ms) */
   function refreshStats(dt,R){
@@ -135,13 +186,14 @@
     var origLoop=w.loop, origRF=w.renderFrame;
     /* app.paused: the app's loop skipped (only the chain kept), so the idle sample is the display's own refresh: on a visitor's page the app is
        never idle while smoke, dust or a broken formation drifts (ambientNow redraws at AMBIENT_MS) */
-    w.loop=function(){ if(app.paused){ w.requestAnimationFrame(w.loop); app.js=0; return; } var t=w.performance.now(); origLoop(); app.js=w.performance.now()-t; };
+    w.loop=function(){ if(app.paused){ w.requestAnimationFrame(w.loop); app.js=0; return; } var t=w.performance.now(); origLoop(); app.js=w.performance.now()-t; if(PT&&PT.after&&app.drew) PT.after(); };
     /* the GPU's own time per drawn frame where the browser offers WebGL2's timer query (EXT_disjoint_timer_query_webgl2; whether a browser offers it is reported, not assumed):
        one TIME_ELAPSED query round renderFrame(), read back when available; a disjoint (a GPU reset or clock change) discards the frame's */
     var gl=renderer.getContext(), TQ=null;
     try{ if(renderer.capabilities.isWebGL2) TQ=gl.getExtension("EXT_disjoint_timer_query_webgl2"); }catch(e){ TQ=null; }
     var pendQ=[];
-    w.renderFrame=function(){ var q=null;
+    var PT=null;   /* version 6: the block that measures the parts while it runs, else null */
+    w.renderFrame=function(){ var q=null; if(PT){ if(PT.frame) PT.frame(); else origRF(); app.drew=true; return; }
       if(TQ&&S.on&&pendQ.length<8){ q=gl.createQuery(); gl.beginQuery(TQ.TIME_ELAPSED_EXT,q); }
       try{ origRF(); } finally{ if(q){ gl.endQuery(TQ.TIME_ELAPSED_EXT); pendQ.push({q:q, gen:S.gen, t:w.performance.now()}); } }
       app.drew=true; };
@@ -161,20 +213,20 @@
         S.rows.push({t:ts-S.t0, dt:ts-S.last, drew:app.drew, js:app.drew?app.js:null, calls:app.drew?ri.calls:null, tris:app.drew?ri.triangles:null});
         if(ts-S.t0>=SECS.warm*1000){ var ck=G("clock"); if(S.c0==null) S.c0=ck; S.c1=ck; }   /* WP-12: the clock the block covered */
       }
-      S.last=ts; app.drew=false; pollQ();
+      S.last=ts; app.drew=false; if(PT){ if(PT.poll) PT.poll(); } else pollQ();
       if(S.step) S.step((ts-S.t0)/1000);
       if(S.keep) w.requestRender(2);   /* the view kept drawing every frame */
     }
     /* the page hidden during a segment (a lock screen, a notification, another tab): the segment is flagged, its frames do not stand */
     function onVis(){ if(w.document.visibilityState!=="visible") S.hidden=true; }
     w.document.addEventListener("visibilitychange",onVis);
-    function sample(secs,step,keep){
+    function sample(secs,step,keep,more){   /* more(): still too little after secs (the parts on a slow machine): go on until there is enough, five minutes at most, and not once the page was hidden */
       return new Promise(function(res){
         S.hidden=w.document.visibilityState!=="visible";
         var gen=++S.gen;
         S.rows=[]; S.gpu=[]; S.last=0; S.step=step||null; S.keep=!!keep; S.on=true; S.c0=null; S.c1=null;
         w.requestAnimationFrame(function(ts){ if(gen!==S.gen) return; S.t0=ts; S.last=0; w.requestAnimationFrame(function(t){ tick(t,gen); }); });
-        w.setTimeout(function(){ S.on=false; S.step=null; S.keep=false; var r=S.rows.slice(); r.gpu=S.gpu.slice(); r.hidden=S.hidden; r.c0=S.c0; r.c1=S.c1; res(r); }, secs*1000+100);
+        var t1=w.performance.now()+300000; w.setTimeout(function end(){ if(more&&more()&&!S.hidden&&w.performance.now()<t1) return w.setTimeout(end,100); S.on=false; S.step=null; S.keep=false; var r=S.rows.slice(); r.gpu=S.gpu.slice(); r.hidden=S.hidden; r.c0=S.c0; r.c1=S.c1; res(r); }, secs*1000+100);
       });
     }
     var refresh=null;
@@ -260,7 +312,7 @@
     }
     var BR=o.cull?BRACKETS.cull:o.fx?BRACKETS.fx:o.gait?BRACKETS.gait:null;
     var out={version:BR?BR.version:o.phone?PHONE_VERSION:VERSION, started:new Date().toISOString(), device:null, build:null, refreshMs:null, segments:[], notes:[]};
-    if(o.phone) out.route="phone"; if(BR) out.route=BR.word;
+    if(o.phone) out.route="phone"; if(BR) out.route=BR.word; if(o.partsOnly&&!BR&&!o.phone) out.route="parts";
     out.order=o.reverse&&!BR&&!o.phone?"reverse":"forward"; if(o.reverse&&out.order!=="reverse") out.notes.push("order=reverse is the ordinary route's: this route ran in its own order");
     function want(id){ return !only||only.indexOf(id)>=0; }
     var seq=Promise.resolve();
@@ -279,7 +331,7 @@
         out.segments.push(summarise("idle","idle",rows,{note:"the app's loop paused by this script: the display's own refresh"}));
         out.device=device(); });
     });
-    if(BR) bracketRoute(BR); else if(o.phone) phoneRoute(); else routePlan(!!o.reverse).forEach(function(x){
+    if(BR) bracketRoute(BR); else if(o.phone) phoneRoute(); else if(!o.partsOnly) routePlan(!!o.reverse).forEach(function(x){
       if(!want(x.id)) return;
       if(x.p) return played(x.p);
       var v=x.v;
@@ -364,13 +416,105 @@
       });
       then(function(){ if(G("FX.on")!==fxWas) w.setFXEnabled(fxWas); out.bracketVerdict=has?bracketVerdict(out.segments,B):null; if(B===BRACKETS.cull) out.cullVerdict=out.bracketVerdict; });
     }
+    if(!BR&&!o.phone&&o.parts!=="off") partsRoute();
+    /* ---- version 6: the four parts of a frame (PARTS above) ---- */
+    function partsRoute(){
+      var ask=o.parts==="timer"||o.parts==="switch"?o.parts:null, views=VIEWS.filter(function(v){ return want(v.id); }); if(o.reverse) views.reverse();
+      if(!views.length) return;
+      var P=out.parts={version:PARTS.version, method:TQ&&ask!=="switch"?"timer":"switch", why:null, tolPct:PARTS.tolPct, tolMs:PARTS.tolMs, views:[]};
+      P.why=P.method==="timer"?"this browser offers the graphics card's timer (EXT_disjoint_timer_query_webgl2)":TQ?"the timer is offered; the comparison was asked for (parts=switch)":"this browser offers no timer for the graphics card";
+      if(ask==="timer"&&!TQ) out.notes.push("parts=timer was asked for, but this browser offers no timer: the parts are compared by switching");
+      var copy=new THREE.ShaderMaterial({uniforms:{t:{value:null}}, vertexShader:"varying vec2 v; void main(){ v=uv; gl_Position=vec4(position,1.0); }",
+        fragmentShader:"uniform sampler2D t; varying vec2 v; void main(){ gl_FragColor=texture2D(t,v); }", depthTest:false, depthWrite:false});
+      views.forEach(function(v){
+        then(function(){ log(v.id+" parts"); return partsView(v,P.method); });
+        then(function(){ var V=P.views[P.views.length-1];   /* a timer that is offered and never answers */
+          if(P.views.length===1&&P.method==="timer"&&!V.raw.whole.length&&!V.raw.world.length){ P.views.pop(); P.method="switch"; P.why="the graphics card's timer is offered but gave no answer"; return partsView(v,P.method); } });
+      });
+      then(function(){ copy.dispose(); });
+      function partsView(v,method){
+        apply(v.spec);
+        var H=partsHooks(copy), T=method==="timer"?timed():switched();
+        PT=H.st; PT.undo=H.undo; PT.frame=T.frame; PT.after=T.after; PT.poll=T.poll;
+        return wait(w,300).then(function(){ return sample(PARTS.secs*scale,MOVE[v.move](),true,T.more); }).then(function(rows){
+          PT=null; H.undo(); var R=T.done(); w.requestRender(3);
+          P.views.push(Object.assign({id:v.id, move:v.move, hidden:!!rows.hidden},R)); });
+        /* the card's timer: of every four drawn frames two whole, two cut (W S S W, so that nothing the page does every second frame falls on one kind alone) */
+        function timed(){
+          var st=H.st, i=0, pend=[], ok=[], ns={}, min=Infinity, last=null, thin=Math.max(1,Math.round(1000/60/refresh));   /* on a screen faster than 60 Hz every second (third, ...) four, so that the report stays short enough to paste */
+          function frame(){
+            var g=(i>>2)%thin, cut=PARTS.pattern[i++%4], F={cut:cut, t:w.performance.now(), q:[]};
+            if(g||pend.length>=12){ origRF(); return; }   /* (12 frames waiting: the card is far behind, and this one is not timed) */
+            H.start(); if(cut) st.cut=F; else { var q=gl.createQuery(); gl.beginQuery(TQ.TIME_ELAPSED_EXT,q); F.q.push(["whole",q]); }
+            try{ origRF(); } finally{ if(cut) H.stop(); else gl.endQuery(TQ.TIME_ELAPSED_EXT); st.cut=null; F.n=H.counts(); pend.push(F); }
+          }
+          function poll(){
+            var off=gl.getParameter(TQ.GPU_DISJOINT_EXT);
+            while(pend.length&&(off||gl.getQueryParameter(pend[0].q[pend[0].q.length-1][1],gl.QUERY_RESULT_AVAILABLE))){ var F=pend.shift(), sum={};
+              F.q.forEach(function(x){ if(!off){ var r=gl.getQueryParameter(x[1],gl.QUERY_RESULT); ns[r]=1; sum[x[0]]=(sum[x[0]]||0)+r; } gl.deleteQuery(x[1]); });
+              if(!off&&S.on&&F.t-S.t0>=SECS.warm*1000) ok.push({cut:F.cut, ms:sum, n:F.n, q:F.q.length}); }
+          }
+          function kinds(c){ return ok.filter(function(F){ return F.cut===c; }); }
+          return {frame:frame, poll:poll, more:function(){ return Math.min(kinds(true).length,kinds(false).length)<PARTS.least.timer&&!(i>=PARTS.giveUp&&!ok.length); },
+            done:function(){
+              pend.forEach(function(F){ F.q.forEach(function(x){ gl.deleteQuery(x[1]); }); });
+              var W=kinds(false), C=kinds(true), h=function(F,k){ return Math.round((F.ms[k]||0)/1e4); }, raw={whole:W.map(function(F){ return h(F,"whole"); })};
+              raw.depth=C.map(function(F){ return h(F,"depth"); }); raw.ground=C.map(function(F){ return h(F,"ground")+h(F,"depth"); });
+              ["shadow","world","fx"].forEach(function(k){ raw[k]=C.map(function(F){ return h(F,k); }); });
+              /* the timer's own step: the least difference between two results (ns), so that a reader sees how fine it reads */
+              Object.keys(ns).map(Number).sort(function(a,b){ return a-b; }).forEach(function(x){ if(last!=null&&x>last) min=Math.min(min,x-last); last=x; });
+              var M=C[C.length>>1], n=M?{whole:M.n.total, shadow:M.n.shadow, ground:[M.n.ground[0]+M.n.depth[0],M.n.ground[1]+M.n.depth[1]], depth:M.n.depth, world:M.n.world, fx:M.n.fx, rest:[0,0]}:null;
+              return {queries:M?M.q:null, stepNs:isFinite(min)?min:null, counts:n||H.none(), raw:raw}; }};
+        }
+        /* no timer: the frame just drawn drawn again, whole and with one part switched off at a time, each to its last pixel */
+        function switched(){
+          var st=H.st, px=new Uint8Array(4), cycles=0, raw={whole:[],shadow:[],ground:[],world:[],fx:[],none:[]}, seen=[];
+          var casts=!!G("sun&&sun.castShadow&&renderer.shadowMap.enabled"), order=PARTS.names.filter(function(k){ return k==="shadow"?casts:k==="fx"?!!G("FX.on"):true; }).concat("none");
+          function pixel(){ renderer.setRenderTarget(null); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px); }
+          function one(k){ H.start(); H.off(k); var t=w.performance.now(); try{ origRF(); pixel(); } finally{ H.off(null); } t=w.performance.now()-t; return [t,H.counts()]; }
+          function after(){
+            if(!S.on) return;
+            pixel();   /* the page's own frame, just drawn, finished first */
+            var got=[["whole",one(null)]]; (cycles%2?order.slice().reverse():order).forEach(function(k){ got.push([k,one(k)]); }); got.push(["whole",one(null)]);
+            if(cycles++===0) return;   /* the first one compiles and uploads */
+            var c={own:got[0][1][1]}; got.forEach(function(x){ raw[x[0]].push(Math.round(x[1][0]*100)); c[x[0]]=x[1][1].total; }); seen.push(c);
+          }
+          return {after:after, more:function(){ return seen.length<PARTS.least.cycles; },
+            done:function(){ var c=seen[seen.length>>1], n=H.none(); if(c){ n.whole=c.whole; n.rest=c.none; n.depth=c.own.depth; n.own={shadow:c.own.shadow, ground:[c.own.ground[0]+c.own.depth[0],c.own.ground[1]+c.own.depth[1]], world:c.own.world, fx:c.own.fx}; PARTS.names.forEach(function(k){ if(c[k]) n[k]=[c.whole[0]-c[k][0],c.whole[1]-c[k][1]]; }); }
+              return {cycles:seen.length, drawn:order.slice(0,-1), counts:n, raw:raw}; }};
+        }
+      }
+      /* the wrappers that tell the parts apart: every draw counted under its part, cut into queries while st.cut is set, left out while its part is off */
+      function partsHooks(copy){
+        var sm=renderer.shadowMap, rbd=renderer.renderBufferDirect, smr=sm.render, ps=w.pass, gd=w.gdepthPass, ri=renderer.info.render, GD=G("GDEPTH"), FXo=G("FX");
+        var ground=[G("groundMesh"),G("apronMesh")], cur="world", qk=null, off={}, N=null, st={cut:null};
+        function none(){ return {shadow:[0,0], ground:[0,0], depth:[0,0], world:[0,0], fx:[0,0], rest:[0,0], whole:[0,0]}; }
+        function stop(){ if(qk!==null){ gl.endQuery(TQ.TIME_ELAPSED_EXT); qk=null; } }
+        function enter(k){ cur=k; if(!st.cut||k===qk) return; stop(); var q=gl.createQuery(); gl.beginQuery(TQ.TIME_ELAPSED_EXT,q); st.cut.q.push([k,q]); qk=k; }
+        sm.render=function(lights,sc,cam){
+          if(!(sm.enabled&&(sm.autoUpdate||sm.needsUpdate)&&lights.length)) return smr.call(sm,lights,sc,cam);   /* three returns at once: no map drawn */
+          if(off.shadow) return; enter("shadow"); smr.call(sm,lights,sc,cam); enter("world"); };
+        w.gdepthPass=function(a,b){ if(off.ground){ GD.u.uGroundOn.value=0; return false; } enter("depth"); var r=gd(a,b); enter("world"); return r; };
+        w.pass=function(mat,target){
+          if(off.fx){ if(target) return; copy.uniforms.t.value=FXo.rtScene.texture; cur="rest"; ps(copy,null); cur="world"; return; }
+          enter("fx"); ps(mat,target); cur="world"; };   /* the next pass goes on in the same query; the next draw of the world ends it */
+        renderer.renderBufferDirect=function(cam,sc,geo,mat,obj,grp){
+          var k=cur; if(k==="world"){ if(ground.indexOf(obj)>=0) k="ground"; if(off[k]) return; enter(k); cur="world"; }
+          var c=ri.calls, t=ri.triangles; rbd.call(renderer,cam,sc,geo,mat,obj,grp); if(N){ N[k][0]+=ri.calls-c; N[k][1]+=ri.triangles-t; } };
+        return {st:st, none:none, stop:stop,
+          start:function(){ N=none(); cur="world"; GD.key=null; },   /* the ground's depth drawn again, as in any frame whose eye has moved */
+          off:function(k){ off={}; if(k==="none") PARTS.names.forEach(function(x){ off[x]=true; }); else if(k) off[k]=true; },
+          counts:function(){ var n=N; n.total=[ri.calls,ri.triangles]; N=null; return n; },
+          undo:function(){ sm.render=smr; w.gdepthPass=gd; w.pass=ps; renderer.renderBufferDirect=rbd; }};
+      }
+    }
     /* the final audits' Stage 7, WP-12 (CL-PERF-07): the refresh measured again at the end, the app's loop paused as at the start (a
        display that changed its rate during the run, a phone's Low Power Mode or a laptop's battery saver, shows here) */
     then(function(){ log("refresh again"); app.paused=true; return wait(w,1500).then(function(){ return sample(SECS.idle*scale); }).then(function(rows){ app.paused=false; w.requestRender(2);
       var dt=rows.map(function(r){ return r.dt; }); out.refreshEndMs=dt.length>=20?r1(pct(dt,0.5)):null;
       if(out.refreshEndMs&&out.refreshMs&&Math.abs(out.refreshEndMs-out.refreshMs)>1) out.notes.push("the refresh moved during the run: "+out.refreshMs+" ms at the start, "+out.refreshEndMs+" ms at the end"); }); });
     return seq.then(function(){ pendQ.forEach(function(P){ gl.deleteQuery(P.q); }); pendQ=[]; w.document.removeEventListener("visibilitychange",onVis); w.loop=origLoop; w.renderFrame=origRF; out.finished=new Date().toISOString(); try{ out.wakeLock=o.wakeLock?String(o.wakeLock()):null; }catch(e){ out.wakeLock=null; } out.text=format(out); return out; },
-      function(e){ app.paused=false; w.loop=origLoop; w.renderFrame=origRF; S.on=false; w.document.removeEventListener("visibilitychange",onVis);
+      function(e){ app.paused=false; if(PT&&PT.undo) PT.undo(); PT=null; w.loop=origLoop; w.renderFrame=origRF; S.on=false; w.document.removeEventListener("visibilitychange",onVis);
         try{ figuresHidden(false); }catch(x){} try{ if(!G("FX.on")) w.setFXEnabled(true); }catch(x){}
         try{ renderer.shadowMap.autoUpdate=true; renderer.shadowMap.needsUpdate=true; kitMeshes().forEach(function(m){ if(m._cs!==undefined){ m.castShadow=m._cs; delete m._cs; } });
           if(renderer.getPixelRatio()!==w.pxRatio()){ renderer.setPixelRatio(w.pxRatio()); renderer.setSize(w.innerWidth,w.innerHeight); w.sizeFX(); } }catch(x){} try{ if(G("playing")) w.stopPlay(); w.setSpeed(0.5); }catch(x){}
@@ -393,6 +537,14 @@
     return V;
   }
   function pad(s,n){ s=String(s==null?"-":s); while(s.length<n) s=" "+s; return s; }
+  /* version 6: the parts as the report prints them (an older report has none, and prints as it did) */
+  function partsLines(P){
+    var L=["PARTS of a frame, in ms, by "+(P.method==="timer"?"the graphics card's own timer: the card's time alone":"switching one part off at a time: script and card together, to the last pixel")+" ("+P.why+")",
+      pad("view",16)+pad("moved",7)+["whole","shadow","ground","(depth)","world","effects","rest","left","frames"].map(function(x){ return pad(x,9); }).join("")+"  the parts add up"];
+    P.views.forEach(function(v){ var t=partsTimes(P.method,v.raw), bad=partsFault(P.method,v), f=function(x){ return pad(x==null||isNaN(x)?"-":x.toFixed(2),9); };
+      L.push(pad(v.id,16)+pad(v.move,7)+f(t.whole)+f(t.shadow)+f(t.ground)+f(t.depth)+f(t.world)+f(t.fx)+f(P.method==="timer"?null:t.rest)+f(t.left)+pad(P.method==="timer"?v.raw.whole.length+"+"+v.raw.world.length:v.cycles,9)+"  "+(bad.length?"NO: "+bad.join("; "):"yes")); });
+    return L;
+  }
   function format(r){
     var d=r.device||{}, L=[];
     L.push("Austerlitz step 6 frame-time route ("+r.version+"), "+r.started+(r.order==="reverse"?"; the views in reverse order, last to first":""));
@@ -408,16 +560,18 @@
     r.segments.forEach(function(s){ L.push(pad(s.id,16)+pad(s.kind,17)+pad(s.frames,7)+pad(s.fps,6)+pad(s.p50,8)+pad(s.p95,8)+pad(s.p99,8)+pad(s.max,8)+pad(s.longPct,7)+pad(s.missedPct,7)+pad(s.warmMax,8)+pad(s.js50,8)+pad(s.js95,8)+pad(s.gpu50,8)+pad(s.gpu95,8)+pad(s.calls,6)+pad(s.tris,9)+
       (s.set?"  density "+s.set.density+", shadow pass "+(s.set.shadowPass?"on":"off")+", figures casting "+s.set.figCast+"/"+s.set.fig+", shown "+s.set.figShown+"/"+s.set.fig:"")); });
     if(r.bracketVerdict) Object.keys(r.bracketVerdict).forEach(function(id){ var X=r.bracketVerdict[id]; L.push((r.route==="fx"?"EFFECTS ":r.route==="gait"?"GAIT ":"CULLING ")+id+": "+X.verdict+" ("+X.faster+" comparisons with A the faster, "+X.slower+" with A the slower, "+X.neither+" neither, "+X.missing+" missing)"); });
+    if(r.parts) partsLines(r.parts).forEach(function(x){ L.push(x); });
     L.push("AUS_PERF_JSON "+JSON.stringify(r,function(k,v){ return k==="text"?undefined:v; }));
     return L.join("\n");
   }
   var API={run:run, format:format, VERSION:VERSION, PHONE_VERSION:PHONE_VERSION, PHONE:PHONE, CULL_VERSION:CULL_VERSION, FX_VERSION:FX_VERSION, GAIT_VERSION:GAIT_VERSION, CULLR:CULLR, BRACKETS:BRACKETS, cullVerdict:cullVerdict, bracketVerdict:bracketVerdict, VIEWS:VIEWS, DIAG:DIAG, PLAYED:PLAYED, SECS:SECS, last:null};
   API.refreshStats=refreshStats;   /* WP-12: for route-check.js --unit */
   API.routePlan=routePlan;         /* the order, for the same */
+  API.PARTS=PARTS; API.partsTimes=partsTimes; API.partsFault=partsFault;   /* version 6: for the reader (tools/post-audit/device-read.js --parts) */
   root.AUS_PERF=API;
   /* pasted into the console of the build's own page: run there at once */
   if(root.AUSTERLITZ_DEBUG&&root.AUSTERLITZ_DEBUG.applyCase&&!root.AUS_PERF_NO_AUTORUN){
-    console.log("AUS_PERF: running the route (about 3 minutes); keep this tab in front, the screen on, and do not touch the page");
+    console.log("AUS_PERF: running the route (about 4 minutes); keep this tab in front, the screen on, and do not touch the page");
     run(root,{log:function(m){ console.log("AUS_PERF: "+m); }}).then(function(r){ API.last=r; console.log(r.text); console.log("AUS_PERF: done; copy(AUS_PERF.last.text) copies the report"); },
       function(e){ console.error("AUS_PERF failed:",e); });
   }

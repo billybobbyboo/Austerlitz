@@ -12,7 +12,9 @@
      minutes); ?route=cull runs Stage 8's culling route (8D: culling on and off in bracketed blocks; about 8 minutes on a desktop, 11 on a phone); ?route=fx the
      same bracket with the visual effects on and off (decision 250 (b)'s diagnostic; about 5 minutes on a desktop, 8 on a phone); ?route=gait the
      same bracket with the clock played at half speed, the gait on and at rest (Stage 8's 8E: the gait's cost apart from the kit's; about 8
-     minutes on a desktop, 11 on a phone).
+     minutes on a desktop, 11 on a phone); ?route=parts runs only what each of four parts of a frame costs (the shadow map, the ground, the rest of the
+     world, the effects; about a minute), which the ordinary route ends with; ?parts=timer|switch chooses its method, ?parts=off leaves it out
+     (docs/pr17-measure/PROTOCOL.md).
      Measurement only: not part of the product, not bundled. -->
 <style>
   html,body{margin:0;height:100%;background:#101418;color:#E8E2D3;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -29,7 +31,7 @@
 <iframe id="app" title="The built page under measurement"></iframe>
 <div id="panel" role="region" aria-label="Frame-time route">
   <p id="msg">Loading the build…</p>
-  <button id="go" type="button" disabled>Start (about 3 minutes)</button>
+  <button id="go" type="button" disabled>Start (about 4 minutes)</button>
   <p>Before you start, on an iPhone: Settings, Display &amp; Brightness, Auto-Lock: Never (for the run; set it back after), Low Power Mode off, and Reduce Motion off. While it runs: keep this page in front, do not touch it. The page shows this panel again when it has finished; a segment during which the page was hidden is marked in the report.</p>
   <div id="res" hidden>
     <button id="copy" type="button">Copy the report</button><button id="share" type="button">Share…</button>
@@ -44,8 +46,8 @@
   var DEF="../../austerlitz-command-map.html", q=new URLSearchParams(location.search), asked=q.get("src"), rejected=false;
   function sameOrigin(v){ try{ var u=new URL(v,location.href); return /^(https?|file):$/.test(u.protocol)&&u.protocol===location.protocol&&u.origin===location.origin?u.href:null; }catch(e){ return null; } }
   var src=asked?sameOrigin(asked):DEF; if(!src){ src=DEF; rejected=true; }
-  var phone=q.get("route")==="phone", cull=q.get("route")==="cull", fx=q.get("route")==="fx", gait=q.get("route")==="gait";
-  var reverse=q.get("order")==="reverse", ordinary=!phone&&!cull&&!fx&&!gait;
+  var phone=q.get("route")==="phone", cull=q.get("route")==="cull", fx=q.get("route")==="fx", gait=q.get("route")==="gait", partsOnly=q.get("route")==="parts";
+  var reverse=q.get("order")==="reverse", ordinary=!phone&&!cull&&!fx&&!gait&&!partsOnly;
   var fr=document.getElementById("app"), msg=document.getElementById("msg"), go=document.getElementById("go"), panel=document.getElementById("panel");
   window.AUS_PERF_NO_AUTORUN=true;
   var s=document.createElement("script"); s.src="perf-route.js"; document.head.appendChild(s);
@@ -54,7 +56,7 @@
   function ready(){ var w=fr.contentWindow; try{ return !!(w&&w.AUSTERLITZ_DEBUG&&w.AUSTERLITZ_DEBUG.applyCase&&w.AUS_BOOT&&w.AUS_BOOT.done&&window.AUS_PERF); }catch(e){ return false; } }
   var t0=Date.now(), iv=setInterval(function(){
     if(ready()){ clearInterval(iv); msg.textContent="The build has started ("+Math.round((Date.now()-t0)/1000)+" s). Press Start."+(phone?" (The phone route: about seven minutes.)":""); go.disabled=false;
-      if(reverse&&ordinary) go.textContent="Start, in reverse order (about 3 minutes)";
+      if(reverse&&ordinary) go.textContent="Start, in reverse order (about 4 minutes)"; if(partsOnly) go.textContent="Start the parts of a frame (about 1 minute)";
       if(phone) go.textContent="Start the phone route (about 7 minutes)"; if(cull) go.textContent="Start the culling route (about 8-11 minutes)"; if(fx) go.textContent="Start the effects route (about 5-8 minutes)"; if(gait) go.textContent="Start the gait route (about 8-11 minutes)"; }
     else if(Date.now()-t0>120000){ clearInterval(iv); msg.textContent="The build did not start within 120 s (is "+src+" on this host, and is three.js reachable?)."; }
   },500);
@@ -63,7 +65,7 @@
     go.disabled=true; panel.hidden=true;
     /* the screen kept awake where the browser offers it (the Screen Wake Lock API); Auto-Lock set to Never is the sure way on an iPhone */
     try{ if(navigator.wakeLock&&navigator.wakeLock.request) navigator.wakeLock.request("screen").then(function(l){ lock=l; },function(){}); }catch(e){}
-    AUS_PERF.run(fr.contentWindow,{phone:phone, cull:cull, fx:fx, gait:gait, reverse:reverse, wakeLock:function(){ return lock?(lock.released?"held, then released by the browser":"held"):(navigator.wakeLock?"requested, not granted":"not offered by this browser"); }, quick:q.get("quick")==="1", only:q.get("only")||null, log:function(m){ document.title="Route: "+m; }}).then(function(r){
+    AUS_PERF.run(fr.contentWindow,{phone:phone, cull:cull, fx:fx, gait:gait, partsOnly:partsOnly, parts:q.get("parts")||null, reverse:reverse, wakeLock:function(){ return lock?(lock.released?"held, then released by the browser":"held"):(navigator.wakeLock?"requested, not granted":"not offered by this browser"); }, quick:q.get("quick")==="1", only:q.get("only")||null, log:function(m){ document.title="Route: "+m; }}).then(function(r){
       AUS_PERF.last=r; document.title="Frame-time route: done"; try{ if(lock) lock.release(); }catch(e){}
       document.getElementById("out").value=r.text; document.getElementById("res").hidden=false;
       msg.textContent="Done. Copy the report (or Share it to Mail or Notes) and paste it back."; panel.hidden=false;
