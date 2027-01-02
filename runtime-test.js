@@ -1078,9 +1078,11 @@ try{
 
   /* the vegetation kit and the settlements */
   const broadVariants=world.trees.children.length, conVariants=world.conifers.children.length;
-  if(broadVariants<3||conVariants<2) throw new Error("tree kit incomplete: "+broadVariants+" broadleaf, "+conVariants+" conifer");
+  /* since the seven woods went and the pheasantry has no conifer (the roadmap of 1 January 2027's PR 11): the kit keeps its two conifers, drawn where a wood declares some and nowhere else */
+  const kitCon=treeKit().conifer.length, conWanted=WOODS.some(w=>w.conifer>0);
+  if(broadVariants<3||kitCon<2||(conWanted?conVariants<2:conVariants!==0)) throw new Error("tree kit incomplete: "+broadVariants+" broadleaf, "+kitCon+" conifer, "+conVariants+" drawn where "+(conWanted?"some are":"none is")+" declared");
   if(!world.scrub) throw new Error("no scrub");
-  console.log("vegetation: "+broadVariants+" bare deciduous habits, "+conVariants+" conifers, scrub OK");
+  console.log("vegetation: "+broadVariants+" bare deciduous habits, "+kitCon+" conifers in the kit, "+conVariants+" drawn, scrub OK");
 
   /* every formation has a contact pad that follows it */
   let pads=0; Object.keys(units).forEach(id=>{ if(units[id].pad) pads++; });
@@ -1598,6 +1600,11 @@ try{
         CHURCHES.forEach(k=>{ const c=BUILDINGS.churches[k]; if(!c||bn.indexOf(cOf(k,c))<0) bad.push("8G: the sources sheet's notes do not give "+k+"'s church's claim"); });
         CHAPELS.forEach(k=>{ const c=BUILDINGS.chapels[k]; if(!c||bn.indexOf(cOf(k,c))<0) bad.push("8G: the sources sheet's notes do not give "+k+"'s chapel's claim"); });
         VILLAGES.forEach(v=>{ const k=fm[v[0]]||0; if(k<v[3]&&bn.indexOf("at "+v[0]+", "+k+" of the map's "+v[3])<0) bad.push("8G: "+v[0]+" drawn short and not named in the sources sheet's notes"); });
+        /* the roadmap of 1 January 2027's PR 11 (F-44): of the woods' trees as many conifers as WOODS declares (within three standard deviations of the draw; none declared, none drawn), every
+           tree of its number placed, and none of them by a village or in a garden */
+        { const WP=woodsPlan(), nW=WOODS.reduce((a,w)=>a+w.n,0), want=WOODS.reduce((a,w)=>a+w.n*w.conifer,0), sd=Math.sqrt(WOODS.reduce((a,w)=>a+w.n*w.conifer*(1-w.conifer),0)), got=WP.conif.length, all=got+WP.broad.filter(t=>t[4]==="wood").length;
+          if(Math.abs(got-want)>3*sd) bad.push("the woods: "+got+" conifers drawn, "+want.toFixed(1)+" declared"); if(all!==nW||WP.conif.some(t=>t[4]!=="wood")) bad.push("the woods: "+all+" trees placed of "+nW);
+          log.push("the woods: "+WOODS.length+" drawn, "+all+" trees, "+got+" conifers of "+want.toFixed(1)+" declared"); }
         log.push("the buildings planned headless: "+BLDG.length+" records, the farmsteads the build's counts (Satschan at least five of seven), the churches and the chapel as CHURCHES and CHAPELS; the villages' notes ("+buildingNotes().length+") read BUILDINGS"); }
       /* the level of detail along a dolly (kitLod's own decision on a block of the test's: a seated extent of 6 by 4 units at the origin, its men at
          height 0, two

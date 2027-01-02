@@ -250,6 +250,8 @@ Each ends with the same six views side by side (`run.js graphics`) for you to lo
 
 <a id="pr-11"></a>
 ### PR 11. Woods that have a source
+**Built: #145 (the reading) and #154** (2 January 2027; choice (b), all seven go, and no firs in the pheasantry; `docs/pr11-woods/README.md`). What follows is the plan as it stood.
+
 - **Do.** Register the survey readings for the seven woods, each with its sheet, and the strip widths at Kobelnitz and Telnitz for PR 12. Have them read a second time. Then read the sketches of 1825 for Kobelnitz and Puntowitz (the copse west of the plateau) and of 1826 for Bosenitz (the copse behind the Santon), and try once more for the missing sheet and for the first survey of the 1760s: both were looked for in October and not reached. Then change `WOODS` as you decide, the pheasantry's share, and `woodsPlan`'s floor of 28%.
 - **Decide.** (a) The four that the survey of 1836 to 1852 contradicts go now, as 259 and 260 did with two others; the other three wait for that search, and if nothing is found you decide: recommended. (b) All seven go now; for three of them the only map read was printed after 1918. (c) None goes, and the key says "woods: presumed" for the seven.
 - **Passes when** every wood names its reading or its label; the buildings' plans are the same to the last coordinate; `check:chronology` and both headquarters' readings are unchanged; a new reference build is frozen and `check:data` moved to it, as every data task does.
