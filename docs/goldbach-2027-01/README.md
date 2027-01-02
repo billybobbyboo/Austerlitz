@@ -47,7 +47,7 @@ Three rules of the model changed with it. The two finer waves of the ground's un
 | the Santon (296 m) | 295.9 m | 291.5 m | 295.7 m |
 | the valley against GLO-90, 731 points: root mean square; points off by more than 20 m | 12.2 m; 92 | 10.8 m; 41 | 8.8 m; 30 |
 | the audit's 300 m grid over the centre, 897 cells: median, largest | 10.3, 48.5 m | | 9.3, under 50 m |
-| ground changed by more than 5 m, more than 10 m | | about 14 km² | 17 km², 7.6 km² |
+| ground changed by more than 5 m, more than 10 m | | about 14 km² | 16 km², 7.2 km² |
 
 More ground moves with the fit than without it, because the valley moves with its brook. Every tolerance line of `terrain-test.js` holds; the southern plateau, the four profiles, the knoll and Slapanice are as they were.
 
@@ -149,7 +149,7 @@ The 24 statements of `docs/streams-evidence/data/disturb.json` were read against
 - No text said that the brook ends at the Satschan mere. "The Goldbach amongst the meres in the south", on the Littawa's card, is true of both ends.
 - The claim on Saint-Hilaire's text had Stutterheim's valley "by Puntowitz"; his words are "bey Kobelnitz". Mended with it.
 - The lines "French line on the Goldbach" and "Legrand on the stream" run from village to village, as before. They were never the brook's own line.
-- **Not changed, found on the way**: the caption at St Anthony's chapel says that the model shows little of the Satschan pond. That is measured on the bed under the ice (40 % of it in sight, 48 before); of the ice that shows, 55 % is in sight, 66 before.
+- **Not changed, found on the way**: the caption at St Anthony's chapel says that the model shows little of the Satschan pond. That is measured on the bed under the ice (40 % of it in sight, 48 before); of the ice that shows, 62 % is in sight, 66 before.
 
 ## 9. What step two still has to mend
 

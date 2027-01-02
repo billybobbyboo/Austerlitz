@@ -1,0 +1,1878 @@
+{
+ "version": "step6-perf-route 6",
+ "started": "2027-01-02T02:29:32.168Z",
+ "device": {
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "platform": "Linux x86_64",
+  "cores": 4,
+  "memoryGB": 16,
+  "dpr": 1,
+  "screen": [
+   1280,
+   720
+  ],
+  "viewport": [
+   1280,
+   720
+  ],
+  "inFrame": true,
+  "glVendor": "Google Inc. (Google)",
+  "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "webgl2": true,
+  "maxTexture": 8192,
+  "pixelRatio": 1,
+  "buffer": [
+   1280,
+   720
+  ],
+  "gpuTimer": true,
+  "lowTier": false,
+  "fx": true,
+  "fxScale": 1.3,
+  "shadowMap": true,
+  "reducedMotion": false,
+  "visibility": "visible",
+  "version": "step6-perf-route 6",
+  "load": {
+   "domReadyMs": 12922,
+   "loadMs": 13070,
+   "transferBytes": 3612106,
+   "bodyBytes": 3611806
+  }
+ },
+ "build": {
+  "bytes": 3611806,
+  "sha256": "0635f074cc5c9630e1922f3e2c1b0c132f10ba8b134197dd86d8fa4539c6dc41"
+ },
+ "refreshMs": 16.7,
+ "segments": [
+  {
+   "id": "idle",
+   "kind": "idle",
+   "frames": 155,
+   "drawn": 0,
+   "fps": 60,
+   "p50": 16.7,
+   "p90": 16.7,
+   "p95": 16.7,
+   "p99": 16.8,
+   "max": 16.8,
+   "long": 0,
+   "longPct": 0,
+   "warmMax": 16.8,
+   "js50": null,
+   "js95": null,
+   "gpu50": null,
+   "gpu95": null,
+   "gpuN": 0,
+   "calls": null,
+   "tris": null,
+   "hidden": false,
+   "over12R": 0,
+   "over15R": 0,
+   "missedPct": 0,
+   "iv": [
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.8,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.5,
+    16.8,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7
+   ],
+   "hist": {
+    "16": 155
+   },
+   "callsMax": null,
+   "trisMax": null,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 570,
+   "clockTo": 570,
+   "note": "the app's loop paused by this script: the display's own refresh"
+  },
+  {
+   "id": "overview",
+   "kind": "held",
+   "frames": 1,
+   "drawn": 1,
+   "fps": 0.6,
+   "p50": 1783.2,
+   "p90": 1783.2,
+   "p95": 1783.2,
+   "p99": 1783.2,
+   "max": 1783.2,
+   "long": 1,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 12.1,
+   "js95": 12.1,
+   "gpu50": 1751.7,
+   "gpu95": 1751.7,
+   "gpuN": 1,
+   "calls": 820,
+   "tris": 1985337,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.1,
+   "iv": [
+    1783.2
+   ],
+   "hist": {
+    "100+": 1
+   },
+   "callsMax": 820,
+   "trisMax": 1985337,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 570,
+   "clockTo": 570,
+   "note": "the Overview vantage, 09:30, Watch (harness case overview-plan)"
+  },
+  {
+   "id": "overview",
+   "kind": "orbit",
+   "frames": 3,
+   "drawn": 3,
+   "fps": 0.5,
+   "p50": 1833.3,
+   "p90": 1933.3,
+   "p95": 1933.3,
+   "p99": 1933.3,
+   "max": 1933.3,
+   "long": 3,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 12.4,
+   "js95": 13.7,
+   "gpu50": 1803.4,
+   "gpu95": 1908,
+   "gpuN": 3,
+   "calls": 822,
+   "tris": 2132265,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.1,
+   "iv": [
+    1816.6,
+    1933.3,
+    1833.3
+   ],
+   "hist": {
+    "100+": 3
+   },
+   "callsMax": 822,
+   "trisMax": 2132269,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 570,
+   "clockTo": 570
+  },
+  {
+   "id": "overview",
+   "kind": "orbit -figures",
+   "frames": 3,
+   "drawn": 3,
+   "fps": 0.6,
+   "p50": 1650,
+   "p90": 1733.2,
+   "p95": 1733.2,
+   "p99": 1733.2,
+   "max": 1733.2,
+   "long": 3,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 7.3,
+   "js95": 8.8,
+   "gpu50": 1644.2,
+   "gpu95": 1712.1,
+   "gpuN": 3,
+   "calls": 257,
+   "tris": 854501,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99,
+   "iv": [
+    1650,
+    1733.2,
+    1633.3
+   ],
+   "hist": {
+    "100+": 3
+   },
+   "callsMax": 257,
+   "trisMax": 854505,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 570,
+   "clockTo": 570,
+   "note": "figures and standards hidden"
+  },
+  {
+   "id": "overview",
+   "kind": "orbit -effects",
+   "frames": 2,
+   "drawn": 2,
+   "fps": 0.6,
+   "p50": 1800,
+   "p90": 1800,
+   "p95": 1800,
+   "p99": 1800,
+   "max": 1800,
+   "long": 2,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 15.2,
+   "js95": 15.2,
+   "gpu50": 1771.3,
+   "gpu95": 1771.3,
+   "gpuN": 2,
+   "calls": 815,
+   "tris": 2132262,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99,
+   "iv": [
+    1633.3,
+    1800
+   ],
+   "hist": {
+    "100+": 2
+   },
+   "callsMax": 815,
+   "trisMax": 2132262,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 570,
+   "clockTo": 570,
+   "note": "Visual effects off (the F key)"
+  },
+  {
+   "id": "pratzen-low-4x",
+   "kind": "held",
+   "frames": 1,
+   "drawn": 1,
+   "fps": 0.4,
+   "p50": 2633.1,
+   "p90": 2633.1,
+   "p95": 2633.1,
+   "p99": 2633.1,
+   "max": 2633.1,
+   "long": 1,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 9.6,
+   "js95": 9.6,
+   "gpu50": 2609.8,
+   "gpu95": 2609.8,
+   "gpuN": 1,
+   "calls": 551,
+   "tris": 1624849,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.4,
+   "iv": [
+    2633.1
+   ],
+   "hist": {
+    "100+": 1
+   },
+   "callsMax": 551,
+   "trisMax": 1624849,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 590,
+   "clockTo": 590,
+   "note": "the low Pratzen view, 09:50, the 4x default (pratzen-low)"
+  },
+  {
+   "id": "pratzen-low-4x",
+   "kind": "orbit",
+   "frames": 1,
+   "drawn": 1,
+   "fps": 0.4,
+   "p50": 2633.3,
+   "p90": 2633.3,
+   "p95": 2633.3,
+   "p99": 2633.3,
+   "max": 2633.3,
+   "long": 1,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 17.5,
+   "js95": 17.5,
+   "gpu50": 2612.3,
+   "gpu95": 2612.3,
+   "gpuN": 1,
+   "calls": 536,
+   "tris": 1811159,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.4,
+   "iv": [
+    2633.3
+   ],
+   "hist": {
+    "100+": 1
+   },
+   "callsMax": 536,
+   "trisMax": 1811159,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 590,
+   "clockTo": 590
+  },
+  {
+   "id": "pratzen-low-4x",
+   "kind": "orbit -figures",
+   "frames": 2,
+   "drawn": 2,
+   "fps": 0.4,
+   "p50": 2433.3,
+   "p90": 2433.3,
+   "p95": 2433.3,
+   "p99": 2433.3,
+   "max": 2433.3,
+   "long": 2,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 13.4,
+   "js95": 13.4,
+   "gpu50": 2425.8,
+   "gpu95": 2425.8,
+   "gpuN": 2,
+   "calls": 227,
+   "tris": 845997,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.3,
+   "iv": [
+    2433.3,
+    2349.9
+   ],
+   "hist": {
+    "100+": 2
+   },
+   "callsMax": 227,
+   "trisMax": 845997,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 590,
+   "clockTo": 590,
+   "note": "figures and standards hidden"
+  },
+  {
+   "id": "pratzen-low-4x",
+   "kind": "orbit -effects",
+   "frames": 1,
+   "drawn": 1,
+   "fps": 0.4,
+   "p50": 2699.8,
+   "p90": 2699.8,
+   "p95": 2699.8,
+   "p99": 2699.8,
+   "max": 2699.8,
+   "long": 1,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 18.6,
+   "js95": 18.6,
+   "gpu50": 2683.9,
+   "gpu95": 2683.9,
+   "gpuN": 1,
+   "calls": 535,
+   "tris": 1822810,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.4,
+   "iv": [
+    2699.8
+   ],
+   "hist": {
+    "100+": 1
+   },
+   "callsMax": 535,
+   "trisMax": 1822810,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 590,
+   "clockTo": 590,
+   "note": "Visual effects off (the F key)"
+  },
+  {
+   "id": "pratzen-low-1x",
+   "kind": "held",
+   "frames": 1,
+   "drawn": 1,
+   "fps": 0.4,
+   "p50": 2416.6,
+   "p90": 2416.6,
+   "p95": 2416.6,
+   "p99": 2416.6,
+   "max": 2416.6,
+   "long": 1,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 7.1,
+   "js95": 7.1,
+   "gpu50": 2406.8,
+   "gpu95": 2406.8,
+   "gpuN": 1,
+   "calls": 158,
+   "tris": 236313,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.3,
+   "iv": [
+    2416.6
+   ],
+   "hist": {
+    "100+": 1
+   },
+   "callsMax": 158,
+   "trisMax": 236313,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 590,
+   "clockTo": 590,
+   "note": "the same at 1x: formations as footprints (pratzen-low-1x)"
+  },
+  {
+   "id": "pratzen-low-1x",
+   "kind": "orbit",
+   "frames": 2,
+   "drawn": 2,
+   "fps": 0.4,
+   "p50": 2416.5,
+   "p90": 2416.5,
+   "p95": 2416.5,
+   "p99": 2416.5,
+   "max": 2416.5,
+   "long": 2,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 10.1,
+   "js95": 10.1,
+   "gpu50": 2396.7,
+   "gpu95": 2396.7,
+   "gpuN": 2,
+   "calls": 180,
+   "tris": 389143,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.3,
+   "iv": [
+    2383.3,
+    2416.5
+   ],
+   "hist": {
+    "100+": 2
+   },
+   "callsMax": 180,
+   "trisMax": 389143,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 590,
+   "clockTo": 590
+  },
+  {
+   "id": "pratzen-low-10x",
+   "kind": "held",
+   "frames": 1,
+   "drawn": 1,
+   "fps": 0.5,
+   "p50": 2116.7,
+   "p90": 2116.7,
+   "p95": 2116.7,
+   "p99": 2116.7,
+   "max": 2116.7,
+   "long": 1,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 9.4,
+   "js95": 9.4,
+   "gpu50": 2112.1,
+   "gpu95": 2112.1,
+   "gpuN": 1,
+   "calls": 571,
+   "tris": 1662747,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.2,
+   "iv": [
+    2116.7
+   ],
+   "hist": {
+    "100+": 1
+   },
+   "callsMax": 571,
+   "trisMax": 1662747,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 590,
+   "clockTo": 590,
+   "note": "the same at 10.33x (pratzen-low-10x)"
+  },
+  {
+   "id": "pratzen-low-10x",
+   "kind": "orbit",
+   "frames": 2,
+   "drawn": 2,
+   "fps": 0.5,
+   "p50": 2150,
+   "p90": 2150,
+   "p95": 2150,
+   "p99": 2150,
+   "max": 2150,
+   "long": 2,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 21.6,
+   "js95": 21.6,
+   "gpu50": 2139.6,
+   "gpu95": 2139.6,
+   "gpuN": 2,
+   "calls": 625,
+   "tris": 1905917,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.2,
+   "iv": [
+    2150,
+    1933.2
+   ],
+   "hist": {
+    "100+": 2
+   },
+   "callsMax": 625,
+   "trisMax": 1905917,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 590,
+   "clockTo": 590
+  },
+  {
+   "id": "ph8-overview",
+   "kind": "held",
+   "frames": 2,
+   "drawn": 2,
+   "fps": 0.6,
+   "p50": 1666.6,
+   "p90": 1666.6,
+   "p95": 1666.6,
+   "p99": 1666.6,
+   "max": 1666.6,
+   "long": 2,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 11.9,
+   "js95": 11.9,
+   "gpu50": 1653,
+   "gpu95": 1653,
+   "gpuN": 2,
+   "calls": 799,
+   "tris": 1974959,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99,
+   "iv": [
+    1666.6,
+    1666.6
+   ],
+   "hist": {
+    "100+": 2
+   },
+   "callsMax": 799,
+   "trisMax": 1974959,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 880,
+   "clockTo": 880,
+   "note": "phase 8, 14:40, the Overview, Watch (ph8-overview-watch)"
+  },
+  {
+   "id": "ph8-overview",
+   "kind": "orbit",
+   "frames": 2,
+   "drawn": 2,
+   "fps": 0.5,
+   "p50": 1850,
+   "p90": 1850,
+   "p95": 1850,
+   "p99": 1850,
+   "max": 1850,
+   "long": 2,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 13,
+   "js95": 13,
+   "gpu50": 1832.8,
+   "gpu95": 1832.8,
+   "gpuN": 2,
+   "calls": 801,
+   "tris": 2122345,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.1,
+   "iv": [
+    1799.9,
+    1850
+   ],
+   "hist": {
+    "100+": 2
+   },
+   "callsMax": 801,
+   "trisMax": 2122345,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 880,
+   "clockTo": 880
+  },
+  {
+   "id": "ph8-overview",
+   "kind": "orbit -figures",
+   "frames": 3,
+   "drawn": 3,
+   "fps": 0.6,
+   "p50": 1566.6,
+   "p90": 1683.3,
+   "p95": 1683.3,
+   "p99": 1683.3,
+   "max": 1683.3,
+   "long": 3,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 8,
+   "js95": 10.7,
+   "gpu50": 1559.3,
+   "gpu95": 1656.1,
+   "gpuN": 3,
+   "calls": 242,
+   "tris": 857715,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99,
+   "iv": [
+    1566.6,
+    1683.3,
+    1566.6
+   ],
+   "hist": {
+    "100+": 3
+   },
+   "callsMax": 242,
+   "trisMax": 858067,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 880,
+   "clockTo": 880,
+   "note": "figures and standards hidden"
+  },
+  {
+   "id": "ph8-overview",
+   "kind": "orbit -effects",
+   "frames": 3,
+   "drawn": 3,
+   "fps": 0.6,
+   "p50": 1666.6,
+   "p90": 1766.6,
+   "p95": 1766.6,
+   "p99": 1766.6,
+   "max": 1766.6,
+   "long": 3,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 14.7,
+   "js95": 36.2,
+   "gpu50": 1640.8,
+   "gpu95": 1747,
+   "gpuN": 3,
+   "calls": 794,
+   "tris": 2122312,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99,
+   "iv": [
+    1599.9,
+    1666.6,
+    1766.6
+   ],
+   "hist": {
+    "100+": 3
+   },
+   "callsMax": 794,
+   "trisMax": 2122640,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 880,
+   "clockTo": 880,
+   "note": "Visual effects off (the F key)"
+  },
+  {
+   "id": "paper",
+   "kind": "held",
+   "frames": 3,
+   "drawn": 3,
+   "fps": 0.9,
+   "p50": 1100,
+   "p90": 1166.6,
+   "p95": 1166.6,
+   "p99": 1166.6,
+   "max": 1166.6,
+   "long": 3,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 12.4,
+   "js95": 15.9,
+   "gpu50": 1076.1,
+   "gpu95": 1154.1,
+   "gpuN": 3,
+   "calls": 162,
+   "tris": 262253,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 98.5,
+   "iv": [
+    1166.6,
+    1100,
+    1033.3
+   ],
+   "hist": {
+    "100+": 3
+   },
+   "callsMax": 162,
+   "trisMax": 262253,
+   "fx": true,
+   "cull": true,
+   "sunShadow": false,
+   "clockFrom": 570,
+   "clockTo": 570,
+   "note": "the paper map as entered, 09:30, Study (paper-north-up)"
+  },
+  {
+   "id": "paper",
+   "kind": "pan",
+   "frames": 8,
+   "drawn": 8,
+   "fps": 1.5,
+   "p50": 733.3,
+   "p90": 833.3,
+   "p95": 850.1,
+   "p99": 850.1,
+   "max": 850.1,
+   "long": 7,
+   "longPct": 87.5,
+   "warmMax": null,
+   "js50": 8.8,
+   "js95": 16.8,
+   "gpu50": 713.9,
+   "gpu95": 829.5,
+   "gpuN": 7,
+   "calls": 151,
+   "tris": 257901,
+   "hidden": false,
+   "over12R": 87.5,
+   "over15R": 87.5,
+   "missedPct": 97.5,
+   "iv": [
+    16.6,
+    816.7,
+    833.3,
+    733.3,
+    716.6,
+    699.9,
+    733.3,
+    850.1
+   ],
+   "hist": {
+    "16": 1,
+    "100+": 7
+   },
+   "callsMax": 161,
+   "trisMax": 262245,
+   "fx": true,
+   "cull": true,
+   "sunShadow": false,
+   "clockFrom": 570,
+   "clockTo": 570
+  },
+  {
+   "id": "eye",
+   "kind": "held",
+   "frames": 2,
+   "drawn": 2,
+   "fps": 0.7,
+   "p50": 1466.6,
+   "p90": 1466.6,
+   "p95": 1466.6,
+   "p99": 1466.6,
+   "max": 1466.6,
+   "long": 2,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 6.7,
+   "js95": 6.7,
+   "gpu50": 1449.6,
+   "gpu95": 1449.6,
+   "gpuN": 2,
+   "calls": 192,
+   "tris": 458437,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 98.9,
+   "iv": [
+    1449.9,
+    1466.6
+   ],
+   "hist": {
+    "100+": 2
+   },
+   "callsMax": 192,
+   "trisMax": 458437,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 510,
+   "clockTo": 510,
+   "note": "eye level at the Zuran, 08:30 (eye-zuran)"
+  },
+  {
+   "id": "eye",
+   "kind": "look",
+   "frames": 4,
+   "drawn": 4,
+   "fps": 0.7,
+   "p50": 1466.7,
+   "p90": 1599.9,
+   "p95": 1599.9,
+   "p99": 1599.9,
+   "max": 1599.9,
+   "long": 4,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 8.7,
+   "js95": 9.5,
+   "gpu50": 1460.1,
+   "gpu95": 1589.1,
+   "gpuN": 4,
+   "calls": 85,
+   "tris": 499927,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 98.9,
+   "iv": [
+    1466.7,
+    1416.6,
+    1366.6,
+    1599.9
+   ],
+   "hist": {
+    "100+": 4
+   },
+   "callsMax": 167,
+   "trisMax": 542481,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 510,
+   "clockTo": 510
+  },
+  {
+   "id": "play-4x",
+   "kind": "played",
+   "frames": 1,
+   "drawn": 1,
+   "fps": 0.3,
+   "p50": 2933.1,
+   "p90": 2933.1,
+   "p95": 2933.1,
+   "p99": 2933.1,
+   "max": 2933.1,
+   "long": 1,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 41.8,
+   "js95": 41.8,
+   "gpu50": 2874.1,
+   "gpu95": 2874.1,
+   "gpuN": 1,
+   "calls": 787,
+   "tris": 2181679,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.4,
+   "iv": [
+    2933.1
+   ],
+   "hist": {
+    "100+": 1
+   },
+   "callsMax": 787,
+   "trisMax": 2181679,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 510,
+   "clockTo": 522.8,
+   "note": "Play at 4x under Follow from 08:30, Watch",
+   "follow": true
+  },
+  {
+   "id": "play-half",
+   "kind": "played",
+   "frames": 1,
+   "drawn": 1,
+   "fps": 0.4,
+   "p50": 2849.9,
+   "p90": 2849.9,
+   "p95": 2849.9,
+   "p99": 2849.9,
+   "max": 2849.9,
+   "long": 1,
+   "longPct": 100,
+   "warmMax": null,
+   "js50": 17.3,
+   "js95": 17.3,
+   "gpu50": 2781.5,
+   "gpu95": 2781.5,
+   "gpuN": 1,
+   "calls": 787,
+   "tris": 2181947,
+   "hidden": false,
+   "over12R": 100,
+   "over15R": 100,
+   "missedPct": 99.4,
+   "iv": [
+    2849.9
+   ],
+   "hist": {
+    "100+": 1
+   },
+   "callsMax": 787,
+   "trisMax": 2181947,
+   "fx": true,
+   "cull": true,
+   "sunShadow": true,
+   "clockFrom": 510,
+   "clockTo": 511.8,
+   "note": "Play at 0.5x under Follow from 08:30, Watch",
+   "follow": true
+  }
+ ],
+ "notes": [],
+ "order": "forward",
+ "parts": {
+  "version": "parts 1",
+  "method": "timer",
+  "why": "this browser offers the graphics card's timer (EXT_disjoint_timer_query_webgl2)",
+  "tolPct": 10,
+  "tolMs": 0.5,
+  "views": [
+   {
+    "id": "overview",
+    "move": "orbit",
+    "hidden": false,
+    "queries": 10,
+    "stepNs": 17,
+    "counts": {
+     "whole": [
+      822,
+      2132425
+     ],
+     "shadow": [
+      283,
+      828122
+     ],
+     "ground": [
+      4,
+      294176
+     ],
+     "depth": [
+      2,
+      147088
+     ],
+     "world": [
+      528,
+      1010120
+     ],
+     "fx": [
+      7,
+      7
+     ],
+     "rest": [
+      0,
+      0
+     ]
+    },
+    "raw": {
+     "whole": [
+      178523,
+      192580,
+      183434,
+      185644,
+      184794,
+      178320,
+      168673,
+      176074,
+      190040
+     ],
+     "depth": [
+      3323,
+      3728,
+      3719,
+      3652,
+      3563,
+      3278,
+      3625,
+      3685
+     ],
+     "ground": [
+      129654,
+      124941,
+      133564,
+      130374,
+      132684,
+      130608,
+      131174,
+      128660
+     ],
+     "shadow": [
+      11026,
+      9948,
+      12227,
+      10577,
+      10836,
+      11480,
+      10226,
+      10628
+     ],
+     "world": [
+      28040,
+      27515,
+      28468,
+      28506,
+      28503,
+      28327,
+      27954,
+      26316
+     ],
+     "fx": [
+      13453,
+      13442,
+      12650,
+      13365,
+      12675,
+      13254,
+      13084,
+      12951
+     ]
+    }
+   },
+   {
+    "id": "pratzen-low-4x",
+    "move": "orbit",
+    "hidden": false,
+    "queries": 10,
+    "stepNs": 177,
+    "counts": {
+     "whole": [
+      641,
+      2016413
+     ],
+     "shadow": [
+      271,
+      857982
+     ],
+     "ground": [
+      4,
+      294176
+     ],
+     "depth": [
+      2,
+      147088
+     ],
+     "world": [
+      359,
+      864248
+     ],
+     "fx": [
+      7,
+      7
+     ],
+     "rest": [
+      0,
+      0
+     ]
+    },
+    "raw": {
+     "whole": [
+      269924,
+      243961,
+      272665,
+      269075,
+      255580,
+      264322,
+      252640,
+      268513,
+      272821
+     ],
+     "depth": [
+      2024,
+      2447,
+      2204,
+      2152,
+      2325,
+      2132,
+      2101,
+      1964
+     ],
+     "ground": [
+      183023,
+      190082,
+      209294,
+      196425,
+      179483,
+      189522,
+      186932,
+      178436
+     ],
+     "shadow": [
+      12914,
+      13693,
+      15347,
+      13783,
+      14249,
+      15265,
+      13317,
+      12676
+     ],
+     "world": [
+      55995,
+      55227,
+      60063,
+      45294,
+      49770,
+      47049,
+      38365,
+      53287
+     ],
+     "fx": [
+      13357,
+      13203,
+      14664,
+      13802,
+      12135,
+      12592,
+      12639,
+      13333
+     ]
+    }
+   },
+   {
+    "id": "pratzen-low-1x",
+    "move": "orbit",
+    "hidden": false,
+    "queries": 10,
+    "stepNs": 1,
+    "counts": {
+     "whole": [
+      181,
+      389145
+     ],
+     "shadow": [
+      0,
+      0
+     ],
+     "ground": [
+      4,
+      294176
+     ],
+     "depth": [
+      2,
+      147088
+     ],
+     "world": [
+      170,
+      94962
+     ],
+     "fx": [
+      7,
+      7
+     ],
+     "rest": [
+      0,
+      0
+     ]
+    },
+    "raw": {
+     "whole": [
+      247147,
+      238118,
+      236653,
+      237251,
+      245913,
+      239975,
+      237381,
+      233498
+     ],
+     "depth": [
+      2013,
+      2205,
+      1862,
+      2301,
+      2148,
+      2386,
+      2154,
+      2162
+     ],
+     "ground": [
+      195639,
+      196628,
+      205647,
+      216652,
+      202626,
+      208902,
+      209752,
+      217739
+     ],
+     "shadow": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "world": [
+      15279,
+      15208,
+      14638,
+      15464,
+      15674,
+      16897,
+      16396,
+      16369
+     ],
+     "fx": [
+      12705,
+      12948,
+      12625,
+      12843,
+      12641,
+      12715,
+      13302,
+      13230
+     ]
+    }
+   },
+   {
+    "id": "pratzen-low-10x",
+    "move": "orbit",
+    "hidden": false,
+    "queries": 10,
+    "stepNs": 121,
+    "counts": {
+     "whole": [
+      625,
+      1905917
+     ],
+     "shadow": [
+      271,
+      841278
+     ],
+     "ground": [
+      4,
+      294176
+     ],
+     "depth": [
+      2,
+      147088
+     ],
+     "world": [
+      343,
+      770456
+     ],
+     "fx": [
+      7,
+      7
+     ],
+     "rest": [
+      0,
+      0
+     ]
+    },
+    "raw": {
+     "whole": [
+      216496,
+      196203,
+      211517,
+      237682,
+      226108,
+      193715,
+      213624,
+      228162
+     ],
+     "depth": [
+      1784,
+      1900,
+      1960,
+      2090,
+      1716,
+      2194,
+      2201,
+      1977
+     ],
+     "ground": [
+      134137,
+      136853,
+      174453,
+      182382,
+      128201,
+      135223,
+      178075,
+      173882
+     ],
+     "shadow": [
+      13351,
+      13830,
+      15115,
+      14284,
+      12641,
+      13513,
+      14510,
+      13866
+     ],
+     "world": [
+      49011,
+      46992,
+      34095,
+      38732,
+      49742,
+      44545,
+      33957,
+      38826
+     ],
+     "fx": [
+      12543,
+      12880,
+      13031,
+      13212,
+      13191,
+      11935,
+      12751,
+      12900
+     ]
+    }
+   },
+   {
+    "id": "ph8-overview",
+    "move": "orbit",
+    "hidden": false,
+    "queries": 10,
+    "stepNs": 16,
+    "counts": {
+     "whole": [
+      801,
+      2122047
+     ],
+     "shadow": [
+      280,
+      821530
+     ],
+     "ground": [
+      4,
+      294176
+     ],
+     "depth": [
+      2,
+      147088
+     ],
+     "world": [
+      510,
+      1006334
+     ],
+     "fx": [
+      7,
+      7
+     ],
+     "rest": [
+      0,
+      0
+     ]
+    },
+    "raw": {
+     "whole": [
+      180173,
+      176748,
+      169654,
+      177923,
+      173311,
+      181241,
+      172664,
+      177775,
+      185869
+     ],
+     "depth": [
+      3390,
+      3507,
+      3518,
+      3500,
+      3154,
+      3241,
+      3711,
+      3370
+     ],
+     "ground": [
+      127256,
+      128692,
+      133086,
+      126595,
+      126774,
+      124975,
+      124585,
+      127754
+     ],
+     "shadow": [
+      10852,
+      12669,
+      9655,
+      10045,
+      9654,
+      9596,
+      10750,
+      10422
+     ],
+     "world": [
+      28139,
+      28408,
+      28685,
+      28214,
+      28304,
+      27672,
+      27684,
+      28702
+     ],
+     "fx": [
+      13403,
+      13360,
+      13263,
+      13252,
+      12341,
+      13288,
+      12308,
+      13344
+     ]
+    }
+   },
+   {
+    "id": "paper",
+    "move": "pan",
+    "hidden": false,
+    "queries": 8,
+    "stepNs": 2,
+    "counts": {
+     "whole": [
+      80,
+      237687
+     ],
+     "shadow": [
+      0,
+      0
+     ],
+     "ground": [
+      2,
+      147088
+     ],
+     "depth": [
+      0,
+      0
+     ],
+     "world": [
+      71,
+      90592
+     ],
+     "fx": [
+      7,
+      7
+     ],
+     "rest": [
+      0,
+      0
+     ]
+    },
+    "raw": {
+     "whole": [
+      102360,
+      82113,
+      69709,
+      71489,
+      90777,
+      75850,
+      71443,
+      75307
+     ],
+     "depth": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ground": [
+      51805,
+      50134,
+      64427,
+      74714,
+      52004,
+      49857,
+      70531,
+      77746
+     ],
+     "shadow": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "world": [
+      3477,
+      2262,
+      5285,
+      6676,
+      2436,
+      2493,
+      6266,
+      6819
+     ],
+     "fx": [
+      12969,
+      12301,
+      12575,
+      12499,
+      13097,
+      12378,
+      13557,
+      13322
+     ]
+    }
+   },
+   {
+    "id": "eye",
+    "move": "look",
+    "hidden": false,
+    "queries": 10,
+    "stepNs": 7,
+    "counts": {
+     "whole": [
+      205,
+      647655
+     ],
+     "shadow": [
+      27,
+      128796
+     ],
+     "ground": [
+      4,
+      294176
+     ],
+     "depth": [
+      2,
+      147088
+     ],
+     "world": [
+      167,
+      224676
+     ],
+     "fx": [
+      7,
+      7
+     ],
+     "rest": [
+      0,
+      0
+     ]
+    },
+    "raw": {
+     "whole": [
+      140773,
+      146053,
+      191143,
+      209711,
+      202766,
+      147184,
+      128510,
+      151305,
+      214963
+     ],
+     "depth": [
+      1331,
+      1328,
+      1463,
+      1531,
+      1847,
+      1316,
+      1424,
+      1608
+     ],
+     "ground": [
+      104588,
+      136071,
+      194679,
+      189674,
+      121425,
+      112729,
+      158967,
+      197459
+     ],
+     "shadow": [
+      2477,
+      2422,
+      1841,
+      1917,
+      2775,
+      2298,
+      2478,
+      3100
+     ],
+     "world": [
+      5545,
+      5179,
+      5326,
+      6219,
+      14188,
+      9314,
+      5214,
+      5368
+     ],
+     "fx": [
+      11954,
+      13003,
+      13240,
+      13422,
+      12672,
+      12076,
+      13262,
+      13289
+     ]
+    }
+   }
+  ]
+ },
+ "longMs": 25,
+ "refreshEndMs": 16.7,
+ "finished": "2027-01-02T02:39:45.658Z",
+ "wakeLock": "held",
+ "text": "Austerlitz step 6 frame-time route (step6-perf-route 6), 2027-01-02T02:29:32.168Z\ndevice: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\nGPU: Google Inc. (Google) / ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver); WebGL2 true; cores 4; memory 16 GB\nscreen 1280x720, viewport 1280x720, devicePixelRatio 1, drawn at 1 (1280x720), lowTier false, effects true (scale 1.3), in a frame true\nload: DOM ready 12922 ms, load event 13070 ms, 3612106 bytes transferred\nbuild: 3611806 bytes, sha256 0635f074cc5c9630e1922f3e2c1b0c132f10ba8b134197dd86d8fa4539c6dc41; refresh 16.7 ms (at the end 16.7); long frame > 25 ms; miss% the share of refreshes that brought no new frame; wake lock held\n         segment             kind frames   fps     p50     p95     p99     max  long%  miss%    warm    js50    js95   gpu50   gpu95 calls     tris\n            idle             idle    155    60    16.7    16.7    16.8    16.8      0      0    16.8       -       -       -       -     -        -\n        overview             held      1   0.6  1783.2  1783.2  1783.2  1783.2    100   99.1       -    12.1    12.1  1751.7  1751.7   820  1985337\n        overview            orbit      3   0.5  1833.3  1933.3  1933.3  1933.3    100   99.1       -    12.4    13.7  1803.4    1908   822  2132265\n        overview   orbit -figures      3   0.6    1650  1733.2  1733.2  1733.2    100     99       -     7.3     8.8  1644.2  1712.1   257   854501\n        overview   orbit -effects      2   0.6    1800    1800    1800    1800    100     99       -    15.2    15.2  1771.3  1771.3   815  2132262\n  pratzen-low-4x             held      1   0.4  2633.1  2633.1  2633.1  2633.1    100   99.4       -     9.6     9.6  2609.8  2609.8   551  1624849\n  pratzen-low-4x            orbit      1   0.4  2633.3  2633.3  2633.3  2633.3    100   99.4       -    17.5    17.5  2612.3  2612.3   536  1811159\n  pratzen-low-4x   orbit -figures      2   0.4  2433.3  2433.3  2433.3  2433.3    100   99.3       -    13.4    13.4  2425.8  2425.8   227   845997\n  pratzen-low-4x   orbit -effects      1   0.4  2699.8  2699.8  2699.8  2699.8    100   99.4       -    18.6    18.6  2683.9  2683.9   535  1822810\n  pratzen-low-1x             held      1   0.4  2416.6  2416.6  2416.6  2416.6    100   99.3       -     7.1     7.1  2406.8  2406.8   158   236313\n  pratzen-low-1x            orbit      2   0.4  2416.5  2416.5  2416.5  2416.5    100   99.3       -    10.1    10.1  2396.7  2396.7   180   389143\n pratzen-low-10x             held      1   0.5  2116.7  2116.7  2116.7  2116.7    100   99.2       -     9.4     9.4  2112.1  2112.1   571  1662747\n pratzen-low-10x            orbit      2   0.5    2150    2150    2150    2150    100   99.2       -    21.6    21.6  2139.6  2139.6   625  1905917\n    ph8-overview             held      2   0.6  1666.6  1666.6  1666.6  1666.6    100     99       -    11.9    11.9    1653    1653   799  1974959\n    ph8-overview            orbit      2   0.5    1850    1850    1850    1850    100   99.1       -      13      13  1832.8  1832.8   801  2122345\n    ph8-overview   orbit -figures      3   0.6  1566.6  1683.3  1683.3  1683.3    100     99       -       8    10.7  1559.3  1656.1   242   857715\n    ph8-overview   orbit -effects      3   0.6  1666.6  1766.6  1766.6  1766.6    100     99       -    14.7    36.2  1640.8    1747   794  2122312\n           paper             held      3   0.9    1100  1166.6  1166.6  1166.6    100   98.5       -    12.4    15.9  1076.1  1154.1   162   262253\n           paper              pan      8   1.5   733.3   850.1   850.1   850.1   87.5   97.5       -     8.8    16.8   713.9   829.5   151   257901\n             eye             held      2   0.7  1466.6  1466.6  1466.6  1466.6    100   98.9       -     6.7     6.7  1449.6  1449.6   192   458437\n             eye             look      4   0.7  1466.7  1599.9  1599.9  1599.9    100   98.9       -     8.7     9.5  1460.1  1589.1    85   499927\n         play-4x           played      1   0.3  2933.1  2933.1  2933.1  2933.1    100   99.4       -    41.8    41.8  2874.1  2874.1   787  2181679\n       play-half           played      1   0.4  2849.9  2849.9  2849.9  2849.9    100   99.4       -    17.3    17.3  2781.5  2781.5   787  2181947\nPARTS of a frame, in ms, by the graphics card's own timer: the card's time alone (this browser offers the graphics card's timer (EXT_disjoint_timer_query_webgl2))\n            view  moved    whole   shadow   ground  (depth)    world  effects     rest     left   frames  the parts add up\n        overview  orbit  1820.09   108.68  1302.07    35.72   279.54   131.09        -    -1.30      9+8  yes\n  pratzen-low-4x  orbit  2632.78   139.06  1891.50    21.69   506.31   132.16        -   -36.24      9+8  yes\n  pratzen-low-1x  orbit  2394.92     0.00  2066.98    21.54   157.41   128.76        -    41.77      8+8  yes\n pratzen-low-10x  orbit  2154.38   138.89  1554.01    19.78   419.88   128.05        -   -86.44      8+8  yes\n    ph8-overview  orbit  1772.62   104.55  1274.65    34.24   282.26   130.70        -   -19.54      9+8  yes\n           paper    pan   798.81     0.00   614.02     0.00    44.64   128.37        -    11.77      8+8  yes\n             eye   look  1702.68    24.14  1519.49    14.81    70.44   128.65        -   -40.04      9+8  yes\nAUS_PERF_JSON {\"version\":\"step6-perf-route 6\",\"started\":\"2027-01-02T02:29:32.168Z\",\"device\":{\"ua\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"platform\":\"Linux x86_64\",\"cores\":4,\"memoryGB\":16,\"dpr\":1,\"screen\":[1280,720],\"viewport\":[1280,720],\"inFrame\":true,\"glVendor\":\"Google Inc. (Google)\",\"glRenderer\":\"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\"webgl2\":true,\"maxTexture\":8192,\"pixelRatio\":1,\"buffer\":[1280,720],\"gpuTimer\":true,\"lowTier\":false,\"fx\":true,\"fxScale\":1.3,\"shadowMap\":true,\"reducedMotion\":false,\"visibility\":\"visible\",\"version\":\"step6-perf-route 6\",\"load\":{\"domReadyMs\":12922,\"loadMs\":13070,\"transferBytes\":3612106,\"bodyBytes\":3611806}},\"build\":{\"bytes\":3611806,\"sha256\":\"0635f074cc5c9630e1922f3e2c1b0c132f10ba8b134197dd86d8fa4539c6dc41\"},\"refreshMs\":16.7,\"segments\":[{\"id\":\"idle\",\"kind\":\"idle\",\"frames\":155,\"drawn\":0,\"fps\":60,\"p50\":16.7,\"p90\":16.7,\"p95\":16.7,\"p99\":16.8,\"max\":16.8,\"long\":0,\"longPct\":0,\"warmMax\":16.8,\"js50\":null,\"js95\":null,\"gpu50\":null,\"gpu95\":null,\"gpuN\":0,\"calls\":null,\"tris\":null,\"hidden\":false,\"over12R\":0,\"over15R\":0,\"missedPct\":0,\"iv\":[16.7,16.6,16.7,16.7,16.6,16.7,16.7,16.6,16.7,16.7,16.7,16.6,16.6,16.7,16.7,16.7,16.6,16.7,16.7,16.7,16.6,16.7,16.6,16.7,16.6,16.8,16.6,16.6,16.8,16.6,16.7,16.6,16.7,16.7,16.6,16.7,16.7,16.7,16.6,16.6,16.7,16.7,16.7,16.6,16.7,16.7,16.6,16.7,16.7,16.6,16.7,16.7,16.7,16.6,16.6,16.8,16.6,16.6,16.7,16.7,16.6,16.7,16.7,16.6,16.8,16.6,16.6,16.7,16.6,16.7,16.7,16.7,16.6,16.7,16.7,16.6,16.7,16.7,16.6,16.7,16.6,16.7,16.7,16.7,16.6,16.7,16.6,16.7,16.7,16.7,16.6,16.7,16.7,16.7,16.6,16.7,16.6,16.7,16.6,16.7,16.7,16.7,16.6,16.7,16.6,16.7,16.7,16.6,16.7,16.6,16.8,16.6,16.6,16.8,16.6,16.7,16.7,16.6,16.7,16.6,16.7,16.7,16.6,16.7,16.7,16.7,16.6,16.7,16.6,16.7,16.7,16.7,16.6,16.6,16.7,16.7,16.7,16.6,16.7,16.7,16.6,16.7,16.7,16.7,16.5,16.8,16.7,16.6,16.7,16.6,16.7,16.7,16.6,16.7,16.7],\"hist\":{\"16\":155},\"callsMax\":null,\"trisMax\":null,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":570,\"clockTo\":570,\"note\":\"the app's loop paused by this script: the display's own refresh\"},{\"id\":\"overview\",\"kind\":\"held\",\"frames\":1,\"drawn\":1,\"fps\":0.6,\"p50\":1783.2,\"p90\":1783.2,\"p95\":1783.2,\"p99\":1783.2,\"max\":1783.2,\"long\":1,\"longPct\":100,\"warmMax\":null,\"js50\":12.1,\"js95\":12.1,\"gpu50\":1751.7,\"gpu95\":1751.7,\"gpuN\":1,\"calls\":820,\"tris\":1985337,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.1,\"iv\":[1783.2],\"hist\":{\"100+\":1},\"callsMax\":820,\"trisMax\":1985337,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":570,\"clockTo\":570,\"note\":\"the Overview vantage, 09:30, Watch (harness case overview-plan)\"},{\"id\":\"overview\",\"kind\":\"orbit\",\"frames\":3,\"drawn\":3,\"fps\":0.5,\"p50\":1833.3,\"p90\":1933.3,\"p95\":1933.3,\"p99\":1933.3,\"max\":1933.3,\"long\":3,\"longPct\":100,\"warmMax\":null,\"js50\":12.4,\"js95\":13.7,\"gpu50\":1803.4,\"gpu95\":1908,\"gpuN\":3,\"calls\":822,\"tris\":2132265,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.1,\"iv\":[1816.6,1933.3,1833.3],\"hist\":{\"100+\":3},\"callsMax\":822,\"trisMax\":2132269,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":570,\"clockTo\":570},{\"id\":\"overview\",\"kind\":\"orbit -figures\",\"frames\":3,\"drawn\":3,\"fps\":0.6,\"p50\":1650,\"p90\":1733.2,\"p95\":1733.2,\"p99\":1733.2,\"max\":1733.2,\"long\":3,\"longPct\":100,\"warmMax\":null,\"js50\":7.3,\"js95\":8.8,\"gpu50\":1644.2,\"gpu95\":1712.1,\"gpuN\":3,\"calls\":257,\"tris\":854501,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99,\"iv\":[1650,1733.2,1633.3],\"hist\":{\"100+\":3},\"callsMax\":257,\"trisMax\":854505,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":570,\"clockTo\":570,\"note\":\"figures and standards hidden\"},{\"id\":\"overview\",\"kind\":\"orbit -effects\",\"frames\":2,\"drawn\":2,\"fps\":0.6,\"p50\":1800,\"p90\":1800,\"p95\":1800,\"p99\":1800,\"max\":1800,\"long\":2,\"longPct\":100,\"warmMax\":null,\"js50\":15.2,\"js95\":15.2,\"gpu50\":1771.3,\"gpu95\":1771.3,\"gpuN\":2,\"calls\":815,\"tris\":2132262,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99,\"iv\":[1633.3,1800],\"hist\":{\"100+\":2},\"callsMax\":815,\"trisMax\":2132262,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":570,\"clockTo\":570,\"note\":\"Visual effects off (the F key)\"},{\"id\":\"pratzen-low-4x\",\"kind\":\"held\",\"frames\":1,\"drawn\":1,\"fps\":0.4,\"p50\":2633.1,\"p90\":2633.1,\"p95\":2633.1,\"p99\":2633.1,\"max\":2633.1,\"long\":1,\"longPct\":100,\"warmMax\":null,\"js50\":9.6,\"js95\":9.6,\"gpu50\":2609.8,\"gpu95\":2609.8,\"gpuN\":1,\"calls\":551,\"tris\":1624849,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.4,\"iv\":[2633.1],\"hist\":{\"100+\":1},\"callsMax\":551,\"trisMax\":1624849,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":590,\"clockTo\":590,\"note\":\"the low Pratzen view, 09:50, the 4x default (pratzen-low)\"},{\"id\":\"pratzen-low-4x\",\"kind\":\"orbit\",\"frames\":1,\"drawn\":1,\"fps\":0.4,\"p50\":2633.3,\"p90\":2633.3,\"p95\":2633.3,\"p99\":2633.3,\"max\":2633.3,\"long\":1,\"longPct\":100,\"warmMax\":null,\"js50\":17.5,\"js95\":17.5,\"gpu50\":2612.3,\"gpu95\":2612.3,\"gpuN\":1,\"calls\":536,\"tris\":1811159,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.4,\"iv\":[2633.3],\"hist\":{\"100+\":1},\"callsMax\":536,\"trisMax\":1811159,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":590,\"clockTo\":590},{\"id\":\"pratzen-low-4x\",\"kind\":\"orbit -figures\",\"frames\":2,\"drawn\":2,\"fps\":0.4,\"p50\":2433.3,\"p90\":2433.3,\"p95\":2433.3,\"p99\":2433.3,\"max\":2433.3,\"long\":2,\"longPct\":100,\"warmMax\":null,\"js50\":13.4,\"js95\":13.4,\"gpu50\":2425.8,\"gpu95\":2425.8,\"gpuN\":2,\"calls\":227,\"tris\":845997,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.3,\"iv\":[2433.3,2349.9],\"hist\":{\"100+\":2},\"callsMax\":227,\"trisMax\":845997,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":590,\"clockTo\":590,\"note\":\"figures and standards hidden\"},{\"id\":\"pratzen-low-4x\",\"kind\":\"orbit -effects\",\"frames\":1,\"drawn\":1,\"fps\":0.4,\"p50\":2699.8,\"p90\":2699.8,\"p95\":2699.8,\"p99\":2699.8,\"max\":2699.8,\"long\":1,\"longPct\":100,\"warmMax\":null,\"js50\":18.6,\"js95\":18.6,\"gpu50\":2683.9,\"gpu95\":2683.9,\"gpuN\":1,\"calls\":535,\"tris\":1822810,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.4,\"iv\":[2699.8],\"hist\":{\"100+\":1},\"callsMax\":535,\"trisMax\":1822810,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":590,\"clockTo\":590,\"note\":\"Visual effects off (the F key)\"},{\"id\":\"pratzen-low-1x\",\"kind\":\"held\",\"frames\":1,\"drawn\":1,\"fps\":0.4,\"p50\":2416.6,\"p90\":2416.6,\"p95\":2416.6,\"p99\":2416.6,\"max\":2416.6,\"long\":1,\"longPct\":100,\"warmMax\":null,\"js50\":7.1,\"js95\":7.1,\"gpu50\":2406.8,\"gpu95\":2406.8,\"gpuN\":1,\"calls\":158,\"tris\":236313,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.3,\"iv\":[2416.6],\"hist\":{\"100+\":1},\"callsMax\":158,\"trisMax\":236313,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":590,\"clockTo\":590,\"note\":\"the same at 1x: formations as footprints (pratzen-low-1x)\"},{\"id\":\"pratzen-low-1x\",\"kind\":\"orbit\",\"frames\":2,\"drawn\":2,\"fps\":0.4,\"p50\":2416.5,\"p90\":2416.5,\"p95\":2416.5,\"p99\":2416.5,\"max\":2416.5,\"long\":2,\"longPct\":100,\"warmMax\":null,\"js50\":10.1,\"js95\":10.1,\"gpu50\":2396.7,\"gpu95\":2396.7,\"gpuN\":2,\"calls\":180,\"tris\":389143,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.3,\"iv\":[2383.3,2416.5],\"hist\":{\"100+\":2},\"callsMax\":180,\"trisMax\":389143,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":590,\"clockTo\":590},{\"id\":\"pratzen-low-10x\",\"kind\":\"held\",\"frames\":1,\"drawn\":1,\"fps\":0.5,\"p50\":2116.7,\"p90\":2116.7,\"p95\":2116.7,\"p99\":2116.7,\"max\":2116.7,\"long\":1,\"longPct\":100,\"warmMax\":null,\"js50\":9.4,\"js95\":9.4,\"gpu50\":2112.1,\"gpu95\":2112.1,\"gpuN\":1,\"calls\":571,\"tris\":1662747,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.2,\"iv\":[2116.7],\"hist\":{\"100+\":1},\"callsMax\":571,\"trisMax\":1662747,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":590,\"clockTo\":590,\"note\":\"the same at 10.33x (pratzen-low-10x)\"},{\"id\":\"pratzen-low-10x\",\"kind\":\"orbit\",\"frames\":2,\"drawn\":2,\"fps\":0.5,\"p50\":2150,\"p90\":2150,\"p95\":2150,\"p99\":2150,\"max\":2150,\"long\":2,\"longPct\":100,\"warmMax\":null,\"js50\":21.6,\"js95\":21.6,\"gpu50\":2139.6,\"gpu95\":2139.6,\"gpuN\":2,\"calls\":625,\"tris\":1905917,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.2,\"iv\":[2150,1933.2],\"hist\":{\"100+\":2},\"callsMax\":625,\"trisMax\":1905917,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":590,\"clockTo\":590},{\"id\":\"ph8-overview\",\"kind\":\"held\",\"frames\":2,\"drawn\":2,\"fps\":0.6,\"p50\":1666.6,\"p90\":1666.6,\"p95\":1666.6,\"p99\":1666.6,\"max\":1666.6,\"long\":2,\"longPct\":100,\"warmMax\":null,\"js50\":11.9,\"js95\":11.9,\"gpu50\":1653,\"gpu95\":1653,\"gpuN\":2,\"calls\":799,\"tris\":1974959,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99,\"iv\":[1666.6,1666.6],\"hist\":{\"100+\":2},\"callsMax\":799,\"trisMax\":1974959,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":880,\"clockTo\":880,\"note\":\"phase 8, 14:40, the Overview, Watch (ph8-overview-watch)\"},{\"id\":\"ph8-overview\",\"kind\":\"orbit\",\"frames\":2,\"drawn\":2,\"fps\":0.5,\"p50\":1850,\"p90\":1850,\"p95\":1850,\"p99\":1850,\"max\":1850,\"long\":2,\"longPct\":100,\"warmMax\":null,\"js50\":13,\"js95\":13,\"gpu50\":1832.8,\"gpu95\":1832.8,\"gpuN\":2,\"calls\":801,\"tris\":2122345,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.1,\"iv\":[1799.9,1850],\"hist\":{\"100+\":2},\"callsMax\":801,\"trisMax\":2122345,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":880,\"clockTo\":880},{\"id\":\"ph8-overview\",\"kind\":\"orbit -figures\",\"frames\":3,\"drawn\":3,\"fps\":0.6,\"p50\":1566.6,\"p90\":1683.3,\"p95\":1683.3,\"p99\":1683.3,\"max\":1683.3,\"long\":3,\"longPct\":100,\"warmMax\":null,\"js50\":8,\"js95\":10.7,\"gpu50\":1559.3,\"gpu95\":1656.1,\"gpuN\":3,\"calls\":242,\"tris\":857715,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99,\"iv\":[1566.6,1683.3,1566.6],\"hist\":{\"100+\":3},\"callsMax\":242,\"trisMax\":858067,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":880,\"clockTo\":880,\"note\":\"figures and standards hidden\"},{\"id\":\"ph8-overview\",\"kind\":\"orbit -effects\",\"frames\":3,\"drawn\":3,\"fps\":0.6,\"p50\":1666.6,\"p90\":1766.6,\"p95\":1766.6,\"p99\":1766.6,\"max\":1766.6,\"long\":3,\"longPct\":100,\"warmMax\":null,\"js50\":14.7,\"js95\":36.2,\"gpu50\":1640.8,\"gpu95\":1747,\"gpuN\":3,\"calls\":794,\"tris\":2122312,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99,\"iv\":[1599.9,1666.6,1766.6],\"hist\":{\"100+\":3},\"callsMax\":794,\"trisMax\":2122640,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":880,\"clockTo\":880,\"note\":\"Visual effects off (the F key)\"},{\"id\":\"paper\",\"kind\":\"held\",\"frames\":3,\"drawn\":3,\"fps\":0.9,\"p50\":1100,\"p90\":1166.6,\"p95\":1166.6,\"p99\":1166.6,\"max\":1166.6,\"long\":3,\"longPct\":100,\"warmMax\":null,\"js50\":12.4,\"js95\":15.9,\"gpu50\":1076.1,\"gpu95\":1154.1,\"gpuN\":3,\"calls\":162,\"tris\":262253,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":98.5,\"iv\":[1166.6,1100,1033.3],\"hist\":{\"100+\":3},\"callsMax\":162,\"trisMax\":262253,\"fx\":true,\"cull\":true,\"sunShadow\":false,\"clockFrom\":570,\"clockTo\":570,\"note\":\"the paper map as entered, 09:30, Study (paper-north-up)\"},{\"id\":\"paper\",\"kind\":\"pan\",\"frames\":8,\"drawn\":8,\"fps\":1.5,\"p50\":733.3,\"p90\":833.3,\"p95\":850.1,\"p99\":850.1,\"max\":850.1,\"long\":7,\"longPct\":87.5,\"warmMax\":null,\"js50\":8.8,\"js95\":16.8,\"gpu50\":713.9,\"gpu95\":829.5,\"gpuN\":7,\"calls\":151,\"tris\":257901,\"hidden\":false,\"over12R\":87.5,\"over15R\":87.5,\"missedPct\":97.5,\"iv\":[16.6,816.7,833.3,733.3,716.6,699.9,733.3,850.1],\"hist\":{\"16\":1,\"100+\":7},\"callsMax\":161,\"trisMax\":262245,\"fx\":true,\"cull\":true,\"sunShadow\":false,\"clockFrom\":570,\"clockTo\":570},{\"id\":\"eye\",\"kind\":\"held\",\"frames\":2,\"drawn\":2,\"fps\":0.7,\"p50\":1466.6,\"p90\":1466.6,\"p95\":1466.6,\"p99\":1466.6,\"max\":1466.6,\"long\":2,\"longPct\":100,\"warmMax\":null,\"js50\":6.7,\"js95\":6.7,\"gpu50\":1449.6,\"gpu95\":1449.6,\"gpuN\":2,\"calls\":192,\"tris\":458437,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":98.9,\"iv\":[1449.9,1466.6],\"hist\":{\"100+\":2},\"callsMax\":192,\"trisMax\":458437,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":510,\"clockTo\":510,\"note\":\"eye level at the Zuran, 08:30 (eye-zuran)\"},{\"id\":\"eye\",\"kind\":\"look\",\"frames\":4,\"drawn\":4,\"fps\":0.7,\"p50\":1466.7,\"p90\":1599.9,\"p95\":1599.9,\"p99\":1599.9,\"max\":1599.9,\"long\":4,\"longPct\":100,\"warmMax\":null,\"js50\":8.7,\"js95\":9.5,\"gpu50\":1460.1,\"gpu95\":1589.1,\"gpuN\":4,\"calls\":85,\"tris\":499927,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":98.9,\"iv\":[1466.7,1416.6,1366.6,1599.9],\"hist\":{\"100+\":4},\"callsMax\":167,\"trisMax\":542481,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":510,\"clockTo\":510},{\"id\":\"play-4x\",\"kind\":\"played\",\"frames\":1,\"drawn\":1,\"fps\":0.3,\"p50\":2933.1,\"p90\":2933.1,\"p95\":2933.1,\"p99\":2933.1,\"max\":2933.1,\"long\":1,\"longPct\":100,\"warmMax\":null,\"js50\":41.8,\"js95\":41.8,\"gpu50\":2874.1,\"gpu95\":2874.1,\"gpuN\":1,\"calls\":787,\"tris\":2181679,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.4,\"iv\":[2933.1],\"hist\":{\"100+\":1},\"callsMax\":787,\"trisMax\":2181679,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":510,\"clockTo\":522.8,\"note\":\"Play at 4x under Follow from 08:30, Watch\",\"follow\":true},{\"id\":\"play-half\",\"kind\":\"played\",\"frames\":1,\"drawn\":1,\"fps\":0.4,\"p50\":2849.9,\"p90\":2849.9,\"p95\":2849.9,\"p99\":2849.9,\"max\":2849.9,\"long\":1,\"longPct\":100,\"warmMax\":null,\"js50\":17.3,\"js95\":17.3,\"gpu50\":2781.5,\"gpu95\":2781.5,\"gpuN\":1,\"calls\":787,\"tris\":2181947,\"hidden\":false,\"over12R\":100,\"over15R\":100,\"missedPct\":99.4,\"iv\":[2849.9],\"hist\":{\"100+\":1},\"callsMax\":787,\"trisMax\":2181947,\"fx\":true,\"cull\":true,\"sunShadow\":true,\"clockFrom\":510,\"clockTo\":511.8,\"note\":\"Play at 0.5x under Follow from 08:30, Watch\",\"follow\":true}],\"notes\":[],\"order\":\"forward\",\"parts\":{\"version\":\"parts 1\",\"method\":\"timer\",\"why\":\"this browser offers the graphics card's timer (EXT_disjoint_timer_query_webgl2)\",\"tolPct\":10,\"tolMs\":0.5,\"views\":[{\"id\":\"overview\",\"move\":\"orbit\",\"hidden\":false,\"queries\":10,\"stepNs\":17,\"counts\":{\"whole\":[822,2132425],\"shadow\":[283,828122],\"ground\":[4,294176],\"depth\":[2,147088],\"world\":[528,1010120],\"fx\":[7,7],\"rest\":[0,0]},\"raw\":{\"whole\":[178523,192580,183434,185644,184794,178320,168673,176074,190040],\"depth\":[3323,3728,3719,3652,3563,3278,3625,3685],\"ground\":[129654,124941,133564,130374,132684,130608,131174,128660],\"shadow\":[11026,9948,12227,10577,10836,11480,10226,10628],\"world\":[28040,27515,28468,28506,28503,28327,27954,26316],\"fx\":[13453,13442,12650,13365,12675,13254,13084,12951]}},{\"id\":\"pratzen-low-4x\",\"move\":\"orbit\",\"hidden\":false,\"queries\":10,\"stepNs\":177,\"counts\":{\"whole\":[641,2016413],\"shadow\":[271,857982],\"ground\":[4,294176],\"depth\":[2,147088],\"world\":[359,864248],\"fx\":[7,7],\"rest\":[0,0]},\"raw\":{\"whole\":[269924,243961,272665,269075,255580,264322,252640,268513,272821],\"depth\":[2024,2447,2204,2152,2325,2132,2101,1964],\"ground\":[183023,190082,209294,196425,179483,189522,186932,178436],\"shadow\":[12914,13693,15347,13783,14249,15265,13317,12676],\"world\":[55995,55227,60063,45294,49770,47049,38365,53287],\"fx\":[13357,13203,14664,13802,12135,12592,12639,13333]}},{\"id\":\"pratzen-low-1x\",\"move\":\"orbit\",\"hidden\":false,\"queries\":10,\"stepNs\":1,\"counts\":{\"whole\":[181,389145],\"shadow\":[0,0],\"ground\":[4,294176],\"depth\":[2,147088],\"world\":[170,94962],\"fx\":[7,7],\"rest\":[0,0]},\"raw\":{\"whole\":[247147,238118,236653,237251,245913,239975,237381,233498],\"depth\":[2013,2205,1862,2301,2148,2386,2154,2162],\"ground\":[195639,196628,205647,216652,202626,208902,209752,217739],\"shadow\":[0,0,0,0,0,0,0,0],\"world\":[15279,15208,14638,15464,15674,16897,16396,16369],\"fx\":[12705,12948,12625,12843,12641,12715,13302,13230]}},{\"id\":\"pratzen-low-10x\",\"move\":\"orbit\",\"hidden\":false,\"queries\":10,\"stepNs\":121,\"counts\":{\"whole\":[625,1905917],\"shadow\":[271,841278],\"ground\":[4,294176],\"depth\":[2,147088],\"world\":[343,770456],\"fx\":[7,7],\"rest\":[0,0]},\"raw\":{\"whole\":[216496,196203,211517,237682,226108,193715,213624,228162],\"depth\":[1784,1900,1960,2090,1716,2194,2201,1977],\"ground\":[134137,136853,174453,182382,128201,135223,178075,173882],\"shadow\":[13351,13830,15115,14284,12641,13513,14510,13866],\"world\":[49011,46992,34095,38732,49742,44545,33957,38826],\"fx\":[12543,12880,13031,13212,13191,11935,12751,12900]}},{\"id\":\"ph8-overview\",\"move\":\"orbit\",\"hidden\":false,\"queries\":10,\"stepNs\":16,\"counts\":{\"whole\":[801,2122047],\"shadow\":[280,821530],\"ground\":[4,294176],\"depth\":[2,147088],\"world\":[510,1006334],\"fx\":[7,7],\"rest\":[0,0]},\"raw\":{\"whole\":[180173,176748,169654,177923,173311,181241,172664,177775,185869],\"depth\":[3390,3507,3518,3500,3154,3241,3711,3370],\"ground\":[127256,128692,133086,126595,126774,124975,124585,127754],\"shadow\":[10852,12669,9655,10045,9654,9596,10750,10422],\"world\":[28139,28408,28685,28214,28304,27672,27684,28702],\"fx\":[13403,13360,13263,13252,12341,13288,12308,13344]}},{\"id\":\"paper\",\"move\":\"pan\",\"hidden\":false,\"queries\":8,\"stepNs\":2,\"counts\":{\"whole\":[80,237687],\"shadow\":[0,0],\"ground\":[2,147088],\"depth\":[0,0],\"world\":[71,90592],\"fx\":[7,7],\"rest\":[0,0]},\"raw\":{\"whole\":[102360,82113,69709,71489,90777,75850,71443,75307],\"depth\":[0,0,0,0,0,0,0,0],\"ground\":[51805,50134,64427,74714,52004,49857,70531,77746],\"shadow\":[0,0,0,0,0,0,0,0],\"world\":[3477,2262,5285,6676,2436,2493,6266,6819],\"fx\":[12969,12301,12575,12499,13097,12378,13557,13322]}},{\"id\":\"eye\",\"move\":\"look\",\"hidden\":false,\"queries\":10,\"stepNs\":7,\"counts\":{\"whole\":[205,647655],\"shadow\":[27,128796],\"ground\":[4,294176],\"depth\":[2,147088],\"world\":[167,224676],\"fx\":[7,7],\"rest\":[0,0]},\"raw\":{\"whole\":[140773,146053,191143,209711,202766,147184,128510,151305,214963],\"depth\":[1331,1328,1463,1531,1847,1316,1424,1608],\"ground\":[104588,136071,194679,189674,121425,112729,158967,197459],\"shadow\":[2477,2422,1841,1917,2775,2298,2478,3100],\"world\":[5545,5179,5326,6219,14188,9314,5214,5368],\"fx\":[11954,13003,13240,13422,12672,12076,13262,13289]}}]},\"longMs\":25,\"refreshEndMs\":16.7,\"finished\":\"2027-01-02T02:39:45.658Z\",\"wakeLock\":\"held\"}",
+ "local": {
+  "way": "frame",
+  "device": "desktop",
+  "quick": false,
+  "phone": false,
+  "cull": false,
+  "fx": false,
+  "gait": false,
+  "parts": "timer",
+  "partsOnly": false,
+  "errors": [
+   "warning: [.WebGL-0x3f8c0177a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x3f8c0177a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x3f8c0177a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x3f8c0177a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "note": "software WebGL (SwiftShader) in headless Chromium: frame times are not a GPU's"
+ }
+}
