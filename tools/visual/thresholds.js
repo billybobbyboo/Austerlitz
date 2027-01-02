@@ -288,9 +288,12 @@ PHONE.reachAllow["zoom-320x256-explore"]=Object.assign({},TWO); PHONE.reachAllow
    small-1024x600's drops 10 to 11 on the owner's word of 26 December 2026 ("You may. Go for it."; the history audit, part 2, question 1): with Sokolov's strengths drawn (Suchet
    7,000, Caffarelli 6,500, Lannes 13,800) the counters rank otherwise and the place name "Goldbach" finds no room there.
    small-800x450's drops 16 to 17 on the owner's word of the same day ("Change whatever it is you need to.", asked with this number named: 17 as GitHub's browser counts them): with
-   the same strengths Walther's name finds no room there; no other limit moved */
+   the same strengths Walther's name finds no room there; no other limit moved.
+   small-800x450's drops 17 to 18 on the owner's word of 2 January 2027 ("Yes", asked with both numbers named): 18 as GitHub's browser counts them on #149's page. Vandamme, moved there
+   at phase 2, stands 0.5 km further on his march at 09:00 and his label takes the room: Kellermann's and Nansouty's names are hidden, Walther's is not. With his old march alone put back,
+   one name fewer is hidden (Chromium 159). No other limit moved */
 UNOBSTRUCTED["small-800x450"]=[0.681,0.629]; UNOBSTRUCTED["small-1024x600"]=[0.760,0.629];
-DROP_LIMIT["small-800x450"]=17; DROP_LIMIT["small-1024x600"]=11;
+DROP_LIMIT["small-800x450"]=18; DROP_LIMIT["small-1024x600"]=11;
 const MAP_SHARE={"small-800x450":0.531, "small-1024x600":0.640}; module.exports.MAP_SHARE=MAP_SHARE;
 module.exports.PHONE=PHONE;
 /* Stage 4B (docs/STAGE4_SPEC.md section A.6): the Stage 0 darkness limit, and the views the harness renders through the day without

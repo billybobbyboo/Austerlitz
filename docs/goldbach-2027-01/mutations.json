@@ -21,7 +21,7 @@
   "control": "N3 the houses on any free ground",
   "suite": "terrain-test.js",
   "ok": true,
-  "line": "the banks of the Goldbach: Girzikowitz, Puntowitz, Kobelnitz and Telnitz east, Sokolnitz and its castle west; 208 buildings and fences of the eastern villages, 65 across it; the line drawn until January 2027 fails for Girzikowitz, Kobelnitz, Telnitz (want Girz"
+  "line": "the banks of the Goldbach: Girzikowitz, Puntowitz, Kobelnitz and Telnitz east, Sokolnitz and its castle west; 212 buildings and fences of the eastern villages, 58 across it; the line drawn until January 2027 fails for Girzikowitz, Kobelnitz, Telnitz (want Girz"
  },
  {
   "control": "N4 the Kobelnitz pond without its ice",
@@ -33,7 +33,7 @@
   "control": "N5 the pond's ice a tenth of a unit too high",
   "suite": "terrain-test.js",
   "ok": true,
-  "line": "mere: Kobelnitz ice at 1x: level -0.527, drawn edge 48 vertices, its lowest drawn ground -0.577 (2,000 points -0.577), margin -0.0501  FLOATS"
+  "line": "mere: Kobelnitz ice at 1x: level -0.520, drawn edge 48 vertices, its lowest drawn ground -0.570 (2,000 points -0.570), margin -0.0501  FLOATS"
  },
  {
   "control": "N6 the key's streams as they were",
