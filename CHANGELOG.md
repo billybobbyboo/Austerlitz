@@ -2,7 +2,7 @@
 
 ## 2027-01 · What a frame costs on the iPhone: two runs, and the parts that do not add up (documents only)
 
-**Status: #PRNUM.** It starts from `main` with #150 merged (`a5857ea`). The owner's first two reports by `docs/pr17-measure/PROTOCOL.md`, filed as pasted in `docs/pr17-measure/runs/` and read in the README beside it. Nothing else changes: the page, its sources, the tools, the tolerance, every limit and every recorded number are as they were. The desktop's and the laptop's tables stay empty.
+**Status: #153.** It starts from `main` with #150 merged (`a5857ea`). The owner's first two reports by `docs/pr17-measure/PROTOCOL.md`, filed as pasted in `docs/pr17-measure/runs/` and read in the README beside it. Nothing else changes: the page, its sources, the tools, the tolerance, every limit and every recorded number are as they were. The desktop's and the laptop's tables stay empty.
 
 - **Where the phone is slow, it is the phone and not the view.** Ten of 22 views fell under 55 frames a second in one of the two orders, none in both, and every view held 59 or more in at least one. That answers the question left open on 28 December: Play holds 59.6 at half speed and 59.3 at 4x when the phone is not slowed.
 - **At its normal speed the phone draws a frame in 7 to 10 ms**, of the 16.7 it has. In the two Overviews the ground and the rest of the world take about a third to two fifths each; at 1x, on the paper map and at eye level the ground takes two fifths to a half. The effects' passes cost half a millisecond at most.
