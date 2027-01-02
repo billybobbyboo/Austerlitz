@@ -7984,7 +7984,7 @@ Three pages opened for step one of "The streams' true courses": on the brook as 
 - **grade**: C (an official French relation of about 1809-1810, printed in 1831; author not established; not a witness: `relation1831.p174.p230-231.what-it-is`). **label**: disputed (Schönhals p. 161: over the brook with the attack).
 - **settles**: that the French official account has Soult's corps, both assault divisions and Levasseur's brigade, ordered across the brook before day, on bridges laid for it, each before one of three villages. The only text read that names bridges at Kobelnitz, Puntowitz or Girzikowitz; they are Soult's own.
 - **does not settle**: whether it was done at that hour: this is an order as told about four years later; how many bridges, and where.
-- **bears on**: FORMATIONS.sthilaire.track["2"].act; sthilaire@2; vandamme@2; world.js GOLDBACH_M. No bridge is drawn from it.
+- **bears on**: FORMATIONS.sthilaire.track["2"].act; FORMATIONS.vandamme.track["2"].act; sthilaire@2; vandamme@2; world.js GOLDBACH_M. No bridge is drawn from it.
 - **status**: read on the page image by a machine reader, 2 January 2027. Not read by a person.
 
 ### S23.2 `relation1831.p203.the-left-in-front-of-the-brook`
@@ -8006,5 +8006,5 @@ Three pages opened for step one of "The streams' true courses": on the brook as 
 - **grade**: B (the memoirs of an aide of the Emperor's). **label**: disputed (Schönhals p. 161).
 - **settles**: that in Ségur Soult's two assault divisions stood across the brook before the attack, when the Emperor renewed his orders that morning.
 - **does not settle**: which two villages; when they had crossed.
-- **bears on**: FORMATIONS.sthilaire.track["2"].act; sthilaire@2; vandamme@2.
+- **bears on**: FORMATIONS.sthilaire.track["2"].act; FORMATIONS.vandamme.track["2"].act; sthilaire@2; vandamme@2.
 - **status**: read on the page image by a machine reader, 2 January 2027; the same words stand in the status line of C3.9 (`segur1873.p464-465.plan-bernadotte`), read there by another. Not read by a person.

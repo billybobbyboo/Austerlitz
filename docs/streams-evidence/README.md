@@ -182,7 +182,7 @@ These are recommendations. Nothing has been done about them. The points of each 
 The rows above are as they were put to the owner; these are the answers, given for the first step, a pull request of its own (`docs/goldbach-2027-01/README.md`).
 
 1. The Goldbach is redrawn from the map's north edge to Menitz. The side brooks come in a second step; the Littawa stays schematic.
-2. Saint-Hilaire's position at phase 2 stays at [206,231], grade B, and his text names the dispute about when the French crossed. Vandamme's at phase 2 (grade C) is looked at again.
+2. Saint-Hilaire's position at phase 2 stays at [206,231], grade B, and his text names the dispute about when the French crossed. Vandamme's at phase 2 (grade C) is looked at again. (On 2 January 2027, asked whether to move him 0.2 km east onto Saint-Hilaire's bank: "go for whatever is most accurate". He stands at [228,182], still C.)
 3. The Kobelnitz pond is drawn as schematic, on the outline of 1825. The key says that its size in 1805 is not known.
 4. BROOKS[3] is removed in the first step, not the second: as a misplaced piece of the Ricka it would cross the new Goldbach by Kobelnitz, at about [201,252.7].
 5. The mill's arm at Telnitz (GB-Fw) is not drawn.

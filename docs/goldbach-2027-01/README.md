@@ -86,12 +86,12 @@ The planner laid out again the five the brook runs through or by, and moved one 
 
 ## 6. The formations
 
-None moved. Besides the five named, Suchet and the Santon's garrison at 04:00 now count as east of the brook: they stood north of where the old line began.
+One moved, Vandamme at phase 2, on the owner's word; the rest stand where they did. Besides the five named, Suchet and the Santon's garrison at 04:00 now count as east of the brook: they stood north of where the old line began.
 
 | position | was | is | still true? |
 |---|---|---|---|
 | Saint-Hilaire, phase 2, B | 146 m west | 67 m east | the place stays. His text now names the dispute and keeps both sides |
-| Vandamme, phase 2, C | 238 m west | 84 m west | see below |
+| Vandamme, phase 2, C | [221,182], 238 m west | [228,182], 134 m east | moved 0.22 km east: see below |
 | Friant, nightfall, B | 8 m west | 444 m east | text, grade and basis rest on Davout at Telnitz and Sokolnitz at dusk; no brook in them |
 | Caffarelli, 04:00, B | 274 m west | 779 m east | "to the right of the road and level with the Santon": unchanged. Newly read: the French relation has his division and Suchet's formed "en avant du ruisseau", in front of the brook (S23.2) |
 | Kellermann, 04:00, B | 90 m west | 757 m east | "forward of the infantry on the open ground"; the same relation has Murat's cavalry left of Girzikowitz |
@@ -100,7 +100,12 @@ None moved. Besides the five named, Suchet and the Santon's garrison at 04:00 no
 
 **Saint-Hilaire's two sides.** Across by dawn: Mikhailovsky-Danilevsky (the evening before), the French relation of about 1810 and Ségur. At the attack: Schönhals. Two pages were opened for it (register section S23). The relation has Soult ordered over at four in the morning «sur les ponts qu'il avait établis», on bridges he had set up. No bridge is drawn from it.
 
-**Vandamme at phase 2, looked at again: not changed.** No reading gives him a point. Mikhailovsky-Danilevsky, the relation, Ségur and Du Casse have him across before the attack, Schönhals with it, and Stutterheim names no crossing. So no reading calls for a change, but one thing is worth the owner's knowing: **no account read has one of the two divisions across and the other not**, and the map now draws Saint-Hilaire east and Vandamme 84 m west of the bed. About 0.2 km further east would put both on one bank.
+**Vandamme at phase 2, looked at again and moved.** Left at [221,182] he would stand 84 m west of the brook as redrawn, with Saint-Hilaire east of it, and **no account read has one of the two divisions across and the other not**. Put to the owner, who answered on 2 January 2027: "go for whatever is most accurate".
+
+- *Across before the attack*: Mikhailovsky-Danilevsky (the evening before, "in front of Girzikowitz, Puntowitz and Kobelnitz"), the French relation (at four in the morning, his three brigades «en avant de Girschikowitz»), Ségur and Du Casse (past the defile of Girzikowitz, the village on his left). *With the attack*: Schönhals. Stutterheim names no crossing.
+- *Is*: [228,182], 134 m from the bed, 0.65 km from Girzikowitz, which lies to his left. His text names the dispute, as Saint-Hilaire's does, and its claim goes from "attributed" to "disputed".
+- **Still grade C.** The readings give the ground, before Girzikowitz, and not a point; they also disagree on the hour. The point is this map's.
+- *The way point [232,173] of his march to phase 3 is gone.* It lay 49 m from the brook's old line and took him over it. From the far bank it would only have sent him back toward the village. The march is 1.91 km instead of 2.40 and, at the same pace, ends at 09:08 instead of 09:14; it still departs at 08:45.
 
 **The marches.** 22 cross the brook, or did. Where the crossing moved, the texts were read again:
 
@@ -108,7 +113,8 @@ None moved. Besides the five named, Suchet and the Santon's garrison at 04:00 no
 |---|---|---|---|
 | Saint-Hilaire to phase 2 | none | [203,226], in the night | names the dispute |
 | Saint-Hilaire to phase 3 | [211,231], at the attack | none | climbs the slope: no crossing named |
-| Vandamme to phase 3 | [233,174] | [224,179] | no crossing named |
+| Vandamme to phase 2 | none | [225,185], in the night | names the dispute |
+| Vandamme to phase 3 | [233,174], at the attack | none | climbs: no crossing named |
 | Rivaud, Drouet to phase 3 | [237,167], [224,193] | [226,163], [224,193] | "crosses the brook by Girzikowitz": now beside the village |
 | Caffarelli, Kellermann, Nansouty to phase 5 | one each | none | none names a brook |
 | d'Hautpoul, Walther to phase 5 | [242,152], [246,128] | [221,149], [213,126] | the same |
@@ -137,7 +143,7 @@ None moved, and no bridge is drawn. Where they cross the brook as redrawn, or ru
 
 ## 8. The texts
 
-The 24 statements of `docs/streams-evidence/data/disturb.json` were read against the new line. Changed: Saint-Hilaire's at phase 2 and three paragraphs of the sources sheet. The other twenty stay true: they speak of the brook as a line of defence, of crossings that still take place, or quote an account. Also changed: the key's rows for the streams and the meres, and the comment in `world.js` that left the channel at the castle open.
+The 24 statements of `docs/streams-evidence/data/disturb.json` were read against the new line. Changed: Saint-Hilaire's at phase 2 and three paragraphs of the sources sheet; Vandamme's at phase 2, which is not among them, with his move. The other twenty stay true: they speak of the brook as a line of defence, of crossings that still take place, or quote an account. Also changed: the key's rows for the streams and the meres, and the comment in `world.js` that left the channel at the castle open.
 
 - No text said that the brook ends at the Satschan mere. "The Goldbach amongst the meres in the south", on the Littawa's card, is true of both ends.
 - The claim on Saint-Hilaire's text had Stutterheim's valley "by Puntowitz"; his words are "bey Kobelnitz". Mended with it.

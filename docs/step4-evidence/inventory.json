@@ -26,8 +26,8 @@
  "byClaim": {
   "interpretation (by class)": 73,
   "interpretation": 109,
-  "attributed": 233,
-  "disputed": 127,
+  "attributed": 232,
+  "disputed": 128,
   "uncertain": 6,
   "fact": 183,
   "design": 10,
@@ -3093,18 +3093,42 @@
    "file": "data.js",
    "line": 219,
    "label": null,
-   "text": "Forms in the Goldbach valley",
-   "claim": "attributed",
+   "text": "Forms in the Goldbach valley before Girzikowitz, drawn here just across the brook, on the same bank as Saint-Hilaire: no account read has one of them across without the other. When they crossed is disputed: by dawn in Mikhailovsky-Danilevsky, in the French relation of about 1810 and in Ségur; only at the attack in Schönhals",
+   "claim": "disputed",
    "by": [
     {
-     "src": "stutterheim1806de",
-     "at": "pp. 55-56",
-     "rd": "stut.p55-56.crossing"
+     "src": "mikhailovsky1844",
+     "at": "p. 172",
+     "rd": "mikhailovsky1844.p172.night-move",
+     "side": "across in the evening before"
+    },
+    {
+     "src": "relation1831",
+     "at": "p. 202",
+     "rd": "relation1831.p202.four-in-the-morning-on-the-bridges",
+     "side": "ordered across before day, in front of Girzikowitz"
+    },
+    {
+     "src": "segur1877",
+     "at": "t. II, p. 464",
+     "rd": "segur1877.p464.beyond-the-brook",
+     "side": "already across when the last orders were given"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "pp. 159-161",
+     "rd": "schoenhals1873.p159-161.nine",
+     "side": "over the brook with the attack"
     },
     {
      "src": "ducasse1870",
      "at": "t. II, pp. 154-156",
      "rd": "ducasse1870.p154-156.vandamme-division"
+    },
+    {
+     "src": "stutterheim1806de",
+     "at": "pp. 55-56",
+     "rd": "stut.p55-56.crossing"
     }
    ]
   },

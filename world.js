@@ -404,7 +404,7 @@ function tbump(x,z,t){ var dx=x-t.c[0], dz=z-t.c[1], u=(dx*t.co+dz*t.si)/t.rx, v
    grid over the valley (docs/goldbach-2027-01/dem/); with the surveyed heights held, and north of map y 80, which no fit has reached and
    where the hills by Horrakow and above the Santon stand 20 to 50 m above the model, the ground as it was. The bed falls from 257 m at the north edge to 196.5 m at the Menitz mere's ice and
    nowhere rises against its flow by more than half a metre (9.4 m until this step, read every 30 m; 5.5 at the line's own corners). The brook comes to
-   the mere at its ice's level as drawn, 3 to 5 m above the elevation data by Telnitz and Menitz, so that the mere keeps its place. */
+   the mere at its ice's level as drawn, 3 to 6 m above the elevation data by Telnitz and Menitz, so that the mere keeps its place. */
 var GOLDBACH_FLOOR=[
   [164.5,3,14,1.45],[177,14,14,1.01],[173.5,30.5,14,1.09],[180,45.5,14,1.32],[189,59,14,1.26],[196,74,14,1.35],[201,90,14,1.14],[208,104.5,14,0.59],
   [214.5,119.5,14,0.23],[213,135.5,14,0.31],[221,149.5,14,-0.27],[225,165.5,14,-0.25],[223.5,181.5,14,-0.21],[220.5,198,14,-0.33],[211.5,212,14,-0.36],[203.5,226,14,-0.52],

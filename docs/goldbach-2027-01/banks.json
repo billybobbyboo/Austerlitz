@@ -63,12 +63,12 @@
   },
   {
    "at": "vandamme@2",
-   "p": [221,182],
+   "p": [228,182],
    "grade": "C",
-   "act": "Forms in the Goldbach valley",
-   "was": "west 238 m",
-   "is": "west 84 m",
-   "changes": false
+   "act": "Forms in the Goldbach valley before Girzikowitz, drawn here just across the brook, on the same bank as Saint-Hilaire: no account read has one of them across without the other. When they crossed is disputed: by dawn in Mikhailovsky-Danilevsky, in the French relation of about 1810 and in Ségur; only at the attack in Schönhals",
+   "was": "west 39 m",
+   "is": "east 134 m",
+   "changes": true
   },
   {
    "at": "legrand@0",
@@ -265,14 +265,20 @@
    "is": []
   },
   {
-   "leg": "vandamme 2->3",
-   "window": "08:45-09:14",
-   "was": [
-    [233.3,173.9]
-   ],
+   "leg": "vandamme 0->2",
+   "window": "04:00-08:00",
+   "was": [],
    "is": [
-    [224.1,179.4]
+    [224.9,185.1]
    ]
+  },
+  {
+   "leg": "vandamme 2->3",
+   "window": "08:45-09:08",
+   "was": [
+    [229.1,182.6]
+   ],
+   "is": []
   },
   {
    "leg": "legrand 7->8",

@@ -36,9 +36,9 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 
 | claim | statements |
 |---|---|
-| attributed | 233 |
+| attributed | 232 |
 | fact | 183 |
-| disputed | 127 |
+| disputed | 128 |
 | interpretation | 109 |
 | interpretation (by class) | 73 |
 | derived | 26 |
@@ -391,7 +391,7 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | `FORMATIONS.sthilaire.track["8"].act` | data.js:209 | Closes on Sokolnitz from the east while Davout presses from the west | fact | thiebault3_1894.p479.levasseur-round-the-castle; davout1885.no129.p212-213.sokolnitz-half-past-two; sokolov2006.p62-64.levasseur-boye-final |
 | `FORMATIONS.sthilaire.track["9"].act` | data.js:210 | Holds the ground between Telnitz and Augezd | interpretation | md1844.p205-206.dusk |
 | `FORMATIONS.vandamme.track["0"].act` | data.js:218 | In the Goldbach valley between Puntowitz and Girzikowitz, on Saint-Hilaire's left, hidden by the fog. Where it stood is disputed: Stutterhe… | disputed | stut.p55-56.crossing (in the valley by Kobelnitz); mikhailovsky1844.p172.night-move (already across the brook); corr11_1863.p449-450.line-legrand-sokolnitz; stut.p41.centre; schoenhals1873.p158.line; schoenhals1873.p158.soult-puntowitz |
-| `FORMATIONS.vandamme.track["2"].act` | data.js:219 | Forms in the Goldbach valley | attributed | stut.p55-56.crossing; ducasse1870.p154-156.vandamme-division |
+| `FORMATIONS.vandamme.track["2"].act` | data.js:219 | Forms in the Goldbach valley before Girzikowitz, drawn here just across the brook, on the same bank as Saint-Hilaire: no account read has o… | disputed | mikhailovsky1844.p172.night-move (across in the evening before); relation1831.p202.four-in-the-morning-on-the-bridges (ordered across before day, in front of Girzikowitz); segur1877.p464.beyond-the-brook (already across when the last orders were given); schoenhals1873.p159-161.nine (over the brook with the attack); ducasse1870.p154-156.vandamme-division; stut.p55-56.crossing |
 | `FORMATIONS.vandamme.track["3"].act` | data.js:221 | Climbs toward Stare Vinohrady, the 'old vineyards' (whether vines stood there in 1805 is not established) | attributed | thiers1847.p312-313.stari-winobradi |
 | `FORMATIONS.vandamme.track["4"].act` | data.js:222 | Consolidates on the Old Vineyards, facing east | interpretation | thiers1847.p312-313.stari-winobradi; schoenhals1873.p161-162.vandamme-miloradovich |
 | `FORMATIONS.vandamme.track["6"].act` | data.js:223 | Struck by the Russian Imperial Guard; two battalions broken, and the eagle of the 4th Line taken by the Guard cavalry | fact | segur1873.p467-469.une-heure; schoenhals1873.p164.guard-blasowitz; stut.p68-70.blasowitz |
