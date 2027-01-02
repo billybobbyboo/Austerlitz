@@ -1,6 +1,6 @@
 # The phone's tall picture: the map keeps to the window's size without waiting to be told
 
-What and why: `CHANGELOG.md`, the entry of #PRNUM. Found in the owner's second iPhone run of 2 January 2027 (`docs/pr17-measure/README.md`, 4).
+What and why: `CHANGELOG.md`, the entry of #156. Found in the owner's second iPhone run of 2 January 2027 (`docs/pr17-measure/README.md`, 4).
 
 | a phone's window of 402 x 714, the page having missed that it is no longer 874 tall | |
 |---|---|
