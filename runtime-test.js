@@ -1958,6 +1958,17 @@ try{
         if(Math.abs(d-want)>want*0.05) throw new Error("at "+x+"x the first frame advanced "+d.toFixed(3)+" clock minutes, a frame's worth is "+want.toFixed(3));
         out.push(x+"x "+d.toFixed(3)); stopPlay(); });
       setSpeed(0.5); return "the first frame after idle advances "+out.join(", ")+" clock minutes (one 60 Hz frame's)"; });
+    /* the phone's tall picture (docs/window-height-2027-01/README.md): the window's size asked every animation frame, idle ones too. The stub's picture stays 1600 x 900, so one that
+       differs is told again and again here; on the page onResize makes them the same (tools/visual/winsize.js) */
+    wp("the window's size (windowWatch)",()=>{ const W=global.window, H0=W.innerHeight, W0=W.innerWidth; let said=0; W.dispatchEvent=e=>{ if(e.type==="resize") said++; };
+      const frames=(n,f)=>{ said=0; for(let i=0;i<n;i++){ if(f) f(i); T+=16.667; loop(); } return said; }, is=(n,w,s)=>{ if(n!==w) throw new Error(s+": "+n+" resizes said, want "+w); };
+      const FS=frameState; frameState=()=>"idle";   /* frames in which nothing is drawn: there nothing else would notice */
+      try{ stopPlay();
+        is(frames(60),0,"the window as the picture"); W.innerHeight=714; is(frames(14),0,"other for less than a quarter of a second"); is(frames(3),1,"other for longer");
+        frames(1); is(frames(60,i=>{ W.innerHeight=714+i%2; }),0,"sliding bars, no two frames alike"); W.innerHeight=714; W.visualViewport={scale:2}; is(frames(60),0,"pinched larger"); W.visualViewport={scale:1};
+        is(frames(17),1,"back at its size"); W.innerHeight=0; is(frames(60),0,"no window at all"); W.innerHeight=H0; W.innerWidth=800; is(frames(17),1,"the width alone"); }
+      finally { frameState=FS; W.innerHeight=H0; W.innerWidth=W0; delete W.visualViewport; delete W.dispatchEvent; WIN_ODD=null; }
+      return "said once it has differed for a quarter of a second, and not while it slides, is pinched or is none"; });
     /* CL-SIM-08: paused in a dwell's hold, the caption is the one a seek to the same clock gives */
     wp("the caption after a pause in a dwell (CL-SIM-08)",()=>{ const cap=document.getElementById("tb-cap"); let n=0;
       dwellStarts().slice(1,8).forEach(S=>{ stopPlay(); dwellSet(true); setSpeed(1); setClock(S-1.5,{instant:true,force:true}); togglePlay();

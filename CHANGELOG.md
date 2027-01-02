@@ -1,5 +1,17 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · The phone's tall picture: the map keeps to the window's size without waiting to be told
+
+**Status: #PRNUM.** It starts from `main` with #153 merged (`65cb10d`). Found in the owner's second iPhone run of 2 January 2027, which drew a picture 874 px tall in a window of 714. One change to the page, its check, and the records it corrects. **No data changes**, and no limit or recorded count moved but the build's own md5 and size.
+
+- **What was.** The map took its size at the start and after that only on the browser's "resize". Safari on an iPhone can leave it without that message, or bring it while the old height is still read; then the picture stayed too tall for good: the map too large and cut at the edge, its foot behind the panel, and every event's mark looked for where it was not drawn. A finger on Augezd's mark opened Buxhowden's card. Seen in 1 of 25 iPhone reports, all of them inside the measuring page's frame; how often a visitor met it is not known.
+- **What is.** `windowWatch` (`app.js`): every animation frame, idle ones too, the window's size is compared with the picture's. Once they have differed for a quarter of a second, with the window standing still, the page raises the same "resize" itself, so that all that listens hears it. Not while the page is pinched larger. A quarter of a second is a design value. Where the browser does its part nothing changes, and it costs under a microsecond a frame.
+- **The checks.** A live block `winsize` in `check:selftest` and `check:visual` (`tools/visual/winsize.js`): a phone's window made 160 px shorter as browsers do it, with the message lost, with the old height read, and pinched; the picture, the camera, nine marks at four hours and a finger's tap. A dry run in `runtime-test.js`. Negative controls in `tools/post-audit/winsize-mutate.js`: eight headless, five live, each broken copy failing; `main`'s page fails ten of the block's checks, all in the two Safari cases.
+- **Corrected beside it**: `docs/pr17-measure/README.md`, which had the tall picture as unexplained; `CLAUDE.md`, which still had the cool iPhone's run to come.
+- **Verified** (Chromium 159 here): `npm test` (all nine suites), `check:data` (143 of 143 identical), `check:chronology` (0 errors), `check:baseline` (moved to this build); the live blocks `winsize`, `phonemap` (the phone turned while it plays included) and `smallwin`; the thirteen negative controls. `check:contrast`, `check:selftest` and the full visual check are GitHub's to run.
+- **Not verified**: no iPhone has run it, and why Safari did it is not known: no Safari was run, and Chromium brought the message ten times out of ten. What today's Safari gives as the window's size under a pinch was not tried either.
+- **Build**: `austerlitz-command-map.html` 3,648,469 bytes, md5 `b9e9e5bcf8b06b04803292b849748834`. Pictures before and after: `docs/window-height-2027-01/README.md`.
+
 ## 2027-01 · What a frame costs on the iPhone and the desktop: four runs, and where the missing millisecond goes (documents only)
 
 **Status: #153.** It starts from `main` with #150 merged (`a5857ea`); `main` with #149 (`966ac53`) is merged in. The owner's first four reports by `docs/pr17-measure/PROTOCOL.md`, filed as pasted in `docs/pr17-measure/runs/` and read in the README beside it. Nothing else changes: the page, its sources, the tools, the tolerance, every limit and every recorded number are as they were. The laptop's table stays empty.
