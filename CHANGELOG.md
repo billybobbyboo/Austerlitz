@@ -2,7 +2,7 @@
 
 ## 2027-01 · The real ground, with the streams and the meres on it (a data task)
 
-**Status: #152.** It was built on #149, since merged; `main` with it (`966ac53`) is merged in. The owner's word of 2 January 2027: "do the elevation"; "Yes, all together" (the Littawa and the side brooks onto the courses read in #146, in the same pull request: this replaces "the Littawa stays schematic for now"); "Let the ground shape them" (the Satschan and Menitz meres). The report is `docs/ground-2027-01/README.md`; the readings are register section S24. **Every reading and measurement was made by a machine; it is today's ground, not 1805's.**
+**Status: #152.** It was built on #149, since merged; `main` with it and #153 (`65cb10d`) is merged in. The owner's word of 2 January 2027: "do the elevation"; "Yes, all together" (the Littawa and the side brooks onto the courses read in #146, in the same pull request: this replaces "the Littawa stays schematic for now"); "Let the ground shape them" (the Satschan and Menitz meres). The report is `docs/ground-2027-01/README.md`; the readings are register section S24. **Every reading and measurement was made by a machine; it is today's ground, not 1805's.**
 
 **What a visitor sees.** Real hills: the wooded heights of the north, which the map did not have, the Pratzen's true shape, and the valleys cut where the brooks run. The Littawa winds from Austerlitz to the Satschan mere; the brooks of Bosenitz and Schlapanitz are there. The two ovals of ice are gone: each mere fills its real hollow, the Menitz mere south of its village with islands in it.
 
@@ -66,6 +66,20 @@ The first self-test on this ground found these, and each is mended in the drawin
 - **Implementation choices**: the 50 m step; the beds' depth and width; the dam's height; the beds under the ice; the churchyard's ground; the land cover's rule (on it meadow falls from 7.9% of the frame to 3.5).
 
 **Build**: `austerlitz-command-map.html` 3,844,692 bytes, md5 `8e762f9f51f658d32303a255cc123a87`; `check:baseline` moved to it, `check:data`'s reference to `archive/real-ground-8e762f9f.html` (`real-ground-5d943f81.html`, the build before the last six numbers, stays beside it). Pictures before and after: `docs/ground-2027-01/fig/`.
+
+## 2027-01 · What a frame costs on the iPhone and the desktop: four runs, and where the missing millisecond goes (documents only)
+
+**Status: #153.** It starts from `main` with #150 merged (`a5857ea`); `main` with #149 (`966ac53`) is merged in. The owner's first four reports by `docs/pr17-measure/PROTOCOL.md`, filed as pasted in `docs/pr17-measure/runs/` and read in the README beside it. Nothing else changes: the page, its sources, the tools, the tolerance, every limit and every recorded number are as they were. The laptop's table stays empty.
+
+- **The ground, which PR 12 redraws**, costs the desktop's card 1.0 to 1.5 ms a frame, of the 6.9 it has at 144 a second: the steadiest figure of all, 1.37 and 1.36 in the two Overviews. On the iPhone it costs roughly 2.3 to 4.4 ms at normal speed, of 16.7, and about 8 in a slow spell.
+- **The desktop has room**: all 22 views held 144 frames a second with no long frame; at most 830 draw calls and 2.31 million triangles (900 and 2.8 million allowed).
+- **Where the iPhone is slow, it is the phone and not the view.** Ten of 22 views fell under 55 frames a second in one of the two orders, none in both, and every view held 59 or more in at least one. That answers the question left open on 28 December: Play holds 59.6 at half speed and 59.3 at 4x when the phone is not slowed. It was cool and in the shade (the owner's word), and slowed all the same.
+- **The check fails**: in 5 of the iPhone's 14 views, in 2 of the desktop's 7 by its timer (by a few thousandths of a millisecond over the 0.50 allowed) and in 4 of 7 by switching. Draw calls and triangles add up exactly everywhere. The tolerance is not moved; the failing views are marked.
+- **Why, as far as it is known.** Switching a part off, the iPhone's only method, leaves about a millisecond over on the desktop too, where the timer leaves 0.02 in the steadiest view: the gap is the method's, at least in part. In some views the desktop's card waits in the middle of the frame about as long as it works: the rest of the world swings between 0.6 and 2.9 ms while the ground stays at 1.4. What it waits for is an inference, and so is the cause of the gap.
+- **Found beside it**: the iPhone's second run drew a picture of 402 x 874 in a window of 402 x 714. Not explained, and not looked into here.
+- **Verified**: the four reports are whole, and each text is the route's own of its data, character for character; the build is byte for byte `main`'s; `npm test`, `check:data`, `check:chronology` and `check:baseline` pass.
+- **Not verified**: what slows the phone; why its parts come out short in views with few draw calls too. The desktop's reverse run was not made. No laptop run yet, and that is the machine decisions 250 and 278 ask about.
+- **Build**: `main`'s, unchanged, `austerlitz-command-map.html` 3,647,237 bytes, md5 `89d62a161688f5b85f58a73b5022655f`. The four runs were taken before #149, on the page of 3,612,205 bytes, md5 `85d93814c4f232722ce6d8c8269ca233`, and hold for that page.
 
 ## 2027-01 · The Goldbach on its true course, and the Kobelnitz pond ("The streams' true courses", step one; a data task)
 
