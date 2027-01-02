@@ -8040,7 +8040,7 @@ The heights behind the map's ground since January 2027 (the owner's word of 2 Ja
 ### S24.3 `dmr5g.meres-hollows`
 
 - **source**: `dmr5g`, the same samples; `tools/ground/make_ground.py`, `docs/ground-2027-01/ground.json`
-- **quote** (read on: the survey's own 10 m samples, which are numbers): behind a dam at the line the survey of 1836-52 has, the hollow north of Satschan filled to 188.5 m covers 167 ha; the cadastre of 1825 has a pond of 171 ha there (S22.15). South and east of Menitz the hollow filled to 186.0 m covers 550 ha, with three islands, and lies where the survey of 1764-83 has the great mere (S22.8); at 186.5 m it runs out over the plain.
+- **quote** (read on: the survey's own 10 m samples, which are numbers): behind a dam at the line the survey of 1836-52 has, the hollow north of Satschan filled to 188.5 m covers 169 ha; the cadastre of 1825 has a pond of 171 ha there (S22.15). South and east of Menitz the hollow filled to 186.0 m covers 550 ha, with three islands, and lies where the survey of 1764-83 has the great mere (S22.8); at 186.5 m it runs out over the plain.
 - **grade**: B for where the hollows are; C for the shores in 1805. **label**: derived.
 - **settles**: that both hollows are real and hold water at those levels; that the Menitz mere drawn until now, 1.6 km to the north-west, stood partly on a hill.
 - **does not settle**: how high either stood in 1805, nor whether the plain has sunk or silted since.

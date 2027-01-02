@@ -92,7 +92,7 @@ Object.keys(FORMATIONS).filter(id=>FORMATIONS[id].children).forEach(id=>{
    heightguns@8 declared cf "C" and then "B" until step 2), and a moveMin on a formation's first positioned anchor, where no leg runs into
    it (anchorList never reads it: heightguns@7's 30 until step 2) */
 { const acorn=require("acorn"), dup=[];
-  ["geo.js","data.js","appearance.js","analysis.js","narrative.js"].forEach(f=>{ (function walk(n){ if(!n||typeof n.type!=="string") return;
+  ["geo.js","ground.js","data.js","appearance.js","analysis.js","narrative.js"].forEach(f=>{ (function walk(n){ if(!n||typeof n.type!=="string") return;
       if(n.type==="ObjectExpression"){ const seen=new Set(); n.properties.forEach(p=>{ if(p.type!=="Property"||p.computed) return;
         const k=p.key.type==="Identifier"?p.key.name:String(p.key.value); if(seen.has(k)) dup.push(f+":"+p.loc.start.line+" "+k); seen.add(k); }); }
       for(const k in n){ const v=n[k]; if(Array.isArray(v)) v.forEach(walk); else if(v&&typeof v.type==="string") walk(v); } })(acorn.parse(fs.readFileSync(f,"utf8"),{ecmaVersion:2020,locations:true})); });
@@ -380,7 +380,7 @@ console.log("\nphases:",PHASES.length,"| chapters:",ANALYSIS.length,
   if(!dm) errs.push("guard: DATA not found in tools/visual/data-invariance.js");
   let n=0, out=0;
   const keyOf=s=>s.type==="FunctionDeclaration"?s.id.name:(s.type==="VariableDeclaration"?s.declarations.map(d=>d.id.name).join(","):null);
-  ["geo.js","data.js","analysis.js","appearance.js","narrative.js"].forEach(f=>acorn.parse(fs.readFileSync(f,'utf8'),{ecmaVersion:2020}).body.forEach(s=>{
+  ["geo.js","ground.js","data.js","analysis.js","appearance.js","narrative.js"].forEach(f=>acorn.parse(fs.readFileSync(f,'utf8'),{ecmaVersion:2020}).body.forEach(s=>{
     const k=keyOf(s); if(k===null) return; n++;
     if(!G.has(k)){ out++; errs.push("guard: "+f+"'s "+k+" is not in check:data's lists (tools/visual/data-invariance.js)"); } }));
   const APP_DATA=["SUN_DAY","FEATURE_GT","TIMING_TEXT","CONF_TEXT","CONF_INTERP","POS_CLAIM","SRC_LABEL"];   /* POS_CLAIM and SRC_LABEL since C28 (the critic's item 6) */
@@ -388,7 +388,7 @@ console.log("\nphases:",PHASES.length,"| chapters:",ANALYSIS.length,
   const appKeys=new Set(acorn.parse(fs.readFileSync('app.js','utf8'),{ecmaVersion:2020}).body.map(keyOf).filter(k=>k!==null));
   APP_DATA.forEach(k=>{ if(!G.has(k)){ out++; errs.push("guard: app.js's "+k+" is not in check:data's lists (D-5)"); }
     if(!appKeys.has(k)) errs.push("guard: app.js declares no top-level "+k+" of its own (D-5)"); });
-  console.log("guard: the "+n+" declarations of the five data files and app.js's "+APP_DATA.length+" data declarations "+
+  console.log("guard: the "+n+" declarations of the six data files and app.js's "+APP_DATA.length+" data declarations "+
     (out?"are not all in check:data's lists ("+out+" outside)":"are in check:data's lists")+" ("+G.size+" names)"); }
 
 /* ---- roadmap step 4 (docs/FINAL_AUDIT.md H-6; decisions 128 (b), 130): narrative.js, each narrative statement's claim ----

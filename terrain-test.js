@@ -178,6 +178,11 @@ let laserBad=false;
 { const CP=JSON.parse(fs.readFileSync('docs/ground-2027-01/control.json','utf8')).points, off=dx=>{ const d=CP.map(q=>Math.abs(G.elevM(hAt(q[0]+dx,q[1]))-q[2])).sort((a,b)=>a-b); return [d[Math.floor(d.length/2)],d[Math.floor(d.length*0.95)],d[d.length-1]]; },
     good=q=>q[0]<=0.6&&q[1]<=4, A_=off(0), B_=off(2); laserBad=!(CP.length===600&&good(A_)&&!good(B_));
   console.log("  the real ground: "+CP.length+" control points of the laser model, the model's heights off by "+A_[0].toFixed(2)+" m at the median (at most 0.6), "+A_[1].toFixed(1)+" at the 95th percentile (at most 4), "+A_[2].toFixed(1)+" at the most; read one unit east "+B_[0].toFixed(2)+" and "+B_[1].toFixed(1)+", which must fail"+(laserBad?"  WRONG":"  OK")); }
+/* the two southern meres' shores are their level's own line on this ground (ground.js MERES; January 2027, "Let the ground shape them"): the ground at the shore's and the
+   islands' points, the field's edge aside, within 0.3 m of the level at the median and 1 m at nine in ten */
+let shoreBad=false;
+MERE.slice(0,2).forEach(m=>{ const d=[].concat(...[m.shore].concat(m.isles)).filter(q=>Math.abs(q[0])<179&&Math.abs(q[1])<154).map(q=>Math.abs(G.elevM(height(q[0],q[1]))-m.lev)).sort((a,b)=>a-b), md=d[d.length>>1], p9=d[Math.floor(d.length*0.9)], ok=d.length>40&&md<=0.3&&p9<=1;
+  if(!ok) shoreBad=true; console.log("  the "+m.n+" mere's shore on its level's line: the ground at its "+d.length+" points off "+m.lev+" m by "+md.toFixed(2)+" m at the median (at most 0.3), "+p9.toFixed(2)+" at nine in ten (at most 1)"+(ok?"  OK":"  WRONG")); });
 /* the meres: no edge of the ice, nor of its shore ice, may hang above the DRAWN ground (docs/STAGE4_SPEC.md section F.1; roadmap step 1, docs/FINAL_AUDIT.md T-2). Every
    part is the live code's: the meres as buildWater makes them, each laid by layMere at each factor on the ground groundGeometry builds and scaleGround draws, read by
    groundY. Since January 2027 (the real ground) the shores are the ground's own, islands and all, and the edge is every edge of the mesh that belongs to one triangle
@@ -217,7 +222,7 @@ let floatBad=0;
   if(!nC){ console.log("  ! the mere check cannot fail: lifted a further 0.05, no surface floats"); floatBad++; }
   groundMesh=null;   /* the rest of the suite reads the model, as before */
 }
-if(reliefBad||!order.every(x=>x)||!down||bedBad||floatBad||demBad||laserBad) process.exitCode=1;
+if(reliefBad||!order.every(x=>x)||!down||bedBad||floatBad||demBad||laserBad||shoreBad) process.exitCode=1;
 console.log("  vertical exaggeration (derived): "+G.EXAG.toFixed(1)+"x");
 
 /* --- crop distribution: the field must actually contain all four holdings. Since roadmap step 5 (docs/FINAL_AUDIT.md T-9 (d)) counted on the

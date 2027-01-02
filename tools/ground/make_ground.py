@@ -81,7 +81,7 @@ def bed(name, l, into=None, floor=None):
     p = walk(l, 0.5); x, z = p[:, 1], p[:, 2]; here = dem(x, z); low = here.copy()
     for r in (0.3, 0.6, 0.95):
         for t in TH: low = np.minimum(low, dem(x + r * np.cos(t), z + r * np.sin(t)))
-    if floor is not None: low = np.maximum(low, floor)
+    if floor is not None: low[:floor[1]] = np.maximum(low[:floor[1]], floor[0])
     end = None
     if into is not None:
         q = beds[into]; k = np.argmin(np.hypot(q["p"][:, 1] - x[-1], q["p"][:, 2] - z[-1])); end = q["b"][k]; low = np.maximum(low, end)
@@ -89,7 +89,8 @@ def bed(name, l, into=None, floor=None):
     beds[name] = dict(p=p, b=b); rep.setdefault("beds", {})[name] = dict(km=round(p[-1, 0] * MU / 1000, 2), from_m=round(float(b[0]), 1), to_m=round(float(b[-1]), 1), ground_rises_against_it_m=round(float((here - np.minimum.accumulate(here)).max()), 1),
         lowered_or_raised_m=dict(median=round(float(np.median(np.abs(here - b))), 1), p95=round(float(np.percentile(np.abs(here - b), 95)), 1), most_cut=round(float((here - b).max()), 1), most_filled=round(float((b - here).max()), 1)))
 BN = list(json.load(open(os.path.join(OUT, "streams.json")))["BROOKS"].keys())
-bed("Goldbach", g["G"]); bed("Littawa", g["L"]); [bed(n, l, "Littawa" if n == "Krzenowitz" else "Goldbach") for n, l in zip(BN, g["B"])]
+bed("Goldbach", g["G"]); _l = walk(g["L"], 0.5); _n = int(np.argmin(np.hypot(_l[:, 1] - (268.5 - 340) / 2, _l[:, 2] - (422 - 250) / 2))); bed("Littawa", g["L"], floor=(LSAT + NOTCH + 0.3, _n + 1));   # above the Satschan mere the river lies no lower than the mere it runs into
+[bed(n, l, "Littawa" if n == "Krzenowitz" else "Goldbach") for n, l in zip(BN, g["B"])]
 order = BN + ["Littawa", "Goldbach"]; lines = dict(zip(BN, g["B"])); lines.update(Goldbach=g["G"], Littawa=g["L"])
 for n in order:
     d_, s_, L = seg(lines[n]); q = beds[n]; b = np.interp(s_, q["p"][:, 0], q["b"]) - NOTCH; w = 1 - ss(0.9, 2.4, d_)
