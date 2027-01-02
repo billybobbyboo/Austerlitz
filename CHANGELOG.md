@@ -1,5 +1,51 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · The Goldbach on its true course, and the Kobelnitz pond ("The streams' true courses", step one; a data task)
+
+**Status: #149.** It starts from `main` with #147 merged (`5863793`). The owner's eight decisions of 1 January 2027, under the table of section 12 of `docs/streams-evidence/README.md`; nothing of step two (the side brooks) or of the Littawa. The evidence is `docs/goldbach-2027-01/` (its README has each table in full), the readings register section S22 and the new S23. **Every reading was made by a machine reader; for 1805 the course is an inference**, strong for the banks, weaker for each bend.
+
+**What a visitor sees.** The Goldbach comes in from the north edge west of the Santon, winds past Girzikowitz, Puntowitz and Kobelnitz on their west and past Telnitz's north-west, and ends at the Menitz mere instead of the Satschan mere. Those four villages stand east of it, Sokolnitz and its castle west, as on the maps of 1764-83 and 1825-26; until now three of the four stood on the wrong bank. West of Kobelnitz lies its pond, frozen.
+
+### The data declarations changed (`check:data` against `archive/release-audit-5b60c729.html`: 17 changed, 7 added)
+
+- **`GOLDBACH_M`** (S22.1, S22.10 to S22.15). *Was* [250,109], [240,160], [212,218], [208,256], [207,297], 8J's reach, [214,410], [237,415], [276,415]. *Is* GB-A to GB-D, 8J's reach unchanged, the last two points of GB-E, GB-F and GB-G: 137 points, each reach's error and "low" parts beside it. *Why*: the old line is on no map; it began east of the Santon, had Girzikowitz, Kobelnitz and Telnitz on the wrong bank and ran into the Satschan mere, which no map has. The six joints (7 to 39 m) are joined, not read. The comment that left the channel at the castle open now says that S22.13 settles it for 1825.
+- **`BROOKS_M`** (S22.11, S22.17). [[199,205],[201,239],[201,260]] removed: a misplaced piece of the Ricka that would have crossed the new line. The other four are as they were; Krzenowitz's brook is still the last.
+- **`POND`, `POND_C`, `pondIn`, `pondR`** (new; S22.2, S22.12). The Kobelnitz pond on its outline of 1825, 33 points, none left out, 48.8 ha; schematic. One definition read by `height()`, `coverClass()`, the ground's shader, `wetAt()`, the ice, what stands on it and the small map.
+- **The cover rasters' declaration, `buildCover`, `coverClass`, `wetAt`**: a raster `covPond` made from `POND`; the pond's ground is water, and the movement model reads it as it reads the meres.
+- **`MARSH`** (S22.8). The ellipse "confluence below Telnitz", c [227,418], rx 38, ry 26, to c [201,424], rx 10, ry 22, on the brook: no map has a confluence, and it stood 680 m from any stream. c [252,415], rx 34, ry 16, removed: 566 m from any stream and wholly inside the Satschan fringe, so no point changes. The three from Kobelnitz to Telnitz kept: they lie on the true bed.
+- **`TERRAIN_LINES`**. "Goldbach bottom" from six points on the old line to nineteen on the bed. "Dead ground, lower Goldbach": its end [214,410] to [213.4,388.9], [209.4,401], [209.8,405].
+- **The relief: `RELIEF_DEM`, `GOLDBACH_FLOOR` and `goldbachFloor` (new), `height`, `localHeight`, `regionalLevel`** (`tools/relief-fit.js`; `dem/`). Three terms added to `RELIEF_DEM` (the hollow east of Girzikowitz, h -1.90; the basin of the Kobelnitz pond, -2.78; the height between the brook and the Santon, 1.01); a chain of 35 round terms along the bed; the Santon's amplitude 5.24 to 5.59. WP-04b's eight amplitudes are held. The two finer waves of the ground die out within 380 m of the brook; its cut fades out under the Menitz mere; the hold round the Satschan mere yields to it. *Why*: with the new line and the old fit the bed rose against its flow by 7.8 m and the Santon lost 4.
+- **`polyDist`, `polyBoxes`** (new): the same distances, found sooner. A point's height costs what it did (1.1 microseconds).
+- **`FORMATIONS`**: `sthilaire` phase 2's text alone (S23.1, S23.3, C3.23, C2.22). *Was* "Forms in the Goldbach valley for the attack". *Is* the same, "drawn here just across the brook. When the French crossed it is disputed: by dawn in Mikhailovsky-Danilevsky, in the French relation of about 1810 and in Ségur; only at the attack in Schönhals". No position, hour or grade changes.
+- **`SOURCE_NOTE`** body [3], [4] and [5]: the relief fitted along the Goldbach too; which stream is traced and from what, that 1805 is an inference, the pond; the channel's question gone from the open ones and the pond's size in it; the beds' rises as measured now; the chapel's view.
+- **`STATEMENT_CLAIMS`**: those four statements' hashes; Saint-Hilaire's from "fact" to "disputed", two sides from four sources (its note had Stutterheim's valley "by Puntowitz"; his words are "bey Kobelnitz"). **`APPEARANCE_SOURCES`**: the cadastre's fair copies and the First Military Survey.
+
+### What follows, measured (`docs/goldbach-2027-01/`)
+
+- **The bed** falls from 257 m at the north edge to 196.5 at the mere and rises against its flow nowhere by more than 0.5 m (9.4 m until now read every 30 m, 5.4 at its corners). Every tolerance line of `terrain-test.js` holds. 17 km² change by more than 5 m: the valley moves with its brook, and lies nearer the elevation data (root mean square 12.2 to 8.8 m).
+- **The villages.** Girzikowitz, Puntowitz, Kobelnitz, Telnitz and Menitz laid out again, every farmstead kept, and now none of their buildings on the brook's other bank (65 were; the planner has a rule for it, `BANK8G`). One farmstead and some fences moved at Sokolnitz, where the line turns. The other fourteen villages, every village's trees and every wood are identical.
+- **The formations.** None moved. The five named and Vandamme were read again; their texts, grades and bases hold. Newly read (S23.2): the French relation has Suchet, Caffarelli and Murat's cavalry formed in front of the brook, as they now stand. **Vandamme at phase 2 is not changed**: no reading gives him a point. But no account has one of Soult's two divisions across and the other not, as the map now draws them: for the owner.
+- **The marches.** Saint-Hilaire crosses in the night, not at the attack; Caffarelli, Kellermann, Nansouty, Kienmayer and Dokhturov no longer cross; the Guard infantry crosses three times within 0.7 km, because the bed winds about its route. The movement audit: 0 findings.
+- **The roads.** None moved, no bridge drawn. Seven crossings where there were four; the Kobelnitz-Sokolnitz track runs beside the brook for 1.2 km (1.55).
+- **"Whose eyes?"**: 24 of 1,185 French readings and 11 of 1,975 Allied change.
+- **The Satschan mere's ice** stands 2.9 m higher: the old brook's cut no longer holds it down.
+
+### The checks
+
+- New in `terrain-test.js`: **the banks** (the four villages east, Sokolnitz and its castle west, all 143 buildings and fences of the eastern villages east), with the old line as its negative control, which fails for Girzikowitz, Kobelnitz and Telnitz; and **the bed's rise**, at most 5.5 m. The meres' checks there and in the self-test expect three, and 18 surfaces (the owner's line 6), each held to the same rule.
+- `css-test.js` holds the key's two rows and the sources sheet's sentence to the new words. `height-sites.js` classifies one new call.
+- `css-test.js`'s pin on the ribbons' winding now also asks that a folded triangle be left out: where the brook bends sharper than it is drawn wide, a fold on the inside of the bend showed as a black speck.
+- **The negative controls** (`tools/goldbach/mutate.js`, `mutations.json`): the tree as it is passes; the old line, the relief without its new fit (7.5 m), the houses on any free ground (65 across), the pond without its ice, its ice too high, and each of the two key rows as they were: each fails with its own message.
+- **Verified here**: `npm test`'s nine suites and its guards, `check:data` (all 150 declarations identical to the new reference), `check:chronology` (0 errors, 0 findings), `check:baseline`.
+- **To come, on GitHub's pinned browser**: `check:contrast`, `check:selftest` and the full visual check on this exact build. Recorded counts that the moved ground and scrub change are not moved without the owner's word.
+
+### Uncertain
+
+- **Historical**: everything above for 1805; the two low reaches (by the mill north of Girzikowitz, by Menitz); the pond's size (49 ha in 1825, about 20 and 6 in 1764-83); how wet any bottom was.
+- **Implementation choices**: the joints; the pond's ice, which on the landscape ends inside the outline by 43 m at the median and 128 at most; the bed by Telnitz and Menitz 3 to 6 m above the elevation data, because the Menitz mere is drawn about 7 m too high; the hills north of map y 80, never fitted.
+
+**Build**: `austerlitz-command-map.html` 3,642,930 bytes, md5 `4443b80455b5ec60715d066fce04a51e`; `check:baseline` moved to it, `check:data`'s reference to `archive/goldbach-4443b804.html`. Pictures before and after: `docs/goldbach-2027-01/fig/`.
+
 ## 2027-01 · What a headquarters can know: "Whose eyes?" no longer says "Not known" and then tells
 
 **Status: #147.** It starts from `main` with #144 merged (`58629ce`); `main` with #146 (`7cb7b4a`) is merged in. PR 6 of `docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md` (F-18, F-20, F-21, F-27, F-32), nothing else of it. The owner agreed on 1 January 2027 to all three of its decisions ("Agree with all three"), for this pull request. **No data changes**: the knowledge model, its overrides and every guarded declaration are as they were, and `check:data`'s reference stays `archive/release-audit-5b60c729.html`. With everyone's eyes every card and dossier is word for word what it was; only "What changed" differs there.

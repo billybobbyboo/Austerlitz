@@ -2573,7 +2573,8 @@ function dayTrackEl(id){
     g+='<ellipse cx="'+dtNum(c[0])+'" cy="'+dtNum(c[1])+'" rx="'+dtNum(w.rx*0.5)+'" ry="'+dtNum(w.ry*0.5)+'" transform="rotate('+dtNum(w.rot*180/Math.PI)+' '+dtNum(c[0])+' '+dtNum(c[1])+')" fill="'+P.wood.fill+'" stroke="'+P.wood.edge+'" stroke-width="0.6" vector-effect="non-scaling-stroke"/>'; });
   VILLAGES.forEach(function(v){ var c=W(v[1],v[2]); g+='<circle cx="'+dtNum(c[0])+'" cy="'+dtNum(c[1])+'" r="'+dtNum(v[3]*0.5)+'" fill="'+P.village.fill+'" stroke="'+P.village.edge+'" stroke-width="0.6" vector-effect="non-scaling-stroke"/>'; });
   [[SATS,28,10.5],[MENI,23,9]].forEach(function(m){ g+='<ellipse cx="'+dtNum(m[0][0])+'" cy="'+dtNum(m[0][1])+'" rx="'+m[1]+'" ry="'+m[2]+'" fill="'+P.ground.water+'"/>'; });
-  [GOLDBACH,LITAVA].concat(BROOKS).forEach(function(l){ g+='<polyline points="'+l.map(function(q){ return dtNum(q[0])+","+dtNum(q[1]); }).join(" ")+'" fill="none" stroke="'+P.marsh+'" stroke-width="0.9" vector-effect="non-scaling-stroke"/>'; });
+  g+='<polygon points="'+polyWorld(POND).map(function(q){ return dtNum(q[0])+","+dtNum(q[1]); }).join(" ")+'" fill="'+P.ground.water+'"/>';   /* the Kobelnitz pond, its own outline */
+  goldbachShown().concat([LITAVA]).concat(BROOKS).forEach(function(l){ g+='<polyline points="'+l.map(function(q){ return dtNum(q[0])+","+dtNum(q[1]); }).join(" ")+'" fill="none" stroke="'+P.marsh+'" stroke-width="0.9" vector-effect="non-scaling-stroke"/>'; });
   g+='</g>';
   function pl(pts){ return pts.map(function(q){ return dtNum(q[0])+","+dtNum(q[1]); }).join(" "); }
   M.leaves.forEach(function(L){ var nm=esc(FORMATIONS[L.id].name);
@@ -3536,7 +3537,7 @@ function wetAt(mx,my){
   var w=W(mx,my);
   var pS=1-smoothstep(0.55,1.08,Math.sqrt(Math.pow((w[0]-SATS[0])/28,2)+Math.pow((w[1]-SATS[1])/10.5,2)));
   var pM=1-smoothstep(0.55,1.08,Math.sqrt(Math.pow((w[0]-MENI[0])/23,2)+Math.pow((w[1]-MENI[1])/9,2)));
-  return {pond:Math.max(pS,pM), marsh:covAt(covMarsh,w[0],w[1]), road:covAt(covRoad,w[0],w[1])};
+  return {pond:Math.max(pS,pM,covAt(covPond,w[0],w[1])), marsh:covAt(covMarsh,w[0],w[1]), road:covAt(covRoad,w[0],w[1])};   /* covPond: the Kobelnitz pond (POND) */
 }
 function nearSettlement(mx,my){
   for(var i=0;i<VILLAGES.length;i++){
@@ -5184,7 +5185,7 @@ function setMode(m){
   roadPresentation(staff);    /* the December 2026 audit's MA-10: the landscape's roads darker, the paper map's as they were */
   waterPresentation(staff);   /* Stage 8, 8F (decision 246 (a)): the landscape's ice and streams (8F's materials), or the paper map's (8E's) */
   world.water.forEach(function(w2){ if(w2.material.opacity!==undefined) w2.material.opacity=staff?1:0.94; });
-  (world.iceRims||[]).forEach(function(r2){ r2.visible=!staff; });   /* Stage 4E: the shore ice is the landscape's */
+  (world.iceRims||[]).concat(world.mouths||[]).forEach(function(r2){ r2.visible=!staff; });   /* Stage 4E: the shore ice is the landscape's; since January 2027 the Goldbach's mouths at the Menitz mere too */
 
   applyLight(true);   /* Stage 4B: the paper map's own light, or the landscape's light of the clock */
 
@@ -6538,7 +6539,7 @@ function paintLegend(){
           badge:counters, analysis:!!layerOn.analysis, contours:!!layerOn.contours&&!cleanView,
           wood:!land, village:!land,   /* Stage 2E: the paper map's own symbology */
           mere:true,   /* Stage 2F: the meres are drawn in every view, and their outlines are schematic (decision 27, section I.2) */
-          stream:true,   /* the final audits' Stage 4, WP-04b (CL-GEO-03, -04): the streams in every view, schematic but at Sokolnitz */
+          stream:true,   /* the final audits' Stage 4, WP-04b (CL-GEO-03, -04): the streams in every view, schematic but the Goldbach (since January 2027) */
           vine:true,   /* roadmap step 2 (decision 135): the vineyard cover is drawn in every view; whether vines stood there in 1805 is open */
           fog:land&&fogCap(fogAmount(clock))>0.01,   /* Stage 4C: while the valley fog is drawn */
           /* Stage 5B: one row per grade drawn on screen, and the sentence on their sizes; the badge also on the landscape's names */
@@ -11950,8 +11951,12 @@ function wp10Checks(){
   function ck(n,ok,d){ out.push({name:n,ok:!!ok,detail:d}); }
   function guard(n,fn){ try{ fn(); }catch(e){ ck(n,false,"threw: "+e.message+" "+String(e.stack||"").split("\n")[1]); } }
   function shownUp(o){ while(o){ if(!o.visible) return false; o=o.parent; } return true; }
-  function discs(){ return world.water.filter(function(m){ return m.userData.mere; }).map(function(m){ var q=m.userData.mere; return {c:q[0],rx:q[1],rz:q[2],y:m.position.y,name:q[0]===SATS?"Satschan":"Menitz"}; }); }
-  function inside(d,x,z,r){ var dx=(x-d.c[0])/d.rx, dz=(z-d.c[1])/d.rz; return dx*dx+dz*dz<r*r; }
+  function discs(){ return world.water.filter(function(m){ return m.userData.mere; }).map(function(m){ var q=m.userData.mere; return {c:q[0],rx:q[1],rz:q[2],y:m.position.y,name:q[0]===SATS?"Satschan":q[0]===MENI?"Menitz":"Kobelnitz",rim:q[4]?rimOf(m):null}; }); }
+  /* January 2027: the Kobelnitz pond's ice, whose outline is no ellipse, judged by its mesh's own corners (those on the rim of its unit circle, uv), a point
+     inside r times its outline where it lies inside the outline once brought r times nearer the middle */
+  function rimOf(m){ var P=m.geometry.attributes.position, U=m.geometry.attributes.uv, o=[], v=new THREE.Vector3(); m.updateMatrixWorld(true);
+    for(var i=0;i<P.count;i++){ if(Math.abs(2*Math.hypot(U.getX(i)-0.5,U.getY(i)-0.5)-1)>1e-6) continue; v.fromBufferAttribute(P,i).applyMatrix4(m.matrixWorld); o.push([v.x,v.z]); } return o; }
+  function inside(d,x,z,r){ if(d.rim) return inPolyW(d.c[0]+(x-d.c[0])/r,d.c[1]+(z-d.c[1])/r,d.rim); var dx=(x-d.c[0])/d.rx, dz=(z-d.c[1])/d.rz; return dx*dx+dz*dz<r*r; }
   if(playing) stopPlay();
   try{
   if(mode!=="terrain") setMode("terrain"); if(presentation!=="study") setPresentation("study");
@@ -12662,7 +12667,7 @@ var AUSTERLITZ_DEBUG=(function(){
         if(row("foot")!==(mode!=="staff"&&isTrueScale())) R.ctx.push(s.n+": the footprint rows");
         if(row("wood")!==(mode==="staff")||row("village")!==(mode==="staff")) R.ctx.push(s.n+": the paper map's wood and village rows");
         if(!row("mere")) R.ctx.push(s.n+": the meres' row (pond outlines schematic)");
-        if(!row("stream")) R.ctx.push(s.n+": the streams' row (courses schematic but at Sokolnitz)");   /* WP-04b (CL-GEO-03, -04) */
+        if(!row("stream")) R.ctx.push(s.n+": the streams' row (courses schematic but the Goldbach's)");   /* WP-04b (CL-GEO-03, -04) */
         if(!row("vine")) R.ctx.push(s.n+": the vineyard row (presumed)");   /* roadmap step 2 (decision 135) */
         if((getComputedStyle(document.getElementById("goingkey")).display!=="none")!==goingOn) R.ctx.push(s.n+": the going rows"); }
       if(s.layers){ setPlan(planSide); if(goingOn) toggle("#going"); if(layerOn.analysis) toggle('.layer-btn[data-l="analysis"]'); }
@@ -13165,8 +13170,9 @@ var AUSTERLITZ_DEBUG=(function(){
        two of them the drawn ground (groundY, linear on each of its triangles) less the mesh's drawn height (linear along the chord) is
        lowest at an end or where the chord crosses a grid line or a cell's diagonal (groundY's split): chordLow reads it exactly there, just
        either side of each crossing. One ice disc (world.water, no lift) and one ring of shore ice (world.iceRims, lifted) for each of the
-       two meres, SATS and MENI (read, not changed); the margin is strict, as before */
-    var worst=-1e9, where="", nAll=0, nIce=0, nRim=0, reads=0, edges=[], perMere=[[SATS,0,0],[MENI,0,0]], ev=new THREE.Vector3(), gcw=GROUND_W/GROUND_NX, gcd=GROUND_D/GROUND_NZ;
+       two meres, SATS and MENI (read, not changed), and since January 2027 for the Kobelnitz pond (POND_C; the owner's line 6), whose 48 outer vertices are its
+       outline: the edge's vertices are found on the rim of the mesh's own unit circle (uv), the meres' at local radius 1 as before; the margin is strict, as before */
+    var worst=-1e9, where="", nAll=0, nIce=0, nRim=0, reads=0, edges=[], perMere=[[SATS,0,0],[MENI,0,0],[POND_C,0,0]], ev=new THREE.Vector3(), gcw=GROUND_W/GROUND_NX, gcd=GROUND_D/GROUND_NZ;
     function chordLow(A,B){
       var ax=(A.x+GROUND_W/2)/gcw, az=(A.z+GROUND_D/2)/gcd, bx=(B.x+GROUND_W/2)/gcw, bz=(B.z+GROUND_D/2)/gcd, ts=[0,1], lo={g:1e9,x:0,z:0};
       [[ax,bx],[az,bz],[ax+az,bx+bz]].forEach(function(pq){ var p=pq[0], q=pq[1]; if(p===q) return;
@@ -13178,8 +13184,8 @@ var AUSTERLITZ_DEBUG=(function(){
       var rim=m.userData.mereLift>0&&(world.iceRims||[]).indexOf(m)>=0, ice=!m.userData.mereLift&&world.water.indexOf(m)>=0, what=rim?"the shore ice":"the ice";
       nAll++; if(rim) nRim++; else if(ice) nIce++; perMere.forEach(function(r){ if(r[0]===q[0]){ if(rim) r[2]++; else if(ice) r[1]++; } });
       m.updateMatrixWorld(true);
-      var P=m.geometry.attributes.position, seen={}, E=[], lo={g:1e9,x:0,z:0};
-      for(var k=0;k<P.count;k++){ var lx=P.getX(k), ly=P.getY(k); if(Math.abs(Math.hypot(lx,ly)-1)>1e-6) continue;
+      var P=m.geometry.attributes.position, U=m.geometry.attributes.uv, seen={}, E=[], lo={g:1e9,x:0,z:0};
+      for(var k=0;k<P.count;k++){ var lx=P.getX(k), ly=P.getY(k); if(Math.abs(2*Math.hypot(U.getX(k)-0.5,U.getY(k)-0.5)-1)>1e-6) continue;
         var w=ev.set(lx,ly,P.getZ(k)).applyMatrix4(m.matrixWorld).clone(), key=w.x.toFixed(6)+","+w.z.toFixed(6);
         if(!seen[key]){ seen[key]=1; E.push({a:Math.atan2(w.z-q[0][1],w.x-q[0][0]),p:w}); } }
       E.sort(function(x,y){ return x.a-y.a; }); edges.push(E.length);
@@ -13188,7 +13194,7 @@ var AUSTERLITZ_DEBUG=(function(){
       if(-lo.g>worst){ worst=-lo.g; where=what+" at "+lo.x.toFixed(1)+","+lo.z.toFixed(1); } });
     var meresOK=nAll===2*perMere.length&&nIce===perMere.length&&nRim===perMere.length&&perMere.every(function(r){ return r[1]===1&&r[2]===1; });
     ck("ice: the meres and their shore ice lie under the lowest drawn ground on their own edge (section F.1)", meresOK&&reads>0&&worst<0,
-      nIce+" ice discs and "+nRim+" shore-ice rings (one each for the Satschan and Menitz meres: "+(meresOK?"yes":"NO")+"), drawn edges of "+edges.join(", ")+
+      nIce+" ice discs and "+nRim+" shore-ice rings (one each for the Satschan and Menitz meres and the Kobelnitz pond: "+(meresOK?"yes":"NO")+"), drawn edges of "+edges.join(", ")+
       " vertices, the drawn ground read exactly along every chord ("+reads+" reads); the highest, "+where+": "+(worst===-1e9?"-":worst.toFixed(4))+" units against the drawn ground under it");
     /* every smoke puff's lower edge above the drawn ground across its width, in the two views where smoke is thickest, at 09:50 */
     var bad=0, n=0, low=1e9;
@@ -16992,7 +16998,8 @@ var AUSTERLITZ_DEBUG=(function(){
           var fb=grab(), R=[];
           [0.92,0.8].forEach(function(rr){ var lm=0, lg=0, n1=0, n2=0;
             meres.forEach(function(m){ var Q=m.userData.mere, c2=Q[0], y2=m.position.y;
-              for(var bi=0;bi<48;bi++){ var b=bi/48*2*Math.PI, cs=Math.cos(b), sn=Math.sin(b), o3=pxAt(c2[0]+rr*Q[1]*cs,y2,c2[1]+rr*Q[2]*sn), gx=c2[0]+1.12*Q[1]*cs, gz=c2[1]+1.12*Q[2]*sn, o4=pxAt(gx,groundY(gx,gz),gz);
+              for(var bi=0;bi<48;bi++){ var b=bi/48*2*Math.PI, cs=Math.cos(b), sn=Math.sin(b), pr=Q[4]?1/pondR(c2[0]+cs,c2[1]+sn):0, ex=Q[4]?pr*cs:Q[1]*cs, ez=Q[4]?pr*sn:Q[2]*sn,   /* the shore on this bearing: an ellipse's, or the Kobelnitz pond's */
+                o3=pxAt(c2[0]+rr*ex,y2,c2[1]+rr*ez), gx=c2[0]+1.12*ex, gz=c2[1]+1.12*ez, o4=pxAt(gx,groundY(gx,gz),gz);
                 if(o3>=0){ lm+=lum(fb,o3); n1++; } if(o4>=0){ lg+=lum(fb,o4); n2++; } } });
             R.push((lm/Math.max(1,n1))/Math.max(1,lg/Math.max(1,n2))); });
           ratios.push(fmtClock(t)+" "+R[0].toFixed(2)+" and "+R[1].toFixed(2));
@@ -17223,7 +17230,7 @@ var AUSTERLITZ_DEBUG=(function(){
           all>0&&inP===all, inP+" of "+all+" in their place"+(pBad.length?" (outside: "+pBad.join(", ")+")":"")+"; their centres on the drawn village class "+inC+" of "+all+" ("+Math.round(100*inC/all)+"%; by village "+per.join(", ")+")");
 
         /* (c) clear of what is drawn */
-        var cBad=[], rib=[], minR=1e9, minRAt="", nTree=0, minT=1e9, minTAt="", ice=world.water.filter(function(m){ return m.userData.mere; }).map(function(m){ var q=m.userData.mere; return {c:q[0],rx:q[1],rz:q[2],lev:mereLevel.apply(null,q)}; });
+        var cBad=[], rib=[], minR=1e9, minRAt="", nTree=0, minT=1e9, minTAt="", ice=world.water.filter(function(m){ return m.userData.mere; }).map(function(m){ var q=m.userData.mere; return {c:q[0],rx:q[1],rz:q[2],pond:q[4],lev:mereLevel.apply(null,q)}; });
         DRAPED.forEach(function(D0){ var D=D0.userData.drape; if(D.kind!=="road edge"&&D.kind!=="bank") return; var C=D.c, P=[];
           /* the centre line: each of the ribbon's rows holds one centre point, m+1 times */
           for(var k=0;k<C.length;k+=2){ if(!P.length||C[k]!==P[P.length-1][0]||C[k+1]!==P[P.length-1][1]) P.push([C[k],C[k+1]]); }
@@ -17238,7 +17245,7 @@ var AUSTERLITZ_DEBUG=(function(){
         solids.forEach(function(b){ var R=b.R, rr=R.a+R.b;
           rib.forEach(function(r){ for(var k=0;k<r.P.length-1;k++){ var a=r.P[k], c=r.P[k+1]; if(Math.min(a[0],c[0])>R.x+rr+r.h+1||Math.max(a[0],c[0])<R.x-rr-r.h-1||Math.min(a[1],c[1])>R.z+rr+r.h+1||Math.max(a[1],c[1])<R.z-rr-r.h-1) continue;
             var d=v8SegBox(R,a[0],a[1],c[0],c[1])-r.h; if(d<minR){ minR=d; minRAt=(b.part||b.church)+" at "+(b.village||"")+" ("+r.kind+")"; } } });
-          R.pts.concat([[R.x,R.z]]).forEach(function(p){ ice.forEach(function(I){ if(Math.hypot((p[0]-I.c[0])/I.rx,(p[1]-I.c[1])/I.rz)<1&&groundY(p[0],p[1])<I.lev) cBad.push((b.part||b.church)+" at "+b.village+" on the ice"); }); });
+          R.pts.concat([[R.x,R.z]]).forEach(function(p){ ice.forEach(function(I){ if((I.pond?inPolyW(p[0],p[1],polyWorld(I.pond)):Math.hypot((p[0]-I.c[0])/I.rx,(p[1]-I.c[1])/I.rz)<1)&&groundY(p[0],p[1])<I.lev) cBad.push((b.part||b.church)+" at "+b.village+" on the ice"); }); });
           trees.forEach(function(t){ if(Math.abs(t[0]-R.x)>rr+2||Math.abs(t[1]-R.z)>rr+2) return; nTree++; var d=v8BoxPt(R,t[0],t[1])-0.45*t[2]; if(d<minT){ minT=d; minTAt=(b.part||b.church)+" at "+(b.village||""); } }); });
         var ov=0; for(var x1=0;x1<solids.length;x1++) for(var x2=x1+1;x2<solids.length;x2++){ var A=solids[x1], Bb=solids[x2];
           if(Math.abs(A.R.x-Bb.R.x)>A.R.a+A.R.b+Bb.R.a+Bb.R.b||Math.abs(A.R.z-Bb.R.z)>A.R.a+A.R.b+Bb.R.a+Bb.R.b) continue;

@@ -202,10 +202,12 @@ if(cerrs) process.exitCode=1;
 {
   const sh=fs.readFileSync('shell.html','utf8'), app=fs.readFileSync('app.js','utf8'), dj=fs.readFileSync('data.js','utf8'), serr=[];
   const r=sh.match(/<div class="k" data-lg="stream"><span>([^<]*)<\/span><\/div>/);
-  if(!r) serr.push("shell.html has no legend row for the streams (data-lg=\"stream\")"); else if(!/schematic/.test(r[1])||!/Sokolnitz/.test(r[1])) serr.push("the streams' legend row does not say where they are schematic: "+r[1]);
+  if(!r) serr.push("shell.html has no legend row for the streams (data-lg=\"stream\")"); else if(!/the Goldbach from maps of 1825-26, its course in 1805 an inference; the others schematic/.test(r[1])) serr.push("the streams' legend row does not say which stream is read, that 1805 is an inference, and that the others are schematic: "+r[1]);
+  /* January 2027 ("The streams' true courses", step one): the Kobelnitz pond named in the meres' row, its size in 1805 not known (the owner's line 3) */
+  const pr=sh.match(/<div class="k" data-lg="mere"><span>([^<]*)<\/span><\/div>/); if(!pr||!/pond outlines schematic/.test(pr[1])||!/Kobelnitz pond as on a map of 1825, its size in 1805 not known/.test(pr[1])) serr.push("the meres' legend row does not say that the outlines are schematic and the Kobelnitz pond's size in 1805 not known");
   const i=app.indexOf("function paintLegend()"), j=app.indexOf("var key=JSON.stringify(on);",i);
   if(i<0||j<0||!/\bstream:true\b/.test(app.slice(i,j))) serr.push("paintLegend does not show the streams' row in every view (stream:true)");
-  if(!/Of the streams only the Goldbach's reach through Sokolnitz is traced from a period map[^"]*the rest are schematic/.test(dj)) serr.push("SOURCE_NOTE does not say which streams are schematic");
+  if(!/Of the streams only the Goldbach is traced from period maps[^"]*That it all ran so in 1805 is an inference[^"]*The other streams are schematic/.test(dj)) serr.push("SOURCE_NOTE does not say which streams are read, that 1805 is an inference, and which are schematic");
   serr.forEach(e=>console.log("  ! "+e));
   console.log("the streams labelled (WP-04b): "+(serr.length?serr.length+" wrong":"the legend's row in every view and the sources sheet's sentence"));
   if(serr.length) process.exitCode=1;
@@ -1198,7 +1200,8 @@ if(cerrs) process.exitCode=1;
    Whether each kind is drawn where it lies is the self-test's rendered check (ribbonVisibility) */
 {
   const W=fs.readFileSync('world.js','utf8'), rerr=[];
-  if(!/idx\.push\(o,o\+1,p, o\+1,p\+1,p\)/.test(W)) rerr.push("world.js: the ribbons' triangles are not wound facing up (o, o+1, p), (o+1, p+1, p)");
+  /* January 2027: each triangle in the same order, and given to the mesh only where it faces up on the ground (ribbon's tri): a fold at a sharp bend faces down */
+  if(!/tri\(o,o\+1,p\); tri\(o\+1,p\+1,p\);/.test(W)||!/tri=function\(a,b,c\)\{ if\(\(Z\(b\)-Z\(a\)\)\*\(X\(c\)-X\(a\)\)-\(X\(b\)-X\(a\)\)\*\(Z\(c\)-Z\(a\)\)>1e-9\) idx\.push\(a,b,c\); \}/.test(W)) rerr.push("world.js: the ribbons' triangles are not wound facing up (o, o+1, p), (o+1, p+1, p), or a folded one is kept");
   const rw=/var RIBBON_W=(\{[^;]*\});/.exec(W); let R=null; try{ R=rw&&Function("return "+rw[1])(); }catch(e){}
   if(!R) rerr.push("world.js: no RIBBON_W table");
   else ["land","paper"].forEach(p=>["stream","road"].forEach(g=>{ if(!R[p]||R[p][g]!==0.5) rerr.push("world.js: RIBBON_W."+p+"."+g+" is "+(R[p]&&R[p][g])+", not the recorded 0.5 (section 13.2)"); }));

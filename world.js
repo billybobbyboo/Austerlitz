@@ -39,26 +39,85 @@ function M2W(pts){ return pts.map(function(p){ return W(p[0],p[1]); }); }
 var UNITS_PER_KM = GEOREF.UNITS_PER_KM;   /* from geo.js: the only scale */
 
 /* ---------------- hydrography ---------------- */
-/* Stage 8, the follow-up 8J (decision 259 (a); docs/stage8-evidence/8h/geo/proposal.md G3, docs/stage8-evidence/8j/): at Sokolnitz the Goldbach's
-   bed from the boundary with Kobelnitz (y 309.8) to below the village (y 377.9) is today's channel of the Říčka ("Zlatý potok", OSM ways 102596825,
-   532819718, 884299950, 884299951, simplified within 0.5 units), which the stable cadastre's sketch of 1825 draws within about 10 m at the castle and
-   the village and 7-8 m along the pheasantry's avenue (B, georeferenced; for 1805 an inference, C, supported by Mikhailovsky-Danilevsky's road
-   crossing the brook beside the castle): east of the castle and the village, as the period map has them. Until 8J the bed ran here at x 204-205, 316-
-   515 m west of it, so that the village, the castle's site and the French line stood east of the drawn brook. North of y 309.8 (no period map read
-   there) the bed joins the build's vertex [207,297] straight; south of y 377.9 (not reviewed) it joins the build's [214,410]; its course to the
-   meres, decision 27's, unchanged. Which of the 1825 sketch's two channels north of the castle carried the brook in 1805 is not established: the
-   avenue's, today's, is drawn */
-var GOLDBACH_M=[[250,109],[240,160],[212,218],[208,256],[207,297],[211.8,309.8],[212.2,321.4],[213.4,321.9],[213.9,323.2],[213.6,325.4],[212.2,327.4],
-  [212.5,337.7],[213.4,338.5],[217.4,338.9],[217,342.2],[218.2,342.5],[219.8,344.6],[221,349.4],[216.9,357.6],[214,367.8],[212.4,377.9],[214,410],[237,415],[276,415]];
+/* "The streams' true courses", step one (January 2027; the owner's decisions of 1 January 2027, docs/streams-evidence/README.md section 12): the
+   Goldbach redrawn from the map's north edge to Menitz on the readings of docs/streams-evidence/ (register section S22), reach by reach, downstream.
+   Read on the fair copies of the cadastre of 1825 and 1826 (1:2880), so B for that date; the First Survey of 1764-83 has the same banks. For 1805 every
+   reach is an inference (C): high for the bank each village stands on, medium for each bend. The errors are the readings', the points
+   data/proposal.json's (each simplified by at most 11 m).
+   GB-A   by Horrakow and Wellatitz to the high road, 1826: good to 30 m. Its springs lie north of the frame; a second head from the east is not drawn.
+   GB-B   the high road to the mill north of Girzikowitz, 1826: 30 m. LOW in its last 200 m or so: the communes' boundary, where no water is drawn
+          beside the mill's race.
+   GB-C   past Girzikowitz's west and Puntowitz's west and north to Kobelnitz's meadow, 1825-26: 15 m. The bed is itself the communes' boundary there.
+   GB-D   between Kobelnitz and its pond to the head of the avenue, 1825: 15 m. The western arm round the meadow, «Mühlbach», the larger.
+   8J     the pheasantry's avenue, the castle and Sokolnitz, y 309.8 to 377.9: unchanged since Stage 8's follow-up 8J (decision 259 (a);
+          docs/stage8-evidence/8h/geo/proposal.md G3): today's channel of the Ricka ("Zlatý potok", OSM ways 102596825, 532819718, 884299950, 884299951,
+          simplified within 0.5 units), a median 8 m from the sheets of 1825. Which of the two channels north of the castle was the brook, 8J left
+          open: for 1825 it is settled, the avenue's is lettered «Goldbach», the western «Mühlbach», the mill race (S22.13); the survey of 1764-83
+          draws the avenue's alone (S22.3). For 1805 the avenue's is an inference from both.
+   GB-E   its last two points only, y 379.9 and 383.5, where 8J's line ended: 15 m.
+   GB-F   the eastern arm past Telnitz's north-west, 1825: 15 m. The western arm with the mill (GB-Fw) is not drawn (the owner's line 5).
+   GB-G   below Telnitz to Menitz, 1825: 15 m. LOW in its last 330 m, along Menitz's west side.
+   The joints are JOINED, NOT READ (the owner's line 8): GB-A / GB-B 16 m, GB-B / GB-C 20 m, GB-C / GB-D 20 m, GB-D / 8J 7 m, GB-E / GB-F 39 m (the
+   seam of two sheets: no sheet shows where the eastern arm leaves the other), GB-F / GB-G 13 m, all less than the brook's drawn width (145 m). Where the
+   next reach begins beside the last one's end, its first point is left out.
+   The visible brook ends at the Menitz mere's north shore (goldbachShown): the drawn mere, schematic, begins where GB-F ends and lies over nearly
+   all of GB-G; the brook shows again for its last 0.2 km, from the mere's south shore along Menitz. No map has it run to Satschan (S22.8, S22.15).
+   Until this step [250,109], [240,160], [212,218], [208,256], [207,297] above 8J's reach and [214,410], [237,415], [276,415] below it, a course on no map:
+   it began east of the Santon, had Girzikowitz, Kobelnitz and Telnitz on the wrong bank and ran into the Satschan mere */
+var GOLDBACH_M=[
+  /* GB-A */
+  [164.5,3],[168.4,7.6],[175.8,12.9],[178.8,16.1],[176.8,23.3],[173.7,28.7],[173.6,34.1],[178.7,42.2],[180.1,46.1],[183.2,49.2],[188.3,58.8],[189.8,59.6],[193,65.5],[192.7,69.7],
+  [195.8,73.1],[198.6,79.2],[199.3,83.5],[201.8,91.9],[202.1,97],[206.8,102],[209.7,107.3],
+  /* GB-B */
+  [209.9,107.5],[211.1,108.6],[215.4,116.8],[212.9,124.1],[213.6,133.3],[212.3,133.9],[216.2,140.9],
+  /* GB-C */
+  [216.9,143.9],[218.2,144.6],[219.5,144.5],[220.5,145.6],[221.2,148.5],[220.4,152],[222.4,154.2],[224.3,158.2],[225.7,159.3],[226,160.7],[225.2,164.7],[225.3,167.4],[222.9,170.9],[221.7,174],
+  [222.5,175.9],[224,176.3],[224.9,177.2],[223.6,181],[223.7,182.4],[224.3,184.4],[226.1,186.6],[224.7,189.5],[224.9,190.5],[223.9,190.5],[224.1,191.5],[222.7,194.6],[220.6,196.5],[220.2,198.5],
+  [219.3,199.3],[220.6,203],[220.2,203.7],[218.7,205],[217.4,205.1],[214.8,208.1],[213.9,210.4],[211.7,212.1],[210.5,216],[209.3,217.7],[203.2,223.1],[204.1,233.5],[203.4,237.3],[204.2,238],
+  [204.3,240.4],[205.6,241.5],[207.4,248.7],
+  /* GB-D */
+  [202.7,248.6],[199.8,255.6],[196.6,256],[195.7,258.7],[197.9,264.4],[199.8,272.9],[201.3,275.9],[204.3,277.9],[204.7,279.6],[204,280.9],[206.4,287.6],[206.7,290.1],[205.9,293],[203.1,298.4],
+  [202.8,300.1],[203.6,301.3],[205,301.4],[205.8,302.9],[206.7,303],[207.5,307.1],[211.6,309.9],
+  /* 8J */
+  [211.8,309.8],[212.2,321.4],[213.4,321.9],[213.9,323.2],[213.6,325.4],[212.2,327.4],[212.5,337.7],[213.4,338.5],[217.4,338.9],[217,342.2],[218.2,342.5],[219.8,344.6],[221,349.4],[216.9,357.6],
+  [214,367.8],[212.4,377.9],
+  /* GB-E, its end */
+  [213.5,379.9],[211.4,383.5],
+  /* GB-F */
+  [211.7,384.7],[212.8,386],[213.4,388.9],[212.2,389.9],[211.1,394.6],[210,395.6],[209.4,401],[209.8,405],[202.8,415.5],[201.5,420],[201.8,422.3],[201,423.2],[200.6,426.6],[198.9,428.7],
+  [198.4,431],[193.9,440.5],
+  /* GB-G */
+  [191.1,442.3],[189.9,445.3],[190.2,446.5],[188.8,451],[188.5,455.3],[185,459.9],[179,466.3],[175.4,471.5],[175,473.6],[175.5,481.7]];
 var LITAVA_M  =[[552,128],[511,138],[351,313],[297,372],[262,444],[215,500],[209,508]];   /* Slavkov south edge -> Hostěrádky -> Újezd -> Žatčany -> toward Židlochovice */
 var BROOKS_M=[
   [[275,147],[256,185],[225,236]],
   [[283,237],[247,257],[208,275]],
   [[277,318],[251,341],[214.8,365.2]],   /* 8J: its mouth on the corrected Goldbach (it ended at [212,367], beyond the bed as corrected), along its own line */
-  [[199,205],[201,239],[201,260]],
   [[401,150],[415,196],[439,217]]   /* the Rakovec through Křenovice to the Litava (turistika.cz); course north of the village schematic */
-];
+];   /* Until January 2027 a fourth, [[199,205],[201,239],[201,260]], before the brook of Krzenowitz: a misplaced piece of the Ricka (S22.11, S22.17), which would
+        have crossed the Goldbach as redrawn by Kobelnitz at about [201,252.7]; removed with it (the owner's line 4). The Ricka itself, and the brooks above
+        where the readings have them, are the next step's (docs/streams-evidence/README.md section 12): their loose ends stay as they were. The brook of
+        Krzenowitz stays the last: the relief's Litava valley (regionalH) and geo-test.js find it there */
 var GOLDBACH=M2W(GOLDBACH_M), LITAVA=M2W(LITAVA_M), BROOKS=BROOKS_M.map(M2W);
+
+/* The Kobelnitz pond (the owner's line 3 of 1 January 2027): drawn as schematic, on the outline of 1825, its size in 1805 not known. The sheets of the
+   stable cadastre's fair copy (Kobelnitz 1825, 1227-1_1 and _3; register S22.12), placed by their own frames to about 15 m, are the georeferenced source
+   decision 27 asks for before a pond's outline is drawn: a basin of 49 ha west of the village, a pale wash with reeds in its north; docs/streams-evidence/
+   data/reading-1.json, ponds "kobelnitz-pond", its 33 points as read, none left out. The survey of 1764-83 has a pond of about 20 ha there and a second
+   of 6 (S22.2); the Allied order and the accounts of the III Column's end name it, frozen (S4 S14.1, C2.26). B for 1825; for 1805 that it was there
+   is high, its outline low (C). poly in map units; the ONE definition of the pond: height() (its bed), coverClass() and the ground shader (covPond, made
+   from it), wetAt(), the ice (buildWater), what stands on it, and the day-track's small map all read it. Its middle sees its whole shore
+   (pondR). shore and bank: where inside the outline its bed begins to fall and over what width, in world units; cut: the bed's depth, as the meres' (design
+   values, under the ice, chosen so that the ice shows over as much of the outline as the ground's 81 m triangles let it: 34 ha, and 6 more lie under the
+   brook as drawn; the level ice, held below the lowest ground on its own edge, ends inside the outline by 43 m at the median and 128 m at most: tools/goldbach/pond.js).
+   Between the pond and the village runs the brook, 4 m from the outline at the nearest and drawn about 145 m wide (decision 253), so the two
+   overlap: the bed keeps clear of the brook by its drawn half-width and a bank (keep: nothing within the first, all beyond the second, world units
+   from the brook's line), so that the brook lies over the ice's edge and is seen to run between the pond and the village */
+var POND={n:"Kobelnitz", shore:0.5, bank:1.5, cut:3.0, keep:[1.15,2.1], poly:[
+  [190.5,267.6],[198.2,266.8],[199.1,270.6],[199.5,273.5],[201.1,276],[200.8,277.6],[200.9,279.1],[203.6,280.6],[204.6,283.8],[206.3,287.7],[206.3,290.3],[205.4,293],[203.6,295.9],[202.1,298.5],
+  [201.4,301.7],[200.9,304],[200.9,308.1],[201.2,310.6],[198.7,310.9],[196.4,309.1],[195.2,306.5],[192.7,301.9],[192.5,298.3],[191.5,296.7],[192.9,293.3],[191.9,290.3],[190.7,288.8],[188.9,286.9],
+  [187.8,283.8],[188.1,281.6],[187.4,278.8],[189,276.6],[189,271.9]]};
+var POND_C=W(196,291.25);
 
 /* ---------------- roads and tracks ---------------- */
 var ROADS=[
@@ -126,18 +185,23 @@ var WOODS=[
 ];
 
 /* ---------------- marshy bottoms ---------------- */
+/* January 2027 ("The streams' true courses", step one): the ellipses that follow the Goldbach gone through against its true course. The one below Telnitz
+   moved onto it; the one on the old line's last reach removed; the three from Kobelnitz to Telnitz kept: they lie on the true bed (43, 61 and 81 m from
+   their middles; 42, 176 and 178 m from the old line). How wet any of them was in December 1805 is not read */
 var MARSH=[
  {c:[214,383], rx:15, ry:45},   /* lower Goldbach, Sokolnitz down to Telnitz. Stage 8, the follow-up 8J (decision 259 (a)): on the corrected bed, from the castle's row
                                     down to Telnitz as before (its reach at the cover's 0.45 y 345-421 for 323-421): its label's reach, so that it no longer lies over the
                                     pheasantry, the castle and its park, which the 1825 sketch draws as wood, buildings, park and meadow; [207,372], rx 15, ry 58 until 8J.
                                     Whether the bottom was marshy in December 1805 rests on the Goldbach bottom's note, not re-examined */
- {c:[227,418], rx:38, ry:26},   /* confluence below Telnitz */
+ {c:[201,424], rx:10, ry:22},   /* the brook below Telnitz, down to the Menitz mere: a narrow meadow along it on the survey of 1764-83 (S22.8), its width a design value. Until
+                                    January 2027 c [227,418], rx 38, ry 26, a "confluence below Telnitz" on the old line, 680 m from any stream: no map has one there */
  {c:[272,418], rx:76, ry:26},   /* Satschan fringe */
  {c:[188,457], rx:62, ry:24},   /* Menitz fringe */
  {c:[202,273], rx:13, ry:44},   /* Kobelnitz bottom */
  {c:[324,343], rx:30, ry:22},   /* Litava bottom, Hostěrádky to Újezd */
  {c:[202,271], rx:12, ry:44},   /* Kobelnitz reach, where the bottom first turns wet */
- {c:[252,415], rx:34, ry:16},
+ /* until January 2027 also c [252,415], rx 34, ry 16, along the old line's last reach into the Satschan mere, 566 m from any stream. It lay wholly within
+    the Satschan fringe above, so no ground changes with it; the bogs between Telnitz and Augezd that Langeron crossed (S18.3) are that fringe's */
  {c:[415,243], rx:34, ry:14}   /* Litava bottom below Slavkov */
 ];
 
@@ -207,7 +271,8 @@ var TERRAIN_LINES=[
   note:"Napoleon's first command post. Low, but it looks straight down the French front."},
  {t:"scarp", n:"Western escarpment", p:[[273,188],[259,233],[245,280],[248,324],[258,349]],
   note:"The face Soult's divisions climbed. At true scale the plateau is a gentle rise, about 115 m from the Goldbach to the Pratzeberg over some 2.5 km; on the morning of the battle it was the fog in the valley at its foot that hid his divisions."},
- {t:"valley", n:"Goldbach bottom", p:[[240,160],[213,222],[203,277],[214.8,365],[212,408],[239,413]],   /* 8J: by Sokolnitz on the corrected bed ([206,365] until 8J) */
+ {t:"valley", n:"Goldbach bottom", p:[[226,160.7],[224.3,184.4],[218.7,205],[203.2,223.1],[204.3,240.4],[195.7,258.7],[201.3,275.9],[206.7,290.1],[202.8,300.1],
+   [211.8,309.8],[213.4,321.9],[212.5,337.7],[217.4,338.9],[221,349.4],[214,367.8],[213.4,388.9],[209.8,405],[201.5,420],[198.4,431]],   /* January 2027: on the true bed's own vertices, from Girzikowitz to below Telnitz ([240,160], [213,222], [203,277], [214.8,365], [212,408], [239,413] until then) */
   note:"Drawn marshy beside the lower brook; how wet it was in December 1805 is an open question (the meres were frozen). The villages hold the crossings for guns and formed cavalry."},
  {t:"valley", n:"Litava bottom", p:[[511,138],[351,313],[297,372],[262,444]],
   note:"Frames the south-east of the field and funnels the Allied retreat toward the meres."},
@@ -217,9 +282,10 @@ var TERRAIN_LINES=[
   note:"The narrow dam between the two meres, in Stutterheim's account two men wide: the last way of retreat left to the I Column. Drawn where a survey of 1836-52 has it; that it ran so in 1805 is an inference, and the meres' outlines are schematic."},
  /* the final audits' Stage 4, WP-04b (owner decision 289 (a)): renamed to what the refitted relief shows (tools/final-stage4-wp04b/sights.js): from the
     Pratzeberg the Goldbach's bed is out of sight from the Sokolnitz castle (y 325.8) to the meres, and in sight above it but for 0.17 km at Puntowitz;
-    the line drawn along the bed's own vertices from the castle to Telnitz. Until WP-04b "Dead ground, Goldbach valley", [[221,192],[210,242],[201,281]],
+    the line drawn along the bed's own vertices from the castle to Telnitz. Since January 2027 on the redrawn bed past Telnitz's north-west, and the same
+    holds there: out of sight from y 325.8 to the Menitz mere; above it, from Girzikowitz down, in sight but for 0.11 km at y 246-249. Until WP-04b "Dead ground, Goldbach valley", [[221,192],[210,242],[201,281]],
     whose 185 samples are 163 in sight of the summit on the refitted relief (0 before it) */
- {t:"dead", n:"Dead ground, lower Goldbach", p:[[213.6,325.4],[212.2,327.4],[212.5,337.7],[217.4,338.9],[219.8,344.6],[221,349.4],[216.9,357.6],[214,367.8],[212.4,377.9],[214,410]],
+ {t:"dead", n:"Dead ground, lower Goldbach", p:[[213.6,325.4],[212.2,327.4],[212.5,337.7],[217.4,338.9],[219.8,344.6],[221,349.4],[216.9,357.6],[214,367.8],[212.4,377.9],[213.4,388.9],[209.4,401],[209.8,405]],   /* its end [214,410], on the old line, until January 2027 */
   note:"Dead ground as seen from the Pratzeberg in this model's terrain - a derived reading: the Goldbach's bottom from the Sokolnitz castle down to Telnitz, and on toward the meres, lies out of the summit's sight. Above it, where Saint-Hilaire's and Vandamme's divisions formed, the valley is in sight of the summit in this terrain; on the morning of the battle it was the fog that hid them."}
 ];
 
@@ -249,13 +315,24 @@ function segDist(px,pz,ax,az,bx,bz){
   var c2=vx*vx+vz*vz; if(c2<=c1) return dist2(px,pz,bx,bz);
   var t=c1/c2; return dist2(px,pz,ax+t*vx,az+t*vz);
 }
-function polyDist(px,pz,pts){
-  var d=1e9;
-  for(var i=0;i<pts.length-1;i++){
+/* near: a distance past which the caller reads nothing (near itself is then given); without it the distance whatever it is */
+function polyDist(px,pz,pts,near){
+  var d=near||1e9, n=pts.length-1, B=n>16?polyBoxes(pts):null, i, b, u, v;
+  if(B){ b=B.all; u=px<b[0]?b[0]-px:px>b[2]?px-b[2]:0; v=pz<b[1]?b[1]-pz:pz>b[3]?pz-b[3]:0; if(u*u+v*v>=d*d) return d; }
+  for(i=0;i<n;i++){
+    /* a long line (the Goldbach since January 2027, 137 segments) by runs of eight: a run whose box lies no nearer than the least distance found holds
+       no nearer segment and is passed over, so the distance is the same number, found sooner */
+    if(B&&i%8===0){ b=B[i/8]; u=px<b[0]?b[0]-px:px>b[2]?px-b[2]:0; v=pz<b[1]?b[1]-pz:pz>b[3]?pz-b[3]:0; if(u*u+v*v>=d*d){ i+=7; continue; } }
     var s=segDist(px,pz,pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1]);
     if(s<d) d=s;
   }
   return d;
+}
+/* the boxes of a line's runs of eight segments, kept on it (as ell keeps a centre) */
+function polyBoxes(pts){
+  if(!pts._bx){ var O=[], all=[1e9,1e9,-1e9,-1e9]; for(var i=0;i<pts.length-1;i+=8){ var b=[1e9,1e9,-1e9,-1e9]; for(var k=i;k<=Math.min(pts.length-1,i+8);k++){ b[0]=Math.min(b[0],pts[k][0]); b[1]=Math.min(b[1],pts[k][1]); b[2]=Math.max(b[2],pts[k][0]); b[3]=Math.max(b[3],pts[k][1]); } O.push(b);
+    all[0]=Math.min(all[0],b[0]); all[1]=Math.min(all[1],b[1]); all[2]=Math.max(all[2],b[2]); all[3]=Math.max(all[3],b[3]); } O.all=all; pts._bx=O; }
+  return pts._bx;
 }
 function smoothstep(a,b,x){ var t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); }
 function bump(x,z,c,rx,rz,h,edge){
@@ -272,6 +349,16 @@ function ell(x,z,cm,rx,ry){
 function polyWorld(o){ if(!o._pw){ var P=M2W(o.poly), b=[1e9,1e9,-1e9,-1e9]; P.forEach(function(q){ b[0]=Math.min(b[0],q[0]); b[1]=Math.min(b[1],q[1]); b[2]=Math.max(b[2],q[0]); b[3]=Math.max(b[3],q[1]); }); P.box=b; o._pw=P; } return o._pw; }
 function inPolyW(x,z,P){ var c=false; for(var i=0,j=P.length-1;i<P.length;j=i++){ var a=P[i], b=P[j]; if(((a[1]>z)!==(b[1]>z))&&(x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])) c=!c; } return c; }
 function polySd(x,z,P){ var d=1e9; for(var i=0,j=P.length-1;i<P.length;j=i++) d=Math.min(d,segDist(x,z,P[j][0],P[j][1],P[i][0],P[i][1])); return inPolyW(x,z,P)?-d:d; }
+/* the Kobelnitz pond (POND): how deep inside its shore a point lies, 0 to POND.shore inside it and outside, 1 from POND.bank farther in; and how far out from its
+   middle, 0 there and 1 at the shore, along the ray through the point (its middle sees its whole shore): as an ellipse's own radius is for the two
+   meres, so that the ice, its margin and what stands on it ask one question of all three (mereR) */
+function pondIn(x,z){ var P=polyWorld(POND), b=P.box; if(x<b[0]||x>b[2]||z<b[1]||z>b[3]) return 0; return smoothstep(POND.shore,POND.shore+POND.bank,-polySd(x,z,P)); }
+function pondR(x,z){
+  var P=polyWorld(POND), dx=x-POND_C[0], dz=z-POND_C[1]; if(!dx&&!dz) return 0;
+  for(var i=0,j=P.length-1;i<P.length;j=i++){ var ax=P[j][0]-POND_C[0], az=P[j][1]-POND_C[1], ex=P[i][0]-P[j][0], ez=P[i][1]-P[j][1], D=dx*ez-dz*ex; if(!D) continue;
+    var t=(ax*ez-az*ex)/D, u=(ax*dz-az*dx)/D; if(t>0&&u>=0&&u<=1) return 1/t; }
+  return 1e9;
+}
 
 var CREST=M2W(CREST_M);
 var PRAT=W(310,250), VINO=W(313,205), PBERG=W(285,289), SANTON=W(222,87),
@@ -284,7 +371,7 @@ var PRAT=W(310,250), VINO=W(313,205), PBERG=W(285,289), SANTON=W(222,87),
    southern plateau (x 250-350, y 275-375) and Slapanice (x 140-195, y 150-210), each with sigma 10 m; within 0.6 km of the Pratzeberg the lower of
    GLO-90 and SRTM 30 m (OpenTopoData), sigma 3 m, both being surface models (docs/final-stage4-wp04b-evidence/dem/, every request and response
    with its sha256); with the twelve sourced anchors held (sigma half their tolerance, the Pratzeberg 0.5 m), the Goldbach's sourced drop, the drawn
-   beds of the Litava, the Goldbach, BROOKS[1] and BROOKS[3] held at their heights (no reverse gradient added), and no ground within 1 km of the
+   beds of the Litava, the Goldbach, BROOKS[1] and BROOKS[3] (as the lines then ran) held at their heights (no reverse gradient added), and no ground within 1 km of the
    Pratzeberg drawn above 324 + 2 m (an active set of 25 m lattice points). The geometry was searched (Nelder-Mead, the amplitudes by least squares
    inside it; tools/final-stage4-wp04b/geometry/, its search c16 and its rounding c16r) and rounded; the amplitudes are the fit's for the rounded
    geometry. Each a bump as bump() is (full within edge, nothing beyond 1), turned by rot (radians, world axes): its centre given in map units,
@@ -300,9 +387,37 @@ var RELIEF_DEM=[
   {n:"the spur toward Hostieradek",   c:W(303.0,325.2), rx:15.0, rz:7.1,  rot:0.38,  edge:0.34, h:5.77},   /* 74 points, -65.5 before, -3.3 after; +42.4 m */
   {n:"the east flank to the Litava",  c:W(333.0,297.6), rx:12.0, rz:13.5, rot:0.58,  edge:0.38, h:-4.59},  /* 100 points, -20.5 before, -0.1 after; -33.7 m, trimming the plateau term where the ground falls to the Litava */
   {n:"the Ricka's valley at Slapanice", c:W(171.8,192.7), rx:19.0, rz:8.1, rot:0.93, edge:0.27, h:-3.90},   /* 95 points, +21.3 before, +0.3 after; -28.6 m */
-  {n:"the saddle south-west of the Pratzeberg's top", c:W(282.8,297.8), rx:5.4, rz:19.7, rot:0.78, edge:0, h:-4.11}   /* 69 points, -15.4 before, -2.1 after; -30.2 m, trimming the plateau term */
+  {n:"the saddle south-west of the Pratzeberg's top", c:W(282.8,297.8), rx:5.4, rz:19.7, rot:0.78, edge:0, h:-4.11},   /* 69 points, -15.4 before, -2.1 after; -30.2 m, trimming the plateau term */
+  /* January 2027 ("The streams' true courses", step one), with GOLDBACH_FLOOR below, fitted with it (tools/relief-fit.js, docs/goldbach-2027-01/dem/) */
+  {n:"the hollow east of Girzikowitz", c:W(244,130), rx:11.0, rz:25.0, rot:0.12, edge:0, h:-1.90},   /* where the Goldbach was cut until then: a dry hollow on the elevation data */
+  {n:"the basin of the Kobelnitz pond", c:W(188,287), rx:7.0, rz:23.0, rot:-0.15, edge:0, h:-2.78},   /* today's floor west of the village lies flat at 204 to 207 m, below the brook beside it (207 to 210) */
+  {n:"the height between the brook and the Santon", c:W(208.5,67), rx:6.0, rz:8.0, rot:0, edge:0, h:1.01}   /* holds the height north-west of the Santon at the level it had: the brook's cut, now below it, would have lowered it by up to 8 m. The elevation data have it up to 47 m higher, as all the hills north of map y 80, which no fit has reached */
 ].map(function(t){ t.co=Math.cos(t.rot); t.si=Math.sin(t.rot); return t; });
 function tbump(x,z,t){ var dx=x-t.c[0], dz=z-t.c[1], u=(dx*t.co+dz*t.si)/t.rx, v=(-dx*t.si+dz*t.co)/t.rz; return t.h*(1-smoothstep(t.edge,1,Math.sqrt(u*u+v*v))); }
+
+/* The Goldbach's floor (January 2027, "The streams' true courses", step one): with the brook redrawn on its true course its cut goes with it, and the ground
+   fitted with the old line in place no longer fits: about 14 km2 changed by more than 5 m, the Santon lost 4 m, the bed rose against its flow by up to
+   8 m. These terms bring the bed to a falling one: each a round bump as bump() is (edge 0), its centre on the bed in map units, its radius r in world
+   units, its height h in world units before the 1.2; a chain, one every 8 units or so of the way, and the last four where a shorter wave
+   stood in the bed (by the old end of BROOKS[1] at Kobelnitz, at the north edge, below Sokolnitz, on the Menitz mere's shore). Fitted by tools/relief-fit.js to
+   Copernicus GLO-90 (Open-Meteo) and SRTM 30 m (OpenTopoData) read every 100 m along the brook, the lower of the two made to fall, and to GLO-90 on a 150 m
+   grid over the valley (docs/goldbach-2027-01/dem/); with the surveyed heights held, and north of map y 80, which no fit has reached and
+   where the hills by Horrakow and above the Santon stand 20 to 50 m above the model, the ground as it was. The bed falls from 257 m at the north edge to 196.5 m at the Menitz mere's ice and
+   nowhere rises against its flow by more than half a metre (9.4 m until this step, read every 30 m; 5.5 at the line's own corners). The brook comes to
+   the mere at its ice's level as drawn, 3 to 5 m above the elevation data by Telnitz and Menitz, so that the mere keeps its place. */
+var GOLDBACH_FLOOR=[
+  [164.5,3,14,1.45],[177,14,14,1.01],[173.5,30.5,14,1.09],[180,45.5,14,1.32],[189,59,14,1.26],[196,74,14,1.35],[201,90,14,1.14],[208,104.5,14,0.59],
+  [214.5,119.5,14,0.23],[213,135.5,14,0.31],[221,149.5,14,-0.27],[225,165.5,14,-0.25],[223.5,181.5,14,-0.21],[220.5,198,14,-0.33],[211.5,212,14,-0.36],[203.5,226,14,-0.52],
+  [206,242.5,14,-0.39],[196.5,256,14,-0.98],[199.5,272,14,-0.13],[206,287,14,-0.51],[206,303,14,-1.06],[212,318.5,14,-0.67],[212.5,335,14,-1.01],[221,349.5,14,-0.49],
+  [215,365,14,0.3],[212.5,381.5,14,-0.94],[210,397.5,14,-0.08],[204.5,413,14,-0.46],[199,428.5,14,0.41],[191,442.5,14,-0.31],[177.5,468.5,14,1.42],[206,277,6,0.33],
+  [170,8,7,-0.42],[218,356,6,-0.15],[196.5,435,5,0.27]
+].map(function(t){ var w=W(t[0],t[1]); return {c:w, r:t[2], h:t[3]}; });
+function goldbachFloor(x,z){
+  var F=GOLDBACH_FLOOR, s=0;
+  if(x>-40) return 0;   /* every term ends west of here (x -43.5) */
+  for(var i=0;i<F.length;i++){ var t=F[i], dx=x-t.c[0], dz=z-t.c[1], q=dx*dx+dz*dz; if(q<t.r*t.r) s+=t.h*(1-smoothstep(0,1,Math.sqrt(q)/t.r)); }
+  return s;
+}
 
 /* The land's large-scale fall, fitted to surveyed elevations (tools/relief-fit.js): ground rising
    to the north, and the broad middle-Litava lowland along the Litava and the Rakovec. Kept apart
@@ -323,15 +438,18 @@ function pondHold(x,z,c,rx,rz){ var d=Math.sqrt(((x-c[0])/rx)*((x-c[0])/rx)+((z-
 function regionalLevel(x,z){
   if(_RS===null){ _RS=regionalH(SATS[0],SATS[1]); _RM=regionalH(MENI[0],MENI[1]); }
   var r=regionalH(x,z), ws=pondHold(x,z,SATS,28,10.5), wm=pondHold(x,z,MENI,23,9);
-  if(ws>0) r=r*(1-ws)+_RS*ws;
+  if(ws>0){ ws*=smoothstep(0,5,polyDist(x,z,GOLDBACH)); r=r*(1-ws)+_RS*ws; }   /* the Goldbach, as redrawn in January 2027, passes the Satschan mere 0.3 km west of its shore: the hold, whole at the shore, yields to the brook's own fall */
   if(wm>0) r=r*(1-wm)+_RM*wm;
   return r;
 }
-function height(x,z){ return localHeight(x,z) + 1.2*regionalLevel(x,z); }
+function height(x,z){ return localHeight(x,z) + 1.2*(regionalLevel(x,z)+goldbachFloor(x,z)); }   /* the floor beside the regional level, not inside it: a mere's level is held at its own value (pondHold), and the brook comes down to the Menitz mere's ice */
 function localHeight(x,z){
+  /* the two finer waves of the ground's unevenness die out toward the Goldbach (January 2027): a brook's own floor has no hummocks, and with them its bed
+     rose against its flow; whole from 6 units (380 m) of it out */
+  var dg=polyDist(x,z,GOLDBACH,32), ev=smoothstep(0,6,dg);   /* 32 units off its cut is a millionth of a unit deep */
   var h = 2.3*(vnoise(x/34+11.3,z/34+5.7)-0.5)
-        + 1.1*(vnoise(x/15+61.1,z/15+27.9)-0.5)
-        + 0.32*(vnoise(x/7+103.7,z/7+83.1)-0.5);
+        + ev*(1.1*(vnoise(x/15+61.1,z/15+27.9)-0.5)
+        + 0.32*(vnoise(x/7+103.7,z/7+83.1)-0.5));
   /* relief amplitudes fitted to verified elevations (tools/relief-fit.js):
      Pratzeberg 324 m, Stare Vinohrady 294, Santon 296, Zuran 286-293, Tvarozna 257,
      Kobylnice 211 -> Sokolnice 207 (the drop kept), Prace 245, the col 273, Ujezd 195,
@@ -340,19 +458,22 @@ function localHeight(x,z){
   var dc=polyDist(x,z,CREST); h += 5.29*Math.exp(-(dc*dc)/64); /* the crest arc, ~0.5 km wide */
   h += bump(x,z,VINO,11,10,1.03,0.26);
   h += bump(x,z,PBERG,10,9.5,2.93,0.26);                     /* 5.45 until WP-04b, refitted with RELIEF_DEM */
-  h += bump(x,z,SANTON,7.4,6.4,5.24,0.30);
+  h += bump(x,z,SANTON,7.4,6.4,5.59,0.30);                   /* 5.24 until January 2027: the brook's cut, now west of the hill, lowers its foot */
   h += bump(x,z,ZURAN,6.6,5.8,5.45,0.36);
   h += bump(x,z,SLAV,13,11,2.58,0.40);                       /* the rise Austerlitz stands on (fitted) */
   h += bump(x,z,SCHLAP,15,9,0.22,0.36);                      /* 3.0 until WP-04b (never fitted), refitted with RELIEF_DEM */
-  var dg=polyDist(x,z,GOLDBACH); h -= 3.3*Math.exp(-(dg*dg)/66);
+  var pm=Math.sqrt(((x-MENI[0])/23)*((x-MENI[0])/23)+((z-MENI[1])/9)*((z-MENI[1])/9));
+  /* the Goldbach's cut, fading out under the Menitz mere it now runs into (January 2027): whole from 1.25 of the mere's radius out, gone at 0.75, so that
+     the cut and the mere's own bed do not add up on the shore and the brook comes down to the ice, not under it */
+  h -= 3.3*Math.exp(-(dg*dg)/66)*smoothstep(0.75,1.25,pm);
   var dl=polyDist(x,z,LITAVA);   h -= 2.6*Math.exp(-(dl*dl)/88);
   for(var i=0;i<BROOKS.length;i++){
     var db=polyDist(x,z,BROOKS[i]); h -= 1.15*Math.exp(-(db*db)/34);
   }
   var ps=Math.sqrt(((x-SATS[0])/28)*((x-SATS[0])/28)+((z-SATS[1])/10.5)*((z-SATS[1])/10.5));
   h -= 4.3*(1-smoothstep(0.55,1.15,ps));
-  var pm=Math.sqrt(((x-MENI[0])/23)*((x-MENI[0])/23)+((z-MENI[1])/9)*((z-MENI[1])/9));
   h -= 5.3*(1-smoothstep(0.55,1.15,pm));
+  var pk=pondIn(x,z); if(pk>0) h -= POND.cut*pk*smoothstep(POND.keep[0],POND.keep[1],dg);   /* the Kobelnitz pond's bed, kept clear of the brook beside it (POND) */
   return Math.max(h*1.2,-6.9);
 }
 /* The land-cover classifier: one definition, used by the terrain build and by the tests.
@@ -363,7 +484,7 @@ function coverClass(mx,mz,ml){
       vill=covAt(covVill,mx,mz), road=covAt(covRoad,mx,mz), vine=covAt(covVine,mx,mz), woodP=covAt(covWoodP,mx,mz);
   var pondS=1-smoothstep(0.55,1.08,Math.sqrt(((mx-SATS[0])/28)*((mx-SATS[0])/28)+((mz-SATS[1])/10.5)*((mz-SATS[1])/10.5)));
   var pondM=1-smoothstep(0.55,1.08,Math.sqrt(((mx-MENI[0])/23)*((mx-MENI[0])/23)+((mz-MENI[1])/9)*((mz-MENI[1])/9)));
-  if(pondS>0.5||pondM>0.5) return 3;
+  if(pondS>0.5||pondM>0.5||covAt(covPond,mx,mz)>0.5) return 3;   /* covPond: the Kobelnitz pond (POND) */
   /* Stage 8, the follow-up 8J: a wood traced from a period map (WOODS[].poly) is drawn to its outline over a stream's wet bottom and the marsh
      (the Sokolnitz pheasantry, its brook along its avenue: the 1825 sketch's wood on both sides of it); a mere's water is the mere's. Elsewhere,
      where no such wood lies (woodP 0), the classes are as before */
@@ -385,12 +506,13 @@ function hAt(mx,my){ var w=W(mx,my); return height(w[0],w[1]); }
 
 /* ---------------- coarse land-cover raster ---------------- */
 var COV_NX=168, COV_NZ=146, COV_X0=-180, COV_Z0=-155, COV_DX=360/167, COV_DZ=310/145;
-var covWood, covMarsh, covVill, covRoad, covWater, covVine, covWoodP;   /* covWoodP (8J): the woods traced from a period map alone */
+var covWood, covMarsh, covVill, covRoad, covWater, covVine, covWoodP, covPond;   /* covWoodP (8J): the woods traced from a period map alone; covPond: the Kobelnitz pond (POND) */
 
 function buildCover(){
   var n=COV_NX*COV_NZ;
   covWood=new Float32Array(n); covMarsh=new Float32Array(n); covVill=new Float32Array(n);
-  covRoad=new Float32Array(n); covWater=new Float32Array(n); covVine=new Float32Array(n); covWoodP=new Float32Array(n);
+  covRoad=new Float32Array(n); covWater=new Float32Array(n); covVine=new Float32Array(n); covWoodP=new Float32Array(n); covPond=new Float32Array(n);
+  var pondW=polyWorld(POND), pbx=pondW.box;
   var roadPts=ROADS.map(function(r){ return {p:M2W(r.p), w:r.w}; });
   var villW=VILLAGES.map(function(v){ var c=W(v[1],v[2]); return [c[0],c[1],2.6+v[3]*0.46]; });
   for(var j=0;j<COV_NZ;j++){
@@ -425,6 +547,7 @@ function buildCover(){
       for(t=0;t<BROOKS.length;t++) dw=Math.min(dw,polyDist(x,z,BROOKS[t]));
       covWater[k]=1-smoothstep(1.0,3.0,dw);
       covVine[k]=1-smoothstep(0.75,1.06,ell(x,z,VINEYARD.c,VINEYARD.rx,VINEYARD.ry));
+      if(x>pbx[0]-2&&x<pbx[2]+2&&z>pbx[1]-2&&z<pbx[3]+2) covPond[k]=1-smoothstep(-2.4,1.0,polySd(x,z,pondW));   /* the pond's water: 0.5 at 0.7 units (44 m) inside its outline, where its bed is under the ice, as the meres' class ends inside their shores */
     }
   }
 }
@@ -595,7 +718,7 @@ function groundYFast(H,x,z){
 /* ---------------- state ---------------- */
 var scrubMesh=null;
 var groundMesh=null, domeMesh=null, mistGroup=null, treeMesh=null, coniferMesh=null,
-    roofMesh=null, houseMesh=null, spireMesh=null, waterMeshes=[], iceRims=[], roadMeshes=[],
+    roofMesh=null, houseMesh=null, spireMesh=null, waterMeshes=[], iceRims=[], mouthMeshes=[], roadMeshes=[],
     contourGroup=null, marshGroup=null, analysisGroup=null;
 var FACE={n:0,x:null,z:null,h:null,slope:null,shade:null,cover:null,ao:null,nz:null};
 var palNatural=null, palPaper=null, palGoing=null, apronMesh=null, chimneyMesh=null, _palNat={};
@@ -693,7 +816,7 @@ function buildWorld(scene){
   buildPaperSymbols(scene); wm("rest");
 
   return {ground:groundMesh, apron:apronMesh, dome:domeMesh, mist:mistGroup, trees:treeMesh, conifers:coniferMesh, scrub:scrubMesh,
-          houses:houseMesh, roofs:roofMesh, spires:spireMesh, chimneys:chimneyMesh, water:waterMeshes, iceRims:iceRims, roads:roadMeshes,
+          houses:houseMesh, roofs:roofMesh, spires:spireMesh, chimneys:chimneyMesh, water:waterMeshes, iceRims:iceRims, mouths:mouthMeshes, roads:roadMeshes,
           barns:barnMesh, plinths:plinthMesh, thatch:thatchMesh, stone:stoneMesh, fences:fenceMesh,   /* Stage 8, 8G */
           contours:contourGroup, marsh:marshGroup, analysis:analysisGroup, paper:paperGroup};
 }
@@ -1174,7 +1297,7 @@ var GROUND_FRAG_HEAD=[
   "float gPond(vec4 P,vec2 p){ return 1.0-smoothstep(0.55,1.08,length((p-P.xy)/P.zw)); }",
   /* coverClass: A = water, marsh, wood, village; B = road, vineyard, the woods traced from a period map (8J); ml the local relief */
   "float gClass(vec2 p,float ml,vec4 A,vec4 B){",
-  "  if(gPond(uPondS,p)>0.5||gPond(uPondM,p)>0.5) return 3.0;",
+  "  if(gPond(uPondS,p)>0.5||gPond(uPondM,p)>0.5||B.w>0.5) return 3.0;",   /* B.w: the Kobelnitz pond, covPond (POND) */
   "  if(B.z>0.5) return 4.0;",
   "  if(length((p-uCastle.xy)/uCastle.zw)<1.0) return 5.0;",   /* WP-04b (CL-GEO-11): the castle's own ground, as coverClass */
   "  if(A.x>0.55&&ml< -2.6) return 3.0;",
@@ -1280,7 +1403,7 @@ function atlasLum(d,W){
 }
 /* the detail on or off (app.js: off under lowTier) */
 function groundDetail(on){ if(groundMesh&&groundMesh.material.userData.U) groundMesh.material.userData.U.uDetail.value.x=on?GDETAIL.amount:0; }
-/* the data the shader reads, made once: the seven cover rasters (as covAt reads them; covWoodP in B.z since 8J), the local relief (COVER_ML), the
+/* the data the shader reads, made once: the eight cover rasters (as covAt reads them; covWoodP in B.z since 8J, covPond in B.w since January 2027), the local relief (COVER_ML), the
    field-strip table, and the viewshed (refreshed when one is drawn) */
 var _gTex=null;
 function groundTextures(){
@@ -1288,7 +1411,7 @@ function groundTextures(){
   function tex(d,w,h,type){ var t=new THREE.DataTexture(d,w,h,THREE.RGBAFormat,type);
     t.magFilter=t.minFilter=THREE.NearestFilter; t.generateMipmaps=false; t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping; t.needsUpdate=true; return t; }
   var n=COV_NX*COV_NZ, A=new Float32Array(n*4), B=new Float32Array(n*4), k;
-  for(k=0;k<n;k++){ A[k*4]=covWater[k]; A[k*4+1]=covMarsh[k]; A[k*4+2]=covWood[k]; A[k*4+3]=covVill[k]; B[k*4]=covRoad[k]; B[k*4+1]=covVine[k]; B[k*4+2]=covWoodP[k]; }
+  for(k=0;k<n;k++){ A[k*4]=covWater[k]; A[k*4+1]=covMarsh[k]; A[k*4+2]=covWood[k]; A[k*4+3]=covVill[k]; B[k*4]=covRoad[k]; B[k*4+1]=covVine[k]; B[k*4+2]=covWoodP[k]; B[k*4+3]=covPond[k]; }
   var M=COVER_ML, MT=Math.ceil(M.nx/4), ml=new Float32Array(MT*M.nz*4);
   for(var j=0;j<M.nz;j++) for(var i=0;i<M.nx;i++) ml[(j*MT)*4+i]=M.a[j*M.nx+i];   /* texel (i/4, j), channel i%4 */
   var FX=128, FZ=32, fd=new Float32Array(FX*FZ*4);
@@ -1416,7 +1539,10 @@ function ribbon(scene,pts,width,yoff,mat,store,kind,group,bank){
      above: its normal, and so its light, up), and its materials draw both faces (buildWater, buildRoads). Until 8A the order was (o, p, o+1):
      every triangle faced down whatever the course's direction, and the front-sided materials let the renderer cull every road, bank and stream
      ribbon in every view, the paper map's too */
-  for(var j=0;j<pts.length-1;j++) for(k=0;k<m;k++){ var o=j*(m+1)+k, p=o+m+1; idx.push(o,o+1,p, o+1,p+1,p); }
+  /* January 2027: where a course bends sharper than the ribbon is wide (the Goldbach's own windings) the ribbon folds on the inside of the bend, and a folded
+     triangle faces down and is lit from below, a black speck on the water. Each lies over ground its neighbours cover, so it is left out */
+  var hw=width*RIBBON_W.land[group]/2, X=function(i){ return C[2*i]+N[2*i]*hw; }, Z=function(i){ return C[2*i+1]+N[2*i+1]*hw; }, tri=function(a,b,c){ if((Z(b)-Z(a))*(X(c)-X(a))-(X(b)-X(a))*(Z(c)-Z(a))>1e-9) idx.push(a,b,c); };
+  for(var j=0;j<pts.length-1;j++) for(k=0;k<m;k++){ var o=j*(m+1)+k, p=o+m+1; tri(o,o+1,p); tri(o+1,p+1,p); }
   var g=new THREE.BufferGeometry();
   g.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(nv*3),3));
   g.setIndex(idx);
@@ -1443,13 +1569,30 @@ function resample(pts,step){
   }
   return out;
 }
+/* a mere's drawn outline: the two schematic ellipses, or the Kobelnitz pond's (POND). q is what buildWater keeps on its ice and its shore ice: the
+   middle, the two half-widths, the legacy level (none for the pond) and, for the pond, its definition. mereR: how far out from the middle a point lies,
+   0 there and 1 at the shore. mereEdge: the 48 corners of the edge as drawn, in world units: an ellipse's at equal steps; the pond's every one of its
+   33 outline points and the middles of its longest sides, so nothing of the outline is cut */
+function mereR(q,x,z){ var dx=x-q[0][0], dz=z-q[0][1]; if(!q[4]) return Math.sqrt((dx/q[1])*(dx/q[1])+(dz/q[2])*(dz/q[2])); return Math.abs(dx)>1.1*q[1]||Math.abs(dz)>1.1*q[2]?2:pondR(x,z); }
+var _pondE=null;
+function mereEdge(q){ var E=[], i;
+  if(!q[4]){ for(i=0;i<48;i++) E.push([q[0][0]+Math.cos(i/48*Math.PI*2)*q[1],q[0][1]+Math.sin(i/48*Math.PI*2)*q[2]]); return E; }
+  if(_pondE) return _pondE;
+  E=polyWorld(POND).slice();
+  while(E.length<48){ var b=0, bl=-1; for(i=0;i<E.length;i++){ var n=E[(i+1)%E.length], l=dist2(E[i][0],E[i][1],n[0],n[1]); if(l>bl+1e-9){ bl=l; b=i; } } n=E[(b+1)%E.length]; E.splice(b+1,0,[(E[b][0]+n[0])/2,(E[b][1]+n[1])/2]); }
+  return (_pondE=E); }
 /* a mere's level: its legacy level carried with the land, never above the lowest drawn ground on its own
    edge - so no edge of the water can hang above the ground (the Litava now runs through Satschan). On the
-   display ground: the legacy level scales with the land, the 0.05 margin is drawn units */
-function mereLevel(cc,rx,rz,base){
+   display ground: the legacy level scales with the land, the 0.05 margin is drawn units. Since January 2027 the edge is read on the ground as drawn
+   too, 40 points along each of its 48 chords (until then 96 points of the ellipse on the model's own surface: with the Goldbach no longer running
+   into the Satschan mere its shore ice stood up to 0.08 units above the drawn ground's lowest edge at 10.33x); the Kobelnitz pond has no legacy level
+   and lies at its lowest edge */
+function mereLevel(cc,rx,rz,base,pond){
   if(DISPLAY.flat) return 0.12;   /* the flat paper map (Stage 2E): the water lies on the sheet, under the roads and streams */
-  var lo=1e9; for(var a=0;a<96;a++){ var t=a/96*Math.PI*2; lo=Math.min(lo,displayHeight(cc[0]+Math.cos(t)*rx,cc[1]+Math.sin(t)*rz)); }
-  return Math.min(displayY(base+1.2*regionalLevel(cc[0],cc[1])), lo-0.05);
+  var lo=1e9, E=mereEdge([cc,rx,rz,base,pond]), a, k;
+  if(!pond) for(a=0;a<96;a++){ var t=a/96*Math.PI*2; lo=Math.min(lo,displayHeight(cc[0]+Math.cos(t)*rx,cc[1]+Math.sin(t)*rz)); }
+  for(a=0;a<E.length;a++){ var p=E[a], n=E[(a+1)%E.length]; for(k=0;k<40;k++){ var x=p[0]+(n[0]-p[0])*k/40, z=p[1]+(n[1]-p[1])*k/40; lo=Math.min(lo,groundMesh?groundY(x,z):displayHeight(x,z)); } }
+  return pond?lo-0.05:Math.min(displayY(base+1.2*regionalLevel(cc[0],cc[1])), lo-0.05);
 }
 /* the final audits' Stage 6, WP-10 (CL-VIS-01): what stands on a mere stands on its ice. The ice is drawn as a flat disc at its mere's level
    (mereLevel), and the drawn ground under it lies up to 0.9 units below at 4x and 2.3 at 10.33x, so a figure seated on the drawn ground there was
@@ -1460,13 +1603,13 @@ function mereLevel(cc,rx,rz,base){
 var MERE_ICE=[];   /* the meres' ice discs (buildWater), read live: rescaleWorld moves them */
 function iceTop(h,x,z){
   if(DISPLAY.flat) return h;
-  for(var i=0;i<MERE_ICE.length;i++){ var m=MERE_ICE[i], q=m.userData.mere, dx=(x-q[0][0])/q[1], dz=(z-q[0][1])/q[2];
-    if(dx*dx+dz*dz<1&&m.position.y>h) return m.position.y; }
+  for(var i=0;i<MERE_ICE.length;i++){ var m=MERE_ICE[i];
+    if(m.position.y>h&&mereR(m.userData.mere,x,z)<1) return m.position.y; }
   return h;
 }
 /* the final audits' Stage 6, WP-10 (CL-VIS-02): inside a mere's drawn disc (its trunk or stem there), where no tree or bush stands on the ice */
 function inMereDisc(x,z){
-  for(var i=0;i<MERE_ICE.length;i++){ var q=MERE_ICE[i].userData.mere, dx=(x-q[0][0])/q[1], dz=(z-q[0][1])/q[2]; if(dx*dx+dz*dz<1) return true; }
+  for(var i=0;i<MERE_ICE.length;i++) if(mereR(MERE_ICE[i].userData.mere,x,z)<1) return true;
   return false;
 }
 /* Stage 4E (docs/STAGE4_SPEC.md sections F.1 and G.2; owner decision 79): the water's palette, one table. The meres are ice (the
@@ -1539,26 +1682,62 @@ function streamHook(mat){
   mat.customProgramCacheKey=function(){ return "stream8f"; };
   return mat;
 }
+/* the pond's ice and its shore ice as the meres' own, a fan of 48 sides about the middle and a ring whose inner edge stands at r of the way out, in the
+   plane the meres' disc is made in (turned flat by the mesh): each corner keeps the place on the unit circle its bearing has on a mere's disc (uv), so
+   that the ice's margin and the band are drawn by the same rule (iceHook) */
+function pondGeometry(r){
+  var E=mereEdge([null,0,0,0,POND]).map(function(p){ return [p[0]-POND_C[0],-(p[1]-POND_C[1])]; }), n=E.length, A=0, P=[], U=[], N=[], I=[], i, j;
+  for(i=0;i<n;i++) A+=E[i][0]*E[(i+1)%n][1]-E[(i+1)%n][0]*E[i][1]; if(A<0) E.reverse();
+  function v(x,y,k){ var L=Math.hypot(x,y)||1; P.push(x*k,y*k,0); N.push(0,0,1); U.push(0.5+0.5*k*x/L,0.5+0.5*k*y/L); }
+  if(r===undefined){ v(0,0,0); E.forEach(function(e){ v(e[0],e[1],1); }); for(i=0;i<n;i++) I.push(0,1+i,1+(i+1)%n); }
+  else { E.forEach(function(e){ v(e[0],e[1],r); }); E.forEach(function(e){ v(e[0],e[1],1); }); for(i=0;i<n;i++){ j=(i+1)%n; I.push(i,n+i,n+j, i,n+j,j); } }
+  var g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(P,3)); g.setAttribute("normal",new THREE.Float32BufferAttribute(N,3)); g.setAttribute("uv",new THREE.Float32BufferAttribute(U,2));
+  g.setIndex(I); return g;
+}
+/* the Goldbach as drawn: its line without what the Menitz mere's ice lies over (no water is drawn over the ice), each piece ending where the ribbon's
+   whole width (its bank's, 4.6 by RIBBON_W) still stands outside the mere's drawn outline: the brook from the north edge to the mere's north shore at
+   about map [194.5,439], and its last 0.2 km from the south shore along Menitz. So on the paper map and the small map, which draw the ice to that outline.
+   On the landscape the bank hides the ice's edge, and the ice shows only some way in, where the ground dips under it (0.6 to 0.99 of the mere's radii): there
+   goldbachMouths carry each piece on to where the ground is no longer above the ice, so that the brook meets the ice it runs to. The line itself
+   (GOLDBACH_M), the relief, the cover and the buildings' clearance keep the whole course */
+var _gbFine=null;   /* the line every 16 m, made once */
+function goldbachMouths(){
+  var q=[MENI,23,9,-3.95], lev=mereLevel.apply(null,q), G=goldbachShown(), P=_gbFine, out=[], on=function(p){ return groundY(p[0],p[1])>lev; }, i, a, b;
+  for(i=0;i<P.length;i++) if(mereR(q,P[i][0],P[i][1])<1){ a=i; break; }
+  for(i=P.length-1;i>=0;i--) if(mereR(q,P[i][0],P[i][1])<1){ b=i; break; }
+  var run=[], e=G[0][G[0].length-1]; for(i=P.indexOf(e);i<P.length&&i>=0&&(i<a||on(P[i]));i++) run.push(P[i]); if(run.length>1) out.push(run);
+  if(G[1]){ run=[]; for(i=P.indexOf(G[1][0]);i>=0&&(i>b||on(P[i]));i--) run.unshift(P[i]); if(run.length>1) out.push(run); }
+  return out;
+}
+function goldbachShown(){
+  var q=[MENI,23,9], P=_gbFine||(_gbFine=resample(GOLDBACH,0.25)), hw=4.6*RIBBON_W.land.stream/2, out=[], run=null;
+  for(var i=0;i<P.length;i++){ var a=P[Math.max(0,i-1)], b=P[Math.min(P.length-1,i+1)], L=dist2(a[0],a[1],b[0],b[1])||1, nx=-(b[1]-a[1])/L*hw, nz=(b[0]-a[0])/L*hw,
+      dry=mereR(q,P[i][0],P[i][1])>=1&&mereR(q,P[i][0]+nx,P[i][1]+nz)>=1&&mereR(q,P[i][0]-nx,P[i][1]-nz)>=1;
+    if(!dry){ run=null; continue; } if(!run) out.push(run=[]); run.push(P[i]); }
+  return out.filter(function(r){ return r.length>4; });
+}
 var WATER_MATS=null;   /* {land, paper}: the landscape's materials (8F's) and the paper map's (8E's, as before 8F); waterPresentation puts them in place */
 function buildWater(scene){
   var iceMat=iceHook(new THREE.MeshStandardMaterial({color:lin(WATER_COL.ice),roughness:ICE.roughness,metalness:0.0,envMapIntensity:ICE.env,
     transparent:true,opacity:0.96,depthWrite:false}),false);   /* 8F: no depth written (the band over it; nothing visible lies under the ice) */
   var rimMat=iceHook(new THREE.MeshStandardMaterial({color:lin(WATER_COL.iceRim),roughness:ICE.roughness+0.2,metalness:0.0,envMapIntensity:ICE.env*0.6,
     transparent:true,opacity:0.96}),true);
-  function mere(cc,rx,rz,base){
-    var m=new THREE.Mesh(new THREE.CircleGeometry(1,48),iceMat);
-    m.rotation.x=-Math.PI/2; m.position.set(cc[0],mereLevel(cc,rx,rz,base),cc[1]); m.scale.set(rx,rz,1);
-    m.userData.mere=[cc,rx,rz,base];
+  function mere(cc,rx,rz,base,pond){
+    var m=new THREE.Mesh(pond?pondGeometry():new THREE.CircleGeometry(1,48),iceMat);
+    m.rotation.x=-Math.PI/2; m.position.set(cc[0],mereLevel(cc,rx,rz,base,pond),cc[1]); if(!pond) m.scale.set(rx,rz,1);
+    m.userData.mere=[cc,rx,rz,base,pond];
     scene.add(m); waterMeshes.push(m); MERE_ICE.push(m);
-    var r=new THREE.Mesh(new THREE.RingGeometry(ICE.rim,1,48,1),rimMat);   /* the shore ice: its outer edge the mere's own */
-    r.rotation.x=-Math.PI/2; r.position.set(cc[0],mereLevel(cc,rx,rz,base)+ICE.rimLift,cc[1]); r.scale.set(rx,rz,1);
-    r.userData.mere=[cc,rx,rz,base]; r.userData.mereLift=ICE.rimLift;
+    var r=new THREE.Mesh(pond?pondGeometry(ICE.rim):new THREE.RingGeometry(ICE.rim,1,48,1),rimMat);   /* the shore ice: its outer edge the mere's own */
+    r.rotation.x=-Math.PI/2; r.position.set(cc[0],mereLevel(cc,rx,rz,base,pond)+ICE.rimLift,cc[1]); if(!pond) r.scale.set(rx,rz,1);
+    r.userData.mere=[cc,rx,rz,base,pond]; r.userData.mereLift=ICE.rimLift;
     r.renderOrder=1;   /* 8F: drawn after its mere's ice whatever the eye (both transparent, their centres a lift apart: an eye looking up would sort
                           the band first), so that its feathered edges show the ice under them, not the ground */
     scene.add(r); iceRims.push(r);   /* not water: the landscape's ice surface only (hidden on the paper map) */
   }
   mere(SATS,28,10.5,-3.85);
   mere(MENI,23,9,-3.95);
+  /* the Kobelnitz pond (POND), frozen as the meres are: its half-widths the farthest its outline reaches from its middle each way */
+  var pw=polyWorld(POND).box; mere(POND_C,Math.max(POND_C[0]-pw[0],pw[2]-POND_C[0]),Math.max(POND_C[1]-pw[1],pw[3]-POND_C[1]),null,POND);
   /* Stage 8, implementation PR 8A (decision 253): the ribbons drawn on both faces (ribbon(): wound facing up), so that a sliver lifted over a
      crest and facing away from the eye, which the 10.33x relief makes, is drawn as the rest of its ribbon is */
   var bankMat=matte({color:WATER_COL.bankLand,roughness:0.96,side:THREE.DoubleSide});
@@ -1568,8 +1747,12 @@ function buildWater(scene){
     paper:{ice:new THREE.MeshStandardMaterial({color:lin(WATER_COL.ice),roughness:ICE.roughness,metalness:0.0,envMapIntensity:ICE.env,transparent:true,opacity:0.96}),
       bank:matte({color:WATER_COL.bank,roughness:0.96,side:THREE.DoubleSide}),
       stream:new THREE.MeshStandardMaterial({color:lin(WATER_COL.stream),roughness:0.48,metalness:0.0,envMapIntensity:0.18,side:THREE.DoubleSide})}};
-  ribbon(scene,GOLDBACH,4.6,0.16,bankMat,waterMeshes,"bank","stream");
-  ribbon(scene,GOLDBACH,2.8,0.26,streamMat,waterMeshes,"stream","stream");
+  goldbachShown().forEach(function(p){   /* not over the Menitz mere's ice */
+    ribbon(scene,p,4.6,0.16,bankMat,waterMeshes,"bank","stream");
+    ribbon(scene,p,2.8,0.26,streamMat,waterMeshes,"stream","stream"); });
+  goldbachMouths().forEach(function(p){   /* the landscape's only: on the paper map the mere's ice is drawn to its whole outline (app.js setMode hides them with the shore ice) */
+    ribbon(scene,p,4.6,0.16,bankMat,mouthMeshes,"bank","stream");
+    ribbon(scene,p,2.8,0.26,streamMat,mouthMeshes,"stream","stream"); });
   ribbon(scene,LITAVA,5.0,0.16,bankMat,waterMeshes,"bank","stream");
   ribbon(scene,LITAVA,3.2,0.26,streamMat,waterMeshes,"stream","stream");
   BROOKS.forEach(function(b){
@@ -1732,14 +1915,24 @@ function v8NearSegs(cc,R){ var L=[];
    0.01 at 4x and at 10.33x). The drawn ground read through its compact heights (groundYFast), at the factor drawn */
 var _v8Ice=null, _v8H=null;
 function v8Mere(x,z){
-  if(!_v8Ice){ _v8Ice=waterMeshes.filter(function(m){ return m.userData.mere; }).map(function(m){ var q=m.userData.mere; return {c:q[0], rx:q[1], rz:q[2], lev:mereLevel.apply(null,q)}; }); _v8H=groundHeights(); }
-  for(var i=0;i<_v8Ice.length;i++){ var M=_v8Ice[i]; if(Math.hypot((x-M.c[0])/M.rx,(z-M.c[1])/M.rz)<1.02&&groundYFast(_v8H,x,z)<M.lev+VILL8G.mere) return true; }
+  if(!_v8Ice){ _v8Ice=waterMeshes.filter(function(m){ return m.userData.mere; }).map(function(m){ var q=m.userData.mere; return {q:q, lev:mereLevel.apply(null,q)}; }); _v8H=groundHeights(); }
+  for(var i=0;i<_v8Ice.length;i++){ var M=_v8Ice[i]; if(mereR(M.q,x,z)<1.02&&groundYFast(_v8H,x,z)<M.lev+VILL8G.mere) return true; }
   return false; }
 function v8Foot(x,z){ return covAt(covVill,x,z)>PAPER_SYM.village.level; }
-/* why a rectangle cannot stand (null if it can): outside its village's place, against a building, on another farmstead's plot, on a road or a
+/* January 2027 ("The streams' true courses", step one): the villages laid out again by the redrawn Goldbach, each on its one bank: the old maps have the
+   brook west of all five (Girzikowitz, Puntowitz, Kobelnitz, Telnitz, Menitz: S22.1, S22.10 to S22.12, S22.14, S22.15), so no house, church or fence of theirs is
+   planned across it. Without this rule the planner, which looks for free ground alone, put 17 buildings of four of them on the other bank. Sokolnitz, west
+   of it, is not in the list: its brook is 8J's, unchanged, and the few farmsteads 8J's plan has across it stay as they were. goldbachEast: whether a point lies
+   east of the brook, on its left bank: how often a line due west from it crosses the brook, its two ends carried on up and down the map (odd: east) */
+/* each name's number is added to the village's own seed: 0 but for Kobelnitz, whose half of its place east of the brook, crossed by the loose end of BROOKS[1],
+   holds its nine farmsteads from one of sixty seeds tried (eight from its own); a layout, as every village's */
+var BANK8G={Girzikowitz:0, Puntowitz:0, Kobelnitz:24, Telnitz:0, Menitz:0};
+function goldbachEast(x,z){ var G=GOLDBACH, n=G.length, c=0; for(var i=-1;i<n;i++){ var a=i<0?[G[0][0],-1e4]:G[i], b=i===n-1?[G[n-1][0],1e4]:G[i+1]; if((a[1]>z)!==(b[1]>z)&&a[0]+(z-a[1])*(b[0]-a[0])/(b[1]-a[1])<x) c++; } return c%2===1; }
+/* why a rectangle cannot stand (null if it can): outside its village's place, on the brook's other bank, against a building, on another farmstead's plot, on a road or a
    stream, by a tree, on a mere's ice (the costliest test last: it reads the drawn ground) */
 function v8Why(R,ctx){
   if(!v8Foot(R.x,R.z)) return "outside the footprint";
+  if(ctx.east&&!goldbachEast(R.x,R.z)) return "the other bank";
   for(var i=0;i<R.pts.length;i++){ var p=R.pts[i]; if(covAt(covVill,p[0],p[1])<VILL8G.margin) return "outside the footprint"; }
   var rr=R.a+R.b;
   for(var q=0;q<ctx.placed.length;q++){ var Q=ctx.placed[q].R; if(ctx.placed[q]!==ctx.skip&&v8Near2(R,Q,rr,VILL8G.gap)&&v8Overlap(R,Q,VILL8G.gap)) return "building"; }
@@ -1816,7 +2009,7 @@ function churchPlan8g(v,trees,extra){
      village's point, as before */
   var site=LANDMARK_SITES.church[v[0]], cc=site?W(site[0],site[1]):W(v[1],v[2]), Rv=2.6+v[3]*0.46, kind=v[0]==="Austerlitz"?"temple":(CHAPELS.indexOf(v[0])>=0?"chapel":(CHURCHES.indexOf(v[0])>=0?"spired":null));
   if(!kind) return null;
-  var ctx={placed:(extra||[]).slice(), segs:site?v8NearSegs(cc,Rv*1.45):v8Village(v).segs, trees:trees.filter(function(t){ return Math.hypot(t[0]-cc[0],t[2]-cc[1])<Rv*1.6+3; }), skip:null, landmark:true};
+  var ctx={placed:(extra||[]).slice(), segs:site?v8NearSegs(cc,Rv*1.45):v8Village(v).segs, trees:trees.filter(function(t){ return Math.hypot(t[0]-cc[0],t[2]-cc[1])<Rv*1.6+3; }), skip:null, landmark:true, east:BANK8G[v[0]]!==undefined};
   var C8=VILL8G.church, k=kind==="chapel"?CHAPEL8G:1, yard=v[0]==="Telnitz"?BLD8G.wall.margin+BLD8G.wall.th:0, n=v8North(), tN=Math.atan2(n[1],n[0]);
   var mk=kind==="temple"?function(x,z){ return v8Rect(x,z,tN,2.75,1.25); }   /* the temple whole (templeParts8g): its pediment's front 2.72 south of its point, its tower's back 2.70 north */
     :function(x,z){ return v8Rect(x+C8.dx*k*Math.cos(0.1),z-C8.dx*k*Math.sin(0.1),-0.1,C8.a*k+yard,C8.b*k+yard); };
@@ -1835,8 +2028,8 @@ function v8Village(v){ var k=v.join("|"); if(_v8VC[k]) return _v8VC[k]; var cc=W
    smaller size, filling the gaps left. A farmstead's plot runs from the street's edge (its access) to the back of its yard or its long range:
    no building of another stands on it (VILL8G.touch), and it takes no plot where another's building stands */
 function v8PlanAt(v,trees,extra,opt){
-  var cc=W(v[1],v[2]), n=v[3], Rv=2.6+n*0.46, rnd=v8Rnd(1805+Math.round(v[1]*7+v[2]*13)), rear=v8Rear(v[0]), VC=v8Village(v), SZ=v8Sizes(), s0=opt.size||0;
-  var ctx={placed:(extra||[]).slice(), segs:VC.segs, trees:trees.filter(function(t){ return Math.hypot(t[0]-cc[0],t[2]-cc[1])<Rv*1.6+3; }), skip:null, plots:[], own:null};
+  var cc=W(v[1],v[2]), n=v[3], Rv=2.6+n*0.46, rnd=v8Rnd(1805+Math.round(v[1]*7+v[2]*13)+(BANK8G[v[0]]||0)), rear=v8Rear(v[0]), VC=v8Village(v), SZ=v8Sizes(), s0=opt.size||0;
+  var ctx={placed:(extra||[]).slice(), segs:VC.segs, trees:trees.filter(function(t){ return Math.hypot(t[0]-cc[0],t[2]-cc[1])<Rv*1.6+3; }), skip:null, plots:[], own:null, east:BANK8G[v[0]]!==undefined};
   var out={name:v[0], cc:cc, farms:[], church:null, skipped:{}, fronts:VC.fronts, sizes:SZ.map(function(){ return 0; })};
   function skip(w){ out.skipped[w]=(out.skipped[w]||0)+1; }
   function at(r,u){ return r[0]+u*(r[1]-r[0]); }
@@ -2010,7 +2203,7 @@ function fences8g(name,cc,placed,trees){
   var Q=resample(ring,F.len);
   for(var j=0;j<Q.length-1;j++){ var p=Q[j], q=Q[j+1], dx=q[0]-p[0], dz=q[1]-p[1], L=Math.hypot(dx,dz); if(L<0.2) continue;
     var R=v8Rect((p[0]+q[0])/2,(p[1]+q[1])/2,Math.atan2(dz,dx),L/2,0.05);
-    if(v8Clear(R,ctx)) continue;
+    if(v8Clear(R,ctx)||BANK8G[name]!==undefined&&!goldbachEast(R.x,R.z)) continue;   /* January 2027: none on the brook's other bank (BANK8G) */
     out.push({R:R, h:F.h, part:"fence", ends:[p,q]}); }
   return out; }
 /* the buildings' records: the castle and its farm, then each village (its church, its farmsteads), Austerlitz's château and church, Telnitz's
@@ -2324,6 +2517,7 @@ function buildWoods(scene){
       x+=(-dz/L)*side*off; z+=(dx/L)*side*off;
       if(covAt(covVill,x,z)>0.3) continue;
       var sc=0.45+rnd()*0.45;
+      if(line===GOLDBACH&&polyDist(x,z,line)<4.6*RIBBON_W.land.stream/2+0.45*sc) continue;   /* January 2027: off the brook itself, which now winds: a bush set off one bend may fall on the next */
       if(nearBuilding(x,z,VILL8G.clear.tree+0.45*sc)) continue;   /* 8J: clear of the buildings as drawn (the castle's at its site by the corrected brook), as the garden's rows keep clear */
       scrub.push([x,displayHeight(x,z),z,sc,"stream"]);   /* bank scrub along the streams: not a wood */
     }

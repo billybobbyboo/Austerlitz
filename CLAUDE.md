@@ -177,6 +177,8 @@ says what comes next. For the owner:
   complete without results, decision 189). Pages worth photographing are in `docs/history-audit-2026-12/QUESTIONS.md`.
 - **Question 277**, which checks must pass before a merge (only `checks` does now): `docs/FINAL_AUDIT_POST_STAGE8.md`, its owner questions.
 - **A layout for a 1024 x 768 window**: measured, not built (`docs/pr5-small-windows/README.md`, section 10).
+- **The streams' second step**: the Goldbach and the Kobelnitz pond are drawn from the maps of 1825-26 (`docs/goldbach-2027-01/README.md`); the side
+  brooks come next, the Littawa after them (`docs/streams-evidence/README.md`, section 12).
 - **The plan's blind test**: no record of it. Of its two release audits one was held, on 30 December 2026 (`docs/release-audit-2026-12/`).
 
 Not the owner's: two named conflicts of hours (`bag@6`, `guard_cav@6`); the 36 findings carried by `docs/CLOSING_REVERIFICATION.md`; the

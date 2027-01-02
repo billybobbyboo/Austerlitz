@@ -7971,3 +7971,40 @@ The sketches in the Moravian Land Archive (`cadastre1825kobelnitz` and its siste
 - **does not settle**: the brook's own bed at Kobelnitz; whether the basin held water; the brook inside Bosenitz; the western arm at Telnitz, outside the picture.
 - **bears on**: world.js GOLDBACH_M.
 - **status**: read on the map picture by a machine reader, 1 January 2027, and by a second machine reader who did not see the first reading: agree on the banks of Kobelnitz and Telnitz (high) and on the line by the Santon (medium). At Kobelnitz the second calls the line by the gardens "brook, ditch or path", low to medium, and sees reeds and a grey-green wash in the basin; for Puntowitz it has the same side, low to medium. Not read by a person.
+
+## S23: when the French crossed the Goldbach, and the left wing in front of it (2 January 2027)
+
+Three pages opened for step one of "The streams' true courses": on the brook as redrawn (S22) Saint-Hilaire's place before the attack stands just across it, so his text names the dispute about the crossing (`docs/streams-evidence/accounts.md`, D5), and its two sides need readings of their own. Until now the French relation's sentence stood in the history audit's register in English summary only (`docs/history-audit-2026-12/READINGS.md`, HI.2) and Ségur's in the status line of C3.9. Read by a machine reader on the page images; nobody has read them. No earlier entry is changed.
+
+### S23.1 `relation1831.p202.four-in-the-morning-on-the-bridges`
+
+- **source**: `relation1831` (archive.org `journaldesscien143unkngoog`), "Relation de la bataille d'Austerlitz", Journal des sciences militaires, vol. XXII, Paris 1831, p. 202 (leaf n207); image: https://archive.org/download/journaldesscien143unkngoog/page/n207.jpg
+- **quote** (read on: page image): «Il ordonne au duc de Dalmatie de faire prendre à son corps les armes à petit bruit, et, à quatre heures du matin, de faire passer le ruisseau sur les ponts qu'il avait établis, ayant soin cependant de laisser assez de monde au bivouac pour entretenir les feux jusqu'au jour; de placer en avant de Kobelnitz, sur deux lignes et en colonnes d'attaque, la brigade du baron Levasseur, composée des 18e et 75e de ligne, et des tirailleurs corses; de former, sur trois lignes et en colonnes d'attaque, en avant de Puntowitz, les trois brigades de la division du comte Saint-Hilaire, et de disposer dans le même ordre, en avant de Girschikowitz, les trois brigades de la division du comte d'Unsbourg.»
+- **translation**: He orders the Duke of Dalmatia to have his corps take up arms quietly and, at four in the morning, to have it cross the brook on the bridges he had set up, taking care to leave enough people at the bivouac to keep the fires going until day; to place in front of Kobelnitz, in two lines and in columns of attack, Baron Levasseur's brigade [...]; to form, in three lines and in columns of attack, in front of Puntowitz, the three brigades of Count Saint-Hilaire's division, and to set out in the same order, in front of Girzikowitz, the three brigades of the Count of Unsbourg's [Vandamme's] division.
+- **grade**: C (an official French relation of about 1809-1810, printed in 1831; author not established; not a witness: `relation1831.p174.p230-231.what-it-is`). **label**: disputed (Schönhals p. 161: over the brook with the attack).
+- **settles**: that the French official account has Soult's corps, both assault divisions and Levasseur's brigade, ordered across the brook before day, on bridges laid for it, each before one of three villages. The only text read that names bridges at Kobelnitz, Puntowitz or Girzikowitz; they are Soult's own.
+- **does not settle**: whether it was done at that hour: this is an order as told about four years later; how many bridges, and where.
+- **bears on**: FORMATIONS.sthilaire.track["2"].act; sthilaire@2; vandamme@2; world.js GOLDBACH_M. No bridge is drawn from it.
+- **status**: read on the page image by a machine reader, 2 January 2027. Not read by a person.
+
+### S23.2 `relation1831.p203.the-left-in-front-of-the-brook`
+
+- **source**: `relation1831` (archive.org `journaldesscien143unkngoog`), "Relation de la bataille d'Austerlitz", Journal des sciences militaires, vol. XXII, Paris 1831, pp. 202-203 (leaves n207, n208); image: https://archive.org/download/journaldesscien143unkngoog/page/n208.jpg
+- **quote** (read on: page image): (Bernadotte) «de passer le ruisseau au village de Gischikowitz; enfin, de lier sa droite au duc de Dalmatie et sa gauche à la cavalerie du roi de Naples. Il ordonne au roi de Naples de prévenir tous les commandans de cavalerie, et de faire ses dispositions pour réunir toute sa cavalerie à gauche du village de Girschikowitz; [...] Il donne au duc de Montebello le commandement de la gauche; il lui prescrit de former les divisions des comtes Suchet et Caffarelli en avant du ruisseau, d'appuyer sa droite à la cavalerie du roi de Naples, d'éclairer sa gauche avec la cavalerie légère du comte Milhau, et de laisser le comte Claparède avec le 17e pour occuper le Santon.»
+- **translation**: [Bernadotte is ordered] to cross the brook at the village of Girzikowitz; and to join his right to the Duke of Dalmatia and his left to the King of Naples's cavalry. He orders the King of Naples to warn all the cavalry commanders and to make his arrangements to gather all his cavalry to the left of the village of Girzikowitz [...] He gives the Duke of Montebello the command of the left; he directs him to form Count Suchet's and Count Caffarelli's divisions in front of the brook, to rest his right on the King of Naples's cavalry, to scout his left with Count Milhaud's light cavalry, and to leave Count Claparède with the 17th to hold the Santon.
+- **grade**: C (as S23.1). **label**: fact (what the source says)
+- **settles**: that in this account the left wing formed IN FRONT OF the brook: Suchet, Caffarelli, and Murat's cavalry left of Girzikowitz. On the line drawn until January 2027 Caffarelli, Kellermann and Nansouty stood behind it; on the brook as redrawn they stand in front of it, as here.
+- **does not settle**: any distance; the hour; that the order was carried out so.
+- **bears on**: caffarelli@0; suchet@0; kellermann@0; nansouty@0; rivaud@3; drouet@3; world.js GOLDBACH_M.
+- **status**: read on the page image by a machine reader, 2 January 2027. Not read by a person.
+
+### S23.3 `segur1877.p464.beyond-the-brook`
+
+- **source**: `segur1877`, t. II, p. 464 (leaf n485); image: https://archive.org/download/histoireetmmoir06sggoog/page/n485.jpg
+- **quote** (read on: page image): «Soult, pour sa division de droite, reçut le même ordre; et, pour ses deux autres divisions déjà ployées en colonnes d'attaque par delà le ruisseau, aux débouchés des deux villages de notre centre, l'instruction d'être prêt à s'élancer sur le plateau central de la bataille.»
+- **translation**: Soult received the same order for his division of the right; and, for his two other divisions, already ployed in columns of attack beyond the brook, at the outlets of the two villages of our centre, the instruction to be ready to throw themselves onto the central plateau of the battle.
+- **grade**: B (the memoirs of an aide of the Emperor's). **label**: disputed (Schönhals p. 161).
+- **settles**: that in Ségur Soult's two assault divisions stood across the brook before the attack, when the Emperor renewed his orders that morning.
+- **does not settle**: which two villages; when they had crossed.
+- **bears on**: FORMATIONS.sthilaire.track["2"].act; sthilaire@2; vandamme@2.
+- **status**: read on the page image by a machine reader, 2 January 2027; the same words stand in the status line of C3.9 (`segur1873.p464-465.plan-bernadotte`), read there by another. Not read by a person.

@@ -51,6 +51,20 @@ Object.keys(cov).map(Number).sort((a,b)=>cov[b]-cov[a]).forEach(k=>
     const nOff=Object.values(off).reduce((a,b)=>a+b,0), ok=cas.length===7&&!nOff;
     console.log("  the castle's own ground: "+cas.length+" ranges (want 7), "+(pts.length-nOff)+" of "+pts.length+" points on the village class"+(nOff?"; off it "+JSON.stringify(off):"")+(ok?"  OK":"  BROKEN"));
     if(!ok) process.exitCode=1; }
+  /* January 2027 ("The streams' true courses", step one): on which bank of the Goldbach each village stands (register S22.1, S22.10 to S22.14): Girzikowitz,
+     Puntowitz, Kobelnitz and Telnitz east, Sokolnitz and its castle west; and every building planned for the four, with Menitz's (S22.15), east. The bank is
+     read here from GOLDBACH_M itself, not by world.js's goldbachEast: how often a line due west from the point crosses the brook, its two ends carried
+     on up and down the map (odd: east). The negative control is the line drawn until then, which must fail: it had three of the four on the other bank */
+  { const OLD=[[250,109],[240,160],[212,218],[208,256],[207,297],[211.8,309.8],[212.2,321.4],[213.4,321.9],[213.9,323.2],[213.6,325.4],[212.2,327.4],[212.5,337.7],[213.4,338.5],[217.4,338.9],
+      [217,342.2],[218.2,342.5],[219.8,344.6],[221,349.4],[216.9,357.6],[214,367.8],[212.4,377.9],[214,410],[237,415],[276,415]];
+    const east=(L,p)=>{ const S=[[L[0][0],-1e4]].concat(L,[[L[L.length-1][0],1e4]]); let n=0; for(let i=0;i<S.length-1;i++){ const a=S[i], b=S[i+1]; if((a[1]>p[1])!==(b[1]>p[1])&&a[0]+(p[1]-a[1])*(b[0]-a[0])/(b[1]-a[1])<p[0]) n++; } return n%2===1; };
+    const WANT={Girzikowitz:true,Puntowitz:true,Kobelnitz:true,Sokolnitz:false,Telnitz:true}, at=n=>{ const v=VILLAGES.find(q=>q[0]===n); return [v[1],v[2]]; }, back=q=>[q[0]*GEOREF.MAP_PER_WORLD+GEOREF.WORLD_ORIGIN[0],q[1]*GEOREF.MAP_PER_WORLD+GEOREF.WORLD_ORIGIN[1]];
+    const wrong=L=>Object.keys(WANT).filter(n=>east(L,at(n))!==WANT[n]).concat(east(L,LANDMARK_SITES.castle)?["the Sokolnitz castle"]:[]);
+    const now=wrong(GOLDBACH_M), old=wrong(OLD), E=B.filter(b=>b.R&&/^(Girzikowitz|Puntowitz|Kobelnitz|Telnitz|Menitz)$/.test(b.village)), off=E.filter(b=>!east(GOLDBACH_M,back([b.R.x,b.R.z])));
+    const ok=!now.length&&E.length>50&&!off.length&&old.join()==="Girzikowitz,Kobelnitz,Telnitz";
+    console.log("  the banks of the Goldbach: "+(now.length?"WRONG for "+now.join(", "):"Girzikowitz, Puntowitz, Kobelnitz and Telnitz east, Sokolnitz and its castle west")+"; "+E.length+" buildings and fences of the eastern villages, "+off.length+
+      " across it; the line drawn until January 2027 fails for "+(old.join(", ")||"none")+" (want Girzikowitz, Kobelnitz, Telnitz)"+(ok?"  OK":"  BROKEN"));
+    if(!ok) process.exitCode=1; }
   if(bad) process.exitCode=1; }
 
 /* contours */
@@ -137,6 +151,16 @@ const bedAt=k=>{ const p=P(k); let best=null; for(let i=0;i<GOLDBACH_M.length-1;
   return G.elevM(hAt(best.q[0],best.q[1])); };
 const down=bedAt('kobelnitz')>=bedAt('sokolnitz') && bedAt('sokolnitz')>=bedAt('telnitz');
 console.log("  the Goldbach falls downstream, its bed by Kobelnitz >= by Sokolnitz >= by Telnitz: "+(down?"OK":"BROKEN")+"  ("+['kobelnitz','sokolnitz','telnitz'].map(k=>bedAt(k).toFixed(1)).join(" > ")+" m; the villages' points "+['kobelnitz','sokolnitz','telnitz'].map(k=>mAt(k).toFixed(1)).join(", ")+" m)");
+/* the Goldbach's bed along its whole visible course, every 15 m or so, from the map's north edge to the Menitz mere's shore (January 2027, "The streams' true
+   courses", step one): nowhere more than 5.5 m above its lowest point upstream, the owner's limit (1 January 2027): what the line drawn until then did, read
+   at its own corners; read as here it rose by 9.4 m */
+let bedBad=false;
+{ const on=p=>{ const w=W(p[0],p[1]); return Math.hypot((w[0]-MENI[0])/23,(w[1]-MENI[1])/9)<1; }; let lo=1e9, rise=0, at=null, n=0, first=null, last=null;
+  for(let i=0;i<GOLDBACH_M.length-1;i++){ const a=GOLDBACH_M[i], b=GOLDBACH_M[i+1], k=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*2)); let end=false;
+    for(let s=0;s<k;s++){ const p=[a[0]+(b[0]-a[0])*s/k,a[1]+(b[1]-a[1])*s/k]; if(on(p)){ end=true; break; } const e=G.elevM(hAt(p[0],p[1])); n++; if(first===null) first=e; last=[e,p]; if(e<lo) lo=e; else if(e-lo>rise){ rise=e-lo; at=p; } }
+    if(end) break; }
+  bedBad=!(n>500&&rise<=5.5&&last[1][1]>430);
+  console.log("  the Goldbach's bed from the north edge to the Menitz mere: "+first.toFixed(1)+" to "+last[0].toFixed(1)+" m over "+n+" points, its largest rise against the flow "+rise.toFixed(2)+" m"+(at?" at map "+at.map(v=>v.toFixed(0)).join(","):"")+" (at most 5.5)"+(bedBad?"  BROKEN":"  OK")); }
 /* the relief between the anchors (the final audits' Stage 4, WP-04b; CL-GEO-01's validation line, owner decision 273 (a)): the southern plateau's
    mean, the four profiles' worst, Slapanice and St Anthony's knoll against open elevation data, the twelve sourced anchors at relief-fit.js's
    tolerances, and no false summit by the Pratzeberg (tools/relief-tolerance.js, its values tools/relief-dem.json; nothing fetched). On the relief
@@ -152,14 +176,16 @@ let demBad=0;
    scaleGround draws at each factor, read by groundY. The edge is the drawn one: the mesh's 48 outer vertices under its own matrix.
    groundY is linear on each ground triangle, so its lowest value along a chord of that edge lies at an end or where the chord crosses a
    grid line or a cell's diagonal: found exactly there, and on 2,000 points around the edge as a cross-check. One ice disc and one ring
-   of shore ice per mere, two meres, at 1x, 4x and 10.33x: 12 surfaces. Then the check is shown not vacuous: every surface lifted a
+   of shore ice per mere, at 1x, 4x and 10.33x: 12 surfaces for the two meres, and 18 since January 2027 ("The streams' true courses", step one: the
+   owner's line 6) with the Kobelnitz pond, drawn frozen as they are, held to the same rule: its 48 outer vertices are its outline of 1825 (POND), each on
+   the unit circle of the mesh's own uv, as the meres' are. Then the check is shown not vacuous: every surface lifted a
    further 0.05 units (mereLevel's own margin), at least one must float. */
 let floatBad=0;
 { groundMesh={geometry:groundGeometry()};   /* buildWorld's ground: groundY reads it */
   const MERES=[], scene={add(o){ if(o.userData&&o.userData.mere) MERES.push(o); }};
   waterMeshes.length=0; iceRims.length=0; buildWater(scene);
   const cw=GROUND_W/GROUND_NX, cd=GROUND_D/GROUND_NZ;
-  const nameOf=c=>c===SATS?"Satschan":c===MENI?"Menitz":"the mere at "+c.map(v=>v.toFixed(1)).join(",");
+  const nameOf=c=>c===SATS?"Satschan":c===MENI?"Menitz":c===POND_C?"Kobelnitz":"the mere at "+c.map(v=>v.toFixed(1)).join(",");
   /* the lowest drawn ground on the segment a-b (x, z): every crossing of a grid line in x or z and of a cell's diagonal (fx+fz an
      integer, groundY's split), each read just either side, and the ends */
   function chordLow(a,b){
@@ -170,10 +196,11 @@ let floatBad=0;
       lo=Math.min(lo,groundY(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u)); }));
     return lo;
   }
-  /* the drawn edge: the vertices at local radius 1 under the mesh's matrix, each once (the ring closes on its first vertex), in order */
+  /* the drawn edge: the vertices on the rim of the mesh's own unit circle (uv; the meres' at local radius 1, the same vertices, until the Kobelnitz pond
+     came, whose outline is no circle) under the mesh's matrix, each once (the ring closes on its first vertex), in order */
   function drawnEdge(m){
-    const P=m.geometry.attributes.position, v=new THREE.Vector3(), c=m.userData.mere[0], E=new Map();
-    for(let i=0;i<P.count;i++){ v.fromBufferAttribute(P,i); if(Math.abs(Math.hypot(v.x,v.y)-1)>1e-6) continue;
+    const P=m.geometry.attributes.position, U=m.geometry.attributes.uv, v=new THREE.Vector3(), c=m.userData.mere[0], E=new Map();
+    for(let i=0;i<P.count;i++){ v.fromBufferAttribute(P,i); if(Math.abs(2*Math.hypot(U.getX(i)-0.5,U.getY(i)-0.5)-1)>1e-6) continue;
       v.applyMatrix4(m.matrixWorld); E.set(v.x.toFixed(6)+","+v.z.toFixed(6),[v.x,v.z,Math.atan2(v.z-c[1],v.x-c[0])]); }
     return [...E.values()].sort((p,q)=>p[2]-q[2]);
   }
@@ -194,22 +221,22 @@ let floatBad=0;
     MERES.forEach(m=>{ m.position.y=mereLevel.apply(null,m.userData.mere)+(m.userData.mereLift||0); });
     return out;
   }
-  /* one ice disc (in waterMeshes) and one ring of shore ice (in iceRims, lifted) for each of two meres */
+  /* one ice disc (in waterMeshes) and one ring of shore ice (in iceRims, lifted) for each of the three: the two meres and the Kobelnitz pond */
   const per={}; MERES.forEach(m=>{ const k=nameOf(m.userData.mere[0]), r=per[k]=per[k]||{ice:0,rim:0};
     if(m.userData.mereLift>0&&iceRims.includes(m)) r.rim++; else if(!m.userData.mereLift&&waterMeshes.includes(m)) r.ice++; });
-  const shape=Object.keys(per).length===2&&Object.values(per).every(r=>r.ice===1&&r.rim===1)&&MERES.length===4;
-  if(!shape){ console.log("  ! the meres drawn are not two, each one ice disc and one ring of shore ice: "+JSON.stringify(per)); floatBad++; }
+  const shape=Object.keys(per).sort().join()==="Kobelnitz,Menitz,Satschan"&&Object.values(per).every(r=>r.ice===1&&r.rim===1)&&MERES.length===6;
+  if(!shape){ console.log("  ! the meres drawn are not three (Satschan, Menitz and the Kobelnitz pond), each one ice disc and one ring of shore ice: "+JSON.stringify(per)); floatBad++; }
   const R=measure(0);
   R.forEach(r=>{ if(!r.ok) floatBad++;
     console.log("  mere: "+r.name+" at "+(+r.f.toFixed(2))+"x: level "+r.y.toFixed(3)+", drawn edge "+r.n+" vertices, its lowest drawn ground "+
       r.lo.toFixed(3)+" (2,000 points "+r.dense.toFixed(3)+"), margin "+(r.lo-r.y).toFixed(4)+(r.ok?"  OK":"  FLOATS")); });
-  if(R.length!==12){ console.log("  ! "+R.length+" mere surfaces checked, want 12 (two meres and their shore ice at three factors)"); floatBad++; }
+  if(R.length!==18){ console.log("  ! "+R.length+" mere surfaces checked, want 18 (two meres, the Kobelnitz pond and their shore ice at three factors)"); floatBad++; }
   const C=measure(0.05), nC=C.filter(r=>!r.ok).length;
   console.log("  mere: the check is not vacuous: lifted a further 0.05, "+nC+" of "+C.length+" surfaces would float (want at least 1)");
   if(!nC){ console.log("  ! the mere check cannot fail: lifted a further 0.05, no surface floats"); floatBad++; }
   groundMesh=null;   /* the rest of the suite reads the model, as before */
 }
-if(reliefBad||!order.every(x=>x)||!down||floatBad||demBad) process.exitCode=1;
+if(reliefBad||!order.every(x=>x)||!down||bedBad||floatBad||demBad) process.exitCode=1;
 console.log("  vertical exaggeration (derived): "+G.EXAG.toFixed(1)+"x");
 
 /* --- crop distribution: the field must actually contain all four holdings. Since roadmap step 5 (docs/FINAL_AUDIT.md T-9 (d)) counted on the

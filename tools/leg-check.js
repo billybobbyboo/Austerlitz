@@ -2,7 +2,7 @@
 const fs=require('fs'); const M=require('../_world_mod.js');
 global.W=M.W; global.height=M.height; global.hAt=M.hAt; global.smoothstep=M.smoothstep; global.covAt=M.covAt; global.SATS=M.SATS; global.MENI=M.MENI; global.VILLAGES=M.VILLAGES;
 M.buildCover(); M.buildGrid();
-['covWater','covRoad','covMarsh'].forEach(k=>Object.defineProperty(global,k,{get:()=>M[k]}));
+['covWater','covRoad','covMarsh','covPond'].forEach(k=>Object.defineProperty(global,k,{get:()=>M[k]}));
 eval(fs.readFileSync('data.js','utf8')); eval(fs.readFileSync('_clock.js','utf8'));
 const G=GEOREF, R=p=>[Math.round(p[0]),Math.round(p[1])];
 const off=(k,e,n)=>{ const ll=G.toGeo(...G.GT[k].map); return R(G.toMap(ll[0]+n/111.13, ll[1]+e/(111.32*Math.cos(49.14*Math.PI/180)))); };
