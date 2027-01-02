@@ -82,6 +82,8 @@ The sun is the likely cause. The page asks for nearly what it did in November (e
 fewer in Play), and on the desktop Play is unchanged since then: 144 frames a second, 4.2 ms of script against 4.3. It is not confirmed. **One run of the final build on a cool phone in the shade settles it**; if Play is still slow then, November's build, run beside it
 (`docs/final-stage7-evidence/device/builds/austerlitz-8c0d383e-stage7.html`), tells the phone from the page.
 
+**Answered on 2 January 2027** by two more runs, forwards and in reverse: each speed of Play held 59 frames a second in one of them, and no view was slow in both (`docs/pr17-measure/README.md`).
+
 ## The page published that day, on the desktop
 
 It meets every rule: 830 calls and 2.31 million triangles in the heaviest frame (at most 900 and 2.8 million), no long frame, and no view's script more than 1 ms above step 6's.
