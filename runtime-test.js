@@ -1840,8 +1840,8 @@ try{
     const esc2=x=>esc(x), host=document.getElementById("d-changes"), bad=(t,v,x)=>{ if(e.length<12) e.push(fmtClock(t)+" "+v+": "+x); };
     const unk=id=>{ const f=FORMATIONS[id]; if(f.track) return !!posNow(id)&&knowledgeOf(id)==="unknown"; const L=leavesOf(id,[]).filter(k=>posNow(k)); return L.length>0&&L.every(k=>knowledgeOf(k)==="unknown"); };
     /* since the roadmap of 1 January 2027's PR 6 (F-27, F-21, F-18): seven rows, both sides' in turn from the French, on each side those with words of their own first, among them those the
-       phase's own events name; each row with the minute its move begins, and whether its words are one of the three orders */
-    const ORD=["gqg@3","gqg@7","ahq@3"], plain=ph=>{ const S={fr:[],al:[]}, L=[]; PHASE_LEAD[ph].lead.forEach(k=>EVENTS.find(x=>x.id===k).forms.forEach(id=>{ if(!L.some(q=>q[0]===id)) L.push([id,PHASE_LEAD[ph].lead.indexOf(k)]); }));
+       phase's own events name; each row with the minute its move begins, and whether its words are one of the orders */
+    const ORD=["gqg@0","gqg@3","gqg@7","ahq@0","ahq@3","lich@0","rg_inf@0"], plain=ph=>{ const S={fr:[],al:[]}, L=[]; PHASE_LEAD[ph].lead.forEach(k=>EVENTS.find(x=>x.id===k).forms.forEach(id=>{ if(!L.some(q=>q[0]===id)) L.push([id,PHASE_LEAD[ph].lead.indexOf(k)]); }));
       Object.keys(FORMATIONS).forEach((id,i)=>{ const f=FORMATIONS[id], q=f.track&&f.track[ph]; if(!q) return; let x=q.act||(q.st&&STATUS[q.st]?f.name+" "+STATUS[q.st].label.toLowerCase():null), from=null; if(!x) return;
         const an=anchorList(id).filter(k=>k.ph===ph)[0]; if(an&&an.w&&an.w[0]>PHASES[ph].t0){ from=an.w[0]; x="From "+fmtClock(from)+": "+x; } const l=L.find(k=>k[0]===id);
         S[f.nation==="fr"?"fr":"al"].push({k:[q.act?0:1,l?l[1]:99,i],r:[id,x,from,ORD.includes(id+"@"+ph)]}); });
@@ -1872,7 +1872,7 @@ try{
      formation the reading does not know, 1,208 with its objective, 969 with a known enemy's, 919 dossiers with the coming move of an unknown one, the skeleton's marks of such formations at 169 and 168 clocks,
      Follow turned to an enemy's event before its hour at 56 and 30, and 4 and 5 hidden events that told their story first. Who is known is worked out here from the guarded rule */
   { const c0=clock, v0=commandView, s0=selection, mk=document.createElement, e=[], N={unknown:0,known:0,held:0,order:0,report:0,skel:0,follow:0,opened:0,arrows:0,ahead:0,own:0}; let made=[];
-    const bad=(t,v,x)=>{ if(e.length<14) e.push(fmtClock(t)+" "+v+": "+x); }, T=x=>(x.innerHTML||"")+(x.kids||[]).map(T).join(""), ORD=["gqg@3","gqg@7","ahq@3"], L=LABELS.reading, say=q=>esc(q.replace("%r",EYES.LABEL[commandView]).replace("%c",fmtClock(clock)));
+    const bad=(t,v,x)=>{ if(e.length<14) e.push(fmtClock(t)+" "+v+": "+x); }, T=x=>(x.innerHTML||"")+(x.kids||[]).map(T).join(""), ORD=["gqg@0","gqg@3","gqg@7","ahq@0","ahq@3","lich@0","rg_inf@0"], L=LABELS.reading, say=q=>esc(q.replace("%r",EYES.LABEL[commandView]).replace("%c",fmtClock(clock)));
     const unk=id=>{ const f=FORMATIONS[id]; if(f.track) return !!posNow(id)&&knowledgeOf(id)==="unknown"; const K=leavesOf(id,[]).filter(k=>posNow(k)); return K.length>0&&K.every(k=>knowledgeOf(k)==="unknown"); };
     const ahead=(id,t)=>{ const A=anchorList(id); for(let i=1;i<A.length;i++) if(A[i-1].p&&A[i].p&&A[i].arr>t) return legWindow(A[i-1],A[i])[0]>t?legWindow(A[i-1],A[i])[0]:null; return null; };
     const part=(w,k)=>w.kids.find(x=>x.id==="dpart-"+k), OBJ=/<dt>Objective<\/dt>/, ST=/class="pill st-/, sk=layerOn.skeleton;
@@ -2024,7 +2024,7 @@ try{
                 /* the final audits' Stage 6 (decision 312 (a)): its earlier act and its events' links say the reading's sentence too */
                 const pm=hf.match(/<li class="past"><b>[^<]*<\/b><span>([\s\S]*?)<\/span><\/li>/); if(pm&&pm[1]!=="No earlier action recorded."&&pm[1]!==U) throw new Error(cv+" "+fmtClock(t)+": "+id+"'s earlier act shown: "+pm[1].slice(0,60));
                 if(nLinks) throw new Error(cv+" "+fmtClock(t)+": "+id+"'s events' links shown ("+nLinks+")"); nP++; if(liveEvents(clock).some(x=>x.e.forms.indexOf(id)>=0)) nE++; }
-              else { nK++; if(hc.indexOf("<dt>"+esc(ACT_NOW(id,textPhase(id,clock)).row)+"</dt><dd>"+esc(["gqg@3","gqg@7","ahq@3"].includes(id+"@"+s2.actPhase)?LABELS.reading.order:s2.act))<0) throw new Error(cv+" "+fmtClock(t)+": "+id+" known, but its act withheld"); } }); } });
+              else { nK++; if(hc.indexOf("<dt>"+esc(ACT_NOW(id,textPhase(id,clock)).row)+"</dt><dd>"+esc(["gqg@0","gqg@3","gqg@7","ahq@0","ahq@3","lich@0","rg_inf@0"].includes(id+"@"+s2.actPhase)?LABELS.reading.order:s2.act))<0) throw new Error(cv+" "+fmtClock(t)+": "+id+" known, but its act withheld"); } }); } });
       } finally { document.createElement=mk; setCommandView("none"); }
       if(!nH||!nK||!nE) throw new Error(nH+" hidden, "+nK+" known, "+nE+" hidden in a live event: a case never met");
       /* decision 312 (a): the sources sheet says what the reading does not filter */

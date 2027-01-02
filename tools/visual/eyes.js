@@ -56,7 +56,7 @@ const LIB=`window.__we=(function(){
   function want(){ var ph=phaseAt(clock), S={fr:[],al:[]}, o=[], lead=[]; PHASE_LEAD[ph].lead.forEach(function(k,i){ EVENTS.filter(function(e){ return e.id===k; })[0].forms.forEach(function(id){ if(!lead.some(function(q){ return q[0]===id; })) lead.push([id,i]); }); });
       Object.keys(FORMATIONS).forEach(function(id,i){ var f=FORMATIONS[id], e=f.track&&f.track[ph]; if(!e) return;
       var t=e.act||(e.st&&STATUS[e.st]?f.name+" "+STATUS[e.st].label.toLowerCase():null), sd=f.nation==="fr"?"fr":"al", foe=commandView!=="none"&&sd!==commandView, held=false; if(!t) return; var a=anchorList(id).filter(function(q){ return q.ph===ph; })[0];
-      if(a&&a.w&&a.w[0]>PHASES[ph].t0){ t="From "+fmtClock(a.w[0])+": "+t; held=foe&&clock<a.w[0]; } if(foe&&["gqg@3","gqg@7","ahq@3"].indexOf(id+"@"+ph)>=0) held=true; var l=lead.filter(function(q){ return q[0]===id; })[0];
+      if(a&&a.w&&a.w[0]>PHASES[ph].t0){ t="From "+fmtClock(a.w[0])+": "+t; held=foe&&clock<a.w[0]; } if(foe&&["gqg@0","gqg@3","gqg@7","ahq@0","ahq@3","lich@0","rg_inf@0"].indexOf(id+"@"+ph)>=0) held=true; var l=lead.filter(function(q){ return q[0]===id; })[0];
       S[sd].push({id:id,t:t,held:held,k:[e.act?0:1,l?l[1]:99,i]}); }); ["fr","al"].forEach(function(s){ S[s].sort(function(x,y){ return x.k[0]-y.k[0]||x.k[1]-y.k[1]||x.k[2]-y.k[2]; }); });
       while(o.length<7&&(S.fr.length||S.al.length)) ["fr","al"].forEach(function(s){ if(S[s].length&&o.length<7) o.push(S[s].shift()); }); return o; }
   var SAY={fr:"Napoleon's headquarters",al:"Allied headquarters"};
@@ -123,7 +123,7 @@ async function opened(p){ const o={};
       return {drawn:true,had:had,hidden:__we.hidden(ev),gone:!__we.labels().includes("hq-forward"),said:lm.textContent,names:!short||lm.textContent.indexOf(short)>=0||lm.textContent.indexOf(ev.n)>=0}; });
   await p.evaluate(()=>{ setCommandView("none"); select(null,null); }); return o; }
 /* the cards and the full dossiers, in the drawer as a visitor has them */
-async function cards(p){ return p.evaluate(()=>{ const o={n:0,unknown:0,orders:0,bad:[],eyes:null,own:{}}, add=s=>{ if(o.bad.length<20) o.bad.push(s); }, B=document.getElementById("drawer-body"), P=document.getElementById("d-own"), ORD=["gqg@3","gqg@7","ahq@3"]; if(mode!=="terrain") setMode("terrain");
+async function cards(p){ return p.evaluate(()=>{ const o={n:0,unknown:0,orders:0,bad:[],eyes:null,own:{}}, add=s=>{ if(o.bad.length<20) o.bad.push(s); }, B=document.getElementById("drawer-body"), P=document.getElementById("d-own"), ORD=["gqg@0","gqg@3","gqg@7","ahq@0","ahq@3","lich@0","rg_inf@0"]; if(mode!=="terrain") setMode("terrain");
     const text=x=>x?x.textContent:"", dts=x=>[].map.call(x?x.querySelectorAll("dt"):[],d=>d.textContent), pills=()=>[].map.call(B.querySelectorAll(".pillrow .pill"),q=>q.textContent), order="Its orders are not shown under this reading.";
     o.own.none=P.getClientRects().length>0;
     for(const v of ["al","fr"]){ setCommandView(v); o.own[v]=P.textContent; PHASES.forEach(ph=>{ setClock(ph.t0,{camera:false,instant:true,force:true}); const at=v+" "+fmtClock(clock)+" ";
