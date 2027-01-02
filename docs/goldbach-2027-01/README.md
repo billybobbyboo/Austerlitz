@@ -47,7 +47,7 @@ Three rules of the model changed with it. The two finer waves of the ground's un
 | the Santon (296 m) | 295.9 m | 291.5 m | 295.7 m |
 | the valley against GLO-90, 731 points: root mean square; points off by more than 20 m | 12.2 m; 92 | 10.8 m; 41 | 8.8 m; 30 |
 | the audit's 300 m grid over the centre, 897 cells: median, largest | 10.3, 48.5 m | | 9.3, under 50 m |
-| ground changed by more than 5 m, more than 10 m | | about 14 km² | 17 km², 7.5 km² |
+| ground changed by more than 5 m, more than 10 m | | about 14 km² | 17 km², 7.6 km² |
 
 More ground moves with the fit than without it, because the valley moves with its brook. Every tolerance line of `terrain-test.js` holds; the southern plateau, the four profiles, the knoll and Slapanice are as they were.
 
