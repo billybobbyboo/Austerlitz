@@ -2,7 +2,7 @@
 
 ## 2027-01 · The Goldbach on its true course, and the Kobelnitz pond ("The streams' true courses", step one; a data task)
 
-**Status: #149.** It starts from `main` with #147 merged (`5863793`); `main` with #148 (`7181895`) is merged in. The owner's eight decisions of 1 January 2027, under the table of section 12 of `docs/streams-evidence/README.md`; nothing of step two (the side brooks) or of the Littawa. The evidence is `docs/goldbach-2027-01/` (its README has each table in full), the readings register section S22 and the new S23. **Every reading was made by a machine reader; for 1805 the course is an inference**, strong for the banks, weaker for each bend.
+**Status: #149.** It starts from `main` with #147 merged (`5863793`); `main` with #148 and #151 (`28893de`) is merged in. The owner's eight decisions of 1 January 2027, under the table of section 12 of `docs/streams-evidence/README.md`; nothing of step two (the side brooks) or of the Littawa. The evidence is `docs/goldbach-2027-01/` (its README has each table in full), the readings register section S22 and the new S23. **Every reading was made by a machine reader; for 1805 the course is an inference**, strong for the banks, weaker for each bend.
 
 **What a visitor sees.** The Goldbach comes in from the north edge west of the Santon, winds past Girzikowitz, Puntowitz and Kobelnitz on their west and past Telnitz's north-west, and ends at the Menitz mere instead of the Satschan mere. Those four villages stand east of it, Sokolnitz and its castle west, as on the maps of 1764-83 and 1825-26; until now three of the four stood on the wrong bank. West of Kobelnitz lies its pond, frozen.
 
@@ -51,6 +51,19 @@
 - **Implementation choices**: the joints; the pond's ice, which on the landscape ends inside the outline by 46 m at the median and 138 at most; the bed by Telnitz and Menitz 3 to 6 m above the elevation data, because the Menitz mere is drawn about 7 m too high; the hills north of map y 80, never fitted.
 
 **Build**: `austerlitz-command-map.html` 3,646,971 bytes, md5 `12ffd4f17f721f48c7e4800ce176883c`; `check:baseline` moved to it, `check:data`'s reference to `archive/goldbach-12ffd4f1.html`. Pictures before and after: `docs/goldbach-2027-01/fig/`.
+
+## 2027-01 · The map against everything else online: a competitor audit and a forecast (documents only)
+
+**Status: #151.** It starts from `main` with #148 merged (`7181895`). Only `docs/competitors-2027-01/` (new: `README.md`, `catalogue.md`, `side-by-side.jpg`) and this entry are added; the page, its sources, the tests and every recorded number are as they were. **Nothing is decided and nothing is proposed as a pull request.** The owner asked on 2 January 2027 for an audit of every online product like this one, a comparison, and a forecast of the map once the two roadmaps of `docs/ui-ux-audit-2026-12-31-dcf01b4/` are done.
+
+- **The map is no longer alone.** Eleven other interactive reconstructions of Austerlitz were seen working in a browser, a twelfth would not run here; most appeared or were updated in the last three months of 2026.
+- **Where it leads**: evidence, command, both plans, a dossier for every formation. In no other Austerlitz reconstruction found: what each headquarters could know by the minute. That it labels uncertainty is no longer its alone: Battle Replay, Battle Atlas and kassen-map.jp do so too.
+- **Where it trails**: the picture, the first five minutes, sound, units below the brigade, and the ground.
+- **The gap in neither roadmap**: the relief is a fitted model, by the sources sheet's own account up to about 50 m from today's elevation data over the battle's centre, where the strongest rivals build on that data directly. The Goldbach and the Kobelnitz pond are #149's.
+- **The forecast** (a judgement, not a measurement): evidence unchanged, the first five minutes and the picture clearly better, the whole by 15 to 20 per cent; then ahead as a checkable reconstruction of this battle, still beaten on beauty, sound, unit detail and breadth.
+- **Verified**: the strongest rivals opened in a browser and photographed; Battle Replay's data counted (6,926 positions, 6,114 of them "estimated"; 61 of 71 events cite Stutterheim); this map's own figures counted in `data.js` and `docs/step4-evidence/inventory.json`.
+- **Uncertain**: "every source" was not reachable (Reddit, itch.io, Gallica, Britannica and others blocked the readers in whole or part); paid apps, games and headsets were not run; no real graphics card or phone; no rival's positions were checked against primary sources; the scores are one reader's.
+- **Build**: unchanged, byte for byte `main`'s: `austerlitz-command-map.html` 3,612,205 bytes, md5 `85d93814c4f232722ce6d8c8269ca233`. The full visual check is not needed.
 
 ## 2027-01 · Four more texts that gave away an order: the words of 04:00 under "Whose eyes?"
 
