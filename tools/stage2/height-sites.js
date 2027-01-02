@@ -120,7 +120,7 @@ const CLASS={
      arrows' cap, each casing's two edges draped on the drawn ground and projected, and the ribbons laid again on it; the self-test's checks of
      both (its eye at Puntowitz on the drawn ground, a strip's breadth on screen at its lift, the outlines' bands projected at their lift) */
   "app.js:outlineReach":"presentation","app.js:capFactors > len":"presentation","app.js:ribbonRelayout":"presentation",
-  "app.js:arrowChecks":"test","app.js:arrowChecks > lowView":"test","app.js:arrowChecks > clear":"test","app.js:arrowChecks > behindView":"test","app.js:arrowChecks > sp2":"test",
+  "app.js:arrowChecks":"test","app.js:arrowChecks > lowView":"test","app.js:arrowChecks > clear":"test","app.js:arrowChecks > selfHid":"test","app.js:arrowChecks > behindView":"test","app.js:arrowChecks > sp2":"test",
   "app.js:kitDayChecks > hiddenFrom":"test","app.js:kitDayChecks > sp":"test",
   /* Stage 8, implementation PR 8E (decision 244 (a)): the slopes of the drawn ground under each animated man's or horse's feet (chords ahead
      and behind, fore and hind), which the gait's hook plants the feet on */

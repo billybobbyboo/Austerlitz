@@ -2,7 +2,7 @@
 
 ## 2027-01 · The real ground, with the streams and the meres on it (a data task)
 
-**Status: #152.** It stands on #149 (`b3853b1`, with `main`'s #150), which goes in first. The owner's word of 2 January 2027: "do the elevation"; "Yes, all together" (the Littawa and the side brooks onto the courses read in #146, in the same pull request: this replaces "the Littawa stays schematic for now"); "Let the ground shape them" (the Satschan and Menitz meres). The report is `docs/ground-2027-01/README.md`; the readings are register section S24. **Every reading and measurement was made by a machine; it is today's ground, not 1805's.**
+**Status: #152.** It was built on #149, since merged; `main` with it (`966ac53`) is merged in. The owner's word of 2 January 2027: "do the elevation"; "Yes, all together" (the Littawa and the side brooks onto the courses read in #146, in the same pull request: this replaces "the Littawa stays schematic for now"); "Let the ground shape them" (the Satschan and Menitz meres). The report is `docs/ground-2027-01/README.md`; the readings are register section S24. **Every reading and measurement was made by a machine; it is today's ground, not 1805's.**
 
 **What a visitor sees.** Real hills: the wooded heights of the north, which the map did not have, the Pratzen's true shape, and the valleys cut where the brooks run. The Littawa winds from Austerlitz to the Satschan mere; the brooks of Bosenitz and Schlapanitz are there. The two ovals of ice are gone: each mere fills its real hollow, the Menitz mere south of its village with islands in it.
 
@@ -49,7 +49,14 @@ The first self-test on this ground found these, and each is mended in the drawin
   - **Sokolnitz's height** (`tools/relief-dem.js`): 207 m within 5 to 201 within 5. Cause: 207 is the municipality's figure; the laser has 201.0 at the point, the map 201.4. The looser checks of the same place (207 within 6) hold and stay.
   - **the profile from the Pratzeberg to Augezd** against the satellite model GLO-90 (`tools/relief-dem.js`): 20 m to 21, for this profile alone; it reads 20.6. Cause: at the one point GLO-90 has 229 m, the laser 208.1 and this map 208.4. The other three keep 20 (13 at the most).
   - **`redteam.js`, `KNOWN_WARN`**: the acknowledged warning "cavalry mean rate 1.39 is not above infantry 1.65" now reads 1.64. Cause: Kamensky's brigade marches 0.4 km less to its place at nightfall, Langeron's column a little less.
-  - `geo.js` still cites 290 and 207 for the two places, and their cards show those beside the map's own height: a question for the owner.
+- **Six more, on the owner's word of 2 January 2027** ("yes to all six", asked with was, is, cause and a recommendation for each), the numbers GitHub's (Chromium 141) on `c6d942f`, the same in three runs but where said:
+  - **The trees** (`WOODS8E`, `css-test.js`): wood 357 to 354, village 177 to 175, conifers 229 to 227, stream 195 to 214, garden 12 to 6. Cause: none stands on the meres' real ice; the bank scrub follows the redrawn brooks; the redrawn Littawa leaves the château's garden less room (the château is drawn about 630 m from its place, 380 before).
+  - **The figures' feet on slopes** (the self-test's `H_CASES` and `H_OPEN`): 23 groups of counts and 5 bounds, each was and is beside them in `app.js`; for example the men's drawn soles at 4x, 50 of 23,744 poses to 185 (0.8%). Cause: steeper, more uneven land. The Santon's garrison, the one formation that never marches, is no longer posed at full stride; were another formation to stand still all day, the check fails until it is named. Counts that hold stay as they were.
+  - **The labels while the view moves** (`tools/visual/thresholds.js`): JUMPS 256 to 270 (269 in two runs, 270 in one), FLICKER 12 to 15, and 13 lines and 3 twins of `MOTION.VIS`, each was and is beside them. Cause: the cameras ride the real hills. **A small step backwards: about 5% more jumps.**
+  - **The counters on a phone held sideways at 09:00** (`tools/visual/phonemap.js`): 25% of the map to 25.36, for that view alone; it reads 25.35.
+  - **The arrows' edges**: a point where the arrow's own near edge stands in front of its middle, which rolling ground allows, is not judged: 17 of 93 points, 2 of which had failed for it; 76 are judged.
+  - **Two cards' heights** (`geo.js`, register S24.2): `GT.zuran.elev` 290 to 286.7 and `GT.sokolnitz.elev` 207 to 201, with the laser survey named first in `ELEV_SRC` and the older figures kept beside it. Evidence: the survey's own samples, 286.7 m at the barrow's top and 201.0 at Sokolnitz's point. Nothing else reads these two numbers.
+  - The controls, on copies of the page: the arrows' casing laid under the whole fill again, 21 of 22 and 50 of 54 points fail; the slope left out of the feet, 61 faults, and the simple kit given the rich kit's soles, 9. On the page as it is both checks pass.
 - **Verified here**: `npm test`'s nine suites, the height guard, the dead-code check, `check:chronology` (0 errors, 0 findings), `check:baseline`.
 - **To come, on GitHub's pinned browser**: `check:contrast`, `check:selftest` and the full visual check.
 
@@ -58,7 +65,7 @@ The first self-test on this ground found these, and each is mended in the drawin
 - **Historical**: everything above for 1805: the heights, every course, both meres' sizes and levels, the dam's place. The motorway, the railways, quarries and levelled fields of today are in the ground, softened.
 - **Implementation choices**: the 50 m step; the beds' depth and width; the dam's height; the beds under the ice; the churchyard's ground; the land cover's rule (on it meadow falls from 7.9% of the frame to 3.5).
 
-**Build**: `austerlitz-command-map.html` 3,840,431 bytes, md5 `5d943f811436218915be17d97336c9d1`; `check:baseline` moved to it, `check:data`'s reference to `archive/real-ground-5d943f81.html`. Pictures before and after: `docs/ground-2027-01/fig/`.
+**Build**: `austerlitz-command-map.html` 3,844,692 bytes, md5 `8e762f9f51f658d32303a255cc123a87`; `check:baseline` moved to it, `check:data`'s reference to `archive/real-ground-8e762f9f.html` (`real-ground-5d943f81.html`, the build before the last six numbers, stays beside it). Pictures before and after: `docs/ground-2027-01/fig/`.
 
 ## 2027-01 · The Goldbach on its true course, and the Kobelnitz pond ("The streams' true courses", step one; a data task)
 

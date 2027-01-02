@@ -68,7 +68,7 @@ var GEOREF = (function(){
      approx: position derived rather than surveyed.                         */
   var GT = {
     telnitz:     {n:"Telnitz",     cz:"Telnice",          lat:49.101969, lon:16.717850, kind:"v", elev:195},
-    sokolnitz:   {n:"Sokolnitz",   cz:"Sokolnice",        lat:49.114020, lon:16.721665, kind:"v", elev:207},
+    sokolnitz:   {n:"Sokolnitz",   cz:"Sokolnice",        lat:49.114020, lon:16.721665, kind:"v", elev:201},
     kobelnitz:   {n:"Kobelnitz",   cz:"Kobylnice",        lat:49.138134, lon:16.731930, kind:"v", elev:211},
     puntowitz:   {n:"Puntowitz",   cz:"Ponětovice",       lat:49.152257, lon:16.742391, kind:"v"},
     schlapanitz: {n:"Schlapanitz", cz:"Šlapanice",        lat:49.168729, lon:16.727418, kind:"v"},
@@ -92,7 +92,7 @@ var GEOREF = (function(){
     kowalowitz:  {n:"Kowalowitz",  cz:"Kovalovice",       lat:49.204721, lon:16.819140, kind:"v", offmap:true},
     pratzeberg:  {n:"Pratzeberg",  cz:"Pracký kopec",     lat:49.128006, lon:16.763427, kind:"s", elev:324},
     vinohrady:   {n:"Stare Vinohrady", cz:"Staré vinohrady", lat:49.148292, lon:16.785864, kind:"s", elev:294},
-    zuran:       {n:"Zuran",       cz:"Žuráň",            lat:49.179365, lon:16.738880, kind:"s", elev:290},
+    zuran:       {n:"Zuran",       cz:"Žuráň",            lat:49.179365, lon:16.738880, kind:"s", elev:286.7},
     santon:      {n:"Santon",      cz:"Santon",           lat:49.188258, lon:16.763559, kind:"s", elev:296},
     vinocol:     {n:"col south of Stare Vinohrady", cz:"", lat:49.132778, lon:16.786944, kind:"x", note:"PeakVisor key col of Staré vinohrady"},
     /* derived positions, not surveyed (the post house since Stage 8's follow-up 8K: a surveyed building, its identity in 1805 inferred) */
@@ -107,10 +107,10 @@ var GEOREF = (function(){
   var ELEV_SRC = {
     pratzeberg:"324 m official (turistika.cz); 333 m DEM (PeakVisor), prominence 74 m",
     vinohrady:"294 m DEM (PeakVisor), prominence 21 m",
-    zuran:"286 m official (turistika.cz); 293 m DEM (PeakVisor)",
+    zuran:"286.7 m on the barrow's top, the laser survey of today's ground (DMR 5G, ČÚZK); 286 m official (turistika.cz); 293 m DEM (PeakVisor)",
     santon:"296 m (turistika.cz; PeakVisor), slopes 245-296 m (Šlapanice municipal study)",
     bosenitz:"257 m (Tvarožná municipality)",
-    sokolnitz:"207 m (Sokolnice municipality)",
+    sokolnitz:"201 m, the laser survey of today's ground (DMR 5G, ČÚZK); 207 m (Sokolnice municipality)",
     kobelnitz:"211 m (Kobylnice municipality, ČÚZK)",
     telnitz:"195 m (turistika.cz, Telnice)",
     augezd:"195 m (Újezd u Brna municipal infobox)",

@@ -13963,12 +13963,19 @@ var AUSTERLITZ_DEBUG=(function(){
     /* (3) hidden by the drawn ground alone, judged at the canvas's own size (a low eye sees the ribbons at a grazing angle: at a third of it
        they are threads) */
     var W0=Math.round(cw), H0=Math.round(chh), rt=new THREE.WebGLRenderTarget(W0,H0), rtD=new THREE.WebGLRenderTarget(W0,H0), buf=new Uint8Array(W0*H0*4), bufD=new Uint8Array(W0*H0*4);
-    var dmat=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}), O={hid:0,hidDrawn:[],vis:0,visGone:[],front:0,frontGone:0,amb:0,thin:0,views:[],casN:0,casUnder:[],casPx:0}, bufC=new Uint8Array(W0*H0*4);
+    var dmat=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}), O={hid:0,hidDrawn:[],vis:0,visGone:[],front:0,frontGone:0,amb:0,thin:0,views:[],casN:0,casUnder:[],casPx:0,casSelf:0}, bufC=new Uint8Array(W0*H0*4);
     function px(x,y,z){ V3.set(x,y,z).project(camera); return [Math.floor((V3.x+1)/2*W0),Math.floor((V3.y+1)/2*H0),V3.z]; }
     /* the ray from the eye to a point: its lowest clearance over the drawn ground, every 0.25 units, but for the first unit (the eye's own
        ground) and the last tenth (the point's own) */
     function clear(x,y,z){ var E=camera.position, dx=x-E.x, dy=y-E.y, dz=z-E.z, L=Math.hypot(dx,dy,dz), n=Math.ceil(L/0.25), lo=1e9;
       for(var i=1;i<n;i++){ var f=i/n; if(L*f<1) continue; if(L*(1-f)<0.1) break; var qx=E.x+dx*f, qy=E.y+dy*f, qz=E.z+dz*f; lo=Math.min(lo,qy-groundY(qx,qz)); } return lo; }
+    /* does the strip itself stand in front of its own centre line at p? On rolling ground its near edge, draped over a rise, can: the sight line from p toward the eye, as far
+       as it lies over the strip (within hw, the casing's half-width, of its curve), dips below the strip's own height there. The casing seen at p is then that edge, not a
+       casing under the fill, and the point is not judged (on the owner's word of 2 January 2027 ("yes to all six"): 2 of 93 points on the real ground, docs/ground-2027-01/README.md) */
+    function selfHid(R,p,y,hw,ly){ var E=camera.position, dx=E.x-p.x, dz=E.z-p.z, D=Math.hypot(dx,dz); if(D<1e-6) return false;
+      var P=R.selfPts||(R.selfPts=R.curve.getSpacedPoints(Math.max(8,Math.ceil(R.len*4))));
+      for(var s=0.1;s<D;s+=0.1){ var qx=p.x+dx*s/D, qz=p.z+dz*s/D, near=1e9; for(var k=0;k<P.length;k++) near=Math.min(near,Math.hypot(P[k].x-qx,P[k].z-qz));
+        if(near>hw) return false; if(groundY(qx,qz)+ly>y+(E.y-y)*s/D) return true; } return false; }
     function unpack(b,i){ return (b[i]/255/16777216+b[i+1]/255/65536+b[i+2]/255/256+b[i+3]/255)*255/256; }   /* three's unpackRGBAToDepth */
     function viewZ(dd){ return camera.near*camera.far/((camera.far-camera.near)*dd-camera.far); }
     [[510,"eye"],[590,"low"],[720,"behind"]].forEach(function(c){ if(!at(c[0],c[1])) { O.views.push(c[1]+": not entered"); return; } arrowCap();
@@ -14016,7 +14023,8 @@ var AUSTERLITZ_DEBUG=(function(){
           for(var dy=-1;dy<=1;dy++) for(var dx=-1;dx<=1;dx++){ var i5=((q[1]+dy)*W0+q[0]+dx)*4; if(buf[i5]>128&&buf[i5+1]>128&&buf[i5+2]>128) lit3=true; }
           if(c0<-0.5){ O.hid++; if(lit) O.hidDrawn.push(R.role+" at "+fmtClock(c[0])+" from "+c[1]+" (u "+u.toFixed(2)+")"); }
           else if(c0>0.5){ O.vis++; if(!lit3) O.visGone.push(R.role+" at "+fmtClock(c[0])+" from "+c[1]+" (u "+u.toFixed(2)+")");
-            if(cas){ O.casN++; if(bufC[i4]>128) O.casUnder.push("at "+fmtClock(c[0])+" from "+c[1]+" (u "+u.toFixed(2)+")"); }
+            if(cas&&selfHid(R,p,y,hwF*1.34,ly)) O.casSelf++;
+            else if(cas){ O.casN++; if(bufC[i4]>128) O.casUnder.push("at "+fmtClock(c[0])+" from "+c[1]+" (u "+u.toFixed(2)+")"); }
             var zs=-viewZ(unpack(bufD,i4)); if(zs<d-0.5){ O.front++; if(!lit3) O.frontGone++; } }
           else O.amb++; } });
       mats.forEach(function(m){ m[0].color.copy(m[1]); m[0].opacity=m[2]; });
@@ -14028,7 +14036,7 @@ var AUSTERLITZ_DEBUG=(function(){
       O.views.join("; ")+": "+O.hid+" points hidden by the ground ("+O.hidDrawn.length+" drawn"+(O.hidDrawn.length?": "+O.hidDrawn.slice(0,3).join("; "):"")+"), "+O.vis+" in sight ("+O.visGone.length+" not drawn"+(O.visGone.length?": "+O.visGone.slice(0,3).join("; "):"")+
       "), of them "+O.front+" behind a figure, a wood or a building ("+O.frontGone+" not drawn); "+O.amb+" within 0.5 units of the ground's edge and "+O.thin+" under 5 px across on screen, not judged"+
       (fct<2?" (at 1x the ribbons, lifted 1.6-2.4 units, stand over the true relief: a point hidden is not required)":"")+
-      "; the movement arrows' casings drawn alone: "+O.casPx+" px, a border: at "+O.casN+" points of their centre lines in sight "+(O.casUnder.length?O.casUnder.length+" UNDER THE FILL ("+O.casUnder.slice(0,3).join("; ")+")":"none under the fill"));
+      "; the movement arrows' casings drawn alone: "+O.casPx+" px, a border: at "+O.casN+" points of their centre lines in sight "+(O.casUnder.length?O.casUnder.length+" UNDER THE FILL ("+O.casUnder.slice(0,3).join("; ")+")":"none under the fill")+", and "+O.casSelf+" where the arrow's own near edge stands in front of its middle, not judged");
     layerOn.arrows=k0.lay; applyOverlayOpacity();
     setCommandView(k0.cv); setClock(k0.clock,{instant:true,force:true,camera:false}); finishTween(); if(mode!==k0.md) setMode(k0.md);
     landCam.position.copy(k0.pos); orbitTarget.copy(k0.tgt); landCam.lookAt(orbitTarget); freeCam=k0.fc; syncViewOffset(true); settle(2,true);
@@ -16479,7 +16487,10 @@ var AUSTERLITZ_DEBUG=(function(){
            (8F's prerequisite 2: the largest measured on its build, fresh, rounded up to the next half H_TOL: the men's planted edges 2.08 and 2.13
            at 4x and 10.33x, their drawn soles 3.19 and 3.18, the horses' edges 1.94 and 2.42, their drawn soles 2.13 and 2.59; docs/STAGE8_SPEC.md
            section 18) */
-        var H_OPEN={edges:{men:{4:2.5, "10.33":2.5}, horses:{4:2.5, "10.33":2.5}}, drawn:{men:{4:3.5, "10.33":3.5}, horses:{4:3, "10.33":3}}};
+        /* the real ground (docs/ground-2027-01/README.md): five bounds moved, on the owner's word of 2 January 2027 ("yes to all six"), each the largest measured, rounded up to the
+           next half H_TOL as before: the men's planted edges at 10.33x 2.5 to 3 (2.72: the Combined Grenadiers at 09:05), the horses' edges 2.5 to 3.5 at both factors (3.34
+           and 3.40) and their drawn soles at 4x 3 to 4.5 (4.25) and at 10.33x 3 to 3.5 (3.40): a mounted officer of the Allied headquarters */
+        var H_OPEN={edges:{men:{4:2.5, "10.33":3}, horses:{4:3.5, "10.33":3.5}}, drawn:{men:{4:3.5, "10.33":3.5}, horses:{4:4.5, "10.33":3.5}}};
         /* and the cases themselves: the poses found beyond H_TOL on the prerequisite's build, by factor, men or horses, the edges or the drawn
            soles, fresh or in motion and the level (every other: none). No more may be beyond H_TOL than were found, with a margin of a tenth (at
            least two poses); where none was found, none. A bound on the worst alone admitted 8E's soles back on the simple kit (mutate-8e.js's
@@ -16509,18 +16520,25 @@ var AUSTERLITZ_DEBUG=(function(){
            19 to 26; 4x horses edges 35 to 36 (both kits), drawn rich 33 to 34, simple 32 to 33; 10.33x men drawn rich 33 to 47, simple 23 to 34,
            edges rich 32 to 37, simple 19 to 21. Every case added is Dokhturov's or Kienmayer's at the Satschan shore, each within its group's
            proposed bound (tools/final-stage6/gait-cases.js; docs/final-stage6-evidence/wp10/gait-cases.json); H_TOL and every bound unchanged */
-        var H_CASES={"4|men|edges|fresh|rich":43, "4|men|edges|fresh|simple":22, "4|men|drawn|fresh|rich":50, "4|men|drawn|fresh|simple":26,
-          "4|men|edges|motion|rich":20, "4|men|drawn|motion|rich":21,
-          "4|horses|edges|fresh|rich":36, "4|horses|edges|fresh|simple":36, "4|horses|drawn|fresh|rich":34, "4|horses|drawn|fresh|simple":33, "4|horses|drawn|motion|rich":4,   /* 1 to 4 on the owner's word of 24 December 2026: below */
-          "4|horses|edges|motion|rich":3,
-          "10.33|men|edges|fresh|rich":37, "10.33|men|edges|fresh|simple":21, "10.33|men|drawn|fresh|rich":47, "10.33|men|drawn|fresh|simple":34, "10.33|men|drawn|motion|rich":19,
-          "10.33|men|edges|motion|rich":12,
+        /* the real ground (docs/ground-2027-01/README.md): 23 groups at this build's own counts, on the owner's word of 2 January 2027 ("yes to all six"): the ground is steeper and
+           more uneven. Was and is, at 4x: men edges fresh rich 43 to 160, simple 22 to 138, in motion rich 20 to 40, simple none to 1; drawn fresh rich 50 to 185, simple 26 to
+           169, in motion rich 21 to 45, simple 1 to 5; horses edges in motion rich 3 to 10, simple none to 37; drawn in motion rich 4 to 8, simple none to 42. At 10.33x: men
+           edges fresh rich 37 to 133, simple 21 to 116, in motion rich 12 to 41, simple none to 1; drawn fresh rich 47 to 181, simple 34 to 191, in motion rich 19 to 50, simple
+           1 to 4; horses edges in motion rich 9 to 15, simple none to 30; drawn in motion simple none to 32. A formation that never marches (hStill: the Santon's garrison, on
+           the steepest hill of the field) is not posed in the fresh part: the gait never animates it. The other groups hold and keep their counts */
+        var H_CASES={"4|men|edges|fresh|rich":160, "4|men|edges|fresh|simple":138, "4|men|drawn|fresh|rich":185, "4|men|drawn|fresh|simple":169,
+          "4|men|edges|motion|rich":40, "4|men|drawn|motion|rich":45, "4|men|edges|motion|simple":1, "10.33|men|edges|motion|simple":1,
+          "4|horses|edges|motion|simple":37, "4|horses|drawn|motion|simple":42, "10.33|horses|edges|motion|simple":30, "10.33|horses|drawn|motion|simple":32,
+          "4|horses|edges|fresh|rich":36, "4|horses|edges|fresh|simple":36, "4|horses|drawn|fresh|rich":34, "4|horses|drawn|fresh|simple":33, "4|horses|drawn|motion|rich":8,   /* 1 to 4 on the owner's word of 24 December 2026: below */
+          "4|horses|edges|motion|rich":10,
+          "10.33|men|edges|fresh|rich":133, "10.33|men|edges|fresh|simple":116, "10.33|men|drawn|fresh|rich":181, "10.33|men|drawn|fresh|simple":191, "10.33|men|drawn|motion|rich":50,
+          "10.33|men|edges|motion|rich":41,
           /* the final audits' Stage 4, WP-04b (owner decision 295 (a), 7 November 2026, extending 293 (a)): the simple kit in motion at 4x and
              10.33x, none to 1 each: CI's check:visual on 0d7212d found 1 pose beyond H_TOL in each (Drouet's division, #20, at 08:46 playing; at
              10.33x 0.0927 against 0.0774, its proposed bound 0.2711), where every earlier run measured it within (0.0742): the motion block's
              sample is not the same from run to run (4,188 to 4,304 poses judged), and the refit lowered Drouet's ground there by 15 m and
              steepened it (3.6 to 4.8 degrees within 2 units, tools/final-stage4-wp04b/gait-ground.js); H_TOL and every bound unchanged */
-          "4|men|drawn|motion|simple":1, "10.33|men|drawn|motion|simple":1,
+          "4|men|drawn|motion|simple":5, "10.33|men|drawn|motion|simple":4,
           /* the data task on the four positions (24 December 2026; the owner's word of that day, "Yep go for it", as decision 316): horses, the drawn soles, in
              motion, rich, at 4x, 1 to 4, the build's own count: with Vandamme's camp corrected his division has marched another distance by 13:59, and one
              mounted officer's phase there puts a hoof 0.0326 from the ground against 0.03, counted playing and paused, beside the headquarters' two; H_TOL and
@@ -16529,7 +16547,7 @@ var AUSTERLITZ_DEBUG=(function(){
              meres' build merged, the facings turn halted blocks to their enemy (Napoleon's headquarters among them), their horses across other creases of the
              ground; four fresh groups at 10.33x re-baselined at the merged build's counts, every case within its group's proposed bound, H_TOL and every
              bound unchanged: horses edges rich 38 to 49, simple 38 to 49, drawn rich 40 to 47, simple 38 to 46 */
-          "10.33|horses|edges|fresh|rich":49, "10.33|horses|edges|fresh|simple":49, "10.33|horses|edges|motion|rich":9, "10.33|horses|drawn|fresh|rich":47,
+          "10.33|horses|edges|fresh|rich":49, "10.33|horses|edges|fresh|simple":49, "10.33|horses|edges|motion|rich":15, "10.33|horses|drawn|fresh|rich":47,
           "10.33|horses|drawn|fresh|simple":46, "10.33|horses|drawn|motion|rich":13};
         function hSoles(g,horse){ var c=hSolC.get(g); if(c) return c; var P=g.attributes.position, K=g.attributes.aPart, seen={}, out=[];
           for(var i=0;i<P.count;i++){ var k=Math.round(K.array[i]); if(horse?(k<5||k>8):!(k===1||k===2||k===13||k===14)) continue; var y=P.array[i*3+1]; if(y>0.03) continue;
@@ -16560,10 +16578,14 @@ var AUSTERLITZ_DEBUG=(function(){
         DISPLAY.settings.forEach(function(fct){ setDisplayFactor(fct); var GHh=groundHeights();
           for(var q=0;q<3000;q++){ var qx=-GROUND_W/2+GROUND_W*((q*7919)%3001)/3000, qz=-GROUND_D/2+GROUND_D*((q*104729)%3011)/3010; hLk++;
             if(!Object.is(groundYFast(GHh,qx,qz),groundY(qx,qz))){ hBad.push("the slopes' lookup at "+qx.toFixed(2)+", "+qz.toFixed(2)+" ("+fmtFactor(fct)+"x): "+groundYFast(GHh,qx,qz)+" against the drawn ground's "+groundY(qx,qz)); break; } } });
+        /* the formations whose places never change over the day, read from the data: the gait never animates them, so they are not posed here. One today; another would have to be
+           named here first */
+        var hStill=Object.keys(FORMATIONS).filter(function(id){ var A=anchorList(id); return A.length>0&&!A.some(function(b,i){ return i>0&&Math.hypot(b.p[0]-A[i-1].p[0],b.p[1]-A[i-1].p[1])>0.05; }); });
+        if(hStill.join()!=="santon") hBad.push("the formations that never march: "+(hStill.join(", ")||"none")+", not the Santon's garrison alone");
         /* fresh: both levels, with the slopes the gait draws them with */
         DISPLAY.settings.forEach(function(fct){ setDisplayFactor(fct); if(isTrueScale()) return; var F=fmtFactor(fct);
           [545,640,830].forEach(function(t){ at(t,"terrain","watch"); settle(24,true);
-            shown().forEach(function(id){ var b=units[id].block, G=b.userData.gait, bu=b.userData; if(!G) return;
+            shown().forEach(function(id){ var b=units[id].block, G=b.userData.gait, bu=b.userData; if(!G||hStill.indexOf(id)>=0) return;
               bu.layout(bu.sw,bu.sd,true); b.updateMatrixWorld(true);   /* the slopes as the gait draws a block it animates */
               hMeshes(G).forEach(function(m){ var horse=m.userData.kit.part==="horse", ph=true, step=Math.max(1,Math.floor(m.count/24)), sc=b.scale.x||1, trot=m.userData.anim.uAnimTrot.value;   /* the horse's own gait */
                 [["simple",0],["rich",1]].forEach(function(LV){ var S2=[["drawn",hSoles(LV[1]?m.userData.lod.r:m.userData.lod.s,horse)],["edges",hEdges(horse,LV[1]===1)]];
@@ -16610,7 +16632,7 @@ var AUSTERLITZ_DEBUG=(function(){
           if(s.w>lim+1e-9) hBad.push(F+"x "+P[1]+" "+P[2]+" "+P[3]+" "+P[4]+": "+s.w.toFixed(4)+" ("+s.where+"), beyond "+(lim>TOL+1e-12?"its proposed bound ":"H_TOL ")+lim.toFixed(4));
           if(over>allow) hBad.push(F+"x "+P[1]+" "+P[2]+" "+P[3]+" "+P[4]+": "+over+" poses beyond H_TOL, "+(found?found+" found and kept open (at most "+allow+")":"none kept open")); });
         ["4","10.33"].forEach(function(F){ ["men","horses"].forEach(function(k){ ["edges","drawn"].forEach(function(d){ ["fresh|rich","fresh|simple","motion|rich","motion|simple"].forEach(function(w){ if(!HS[F+"|"+k+"|"+d+"|"+w]) hBad.push(F+"x "+k+" "+d+" "+w.replace("|"," ")+": nothing judged"); }); }); }); });
-        hT.push("the slopes' lookup the drawn ground's at "+hLk+" points; in motion "+hFr+" frames; the level switched along the dolly "+JSON.stringify(hLod)+"; Saint-Hilaire's turn "+hTurn.toFixed(3)+" rad");
+        hT.push("not posed, never marching: "+hStill.join(", ")+"; the slopes' lookup the drawn ground's at "+hLk+" points; in motion "+hFr+" frames; the level switched along the dolly "+JSON.stringify(hLod)+"; Saint-Hilaire's turn "+hTurn.toFixed(3)+" rad");
         if(!(hLod["4 sthilaire"]>0)) hBad.push("in motion the division's level never switched along the dolly"); if(!(hTurn>0.05)) hBad.push("in motion the division never turned");
         ck("the gait on the ground (decision 244 (a); 8F's prerequisite 2): each instance against itself at rest, both levels, at 4x and 10.33x, fresh and in motion (facets, a turn, the level switched, the pause), each kit's own soles planted on 8E's chords: the hook's edges and the soles the kit draws within 0.03 units (4x; in proportion to the relief at 10.33x) in every pose, but for the cases kept open, none beyond its proposed bound and no more of them than were found, every case beyond 0.03 counted with its pixels; the legacy seat and the lift reported; the slopes' lookup the drawn ground's at every factor; at 1x no figure",
           !hBad.length, hT.join("; ")+(hBad.length?"; WRONG ("+hBad.length+" in all"+(hBad.length>6?", the first six":"")+"): "+hBad.slice(0,6).join("; "):""));   /* WP-04b: the number in all (decision 293 (a)'s cause) */
@@ -17035,7 +17057,10 @@ var AUSTERLITZ_DEBUG=(function(){
         /* January 2027, the Goldbach redrawn ("The streams' true courses", step one): village 180 to 177 and stream 205 to 195, on the owner's word of 2 January 2027 ("Go with
            your recommendations for all 3"). Three of Kobelnitz's ten trees stood where its pond now lies, and none is drawn on ice; the bank scrub follows the new course, and that
            of the brook removed (BROOKS[3]) is gone. GitHub's count on 4443b804 (Chromium 141), the same here on that build and on this one */
-        var WOODS8E={wood:357, village:177, conifer:229, edge:205, stream:195, garden:12}, KIT8E={broad:[560,380,560,380], conifer:[62,41], scrub:360};
+        /* the real ground (docs/ground-2027-01/README.md): wood 357 to 354, village 177 to 175, conifer 229 to 227, stream 195 to 214 and garden 12 to 6, on the owner's word of 2 January 2027 ("yes to all six").
+           No tree stands on the two meres' real ice, the bank scrub follows the Littawa and the side brooks on their read courses, and the chateau's garden is smaller where
+           the redrawn Littawa leaves it less room. GitHub's count on c6d942f (Chromium 141), the same in three runs of this ground */
+        var WOODS8E={wood:354, village:175, conifer:227, edge:205, stream:214, garden:6}, KIT8E={broad:[560,380,560,380], conifer:[62,41], scrub:360};
         var dBad=[], kit=treeKit(), tri=function(g){ return (g.index?g.index.count:g.attributes.position.count)/3; }, K={wood:0,village:0,edge:0,stream:0,conifer:0,garden:0};
         world.trees.children.forEach(function(im){ (im.userData.kinds||[]).forEach(function(k){ K[k]++; }); if(im.material.side!==THREE.DoubleSide) dBad.push("a deciduous habit not drawn on both faces"); if(!im.castShadow) dBad.push("a deciduous habit casts no shadow"); });
         world.conifers.children.forEach(function(im){ K.conifer+=(im.userData.kinds||[]).length; });

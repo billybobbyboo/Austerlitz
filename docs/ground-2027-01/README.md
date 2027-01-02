@@ -80,6 +80,19 @@ Measured first, then asked; moved on the owner's word of 2 January 2027 ("Yes to
 | the profile Pratzeberg to Augezd against the satellite model (`tools/relief-dem.js`) | 20 m | 21 m, this profile alone | 20.6 | at the one point the satellite model has 229 m, the laser 208.1, this map 208.4 |
 | the infantry's mean march rate in an acknowledged warning (`redteam.js`) | 1.65 | 1.64 | 1.64 | two marches at nightfall are shorter |
 
+Six more, which GitHub's self-test found, moved on the owner's word of the same day ("yes to all six", asked with was, is, cause and a recommendation for each). The numbers are GitHub's (Chromium 141) on `c6d942f`, the same in three runs but where said:
+
+| what | was | is | cause |
+|---|---|---|---|
+| the trees and bushes (`WOODS8E`) | wood 357, village 177, conifers 229, stream 195, garden 12 | 354, 175, 227, 214, 6 | none stands on the meres' real ice; the bank scrub follows the redrawn brooks; the redrawn Littawa leaves the château's garden less room (the château is drawn about 630 m from its place, 380 before) |
+| the figures' feet on slopes (`H_CASES`, `H_OPEN`) | e.g. 50 of 23,744 poses past the allowance at 4× | 185 (0.8%), at most about 2.5 px | steeper, more uneven land. 23 groups and 5 bounds; the Santon's garrison, which never marches, is no longer posed |
+| the labels while the view moves (`MOTION`) | 256 jumps, 12 flickers | 270, 15 | the cameras ride the real hills: **about 5% more jumps, a small step backwards**. 269 in two runs, 270 in one. 13 of the runs' visibility lines (and 3 twins) recorded again |
+| the counters on a phone held sideways, 09:00 (`COVER_AT`) | 25% of the map | 25.36%, that view alone | the same 14 counters stand slightly otherwise (25.35%) |
+| the arrows' edges | every point in sight judged | not where the arrow's own near edge stands in front of its middle | on rolling ground it can: 2 of 93 points failed for it. 17 of the 93 are now not judged, 76 are |
+| the heights on two cards (`geo.js`) | Zuran "surveyed 290 m", Sokolnitz "207 m" | 286.7 m and 201 m, the survey named, the older figures kept beside | register S24.2 |
+
+The controls, each on a copy of the page: with the arrows' casing under the whole fill the arrows' check fails (21 of 22 points at 1×, 50 of 54 at 4×); with the slope left out of the feet the feet's check fails in 61 ways, and with the simple kit given the rich kit's soles in 9. On the page as it is both pass.
+
 ## 8. Run it again
 
 ```

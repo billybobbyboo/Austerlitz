@@ -8034,7 +8034,7 @@ The heights behind the map's ground since January 2027 (the owner's word of 2 Ja
 - **grade**: A for today's ground, C for 1805. **label**: fact (today's).
 - **settles**: that the heights `geo.js` cites for the Pratzeberg (324 m), the Santon (296), Stare Vinohrady (294), Bosenitz (257), Kobelnitz (211), Telnitz and Augezd (195) agree with the survey to 5 m; that of the Zuran's two (286 m, turistika.cz; 293 m, PeakVisor) the official 286 is right, so that the 290 between them which the fitted model aimed at was 3 to 4 m high; that at Sokolnitz's point the ground lies at 201 m, not at the municipality's 207.
 - **does not settle**: the ground of 1805. The motorway, the railways, quarries and levelled fields are later.
-- **bears on**: ground.js; world.js `height()`, `TERRAIN_LINES`; geo.js GT.zuran and GT.sokolnitz, which are not changed; the limits of `terrain-test.js`, `geo-test.js` and `tools/relief-tolerance.js`.
+- **bears on**: ground.js; world.js `height()`, `TERRAIN_LINES`; geo.js GT.zuran (290 to 286.7 m) and GT.sokolnitz (207 to 201 m) with their source notes, changed on the owner's word of 2 January 2027, so that the two places' cards give the survey's height first; the limits of `terrain-test.js`, `geo-test.js` and `tools/relief-tolerance.js`.
 - **status**: measured by script on the survey's own samples, 2 January 2027. Not checked by a person.
 
 ### S24.3 `dmr5g.meres-hollows`
