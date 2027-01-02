@@ -4,6 +4,7 @@ Writes ground.js (GROUND5G: one grid of heights in metres, MERES: the two southe
   python3 tools/ground/make_ground.py <folder with the two GeoTIFFs of dem/request.json>      needs numpy and Pillow; never run by the build or the tests
 What it does, in order, and nothing else:
  1 the 10 m samples averaged by a Gaussian of 12 m and read every 0.8 world units (50.6 m). Today's ground: motorway, railway and quarries stay in it, softened.
+   Two small steep hills that so wide a step cuts down, the Zuran's barrow and the Santon, keep the laser's own height at their highest point.
  2 each stream of world.js is given a bed that never rises downstream: the lowest ground within 60 m of its line (the readings are good to 15-50 m), made to
    fall, half from above and half from below, 0.6 m deep (a design value), the full width of the brook as drawn, back to the ground as measured 150 m out.
  3 the dam between the meres (ROADS' bank) raised to 0.7 m above the Satschan mere: today's ground is lower there; a dam stood there (Stutterheim; the survey
@@ -44,6 +45,15 @@ def dem(x, z, a=S):
     la, lo = ll(x, z); X = (lo - w0) / dx - .5; Y = (n0 - la) / dy - .5; i = np.clip(np.floor(X).astype(int), 0, nx - 2); j = np.clip(np.floor(Y).astype(int), 0, ny - 2); u, v = X - i, Y - j
     return (a[j, i] * (1 - u) + a[j, i + 1] * u) * (1 - v) + (a[j + 1, i] * (1 - u) + a[j + 1, i + 1] * u) * v
 gx, gz = np.meshgrid(X0 + np.arange(NX) * DX, Z0 + np.arange(NZ) * DZ); H = dem(gx, gz); RAW = H.copy(); rep = {}
+# 1b two small steep hills that the step cuts down keep their measured tops: a smooth rise of 0.7 units (44 m) about the laser's highest point, as high as it takes
+def crs(h, x, z):
+    X, Z = (x - X0) / DX, (z - Z0) / DZ; i, j = int(X), int(Z); t, u = X - i, Z - j
+    w = lambda t: [.5 * (-t ** 3 + 2 * t * t - t), .5 * (3 * t ** 3 - 5 * t * t + 2), .5 * (-3 * t ** 3 + 4 * t * t + t), .5 * (t ** 3 - t * t)]
+    return float(sum(w(u)[b] * w(t)[a] * h[j - 1 + b, i - 1 + a] for a in range(4) for b in range(4)))
+for name in ("zuran", "santon"):
+    x0_, z0_ = next(q[4] for q in g["gt"] if q[0] == name); ax, az = np.meshgrid(x0_ + np.arange(-120, 121, 5) / MU, z0_ + np.arange(-120, 121, 5) / MU); v = dem(ax, az, A); k = np.unravel_index(v.argmax(), v.shape); tx, tz, top = ax[k], az[k], float(v[k])
+    bump = np.exp(-((gx - tx) ** 2 + (gz - tz) ** 2) / (2 * 0.7 ** 2)); was = crs(H, tx, tz); H = H + bump * (top - was) / crs(bump, tx, tz)
+    rep.setdefault("tops", {})[name] = dict(map=[round(tx * 2 + 340, 1), round(tz * 2 + 250, 1)], from_the_surveyed_point_m=round(float(np.hypot(tx - x0_, tz - z0_)) * MU), laser_m=round(top, 1), the_step_left_m=round(was, 1))
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 def seg(l):
     """for every grid point near the line: distance and how far along (units)"""

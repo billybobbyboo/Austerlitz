@@ -1,4 +1,24 @@
 {
+ "tops": {
+  "zuran": {
+   "map": [
+    175.6,
+    132.7
+   ],
+   "from_the_surveyed_point_m": 58,
+   "laser_m": 286.7,
+   "the_step_left_m": 285.1
+  },
+  "santon": {
+   "map": [
+    222.1,
+    86.3
+   ],
+   "from_the_surveyed_point_m": 15,
+   "laser_m": 296.1,
+   "the_step_left_m": 290.8
+  }
+ },
  "beds": {
   "Goldbach": {
    "km": 18.74,
@@ -244,12 +264,12 @@
   "zuran": {
    "sourced_m": 290,
    "laser_10m": 281.8,
-   "drawn": 283.1
+   "drawn": 284.2
   },
   "santon": {
    "sourced_m": 296,
    "laser_10m": 294.7,
-   "drawn": 291.2
+   "drawn": 296.0
   },
   "vinocol": {
    "sourced_m": null,
