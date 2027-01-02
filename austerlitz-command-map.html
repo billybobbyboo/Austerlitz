@@ -1231,6 +1231,23 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
   #firstrun,body.rail-hidden #firstrun{width:min(600px,calc(100vw - 32px));bottom:calc(var(--tb) + 10px);max-height:calc(100vh - var(--tb) - 20px);padding:14px 20px 12px}
   #firstrun .fr-rows{padding-right:2px}
 }
+/* the roadmap of 1 January 2027's PR 5a (F-13; app.js TAB_Q, the same query): a tablet held upright or a half-width window, 721 to 1079 px wide and over 600 px tall. The phase
+   text, the card at the map's lower left as it was, starts folded to one row: the hour and the title. The whole row is its grip, with an arrow at its right; open, the grip is
+   a bar at the card's top that stays in sight while the text scrolls, its arrow turned, and the card is the one it was. --dr: the folded row's height, for the sightline's badge above it */
+@media (min-width:720.02px) and (max-width:1079.98px) and (min-height:600.99px){
+  :root{--dr:78px}
+  .dgrip{display:block;position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;padding:0;border:0;cursor:pointer;background:none}
+  .dgrip span{display:block;position:absolute;right:24px;top:50%;width:9px;height:9px;box-sizing:border-box;border:solid var(--text-muted);border-width:2px 0 0 2px;transform:translateY(-25%) rotate(45deg)}
+  .dgrip:hover span{border-color:var(--text-hi)}
+  .dgrip:focus-visible{outline-offset:-3px}   /* the card clips what stands outside it */
+  body:not(.dsheet-open) .dispatch{box-sizing:border-box;height:var(--dr);max-height:var(--dr);padding:14px 60px 0 18px;overflow:hidden}
+  body:not(.dsheet-open) .dispatch>*:not(.dgrip):not(.clock):not(h2){display:none}
+  body:not(.dsheet-open) .dispatch h2{font-size:var(--t-h2);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.dsheet-open .dispatch{padding-top:0}
+  body.dsheet-open .dgrip{position:sticky;inset:0 auto auto auto;width:calc(100% + 36px);height:28px;margin:0 -18px 2px;background:rgba(var(--scrim-rgb),1)}
+  body.dsheet-open .dgrip span{transform:translateY(-75%) rotate(225deg)}
+  body.pm-study:not(.no-dispatch):not(.drawer-open):not(.dsheet-open) #vsbadge{bottom:calc(var(--tb) + var(--dr) + 22px)}   /* above the folded row, whose title it covered */
+}
 @media (min-width:720.02px) and (max-width:760px) and (min-height:430.02px) and (max-height:600.98px){   /* the narrowest: the north in the one row, 15 px over it until PR 5 */
   .tb-top{column-gap:8px}
   .speeds{gap:3px}
@@ -19636,6 +19653,7 @@ function paintChanges(phIdx){
     }).join("")+(known.length<items.length?'<li><i></i><span>'+esc(readUnknown())+'</span></li>':"")+'</ul>';
 }
 function paintDispatch(ph){
+  dsheetTop();   /* PR 5a: a new phase's text is read from its top */
   document.getElementById("d-clock").textContent=ph.clock;
   document.getElementById("d-title").textContent=ph.title;
   document.getElementById("d-lede").textContent=ph.lede;
@@ -21422,14 +21440,20 @@ var PHONE_Q="(max-width:720px) and (min-height:431px), (max-width:720px) and (po
    rail and the dossier at the sides, the views' framing and Follow stay as they are at these widths. PHONE and SMALL are never both true. The sheet and
    the Menu's tools share the height, so one open folds the other (as the Layers do) */
 var SMALL_Q="(min-width:720.02px) and (max-width:1079.98px) and (min-height:430.02px) and (max-height:600.98px)", SMALL=false;
+/* the roadmap of 1 January 2027's PR 5a (docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md; F-13; the owner's word of 2 January 2027, decision 58 reopened in its default state
+   only): a tablet held upright or a half-width window, 721 to 1079 px wide and taller than the small window (TAB_Q, the query of style.css's block of that name). The phase
+   text stays the card it is at these widths, over the map at its lower left, and starts folded to one row, the hour and the title: open, it stood over the attackers. The row is
+   its grip (setDSheet, the same element); the visitor's choice (TAB_OPEN) holds for the visit, through a smaller or a larger window and back. The tools, the timeline and the
+   rail stay as they are. Of PHONE, SMALL and TAB at most one is true */
+var TAB_Q="(min-width:720.02px) and (max-width:1079.98px) and (min-height:600.99px)", TAB=false, TAB_OPEN=false;
 function syncPhone(){
   function is(q){ return !!(typeof window!=="undefined"&&window.matchMedia&&window.matchMedia(q).matches); }
-  var want=is(PHONE_Q), small=!want&&is(SMALL_Q);
-  if(!want&&!small&&dsheetOpen()&&!shortSheet()) setDSheet(false);   /* Stage 6 (CL-UX-01): the short screen's sheet closed where it no longer applies */
-  if(want===PHONE&&small===SMALL) return;
-  PHONE=want; SMALL=small;
-  if(!want&&!small){ setMenu(false); setDSheet(false); }
-  else if(small&&menuOpen()) setDSheet(false);   /* from the phone's width, where both may stand open */
+  var want=is(PHONE_Q), small=!want&&is(SMALL_Q), tab=!want&&!small&&is(TAB_Q), from=TAB;
+  if(!want&&!small&&!tab&&!TAB&&dsheetOpen()&&!shortSheet()) setDSheet(false);   /* Stage 6 (CL-UX-01): the short screen's sheet closed where it no longer applies */
+  if(want===PHONE&&small===SMALL&&tab===TAB) return;
+  PHONE=want; SMALL=small; TAB=tab;
+  if(!want&&!small){ setMenu(false); setDSheet(tab&&TAB_OPEN); }
+  else if(from||(small&&menuOpen())) setDSheet(false);   /* from the phone's width, where both may stand open; from a tablet's, whose open card is not the sheet's state */
   var a=focusedEl(), vm=document.getElementById("viewmode"), inVm=!!(a&&vm&&vm.contains&&vm.contains(a));
   syncViewmode(); syncInert();
   if(inVm&&a!==focusedEl()) focusTo([a,"menubtn","play"]);   /* SW-5: the switch moved in the DOM drops the focus (the review's item 9) */
@@ -21438,11 +21462,17 @@ function dsheetOpen(){ return document.body.classList.contains("dsheet-open"); }
 /* the final audits' Stage 6, WP-09 (CL-UX-01; decision 305 (a)): the sheet also at 430 px tall or less, not docked, opened by the timeline's "Phase text" */
 var SHORT_Q="(max-height:430px)";
 function shortSheet(){ return !!(typeof window!=="undefined"&&window.matchMedia&&window.matchMedia(SHORT_Q).matches)&&!(typeof docked!=="undefined"&&docked); }
+/* PR 5a: where the reader was in the text (small windows and tablets), kept while it is folded, within one phase: a new phase is read from its top */
+var DS_TOP=0;
+function dsheetTop(){ DS_TOP=0; var d=document.getElementById("dispatch"); if(d&&(SMALL||TAB)) d.scrollTop=0; }
 function setDSheet(open){
-  open=!!open&&(PHONE||SMALL||shortSheet());
+  open=!!open&&(PHONE||SMALL||TAB||shortSheet());
+  var ds=document.getElementById("dispatch"), was=dsheetOpen(), keeps=!!ds&&(SMALL||TAB);
+  if(TAB) TAB_OPEN=open;
+  if(keeps&&was&&!open) DS_TOP=ds.scrollTop||0;
   if(open&&SMALL) setMenu(false,true);   /* PR 5: the grip pressed by a key while the Menu is open */
   var b=document.getElementById("dgrip"), pb=document.getElementById("phasebtn"); document.body.classList.toggle("dsheet-open",open); if(b) b.setAttribute("aria-expanded",String(open)); if(pb) pb.setAttribute("aria-expanded",String(open));
-  if(!open&&SMALL){ var ds=document.getElementById("dispatch"); if(ds) ds.scrollTop=0; }   /* PR 5: folded to its title, whatever was scrolled to */
+  if(keeps&&(!open||!was)) ds.scrollTop=open?DS_TOP:0;   /* PR 5: folded to its title, whatever was scrolled to; PR 5a: opened again where the reader was */
   toastRelayout();   /* Stage 8, 8I: the dispatch sheet raised or folded on a phone */
   if(typeof requestRender==="function") requestRender(2);
 }

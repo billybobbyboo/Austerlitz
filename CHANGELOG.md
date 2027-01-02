@@ -1,5 +1,31 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · The tablet's text folds: on an upright tablet or in a half-width window the attackers stand in the picture
+
+**Status: #157.** It starts from `main` with #154 merged (`813e94a`). PR 5a of `docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md` (F-13), nothing else of it. The owner's word of 2 January 2027: "Yes", to the phase text starting folded there. That reopens decision 58 in its default state only: the text stays a card over the map. **No data changes.**
+
+From 721 to 1079 px wide and over 600 px tall the phase text stood open over the map's left, where the French attack. It now starts as one row of 78 px, the hour and the title.
+
+- **The whole row is a button** (the phone sheet's grip, `#dgrip`), with an arrow at its right. Opened, the text is the card it was, under a bar that stays in sight while it scrolls and folds it again. Mouse, finger, Enter and Space; it says whether it is open.
+- **The choice holds for the visit** (`TAB_OPEN`), through a phone's width, a small window or a wide one, and back.
+- **The reader's place is kept** while the text is folded, within one phase; a new phase is read from its top. That also holds in the small windows of 431 to 600 px, where folding had sent the reader to the top and a new phase could open in mid-text.
+- **Nothing else moves**: the eye, its target and the clock stay, and the map slides 232 px to the middle of what is free, and back to the pixel. The sightline's badge stands above the row, whose title it would have covered.
+
+| at 08:45 and the seven other phases | 768 x 1024 | 820 x 1180 | 721 x 900 | 1024 x 768 | 1079 x 768 |
+|---|---|---|---|---|---|
+| the clear map's share of the window, was | 28% | 33% | 24% | 36% | 38% |
+| is (the plan asked 65, 65, 60, 55, 55) | 66% | 70% | 61% | 55.5% | 55.6% |
+| formations of the fights in sight, of 46, was | 16 | 16 | 15 | 28 | 29 |
+| is | 32 | 30 | 31 | 39 | 40 |
+
+- **The code**: `TAB_Q`, one query in `app.js` and `style.css` beside the small window's; `syncPhone`, `setDSheet`, `dsheetTop`. The tools, the timeline, the rail, the phone and the docked panel from 1080 px are as they were.
+- **The checks**: a new live block, `tabfold` (`tools/visual/tabfold.js`), in `check:selftest` and `check:visual`: the five sizes at the ten phases, the fold in nine places, eleven states of the panels in two windows, a finger. What those windows had before and still have is listed in it by name. `css-test.js` and `runtime-test.js` hold the query, the row and the choice; `check:contrast` reads the text folded and open. `tools/post-audit/tabfold-mutate.js` breaks 25 things on a copy, each caught. Two of `small-mutate.js`'s texts follow the changed lines.
+- **Two fixed views are new**, `tablet-768x1024` and `tablet-820x1180`, Study at 08:45. They have no recorded limits yet, so `check:visual` fails on them until GitHub's browser has measured them and the owner has said yes. `narrow-1024` stays within its limits: 7 names hidden here (limit 9), 80% of the window clear (53% recorded).
+- **Verified** (Chromium 159 here): `npm test` (all nine suites), `check:data` (151 of 151 identical), `check:chronology` (0 errors), `check:baseline` (moved to this build), the blocks `tabfold`, `smallwin`, `opencard`, `phonemap` and `nowtab`, and the negative controls: 14 live, 6 in `css-test.js`, 5 headless, and the small window's that the change touched.
+- **Not verified**: no real tablet has shown it, no Safari, no screen reader. `check:contrast`, `check:selftest` and the full visual check are GitHub's to decide.
+- **Found and left**: in Watch at 768 px wide the four speed buttons run off the window's right edge, on `main` too (`docs/pr5a-tablet/README.md`).
+- **Build**: `austerlitz-command-map.html` 3,653,242 bytes, md5 `2e47cdf6800d4e24f944994c620fcb9b`. Pictures: `docs/pr5a-tablet/README.md`.
+
 ## 2027-01 · One wood with a source: the seven others go, and the pheasantry has no firs (a data task)
 
 **Status: #154.** It starts from `main` with #149 merged (`966ac53`); `main` with #153 and #155 (`023bc44`) is merged in. PR 11 of `docs/ui-ux-audit-2026-12-31-dcf01b4/GRAPHICS.md` (F-43, F-44), on the reading of #145 (`docs/pr11-woods-evidence/README.md`, register section S21). The owner's word of 1 January 2027: "Agree, remove all seven woods" and "Yes, draw the pheasantry without firs".

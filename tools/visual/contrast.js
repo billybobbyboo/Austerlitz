@@ -206,6 +206,13 @@ const PHONE_STATES=[
   ["staff-phone", ()=>{ exitTour(); setMode("staff"); updateVisibility(); }, ["exitTour"], ()=>tourStep===-1&&mode==="staff"]
 ];
 const PHONE_DEVICE={vp:[390,844], dpr:3, ua:"Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"};
+/* the roadmap of 1 January 2027's PR 5a (F-13): a tablet held upright, 768 x 1024, where the phase text stands over the map: folded to one row, then open */
+const TABLET_STATES=[
+  ["tablet-folded", ()=>{ closeFirst(null); setPresentation("study"); setMode("terrain"); setClock(570,{force:true}); updateVisibility(); }, ["closeFirst"],
+    ()=>TAB===true&&!firstRunOpen&&clock===570&&!dsheetOpen()&&shown(document.getElementById("d-title"))&&!shown(document.getElementById("d-lede"))],
+  ["tablet-open", ()=>{ setDSheet(true); }, ["setDSheet"], ()=>TAB===true&&dsheetOpen()&&shown(document.getElementById("d-lede"))&&shown(document.getElementById("d-events"))]
+];
+const TABLET_VP=[768,1024];
 /* the final audits' Stage 6, WP-09 (CL-UX-01; WCAG 1.4.10, reflow): a third page at WCAG's reflow width, 320 x 256 CSS px at density 4 (a 1280 x 1024 screen at
    400%), a desktop's (no touch, no phone agent): the first card, the screen after it, the phase text's sheet (decision 305 (a)), the Panels, the sources
    sheet, a dossier, the keys overlay and the Layers panel. Each state reached only with what it opens on the screen (its box inside the viewport, or its
@@ -365,6 +372,11 @@ const BACK={dark:[hx("#0C1116"),hx("#A6AEB3")], paper:[hx("#F1EDE1"),hx("#D4D5C9
   else skipped.push("the phone's states (the build has no phone layout)");
   /* the final audits' Stage 6 (CL-UX-01, CL-UX-09): the reflow page and the forced-colours page (a build without the short screens' phase text, --legacy, skips them) */
   let extraStates=0;
+  if(/var TAB_Q=/.test(fs.readFileSync(html,"utf8"))){ await page.close(); PAGE="768x1024 tablet contrast"; AT="tablet-first";
+    const fs4=await openP(TABLET_VP); if(fs4!=="loaded") stateFails.push("the tablet's page: the fonts are "+fs4+" after document.fonts.ready (decision 141)");
+    await readStates(TABLET_STATES); extraStates+=TABLET_STATES.length; }
+  else if(!LEGACY) stateFails.push("the build has no folded phase text (TAB_Q): the tablet's states cannot be read (PR 5a)");
+  else skipped.push("the tablet's states (the build has none)");
   const hasReflow=/id="phasebtn"/.test(fs.readFileSync(html,"utf8"));
   if(hasReflow){ await page.close(); PAGE="320x256 reflow contrast"; AT="reflow-first";
     const fs3=await openP(REFLOW_VP,null,{dpr:REFLOW_DPR}); if(fs3!=="loaded") stateFails.push("the reflow page: the fonts are "+fs3+" after document.fonts.ready (decision 141)");
