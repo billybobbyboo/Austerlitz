@@ -2,7 +2,7 @@
 
 ## 2027-01 · One wood with a source: the seven others go, and the pheasantry has no firs (a data task)
 
-**Status: #154.** It starts from `main` with #149 merged (`966ac53`); `main` with #153 (`65cb10d`) is merged in. PR 11 of `docs/ui-ux-audit-2026-12-31-dcf01b4/GRAPHICS.md` (F-43, F-44), on the reading of #145 (`docs/pr11-woods-evidence/README.md`, register section S21). The owner's word of 1 January 2027: "Agree, remove all seven woods" and "Yes, draw the pheasantry without firs".
+**Status: #154.** It starts from `main` with #149 merged (`966ac53`); `main` with #153 and #155 (`023bc44`) is merged in. PR 11 of `docs/ui-ux-audit-2026-12-31-dcf01b4/GRAPHICS.md` (F-43, F-44), on the reading of #145 (`docs/pr11-woods-evidence/README.md`, register section S21). The owner's word of 1 January 2027: "Agree, remove all seven woods" and "Yes, draw the pheasantry without firs".
 
 **Three guarded declarations changed**
 
