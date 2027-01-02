@@ -6,7 +6,7 @@ const ROOT=path.resolve(__dirname,"..",".."), read=f=>fs.readFileSync(path.join(
 const STUB="var THREE={Color:function(h){this.r=((h>>16)&255)/255;this.g=((h>>8)&255)/255;this.b=(h&255)/255;},CanvasTexture:function(c){this.image=c;},RepeatWrapping:1,ClampToEdgeWrapping:2};"+
   "THREE.Color.prototype.convertSRGBToLinear=function(){return this;};THREE.Color.prototype.setHex=function(h){THREE.Color.call(this,h);return this;};";
 function load(names){
-  const code="(function(){"+[STUB,read("geo.js").replace(/if\s*\(typeof module[\s\S]*$/,""),read("tokens.js"),read("data.js"),read("world.js"),
+  const code="(function(){"+[STUB,read("geo.js").replace(/if\s*\(typeof module[\s\S]*$/,""),read("tokens.js"),read("data.js"),read("ground.js"),read("world.js"),
     "return {"+names.map(n=>JSON.stringify(n)+":function(){return "+n+";}").join(",")+"};"].join("\n;\n")+"})()";
   const G=vm.runInThisContext(code,{filename:"world"}), out={};
   names.forEach(n=>Object.defineProperty(out,n,{get:G[n],enumerable:true})); return out;

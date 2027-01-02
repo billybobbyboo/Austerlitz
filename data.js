@@ -483,7 +483,8 @@ ahq:{ ech:"army", nation:"ru", arm:"hq", desig:"Allied H.Q.",
     4:{p:[303,235],st:"engaged",cf:"B",act:"Kutuzov wounded in the cheek"},
     6:{p:[333,305],cf:"B",st:"holding",via:[[295,283]],moveMin:90,act:"Kutuzov, cut off from Austerlitz, goes down toward Hostieradek into the Littawa valley, with Kamensky's two regiments in Mikhailovsky-Danilevsky; in Langeron they come to him there later. They stand at the foot of the heights until half past three in his report, until evening in his letters of June 1806. The marker follows Kutuzov"},
     9:{tm:{dep:930,gr:"B",basis:"source",ev:["at the foot of the heights until half past three in his report"],note:"Kutuzov's report has the two regiments stand at the foot of the hill until half past three (Materialien 1806, p. 112; Kutuzov, documents, 1951, p. 258); his letter of June 1806 has them there until evening (p. 267)"},
-       p:[452,236],cf:"C",st:"withdrawing",via:[[352,316],[372,306],[396,299],[436,257]],act:"At dusk on the way to the road to Hungary with the two regiments (Mikhailovsky-Danilevsky). How far they had come is this map's"}}},
+       /* January 2027: [452,236] until the Littawa was drawn on its read course, which bends south here and would have put them back on the bank they had left; 0.6 km south-east, across it as before */
+       p:[458,254],cf:"C",st:"withdrawing",via:[[352,316],[372,306],[396,299],[436,262]],act:"At dusk on the way to the road to Hungary with the two regiments (Mikhailovsky-Danilevsky). How far they had come is this map's"}}},
     /* the data task on the six positions plotted against the readings (24 December 2026, the owner's word): until then @6 [404,220], @8 [454,190] and @9 [480,148]
        (C each), "Headquarters falls back toward Krzenowitz" and before Austerlitz at nightfall, which no reading has. The way drawn from Hostieradek is the road
        the I Column had come by on 1 December, Herspitz, Waschan, Klein-Hostieradek (Schönhals, register S7.21): an inference; it keeps off the Litava's drawn marsh. moveMin sends him
@@ -562,7 +563,7 @@ lang:{ ech:"div", nation:"ru", arm:"inf", desig:"II Column",
        p:[214,367],st:"engaged",cf:"C",act:"Fights on in Sokolnitz under Olsufiev while Langeron is with Kamensky's brigade on the heights, from about 10:30 to about 12:30 in his report"},
     7:{p:[233,357],st:"engaged",act:"Back in Sokolnitz about 12:30, Langeron sends two battalions of the Kursk regiment up to Kamensky (his report): too late, they are surrounded, half killed and half taken in his memoirs. The column is driven back toward Sokolnitz; that Davout did it is this map's reading"},
     8:{p:[253,378],st:"retreating"},
-    9:{p:[334,404],st:"retreating",via:[[288,390],[304,394]],
+    9:{p:[334,404],st:"retreating",via:[[288,386],[304,387]],
        act:"About 15:30 what is left of it struggles through the canals by Augezd, Langeron among the last (his report). Schönhals has it go by the dam with Dokhturov, Mikhailovsky-Danilevsky has Langeron with Buxhowden. The place drawn, beyond the canals, is this map's"}}},
     /* the owner's word, 29 December 2026: Langeron's report (scan pp. 60-61, S18.3) and memoirs (scan pp. 37-38, S18.4) have what was left of his column cross the canals by the
        bad bridge near Augezd and make for the road to Hungary. The crossing, 0.6 km from the village, and the place beyond it, 1.5 km from it, are this map's (C). Until then
@@ -586,7 +587,8 @@ kamensky:{ ech:"bde", nation:"ru", arm:"inf", desig:"Brigade, II Column",
     7:{tm:{dep:765,gr:"B",basis:"source",ev:["it still holds out at about 12:30 (Langeron)"],note:"about half past twelve in Langeron's report the brigade could not hold much longer; its flank is turned and it goes back after that. That it leaves at 12:45 is this map's; the arrival is derived"},
        p:[326,306],st:"holding",cf:"B",via:[[296,286],[306,300]],act:"Its flank turned, it goes back by its right to Kutuzov and what is left of the IV Column by Hostieradek (Langeron). At the foot of the heights it faces the French until half past three in Kutuzov's report, until evening in his letter of June 1806; Schönhals instead has it driven back over Augezd"},
     9:{tm:{dep:930,gr:"B",basis:"source",ev:["it faces the French until half past three in Kutuzov's report"],note:"Kutuzov's report has the two regiments stand at the foot of the hill until half past three (Materialien 1806, p. 112; Kutuzov, documents, 1951, p. 258); his letter of June 1806 has them there until evening (p. 267)"},
-       p:[446,244],st:"withdrawing",cf:"C",via:[[350,318],[372,309],[396,302],[434,261]],act:"At dusk on the way to the road to Hungary with Kutuzov (Mikhailovsky-Danilevsky). How far it had come is this map's"}}},
+       /* January 2027: [446,244] until the Littawa was drawn on its read course (as the headquarters); 0.4 km south, across it as before */
+       p:[448,258],st:"withdrawing",cf:"C",via:[[350,318],[372,309],[396,302],[434,265]],act:"At dusk on the way to the road to Hungary with Kutuzov (Mikhailovsky-Danilevsky). How far it had come is this map's"}}},
     /* the data task on the six positions plotted against the readings (24 December 2026, the owner's word): the readings that place Kutuzov place these two
        regiments with him. Until then @6 [305,279] "broken", @7 [371,254] and @8 [397,221], falling back east toward Krzenowitz (C each), which no reading has. The way down from the
        crest is in no reading: of those measured, the one over the gentler ground, south of the spur, is drawn. The same day, on what GitHub's visual check found: @6 was
@@ -834,7 +836,7 @@ var FEATURES = [
  why:["Narrows the way south to a dam and the defile at Augezd"],
  story:"French gunners did fire on the ice, and some men died there. The mass drowning is the 30th Bulletin's claim, twenty thousand; Marbot's memoirs tell of thousands drowned, Thiébault's of three to four thousand and Lejeune's of more than six thousand; Langeron has many drown in the Menitz ponds; Stutterheim (1806) has some die in the pond, and Schönhals, on the Telnitz priest's word, sixty to at most a hundred, calling the mass drowning a French exaggeration. Suchet's count from the drained pond, three bodies, is by inference a minimum; the 36th Bulletin has 'a great quantity'. This map reads the Bulletin's figure as propaganda and the catastrophe as encirclement rather than drowning: an interpretation."},
 
-{id:"menitz", p:[187,457], kind:"water", name:"Menitz mere",
+{id:"menitz", p:[212,500], kind:"water", name:"Menitz mere",
  sub:"The western of the two meres",
  facts:[["Crossed by","Part of Dokhturov's column in the retreat"]],
  why:["Between it and the Satschan mere only a dam is left"], story:""},

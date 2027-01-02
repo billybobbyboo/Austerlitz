@@ -307,7 +307,7 @@ Object.keys(FOUND_MAX).forEach(tag=>{ const k=LANG_ALLOW.filter(a=>a.found===tag
     /^FORMATIONS\.\w+\.(role|note)$/,/^PLANS\.(al|fr)\.(intent|cost)$/];
   OLD.forEach(re=>{ if(!LS.records.some(r=>!r.skip&&re.test(r.path))) fail("language",`the overclaim scan no longer reads ${re}`); });
   const words=r=>!r.skip&&/[A-Za-z]{2,} [A-Za-z]{2,}/.test(r.text);
-  LS.files.filter(f=>f!=="assets.js").forEach(f=>{ if(!LS.records.some(r=>r.file===f&&words(r))) fail("language",`the overclaim scan reads no visitor text in ${f}`); });
+  LS.files.filter(f=>f!=="assets.js"&&f!=="ground.js").forEach(f=>{ if(!LS.records.some(r=>r.file===f&&words(r))) fail("language",`the overclaim scan reads no visitor text in ${f}`); });
   ["LABELS","KEYS","EYES","TIMING_TEXT","CONF_TEXT","CONF_INTERP","paintKey","troopNotes","standardNotes","arrowNotes","lightNotes",
    "dossierFormation","dossierFeature","dossierEvent","dossierAnalysis","dressSection","compactCard","openSources","plateauText","shell.html"].forEach(d=>{
     if(!LS.records.some(r=>r.decl===d&&words(r))) fail("language",`the overclaim scan reads no visitor text in ${d}`); });

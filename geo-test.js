@@ -58,14 +58,14 @@ const PAIRS=[]; GTK.forEach(i=>GTK.forEach(j=>{ if(i!==j&&havKm(G.GT[i],G.GT[j])
 console.log('-- one scale --');
 check('world.js takes UNITS_PER_KM from GEOREF', /var UNITS_PER_KM = GEOREF\.UNITS_PER_KM;/.test(WORLD) && Math.abs(M.UNITS_PER_KM-G.UNITS_PER_KM)<1e-12);
 check('app.js takes KM_PER_MAP from GEOREF', /var KM_PER_MAP=GEOREF\.KM_PER_MAP;/.test(APP));
-/* Stage 8, 8H (docs/FINAL_AUDIT.md G-2): the map-to-world factor and origin GEOREF's own, read by W, regionalH's inverse and SUN_DAY (each typed
+/* Stage 8, 8H (docs/FINAL_AUDIT.md G-2): the map-to-world factor and origin GEOREF's own, read by W and SUN_DAY (and by the fitted relief's regionalH until January 2027; each typed
    them until 8H; tools/stage8/g2-8h.js showed every coordinate, height and cover cell identical after the change) */
 { const wast=require('acorn').parse(WORLD,{ecmaVersion:2020}), fnSrc=(src,name)=>{ const n=wast.body.find(q=>q.type==='FunctionDeclaration'&&q.id.name===name); return n?src.slice(n.start,n.end):''; };
-  const w=fnSrc(WORLD,'W'), rh=fnSrc(WORLD,'regionalH');
+  const w=fnSrc(WORLD,'W'), gg=fnSrc(WORLD,'groundGrid');
   check('GEOREF exports the map-to-world factor and origin, consistent with its scale', G.MAP_PER_WORLD===2&&Array.isArray(G.WORLD_ORIGIN)&&G.WORLD_ORIGIN[0]===340&&G.WORLD_ORIGIN[1]===250&&Object.isFrozen(G.WORLD_ORIGIN)&&Math.abs(G.K/G.UNITS_PER_KM-G.MAP_PER_WORLD)<1e-12,
     'MAP_PER_WORLD '+G.MAP_PER_WORLD+', WORLD_ORIGIN '+JSON.stringify(G.WORLD_ORIGIN));
-  check('world.js W and regionalH read them, no copy typed (G-2)', /GEOREF\.WORLD_ORIGIN/.test(w)&&/GEOREF\.MAP_PER_WORLD/.test(w)&&!/0\.5|340|250/.test(w)&&/GEOREF\.WORLD_ORIGIN/.test(rh)&&!/\*2\+340|\+340|\+250/.test(rh),
-    w.length&&rh.length?'W and regionalH read GEOREF':'W or regionalH not found');
+  check('world.js W reads them, no copy typed (G-2); the ground grid takes its metres and its datum from GEOREF alone', /GEOREF\.WORLD_ORIGIN/.test(w)&&/GEOREF\.MAP_PER_WORLD/.test(w)&&!/0\.5|340|250/.test(w)&&/GEOREF\.unitsFromM\(\(q\[k\]\+S\.base\)\*S\.q-GEOREF\.DATUM_M\)/.test(gg)&&!/6\.12|243/.test(gg),
+    w.length&&gg.length?'W and groundGrid read GEOREF':'W or groundGrid not found');
   check("app.js SUN_DAY takes the field's centre from GEOREF, and no theme's length types the factor (G-2)", /GEOREF\.toGeo\(GEOREF\.WORLD_ORIGIN\[0\],GEOREF\.WORLD_ORIGIN\[1\]\)/.test(APP)&&!/toGeo\(340,250\)/.test(APP)&&!/len\*0\.5\/UNITS_PER_KM/.test(APP));
   const Wp=M.W(G.WORLD_ORIGIN[0],G.WORLD_ORIGIN[1]), W1=M.W(G.WORLD_ORIGIN[0]+G.MAP_PER_WORLD,G.WORLD_ORIGIN[1]);
   check("W maps GEOREF's origin to the world's and MAP_PER_WORLD map units to one world unit", Wp[0]===0&&Wp[1]===0&&W1[0]===1&&W1[1]===0); }
@@ -92,7 +92,13 @@ check('Raigern and Rausnitz are shown as markers at the frame edge', onEdge(F.vi
 
 console.log('-- water --');
 const LIT=M.LITAVA.map(toMap), GB=M.GOLDBACH.map(toMap), RAK=M.BROOKS[M.BROOKS.length-1].map(toMap);
-[['augezd',0.1],['satschan',0.1],['hostieradek',0.5]].forEach(([k,t])=>check('the Litava passes '+G.GT[k].n+' (within '+t+' km)',segDistKm(G.GT[k].map,LIT)<=t,(segDistKm(G.GT[k].map,LIT)*1000).toFixed(0)+' m'));
+/* January 2027: the Littawa on its read course (register S22.16 to S22.20). Until then a schematic line through the points of Augezd and Satschan, held within 0.1 km of each; the
+   maps of 1825 and 1836-52 have it 0.27 km east of Augezd's point and lead it into the Satschan mere north of that village. Held now to the readings themselves: every point of the
+   drawn line within 50 m of a point read or joined (docs/ground-2027-01/streams.json), and every side brook and the Goldbach above map y 125 within 80 m, the most the valley floor moved them */
+{ const RD=JSON.parse(fs.readFileSync('docs/ground-2027-01/streams.json','utf8')), OG=JSON.parse(fs.readFileSync('docs/ground-2027-01/goldbach.json','utf8')), far2=(P,L)=>1000*Math.max(...P.map(q=>segDistKm(q,L)));
+  check('the Litava on the course read on the maps of 1825 and 1836-52 (within 50 m), past Augezd and Hostieradek (each within 0.5 km)', far2(LIT,RD.LITAVA)<=50&&far2(RD.LITAVA,LIT)<=50&&segDistKm(G.GT.augezd.map,LIT)<0.5&&segDistKm(G.GT.hostieradek.map,LIT)<0.5, far2(LIT,RD.LITAVA).toFixed(0)+' m; Augezd '+(segDistKm(G.GT.augezd.map,LIT)*1000).toFixed(0)+' m');
+  const BN=Object.keys(RD.BROOKS); check('the five side brooks and the Goldbach on the courses read (within 80 m)', BN.length===5&&M.BROOKS.length===5&&BN.every((n,i)=>far2(M.BROOKS[i].map(toMap),RD.BROOKS[n])<=80)&&far2(GB.filter(q=>q[1]<480),OG)<=80,
+    BN.map((n,i)=>n+' '+far2(M.BROOKS[i].map(toMap),RD.BROOKS[n]).toFixed(0)).join(', ')+', Goldbach '+far2(GB.filter(q=>q[1]<480),OG).toFixed(0)+' m'); }
 check('the Litava runs along the southern edge of Austerlitz (0.2-0.8 km from the centre)', segDistKm(G.GT.austerlitz.map,LIT)>0.2 && segDistKm(G.GT.austerlitz.map,LIT)<0.8, (segDistKm(G.GT.austerlitz.map,LIT)*1000).toFixed(0)+' m');
 check('Krzenowitz stands on the Rakovec, not the Litava', segDistKm(G.GT.krzenowitz.map,RAK)<0.1 && segDistKm(G.GT.krzenowitz.map,LIT)>0.5, 'Rakovec '+(segDistKm(G.GT.krzenowitz.map,RAK)*1000).toFixed(0)+' m, Litava '+(segDistKm(G.GT.krzenowitz.map,LIT)*1000).toFixed(0)+' m');
 ['puntowitz','kobelnitz','sokolnitz','telnitz'].forEach(k=>check('the Goldbach passes '+G.GT[k].n+' (within 0.5 km)',segDistKm(G.GT[k].map,GB)<0.5,(segDistKm(G.GT[k].map,GB)*1000).toFixed(0)+' m'));

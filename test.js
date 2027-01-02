@@ -5,6 +5,7 @@ function load(f){ eval(fs.readFileSync(f,'utf8')); return eval; }
 eval(fs.readFileSync('data.js','utf8'));
 eval(fs.readFileSync('appearance.js','utf8'));   /* Stage 6B: the historical appearance, loaded after data.js as in the build's order */
 eval(fs.readFileSync('tokens.js','utf8'));   /* Stage 4E: world.js reads the paper map's ground colours from TOKENS, as in the build's order */
+eval(fs.readFileSync('ground.js','utf8'));   /* the real ground (GROUND5G, MERES), which world.js reads (January 2027) */
 eval(fs.readFileSync('world.js','utf8'));
 eval(fs.readFileSync('_state.js','utf8'));
 eval(fs.readFileSync('_ov.js','utf8'));
