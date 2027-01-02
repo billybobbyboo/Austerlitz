@@ -1,0 +1,97 @@
+{
+ "part": "plan",
+ "buildings": {
+  "same": [
+   "Bosenitz",
+   "Augezd",
+   "Blasowitz",
+   "Krug",
+   "Holubitz",
+   "Pratzen",
+   "Bellowitz",
+   "Schlapanitz",
+   "Krzenowitz",
+   "Austerlitz",
+   "Satschan",
+   "Turas",
+   "Hostieradek",
+   "Posoritz post house"
+  ],
+  "changed": {
+   "Sokolnitz": {
+    "was": 181,
+    "is": 176,
+    "kept": 165
+   },
+   "Girzikowitz": {
+    "was": 17,
+    "is": 15,
+    "kept": 4
+   },
+   "Puntowitz": {
+    "was": 19,
+    "is": 19,
+    "kept": 8
+   },
+   "Kobelnitz": {
+    "was": 16,
+    "is": 12,
+    "kept": 0
+   },
+   "Telnitz": {
+    "was": 114,
+    "is": 85,
+    "kept": 35
+   },
+   "Menitz": {
+    "was": 14,
+    "is": 12,
+    "kept": 7
+   }
+  }
+ },
+ "village_trees": {
+  "same": [
+   "Bosenitz",
+   "Girzikowitz",
+   "Puntowitz",
+   "Sokolnitz",
+   "Telnitz",
+   "Augezd",
+   "Blasowitz",
+   "Holubitz",
+   "Pratzen",
+   "Bellowitz",
+   "Schlapanitz",
+   "Krzenowitz",
+   "Austerlitz",
+   "Menitz",
+   "Satschan",
+   "Hostieradek"
+  ],
+  "changed": {
+   "Kobelnitz": {
+    "was": 10,
+    "is": 7,
+    "kept": 7
+   }
+  }
+ },
+ "woods": {
+  "same": [
+   "214.6,328.5",
+   "76,396",
+   "229,253",
+   "235,64",
+   "461,151",
+   "198,478",
+   "611,305",
+   "394,423"
+  ],
+  "changed": {}
+ },
+ "churches_missing": [
+  [],
+  []
+ ]
+}

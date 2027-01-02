@@ -489,13 +489,19 @@ const MOTION={JUMPS:256, POPS:1049, FLICKER:12, LOD:183, REAL_TOL:{abs:6, rel:0.
      others: "paper-pan" 1,241 to 1,243 (drawn 1,168), "paper-zoom", "paper-zoom+point" and "paper-zoom+sel" 1,439 to 1,451 (drawn 834, 845 and 845), "paper-glide" 822 to 820
      (drawn 646). GitHub's counts on b5dd635 (Chromium 141), the same in two runs of the self-test. The floors hold as they were, and JUMPS 256, POPS 1,049, FLICKER 12
      and LOD 183 (254, 942, 11 and 179); every other baseline unchanged */
-  VIS:{"hybrid-pan":[1436,2189,3033], "hybrid-zoom":[1241,2203,2133], "hybrid-orbit":[1520,2548,2200], "hybrid-glide":[1153,1786,1700],
+  /* "The streams' true courses", step one (CHANGELOG.md, #149): six lines and three twins moved on 2 January 2027, on the owner's word ("Go with your recommendations for all 3", asked
+     for the numbers GitHub would measure). The valley moves with the redrawn Goldbach, the cameras ride the ground, and five villages' names and houses stand elsewhere: other
+     formation-frames come into view and compete for the labels. "hybrid-pan" and "hybrid-pan+point" drawn 1,436 to 1,419; "hybrid-zoom" and "hybrid-zoom+point" in view 2,203 to 2,206
+     (drawn 1,329); "hybrid-orbit" and "hybrid-orbit+point" drawn 1,520 to 1,504; "land-zoom" in view 2,207 to 2,201 (drawn 1,723); "hybrid-orbit+sel" [1524,2548,2100] to
+     [1464,2548,3033], a formation hidden 3.0 s; "hybrid-pan+fr" in view 2,112 to 2,144 (drawn 1,484). GitHub's counts (Chromium 141), the same in six runs on 373d2c02 and 12ffd4f1. Over
+     the 16, 22,425 formation-frames drawn, 22,341 before. JUMPS 256, POPS 1,049, FLICKER 12 and LOD 183 hold (254, 920, 11 and 179); every other baseline unchanged */
+  VIS:{"hybrid-pan":[1419,2189,3033], "hybrid-zoom":[1241,2206,2133], "hybrid-orbit":[1504,2548,2200], "hybrid-glide":[1153,1786,1700],
     "hybrid-play":[2073,3388,4033], "paper-pan":[1108,1243,667], "paper-zoom":[815,1451,667], "paper-glide":[637,820,667],
-    "paper-play":[1533,1694,667], "land-pan":[1783,2038,667], "land-zoom":[1649,2207,667], "land-orbit":[1749,2366,1167],
-    "land-play":[2904,3236,667], "low-pan":[795,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1524,2548,2100],
-    "paper-zoom+sel":[809,1451,667], "hybrid-pan+fr":[1387,2112,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1160,1331,667],
+    "paper-play":[1533,1694,667], "land-pan":[1783,2038,667], "land-zoom":[1649,2201,667], "land-orbit":[1749,2366,1167],
+    "land-play":[2904,3236,667], "low-pan":[795,861,533], "low-orbit":[700,888,667], "low-zoom":[438,578,667], "hybrid-orbit+sel":[1464,2548,3033],
+    "paper-zoom+sel":[809,1451,667], "hybrid-pan+fr":[1387,2144,3033], "hybrid-pan+al":[1010,1321,1467], "paper-play+al":[1160,1331,667],
     "phone-pan+touch":[257,696,1367],
-    "hybrid-pan+point":[1436,2189,3033], "hybrid-orbit+point":[1520,2548,2200], "hybrid-zoom+point":[1241,2203,2133], "paper-zoom+point":[815,1451,667]}};
+    "hybrid-pan+point":[1419,2189,3033], "hybrid-orbit+point":[1504,2548,2200], "hybrid-zoom+point":[1241,2206,2133], "paper-zoom+point":[815,1451,667]}};
 /* the final audits' Stage 5, WP-07 (CL-TEST-02, CL-TEST-14; owner decision 299 (D), 8 November 2026): the long Play runs (tools/visual/motion.js
    LONG, runBlock's MV.long), judged by an absolute bar, not the build's own counts: in each run every formation in view for at least MIN_FRAMES of
    Play (2 s) hidden by the layout for at most GAP_MIN battle minutes (the measured worst under the rule 26.7, ChatGPT's 3,600 frames); in the runs

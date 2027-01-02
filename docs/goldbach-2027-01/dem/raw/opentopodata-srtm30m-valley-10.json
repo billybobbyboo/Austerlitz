@@ -1,0 +1,533 @@
+{
+  "results": [
+    {
+      "dataset": "srtm30m",
+      "elevation": 187.0,
+      "location": {
+        "lat": 49.090646,
+        "lng": 16.699129
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 194.0,
+      "location": {
+        "lat": 49.090242,
+        "lng": 16.701095
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 192.0,
+      "location": {
+        "lat": 49.089838,
+        "lng": 16.70306
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 195.0,
+      "location": {
+        "lat": 49.089434,
+        "lng": 16.705025
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 206.0,
+      "location": {
+        "lat": 49.08903,
+        "lng": 16.70699
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 214.0,
+      "location": {
+        "lat": 49.088626,
+        "lng": 16.708955
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 190.0,
+      "location": {
+        "lat": 49.091379,
+        "lng": 16.688687
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 188.0,
+      "location": {
+        "lat": 49.090975,
+        "lng": 16.690652
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 188.0,
+      "location": {
+        "lat": 49.090571,
+        "lng": 16.692617
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 186.0,
+      "location": {
+        "lat": 49.090167,
+        "lng": 16.694582
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 186.0,
+      "location": {
+        "lat": 49.089763,
+        "lng": 16.696548
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 193.0,
+      "location": {
+        "lat": 49.089359,
+        "lng": 16.698513
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 194.0,
+      "location": {
+        "lat": 49.088954,
+        "lng": 16.700478
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 204.0,
+      "location": {
+        "lat": 49.08855,
+        "lng": 16.702443
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 205.0,
+      "location": {
+        "lat": 49.088146,
+        "lng": 16.704408
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 203.0,
+      "location": {
+        "lat": 49.087742,
+        "lng": 16.706373
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 189.0,
+      "location": {
+        "lat": 49.090091,
+        "lng": 16.68807
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 190.0,
+      "location": {
+        "lat": 49.089687,
+        "lng": 16.690035
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 186.0,
+      "location": {
+        "lat": 49.089283,
+        "lng": 16.692
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 186.0,
+      "location": {
+        "lat": 49.088879,
+        "lng": 16.693966
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 186.0,
+      "location": {
+        "lat": 49.088475,
+        "lng": 16.695931
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 190.0,
+      "location": {
+        "lat": 49.088071,
+        "lng": 16.697896
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 196.0,
+      "location": {
+        "lat": 49.087667,
+        "lng": 16.699861
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 201.0,
+      "location": {
+        "lat": 49.087262,
+        "lng": 16.701826
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 202.0,
+      "location": {
+        "lat": 49.086858,
+        "lng": 16.703792
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 198.0,
+      "location": {
+        "lat": 49.086454,
+        "lng": 16.705757
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 187.0,
+      "location": {
+        "lat": 49.088804,
+        "lng": 16.687453
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 188.0,
+      "location": {
+        "lat": 49.088399,
+        "lng": 16.689419
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 185.0,
+      "location": {
+        "lat": 49.087995,
+        "lng": 16.691384
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 187.0,
+      "location": {
+        "lat": 49.087591,
+        "lng": 16.693349
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 185.0,
+      "location": {
+        "lat": 49.087187,
+        "lng": 16.695314
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 193.0,
+      "location": {
+        "lat": 49.086783,
+        "lng": 16.697279
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 197.0,
+      "location": {
+        "lat": 49.086379,
+        "lng": 16.699244
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 194.0,
+      "location": {
+        "lat": 49.085975,
+        "lng": 16.70121
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 188.0,
+      "location": {
+        "lat": 49.08557,
+        "lng": 16.703175
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 185.0,
+      "location": {
+        "lat": 49.087516,
+        "lng": 16.686837
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 186.0,
+      "location": {
+        "lat": 49.087112,
+        "lng": 16.688802
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 186.0,
+      "location": {
+        "lat": 49.086707,
+        "lng": 16.690767
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 185.0,
+      "location": {
+        "lat": 49.086303,
+        "lng": 16.692732
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 188.0,
+      "location": {
+        "lat": 49.085899,
+        "lng": 16.694697
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 194.0,
+      "location": {
+        "lat": 49.085495,
+        "lng": 16.696663
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 195.0,
+      "location": {
+        "lat": 49.085091,
+        "lng": 16.698628
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 192.0,
+      "location": {
+        "lat": 49.084687,
+        "lng": 16.700593
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 186.0,
+      "location": {
+        "lat": 49.086228,
+        "lng": 16.68622
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 185.0,
+      "location": {
+        "lat": 49.085824,
+        "lng": 16.688185
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 183.0,
+      "location": {
+        "lat": 49.08542,
+        "lng": 16.69015
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 186.0,
+      "location": {
+        "lat": 49.085015,
+        "lng": 16.692116
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 192.0,
+      "location": {
+        "lat": 49.084611,
+        "lng": 16.694081
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 193.0,
+      "location": {
+        "lat": 49.084207,
+        "lng": 16.696046
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 194.0,
+      "location": {
+        "lat": 49.083803,
+        "lng": 16.698011
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 189.0,
+      "location": {
+        "lat": 49.083399,
+        "lng": 16.699976
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 185.0,
+      "location": {
+        "lat": 49.08494,
+        "lng": 16.685603
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 184.0,
+      "location": {
+        "lat": 49.084536,
+        "lng": 16.687568
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 182.0,
+      "location": {
+        "lat": 49.084132,
+        "lng": 16.689534
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 185.0,
+      "location": {
+        "lat": 49.083728,
+        "lng": 16.691499
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 190.0,
+      "location": {
+        "lat": 49.083323,
+        "lng": 16.693464
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 190.0,
+      "location": {
+        "lat": 49.082919,
+        "lng": 16.695429
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 188.0,
+      "location": {
+        "lat": 49.082515,
+        "lng": 16.697394
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 186.0,
+      "location": {
+        "lat": 49.082111,
+        "lng": 16.69936
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 183.0,
+      "location": {
+        "lat": 49.083652,
+        "lng": 16.684987
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 183.0,
+      "location": {
+        "lat": 49.083248,
+        "lng": 16.686952
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 185.0,
+      "location": {
+        "lat": 49.082844,
+        "lng": 16.688917
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 184.0,
+      "location": {
+        "lat": 49.08244,
+        "lng": 16.690882
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 188.0,
+      "location": {
+        "lat": 49.082036,
+        "lng": 16.692847
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 189.0,
+      "location": {
+        "lat": 49.081631,
+        "lng": 16.694812
+      }
+    },
+    {
+      "dataset": "srtm30m",
+      "elevation": 188.0,
+      "location": {
+        "lat": 49.081227,
+        "lng": 16.696778
+      }
+    }
+  ],
+  "status": "OK"
+}

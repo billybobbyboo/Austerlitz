@@ -36,9 +36,9 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 
 | claim | statements |
 |---|---|
-| attributed | 233 |
-| fact | 184 |
-| disputed | 126 |
+| attributed | 232 |
+| fact | 183 |
+| disputed | 128 |
 | interpretation | 109 |
 | interpretation (by class) | 73 |
 | derived | 26 |
@@ -382,7 +382,7 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | `FORMATIONS.heightguns.track["8"].act` | data.js:191 | Artillery of IV Corps and of the Guard, brought onto the height above Augezd (Schönhals), fires down onto the causeway and the frozen mere;… | attributed | schoen.p168.artillery-iv-garde; md1844.p203-204.guard-artillery |
 | `FORMATIONS.heightguns.track["9"].act` | data.js:192 | Ceases fire at nightfall | interpretation | md1844.p205-206.dusk |
 | `FORMATIONS.sthilaire.track["0"].act` | data.js:200 | In the valley by Puntowitz or Kobelnitz, in the fog; Ségur has it burst out to attack | attributed | segur1873.p466.huit-heures; schoenhals1873.p158.soult-puntowitz; thieb.p448.date-29; thiebault3_1894.p455-456.kobelnitz-assembly |
-| `FORMATIONS.sthilaire.track["2"].act` | data.js:201 | Forms in the Goldbach valley for the attack | fact | stut.p55-56.crossing; thiebault3_1894.p455-456.kobelnitz-assembly |
+| `FORMATIONS.sthilaire.track["2"].act` | data.js:201 | Forms in the Goldbach valley for the attack, drawn here just across the brook. When the French crossed it is disputed: by dawn in Mikhailov… | disputed | mikhailovsky1844.p172.night-move (across in the evening before); relation1831.p202.four-in-the-morning-on-the-bridges (ordered across before day, on bridges); segur1877.p464.beyond-the-brook (already across when the last orders were given); schoenhals1873.p159-161.nine (over the brook with the attack); stut.p55-56.crossing; thiebault3_1894.p455-456.kobelnitz-assembly |
 | `FORMATIONS.sthilaire.track["3"].act` | data.js:203 | Climbs the western slope; Thiébault clears Pratzen village, the 10e Légère pushes for the summit | attributed | thieb.p467.pointe-du-jour; thiebault3_1894.p467-468.chasser-du-village |
 | `FORMATIONS.sthilaire.track["4"].act` | data.js:204 | Fights off Kamensky's brigade, then Jurczek's Austrians; as Thiébault tells it, Saint-Hilaire proposed falling back before Colonel Pouzet o… | attributed | thiebault3_1894.p475-476.pouzet |
 | `FORMATIONS.sthilaire.track["5"].act` | data.js:205 | Holds the summit; in Schönhals, Levasseur supports its right | disputed | schoenhals1873.p161.levasseur (Soult sends Levasseur's brigade to support Saint-Hilaire's right); thiebault3_1894.p473.levasseur-reserve-hidden (no one there saw it) |
@@ -391,7 +391,7 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | `FORMATIONS.sthilaire.track["8"].act` | data.js:209 | Closes on Sokolnitz from the east while Davout presses from the west | fact | thiebault3_1894.p479.levasseur-round-the-castle; davout1885.no129.p212-213.sokolnitz-half-past-two; sokolov2006.p62-64.levasseur-boye-final |
 | `FORMATIONS.sthilaire.track["9"].act` | data.js:210 | Holds the ground between Telnitz and Augezd | interpretation | md1844.p205-206.dusk |
 | `FORMATIONS.vandamme.track["0"].act` | data.js:218 | In the Goldbach valley between Puntowitz and Girzikowitz, on Saint-Hilaire's left, hidden by the fog. Where it stood is disputed: Stutterhe… | disputed | stut.p55-56.crossing (in the valley by Kobelnitz); mikhailovsky1844.p172.night-move (already across the brook); corr11_1863.p449-450.line-legrand-sokolnitz; stut.p41.centre; schoenhals1873.p158.line; schoenhals1873.p158.soult-puntowitz |
-| `FORMATIONS.vandamme.track["2"].act` | data.js:219 | Forms in the Goldbach valley | attributed | stut.p55-56.crossing; ducasse1870.p154-156.vandamme-division |
+| `FORMATIONS.vandamme.track["2"].act` | data.js:219 | Forms in the Goldbach valley before Girzikowitz, drawn here just across the brook, on the same bank as Saint-Hilaire: no account read has o… | disputed | mikhailovsky1844.p172.night-move (across in the evening before); relation1831.p202.four-in-the-morning-on-the-bridges (ordered across before day, in front of Girzikowitz); segur1877.p464.beyond-the-brook (already across when the last orders were given); schoenhals1873.p159-161.nine (over the brook with the attack); ducasse1870.p154-156.vandamme-division; stut.p55-56.crossing |
 | `FORMATIONS.vandamme.track["3"].act` | data.js:221 | Climbs toward Stare Vinohrady, the 'old vineyards' (whether vines stood there in 1805 is not established) | attributed | thiers1847.p312-313.stari-winobradi |
 | `FORMATIONS.vandamme.track["4"].act` | data.js:222 | Consolidates on the Old Vineyards, facing east | interpretation | thiers1847.p312-313.stari-winobradi; schoenhals1873.p161-162.vandamme-miloradovich |
 | `FORMATIONS.vandamme.track["6"].act` | data.js:223 | Struck by the Russian Imperial Guard; two battalions broken, and the eagle of the 4th Line taken by the Guard cavalry | fact | segur1873.p467-469.une-heure; schoenhals1873.p164.guard-blasowitz; stut.p68-70.blasowitz |
@@ -683,7 +683,7 @@ or `docs/step2-evidence/readings.md` (§*n*.*k*).
 | `SOURCE_NOTE.body[1]` | data.js:881 | Every formation marker therefore carries a confidence grade. A means the position is documented; B means the sector is documented but the f… | design |  |
 | `SOURCE_NOTE.body[2]` | data.js:882 | Strengths are the hardest figures of all. The Allied column organisation split and intermingled regiments, and reputable orders of battle d… | attributed | schoenhals1873.p177.iv-column; sokolov2006.p195-197.columns; duffy1977.p179-185.oob |
 | `SOURCE_NOTE.body[3]` | data.js:883 | Terrain relief is exaggerated about {EXAG} times: one map unit is {M_PER_UNIT} m on the ground, and heights follow a separate vertical scal… | derived |  |
-| `SOURCE_NOTE.body[4]` | data.js:884 | Villages are placed from the Czech municipality register; Turas, which it does not list, at the Czech address register's point for Tuřany, … | design | cuzk2026.ruian-geonames; wolny1836.p239.turas; wolny1836.p158-159.holubitz-kruh |
+| `SOURCE_NOTE.body[4]` | data.js:884 | Villages are placed from the Czech municipality register; Turas, which it does not list, at the Czech address register's point for Tuřany, … | design | cuzk2026.ruian-geonames; wolny1836.p239.turas; wolny1836.p158-159.holubitz-kruh; imprints1825.girzikowitz-west-of-the-village; imprints1825.puntowitz-and-the-mouth; imprints1825.kobelnitz-pond-and-mill-brook; imprints1825.goldbach-in-the-avenue-muehlbach-west; imprints1825.telnitz-two-arms; imprints1825.menitz-and-the-satschan-pond; firstsurvey1764.goldbach-banks |
 | `SOURCE_NOTE.body[5]` | data.js:885 | Open questions, left unresolved rather than guessed: the pattern of Russian infantry flags; whether Grenz infantry wore brown in 1805; whet… | uncertain | langeron1900.p30.half-past-nine; langeron1900.p53-54.report-half-past-ten; mat1806.p101-106.disposition; kutuzov1951.p241-242.buxhowden; kutuzov1951.p255-258.relation; schoenhals1873.p157-159.departure; md1844.p177.eighth-hour; schoenhals1873.p160.half-past-seven; kutuzov1951.p269-270.przybyszewski; stut1806de.p60-61.ninehours; davout1885.no129.p213.park-walls |
 | `SOURCE_NOTE.body[6]` | data.js:886 | Two figures on the situation line are computed from the plotted reconstruction rather than taken from a source. The holding on the heights … | derived |  |
 | `SOURCE_NOTE.layers[0]` | data.js:888 | Historical record / What the sources attest: who was there, roughly how many, which villages were attacked and when. Marked as fact in an e… | design |  |

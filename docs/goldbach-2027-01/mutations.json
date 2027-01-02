@@ -1,0 +1,50 @@
+[
+ {
+  "control": "N0 the tree as it is",
+  "suite": "terrain-test.js",
+  "ok": true,
+  "line": "passed"
+ },
+ {
+  "control": "N1 the line drawn until January 2027",
+  "suite": "terrain-test.js",
+  "ok": true,
+  "line": "the banks of the Goldbach: WRONG for Girzikowitz, Kobelnitz, Telnitz; 55 buildings and fences of the eastern villages, 0 across it; the line drawn until January 2027 fails for Girzikowitz, Kobelnitz, Telnitz (want Girzikowitz, Kobelnitz, Telnitz)  BROKEN"
+ },
+ {
+  "control": "N2 the relief without its new fit",
+  "suite": "terrain-test.js",
+  "ok": true,
+  "line": "the Goldbach's bed from the north edge to the Menitz mere: 245.3 to 196.0 m over 1088 points, its largest rise against the flow 7.54 m at map 204,301 (at most 5.5)  BROKEN"
+ },
+ {
+  "control": "N3 the houses on any free ground",
+  "suite": "terrain-test.js",
+  "ok": true,
+  "line": "the banks of the Goldbach: Girzikowitz, Puntowitz, Kobelnitz and Telnitz east, Sokolnitz and its castle west; 208 buildings and fences of the eastern villages, 65 across it; the line drawn until January 2027 fails for Girzikowitz, Kobelnitz, Telnitz (want Girz"
+ },
+ {
+  "control": "N4 the Kobelnitz pond without its ice",
+  "suite": "terrain-test.js",
+  "ok": true,
+  "line": "! the meres drawn are not three (Satschan, Menitz and the Kobelnitz pond), each one ice disc and one ring of shore ice: {\"Satschan\":{\"ice\":1,\"rim\":1},\"Menitz\":{\"ice\":1,\"rim\":1}}"
+ },
+ {
+  "control": "N5 the pond's ice a tenth of a unit too high",
+  "suite": "terrain-test.js",
+  "ok": true,
+  "line": "mere: Kobelnitz ice at 1x: level -0.527, drawn edge 48 vertices, its lowest drawn ground -0.577 (2,000 points -0.577), margin -0.0501  FLOATS"
+ },
+ {
+  "control": "N6 the key's streams as they were",
+  "suite": "css-test.js",
+  "ok": true,
+  "line": "! the streams' legend row does not say which stream is read, that 1805 is an inference, and that the others are schematic: streams: traced from a period map at Sokolnitz only, elsewhere schematic; the brooks at Bosenitz and Schlapanitz not drawn"
+ },
+ {
+  "control": "N7 the key silent on the pond's size",
+  "suite": "css-test.js",
+  "ok": true,
+  "line": "! the meres' legend row does not say that the outlines are schematic and the Kobelnitz pond's size in 1805 not known"
+ }
+]

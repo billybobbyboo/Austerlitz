@@ -1,0 +1,44 @@
+{
+ "part": "cover",
+ "points": 85591,
+ "changed": 3114,
+ "moves": {
+  "field -> meadow": 1476,
+  "field -> water": 275,
+  "meadow -> water": 100,
+  "meadow -> field": 479,
+  "track -> water": 20,
+  "water -> field": 82,
+  "water -> meadow": 107,
+  "water -> village": 137,
+  "village -> water": 162,
+  "water -> marsh": 45,
+  "water -> track": 28,
+  "marsh -> water": 113,
+  "marsh -> meadow": 21,
+  "marsh -> field": 23,
+  "marsh -> track": 28,
+  "track -> marsh": 9,
+  "field -> marsh": 9
+ },
+ "before": {
+  "field": 68826,
+  "meadow": 5708,
+  "track": 2890,
+  "village": 2632,
+  "wood": 1291,
+  "water": 2531,
+  "vineyard": 211,
+  "marsh": 1502
+ },
+ "after": {
+  "field": 67650,
+  "meadow": 6733,
+  "water": 2802,
+  "track": 2917,
+  "village": 2607,
+  "wood": 1291,
+  "vineyard": 211,
+  "marsh": 1380
+ }
+}

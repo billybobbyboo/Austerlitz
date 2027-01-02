@@ -202,10 +202,12 @@ if(cerrs) process.exitCode=1;
 {
   const sh=fs.readFileSync('shell.html','utf8'), app=fs.readFileSync('app.js','utf8'), dj=fs.readFileSync('data.js','utf8'), serr=[];
   const r=sh.match(/<div class="k" data-lg="stream"><span>([^<]*)<\/span><\/div>/);
-  if(!r) serr.push("shell.html has no legend row for the streams (data-lg=\"stream\")"); else if(!/schematic/.test(r[1])||!/Sokolnitz/.test(r[1])) serr.push("the streams' legend row does not say where they are schematic: "+r[1]);
+  if(!r) serr.push("shell.html has no legend row for the streams (data-lg=\"stream\")"); else if(!/the Goldbach from maps of 1825-26, its course in 1805 an inference; the others schematic/.test(r[1])) serr.push("the streams' legend row does not say which stream is read, that 1805 is an inference, and that the others are schematic: "+r[1]);
+  /* January 2027 ("The streams' true courses", step one): the Kobelnitz pond named in the meres' row, its size in 1805 not known (the owner's line 3) */
+  const pr=sh.match(/<div class="k" data-lg="mere"><span>([^<]*)<\/span><\/div>/); if(!pr||!/pond outlines schematic/.test(pr[1])||!/Kobelnitz pond as on a map of 1825, its size in 1805 not known/.test(pr[1])) serr.push("the meres' legend row does not say that the outlines are schematic and the Kobelnitz pond's size in 1805 not known");
   const i=app.indexOf("function paintLegend()"), j=app.indexOf("var key=JSON.stringify(on);",i);
   if(i<0||j<0||!/\bstream:true\b/.test(app.slice(i,j))) serr.push("paintLegend does not show the streams' row in every view (stream:true)");
-  if(!/Of the streams only the Goldbach's reach through Sokolnitz is traced from a period map[^"]*the rest are schematic/.test(dj)) serr.push("SOURCE_NOTE does not say which streams are schematic");
+  if(!/Of the streams only the Goldbach is traced from period maps[^"]*That it all ran so in 1805 is an inference[^"]*The other streams are schematic/.test(dj)) serr.push("SOURCE_NOTE does not say which streams are read, that 1805 is an inference, and which are schematic");
   serr.forEach(e=>console.log("  ! "+e));
   console.log("the streams labelled (WP-04b): "+(serr.length?serr.length+" wrong":"the legend's row in every view and the sources sheet's sentence"));
   if(serr.length) process.exitCode=1;
@@ -660,7 +662,9 @@ if(cerrs) process.exitCode=1;
   if(!/^  iceClear:0x[0-9A-F]{6}, iceFrost:0x[0-9A-F]{6}, iceBand:0x[0-9A-F]{6}, bankLand:0x[0-9A-F]{6}, streamLand:0x[0-9A-F]{6}\};/m.test(wsrc)) ferr.push("the landscape's water colours are not in WATER_COL");
   if(!/^var ICE=\{roughness:0\.32, env:0\.42, rim:0\.86, rimLift:0\.02,/m.test(wsrc)) ferr.push("ICE's 4E values changed (the ice's material, the shore ring's width and lift)");
   const bw=wfn("buildWater"), wp=wfn("waterPresentation"), hooks=wfn("iceHook")+wfn("streamHook")+wvar("WATER_GLSL");
-  if(!/mere\(SATS,28,10\.5,-3\.85\);\s*mere\(MENI,23,9,-3\.95\);/.test(bw)||!/new THREE\.CircleGeometry\(1,48\)/.test(bw)||!/new THREE\.RingGeometry\(ICE\.rim,1,48,1\)/.test(bw)) ferr.push("the meres' outlines, levels or shore ring are not 4E's");
+  /* the Satschan mere's level number -3.85 to -4.64, on the owner's word of 2 January 2027 ("Go with your recommendations for all 3"): the old line of the Goldbach, whose cut held
+     this ice down, is gone, and without it the ice would rise by 2.9 m; with the new number it is drawn at the height it had (177.7 m). Its outline and the Menitz mere are 4E's */
+  if(!/mere\(SATS,28,10\.5,-4\.64\);\s*mere\(MENI,23,9,-3\.95\);/.test(bw)||!/new THREE\.CircleGeometry\(1,48\)/.test(bw)||!/new THREE\.RingGeometry\(ICE\.rim,1,48,1\)/.test(bw)) ferr.push("the meres' outlines, levels or shore ring are not 4E's");
   if(!/paper:\{ice:new THREE\.MeshStandardMaterial\(\{color:lin\(WATER_COL\.ice\),roughness:ICE\.roughness,metalness:0\.0,envMapIntensity:ICE\.env,transparent:true,opacity:0\.96\}\),\s*bank:matte\(\{color:WATER_COL\.bank,roughness:0\.96,side:THREE\.DoubleSide\}\),\s*stream:new THREE\.MeshStandardMaterial\(\{color:lin\(WATER_COL\.stream\),roughness:0\.48,metalness:0\.0,envMapIntensity:0\.18,side:THREE\.DoubleSide\}\)\}\};/.test(bw))
     ferr.push("the paper map's water materials are not 8E's (buildWater until 8F)");
   if(!/var S=staff\?WATER_MATS\.paper:WATER_MATS\.land;\s*waterMeshes\.forEach\(function\(m\)\{ var k=waterKind\(m\); if\(S\[k\]\) m\.material=S\[k\]; \}\);/.test(wp)) ferr.push("waterPresentation does not give each water mesh its presentation's materials");
@@ -710,8 +714,9 @@ if(cerrs) process.exitCode=1;
   if(!/if\(uDebug>4\.5\) gDbgD=gDc; else \{/.test(gd)) ferr.push("the near detail's debug sample is not apart from the detail's scaling (uDebug 5)");
   /* the self-test's bounds */
   if(!/var ICE8F=\{SHORE:1\.10, MARGIN:1\.25\};/.test(src)) ferr.push("the self-test's ice bounds (ICE8F) are not 1.10 at the shore and 1.25 at the margin");
-  /* the final audits' Stage 6 (owner decision 313, 9 November 2026): village 184 to 180, stream 222 to 205, the trees and bushes on the Satschan mere's ice not drawn (CL-VIS-02) */
-  if(!/var WOODS8E=\{wood:357, village:180, conifer:229, edge:205, stream:205, garden:12\}, KIT8E=\{broad:\[560,380,560,380\], conifer:\[62,41\], scrub:360\};/.test(src)) ferr.push("the self-test's woods pins (WOODS8E: since the follow-up 8J the counts of the woods' data tasks; KIT8E, 8E's triangles a tree) are not as recorded");
+  /* the final audits' Stage 6 (owner decision 313, 9 November 2026): village 184 to 180, stream 222 to 205, the trees and bushes on the Satschan mere's ice not drawn (CL-VIS-02); the owner's
+     word of 2 January 2027: village 180 to 177, stream 205 to 195, the Goldbach redrawn and the Kobelnitz pond drawn (the reason beside WOODS8E in app.js) */
+  if(!/var WOODS8E=\{wood:357, village:177, conifer:229, edge:205, stream:195, garden:12\}, KIT8E=\{broad:\[560,380,560,380\], conifer:\[62,41\], scrub:360\};/.test(src)) ferr.push("the self-test's woods pins (WOODS8E: since the follow-up 8J the counts of the woods' data tasks; KIT8E, 8E's triangles a tree) are not as recorded");
   ferr.forEach(e=>console.log("  ! "+e));
   console.log("water, woods and the near ground (decisions 246 (a), 247 (a)): "+(ferr.length?ferr.length+" wrong":"the water's colours in WATER_COL, the paper map's water 8E's materials, the meres' outlines, levels and ring 4E's, the ice writing no depth, the band without an offset and after its ice, nothing animated; TREE8F, the crowns opaque on both faces, 8E's jitter and conifers; GDETAIL on the natural ground only, faded, anchored, a grey ratio, off under lowTier; the self-test's bounds"));
   if(ferr.length) process.exitCode=1;
@@ -1198,7 +1203,8 @@ if(cerrs) process.exitCode=1;
    Whether each kind is drawn where it lies is the self-test's rendered check (ribbonVisibility) */
 {
   const W=fs.readFileSync('world.js','utf8'), rerr=[];
-  if(!/idx\.push\(o,o\+1,p, o\+1,p\+1,p\)/.test(W)) rerr.push("world.js: the ribbons' triangles are not wound facing up (o, o+1, p), (o+1, p+1, p)");
+  /* January 2027: each triangle in the same order, and given to the mesh only where it faces up on the ground (ribbon's tri): a fold at a sharp bend faces down */
+  if(!/tri\(o,o\+1,p\); tri\(o\+1,p\+1,p\);/.test(W)||!/tri=function\(a,b,c\)\{ if\(\(Z\(b\)-Z\(a\)\)\*\(X\(c\)-X\(a\)\)-\(X\(b\)-X\(a\)\)\*\(Z\(c\)-Z\(a\)\)>1e-9\) idx\.push\(a,b,c\); \}/.test(W)) rerr.push("world.js: the ribbons' triangles are not wound facing up (o, o+1, p), (o+1, p+1, p), or a folded one is kept");
   const rw=/var RIBBON_W=(\{[^;]*\});/.exec(W); let R=null; try{ R=rw&&Function("return "+rw[1])(); }catch(e){}
   if(!R) rerr.push("world.js: no RIBBON_W table");
   else ["land","paper"].forEach(p=>["stream","road"].forEach(g=>{ if(!R[p]||R[p][g]!==0.5) rerr.push("world.js: RIBBON_W."+p+"."+g+" is "+(R[p]&&R[p][g])+", not the recorded 0.5 (section 13.2)"); }));
