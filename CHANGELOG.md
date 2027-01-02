@@ -1,15 +1,17 @@
 # Austerlitz Command Map — Changelog
 
-## 2027-01 · What a frame costs on the iPhone: two runs, and the parts that do not add up (documents only)
+## 2027-01 · What a frame costs on the iPhone and the desktop: four runs, and where the missing millisecond goes (documents only)
 
-**Status: #153.** It starts from `main` with #150 merged (`a5857ea`). The owner's first two reports by `docs/pr17-measure/PROTOCOL.md`, filed as pasted in `docs/pr17-measure/runs/` and read in the README beside it. Nothing else changes: the page, its sources, the tools, the tolerance, every limit and every recorded number are as they were. The desktop's and the laptop's tables stay empty.
+**Status: #153.** It starts from `main` with #150 merged (`a5857ea`). The owner's first four reports by `docs/pr17-measure/PROTOCOL.md`, filed as pasted in `docs/pr17-measure/runs/` and read in the README beside it. Nothing else changes: the page, its sources, the tools, the tolerance, every limit and every recorded number are as they were. The laptop's table stays empty.
 
-- **Where the phone is slow, it is the phone and not the view.** Ten of 22 views fell under 55 frames a second in one of the two orders, none in both, and every view held 59 or more in at least one. That answers the question left open on 28 December: Play holds 59.6 at half speed and 59.3 at 4x when the phone is not slowed.
-- **At its normal speed the phone draws a frame in 7 to 10 ms**, of the 16.7 it has. In the two Overviews the ground and the rest of the world take about a third to two fifths each; at 1x, on the paper map and at eye level the ground takes two fifths to a half. The effects' passes cost half a millisecond at most.
-- **The check fails in 5 of the 14 views**: the draw calls and triangles add up exactly, the milliseconds come out up to 1.3 ms short. The tolerance is not moved and those views are marked as failed, so the table is not yet to be held against the track's budget. Why is an inference only (the chip works on two parts at once, or drawing anything has a price of its own); the desktop, which can be measured both ways, decides it.
-- **Found beside it**: the second run drew a picture of 402 x 874 in a window of 402 x 714. Not explained, and not looked into here.
-- **Verified**: both reports are whole (`route-check.js`), and each text is the route's own of its data, character for character; the build is byte for byte `main`'s; `npm test`, `check:data`, `check:chronology` and `check:baseline` pass.
-- **Not verified**: what slows the phone. It was cool and in the shade for both runs, by the owner's word. No desktop or laptop run yet.
+- **The ground, which PR 12 redraws**, costs the desktop's card 1.0 to 1.5 ms a frame, of the 6.9 it has at 144 a second: the steadiest figure of all, 1.37 and 1.36 in the two Overviews. On the iPhone it costs roughly 2.3 to 4.4 ms at normal speed, of 16.7, and about 8 in a slow spell.
+- **The desktop has room**: all 22 views held 144 frames a second with no long frame; at most 830 draw calls and 2.31 million triangles (900 and 2.8 million allowed).
+- **Where the iPhone is slow, it is the phone and not the view.** Ten of 22 views fell under 55 frames a second in one of the two orders, none in both, and every view held 59 or more in at least one. That answers the question left open on 28 December: Play holds 59.6 at half speed and 59.3 at 4x when the phone is not slowed. It was cool and in the shade (the owner's word), and slowed all the same.
+- **The check fails**: in 5 of the iPhone's 14 views, in 2 of the desktop's 7 by its timer (by a few thousandths of a millisecond over the 0.50 allowed) and in 4 of 7 by switching. Draw calls and triangles add up exactly everywhere. The tolerance is not moved; the failing views are marked.
+- **Why, as far as it is known.** Switching a part off, the iPhone's only method, leaves about a millisecond over on the desktop too, where the timer leaves 0.02 in the steadiest view: the gap is the method's, at least in part. In some views the desktop's card waits in the middle of the frame about as long as it works: the rest of the world swings between 0.6 and 2.9 ms while the ground stays at 1.4. What it waits for is an inference, and so is the cause of the gap.
+- **Found beside it**: the iPhone's second run drew a picture of 402 x 874 in a window of 402 x 714. Not explained, and not looked into here.
+- **Verified**: the four reports are whole, and each text is the route's own of its data, character for character; the build is byte for byte `main`'s; `npm test`, `check:data`, `check:chronology` and `check:baseline` pass.
+- **Not verified**: what slows the phone; why its parts come out short in views with few draw calls too. The desktop's reverse run was not made. No laptop run yet, and that is the machine decisions 250 and 278 ask about.
 - **Build**: `main`'s, unchanged, `austerlitz-command-map.html` 3,612,205 bytes, md5 `85d93814c4f232722ce6d8c8269ca233`.
 
 ## 2027-01 · What each part of a frame costs: the measuring tools, before the land is redrawn (tools and documents only)

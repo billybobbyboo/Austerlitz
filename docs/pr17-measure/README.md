@@ -6,7 +6,9 @@ PR 17, step 1, of `docs/ui-ux-audit-2026-12-31-dcf01b4/GRAPHICS.md`. Tools and d
 
 ## Results
 
-**The iPhone's two runs are here; the desktop's and the laptop's are not**, and their tables stay empty until they are. Nothing in any table is estimated.
+**The iPhone and the desktop are measured; a laptop without a separate graphics card is not**, and its table stays empty until it is. Nothing in any table is estimated.
+
+**In short, for PR 12.** The ground costs the desktop's card 1.0 to 1.5 ms a frame, of the 6.9 it has at 144 frames a second; it is the steadiest figure here, the same in both Overviews to a hundredth. On the iPhone it costs roughly 2.3 to 4.4 ms at normal speed, of 16.7, and about 8 in a slow spell. Suggested: judge PR 12 by the desktop's figure for the ground and by the iPhone's frames a second; the iPhone's parts are too rough for a budget of a tenth.
 
 The views are the route's own, each moving: the Overview at 09:30 (`overview`) and at 14:40 (`ph8-overview`); the low view of the Pratzen at 09:50 at 4x, 1x and 10.33x; the paper map at 09:30; eye level at the Zuran at 08:30.
 
@@ -39,21 +41,41 @@ That answers what `docs/pr2-clean-ground/device/README.md` left open: Play holds
 
 **2. At its normal speed the phone draws a frame in 7 to 10 ms**, of the 16.7 it has at 60 a second. In the two Overviews the ground and the rest of the world take about a third to two fifths each; at 1x, on the paper map and at eye level the ground takes two fifths to a half and the rest of the world next to nothing. The effects' passes cost nothing that could be measured, half a millisecond at most. Roughly: see 3.
 
-**3. About a millisecond belongs to no part.** At normal speed (all but the first run's first two views) the parts never come out too long, and in 11 of 12 cases they are 0.3 to 1.3 ms short. Seen in the raw times: the first whole frame of a round is slower than the last, by up to 0.6 ms, in six of the seven views. The likely causes are inferences, not readings: the chip works on two parts at once, so that leaving one out saves less than it costs; or drawing anything at all has a price that goes only when everything is off. The desktop's run C decides whether it lies in the method, since the desktop can be measured both ways. Until then the tolerance stays as it was stated, and the failing views stay failed.
+**3. About a millisecond belongs to no part, and that is the method's doing, at least in part.** At normal speed (all but the first run's first two views) the parts never come out too long, and in 11 of 12 cases they are 0.3 to 1.3 ms short. The desktop, measured both ways, shows the same gap by the iPhone's method and not by its timer (below). So the ground's figures here are too low rather than too high. The desktop shows the gap only in the views with many draw calls, the iPhone in others too; that difference is not explained.
 
 **4. The two runs are not quite alike.** The second drew a picture of 402 x 874 in a window of 402 x 714, at least when it began: 22% more points than the first. Why is not known. It may be the frame that the measuring page puts round the map, or the map itself on a phone whose browser bar comes and goes; that is worth a look of its own.
 
-**Desktop** (by the graphics card's timer), ms
+### The desktop, 2 January 2027
 
-| view | whole | shadow map | ground | rest of the world | effects |
-|---|---|---|---|---|---|
-| overview | | | | | |
-| pratzen-low-4x | | | | | |
-| pratzen-low-1x | | | | | |
-| pratzen-low-10x | | | | | |
-| ph8-overview | | | | | |
-| paper | | | | | |
-| eye | | | | | |
+The owner's desktop: NVIDIA GeForce RTX 4070, Chrome 159 on Windows, 2560 x 1305 at 144 Hz, the same page. `runs/desk-fwd.txt` and, two minutes later, `runs/desk-switch.txt`. The reverse run was not made. All 22 views of the ordinary route held 144 frames a second with no long frame, at most 830 draw calls and 2.31 million triangles (the limits: 900 and 2.8 million).
+
+**By the graphics card's timer**, ms of the card's own time. The parts add up in 5 of 7 views; two miss it, each by 0.50 ms and a few thousandths against 0.50 allowed.
+
+| view | whole | shadow map | ground | rest of the world | effects | missed by | adds up |
+|---|---|---|---|---|---|---|---|
+| overview | 4.67 | 0.57 | 1.37 | 1.90 | 0.32 | +0.50 | **no** |
+| pratzen-low-4x | 2.66 | 0.26 | 1.21 | 0.91 | 0.29 | -0.01 | yes |
+| pratzen-low-1x | 3.02 | 0.10 | 1.46 | 1.41 | 0.35 | -0.29 | yes |
+| pratzen-low-10x | 4.18 | 0.69 | 0.95 | 2.37 | 0.67 | -0.50 | **no** |
+| ph8-overview | 2.50 | 0.25 | 1.36 | 0.58 | 0.30 | +0.02 | yes |
+| paper | 1.58 | none | 1.16 | 0.28 | 0.33 | -0.19 | yes |
+| eye | 1.96 | 0.20 | 1.15 | 0.29 | 0.39 | -0.07 | yes |
+
+**By both methods**, ms: the timer's figure / the figure by switching one part off at a time, as on the iPhone. The last column fails in 4 of 7 views.
+
+| view | draw calls | ground | rest of the world | effects | timer missed by | switching missed by |
+|---|---|---|---|---|---|---|
+| overview | 822 | 1.37 / 1.05 | 1.90 / 0.86 | 0.32 / 0.23 | +0.50 | +1.06 **no** |
+| pratzen-low-4x | 582 | 1.21 / 1.20 | 0.91 / 1.02 | 0.29 / 0.22 | -0.01 | +0.77 **no** |
+| pratzen-low-1x | 173 | 1.46 / 1.45 | 1.41 / 0.69 | 0.35 / 0.26 | -0.29 | -0.13 |
+| pratzen-low-10x | 606 | 0.95 / 0.84 | 2.37 / 0.94 | 0.67 / 0.19 | -0.50 | +0.90 **no** |
+| ph8-overview | 799 | 1.36 / 1.07 | 0.58 / 0.89 | 0.30 / 0.23 | +0.02 | +1.07 **no** |
+| paper | 156 | 1.16 / 0.89 | 0.28 / 0.48 | 0.33 / 0.23 | -0.19 | -0.01 |
+| eye | 84 | 1.15 / 0.86 | 0.29 / 0.33 | 0.39 / 0.24 | -0.07 | +0.06 |
+
+**5. The iPhone's method leaves a millisecond over on the desktop too.** In the steadiest view, the Overview at 14:40, the timer's parts make up the whole to 0.02 ms, and switching leaves 1.07 over. It leaves 0.8 to 1.1 in the four views of 580 draw calls and more, and nearly nothing in the three under 180. The likely cause, an inference: script and card work at the same time, so leaving a part out saves only what the other was not covering. By switching the ground never comes out dearer than by the timer, and up to 0.3 ms cheaper.
+
+**6. In some views the card waits about as long as it works.** The two Overviews draw nearly the same, and the timer gives 4.67 ms for one and 2.50 for the other. In the first the rest of the world swings between 0.6 and 2.9 ms from frame to frame while the ground stays at 1.4: a slower card would slow both. So some 2 ms of it are not work but waiting, by all appearance for the script to hand over the next draw calls (an inference). It falls now in one part, now in another, which would also explain why two views miss the tolerance. On this reading the card's own work for an Overview is about 2.5 ms, over half of it the ground.
 
 **Laptop without a separate graphics card**, ms
 
@@ -90,7 +112,7 @@ The ordinary route (`tools/step6/perf-route.js`, now version 6) runs as it did, 
 
 The parts must add up to the whole frame, which is timed on frames of its own.
 
-- **In time, within 10% of the whole frame, or 0.5 ms where that is more.** Ten percent, because the table is there to hold the track to "at most 10% more": a table that loses more than that cannot say which part used the budget. Half a millisecond, because the only limit in milliseconds this project has put on a frame is 1 ms (the 24-bit depth's stop rule), and half of it cannot turn such a verdict. Both were fixed before any device ran them. The iPhone missed them in 5 of 14 views (above).
+- **In time, within 10% of the whole frame, or 0.5 ms where that is more.** Ten percent, because the table is there to hold the track to "at most 10% more": a table that loses more than that cannot say which part used the budget. Half a millisecond, because the only limit in milliseconds this project has put on a frame is 1 ms (the 24-bit depth's stop rule), and half of it cannot turn such a verdict. Both were fixed before any device ran them. The iPhone missed them in 5 of 14 views; the desktop in 2 of 7 by its timer and in 4 of 7 by switching (above).
 - **In draw calls and triangles, exactly.** In software drawing the effects are often less than a tenth of a frame, so time alone would not notice if they went missing. So a part that draws must also have been measured, and a part switched off must take its own draw calls with it and no others.
 
 **What the check cannot see**: a cost booked under the wrong name (what belongs to which part is the table above, decided in one place, `partsHooks`), and an error in time smaller than the tolerance. Half of the effects' time could go missing and no line would say so; `parts-mutate.js` names these cases. So a part's figure is good to about a tenth of the whole frame, not to a tenth of itself, unless the "missed by" beside it is smaller.
@@ -135,8 +157,9 @@ The worst miss is 7.7% of a frame, in a view of four rounds; every view here has
 
 ## Left open
 
-- No graphics card with a timer has run this: the timer's path has been exercised only where a processor draws and answers for the card. The laptop is not measured.
-- Why the iPhone's parts come out short (3 above), and why its second run drew a taller picture (4).
+- **The laptop.** It is the machine decisions 250 and 278 ask about, and nothing here speaks for it.
+- Why the iPhone's parts come out short in views with few draw calls too (3), and why its second run drew a taller picture (4).
+- The tolerance and the methods are as they were stated before the runs. A closer method for the iPhone would be a change of the tools, and is not begun.
 - Play is not measured in parts. It asks for the same drawing; what it adds is script, which the older rows time.
-- Where the card changes its own speed under a light load, milliseconds differ from run to run (up to 2.1 ms between two runs of one build on the desktop in December). The shares should be steadier than the milliseconds, because whole and cut frames take turns; two runs a machine will show it.
-- Cutting a frame into queries can itself cost time on some cards. The whole frames beside the cut ones show it, as parts that add up to too much.
+- Milliseconds by the timer hold waiting as well as work (6). Compare the ground, which is four draw calls and does not wait; not the rest of the world.
+- Cutting a frame into queries can itself cost time on some cards. The whole frames beside the cut ones show it, as parts that add up to too much. On the desktop it did not, in the two steadiest views.
