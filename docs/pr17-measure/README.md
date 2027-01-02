@@ -84,7 +84,7 @@ node tools/step6/perf-local.js --way frame --parts timer     the route here; --p
 
 ## Run once in a container: software drawing, decides nothing
 
-Both are the whole route, opened through `perf-run.html` as the owner will open it. A processor draws here, in tenths of a second and more a frame, and it spends its time on other things than a graphics card does: **neither the milliseconds nor the shares say anything about a real machine.** They show that the route runs to its end, that both methods work and that the parts add up. Only the draw calls and triangles are the page's own.
+Both are the whole route, opened through `perf-run.html` as the owner will open it. Both were taken on the page before #148 (3,611,806 bytes, SHA-256 `0635f074...`). A processor draws here, in tenths of a second and more a frame, and it spends its time on other things than a graphics card does: **neither the milliseconds nor the shares say anything about a real machine.** They show that the route runs to its end, that both methods work and that the parts add up. Only the draw calls and triangles are the page's own.
 
 **As on a phone**, 390 x 844, by switching one part off at a time (`local/phone-switch.json`), ms
 

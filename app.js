@@ -4655,8 +4655,10 @@ function readUnknown(){ return LABELS.reading.unknown.replace("%r",EYES.LABEL[co
 function isFoe(id){ var f=FORMATIONS[id]; return commandView!=="none"&&!!f&&sideOfNation(f.nation)!==commandView; }
 function moveAhead(id){ var L=isFoe(id)&&FORMATIONS[id].track?legAt(id,clock):null; return !!(L&&L.b&&L.w&&clock<L.w[0]-1e-9); }
 function eventAhead(e){ return commandView!=="none"&&!!e&&e.side!==commandView&&clock<evWindow(e)[0]-1e-9; }
-/* the three acts whose words are an order, by formation and phase (the owner's word of 1 January 2027): Napoleon's at 08:45 and 12:45, Kutuzov's at 08:45 */
-var ORDER_ACTS={"gqg@3":1,"gqg@7":1,"ahq@3":1};
+/* the acts whose words hold an order or a move to come, by formation and phase: Napoleon's at 08:45 and 12:45, Kutuzov's at 08:45 (the owner's word of 1 January 2027); four
+   of the words of 04:00 (the owner's word of 2 January): both headquarters', which stand until 08:45 (the marshals called for the morning's orders; the emperors with the 4th Column
+   about 08:30-09:00), Liechtenstein's until 08:00 ("must ride north-west") and the Russian Guard infantry's until 10:30 (what the disposition orders it) */
+var ORDER_ACTS={"gqg@0":1,"gqg@3":1,"gqg@7":1,"ahq@0":1,"ahq@3":1,"lich@0":1,"rg_inf@0":1};
 function orderAct(id,ph){ return isFoe(id)&&ORDER_ACTS.hasOwnProperty(id+"@"+ph); }
 function eventHidden(e){
   if(commandView==="none"||!e||e.side===commandView) return false;
