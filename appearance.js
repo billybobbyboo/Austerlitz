@@ -179,7 +179,10 @@ var APPEARANCE_SOURCES = {
   /* the places and the plans (27 December 2026): the work its claims add (docs/step4-evidence/readings.md, section S14) */
   aiscr_zuran: {au:"Archeologická mapa České republiky (AIS CR)", ti:"Record M-N0100213: Podolí u Brna - mohylník 1 - Žuráň", pub:"digital archive of the archaeological institutes in Prague and Brno, read 27 December 2026", d:2026, kind:"modern-web-specialist", url:"https://doi.org/10.71928/M-N0100213"},
   /* the last of the statements (27 December 2026): the registers the note on the villages' places names, read 14 October 2026 (docs/step4-evidence/readings.md, C6.26) */
-  cuzk2026: {au:"Český úřad zeměměřický a katastrální (ČÚZK)", ti:"RÚIAN (municipalities and addresses) and Geonames (geographic names)", pub:"official web data, read 14 October 2026", d:2026, kind:"modern-web-specialist", url:"https://ags.cuzk.cz/arcgis/rest/services/RUIAN/MapServer"}
+  cuzk2026: {au:"Český úřad zeměměřický a katastrální (ČÚZK)", ti:"RÚIAN (municipalities and addresses) and Geonames (geographic names)", pub:"official web data, read 14 October 2026", d:2026, kind:"modern-web-specialist", url:"https://ags.cuzk.cz/arcgis/rest/services/RUIAN/MapServer"},
+  /* the real ground (2 January 2027; docs/step4-evidence/readings.md, sections S21, S22 and S24) */
+  secondsurvey1836: {au:"(the Second Military Survey)", ti:"Second Military Survey, Moravia, 1836-52, 1:28,800", pub:"Austrian State Archive / Military Archive, Vienna; shown by CENIA, read 1 January 2027", d:1852, kind:"primary-image", url:"https://gis.cenia.cz/mapcache/II_vojenske_mapovani/wms"},
+  dmr5g: {au:"Český úřad zeměměřický a katastrální (ČÚZK)", ti:"ZABAGED - Altimetry - DMR 5G, Digital Terrain Model of the Czech Republic of the 5th generation", pub:"airborne laser scanning 2009-2013, revised since; CC BY 4.0; read 2 January 2027", d:2016, kind:"modern-web-specialist", url:"https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-DMR5G-V?dlang=eng"}
 };
 
 /* dress classes: one per kind of dress the sources describe for a class of troops present. nation and arm as data.js

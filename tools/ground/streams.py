@@ -30,6 +30,9 @@ def join(name, *parts):
 cut = lambda l, n: l[:n]
 k3, k4 = pts("L1-3"), pts("L1-4"); kr = pts("KR"); k3 = k3[near(kr[-1], k3)[2] + 1:]   # below the cadastral window's end
 LITAVA = join("LITAVA", ("L1-12", pts("L1-12")), ("LI-1", pts("LI-1")), ("LI-2", pts("LI-2")), ("LI-3", pts("LI-3")), ("LI-4", pts("LI-4")), ("LI-5", cut(pts("LI-5"), 4)))
+UNDER = [[250, 424], [231, 432], [227, 448]]   # under the Satschan mere's ice, where nothing is drawn: round the spur that stands out of it, from the inlet to the outlet by the dam
+i = next(k for k in range(len(LITAVA) - 1) if math.dist(LITAVA[k], LITAVA[k + 1]) * KU > 1400); LITAVA = LITAVA[:i + 1] + UNDER + LITAVA[i + 1:]; way = LITAVA[i:i + len(UNDER) + 2]
+next(j for j in J if j["into"] == "LI-5")["gap_m"] = round(sum(math.dist(a, b) for a, b in zip(way, way[1:])) * KU)
 GB = json.load(open(os.path.join(R, "docs", "ground-2027-01", "goldbach.json")))
 def mouth(l, main, name):
     d, q, i = near(l[-1], main); J.append(dict(line=name, into="its river", at=l[-1], gap_m=round(d * KU))); return l + ([r1([q])[0]] if d > .2 else [])

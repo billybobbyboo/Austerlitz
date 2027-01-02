@@ -91,8 +91,8 @@ var OVERLAYS = {
 
 8:{ arrows:[
      {leg:["dok",8,9],kind:"retreat",side:"al",label:"I Column by the dam"},   /* its own march since 24 December 2026; until then an arrow to the Augezd defile, which the French held */
-     {pts:[[297,374],[282,412],[261,436]],kind:"retreat",side:"al",label:"Over the Satschan mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
-     {pts:[[243,396],[226,422],[203,444]],kind:"retreat",side:"al",label:"Across the Menitz mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
+     {pts:[[297,374],[264,402],[259,435]],kind:"retreat",side:"al",label:"Over the Satschan mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
+     {pts:[[238,398],[212,430],[215,468],[239,497]],kind:"retreat",side:"al",label:"Across the Menitz mere",interp:"unmodelled: the troops on the ice are not a tracked formation"},
      {leg:["vandamme",8,9],kind:"attack",side:"fr",label:"Vandamme takes the height"},
      {pts:[[223,379],[244,388],[270,375]],kind:"attack",side:"fr",label:"Legrand and Friant",interp:"group: Legrand's and Friant's divisions together"},
      {leg:["bag",8,9],kind:"retreat",side:"al",label:"Bagration withdraws on Austerlitz"}],
@@ -6540,8 +6540,8 @@ function paintLegend(){
           halt:A.some(function(a){ return a.kind==="halt"; }), bound:layerOn.arrows&&(O.bounds||[]).length>0, plan:!!planSide,
           badge:counters, analysis:!!layerOn.analysis, contours:!!layerOn.contours&&!cleanView,
           wood:!land, village:!land,   /* Stage 2E: the paper map's own symbology */
-          mere:true,   /* Stage 2F: the meres are drawn in every view, and their outlines are schematic (decision 27, section I.2) */
-          stream:true,   /* the final audits' Stage 4, WP-04b (CL-GEO-03, -04): the streams in every view, schematic but the Goldbach (since January 2027) */
+          mere:true,   /* Stage 2F: the meres are drawn in every view, and their outlines are no record of 1805 (decision 27, section I.2; since January 2027 the ground's own) */
+          stream:true,   /* the final audits' Stage 4, WP-04b (CL-GEO-03, -04): the streams in every view, from period maps since January 2027 */
           vine:true,   /* roadmap step 2 (decision 135): the vineyard cover is drawn in every view; whether vines stood there in 1805 is open */
           fog:land&&fogCap(fogAmount(clock))>0.01,   /* Stage 4C: while the valley fog is drawn */
           /* Stage 5B: one row per grade drawn on screen, and the sentence on their sizes; the badge also on the landscape's names */
@@ -12666,8 +12666,8 @@ var AUSTERLITZ_DEBUG=(function(){
         if(row("conf")!==!!(CONF.shown.A||CONF.shown.B||CONF.shown.C||(mode!=="staff"&&(OUTLINE.shown.A||OUTLINE.shown.B||OUTLINE.shown.C)))) R.ctx.push(s.n+": the grade sizes' row");
         if(row("foot")!==(mode!=="staff"&&isTrueScale())) R.ctx.push(s.n+": the footprint rows");
         if(row("wood")!==(mode==="staff")||row("village")!==(mode==="staff")) R.ctx.push(s.n+": the paper map's wood and village rows");
-        if(!row("mere")) R.ctx.push(s.n+": the meres' row (pond outlines schematic)");
-        if(!row("stream")) R.ctx.push(s.n+": the streams' row (courses schematic but the Goldbach's)");   /* WP-04b (CL-GEO-03, -04) */
+        if(!row("mere")) R.ctx.push(s.n+": the meres' row (shores derived from today's ground)");
+        if(!row("stream")) R.ctx.push(s.n+": the streams' row (from period maps, an inference for 1805)");   /* WP-04b (CL-GEO-03, -04) */
         if(!row("vine")) R.ctx.push(s.n+": the vineyard row (presumed)");   /* roadmap step 2 (decision 135) */
         if((getComputedStyle(document.getElementById("goingkey")).display!=="none")!==goingOn) R.ctx.push(s.n+": the going rows"); }
       if(s.layers){ setPlan(planSide); if(goingOn) toggle("#going"); if(layerOn.analysis) toggle('.layer-btn[data-l="analysis"]'); }

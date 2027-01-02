@@ -197,17 +197,19 @@ checks.forEach(([sel,need,why])=>{
 console.log("behaviour checks:",checks.length-cerrs+"/"+checks.length+" pass");
 if(cerrs) process.exitCode=1;
 
-/* the final audits' Stage 4, WP-04b (CL-GEO-03, CL-GEO-04): the streams labelled schematic, as the meres are (decision 27): the legend's row in
+/* the final audits' Stage 4, WP-04b (CL-GEO-03, CL-GEO-04): the streams labelled for what they are, as the meres are (decision 27; until January 2027 both schematic, since then from period maps and
+   from the ground): the legend's row in
    shell.html, shown in every view (paintLegend's own table, stream:true), and the sources sheet's sentence (SOURCE_NOTE) */
 {
   const sh=fs.readFileSync('shell.html','utf8'), app=fs.readFileSync('app.js','utf8'), dj=fs.readFileSync('data.js','utf8'), serr=[];
   const r=sh.match(/<div class="k" data-lg="stream"><span>([^<]*)<\/span><\/div>/);
-  if(!r) serr.push("shell.html has no legend row for the streams (data-lg=\"stream\")"); else if(!/the Goldbach from maps of 1825-26, its course in 1805 an inference; the others schematic/.test(r[1])) serr.push("the streams' legend row does not say which stream is read, that 1805 is an inference, and that the others are schematic: "+r[1]);
+  if(!r) serr.push("shell.html has no legend row for the streams (data-lg=\"stream\")"); else if(!/streams: from maps of 1825-26, the upper Littawa from one of 1836-52; their courses in 1805 an inference/.test(r[1])) serr.push("the streams' legend row does not say from which maps they are read and that 1805 is an inference: "+r[1]);
   /* January 2027 ("The streams' true courses", step one): the Kobelnitz pond named in the meres' row, its size in 1805 not known (the owner's line 3) */
-  const pr=sh.match(/<div class="k" data-lg="mere"><span>([^<]*)<\/span><\/div>/); if(!pr||!/pond outlines schematic/.test(pr[1])||!/Kobelnitz pond as on a map of 1825, its size in 1805 not known/.test(pr[1])) serr.push("the meres' legend row does not say that the outlines are schematic and the Kobelnitz pond's size in 1805 not known");
+  const pr=sh.match(/<div class="k" data-lg="mere"><span>([^<]*)<\/span><\/div>/); if(!pr||!/meres: shores derived from today's ground, not recorded for 1805/.test(pr[1])||!/Kobelnitz pond as on a map of 1825, its size in 1805 not known/.test(pr[1])) serr.push("the meres' legend row does not say that the shores are derived from today's ground, not recorded for 1805, and the Kobelnitz pond's size in 1805 not known");
   const i=app.indexOf("function paintLegend()"), j=app.indexOf("var key=JSON.stringify(on);",i);
   if(i<0||j<0||!/\bstream:true\b/.test(app.slice(i,j))) serr.push("paintLegend does not show the streams' row in every view (stream:true)");
-  if(!/Of the streams only the Goldbach is traced from period maps[^"]*That it all ran so in 1805 is an inference[^"]*The other streams are schematic/.test(dj)) serr.push("SOURCE_NOTE does not say which streams are read, that 1805 is an inference, and which are schematic");
+  if(!/The streams are traced from period maps[^"]*That it all ran so in 1805 is an inference[^"]*The Satschan and Menitz meres are not drawn from a record of 1805: each is the hollow of today's ground filled to one level/.test(dj)) serr.push("SOURCE_NOTE does not say that the streams are read, that 1805 is an inference, and that the meres are derived from the ground");
+  if(!/laser survey of the bare ground \(DMR 5G[^"]*Czech Office for Surveying, Mapping and Cadastre, CC BY 4\.0; changed as this note says\)[^"]*That is today's ground, not the ground of 1805/.test(dj)) serr.push("SOURCE_NOTE does not name the ground's source, its licence and that it is today's");   /* January 2027: the licence asks for the name and for the changes to be told */
   serr.forEach(e=>console.log("  ! "+e));
   console.log("the streams labelled (WP-04b): "+(serr.length?serr.length+" wrong":"the legend's row in every view and the sources sheet's sentence"));
   if(serr.length) process.exitCode=1;

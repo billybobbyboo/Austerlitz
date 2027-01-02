@@ -8008,3 +8008,41 @@ Three pages opened for step one of "The streams' true courses": on the brook as 
 - **does not settle**: which two villages; when they had crossed.
 - **bears on**: FORMATIONS.sthilaire.track["2"].act; FORMATIONS.vandamme.track["2"].act; sthilaire@2; vandamme@2.
 - **status**: read on the page image by a machine reader, 2 January 2027; the same words stand in the status line of C3.9 (`segur1873.p464-465.plan-bernadotte`), read there by another. Not read by a person.
+
+## S24: the real ground, the laser model DMR 5G (2 January 2027)
+
+The heights behind the map's ground since January 2027 (the owner's word of 2 January 2027: "do the elevation"). They replace a model fitted to twelve heights and to the Copernicus surface model. The addresses, sizes and checksums of the two answers are in `docs/ground-2027-01/dem/request.json`; what was made of them is `tools/ground/make_ground.py`, and the report `docs/ground-2027-01/README.md`. It is a survey of today's ground: nothing in this section is evidence for a height in 1805. Read by a machine reader; nobody has read it. No earlier entry is changed.
+
+| key | work | kind | where |
+|---|---|---|---|
+| `dmr5g` | ČÚZK, ZABAGED - Altimetry - DMR 5G, Digital Terrain Model of the Czech Republic of the 5th generation | the state's laser survey of the bare ground | https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-DMR5G-V?dlang=eng |
+
+### S24.1 `dmr5g.record`
+
+- **source**: `dmr5g`, the office's own record CZ-CUZK-DMR5G-V; https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-DMR5G-V?dlang=eng
+- **quote** (read on: the record's page, English): «in the form of heights of discrete points in an irregular triangular network (TIN) [...] with a complete mean height error of 0.18 m in exposed terrain and 0.3 m in forested terrain. The model was created from data acquired by the method of airborne laser scanning of the elevation of the territory of the Czech Republic in the years 2009 to 2013. It was completed as of 30 June 2016»; «No charges Creative Commons BY 4.0»; dates: revision 1 June 2026, time range 2010 - 2025
+- **grade**: A for today's ground (the state survey's own record). **label**: fact.
+- **settles**: what the heights are, how good they are, and that they may be used and changed if the office is named and the changes are told.
+- **does not settle**: any height in 1805; which parts of this field were revised after 2013.
+- **bears on**: ground.js GROUND5G; SOURCE_NOTE body [3].
+- **status**: read by a machine reader, 2 January 2027. Not read by a person.
+
+### S24.2 `dmr5g.heights-of-the-field`
+
+- **source**: `dmr5g`, the office's image service, asked on 2 January 2027 for the field in two pictures of about 10 m a point; `docs/ground-2027-01/dem/request.json`
+- **quote** (read on: the survey's own 10 m samples, which are numbers): Pratzeberg 323.3 m at this map's point; Stare Vinohrady 295.2; the Santon 294.7 at the point, 296.2 at its highest, 14 m away; the Zuran 281.8 at the point, 286.7 at the mound's top, 50 m away; Pratzen 247.0; Blasowitz 237.0; Bosenitz 253.1; Kobelnitz 209.4; Sokolnitz 201.0 (197 to 205 within 120 m); Telnitz 197.0; Augezd 192.1; the field from 182 to 443 m
+- **grade**: A for today's ground, C for 1805. **label**: fact (today's).
+- **settles**: that the heights `geo.js` cites for the Pratzeberg (324 m), the Santon (296), Stare Vinohrady (294), Bosenitz (257), Kobelnitz (211), Telnitz and Augezd (195) agree with the survey to 5 m; that of the Zuran's two (286 m, turistika.cz; 293 m, PeakVisor) the official 286 is right, so that the 290 between them which the fitted model aimed at was 3 to 4 m high; that at Sokolnitz's point the ground lies at 201 m, not at the municipality's 207.
+- **does not settle**: the ground of 1805. The motorway, the railways, quarries and levelled fields are later.
+- **bears on**: ground.js; world.js `height()`, `TERRAIN_LINES`; geo.js GT.zuran and GT.sokolnitz, which are not changed; the limits of `terrain-test.js`, `geo-test.js` and `tools/relief-tolerance.js`.
+- **status**: measured by script on the survey's own samples, 2 January 2027. Not checked by a person.
+
+### S24.3 `dmr5g.meres-hollows`
+
+- **source**: `dmr5g`, the same samples; `tools/ground/make_ground.py`, `docs/ground-2027-01/ground.json`
+- **quote** (read on: the survey's own 10 m samples, which are numbers): behind a dam at the line the survey of 1836-52 has, the hollow north of Satschan filled to 188.5 m covers 167 ha; the cadastre of 1825 has a pond of 171 ha there (S22.15). South and east of Menitz the hollow filled to 186.0 m covers 550 ha, with three islands, and lies where the survey of 1764-83 has the great mere (S22.8); at 186.5 m it runs out over the plain.
+- **grade**: B for where the hollows are; C for the shores in 1805. **label**: derived.
+- **settles**: that both hollows are real and hold water at those levels; that the Menitz mere drawn until now, 1.6 km to the north-west, stood partly on a hill.
+- **does not settle**: how high either stood in 1805, nor whether the plain has sunk or silted since.
+- **bears on**: ground.js MERES; world.js MERE, SATS, MENI; FEATURES `satschan` and `menitz`; SOURCE_NOTE body [4].
+- **status**: measured by script, 2 January 2027. Not checked by a person.

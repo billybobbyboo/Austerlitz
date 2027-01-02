@@ -95,7 +95,7 @@ var GOLDBACH_M=[
    fact for their dates; for 1805 every reach is an inference (C). The joints are JOINED, NOT READ; docs/ground-2027-01/streams.json has each with its length.
    Littawa: the survey of 1836-52 from the east to Klein Hostieradek (50 m; east of Austerlitz and for the brook's mouth the second reader alone, L1-12), the
      cadastre of 1825 to the Satschan mere (30 m), and its outlet below the dam to the Menitz mere (30 m). Joined: 360 m at Klein Hostieradek, between the two
-     maps; 1.5 km under the Satschan mere's ice, where nothing is drawn. This river's beds were altered more than any other's: medium at best. No map's course
+     maps; 2.2 km under the Satschan mere's ice, where nothing is drawn. This river's beds were altered more than any other's: medium at best. No map's course
      is known below the Menitz mere, full in 1764-83 and dry in 1825: the line ends at its shore.
    Until then one schematic line: [552,128], [511,138], [351,313], [297,372], [262,444], [215,500], [209,508]; on the real ground it would rise 46 m against
    its flow */
@@ -105,7 +105,8 @@ var LITAVA_M=[
   [465.5,240],[458.5,243],[455,241.1],[448.7,246.4],[443.8,246.8],[439.7,243.4],[432.6,244.8],[431.5,245.7],[431.3,245.4],[426.8,243.6],[420.7,247],[400.2,252.1],
   [385.6,250.1],[376.9,261.4],[376.4,265.5],[373,271.5],[362.1,283.1],[362.2,286.8],[357.3,291.2],[356,297.1],[353.3,301.3],[351.9,304.9],[346.8,314.1],[346.4,321.3],
   [345.1,327.2],[343.6,330.6],[342.9,339.9],[342.4,341.7],[344,349.8],[342,353.8],[332.8,353.9],[323.2,352.9],[317,355.2],[316.1,358],[315.2,361.8],[311.1,368.2],
-  [301.8,379.8],[296.9,393.4],[295.1,399.5],[289.9,403.3],[285.9,408.1],[275.5,417.2],[274.6,418.7],[268.5,422],[234.8,457.6],[227.8,459.1],[220.7,463.7],[213.2,470.8]];
+  [301.8,379.8],[296.9,393.4],[295.1,399.5],[289.9,403.3],[285.9,408.1],[275.5,417.2],[274.6,418.7],[268.5,422],[250,424],[231,432],[227,448],[234.8,457.6],[227.8,459.1],
+  [220.7,463.7],[213.2,470.8]];
 var BROOKS_M=[
   /* of Bosenitz, through the village and along the Santon's north foot, 1826 (30 m); above the village no bed is drawn on the sheet */
   [[249.6,59.4],[249.2,62.7],[247.9,64.8],[243.4,68.7],[235.4,71.7],[222.6,78.6],[221.2,81.9],[218.8,84.2],[213.9,92.3],[211.1,94.2],[209.1,94],[204.5,92],[201.7,92]],
@@ -284,7 +285,9 @@ var GARDENS=[{n:"the château's garden at Austerlitz", poly:[[480.7,127.3],[483.
 
 /* The Pratzen crest: Stare Vinohrady -> the col between them -> the Pratzeberg (GEOREF ground truth;
    the col is PeakVisor's key col of Stare Vinohrady). Used by the relief and the terrain line. */
-var CREST_M=[[309,193],[313,205],[323,231],[332,257],[309,273],[285,289],[281,302]];
+/* January 2027: along the real ground's own divide, the highest way from Stare Vinohrady to the Pratzeberg and its southern knoll (tools/ground/ridges.py); until then
+   [[309,193],[313,205],[323,231],[332,257],[309,273],[285,289],[281,302]], up to 14 m below that divide */
+var CREST_M=[[312.8,200.5],[312.8,205.3],[336.8,227.6],[336.8,246.8],[330.4,259.6],[311.2,278.8],[306.4,282],[300,282],[293.6,288.4],[286.5,290],[288.8,297.9],[282.4,304.3]];
 
 /* ---------------- named terrain analysis ---------------- */
 var TERRAIN_LINES=[
@@ -292,28 +295,27 @@ var TERRAIN_LINES=[
   note:"The dominant ground of the field. Whoever held it held the centre and the interior lines."},
  {t:"ridge", n:"Santon spur", p:[[213,80],[222,87],[227,94]],
   note:"Short steep spur north of the highway, scarped and entrenched before the battle."},
- {t:"ridge", n:"Holubitz ridge", p:[[384,91],[349,108],[330,125],[309,139]],
+ {t:"ridge", n:"Holubitz ridge", p:[[343.2,113],[336,119],[330.4,119],[320,129.5],[309.6,139.7]],   /* January 2027: on the ridge itself, by Krug's hill ([384,91], [349,108], [330,125], [309,139] until then, its east end across the valley of Krzenowitz's brook) */
   note:"Bagration's shelf along the highway. Low, but enough to anchor the Allied right."},
- {t:"ridge", n:"Zuran rise", p:[[168,131],[177,134],[193,143]],
-  note:"Napoleon's first command post. Low, but it looks straight down the French front."},
+ {t:"ridge", n:"Zuran rise", p:[[167.2,125.4],[175.2,133.4],[181.6,134.9],[192.8,142.9]],
+  note:"Napoleon's first command post. Low, but more than half of the French front is in sight from it on this map's ground."},
  {t:"scarp", n:"Western escarpment", p:[[273,188],[259,233],[245,280],[248,324],[258,349]],
   note:"The face Soult's divisions climbed. At true scale the plateau is a gentle rise, about 115 m from the Goldbach to the Pratzeberg over some 2.5 km; on the morning of the battle it was the fog in the valley at its foot that hid his divisions."},
  {t:"valley", n:"Goldbach bottom", p:[[226,160.7],[224.3,184.4],[218.7,205],[203.2,223.1],[204.3,240.4],[195.7,258.7],[201.3,275.9],[206.7,290.1],[202.8,300.1],
    [211.8,309.8],[213.4,321.9],[212.5,337.7],[217.4,338.9],[221,349.4],[214,367.8],[213.4,388.9],[209.8,405],[201.5,420],[198.4,431]],   /* January 2027: on the true bed's own vertices, from Girzikowitz to below Telnitz ([240,160], [213,222], [203,277], [214.8,365], [212,408], [239,413] until then) */
   note:"Drawn marshy beside the lower brook; how wet it was in December 1805 is an open question (the meres were frozen). The villages hold the crossings for guns and formed cavalry."},
- {t:"valley", n:"Litava bottom", p:[[511,138],[351,313],[297,372],[262,444]],
+ {t:"valley", n:"Litava bottom", p:[[517.1,140.8],[489.3,157.3],[474.4,178.4],[468,191.5],[474.6,219.2],[465.5,240],[443.8,246.8],[420.7,247],[400.2,252.1],[385.6,250.1],[376.4,265.5],[362.1,283.1],[351.9,304.9],[343.6,330.6],[344,349.8],[342,353.8],[317,355.2],[311.1,368.2],[301.8,379.8],[295.1,399.5],[275.5,417.2]],   /* on the redrawn bed's own vertices, to the Satschan mere ([511,138], [351,313], [297,372], [262,444] until January 2027) */
   note:"Frames the south-east of the field and funnels the Allied retreat toward the meres."},
  {t:"defile", n:"Augezd defile", p:[[297,372],[280,408],[262,444]],
   note:"The way south past Augezd, over the Littawa between the village and the Satschan mere. The head of the I Column got away here; the bridge gave way under the guns (Mikhailovsky-Danilevsky), and the French held the village."},
  {t:"defile", n:"Satschan dam", p:[[220.3,458.4],[227.9,456.1],[238.1,454.5],[249.7,452.6],[254.1,449.2]],
-  note:"The narrow dam between the two meres, in Stutterheim's account two men wide: the last way of retreat left to the I Column. Drawn where a survey of 1836-52 has it; that it ran so in 1805 is an inference, and the meres' outlines are schematic."},
- /* the final audits' Stage 4, WP-04b (owner decision 289 (a)): renamed to what the refitted relief shows (tools/final-stage4-wp04b/sights.js): from the
-    Pratzeberg the Goldbach's bed is out of sight from the Sokolnitz castle (y 325.8) to the meres, and in sight above it but for 0.17 km at Puntowitz;
-    the line drawn along the bed's own vertices from the castle to Telnitz. Since January 2027 on the redrawn bed past Telnitz's north-west, and the same
-    holds there: out of sight from y 325.8 to the Menitz mere; above it, from Girzikowitz down, in sight but for 0.11 km at y 246-249. Until WP-04b "Dead ground, Goldbach valley", [[221,192],[210,242],[201,281]],
-    whose 185 samples are 163 in sight of the summit on the refitted relief (0 before it) */
- {t:"dead", n:"Dead ground, lower Goldbach", p:[[213.6,325.4],[212.2,327.4],[212.5,337.7],[217.4,338.9],[219.8,344.6],[221,349.4],[216.9,357.6],[214,367.8],[212.4,377.9],[213.4,388.9],[209.4,401],[209.8,405]],   /* its end [214,410], on the old line, until January 2027 */
-  note:"Dead ground as seen from the Pratzeberg in this model's terrain - a derived reading: the Goldbach's bottom from the Sokolnitz castle down to Telnitz, and on toward the meres, lies out of the summit's sight. Above it, where Saint-Hilaire's and Vandamme's divisions formed, the valley is in sight of the summit in this terrain; on the morning of the battle it was the fog that hid them."}
+  note:"The narrow dam between the two meres, in Stutterheim's account two men wide: the last way of retreat left to the I Column. Drawn where a survey of 1836-52 has it; that it ran so in 1805 is an inference. The meres' shores are derived from today's ground."},
+ /* January 2027, the real ground (tools/ground/sights.js): from the Pratzeberg the Goldbach's bed is out of sight for 1.3 km at Puntowitz, 0.8 km above Girzikowitz and
+    0.7 km at Sokolnitz; of the whole bed from Girzikowitz to the meres 72% is in sight. The line lies on the longest of the three, along the bed's own vertices, where none of it is in sight. Until then
+    "Dead ground, lower Goldbach" from the Sokolnitz castle to Telnitz, out of sight on the fitted relief (WP-04b, owner decision 289 (a)) and 62% in sight on the real ground;
+    before WP-04b "Dead ground, Goldbach valley", [[221,192],[210,242],[201,281]], which the real ground half confirms */
+ {t:"dead", n:"Dead ground north of Puntowitz", p:[[222.7,194.6],[220.6,196.5],[220.2,198.5],[219.3,199.3],[220.6,203],[220.2,203.7],[218.7,205],[217.4,205.1],[214.8,208.1],[213.9,210.4],[211.7,212.1],[210.5,216],[209.3,217.7]],
+  note:"Dead ground as seen from the Pratzeberg on this map's ground - a derived reading: the Goldbach's bottom between Girzikowitz and Puntowitz lies out of the summit's sight for about a kilometre, as do shorter reaches further up and at Sokolnitz. Vandamme's and Saint-Hilaire's divisions formed at its two ends, on ground the summit sees in part; on the morning of the battle it was the fog that hid them."}
 ];
 
 /* ---------------- noise and relief ---------------- */
@@ -1653,7 +1655,7 @@ function layMere(o){
   var g=o.geometry, P=g.attributes.position, L=g.userData.out, r=MERE_NET;
   L.forEach(function(k){ var x=P.getX(k)+m.c[0], z=P.getZ(k)+m.c[1], lo=1e9;
     for(var a=-2;a<=2;a++) for(var b=-2;b<=2;b++) lo=Math.min(lo,groundY(x+a*r/2,z+b*r/2)); P.setY(k,Math.min(0,lo-0.05-o.position.y)); });
-  P.needsUpdate=true; g.computeBoundingSphere();
+  P.needsUpdate=true; if(g.computeBoundingSphere) g.computeBoundingSphere();
 }
 /* a stream's line as drawn: what of it lies under a mere's ice is left out (from MERE_UNDER units inside the shore on, so that the brook runs into the ice's bank
    and no gap shows), each remaining piece a line of its own. The line itself, the relief, the cover and the buildings' clearance keep the whole course */

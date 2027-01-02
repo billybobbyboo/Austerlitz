@@ -109,9 +109,10 @@ if(!(VS.pratzeberg>2*VS.puntowitz)) { console.log("  ! the plateau no longer see
    the live terrain as tour stop 5's are (tools/final-stage4-wp04b/sights.js measures them, before and after). (a) every "dead" terrain line ("Dead
    ground as seen from the Pratzeberg in this model's terrain"): at most 2% of its points, every 0.5 map units along it, in sight of the Pratzeberg
    (a 3 m eye; the lower Goldbach's line 1 of 188 on the refitted relief; the line before WP-04b, "Dead ground, Goldbach valley", 163 of 185 there,
-   0 of 21 on the relief before it). (b) SOURCE_NOTE's sentence on the chapel of St Anthony's view of the Satschan pond's centre agrees with the
-   sight line from the chapel's surveyed point (GT.chapel, a 3 m eye, 200 steps) to the mere's centre (SATS): "only just in sight" a margin from 0 to
-   1 m, "does not show" a margin below 0 (the refitted relief +0.4 m; before it -22.8 m) */
+   0 of 21 on the relief before it; on the real ground, January 2027, the line moved to where the bed is out of sight). (b) SOURCE_NOTE's sentence on the chapel of
+   St Anthony's view of the meres' ice: sight lines from the chapel's surveyed point (GT.chapel, a 3 m eye) to the ice's level at every world unit of each mere inside its
+   shore: "almost all" at least 0.9 of the Satschan mere's, "about three quarters" 0.70 to 0.80 of the Menitz mere's (until January 2027 the sentence read the fitted ground
+   under the Satschan mere's centre, a margin of -2.9 m) */
 { const along=(L,st)=>{ const o=[]; for(let i=0;i<L.length-1;i++){ const a=L[i], b=L[i+1], k=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/st));
       for(let s=0;s<k;s++) o.push([a[0]+(b[0]-a[0])*s/k, a[1]+(b[1]-a[1])*s/k]); } o.push(L[L.length-1]); return o; };
   computeViewshed(P('pratzeberg'),3.0);
@@ -119,12 +120,12 @@ if(!(VS.pratzeberg>2*VS.puntowitz)) { console.log("  ! the plateau no longer see
     console.log("  the dead-ground line \""+t.n+"\": "+v+" of its "+pts.length+" points in sight of the Pratzeberg (at most 2%): "+(ok?"agree":"DISAGREE"));
     if(!ok) process.exitCode=1; });
   clearViewshed();
-  const mp=[SATS[0]*G.MAP_PER_WORLD+G.WORLD_ORIGIN[0], SATS[1]*G.MAP_PER_WORLD+G.WORLD_ORIGIN[1]], from=P('chapel'), D=G.kmBetween(from,mp)*1000,
-        el=(x,y)=>G.elevM(hAt(x,y)), h0=el(from[0],from[1])+3, ht=el(mp[0],mp[1]); let worst=-Infinity;
-  for(let k=1;k<200;k++){ const f=k/200, a=(el(from[0]+(mp[0]-from[0])*f, from[1]+(mp[1]-from[1])*f)-h0)/(D*f); if(a>worst) worst=a; }
-  const margin=((ht-h0)/D-worst)*D, said=(SOURCE_NOTE.body.join(" ").match(/chapel of St Anthony (it does not show|the centre of the Satschan pond is only just in sight)/)||[])[1],
-        ok=said==="it does not show"?margin<0:said?margin>=0&&margin<=1:false;
-  console.log("  the chapel of St Anthony to the Satschan pond's centre: a margin of "+margin.toFixed(1)+" m; SOURCE_NOTE says \""+(said||"nothing found")+"\": "+(ok?"agree":"DISAGREE"));
+  const from=P('chapel'), el=(x,y)=>G.elevM(hAt(x,y)), h0=el(from[0],from[1])+3, share=m=>{ let all=0, seen=0;
+    for(let x=-180;x<=180;x++) for(let z=-155;z<=155;z++){ if(Math.abs(x-m.c[0])>70||Math.abs(z-m.c[1])>70||!(mereSd(m,x,z)<0)) continue; all++;
+      const p=[x*G.MAP_PER_WORLD+G.WORLD_ORIGIN[0],z*G.MAP_PER_WORLD+G.WORLD_ORIGIN[1]], n=Math.ceil(Math.hypot(p[0]-from[0],p[1]-from[1])/0.8); let ok=true;
+      for(let k=1;k<n&&ok;k++){ const f=k/n; if(el(from[0]+(p[0]-from[0])*f,from[1]+(p[1]-from[1])*f)>h0+(m.lev-h0)*f) ok=false; } if(ok) seen++; } return seen/all; };
+  const sS=share(MERE[0]), sM=share(MERE[1]), said=/From the chapel of St Anthony almost all of the Satschan mere's ice is in sight on this ground, and about three quarters of the Menitz mere's/.test(SOURCE_NOTE.body.join(" ")), ok=said&&sS>=0.9&&sM>=0.7&&sM<=0.8;
+  console.log("  the chapel of St Anthony sees "+(100*sS).toFixed(0)+"% of the Satschan mere's ice and "+(100*sM).toFixed(0)+"% of the Menitz mere's; SOURCE_NOTE says almost all and about three quarters: "+(said?(ok?"agree":"DISAGREE"):"nothing found"));
   if(!ok) process.exitCode=1; }
 
 /* relief in metres at ground-truth positions, against the verified elevations */
@@ -170,6 +171,13 @@ let demBad=0;
 { const RT=require('./tools/relief-tolerance.js').check((x,y)=>G.elevM(hAt(x,y)),JSON.parse(fs.readFileSync('tools/relief-dem.json','utf8')),G);
   RT.rows.forEach(r=>{ if(!r.ok) demBad++; if(!r.ok||!/^anchor /.test(r.line)) console.log("  relief tolerance: "+r.text+(r.ok?"  OK":"   <-- OUTSIDE")); });
   console.log("  relief tolerance: the twelve sourced anchors "+(RT.rows.filter(r=>/^anchor /.test(r.line)&&r.ok).length)+" of 12 within relief-fit.js's tolerances"+(demBad?"; "+demBad+" line(s) OUTSIDE":"")); }
+/* the real ground (January 2027): world.js's heights at 600 places drawn at random are the laser model's own there (docs/ground-2027-01/control.json, its 10 m samples; none
+   where a stream's bed, the dam or a mere's bed changed the ground): half within 0.6 m, 95 in a hundred within 4 m (the 50 m step cuts steep small ground). The negative
+   control: the same ground read one world unit (63 m) further east must fail */
+let laserBad=false;
+{ const CP=JSON.parse(fs.readFileSync('docs/ground-2027-01/control.json','utf8')).points, off=dx=>{ const d=CP.map(q=>Math.abs(G.elevM(hAt(q[0]+dx,q[1]))-q[2])).sort((a,b)=>a-b); return [d[Math.floor(d.length/2)],d[Math.floor(d.length*0.95)],d[d.length-1]]; },
+    good=q=>q[0]<=0.6&&q[1]<=4, A_=off(0), B_=off(2); laserBad=!(CP.length===600&&good(A_)&&!good(B_));
+  console.log("  the real ground: "+CP.length+" control points of the laser model, the model's heights off by "+A_[0].toFixed(2)+" m at the median (at most 0.6), "+A_[1].toFixed(1)+" at the 95th percentile (at most 4), "+A_[2].toFixed(1)+" at the most; read one unit east "+B_[0].toFixed(2)+" and "+B_[1].toFixed(1)+", which must fail"+(laserBad?"  WRONG":"  OK")); }
 /* the meres: no edge of the ice, nor of its shore ice, may hang above the DRAWN ground (docs/STAGE4_SPEC.md section F.1; roadmap step 1, docs/FINAL_AUDIT.md T-2). Every
    part is the live code's: the meres as buildWater makes them, each laid by layMere at each factor on the ground groundGeometry builds and scaleGround draws, read by
    groundY. Since January 2027 (the real ground) the shores are the ground's own, islands and all, and the edge is every edge of the mesh that belongs to one triangle
@@ -209,7 +217,7 @@ let floatBad=0;
   if(!nC){ console.log("  ! the mere check cannot fail: lifted a further 0.05, no surface floats"); floatBad++; }
   groundMesh=null;   /* the rest of the suite reads the model, as before */
 }
-if(reliefBad||!order.every(x=>x)||!down||bedBad||floatBad||demBad) process.exitCode=1;
+if(reliefBad||!order.every(x=>x)||!down||bedBad||floatBad||demBad||laserBad) process.exitCode=1;
 console.log("  vertical exaggeration (derived): "+G.EXAG.toFixed(1)+"x");
 
 /* --- crop distribution: the field must actually contain all four holdings. Since roadmap step 5 (docs/FINAL_AUDIT.md T-9 (d)) counted on the
