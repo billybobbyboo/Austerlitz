@@ -264,6 +264,10 @@ var CHAPELS=["Holubitz"];
    1826 sketch in its round churchyard 276 m south-south-west of the street's midpoint, where today's church stands (RÚIAN building 46052721; B),
    399 m at 193 degrees from the village's point, where the planner drew it until 8J */
 var LANDMARK_SITES={castle:[212.9,344.3], church:{Pratzen:[277.0,255.6]}};
+/* January 2027 (with the brook of Pratzen on its read course): the churchyard's own ground for the church outside its village. Until then the church stood at the edge of the
+   village's place, 170 m north-east of its site, where the brook now runs. Its site itself lies under the drawn edge of the Pratzen-Sokolnitz track, wider than the track was;
+   this is the nearest ground to it clear of the track, 140 m east. The village class to 160 m about the point, as the castle has its ground (CASTLE_GROUND); map units, a design value */
+var CHURCH_GROUND={Pratzen:[281.4,256.0]};
 /* The final audits' Stage 4, WP-04b (CL-GEO-11): the castle's own ground. Its site (8J) lay on the drawn track class: the Kobelnitz-Sokolnitz
    track runs 118 m west of it, and the cover raster's road band (covRoad above 0.6) reaches it, so the quadrangle and its farm stood on a track's
    colour (13 of 16 points within 25 m of the site; of the drawn ranges' corners and centres 23 of 63 on track, 24 on marsh, 6 on water, 8 on
@@ -478,6 +482,7 @@ var covWood, covMarsh, covVill, covRoad, covWater, covVine, covWoodP, covPond;  
 
 function buildCover(){
   var n=COV_NX*COV_NZ;
+  var yards=Object.keys(CHURCH_GROUND).map(function(n){ return W(CHURCH_GROUND[n][0],CHURCH_GROUND[n][1]); });
   covWood=new Float32Array(n); covMarsh=new Float32Array(n); covVill=new Float32Array(n);
   covRoad=new Float32Array(n); covWater=new Float32Array(n); covVine=new Float32Array(n); covWoodP=new Float32Array(n); covPond=new Float32Array(n);
   var roadPts=ROADS.map(function(r){ return {p:M2W(r.p), w:r.w}; });
@@ -506,6 +511,7 @@ function buildCover(){
         var vv=villW[t], dv=Math.hypot(x-vv[0],z-vv[1]);
         s=Math.max(s,1-smoothstep(vv[2]*0.72,vv[2]*1.35,dv));
       }
+      for(t=0;t<yards.length;t++) s=Math.max(s,1-smoothstep(2.0,3.2,Math.hypot(x-yards[t][0],z-yards[t][1])));
       covVill[k]=s;
       var dr=1e9;
       for(t=0;t<roadPts.length;t++) dr=Math.min(dr,polyDist(x,z,roadPts[t].p)-roadPts[t].w*0.5);
@@ -1864,8 +1870,9 @@ function v8Foot(x,z){ return covAt(covVill,x,z)>PAPER_SYM.village.level; }
    of it, is not in the list: its brook is 8J's, unchanged, and the few farmsteads 8J's plan has across it stay as they were. goldbachEast: whether a point lies
    east of the brook, on its left bank: how often a line due west from it crosses the brook, its two ends carried on up and down the map (odd: east) */
 /* each name's number is added to the village's own seed: 0 but for Kobelnitz, whose half of its place east of the brook, crossed by the loose end of BROOKS[1],
-   holds its nine farmsteads from one of sixty seeds tried (eight from its own); a layout, as every village's */
-var BANK8G={Girzikowitz:0, Puntowitz:0, Kobelnitz:24, Telnitz:0, Menitz:0};
+   holds its nine farmsteads from one of sixty seeds tried (eight from its own); a layout, as every village's. Menitz's, on its spur between the brook and the mere where the real
+   ground has it, holds six of its seven from 1, as from eleven others of 106 tried, and five from its own */
+var BANK8G={Girzikowitz:0, Puntowitz:0, Kobelnitz:24, Telnitz:0, Menitz:1};
 function goldbachEast(x,z){ var G=GOLDBACH, n=G.length, c=0; for(var i=-1;i<n;i++){ var a=i<0?[G[0][0],-1e4]:G[i], b=i===n-1?[G[n-1][0],1e4]:G[i+1]; if((a[1]>z)!==(b[1]>z)&&a[0]+(z-a[1])*(b[0]-a[0])/(b[1]-a[1])<x) c++; } return c%2===1; }
 /* why a rectangle cannot stand (null if it can): outside its village's place, on the brook's other bank, against a building, on another farmstead's plot, on a road or a
    stream, by a tree, on a mere's ice (the costliest test last: it reads the drawn ground) */
@@ -2355,7 +2362,8 @@ function woodsPlan(){
     for(var i=0;i<Math.round(v[3]*1.1);i++){
       var a=rnd()*Math.PI*2, r=R*(1.05+rnd()*0.45);
       var x=cc[0]+Math.cos(a)*r, z=cc[1]+Math.sin(a)*r*0.75;
-      broad.push([x,displayHeight(x,z),z,0.5+rnd()*0.3,"village"]);   /* a village's trees and orchards, round it: not a wood */
+      var tr=0.5+rnd()*0.3, yd=CHURCH_GROUND[v[0]]; if(yd){ yd=W(yd[0],yd[1]); if(Math.hypot(x-yd[0],z-yd[1])<3.2) continue; }   /* none on the churchyard's ground (January 2027) */
+      broad.push([x,displayHeight(x,z),z,tr,"village"]);   /* a village's trees and orchards, round it: not a wood */
     }
   });
   return (_woodsPlan={broad:broad, conif:conif, seed:seed});

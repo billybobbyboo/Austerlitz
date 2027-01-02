@@ -837,7 +837,7 @@ if(cerrs) process.exitCode=1;
     if(!/\["barns","plinths","thatch","stone","fences"\]\.forEach\(function\(k\)\{ if\(world\[k\]\) world\[k\]\.visible=on; \}\);/.test(sl)) gerr.push("the 8G building meshes not shown and hidden with the landscape's layers (syncLandscapeLayers)"); }
   if(!/barns:barnMesh, plinths:plinthMesh, thatch:thatchMesh, stone:stoneMesh, fences:fenceMesh/.test(wfn("buildWorld"))) gerr.push("buildWorld does not hand the 8G meshes to the app");
   /* the self-test's exception, named with its reason */
-  if(!/var FARMS8G=\{Satschan:\{n:5, why:"half its place lies under the drawn Satschan mere's ice, the Littawa crosses the rest and its church stands in it"\}\};/.test(src)) gerr.push("the self-test's FARMS8G changed (Satschan's 5 of 7, with its reason: a shortfall needs its reason, with docs/STAGE8_SPEC.md section 19)");
+  if(!/var FARMS8G=\{Menitz:\{n:6, why:"its place is a spur between the Goldbach and the Menitz mere, with a wood at its foot"\}\};/.test(src)) gerr.push("the self-test's FARMS8G changed (Menitz's 6 of 7, with its reason: a shortfall needs its reason, with docs/STAGE8_SPEC.md section 19)");
   gerr.forEach(e=>console.log("  ! "+e));
   console.log("the buildings (decision 248 (a)): "+(gerr.length?gerr.length+" wrong":"VILL8G, BLD8G and CHAPEL8G as built; the rear buildings, the fences, the churches and the chapel read from BUILDINGS, CHURCHES and CHAPELS; the roofs a share, never the walls'; no wall but Telnitz's churchyard's; the plan seeded; the ground read exactly, laid again with it; shown with the landscape; FARMS8G"));
   if(gerr.length) process.exitCode=1;

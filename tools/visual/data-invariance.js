@@ -26,7 +26,7 @@ const DATA={
     /* Stage 8, the follow-up 8J (decision 259 (a)): the landmarks' own sites, the château's garden, and the outlines a period map gives */
     "LANDMARK_SITES","GARDENS","polyWorld","inPolyW","polySd",
     /* the final audits' Stage 4, WP-04b (CL-GEO-11): the castle's own ground */
-    "CASTLE_GROUND","castleGround",
+    "CASTLE_GROUND","castleGround","CHURCH_GROUND",
     /* January 2027 ("The streams' true courses", step one): the Kobelnitz pond's one definition */
     "POND","POND_C","polyBoxes"],
   "movement, strength and confidence model":["stateAt","leavesOf","posOf","aggStrength","aggStatus","trackedDescendants","activeAt","ownStrengthAt",

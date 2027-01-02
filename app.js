@@ -10207,7 +10207,7 @@ function buildingNotes(){
     "Roofs: no source read names the roofing of the villages' houses, so the roofs are a convention: thatch, with about one farmstead in "+["","one","two","three","four","five","six","seven","eight","nine","ten"][Math.round(1/BLD8G.tile)]+" tiled. "+
       (ar?"The town of Austerlitz is drawn tiled ("+ar.en+": "+src(ar.src)+"), and so are the manors and the churches. ":"")+"A building's walls (masonry or timber on the sketches) never decide its roof.",
     "Churches stand where a source names one standing in 1805, each with its claim: "+chs.join("; ")+(chap.length?"; and a smaller chapel at "+chap.join("; "):"")+". None at "+Object.keys(B.noChurch||{}).join(", ")+
-      ", where this map drew one until now. Each stands by its village's point, moved off the roads and streams drawn through it, but where a source puts a church elsewhere and its site is read: Pratzen's, drawn beside its own site outside the village, moved about 160 m off the track this map draws past it (the track's course is not verified).",
+      ", where this map drew one until now. Each stands by its village's point, moved off the roads and streams drawn through it, but where a source puts a church elsewhere and its site is read: Pratzen's, drawn beside its own site outside the village, moved about 140 m off the track this map draws past it (the track's course is not verified).",
     cas?"The Sokolnitz castle: "+cas.en+" ("+src(cas.src)+", and the sketch of "+S.mza_sokolnitz1825.d+"), its farm south of it, drawn at the castle's own site, west of the Goldbach as that sketch has it"+castleSizeText()+"; its pheasantry north of it, drawn to the sketch's outline. "+
       (ow&&ow.lab==="disputed"?"Its walled orchard is not drawn, the sources disagreeing: "+ow.sides.map(function(s){ return s.en+" ("+src(s.src)+")"; }).join("; ")+". ":"")+"No wall round its pheasantry is drawn.":null,
     B.austerlitz&&B.austerlitz.chateau&&B.austerlitz.church?"Austerlitz: the church as the church topography describes it ("+B.austerlitz.church.en+", "+src(B.austerlitz.church.src)+") and the château ("+
@@ -17207,7 +17207,7 @@ var AUSTERLITZ_DEBUG=(function(){
        never choose it), the town's and the landmarks' tile, the villages' tile within BLD8G.tile's binomial reach (three sigma) */
     (function(){
       /* the farmsteads the build's count asks for and a village's place cannot hold, each with its reason (docs/STAGE8_SPEC.md section 19) */
-      var FARMS8G={Satschan:{n:5, why:"half its place lies under the drawn Satschan mere's ice, the Littawa crosses the rest and its church stands in it"}};
+      var FARMS8G={Menitz:{n:6, why:"its place is a spur between the Goldbach and the Menitz mere, with a wood at its foot"}};   /* until January 2027 Satschan, five of its seven: on the real shore it holds them all */
       var keep={f:DISPLAY.factor, mode:mode, pres:presentation, t:clock, pos:landCam.position.clone(), tgt:orbitTarget.clone(), fc:freeCam};
       try{
         setDisplayFactor(DISPLAY.defaultFactor);   /* the plan is made at the default factor, as at boot (the meres' ice as drawn there) */
