@@ -25,6 +25,7 @@ const CASES={ live:[
   ["the open text's grip too low",["margin:0 -18px 2px;background:rgba(var(--scrim-rgb),1)}","margin:0 -18px 2px;background:rgba(var(--scrim-rgb),1);height:18px}"],/the grip under 24 px/,"slide"],
   ["the sightline's badge over the row",["  body.pm-study:not(.no-dispatch):not(.drawer-open):not(.dsheet-open) #vsbadge{","  body.nowhere #vsbadge{"],/the sightline's badge over the folded row/,"states"],
   ["the tools over the row",["  :root{--dr:78px}","  :root{--dr:78px} .tools{top:auto!important;bottom:calc(var(--tb) + 74px);left:30px}"],/faults these windows did not have/,"states"],
+  ["the row over the open panels",["  :root{--dr:78px}","  :root{--dr:78px} body:not(.rail-hidden):not(.docked) .dispatch{left:16px!important}"],/panels: \d+ faults these windows did not have: over (dispatch\/rail|rail\/dispatch)/,"states"],
   ["a finger's tap dead",["open=!!open&&(PHONE||SMALL||TAB||shortSheet());","open=!!open&&(PHONE||SMALL||shortSheet());"],/by a finger: /,"touch"]
  ], css:[
   ["the tree as it is",null,null],

@@ -19,6 +19,7 @@ const CAST=[null,["kienmayer","legrand","dok"],["lang","prz","legrand","kienmaye
 const KNOWN=[["*","*",/^cut (button\.act-btn|span\.step-l)/],   /* the timeline's act names and phase labels, whole in the tip and the accessible name (decision 166, UA-13) */
   ["*","*",/^cut span\.(evt|cap-ph) .*\(ellipsis\)$/],   /* the caption's parts give way (decision 159) */
   ["*","layers",/^over tools\/layers$/],["1024x768","layers",/^covered button\.t\.van-btn '\w+' under div\.lp-head$/],   /* the Layers panel stands over the vantages while it is open */
+  ["*","panels",/^covered button\.oob-row .* under (aside#rail\.rail|div\.railfoot)$/],   /* a row half past the lower edge of the rail's own scrolling list (a scroll away; which row depends on the browser's line heights); under anything else it fails */
   ["768x1024","dossier",/^over viewmode\/drawer$/],["768x1024","paper",/^cut span#sb-label /],
   ["768x1024","watch",/^(covered|outside) button\.t\.spd-btn /],["768x1024","watch",/^cut (button\.t\.spd-btn|span\.der|small) /]];   /* Watch's row is wider than the window: the speeds run off its edge */
 const still=p=>p.evaluate(()=>{ if(window.__swr) return; window.__swr=renderer.render; renderer.render=function(s,c){ s.updateMatrixWorld(); if(c.parent===null) c.updateMatrixWorld(); }; });
