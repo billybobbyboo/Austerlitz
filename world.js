@@ -1543,7 +1543,7 @@ function ribbon(scene,pts,width,yoff,mat,store,kind,group,bank){
   g.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(nv*3),3));
   g.setIndex(idx);
   var mesh=new THREE.Mesh(g,mat); scene.add(mesh); if(store) store.push(mesh);
-  mesh.userData.drape={lift:yoff,kind:kind,group:group,base:width,c:C,n:N,bank:!!bank};
+  mesh.userData.drape={lift:yoff,kind:kind,group:group,base:width,c:C,n:N,bank:!!bank,lat:pts.length*(m+1)};   /* lat: the lattice's vertices, row by row; after them those ribbonSplit added */
   drape(mesh);
   DRAPED.push(mesh);
   return mesh;
@@ -1609,7 +1609,8 @@ var ICE={roughness:0.32, env:0.42, rim:0.86, rimLift:0.02,
   margin:[0.38,1.0],       /* the rimed margin, from 0.38 of the mere's radius to its shore (the disc's and the ring's own radius) */
   patch:0.11, fine:0.37,   /* the broad patches' and the rime's scales, in cycles per world unit (anchored to the ground: nothing moves) */
   tone:0.10,               /* the broad variation of tone, its whole span */
-  shore:0.50,              /* January 2027: the rimed margin darker toward its very shore, from 0.6 of the way out, as the band over it (WATER_COL.iceBand) */
+  dull:0.92,               /* January 2027: the roughness of the shore band and of the margin at its very shore, near the field's own: there the sun's sheen, not the ice's tone, made it stand out */
+  shore:0.50,              /* January 2027: the rimed margin darker toward its very shore, from 0.75 of the way out, as the band over it (WATER_COL.iceBand) */
   sky:1.4,                 /* the sky's reflection added at a grazing view over the clear ice (its weight at the horizon) */
   band:[0.35,0.55]};       /* the shore band's opacity: up from its inner edge over 0.35 of its width, down to nothing at the shore from 0.55 */
 /* the final audits' Stage 6, WP-10 (CL-VIS-05): rough 0.30 to 0.60. At 0.30 the low sun's specular glint saturated the streams toward white in the
@@ -1636,8 +1637,8 @@ function iceHook(mat,band){
         "float iR=length(vIceUv-0.5)*2.0, iP=wFbm(vIceW.xz*"+glslF(ICE.patch)+"), iM=1.0;\n"+
         (band?"float iT=clamp((iR-"+glslF(ICE.rim)+")/"+glslF(1-ICE.rim)+",0.0,1.0); diffuseColor.a*=smoothstep(0.0,"+glslF(ICE.band[0])+",iT)*(1.0-smoothstep("+glslF(ICE.band[1])+",1.0,iT));\n"
              :"iM=clamp(smoothstep("+glslF(ICE.margin[0])+","+glslF(ICE.margin[1])+",iR)+0.40*(iP-0.5)+0.18*(wFbm(vIceW.xz*"+glslF(ICE.fine)+"+7.0)-0.5),0.0,1.0);\n")+
-        "diffuseColor.rgb=mix(uIceA,uIceF,iM)*("+glslF(1-ICE.tone/2)+"+"+glslF(ICE.tone)+"*iP);"+(band?"":"\ndiffuseColor.rgb*=1.0-"+glslF(ICE.shore)+"*smoothstep(0.6,1.0,iR);"))
-      .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nroughnessFactor=mix("+glslF(ICE.clear)+","+glslF(ICE.rime)+",iM);")
+        "diffuseColor.rgb=mix(uIceA,uIceF,iM)*("+glslF(1-ICE.tone/2)+"+"+glslF(ICE.tone)+"*iP);"+(band?"":"\ndiffuseColor.rgb*=1.0-"+glslF(ICE.shore)+"*smoothstep(0.75,1.0,iR);"))
+      .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nroughnessFactor=mix(mix("+glslF(ICE.clear)+","+glslF(ICE.rime)+",iM),"+glslF(ICE.dull)+","+(band?"1.0":"smoothstep(0.75,1.0,iR)")+");")
       .replace("#include <lights_fragment_maps>","#include <lights_fragment_maps>\n"+
         "{ float iG=1.0-max(normalize(cameraPosition-vIceW).y,0.0); radiance*=1.0+"+glslF(ICE.sky)+"*(1.0-iM)*iG*iG*iG*iG; }");
   };

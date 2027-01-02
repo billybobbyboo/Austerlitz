@@ -17252,7 +17252,7 @@ var AUSTERLITZ_DEBUG=(function(){
         var cBad=[], rib=[], minR=1e9, minRAt="", nTree=0, minT=1e9, minTAt="", ice=world.water.filter(function(m){ return m.userData.mere; }).map(function(m){ var q=m.userData.mere; return {shore:q.shore,isles:q.isles,lev:mereLevel(q)}; });
         DRAPED.forEach(function(D0){ var D=D0.userData.drape; if(D.kind!=="road edge"&&D.kind!=="bank") return; var C=D.c, P=[];
           /* the centre line: each of the ribbon's rows holds one centre point, m+1 times */
-          for(var k=0;k<C.length;k+=2){ if(!P.length||C[k]!==P[P.length-1][0]||C[k+1]!==P[P.length-1][1]) P.push([C[k],C[k+1]]); }
+          for(var k=0;k<2*D.lat;k+=2){ if(!P.length||C[k]!==P[P.length-1][0]||C[k+1]!==P[P.length-1][1]) P.push([C[k],C[k+1]]); }
           rib.push({P:P, h:ribbonWidth(D)/2, kind:D.kind}); });
         /* the buildings that may touch: a farmstead's ranges (its L), a church's parts, the castle's ranges, its farm's, the château's */
         var group=function(b,i){ return b.farm!=null?"farm "+b.village+" "+b.farm:b.church||/^church /.test(b.part||"")?"church "+b.village:
