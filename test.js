@@ -528,6 +528,12 @@ console.log("\nphases:",PHASES.length,"| chapters:",ANALYSIS.length,
       if(!field(r.text,"settles")) lerr.push(w+": the register's entry settles nothing"); const pg=b.at.match(/\d+(?:-\d+)?$/); if(!pg||field(r.text,"source").indexOf(pg[0])<0) lerr.push(w+": page "+b.at+" is not on the entry's source line");
       Object.keys(STATEMENT_CLAIMS).forEach(c=>(STATEMENT_CLAIMS[c].by||[]).forEach(z=>{ if(z.rd===b.rd&&z.at!==b.at) lerr.push(w+": "+c+" cites the same reading at "+z.at+", not "+b.at); })); });
     if(!nP) lerr.push("POS_BASIS names no reading");
+    /* the roadmap of 1 January 2027's PR 11 (F-43, F-44; the owner's word of that day): every wood drawn names the map its outline is traced from, a work of the table with its
+       locator, and the register's reading for its share of conifers, which woodsPlan draws as declared, with no floor */
+    { const wsrc=fs.readFileSync("world.js","utf8"), m=/\nvar WOODS=(\[[\s\S]*?\n\]);/.exec(wsrc), WD=m?eval("("+m[1]+")"):[]; if(!WD.length) lerr.push("world.js declares no WOODS");
+      WD.forEach((w,i)=>{ const at="WOODS["+i+"] ("+JSON.stringify(w.c)+")"; if(!Array.isArray(w.poly)||w.poly.length<3) lerr.push(at+": no outline traced from a map");
+        if(!own(APPEARANCE_SOURCES,w.src)||typeof w.at!=="string"||!w.at) lerr.push(at+": names no source with its place in it for its outline"); if(!REG.has(w.rd)) lerr.push(at+": its share of conifers names no reading of a register"); });
+      if(!/\(rnd\(\)<wd\.conifer\?conif:broad\)/.test(wsrc)) lerr.push("woodsPlan does not draw a wood's share of conifers as WOODS declares it"); }
     /* the data task on the A grades (decision 272 (a)): an A only where a reading of its own documents the position, so every plotted position whose grade is A, declared or carried,
        has its row; a grade raised to A, or a position added, without a reading fails here */
     let nAg=0; ids.forEach(id=>{ const tr=FORMATIONS[id].track; if(!tr) return; let g="B";

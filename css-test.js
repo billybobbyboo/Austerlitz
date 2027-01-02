@@ -720,9 +720,10 @@ if(cerrs) process.exitCode=1;
   /* the self-test's bounds */
   if(!/var ICE8F=\{SHORE:1\.10, MARGIN:1\.25\};/.test(src)) ferr.push("the self-test's ice bounds (ICE8F) are not 1.10 at the shore and 1.25 at the margin");
   /* the final audits' Stage 6 (owner decision 313, 9 November 2026): village 184 to 180, stream 222 to 205, the trees and bushes on the Satschan mere's ice not drawn (CL-VIS-02); the owner's
-     word of 2 January 2027: village 180 to 177, stream 205 to 195, the Goldbach redrawn and the Kobelnitz pond drawn (the reason beside WOODS8E in app.js); and, on the owner's word of 2 January 2027 ("yes to all six"), wood 357 to 354, village 177 to 175, conifer
-     229 to 227, stream 195 to 214, garden 12 to 6, the real ground (the reason there too) */
-  if(!/var WOODS8E=\{wood:354, village:175, conifer:227, edge:205, stream:214, garden:6\}, KIT8E=\{broad:\[560,380,560,380\], conifer:\[62,41\], scrub:360\};/.test(src)) ferr.push("the self-test's woods pins (WOODS8E: since the follow-up 8J the counts of the woods' data tasks; KIT8E, 8E's triangles a tree) are not as recorded");
+     word of 2 January 2027: village 180 to 177, stream 205 to 195, the Goldbach redrawn and the Kobelnitz pond drawn; wood 357 to 46, conifer 229 to 0,
+     edge 205 to 16, the seven woods without a source gone and the pheasantry without firs; and village 177 to 175, stream 195 to 214, garden 12 to 6, the real
+     ground (the reasons beside WOODS8E in app.js) */
+  if(!/var WOODS8E=\{wood:46, village:175, conifer:0, edge:16, stream:214, garden:6\}, KIT8E=\{broad:\[560,380,560,380\], conifer:\[62,41\], scrub:360\};/.test(src)) ferr.push("the self-test's woods pins (WOODS8E: since the follow-up 8J the counts of the woods' data tasks; KIT8E, 8E's triangles a tree) are not as recorded");
   ferr.forEach(e=>console.log("  ! "+e));
   console.log("water, woods and the near ground (decisions 246 (a), 247 (a)): "+(ferr.length?ferr.length+" wrong":"the water's colours in WATER_COL, the paper map's water 8E's materials, the meres' outlines, levels and ring 4E's, the ice writing no depth, the band without an offset and after its ice, nothing animated; TREE8F, the crowns opaque on both faces, 8E's jitter and conifers; GDETAIL on the natural ground only, faded, anchored, a grey ratio, off under lowTier; the self-test's bounds"));
   if(ferr.length) process.exitCode=1;
@@ -838,7 +839,7 @@ if(cerrs) process.exitCode=1;
     if(!/\["barns","plinths","thatch","stone","fences"\]\.forEach\(function\(k\)\{ if\(world\[k\]\) world\[k\]\.visible=on; \}\);/.test(sl)) gerr.push("the 8G building meshes not shown and hidden with the landscape's layers (syncLandscapeLayers)"); }
   if(!/barns:barnMesh, plinths:plinthMesh, thatch:thatchMesh, stone:stoneMesh, fences:fenceMesh/.test(wfn("buildWorld"))) gerr.push("buildWorld does not hand the 8G meshes to the app");
   /* the self-test's exception, named with its reason */
-  if(!/var FARMS8G=\{Menitz:\{n:6, why:"its place is a spur between the Goldbach and the Menitz mere, with a wood at its foot"\}\};/.test(src)) gerr.push("the self-test's FARMS8G changed (Menitz's 6 of 7, with its reason: a shortfall needs its reason, with docs/STAGE8_SPEC.md section 19)");
+  if(!/var FARMS8G=\{\};/.test(src)) gerr.push("the self-test's FARMS8G changed (no village short: a shortfall needs its reason, with docs/STAGE8_SPEC.md section 19)");
   gerr.forEach(e=>console.log("  ! "+e));
   console.log("the buildings (decision 248 (a)): "+(gerr.length?gerr.length+" wrong":"VILL8G, BLD8G and CHAPEL8G as built; the rear buildings, the fences, the churches and the chapel read from BUILDINGS, CHURCHES and CHAPELS; the roofs a share, never the walls'; no wall but Telnitz's churchyard's; the plan seeded; the ground read exactly, laid again with it; shown with the landscape; FARMS8G"));
   if(gerr.length) process.exitCode=1;
