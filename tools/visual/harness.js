@@ -490,6 +490,8 @@ async function interact(page,it,vp){
     /* the December 2026 audit's MA-05 and MA-17 (tools/visual/trail.js, which judges it too): from a formation to its source and back, 1280 x 720: every
        full dossier measured, the way back, the links, each plotted position's basis, and nothing of it under a reading that does not know the formation */
     AT="trail"; if(!LEGACY) LIVE.trail=await require("./trail.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" trail"),{log:s=>console.log(s)});
+    /* the roadmap of 1 January 2027's PR 5a (F-13; tools/visual/tabfold.js, which judges it too): a tablet held upright and a half-width window, the phase text folded to one row */
+    AT="tabfold"; if(!LEGACY) LIVE.tabfold=await require("./tabfold.js").runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" tabfold"+(dev?" ("+dev+")":""),dev),{log:s=>console.log(s)});
     /* the December 2026 roadmap's PR 5, parts 2 to 4 (MA-20, UA-14; tools/visual/phonemap.js, which judges it too): a phone's counters and events, by taps, keys and a pointer */
     AT="phonemap"; if(!LEGACY) LIVE.phonemap=await require("./phonemap.js").runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" phonemap"+(dev?" ("+dev+")":""),dev),{log:s=>console.log(s),selftestOnly:SELFTEST_ONLY});
     /* the December 2026 roadmap's PR 6 (MA-13; tools/visual/eyes.js, which judges it too): "Whose eyes?", what the enemy does and a headquarters does not know */

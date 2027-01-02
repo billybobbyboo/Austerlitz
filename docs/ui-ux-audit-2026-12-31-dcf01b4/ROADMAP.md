@@ -320,6 +320,8 @@ plus `eyes`: a hidden event never gets the button. **Rollback.** Revert.
 <a id="pr-5a"></a>
 ## PR 5a. The tablet's text folds
 
+**Built: #157** (2 January 2027; the owner's yes; `docs/pr5a-tablet/README.md`). What follows is the plan as it was agreed.
+
 **Visitor outcome.** On a tablet held upright, or in a half-width window, the attackers stand in the picture instead of under the text.
 
 **Findings.** F-13.

@@ -1181,6 +1181,24 @@ if(cerrs) process.exitCode=1;
   console.log("the phone layout: "+(herr.length?herr.length+" wrong":"below 720 px the compact timeline, the phases listed, the sheets and the Menu, their words from LABELS; held landscape the phone's timeline (decisions 223-226)"));
   if(herr.length) process.exitCode=1;
 }
+/* the roadmap of 1 January 2027's PR 5a (F-13): a tablet held upright or a half-width window: one query in app.js and style.css, above the small window's and beside the docked layout; the
+   phase text folded to one row, its hour and title shown and nothing else, the whole row its grip; open, the card's own, its grip in sight. No tool, timeline or rail is restyled. Its
+   behaviour is the harness's live block "tabfold" */
+{
+  const src=fs.readFileSync('app.js','utf8'), terr=[], q=(/var TAB_Q="([^"]+)"/.exec(src)||[])[1], sq=(/var SMALL_Q="([^"]+)"/.exec(src)||[])[1];
+  if(q!=="(min-width:720.02px) and (max-width:1079.98px) and (min-height:600.99px)") terr.push("app.js: TAB_Q is not the tablet's query: "+q);
+  const B=allRules.filter(r=>r.media===q), decl=(sel,p)=>{ let v=null; B.filter(x=>x.sels.indexOf(sel)>=0).forEach(x=>declsOf(x.body).forEach(([k,w])=>{ if(k===p) v=w; })); return v; }, h=s=>parseFloat((/max-height:([\d.]+)px/.exec(s)||[])[1]);
+  if(!B.length) terr.push("style.css: no @media "+q+" block (the tablet)"); if(!(h(sq)<600.99)) terr.push("app.js: the small window's query and the tablet's overlap");
+  if(decl(":root","--dr")!=="78px"||decl("body:not(.dsheet-open) .dispatch","height")!=="var(--dr)"||decl("body:not(.dsheet-open) .dispatch","overflow")!=="hidden") terr.push("style.css: the folded phase text is not one row of 78 px");
+  if(decl("body:not(.dsheet-open) .dispatch>*:not(.dgrip):not(.clock):not(h2)","display")!=="none") terr.push("style.css: the folded row shows more than its hour and its title");
+  if(decl(".dgrip","display")!=="block"||decl(".dgrip","inset")!=="0"||decl("body.dsheet-open .dgrip","position")!=="sticky"||!(parseFloat(decl("body.dsheet-open .dgrip","height"))>=24)) terr.push("style.css: the row is not its grip, or the open text's grip scrolls away or is under 24 px");
+  B.forEach(x=>x.sels.forEach(s=>{ if(!/^:root$|\.dispatch|\.dgrip|#vsbadge/.test(s)) terr.push("style.css: "+s+" changed on a tablet (only the phase text folds there)"); }));
+  if(!/PHONE=want; SMALL=small; TAB=tab;/.test(src)||!/tab=!want&&!small&&is\(TAB_Q\)/.test(src)) terr.push("app.js: PHONE, SMALL and TAB can be true together");
+  if(!/var TAB_Q="[^"]+", TAB=false, TAB_OPEN=false;/.test(src)) terr.push("app.js: the tablet's phase text does not start folded");
+  terr.forEach(e=>console.log("  ! "+e));
+  console.log("the tablet's phase text (PR 5a): "+(terr.length?terr.length+" wrong":"721-1079 px wide and over 600 px tall, one query; folded at first to its hour and title in one row of 78 px, the whole row its grip; nothing else restyled"));
+  if(terr.length) process.exitCode=1;
+}
 /* the December 2026 roadmap's PR 5, part 1 (MA-19, UA-07): the small window, 721 to 1079 px wide and 431 to 600 px tall: one query in app.js and style.css, touching the phone's on one
    side and the docked layout's on the other; the phone's sheet and Menu and nothing of its timeline (every rule of the block for these pieces alone); the grip and the
    Menu shown, their presses at least 24 px; the sheet closed to one line, hidden but for its title; it and the Menu never open together. Its behaviour is the harness's live block "smallwin" */

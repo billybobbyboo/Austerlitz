@@ -11,7 +11,7 @@ const SET=opt("--set")||"small", ONLY=opt("--only"), JOBS=+(opt("--jobs")||3), T
 const BARE=["var bare=MLP.on&&!(sel||MLP.ev[id]);","var bare=false;"], HQ=["if(drawn(x)&&(x===id||FORMATIONS[x].arm!==\"hq\")){","if(drawn(x)){"], NONE=["{ MLP.ev[x]=1; break; }","{ break; }"], EYES=["||(commandView!==\"none\"&&!(e.side===commandView&&evWindow(e)[0]<=clock))) return;\n    (e.forms",") return;\n    (e.forms"],
   TWO=["if(!k.labelOn||(ph&&k.e.id!==one)) return;","if(!k.labelOn) return;"], OTHER=["  var e=leadEvent(clock); return e?e.id:null; }","  var e=EVENTS.filter(function(x){ return evWeight(x,clock)>0.45; }).pop(); return e?e.id:null; }"],
   TOLD=["  var e=leadEvent(clock); return e?e.id:null; }","  var v=commandView; commandView=\"none\"; var e=leadEvent(clock); commandView=v; return e?e.id:null; }"],   /* both on the function as #127 left it (mended 31 December 2026: until then they no longer found their text) */ TINY=["var SYM_MIN_PHONE=28;","var SYM_MIN_PHONE=6;"], NOSIDE=["SIDE=!PHONE&&typeof window","SIDE=false&&typeof window"], STATUS=["(o.phone&&!o.full&&ic?","(false&&ic?"],
-  BOTH=["  if(open&&SMALL) setMenu(false,true);","  "], NOGRIP=["open=!!open&&(PHONE||SMALL||shortSheet());","open=!!open&&(PHONE||shortSheet());"], END="  #tourbar{width:min(760px,calc(100vw - 20px));bottom:calc(var(--tb) + 8px);padding:11px 16px 10px}";
+  BOTH=["  if(open&&SMALL) setMenu(false,true);","  "], NOGRIP=["open=!!open&&(PHONE||SMALL||TAB||shortSheet());","open=!!open&&(PHONE||shortSheet());"], END="  #tourbar{width:min(760px,calc(100vw - 20px));bottom:calc(var(--tb) + 8px);padding:11px 16px 10px}";
 const add=css=>[END,END+css];
 /* [name, [was, is, more pairs] or null (the control), the failure expected, the page (small, phone) or the file (css, runtime)] */
 const CASES={ small:[
@@ -32,7 +32,7 @@ const CASES={ small:[
   ["the view not moved clear of the dossier",["VOFF.tx=W/2-c[0]; VOFF.ty=H/2-c[1]; }","VOFF.tx=-300; VOFF.ty=0; }"],/the selected formation not on the clear map/,"800"],
   ["the view pushed under the sheet",["VOFF.tx=W/2-c[0]; VOFF.ty=H/2-c[1]; }","VOFF.tx=W/2-c[0]; VOFF.ty=H/2-c[1]-190; }"],/a live event at 09:00 under a panel or not drawn/,"800"],
   ["the range one row short",["and (min-height:430.02px) and (max-height:600.98px)\", SMALL=false;","and (min-height:430.02px) and (max-height:590px)\", SMALL=false;"],/the wide layout, not the small one/,"edges"],
-  ["the Menu left open past the range",["  if(!want&&!small){ setMenu(false); setDSheet(false); }","  if(false){ setMenu(false); setDSheet(false); }"],/the small layout's pieces left behind/,"edges"],
+  ["the Menu left open past the range",["  if(!want&&!small){ setMenu(false); setDSheet(tab&&TAB_OPEN); }","  if(false){ setMenu(false); setDSheet(false); }"],/the small layout's pieces left behind/,"edges"],
   ["the focus dropped by a resize",["  focusTo(PHONE||SMALL?[\"menubtn\",\"play\",\"restore\"]:[\"play\",\"restore\"]);\n  FOCUS_LOST=null;","  FOCUS_LOST=null; return;"],/the focus lost/,"edges"],
   ["a finger's tap on the grip dead",NOGRIP,/by a finger: /,"touch"]
  ], phone:[
@@ -77,7 +77,7 @@ const CASES={ small:[
   ["the tree as it is",null,null],
   ["the grip dead",NOGRIP,/small window: the sheet opened over the open Menu/,"app.js"],
   ["the sheet and the Menu together",BOTH,/small window: the sheet opened over the open Menu/,"app.js"],
-  ["the Menu left open past the range",["  if(!want&&!small){ setMenu(false); setDSheet(false); }","  if(false){ setMenu(false); setDSheet(false); }"],/leaving the phone layout left the Menu or the sheet open/,"app.js"],
+  ["the Menu left open past the range",["  if(!want&&!small){ setMenu(false); setDSheet(tab&&TAB_OPEN); }","  if(false){ setMenu(false); setDSheet(false); }"],/leaving the phone layout left the Menu or the sheet open/,"app.js"],
   ["the headquarters named for its corps",HQ,/named for its formations/,"app.js"],
   ["no name a live event asks for",NONE,/nothing named/,"app.js"],
   ["a name that tells a headquarters",EYES,/named by no live event it may tell/,"app.js"],

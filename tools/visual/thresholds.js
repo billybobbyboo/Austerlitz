@@ -1137,6 +1137,8 @@ function checkLive(live,opts){
   if(req("trail","from a formation to its source and back: the day-track in the first screen, its anchors, the way back, the links, every plotted position's basis (MA-05, MA-17)")) require("./trail.js").judge(live.trail).forEach(x=>f.push(x));
   /* the December 2026 audit's MA-23: the live block "nowtab" (tools/visual/nowtab.js) */
   if(req("nowtab","the Now tab begins with the phase: the title within 150 px of the tab bar at 1280 x 720 at every phase (MA-23)")) require("./nowtab.js").judge(live.nowtab).forEach(x=>f.push(x));
+  /* the roadmap of 1 January 2027's PR 5a (F-13): the live block "tabfold" (tools/visual/tabfold.js) */
+  if(req("tabfold","a tablet held upright and a half-width window: the phase text folded to one row at the ten phases, the map's share, the fights' formations clear of the panels, the text opened and folded with the eye, the place and the choice kept, every panel, a finger (F-13)")) require("./tabfold.js").judge(live.tabfold).forEach(x=>f.push(x));
   /* the December 2026 roadmap's PR 5, parts 2 to 4 (MA-20, UA-14): the live block "phonemap" (tools/visual/phonemap.js) */
   if(req("phonemap","a phone's map, upright and sideways: the counters' cover at three hours on both maps, their names by the rule, one event's words at a time, each mark's tap, the readings, the focus, the hover, the phone turned while it plays (MA-20)")) require("./phonemap.js").judge(live.phonemap).forEach(x=>f.push(x));
   /* the December 2026 roadmap's PR 6 (MA-13): the live block "eyes" (tools/visual/eyes.js) */

@@ -1760,7 +1760,18 @@ try{
       setDSheet(true); if(menuOpen()||!dsheetOpen()) throw new Error("small window: the sheet opened over the open Menu");
       window.matchMedia=()=>({matches:false}); syncPhone(); if(SMALL||menuOpen()||dsheetOpen()) throw new Error("small window: left with the Menu or the sheet open");
       console.log("small window (PR 5): the sheet and the Menu, never both open, no preset reframed OK");
-    } finally { PHONE=P0; SMALL=false; document.body.classList=cl0; window.matchMedia=mm0; } }
+      /* the roadmap of 1 January 2027's PR 5a (F-13): a tablet held upright or a half-width window: the phase text starts folded, the visitor's choice kept through every other layout and
+         back, the reader's place kept while it is folded, a new phase from its top, the Menu never, no preset reframed */
+      { const D=document.getElementById("dispatch"), t0=D.scrollTop, at=q=>{ window.matchMedia=q?only(q):()=>({matches:false}); syncPhone(); }, is=(o,w)=>{ if(dsheetOpen()!==o) throw new Error("tablet: "+w+", the phase text "+(o?"folded":"open")); };
+        at(TAB_Q); if(!TAB||PHONE||SMALL) throw new Error("tablet: its query does not set its flag alone"); is(false,"at first");
+        const E2=presetFrame(VANTAGE.field); if(E2.some((v,i)=>Math.abs(v-A[i])>1e-9)) throw new Error("tablet: a preset reframed");
+        setMenu(true); if(menuOpen()) throw new Error("tablet: the Menu opened"); setDSheet(true); is(true,"opened"); D.scrollTop=77; setDSheet(false); is(false,"folded"); if(D.scrollTop!==0) throw new Error("tablet: folded at "+D.scrollTop+", not at its head");
+        setDSheet(true); if(D.scrollTop!==77) throw new Error("tablet: opened again at "+D.scrollTop+", not where the reader was, 77"); paintDispatch(PHASES[4]); if(D.scrollTop!==0) throw new Error("tablet: a new phase read from "+D.scrollTop);
+        D.scrollTop=40; setDSheet(false); paintDispatch(PHASES[5]); setDSheet(true); if(D.scrollTop!==0) throw new Error("tablet: a phase that began while the text was folded opened at "+D.scrollTop);
+        [null,SMALL_Q,PHONE_Q].forEach(q=>{ at(q); is(false,"left for "+(q||"a wide window")); at(TAB_Q); is(true,"back from "+(q||"a wide window")); });
+        setDSheet(false); at(null); at(TAB_Q); is(false,"folded by the visitor, a wide window, and back"); at(null); if(TAB) throw new Error("tablet: its flag kept"); D.scrollTop=t0; paintDispatch(PHASES[curPhase]);
+        console.log("the tablet's phase text (PR 5a): folded at first, the visitor's choice kept through three other layouts, the reader's place kept in one phase OK"); }
+    } finally { PHONE=P0; SMALL=false; TAB=false; TAB_OPEN=false; document.body.classList=cl0; window.matchMedia=mm0; } }
 
   /* the December 2026 roadmap's PR 4 (MA-16; decision D4): the ground the paper map is framed on, a dry run: every formation's place at every minute it is on
      the field and the twelve villages inside it and touching each of its four sides (no larger than they need), the same whatever the clock; framed with

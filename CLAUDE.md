@@ -130,7 +130,7 @@ First time: `npm ci`, then `npx playwright install chromium` (skip it where a br
 
 - **Before a push:** build, `npm test`, `check:data`, `check:chronology`, `check:baseline` (after a change to the page, moved first to the new
   build: "Finishing a task"). For a change to the page also the live block or view it touches, alone:
-  `node tools/post-audit/blocks.js --only <block>` (`nowtab`, `opencard`, `tabtour`, `trail`, `paperframe`, `smallwin`, `phonemap`, `eyes`), the
+  `node tools/post-audit/blocks.js --only <block>` (`nowtab`, `opencard`, `tabtour`, `trail`, `paperframe`, `smallwin`, `tabfold`, `phonemap`, `eyes`), the
   older blocks' own runners (`tools/ux-step1/probe.js`, `tools/ux-step2/block.js`, `tools/ux-step3/continuity.js`,
   `tools/ux-step4/block.js`, `tools/ux-step5/block.js`), or
   `node tools/visual/harness.js austerlitz-command-map.html <outdir> --only <view>`.
