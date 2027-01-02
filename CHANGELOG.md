@@ -1,5 +1,26 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · Four more texts that gave away an order: the words of 04:00 under "Whose eyes?"
+
+**Status: #148.** It starts from `main` with #147 merged (`5863793`) and finishes what that entry left for the owner, whose word is of 2 January 2027: "Yes, withhold both 04:00 texts after the merge", and "Yes" to the two found after it. **No data changes**: the texts stand in `data.js` as they were, `check:data`'s reference stays `archive/release-audit-5b60c729.html`, and with everyone's eyes 1,160 cards and dossiers (every formation, every half hour) are the same as `main`'s.
+
+Under the other side's reading these four now give way to "Its orders are not shown under this reading.", on the card and under "Now" in the full dossier. In "What changed", where a row names nobody, they fall under the list's one "Not known to ...".
+
+| whose words of 04:00 | what they gave away | clocks at which the other side's card gave them, was | is |
+|---|---|---|---|
+| Napoleon's headquarters | "The dispositions call his marshals to his bivouac for the morning's orders" | 16 (07:25-08:40) | 0 |
+| Allied headquarters | "The emperors join the 4th Column on the plateau about 08:30-09:00", a move to come | 16 (07:25-08:40) | 0 |
+| Liechtenstein's cavalry | "must ride north-west across the army's line of march", a move to come | 48 (04:00-07:55) | 0 |
+| Russian Guard infantry | "The disposition orders it at daybreak to the position behind Blasowitz and Kruh ..." | 78 (04:00-10:25) | 0 |
+
+(Every five minutes.) The sentence replaces the whole text, so where the troops camped goes with it; the map and the card still show where they stand.
+
+- **A correction.** #147 said that only the two headquarters' texts were left. That was wrong: no list of them had been made. This time every act that a headquarters can read was listed over the whole day, 103 of them, and read one by one. What is left tells what a troop is doing, sometimes with how long it lasts or what a source has follow: `docs/eyes-2027-01/README.md`, "Left open".
+- **The change** is four names in `ORDER_ACTS` (`app.js`), and the same four in the checks that hold the list: two dry runs and the known enemy's act in `runtime-test.js`, and the live block `eyes`. Each has a negative control of its own in `tools/post-audit/eyes-mutate.js`, in both sets.
+- **Verified** (Chromium 159 here): `npm test` (all nine suites), `check:data` (143 of 143 identical), `check:chronology` (0 errors), `check:baseline` (moved to this build), the whole block `eyes` on a desktop's page and a phone's (of 390 enemy cards and dossiers at the phases' starts 13 withhold an order, none tells one), and the five negative controls on orders, on the page and headless: each of the four names taken off the list alone fails, and so does the whole rule put back. The other controls of that script guard lines not touched here and were not run again.
+- **Not verified**: no person has read it in use; no real phone, Safari or screen reader. `check:contrast`, `check:selftest` and the full visual check are GitHub's to decide.
+- **Build**: `austerlitz-command-map.html` 3,612,205 bytes, md5 `85d93814c4f232722ce6d8c8269ca233`.
+
 ## 2027-01 · What a headquarters can know: "Whose eyes?" no longer says "Not known" and then tells
 
 **Status: #147.** It starts from `main` with #144 merged (`58629ce`); `main` with #146 (`7cb7b4a`) is merged in. PR 6 of `docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md` (F-18, F-20, F-21, F-27, F-32), nothing else of it. The owner agreed on 1 January 2027 to all three of its decisions ("Agree with all three"), for this pull request. **No data changes**: the knowledge model, its overrides and every guarded declaration are as they were, and `check:data`'s reference stays `archive/release-audit-5b60c729.html`. With everyone's eyes every card and dossier is word for word what it was; only "What changed" differs there.
