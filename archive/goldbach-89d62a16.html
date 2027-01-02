@@ -7906,6 +7906,7 @@ function regionalLevel(x,z){
   return r;
 }
 function height(x,z){ return localHeight(x,z) + 1.2*(regionalLevel(x,z)+goldbachFloor(x,z)); }   /* the floor beside the regional level, not inside it: a mere's level is held at its own value (pondHold), and the brook comes down to the Menitz mere's ice */
+var SATS_HOLLOW=M2W([[214,410],[237,415],[276,415]]);   /* the last reach of the Goldbach's line as drawn until January 2027: no stream, the hollow it left under the Satschan mere (localHeight) */
 function localHeight(x,z){
   /* the two finer waves of the ground's unevenness die out toward the Goldbach (January 2027): a brook's own floor has no hummocks, and with them its bed
      rose against its flow; whole from 6 units (380 m) of it out */
@@ -7935,9 +7936,9 @@ function localHeight(x,z){
   }
   var ps=Math.sqrt(((x-SATS[0])/28)*((x-SATS[0])/28)+((z-SATS[1])/10.5)*((z-SATS[1])/10.5));
   h -= 4.3*(1-smoothstep(0.55,1.15,ps));
-  /* January 2027: until then the Goldbach's old line ran into this mere, and its cut (3.3) was part of the bed under the ice. The mere is no part of the line's redrawing, so its
-     bed keeps that depth inside its shore, and its ice shows as far as it did (69% of the outline; 51 without this), all but its west end by Telnitz, where the church now stands */
-  if(ps<1) h -= 3.3*(1-smoothstep(0.75,1.0,ps))*smoothstep(-54,-44,x);
+  /* January 2027: until then the Goldbach's old line ran into this mere, and its cut (3.3) hollowed the bed under the ice. The mere is no part of the line's redrawing, so the hollow stays
+     (SATS_HOLLOW), all but the mere's west end by Telnitz, where its church now stands: whole from 1.2 km east of the church, gone within 0.7, and fading out beyond the shore */
+  if(ps<1.25){ var dh=polyDist(x,z,SATS_HOLLOW); h -= 3.3*Math.exp(-(dh*dh)/66)*(1-smoothstep(1.0,1.25,ps))*smoothstep(-48,-40,x); }
   h -= 5.3*(1-smoothstep(0.55,1.15,pm));
   var pk=pondIn(x,z); if(pk>0) h -= POND.cut*pk*smoothstep(POND.keep[0],POND.keep[1],dg);   /* the Kobelnitz pond's bed, kept clear of the brook beside it (POND) */
   return Math.max(h*1.2,-6.9);

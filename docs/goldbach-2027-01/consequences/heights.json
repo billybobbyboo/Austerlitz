@@ -1,7 +1,7 @@
 {
  "part": "heights",
- "km2_by_more_than_5m": 17,
- "km2_by_more_than_10m": 7.6,
+ "km2_by_more_than_5m": 16.3,
+ "km2_by_more_than_10m": 7.2,
  "largest": {
   "d": -43.8,
   "at": [192,280]
@@ -37,7 +37,7 @@
   "kobelnitz": [210.2,208.9],
   "puntowitz": [213.8,215.8],
   "girzikowitz": [229.1,225.5],
-  "satschan": [184.5,185.5],
+  "satschan": [184.5,184.8],
   "menitz": [201.7,186.4]
  }
 }
