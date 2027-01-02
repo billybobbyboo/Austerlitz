@@ -41,12 +41,15 @@ const A={pratzeberg:[324,5],vinohrady:[294,6],santon:[296,6],zuran:[290,6],bosen
   augezd:[195,8],krzenowitz:[210,8],austerlitz:[218,18]};   /* tools/relief-fit.js's A{} */
 const out={note:"Written by tools/relief-dem.js; read by tools/relief-tolerance.js (terrain-test.js). GLO-90 is a 90 m surface model (houses and trees in it); the values are today's ground, not 1805's.",
   source:"Copernicus GLO-90 through the Open-Meteo elevation API (fetched by the final audit, docs/audit-post8-evidence/geography/)",
-  limits:{boxMeanM:10, profileWorstM:20, pointM:10, summitKm:1, summitM:2},
+  /* two references and one limit on the owner's word of 2 January 2027 ("Yes to all four limits"), when the real ground came: the Zuran 290 to 286.7 m (the laser survey's height of its barrow) and Sokolnitz
+     207 to 201 (the laser's at this map's point; 207 is the municipality's figure), their tolerances as they were; and for the one profile from the Pratzeberg to Augezd 20 to 21 m: it
+     reads 20.6 at a point where GLO-90 has 229 m, the laser 208.1 and the map 208.4. The other three profiles keep 20 (register S24.2, docs/ground-2027-01/README.md) */
+  limits:{boxMeanM:10, profileWorstM:20, profileWorstOf:{"pratzeberg-augezd":21}, pointM:10, summitKm:1, summitM:2},
   southernBox:{box:BOX, pts:box},
   profiles,
   slapanice:{map:dq[si].map.map(r1), dem:DE[si]},
   chapel:{name:N.name, osm:[+N.lat,+N.lon], map:chapelMap.map(r1), dem:+(s/sw).toFixed(1), nearest:cd.map(q=>({m:Math.round(q.m), dem:Q[q.i]}))},
-  anchors:A,
+  anchors:Object.assign({},A,{zuran:[286.7,6],sokolnitz:[201,5]}),
   files:used};
 fs.writeFileSync(path.join(__dirname,"relief-dem.json"),JSON.stringify(out,null,0).replace(/\],\[/g,"],\n["));
 console.log("tools/relief-dem.json: box "+box.length+" cells, profiles "+Object.keys(profiles).map(k=>k+" "+profiles[k].length).join(", ")+", Slapanice "+DE[si]+" m, chapel "+(s/sw).toFixed(1)+" m; "+used.length+" files");

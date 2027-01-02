@@ -130,7 +130,8 @@ if(!(VS.pratzeberg>2*VS.puntowitz)) { console.log("  ! the plateau no longer see
 
 /* relief in metres at ground-truth positions, against the verified elevations */
 console.log("\n-- relief (m, model | verified) --");
-const TARGET={pratzeberg:[324,5],vinohrady:[294,6],santon:[296,6],zuran:[290,6],bosenitz:[257,8],kobelnitz:[211,6],sokolnitz:[207,6],pratzen:[245,12],vinocol:[273,10],
+/* the Zuran: 286.7 m since 2 January 2027, as in geo-test.js, on the owner's word; 290 until then */
+const TARGET={pratzeberg:[324,5],vinohrady:[294,6],santon:[296,6],zuran:[286.7,6],bosenitz:[257,8],kobelnitz:[211,6],sokolnitz:[207,6],pratzen:[245,12],vinocol:[273,10],
   telnitz:[195,8], augezd:[195,8], krzenowitz:[210,8], austerlitz:[218.5,18.5]};   /* Austerlitz: only its 200-237 m range is sourced */
 let reliefBad=0;
 Object.keys(TARGET).forEach(k=>{ const m=G.elevM(hAt(P(k)[0],P(k)[1])), t=TARGET[k];

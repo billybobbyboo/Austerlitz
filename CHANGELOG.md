@@ -44,12 +44,13 @@ The first self-test on this ground found these, and each is mended in the drawin
 - New in `terrain-test.js`: the heights held to the laser at 600 points, with a control that must fail; the two meres' shores on their level's line; the chapel's view of the ice in place of its view of the bed. The meres' check reads every edge of the real shores, islands too, and asks that the ice show over 0.8 of each mere. New in `geo-test.js`: the streams held to the courses read (the Littawa within 50 m, the others within 80), in place of the schematic Littawa's distance from Augezd's and Satschan's points. `css-test.js` holds the sources sheet to the survey office's name, the licence and "today's ground, not the ground of 1805".
 - The self-test's pond checks read the real shores. `ground.js` is guarded (`check:data`, and `test.js`'s list).
 - **The negative controls** (`tools/ground/mutate.js`, `mutations.json`).
-- **Limits the real ground breaks, before the owner; none is moved here.** In each the new ground is within 1 m of the laser at the place, and the old reference is off:
-  - the Zuran, 290 m within 6 (`geo-test.js`, `terrain-test.js`, `tools/relief-tolerance.js`): 282.9. 290 is the middle of two sources, 286 (official) and 293; the laser has 286.7 on the barrow's top and 281.8 at this map's point, 58 m from it.
-  - Sokolnitz, 207 m within 5 (`tools/relief-tolerance.js`): 201.4. 207 is the municipality's figure; the laser has 201.0 at the point.
-  - the profile from the Pratzeberg to Augezd against the satellite model GLO-90, 20 m (`tools/relief-tolerance.js`): 20.6, at a point where GLO-90 has 229 m, the laser 208.1 and this map 208.4.
-  - `redteam.js`, `KNOWN_WARN`: "cavalry mean rate 1.39 is not above infantry 1.65" now reads 1.64. Cause: Kamensky's brigade marches 0.4 km less to its place at nightfall, Langeron's column a little less.
-- **Verified here**: the nine suites but for those four, the height guard, the dead-code check, `check:chronology` (0 errors, 0 findings).
+- **Four limits moved, on the owner's word of 2 January 2027** ("Yes to all four limits", asked with each number named). In each of the first three the new ground is within 1.1 m of the laser at the place, and the old reference was off:
+  - **the Zuran's height** (`geo-test.js`, `terrain-test.js`, `tools/relief-dem.js`): 290 m within 6 to 286.7 within 6. Cause: 290 was the middle of two sources, 286 (official) and 293; the laser has 286.7 on the barrow's top, 281.8 at this map's point, 58 m from it, where the map reads 282.9.
+  - **Sokolnitz's height** (`tools/relief-dem.js`): 207 m within 5 to 201 within 5. Cause: 207 is the municipality's figure; the laser has 201.0 at the point, the map 201.4. The looser checks of the same place (207 within 6) hold and stay.
+  - **the profile from the Pratzeberg to Augezd** against the satellite model GLO-90 (`tools/relief-dem.js`): 20 m to 21, for this profile alone; it reads 20.6. Cause: at the one point GLO-90 has 229 m, the laser 208.1 and this map 208.4. The other three keep 20 (13 at the most).
+  - **`redteam.js`, `KNOWN_WARN`**: the acknowledged warning "cavalry mean rate 1.39 is not above infantry 1.65" now reads 1.64. Cause: Kamensky's brigade marches 0.4 km less to its place at nightfall, Langeron's column a little less.
+  - `geo.js` still cites 290 and 207 for the two places, and their cards show those beside the map's own height: a question for the owner.
+- **Verified here**: `npm test`'s nine suites, the height guard, the dead-code check, `check:chronology` (0 errors, 0 findings), `check:baseline`.
 - **To come, on GitHub's pinned browser**: `check:contrast`, `check:selftest` and the full visual check.
 
 ### Uncertain

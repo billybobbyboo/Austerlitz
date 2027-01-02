@@ -69,15 +69,16 @@ The ice shows over at least 87% of each mere (the old ovals: Satschan 69%). The 
 - **Kienmayer's and Dokhturov's marches by the dam** now cross 0.2 km of ice instead of 2.1 and 1.9.
 - **Speed**: a height costs a twenty-fifth of what it did; the ground's own tables are made in about a third of the time.
 
-## 7. Limits the real ground breaks
+## 7. Limits the real ground broke
 
-Measured first, then asked: see `CHANGELOG.md` for what the owner answered. In each case the new ground agrees with the laser within 1 m at the place, and it is the old reference that is off:
+Measured first, then asked; moved on the owner's word of 2 January 2027 ("Yes to all four limits"). In each case the new ground agrees with the laser within about a metre at the place, and it was the old reference that was off:
 
-| check | limit | was | is | cause |
+| check | was | is | the map reads | cause |
 |---|---|---|---|---|
-| the Zuran's height (`geo-test.js`, `terrain-test.js`, `relief-tolerance.js`) | 290 m ± 6 | 290 | 282.9 | 290 is the middle of two sources, 286 m (official) and 293; the laser has 286.7 on the barrow's top, 58 m from this map's point, and 281.8 at the point |
-| Sokolnitz's height (`relief-tolerance.js`) | 207 m ± 5 | 209.0 | 201.4 | 207 is the municipality's figure; the laser has 201.0 at the point and 197 to 205 within 120 m |
-| the profile Pratzeberg to Augezd against the satellite model (`relief-tolerance.js`) | 20 m | under 20 | 20.6 | at the one point that fails the satellite model has 229 m, the laser 208.1, this map 208.4 |
+| the Zuran's height (`geo-test.js`, `terrain-test.js`, `tools/relief-dem.js`) | 290 m ± 6 | 286.7 m ± 6 | 282.9 | 290 was the middle of two sources, 286 m (official) and 293; the laser has 286.7 on the barrow's top, 58 m from this map's point, and 281.8 at the point |
+| Sokolnitz's height (`tools/relief-dem.js`) | 207 m ± 5 | 201 m ± 5 | 201.4 | 207 is the municipality's figure; the laser has 201.0 at the point and 197 to 205 within 120 m |
+| the profile Pratzeberg to Augezd against the satellite model (`tools/relief-dem.js`) | 20 m | 21 m, this profile alone | 20.6 | at the one point the satellite model has 229 m, the laser 208.1, this map 208.4 |
+| the infantry's mean march rate in an acknowledged warning (`redteam.js`) | 1.65 | 1.64 | 1.64 | two marches at nightfall are shorter |
 
 ## 8. Run it again
 

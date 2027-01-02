@@ -133,7 +133,9 @@ check('the road over the dam as the survey of 1836-52 has it (each way within 25
 
 console.log('-- terrain anchors (m) --');
 const mAt=k=>G.elevM(M.hAt(G.GT[k].map[0],G.GT[k].map[1]));
-[['pratzeberg',324,5],['vinohrady',294,6],['santon',296,6],['zuran',290,6],['bosenitz',257,8],['kobelnitz',211,6],['sokolnitz',207,6],['telnitz',195,8],['augezd',195,8],['krzenowitz',210,8]]
+/* the Zuran against 286.7 m, the laser survey's height of its barrow (register S24.2), on the owner's word of 2 January 2027 ("Yes to all four limits"); until then 290, the middle of two sources, 286 m (official)
+   and 293. On the real ground it reads 282.9 m at this map's point, 58 m from the barrow's top */
+[['pratzeberg',324,5],['vinohrady',294,6],['santon',296,6],['zuran',286.7,6],['bosenitz',257,8],['kobelnitz',211,6],['sokolnitz',207,6],['telnitz',195,8],['augezd',195,8],['krzenowitz',210,8]]
   .forEach(([k,t,tol])=>check(G.GT[k].n+' '+t+' m (within '+tol+')',Math.abs(mAt(k)-t)<=tol,mAt(k).toFixed(0)+' m'));
 check('Austerlitz within its sourced 200-237 m range', mAt('austerlitz')>=200 && mAt('austerlitz')<=237, mAt('austerlitz').toFixed(0)+' m');
 check('the Pratzeberg is the highest ground, 25+ m above Santon, Stare Vinohrady and Zuran', mAt('pratzeberg')-Math.max(mAt('santon'),mAt('vinohrady'),mAt('zuran'))>=25);

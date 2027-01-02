@@ -2,14 +2,14 @@
  {
   "control": "N0a the tree as it is, the ground",
   "suite": "terrain-test.js",
-  "ok": false,
-  "line": "failed"
+  "ok": true,
+  "line": "passed"
  },
  {
   "control": "N0b the tree as it is, the streams",
   "suite": "geo-test.js",
-  "ok": false,
-  "line": "failed"
+  "ok": true,
+  "line": "passed"
  },
  {
   "control": "N1 one height in the grid wrong, and so every one after it",
