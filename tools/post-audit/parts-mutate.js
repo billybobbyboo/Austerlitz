@@ -2,8 +2,8 @@
 /* Negative controls for the check that the four parts of a frame add up to the whole (tools/post-audit/device-read.js --parts; docs/pr17-measure/README.md).
    Without --live (seconds): copies of the two reports recorded in a container (docs/pr17-measure/local/, one a method), each broken in one way; the
    reader must pass the report as it is and name every view that the break spoils, and no other. A break in time shows in the views where what is
-   lost or counted twice is more than the tolerance, which is worked out here beforehand; where a part is smaller than that in every view the
-   table says so, and its draw calls are what gives it away.
+   lost or counted twice is more than the tolerance, which is worked out here beforehand. Where it is less than that in every view the line says NOT SEEN: that is
+   the limit of a sum in time; a part lost whole is given away by its draw calls and by having no time at all.
    With --live (about four minutes of software drawing): copies of the route itself (tools/step6/perf-route.js), each broken in one way, run on the page.
    Never beside another browser check.   node tools/post-audit/parts-mutate.js [--live]   Exit 1 if anything is not as expected */
 "use strict";
@@ -22,7 +22,7 @@ if(!process.argv.includes("--live")){
     const T=v=>A.partsTimes(m,v.raw), all=j0.parts.views.map(v=>v.id);
     /* break every view the same way; want: the views that must fail; word: what the reader must say of them */
     const run=(name,brk,want,word)=>{ const j=fresh(); j.parts.views.forEach(brk); const r=read(put(j,"x")), got=all.filter(id=>r.fails.some(l=>l.includes(", "+id+": ")&&l.includes(word)));
-      const stray=r.fails.filter(l=>!want.some(id=>l.includes(", "+id+": "))); say(r.code===(want.length?1:0)&&got.join()===want.join()&&!stray.length,name,want.length?"fails in "+got.length+" of "+all.length+" views ("+want.length+" expected)":"too small to show in time in any view here; its draw calls show it, below"); };
+      const stray=r.fails.filter(l=>!want.some(id=>l.includes(", "+id+": "))); say(r.code===(want.length?1:0)&&got.join()===want.join()&&!stray.length,name,want.length?"fails in "+got.length+" of "+all.length+" views ("+want.length+" expected)":"NOT SEEN, as expected: within the tolerance in every view here"); };
     for(const k of N){ const on=v=>v.counts[k][0]>0; if(!j0.parts.views.some(on)){ console.log("            "+k+": not drawn in this report"); continue; }
       /* counted twice, or half of it lost: in the timer's report its own times, in the other the frames without it */
       const shift=(v,f)=>{ if(!on(v)) return; if(m==="timer") v.raw[k]=v.raw[k].map(x=>Math.round(x*f)); else { const w=T(v).whole*100; v.raw[k]=v.raw[k].map(x=>Math.round(w-(w-x)*f)); } };
