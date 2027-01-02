@@ -1,5 +1,18 @@
 # Austerlitz Command Map — Changelog
 
+## 2027-01 · The map against everything else online: a competitor audit and a forecast (documents only)
+
+**Status: #151.** It starts from `main` with #148 merged (`7181895`). Only `docs/competitors-2027-01/` (new: `README.md`, `catalogue.md`, `side-by-side.jpg`) and this entry are added; the page, its sources, the tests and every recorded number are as they were. **Nothing is decided and nothing is proposed as a pull request.** The owner asked on 2 January 2027 for an audit of every online product like this one, a comparison, and a forecast of the map once the two roadmaps of `docs/ui-ux-audit-2026-12-31-dcf01b4/` are done.
+
+- **The map is no longer alone.** Eleven other interactive reconstructions of Austerlitz were seen working in a browser, a twelfth would not run here; most appeared or were updated in the last three months of 2026.
+- **Where it leads**: evidence, command, both plans, a dossier for every formation. In no other Austerlitz reconstruction found: what each headquarters could know by the minute. That it labels uncertainty is no longer its alone: Battle Replay, Battle Atlas and kassen-map.jp do so too.
+- **Where it trails**: the picture, the first five minutes, sound, units below the brigade, and the ground.
+- **The gap in neither roadmap**: the relief is a fitted model, by the sources sheet's own account up to about 50 m from today's elevation data over the battle's centre, where the strongest rivals build on that data directly. The Goldbach and the Kobelnitz pond are #149's.
+- **The forecast** (a judgement, not a measurement): evidence unchanged, the first five minutes and the picture clearly better, the whole by 15 to 20 per cent; then ahead as a checkable reconstruction of this battle, still beaten on beauty, sound, unit detail and breadth.
+- **Verified**: the strongest rivals opened in a browser and photographed; Battle Replay's data counted (6,926 positions, 6,114 of them "estimated"; 61 of 71 events cite Stutterheim); this map's own figures counted in `data.js` and `docs/step4-evidence/inventory.json`.
+- **Uncertain**: "every source" was not reachable (Reddit, itch.io, Gallica, Britannica and others blocked the readers in whole or part); paid apps, games and headsets were not run; no real graphics card or phone; no rival's positions were checked against primary sources; the scores are one reader's.
+- **Build**: unchanged, byte for byte `main`'s: `austerlitz-command-map.html` 3,612,205 bytes, md5 `85d93814c4f232722ce6d8c8269ca233`. The full visual check is not needed.
+
 ## 2027-01 · Four more texts that gave away an order: the words of 04:00 under "Whose eyes?"
 
 **Status: #148.** It starts from `main` with #147 merged (`5863793`) and finishes what that entry left for the owner, whose word is of 2 January 2027: "Yes, withhold both 04:00 texts after the merge", and "Yes" to the two found after it. **No data changes**: the texts stand in `data.js` as they were, `check:data`'s reference stays `archive/release-audit-5b60c729.html`, and with everyone's eyes 1,160 cards and dossiers (every formation, every half hour) are the same as `main`'s.
