@@ -1839,17 +1839,23 @@ try{
   { const c0=clock, v0=commandView, s0=selection, m0=mode, mk=document.createElement, e=[], N={hid:0,back:0,none:0,rows:0,said:0,links:0,opened:0}; let made=[];
     const esc2=x=>esc(x), host=document.getElementById("d-changes"), bad=(t,v,x)=>{ if(e.length<12) e.push(fmtClock(t)+" "+v+": "+x); };
     const unk=id=>{ const f=FORMATIONS[id]; if(f.track) return !!posNow(id)&&knowledgeOf(id)==="unknown"; const L=leavesOf(id,[]).filter(k=>posNow(k)); return L.length>0&&L.every(k=>knowledgeOf(k)==="unknown"); };
-    const plain=ph=>{ const A=[], B=[]; Object.keys(FORMATIONS).forEach(id=>{ const f=FORMATIONS[id], q=f.track&&f.track[ph]; if(!q) return; let x=q.act||(q.st&&STATUS[q.st]?f.name+" "+STATUS[q.st].label.toLowerCase():null); if(!x) return;
-      const an=anchorList(id).filter(k=>k.ph===ph)[0]; if(an&&an.w&&an.w[0]>PHASES[ph].t0) x="From "+fmtClock(an.w[0])+": "+x; (q.act?A:B).push([id,x]); }); return A.concat(B).slice(0,7); };
+    /* since the roadmap of 1 January 2027's PR 6 (F-27, F-21, F-18): seven rows, both sides' in turn from the French, on each side those with words of their own first, among them those the
+       phase's own events name; each row with the minute its move begins, and whether its words are one of the three orders */
+    const ORD=["gqg@3","gqg@7","ahq@3"], plain=ph=>{ const S={fr:[],al:[]}, L=[]; PHASE_LEAD[ph].lead.forEach(k=>EVENTS.find(x=>x.id===k).forms.forEach(id=>{ if(!L.some(q=>q[0]===id)) L.push([id,PHASE_LEAD[ph].lead.indexOf(k)]); }));
+      Object.keys(FORMATIONS).forEach((id,i)=>{ const f=FORMATIONS[id], q=f.track&&f.track[ph]; if(!q) return; let x=q.act||(q.st&&STATUS[q.st]?f.name+" "+STATUS[q.st].label.toLowerCase():null), from=null; if(!x) return;
+        const an=anchorList(id).filter(k=>k.ph===ph)[0]; if(an&&an.w&&an.w[0]>PHASES[ph].t0){ from=an.w[0]; x="From "+fmtClock(from)+": "+x; } const l=L.find(k=>k[0]===id);
+        S[f.nation==="fr"?"fr":"al"].push({k:[q.act?0:1,l?l[1]:99,i],r:[id,x,from,ORD.includes(id+"@"+ph)]}); });
+      const R={}; ["fr","al"].forEach(s=>{ R[s]=S[s].sort((a,b)=>a.k[0]-b.k[0]||a.k[1]-b.k[1]||a.k[2]-b.k[2]).map(q=>q.r); }); const o=[]; while(o.length<7&&(R.fr.length||R.al.length)) ["fr","al"].forEach(s=>{ if(R[s].length&&o.length<7) o.push(R[s].shift()); }); return o; };
     const rows=R=>R.map(r=>'<li><i style="background:'+NATION[FORMATIONS[r[0]].nation].fill+'"></i><span>'+esc2(r[1])+'</span></li>').join("");
     try{ selection=null; if(mode!=="terrain") setMode("terrain");
       for(const v of ["none","fr","al"]){ setCommandView(v); const was={};
-        for(let t=T_MIN;t<=T_MAX;t+=5){ setClock(t,{camera:false,instant:true}); const H={}; EVENTS.forEach(x=>{ H[x.id]=v!=="none"&&x.side!==v&&(x.kind==="decision"||(x.forms.length>0&&x.forms.every(unk))); if(eventHidden(x)!==H[x.id]) bad(t,v,x.id+" hidden "+eventHidden(x)); });
+        for(let t=T_MIN;t<=T_MAX;t+=5){ setClock(t,{camera:false,instant:true}); const H={}; EVENTS.forEach(x=>{ H[x.id]=v!=="none"&&x.side!==v&&(x.kind==="decision"||evWindow(x)[0]>t||(x.forms.length>0&&x.forms.every(unk))); if(eventHidden(x)!==H[x.id]) bad(t,v,x.id+" hidden "+eventHidden(x)); });
           updateEventLayer(); mlTierPrep(); const may={}; EVENTS.forEach(x=>{ if(!H[x.id]&&evWeight(x,t)>MLT.LIVE) x.forms.forEach(f=>{ for(let k=f;k;k=FORMATIONS[k].parent) may[k]=1; }); });
           eventMarks.forEach(k=>{ const w=evWeight(k.e,t), on=!H[k.e.id]&&w>0.02; if(k.sp.visible!==on||(on?k.m.opacity<=0:k.m.opacity>0)) bad(t,v,k.e.id+"'s glyph "+k.sp.visible); if(k.labelOn!==(!H[k.e.id]&&w>0.45)) bad(t,v,k.e.id+"'s label "+k.labelOn); if(w>0.02){ if(H[k.e.id]) N.hid++; else if(was[k.e.id]) N.back++; was[k.e.id]=H[k.e.id]; } });
           Object.keys(MLT.ev).forEach(id=>{ if(!may[id]) bad(t,v,id+" stands out for no event it may tell"); }); Object.keys(MLT.live).forEach(id=>{ if(H[id]) bad(t,v,id+" a live label"); });
           [t,t+FOLLOW.LEAD].forEach(q=>liveKnown(q).forEach(x=>{ if(H[x.e.id]) bad(t,v,"Follow frames "+x.e.id); }));
-          const P=plain(phaseAt(t)), K=P.filter(r=>v==="none"||!unk(r[0])), want=rows(K)+(K.length<P.length?"<li><i></i><span>"+esc2(readUnknown())+"</span></li>":""), h=host.innerHTML, got=h.slice(h.indexOf("<ul>")+4,h.lastIndexOf("</ul>"));
+          const P=plain(phaseAt(t)), foe=r=>v!=="none"&&(FORMATIONS[r[0]].nation==="fr")!==(v==="fr"), K=P.filter(r=>!foe(r)||!unk(r[0])&&!(r[2]!==null&&t<r[2])&&!r[3]), want=rows(K)+(K.length<P.length?"<li><i></i><span>"+esc2(readUnknown())+"</span></li>":""), h=host.innerHTML, got=h.slice(h.indexOf("<ul>")+4,h.lastIndexOf("</ul>"));
+          if(t===PHASES[phaseAt(t)].t0){ const has=s=>P.some(r=>(FORMATIONS[r[0]].nation==="fr")===(s==="fr")); if(!has("fr")||!has("al")) bad(t,v,"What changed is one side's list"); const hd=PHASES[phaseAt(t)].clock, H3="<h3>WHAT CHANGED "+(/^\d/.test(hd)?"AT "+hd.split(" ")[0]:hd.toUpperCase())+"</h3>"; if(h.indexOf(H3)!==0) bad(t,v,"What changed is headed "+h.slice(0,50)); }
           if(got!==want) bad(t,v,"What changed reads "+got.replace(/<[^>]+>/g,"|").slice(0,90)); N.rows+=K.length; if(K.length<P.length) N.said++;
           if(v==="none"){ N.none++; continue; }
           if(t%30===0){ document.createElement=q=>{ const x=mk(q); made.push(x); return x; }; const HN=EVENTS.filter(x=>H[x.id]&&evWeight(x,t)>0.02);
@@ -1860,6 +1866,48 @@ try{
       if(e.length) throw new Error("what a reading hides (PR 6): "+e.slice(0,8).join("; "));
       console.log("what a reading hides (PR 6): "+N.hid+" event-clocks without a glyph, a label or a named formation, "+N.back+" event-clocks back once known; What changed: "+N.rows+" rows, the reading's sentence once at "+N.said+" clocks; "+N.links+" known formations' dossiers without a hidden order, "+N.opened+" opened events that say why; nobody's eyes: every event and every row, "+N.none+" clocks OK");
     } finally { document.createElement=mk; selection=s0; setCommandView(v0); if(mode!==m0) setMode(m0); setClock(c0,{camera:false,instant:true}); updateEventLayer(); } }
+
+  /* the roadmap of 1 January 2027's PR 6 (docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md; F-18, F-20, F-21, F-32; the owner's word of that day), a dry run every five minutes from 04:00 to 18:00 under
+     each headquarters' reading: of the enemy, the troops it knows, where they stand and what they do, never their orders or their next move. Its table's figures before it: 3,428 cards with the status of a
+     formation the reading does not know, 1,208 with its objective, 969 with a known enemy's, 919 dossiers with the coming move of an unknown one, the skeleton's marks of such formations at 169 and 168 clocks,
+     Follow turned to an enemy's event before its hour at 56 and 30, and 4 and 5 hidden events that told their story first. Who is known is worked out here from the guarded rule */
+  { const c0=clock, v0=commandView, s0=selection, mk=document.createElement, e=[], N={unknown:0,known:0,held:0,order:0,report:0,skel:0,follow:0,opened:0,arrows:0,ahead:0,own:0}; let made=[];
+    const bad=(t,v,x)=>{ if(e.length<14) e.push(fmtClock(t)+" "+v+": "+x); }, T=x=>(x.innerHTML||"")+(x.kids||[]).map(T).join(""), ORD=["gqg@3","gqg@7","ahq@3"], L=LABELS.reading, say=q=>esc(q.replace("%r",EYES.LABEL[commandView]).replace("%c",fmtClock(clock)));
+    const unk=id=>{ const f=FORMATIONS[id]; if(f.track) return !!posNow(id)&&knowledgeOf(id)==="unknown"; const K=leavesOf(id,[]).filter(k=>posNow(k)); return K.length>0&&K.every(k=>knowledgeOf(k)==="unknown"); };
+    const ahead=(id,t)=>{ const A=anchorList(id); for(let i=1;i<A.length;i++) if(A[i-1].p&&A[i].p&&A[i].arr>t) return legWindow(A[i-1],A[i])[0]>t?legWindow(A[i-1],A[i])[0]:null; return null; };
+    const part=(w,k)=>w.kids.find(x=>x.id==="dpart-"+k), OBJ=/<dt>Objective<\/dt>/, ST=/class="pill st-/, sk=layerOn.skeleton;
+    try{ document.createElement=q=>{ const x=mk(q); x.kids=[]; x.appendChild=c=>{ x.kids.push(c); return c; }; made.push(x); return x; }; selection=null;
+      for(const v of ["fr","al"]){ setCommandView(v); for(let t=T_MIN;t<=1080;t+=5){ setClock(t,{instant:true,camera:false}); const U=say(L.unknown);
+        Object.keys(FORMATIONS).forEach(id=>{ const f=FORMATIONS[id], foe=(f.nation==="fr")!==(v==="fr"), u=foe&&unk(id); if(f.track&&!posNow(id)&&!u) return; const c=T(compactCard(id)), pills=(c.match(/<span class="pill [^>]*>/g)||[]).length, tp=f.track?textPhase(id,t):-1, ob=f.track?objPhaseOf(id,tp):-1, s=f.track?stateAt(id,tp):null, go=f.track?ahead(id,t):null;
+          if(!foe){ N.own++; if((ob>=0)!==OBJ.test(c)||c.indexOf(esc(L.order))>=0) bad(t,v,id+", its own, without its objective, or its orders withheld"); return; }
+          if(OBJ.test(c)) bad(t,v,id+"'s card gives an enemy's objective"); if(/<dt>From \d\d:\d\d/.test(c)) bad(t,v,id+"'s card gives an enemy's next move");
+          if(u){ N.unknown++; if(pills!==1||c.indexOf('<span class="pill ghost">'+esc(L.kn.unknown)+"</span>")<0) bad(t,v,id+", not known, has "+pills+" pills"); }
+          else { N.known++; if(!ST.test(c)&&liveStatus(id,curPhase)) bad(t,v,id+", known, has no status"); const rep=(f.track?drawnKnow(id):aggReading(id).know)==="uncertain"; if(rep!==(c.indexOf(esc(L.kn.uncertain))>=0)) bad(t,v,id+"'s card "+(rep?"does not say":"says")+" that it is known by report only"); if(rep) N.report++;
+            if(go!==null&&/>Timing: /.test(c)) bad(t,v,id+"'s card has the timing of a move that has not begun");
+            if(s&&s.act){ const o=ORD.includes(id+"@"+s.actPhase); if(o) N.order++; if(o!==(c.indexOf(esc(L.order))>=0)||o===(c.indexOf(esc(s.act))>=0)) bad(t,v,id+"'s act, "+(o?"an order, told":"no order, withheld")); } }
+          if(t%15) return; const w=dossierFormation(id), now=T(part(w,"now")), day=T(part(w,"day")), top=w.kids[1]?T(w.kids[1]):"", D=say(L.day), all=T(w);
+          if(/<dt>(Timing|Dated by|Next move|Ordered route|Plotted positions|Objective)<\/dt>|<b>From \d\d:\d\d|Timing dated|Timing approximate|Timing inferred/.test(now)) bad(t,v,id+"'s dossier gives, under Now, an enemy's orders or its next move: "+(/<dt>(Timing|Dated by|Next move|Ordered route|Plotted positions|Objective)<\/dt>|<b>From \d\d:\d\d|Timing (dated|approximate|inferred)/.exec(now)||[""])[0]);
+          if(f.track&&now.indexOf('<li class="next"><b>—</b><span>'+U+"</span>")<0) bad(t,v,id+"'s dossier does not say that its next move is not known");
+          if(ORD.some(k=>k.split("@")[0]===id&&now.indexOf(esc(f.track[k.split("@")[1]].act))>=0)) bad(t,v,id+"'s dossier gives its order under Now");
+          if(day.indexOf('<h3 id="dpart-day-h"')!==0||part(w,"day").kids[0].innerHTML!==D) bad(t,v,id+"'s day does not open with whose account it is"); if(u===(all.split(D).length>2)) bad(t,v,id+"'s day on the map "+(u?"named though withheld":"does not say whose account it is"));
+          if((ob>=0)!==OBJ.test(day)) bad(t,v,id+"'s objective not in its day"); if(!!timingNow(id)!==/<dt>Timing<\/dt>/.test(day)) bad(t,v,id+"'s timing not in its day"); if(ob>=0) N.held++; if(u&&(ST.test(top)||top.indexOf(esc(L.kn.unknown))<0)) bad(t,v,id+"'s dossier gives the status of a formation the reading does not know");
+          if(/<a |<button/.test(now)&&w.kids.length<4) bad(t,v,id+"'s dossier has lost a part"); });
+        for(const day of [false,true]){ SKEL.day=day; const S=skelScope(); S.anchors.forEach(a=>{ const foe=(FORMATIONS[a.id].nation==="fr")!==(v==="fr"); if(foe&&(unk(a.id)||!posNow(a.id))) bad(t,v,"the skeleton marks "+a.id); if(foe) N.skel++; if(foe&&a.an.arr>t&&(ahead(a.id,t)!==null||a.an.ph>anchorList(a.id).find(q=>q.arr>t).ph)) bad(t,v,"the skeleton marks where "+a.id+" has not begun to go"); });
+          S.legs.forEach(q=>{ if((FORMATIONS[q.id].nation==="fr")!==(v==="fr")&&q.w[0]>t) bad(t,v,"the skeleton draws "+q.id+"'s next move"); }); } SKEL.day=false;
+        layerOn.skeleton=true; const k1=skelReading(); if(!k1) bad(t,v,"the skeleton's key does not hold the reading"); layerOn.skeleton=sk;
+        liveKnown(clock).concat(liveKnown(clock+FOLLOW.LEAD)).forEach(x=>{ N.follow++; if(x.e.side!==v&&evWindow(x.e)[0]>t) bad(t,v,"Follow turns to "+x.e.id+" before its hour"); });
+        EVENTS.forEach(x=>{ if(x.side!==v&&evWindow(x)[0]>t&&evWeight(x,t)>0.02){ N.ahead++; if(!eventHidden(x)) bad(t,v,x.id+" told before its hour"); } });
+        OVREAD.forEach(o=>{ const foe=(FORMATIONS[o.id].nation==="fr")!==(v==="fr"); N.arrows++; if(foe&&o.from!==null&&o.from>t&&(!o.hid||o.objs.some(q=>q.visible))) bad(t,v,o.id+"'s arrow drawn before its move begins"); if(!foe&&o.hid) bad(t,v,o.id+"'s arrow, its own, withheld"); }); }
+        /* an event the reading hides at its own hour, opened: the sentence, whose account follows, and only then its name */
+        EVENTS.filter(x=>x.side!==v).forEach(x=>{ setClock(evWindow(x)[0],{instant:true,camera:false}); const w=dossierEvent(x.id), K=w.kids.map(T), i=K.findIndex(h=>h.indexOf(esc(x.n))>=0); if(eventHidden(x)){ N.opened++; if(K[0]!==say(L.noEvent.replace("%u",L.unknown))||K[1]!==esc(L.account)||i!==2) bad(clock,v,x.id+" opened: its name stands "+i+", after "+K.slice(0,2).join(" / ").slice(0,80)); } else if(i!==0||K.some(h=>h===esc(L.account))) bad(clock,v,x.id+", known, opened as the map's account"); });
+        /* Saint-Hilaire's open dossier when the eyes change */
+      }
+      setCommandView("none"); setClock(T_MIN,{instant:true,camera:false}); const own=document.getElementById("d-own"); if(!own.hidden||own.textContent) bad(T_MIN,"none","the text is said to be the map's own with nobody's eyes chosen"); setCommandView("al"); if(own.hidden||own.textContent!==L.phase) bad(T_MIN,"al","nothing under the phase's title says whose text it is");
+      setClock(530,{instant:true,camera:false}); paintSituation(); if(document.getElementById("situation").innerHTML.indexOf(esc(L.count))<0) bad(530,"al","the plateau's figure does not say what it counts"); setCommandView("none"); if(document.getElementById("situation").innerHTML.indexOf(esc(L.count))>=0) bad(530,"none","the plateau's figure counts for a reading");
+      const nil=Object.keys(N).filter(k=>!N[k]); if(nil.length) e.push("a case never met: "+nil.join(", ")+" "+JSON.stringify(N));
+      if(e.length) throw new Error("what a headquarters can know (PR 6, 1 January 2027): "+e.slice(0,8).join("; "));
+      console.log("what a headquarters can know (PR 6, 1 January 2027): "+N.unknown+" cards of formations not known with \u201cNot known\u201d alone, "+N.known+" of known enemies without an objective or a next move ("+N.report+" by report only, "+N.order+" orders withheld); "+N.held+" objectives in the dossiers' own account; "+N.skel+" skeleton marks, "+N.follow+" events Follow may turn to, "+N.ahead+" enemy event-clocks before their hour, "+N.arrows+" arrow-clocks, "+N.opened+" hidden events that say whose account they are first OK");
+    } finally { document.createElement=mk; SKEL.day=false; layerOn.skeleton=sk; selection=s0; setCommandView(v0); setClock(c0,{camera:false,instant:true}); } }
 
   /* Stage 8, implementation PR 8F (decisions 246 (a), 247 (a); docs/STAGE8_SPEC.md section 18): dry runs of the water's presentations (each
      water mesh given its presentation's material by setMode, the paper map's 8E's without a shader hook of their own, the landscape's ice
@@ -1976,7 +2024,7 @@ try{
                 /* the final audits' Stage 6 (decision 312 (a)): its earlier act and its events' links say the reading's sentence too */
                 const pm=hf.match(/<li class="past"><b>[^<]*<\/b><span>([\s\S]*?)<\/span><\/li>/); if(pm&&pm[1]!=="No earlier action recorded."&&pm[1]!==U) throw new Error(cv+" "+fmtClock(t)+": "+id+"'s earlier act shown: "+pm[1].slice(0,60));
                 if(nLinks) throw new Error(cv+" "+fmtClock(t)+": "+id+"'s events' links shown ("+nLinks+")"); nP++; if(liveEvents(clock).some(x=>x.e.forms.indexOf(id)>=0)) nE++; }
-              else { nK++; if(hc.indexOf("<dt>"+esc(ACT_NOW(id,textPhase(id,clock)).row)+"</dt><dd>"+esc(s2.act))<0) throw new Error(cv+" "+fmtClock(t)+": "+id+" known, but its act withheld"); } }); } });
+              else { nK++; if(hc.indexOf("<dt>"+esc(ACT_NOW(id,textPhase(id,clock)).row)+"</dt><dd>"+esc(["gqg@3","gqg@7","ahq@3"].includes(id+"@"+s2.actPhase)?LABELS.reading.order:s2.act))<0) throw new Error(cv+" "+fmtClock(t)+": "+id+" known, but its act withheld"); } }); } });
       } finally { document.createElement=mk; setCommandView("none"); }
       if(!nH||!nK||!nE) throw new Error(nH+" hidden, "+nK+" known, "+nE+" hidden in a live event: a case never met");
       /* decision 312 (a): the sources sheet says what the reading does not filter */
@@ -1987,7 +2035,9 @@ try{
     wp("arrows and derived readings under a reading (CL-SIM-02)",()=>{ let hid=0, n=0, pl=0;
       ["fr","al","none"].forEach(cv=>{ setCommandView(cv);
         for(let t=T_MIN;t<=T_MAX;t+=15){ setClock(t,{instant:true});
-          OVREAD.forEach(e=>{ const h=cv!=="none"&&readHidden(e.id); n++; if(h) hid++;
+          /* the formation known and, since the roadmap of 1 January 2027's PR 6 (F-21), an enemy's move begun: the first leg of its arrow, read from the anchors */
+          OVREAD.forEach(e=>{ const A=anchorList(e.id), g=e.d?e.d.a.leg:null, k=g?A.findIndex(x=>x.ph===g[1])+1:0, from=k>0&&A[k]?legWindow(A[k-1],A[k])[0]:null; if(g&&from===null) throw new Error(e.id+"'s arrow: its first leg not found");
+            const h=cv!=="none"&&(readHidden(e.id)||(from!==null&&sideOfNation(FORMATIONS[e.id].nation)!==cv&&clock<from)); n++; if(h) hid++;
             if(e.hid!==h) throw new Error(cv+" "+fmtClock(t)+": "+e.id+"'s arrow "+(h?"drawn":"withheld")+" against the reading");
             if(h&&e.objs.some(o=>o.visible)) throw new Error(cv+" "+fmtClock(t)+": "+e.id+"'s arrow drawn, unknown to the reading");
             if(h&&e.d&&e.d.r.layers.some(l=>l.shaft.visible)) throw new Error(cv+" "+fmtClock(t)+": "+e.id+"'s marched part drawn"); });

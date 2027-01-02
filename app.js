@@ -2299,11 +2299,14 @@ function skelScope(){
   function addA(id,an){ var k=id+"@"+an.ph; if(seen[k]) return; seen[k]=1; var st=stateAt(id,an.ph); anchors.push({id:id,an:an,cf:st?st.cf:"B",timed:!!an.tm}); }
   Object.keys(units).forEach(function(id){
     if(sel&&!sel[id]) return;
+    /* the roadmap of 1 January 2027's PR 6 (F-32; decision 251): under a headquarters' reading not the formations it does not know (until then 24 of the 60 marks at
+       08:00 under the Allied reading), and of an enemy it does know no move that has not begun, nor the place it leads to */
+    var foe=isFoe(id); if(readHidden(id)||(foe&&!posNow(id))) return;
     var A=anchorList(id);
-    for(var i=0;i<A.length;i++){ var b=A[i], a=A[i-1];
+    for(var i=0;i<A.length;i++){ var b=A[i], a=A[i-1], w=a&&a.p!==null&&b.p!==null?legWindow(a,b):null;
+      if(foe&&i&&clock<(w?w[0]:b.arr)-1e-9) break;
       if(whole&&b.p!==null) addA(id,b);
-      if(!a||a.p===null||b.p===null) continue;
-      var w=legWindow(a,b); if(!whole&&!(w[1]>=t0&&w[0]<=t1)) continue;
+      if(!w||(!whole&&!(w[1]>=t0&&w[0]<=t1))) continue;
       legs.push({id:id,a:a,b:b,w:w}); addA(id,a); addA(id,b); }
   });
   return {sel:sel?selection.id:null, whole:whole, ph:ph, legs:legs, anchors:anchors};
@@ -2358,9 +2361,13 @@ function skelPlaceMarks(){
   });
   SKEL.shown=sh;
 }
+/* what the skeleton's scope takes from the reading at the clock's minute: each formation hidden, the observer's own, or an enemy with its moves begun so far */
+function skelReading(){ if(commandView==="none") return "";
+  return commandView+Object.keys(units).map(function(id){ if(!isFoe(id)) return "o"; if(readHidden(id)||!posNow(id)) return "h";
+    var A=anchorList(id), n=0; while(n+1<A.length&&clock>=(A[n].p!==null&&A[n+1].p!==null?legWindow(A[n],A[n+1])[0]:A[n+1].arr)-1e-9) n++; return n; }).join(","); }
 function skelUpdate(){
   if(!layerOn.skeleton||cleanView||EYE.on){ if(SKEL.grp) skelClear(); SKEL.scope=null; SKEL.key=""; SKEL.shown={A:false,B:false,C:false,line:false}; return; }
-  var key=[selection&&selection.kind==="f"?selection.id:"",SKEL.day?1:0,curPhase,mode,DISPLAY.factor,DISPLAY.flat?1:0].join("|");
+  var key=[selection&&selection.kind==="f"?selection.id:"",SKEL.day?1:0,curPhase,mode,DISPLAY.factor,DISPLAY.flat?1:0,skelReading()].join("|");
   if(key!==SKEL.key){ SKEL.key=key; SKEL.scope=skelScope(); skelBuild(SKEL.scope); }
   skelPlaceMarks();
 }
@@ -3137,13 +3144,18 @@ function overlayMesh(m){ ovAdd(m); }
    their names). OVREAD: each bound arrow's objects and label, built with the phase's group; ovReadSync shows or hides them with the reading at
    the clock. Interpretive arrows that bind no formation (routes, objectives, groups, the unmodelled) are drawn as before */
 var OVREAD=[];
-function ovBound(id,n0,t0,d){
-  var tx=ovText.slice(t0); tx.forEach(function(t){ t.of=id; });
-  OVREAD.push({id:id,objs:curOv.children.slice(n0),txt:tx,d:d||null,hid:false,vis:null});
+function ovBound(id,n0,t0,d,from){
+  var tx=ovText.slice(t0), e={id:id,objs:curOv.children.slice(n0),txt:tx,d:d||null,hid:false,vis:null,from:from===undefined?null:from}; tx.forEach(function(t){ t.of=id; t.ov=e; });
+  OVREAD.push(e);
 }
+/* the clock at which the move a derived arrow draws begins (its first leg's window), or null (a halt's bar: no move). The roadmap of 1 January 2027's PR 6 (F-21): an
+   enemy's arrow is not drawn before it, known or not: until then the Allied reading was shown "The French centre turns south" and its arrows to their ends at 12:53 */
+function arrowFrom(a){ if(!a.leg) return null; var A=anchorList(a.leg[0]);
+  for(var k=1;k<A.length;k++) if(A[k-1].ph===a.leg[1]) return legWindow(A[k-1],A[k])[0]; return null; }
+function ovHidden(e){ return commandView!=="none"&&(readHidden(e.id)||(e.from!==null&&isFoe(e.id)&&clock<e.from-1e-9)); }
 function ovReadSync(){
   var ch=false;
-  for(var i=0;i<OVREAD.length;i++){ var e=OVREAD[i], h=commandView!=="none"&&readHidden(e.id); if(h===e.hid) continue; e.hid=h; ch=true;
+  for(var i=0;i<OVREAD.length;i++){ var e=OVREAD[i], h=ovHidden(e); if(h===e.hid) continue; e.hid=h; ch=true;
     if(h){ e.vis=e.objs.map(function(o){ return o.visible; }); e.objs.forEach(function(o){ o.visible=false; }); if(e.d) e.d.hid=true; }
     else { e.objs.forEach(function(o,k){ o.visible=e.vis?e.vis[k]:true; }); if(e.d){ e.d.hid=false; drawOnApply(e.d); } } }
   if(ch) requestRender(2);
@@ -3151,7 +3163,7 @@ function ovReadSync(){
 function buildReadArrow(a){
   var n0=curOv.children.length, t0=ovText.length, id=a.leg?a.leg[0]:a.of, d0=DRAWON.length;
   buildArrow(a);
-  if(id&&(curOv.children.length>n0||ovText.length>t0)) ovBound(id,n0,t0,DRAWON.length>d0?DRAWON[DRAWON.length-1]:null);
+  if(id&&(curOv.children.length>n0||ovText.length>t0)) ovBound(id,n0,t0,DRAWON.length>d0?DRAWON[DRAWON.length-1]:null,arrowFrom(a));
 }
 function buildArrow(a){
   var pts=arrowPts(a);
@@ -4531,7 +4543,7 @@ function paintCommand(){
   var who = side==="fr" ? "Imperial Headquarters, Napoleon" : "Allied Headquarters, Kutuzov and the Tsar";
   var KIND={saw:"Could see",knew:"Knew",didnt:"Did not know",ordered:"Ordered",expected:"Expected"};
   /* PR 6 (MA-13): what a reading does not touch, said beside the control while one is on */
-  var h='<p class="eyes-note" id="eyes-own">'+esc(EYES.OWN)+'</p><p class="cmdwho">'+esc(who)+' <span class="hh">'+esc(PHASES[curPhase].clock)+'</span></p>';
+  var h='<p class="eyes-note" id="eyes-rule">'+esc(EYES.RULE)+'</p><p class="eyes-note" id="eyes-own">'+esc(EYES.OWN)+'</p><p class="cmdwho">'+esc(who)+' <span class="hh">'+esc(PHASES[curPhase].clock)+'</span></p>';
   if(!items) h+='<p class="muted">Nothing recorded for this hour.</p>';
   /* the final audits' WP-01 (CL-HIS-12): one label per statement across screens. A row of the documented kind is marked DOCUMENTED only
      where its statement's claim rests on a reading (fact, attributed, disputed); otherwise it carries its claim's tag, as the dossiers
@@ -4544,8 +4556,11 @@ function paintCommand(){
   }).join("")+'</dl>';
   host.innerHTML=h;
 }
+/* the roadmap of 1 January 2027's PR 6 (F-20): under the phase's title, while a headquarters' reading is on, that the text is the map's own account */
+function paintOwn(){ var p=document.getElementById("d-own"); if(!p) return; p.hidden=commandView==="none"; p.textContent=p.hidden?"":LABELS.reading.phase; }
 function setCommandView(v){
   commandView=v;
+  paintOwn();
   mlReset("reading");   /* Stage 8, 8C: what the reading knows changes at once; no remnant of what it no longer knows (MLS) */
   knowKey=""; EYES.min=""; knowAtClock();   /* WP-05 (CL-SIM-06): the new reading at the minute's start */
   document.querySelectorAll(".cmd-btn").forEach(function(b){
@@ -4572,7 +4587,10 @@ function setCommandView(v){
 var EYES={min:"", vs:null, vsAt:0, VS_MS:500, VS_MOVE:1,
   NOTE:"A model reading: line of sight over this model's ground from the headquarters' plotted position, the valley fog's rule, and "+
     "authored limits on what each side knew. Not a record of what was seen.",
-  OWN:"The timeline's markers, the phase's title and text, and the tour are the map's own account: they tell the whole battle under every reading.",
+  /* the rule, in the owner's words of 1 January 2027, and what stands outside it (the roadmap of that day, PR 6): beside the control while a reading is on, and in the sources sheet */
+  RULE:"Under a headquarters' eyes, the map, the card and \u201cWhat changed\u201d give only what that headquarters could know at this minute: of the enemy, the troops it knows, where they stand "+
+    "and what they are doing, never their orders or their next move. Everything else is this map's own account of the day.",
+  OWN:"The timeline's markers, the phase's title, text and notes, the tour, the ten themes, an opened event, the order of battle, the places, the plans and a full dossier's day, strength, dress and sources are the map's own account: they tell the whole battle under every reading.",
   LABEL:{none:"Everyone", fr:"Napoleon's headquarters", al:"Allied headquarters"}, SHORT:{none:"everyone", fr:"Napoleon's HQ", al:"Allied HQ"},   /* roadmap step 5 (R-3): the headquarters, as LABEL names it */
   HQ:{fr:"gqg", al:"ahq"}};
 /* the timeline's button: its visible words, and its name, which begins with them (decision 173) */
@@ -4631,8 +4649,18 @@ function readUnknown(){ return LABELS.reading.unknown.replace("%r",EYES.LABEL[co
 /* the December 2026 roadmap's PR 6 (docs/audit-2026-12/AUDIT.md MA-13): an event of the other side that the reading does not know: one that names formations
    and every one of them hidden (readHidden, at the clock's own minute: no second rule for who knows what). An event that names none ("The Allied army leaves
    the field") tells of no formation, and stays. Everyone's reading: no event is hidden */
+/* the roadmap of 1 January 2027's PR 6 (docs/ui-ux-audit-2026-12-31-dcf01b4/ROADMAP.md; F-18, F-21): of the enemy a headquarters knows, at the clock's minute, the troops the
+   reading shows, where they stand and what they are doing, never their orders or their next move. isFoe: a formation of the other side under a reading; moveAhead: the enemy's
+   next plotted move has not begun; eventAhead: the enemy's event has not begun (until then its mark stood 14 minutes early and its words 8, and Follow turned to it 16 early) */
+function isFoe(id){ var f=FORMATIONS[id]; return commandView!=="none"&&!!f&&sideOfNation(f.nation)!==commandView; }
+function moveAhead(id){ var L=isFoe(id)&&FORMATIONS[id].track?legAt(id,clock):null; return !!(L&&L.b&&L.w&&clock<L.w[0]-1e-9); }
+function eventAhead(e){ return commandView!=="none"&&!!e&&e.side!==commandView&&clock<evWindow(e)[0]-1e-9; }
+/* the three acts whose words are an order, by formation and phase (the owner's word of 1 January 2027): Napoleon's at 08:45 and 12:45, Kutuzov's at 08:45 */
+var ORDER_ACTS={"gqg@3":1,"gqg@7":1,"ahq@3":1};
+function orderAct(id,ph){ return isFoe(id)&&ORDER_ACTS.hasOwnProperty(id+"@"+ph); }
 function eventHidden(e){
   if(commandView==="none"||!e||e.side===commandView) return false;
+  if(eventAhead(e)) return true;   /* the roadmap of 1 January 2027's PR 6 (F-21): nor is one known whose hour has not come */
   /* a design choice (the owner's brief for PR 6): an order given is not a thing seen. No headquarters knows the other's decision, even when it can see the
      troops it moves: the enemy's events of kind "decision" are unknown at every hour ("Napoleon releases Soult against the heights", "Napoleon moves
      forward onto the plateau", "Kutuzov orders the 4th Column to face Soult"). No source is claimed for it */
@@ -5717,7 +5745,7 @@ function mlItem(key,cls){
     e.addEventListener("blur",function(){ if(ML.focus===key){ ML.focus=null; requestRender(2); } });
     /* the final audits' Stage 6, WP-09 (CL-UX-10): the dossier it opens takes the focus on its heading (until Stage 6 the focus stayed on the item,
        about 30 Tabs from the dossier, which stands before the map layer in the document); closed, it gives the focus back to the item (PANEL.opener) */
-    var open=function(){ select(it.pick.kind,it.pick.id); var dr=document.getElementById("drawer"), h=dr&&dr.classList.contains("on")?dr.querySelector("h2"):null;
+    var open=function(){ select(it.pick.kind,it.pick.id); var dr=document.getElementById("drawer"), h=dr&&dr.classList.contains("on")?dr.querySelector(DOSSIER_TOP):null;
       if(h&&shown(h)){ h.tabIndex=-1; h.focus({preventScroll:true}); } };
     e.addEventListener("keydown",function(ev){
       if((ev.key==="Enter"||ev.key===" ")&&it.pick){ ev.preventDefault(); ev.stopPropagation(); open(); }
@@ -5930,7 +5958,7 @@ function mlCollect(){
   var seen={};
   function uniq(k){ var n=seen[k]||0; seen[k]=n+1; return n?k+"#"+n:k; }
   if(labels&&layerOn.arrows&&!planGroup) ovText.forEach(function(t){   /* WP-08 (CL-MAP-11): not while a plan is shown */
-    if(t.of&&readHidden(t.of)) return;   /* WP-05 (CL-SIM-02): an arrow's label goes with its arrow under a reading that does not know its formation */
+    if(t.ov&&ovHidden(t.ov)) return;   /* WP-05 (CL-SIM-02): an arrow's label goes with its arrow under a reading that does not know its formation */
     /* the final audits' Stage 5, WP-08 (CL-MAP-09): a bound arrow's label that only names its formation (its short name, or one word of its
        commander's: "Suchet", "Bagration") is laid out after the formation names and withheld while its formation's own counter or name is in view
        (mlLayout), so that one name stands for one formation (decision 205); a label that tells the movement ("Saint-Hilaire wheels south") as before */
@@ -7594,7 +7622,7 @@ var LABELS={
     at:"%c, position %g", note:"Each plotted position of the day. A reading gives a place by its name; the exact spot is this map\u2019s own."},
   /* decision 203 (b), roadmap step 4b part C: the drawer dossier's button to the claims index, and the head of the sheet it opens: the
      statements that dossier tags; a terrain line's note (world.js TERRAIN_LINES) is not among the inventoried statements, so not yet checked */
-  dossier:{sourced:"How this is sourced", here:"Tagged in this dossier",
+  dossier:{sourced:"How this is sourced", here:"Tagged in this dossier", movement:"Its movement",
     /* what a formation does: the card's row while its last words hold, and after (actHolds); goingOn and since, the same two in the full dossier's list. %c the clock, or a phase's hours */
     doing:"Doing now", last:"Last recorded, from %c", goingOn:"continuing from %c", since:"last recorded, from %c",
     /* the December 2026 roadmap's PR 3 (MA-17): the full dossier's parts, in order, and the day-track's heading above them */
@@ -7613,7 +7641,12 @@ var LABELS={
     known1:"the one of its %n formations on the field known to %r",
     noDay:"Its day is not shown: not known to %r at %c (a model reading).", noDays:"the days of %k of them are not shown: not known to %r at %c (a model reading)",
     /* Stage 8, implementation PR 8C: the march row of a formation the reading does not know (marchRow) */
-    leg:"Plotted march", legNote:"whether it moves now, and where, is not shown: not known to %r at %c (a model reading)"},
+    leg:"Plotted march", legNote:"whether it moves now, and where, is not shown: not known to %r at %c (a model reading)",
+    /* the roadmap of 1 January 2027's PR 6 (the owner's word of the same day; decision 251 (a) reopened for the objectives and the timing): what a card says of an enemy, and how
+       the map's own account is named wherever it is given under a reading */
+    account:"This map's account", day:"This map's own account of its day, not what %r knew at %c.", order:"Its orders are not shown under this reading.",
+    phase:"This text is the map's own account of the whole battle. It does not change with the reading.", count:"Counting only the formations this reading shows.",
+    kn:{own:"Own troops",seen:"In sight",uncertain:"Reported only",unknown:"Not known"}},
   /* the final audits' Stage 4 (CL-HIS-13): the march row of a leg under the gait's floor */
   march:{drift:"Plotted march", driftNote:"under %k km/h over its time window: the plotted march\u2019s length over its window, a drift between plotted positions rather than a formed march"},
   arrow:{unsettled:"disputed"},   /* owner decision 145 (question 145, 8 October 2026): the shorter form, so the 07:00 place name Augezd is drawn again */
@@ -8445,9 +8478,9 @@ function syncSelChip(){
   if(!show) return;
   var k="Selected", n="", st="";
   if(selection.kind==="f"&&FORMATIONS[selection.id]){
-    n=FORMATIONS[selection.id].name; var s1=liveStatus(selection.id,curPhase); st=(s1&&STATUS[s1])?STATUS[s1].label:"";
+    n=FORMATIONS[selection.id].name; var s1=liveStatus(selection.id,curPhase); st=readHidden(selection.id)?LABELS.reading.kn.unknown:(s1&&STATUS[s1])?STATUS[s1].label:"";
     if(highlight) k="Selected, with its chain of command";
-  } else if(selection.kind==="e"){ k="Event"; var se=eventById(selection.id); if(se){ n=se.n+evNote(se); if(eventHidden(se)) st=readUnknown(); } }   /* roadmap step 2 (H-15): with its note; PR 6: and why the map does not show it */
+  } else if(selection.kind==="e"){ k="Event"; var se=eventById(selection.id); if(se){ n=se.n+evNote(se); if(eventHidden(se)){ k=LABELS.reading.account; st=readUnknown(); } } }   /* roadmap step 2 (H-15): with its note; PR 6: and why the map does not show it */
   else if(selection.kind==="t"){ k="Place"; FEATURES.forEach(function(x){ if(x.id===selection.id) n=x.name; }); }
   else { k="Terrain"; n=selection.id; }
   chip.querySelector(".sc-k").textContent=k;
@@ -8584,7 +8617,7 @@ function paintSituation(){
   c+=derFirst?derH+evH:evH+derH;
   if(cap){ cap.innerHTML=c; cap.title=capTitle(cap); fitCaption(); }
   /* the final audits' Stage 6, WP-09 (CL-UX-08): in the Now tab each derived reading followed by its note as text (in the caption it stays its title) */
-  if(host) host.innerHTML=(der?der+'<span class="der-note">'+esc(FLAT_NOTE)+'</span>':"")+(cutH?cutH+'<span class="der-note">'+esc(SEP_NOTE)+'</span>':"")+(top?'<span class="ev">'+esc(top.n+evNote(top))+'</span>':'')+'<span class="why">'+esc(top?top.why:act.line)+'</span>';
+  if(host) host.innerHTML=(der?der+'<span class="der-note">'+(commandView!=="none"?esc(LABELS.reading.count)+" ":"")+esc(FLAT_NOTE)+'</span>':"")+(cutH?cutH+'<span class="der-note">'+esc(SEP_NOTE)+'</span>':"")+(top?'<span class="ev">'+esc(top.n+evNote(top))+'</span>':'')+'<span class="why">'+esc(top?top.why:act.line)+'</span>';
 }
 /* the caption's title (its whole text, also what fitCaption hides): the boxes' words joined with the spaces their margins draw (the 146453d review) */
 function capTitle(cap){ var t=[]; if(!cap.children) return cap.textContent||"";
@@ -9032,6 +9065,17 @@ function paintTimeline(){
 var _chgKey="";
 function changesKey(){ return commandView==="none"?"none":commandView+"|"+Math.floor(clock+1e-9); }
 function changesFollow(){ if(changesKey()!==_chgKey) paintChanges(curPhase); }
+/* the roadmap of 1 January 2027's PR 6 (F-27): the seven rows are both sides' in turn, whoever's eyes are chosen. Until then they were the first seven of FORMATIONS, where the
+   French come first: in six of the ten phases all seven were French, the Russian Guard's own attack left out of its phase. On each side the formations with words of their own before
+   those with a status alone, and among them those the phase's own events name (PHASE_LEAD, in its order) first; a side that runs out leaves its turns to the other */
+var CHANGES_MAX=7;
+function changesTurn(items,phIdx){
+  var S={fr:[],al:[]}, lead={}, out=[], i=0;
+  PHASE_LEAD[phIdx].lead.forEach(function(eid,k){ var e=eventById(eid); if(e) e.forms.forEach(function(id){ if(lead[id]===undefined) lead[id]=k; }); });
+  items.forEach(function(it){ it.lead=lead[it.id]===undefined?PHASE_LEAD[phIdx].lead.length:lead[it.id]; S[sideOfNation(FORMATIONS[it.id].nation)].push(it); });
+  ["fr","al"].forEach(function(sd){ S[sd].sort(function(a,b){ return a.rank-b.rank||a.lead-b.lead; }); });
+  for(;out.length<CHANGES_MAX&&(i<S.fr.length||i<S.al.length);i++) [S.fr[i],S.al[i]].forEach(function(it){ if(it&&out.length<CHANGES_MAX) out.push(it); });
+  return out; }
 function paintChanges(phIdx){
   _chgKey=changesKey();
   var host=document.getElementById("d-changes");
@@ -9043,15 +9087,15 @@ function paintChanges(phIdx){
     if(!e) return;
     var txt=e.act || (e.st&&STATUS[e.st]?FORMATIONS[id].name+" "+STATUS[e.st].label.toLowerCase():null);
     if(!txt) return;
-    var an=anchorList(id).filter(function(q){ return q.ph===phIdx; })[0];
-    if(an&&an.w&&an.w[0]>PHASES[phIdx].t0) txt="From "+fmtClock(an.w[0])+": "+txt;   /* a dated move that begins later in the phase */
-    items.push({id:id,txt:txt,rank:e.act?0:1});
+    var an=anchorList(id).filter(function(q){ return q.ph===phIdx; })[0], from=an&&an.w&&an.w[0]>PHASES[phIdx].t0?an.w[0]:null;
+    if(from!==null) txt="From "+fmtClock(from)+": "+txt;   /* a dated move that begins later in the phase */
+    items.push({id:id,txt:txt,from:from,rank:e.act?0:1});
   });
   if(!items.length){ host.innerHTML=""; return; }
-  items.sort(function(a,b){ return a.rank-b.rank; });
-  items=items.slice(0,7);
+  items=changesTurn(items,phIdx);
   var known=items.filter(function(it){ return !readHidden(it.id); });
-  host.innerHTML='<h3>WHAT CHANGED AT '+esc(PHASES[phIdx].clock.split(" ")[0])+'</h3><ul>'+   /* Stage 8, 8H (A-6): an h3 under the dispatch's h2 (an h4 until 8H, a skipped level) */
+  known=known.filter(function(it){ return !(isFoe(it.id)&&it.from!==null&&clock<it.from-1e-9)&&!orderAct(it.id,phIdx); });   /* F-21: nor an enemy's move before it begins; F-18: nor its order */
+  host.innerHTML='<h3>WHAT CHANGED '+(/^\d/.test(PHASES[phIdx].clock)?'AT '+esc(PHASES[phIdx].clock.split(" ")[0]):esc(PHASES[phIdx].clock.toUpperCase()))+'</h3><ul>'+   /* Stage 8, 8H (A-6): an h3 under the dispatch's h2 (an h4 until 8H, a skipped level) */
     ''+
     known.map(function(it){
       return '<li><i style="background:'+NATION[FORMATIONS[it.id].nation].fill+'"></i>'+
@@ -9093,6 +9137,7 @@ function liveStatus(id,ph){
   if(f.track){ var s=stateAt(id,textPhase(id,clock)); return s?s.st:null; }
   var counts={},best=null,bn=0;
   leavesOf(id,[]).forEach(function(k){
+    if(readHidden(k)) return;   /* the roadmap of 1 January 2027's PR 6: an enemy corps' status is its known formations', as its counter's place and grade are (aggReading) */
     var s2=stateAt(k,textPhase(k,clock)); if(!s2||!s2.st) return;
     counts[s2.st]=(counts[s2.st]||0)+1;
     if(counts[s2.st]>bn){ bn=counts[s2.st]; best=s2.st; }
@@ -9136,6 +9181,8 @@ var CONF_TEXT={A:"Position documented in the sources.",
 var DRAWER_PLAY_MS=250, _drawerAt=-1e9;   /* WP-05 (CL-SIM-01): a design value; the last paint's time */
 function paintDrawer(){ _drawerKey=drawerKey(); _drawerAt=performance.now(); paintDrawerBody(); syncSelChip(); }
 var _drawerClear=0;
+/* where the focus lands in a dossier: its heading, or, where the reading does not know an opened event, the sentence above it */
+var DOSSIER_TOP=".dossier>.read-note,h2";
 function paintDrawerBody(){
   if(DTBACK&&!(selection&&selection.kind==="f"&&selection.id===DTBACK.id)) DTBACK=null;   /* PR 3 (MA-17): the day-track's way back is this selection's */
   _claimRefs=null;   /* a dossier that threw leaves no collection open (the review of 559802d) */
@@ -9168,7 +9215,7 @@ function paintDrawerBody(){
   syncInert();
   if(fk&&body.querySelectorAll){ body.scrollTop=sameDossier?sc:0;
     var sames=[].filter.call(body.querySelectorAll(fk[0]),function(x){ return (x.textContent||"").trim()===fk[1]; }), same=sames[Math.max(0,fk[2])]||sames[0];
-    if(!(same&&focusTo([same]))){ var h=body.querySelector("h2,h3"); if(h){ h.setAttribute("tabindex","-1"); focusTo([h]); } } }
+    if(!(same&&focusTo([same]))){ var h=body.querySelector(DOSSIER_TOP+",h3"); if(h){ h.setAttribute("tabindex","-1"); focusTo([h]); } } }
 }
 
 /* WP-05 (CL-SIM-01): o, the dossier shown, takes n's sections (its children, in order) where they differ; where one is the same, its elements take
@@ -9370,9 +9417,24 @@ function claimOf(id,cf){
   return explicitClaim(id) || CLAIM_FROM_CONF[cf] || "est";
 }
 var dossierExpanded=false;
+/* the roadmap of 1 January 2027's PR 6 (F-18; the owner's word): a formation's pills under a reading. One it does not know has one, "Not known", in place of its status, its position's
+   grade and its timing (until then all three stood on all 3,428 such cards of the day); of an enemy it does know the timing of a move that has not begun is left out, and the grade of a
+   corps is its known formations' (aggReading). The card adds a word only for an enemy known by report; the full dossier the reading and its reason, as it did (roadmap step 5) */
+function readPills(id,st,cf,tmg,card){
+  var R=commandView!=="none"?pillReading(id):null, K=LABELS.reading.kn, foe=isFoe(id), p="";
+  function kn(why){ return '<span class="pill ghost">'+esc(K[R.kn]+(why?" ("+why+")":""))+'</span>'; }
+  if(readHidden(id)) return '<span class="pill ghost">'+esc(K.unknown+(!card&&R.why?" ("+R.why+")":""))+'</span>';
+  if(st) p+=statusPill(st);
+  p+=posClaimPill(posClaimOf(id,cf),cf+(aggInterp(id,curPhase)?", interpolated":""));   /* the final audits' Stage 6 (decision 310): the grade with its scale */
+  if(tmg&&!moveAhead(id)) p+=timingPill(tmg.tm.gr);
+  if(R&&K[R.kn]&&(!card||(foe&&R.kn==="uncertain"))) p+=kn(card?null:R.why);
+  return p; }
+/* what a formation does, in the words of its track's entry with their claim, or, where they are an enemy's order, the reading's sentence */
+function actSaid(id,ph,act){ return orderAct(id,ph)?esc(LABELS.reading.order):esc(act)+claimTag(trackRef(id,ph,"act")); }
+function readGrade(id){ var a=isFoe(id)&&!FORMATIONS[id].track?aggReading(id):null; return a&&a.p&&a.cf?a.cf:aggConf(id,curPhase); }
 function compactCard(id){
   var f=FORMATIONS[id], cr0=claimRefsStart();
-  var st=liveStatus(id,curPhase), cf=aggConf(id,curPhase);
+  var st=liveStatus(id,curPhase), cf=readGrade(id);
   var s2=f.track?stateAt(id,textPhase(id,clock)):null, wt=f.track?waitingFor(id,clock):null, tmg=timingNow(id);
   var nat=NATION[f.nation];
   var wrap=el("div","dossier card-compact");
@@ -9381,11 +9443,7 @@ function compactCard(id){
     '<p class="dh-sub">'+esc(f.desig||"")+' &middot; '+esc(nat.name)+'</p>'+
     '<h2>'+esc(f.name)+'</h2><p class="dh-cmd">'+esc(f.commander||"")+'</p></div>';
   wrap.appendChild(head);
-  var pills='';
-  if(st) pills+=statusPill(st);
-  pills+=posClaimPill(posClaimOf(id,cf),cf+(aggInterp(id,curPhase)?", interpolated":""));   /* the final audits' Stage 6 (decision 310): the grade with its scale */
-  if(tmg) pills+=timingPill(tmg.tm.gr);
-  wrap.appendChild(el("div","pillrow",pills));
+  var foe=isFoe(id); wrap.appendChild(el("div","pillrow",readPills(id,st,cf,tmg,true)));
   var srcRefs=[]; wrap.appendChild(srcButton(srcRefs,true));   /* Stage 8, 8A (decision 251): the sources at the head */
   var str=f.strength||aggStrength(id);
   var body='';
@@ -9400,9 +9458,10 @@ function compactCard(id){
      say the reading's sentence, as "Where" does: their texts say where it is and what it does now (until WP-05 they were shown, the place
      withheld two rows below undone in prose) */
   var hidAct=!!(f.track&&readHidden(id));
-  if(s2&&s2.act) body+=row(hidAct||actHolds(id,s2,textPhase(id,clock))?LABELS.dossier.doing:LABELS.dossier.last.replace("%c",fmtClock(PHASES[s2.actPhase].t0)), hidAct?esc(readUnknown()):esc(s2.act)+claimTag(trackRef(id,s2.actPhase,"act")));
-  if(wt&&f.track[wt.ph].act) body+=row("From "+esc(fmtClock(wt.w[0])), hidAct?esc(readUnknown()):esc(f.track[wt.ph].act)+claimTag(trackRef(id,wt.ph,"act")));
-  if(s2) body+=objRow(id);
+  if(s2&&s2.act) body+=row(hidAct||actHolds(id,s2,textPhase(id,clock))?LABELS.dossier.doing:LABELS.dossier.last.replace("%c",fmtClock(PHASES[s2.actPhase].t0)), hidAct?esc(readUnknown()):actSaid(id,s2.actPhase,s2.act));
+  /* the roadmap of 1 January 2027's PR 6 (F-18, F-21): of an enemy, known or not, neither its next move and the hour of it nor its objective: the objective, the hours and the march stand in the full dossier, under the map's own account */
+  if(wt&&f.track[wt.ph].act&&!foe) body+=row("From "+esc(fmtClock(wt.w[0])), esc(f.track[wt.ph].act)+claimTag(trackRef(id,wt.ph,"act")));
+  if(s2&&!foe) body+=objRow(id);
   body+=posRow(id,true);   /* roadmap step 2 (D-6): an aggregate's midpoint, tagged derived */
   wrap.appendChild(el("dl","kvs",body));
   var mb=el("button","more-btn","Full dossier: role, movement, sources");
@@ -9539,7 +9598,7 @@ function dossierFormation(id){
   var f=FORMATIONS[id], cr0=claimRefsStart();
   var isAgg=!f.track;
   var s=f.track?stateAt(id,textPhase(id,clock)):null, wt=f.track?waitingFor(id,clock):null, tmg=timingNow(id);
-  var st=liveStatus(id,curPhase), cf=aggConf(id,curPhase);
+  var st=liveStatus(id,curPhase), cf=readGrade(id);
   var wrap=el("div","dossier");
   var nat=NATION[f.nation];
 
@@ -9551,27 +9610,22 @@ function dossierFormation(id){
     '<p class="dh-cmd">'+esc(f.commander||"")+'</p></div>';
   wrap.appendChild(head);
 
-  var pills='';
-  if(st) pills+=statusPill(st);
   var cl=claimOf(id,cf);
-  pills+=posClaimPill(posClaimOf(id,cf),cf+(aggInterp(id,curPhase)?", interpolated":""));   /* the final audits' Stage 6 (decision 310): the grade with its scale */
-  if(tmg) pills+=timingPill(tmg.tm.gr);
-  if(commandView!=="none"){
-    /* roadmap step 5 (docs/FINAL_AUDIT.md S-4; question 170 (c)): the reading as drawn (drawnKnow: at the eye level a known enemy the eye
-       has no line of sight to is drawn reported only; a corps or column, its formations' reading, aggReading), with that reason; until
-       step 5 knowledgeOf, which said "In sight" where the drawing showed "reported only" */
-    var PR=pillReading(id), kn=PR.kn, why=PR.why;
-    var KL={own:"Own troops",seen:"In sight",uncertain:"Reported only",unknown:"Not known"};   /* Stage 5E: which part decides */
-    if(KL[kn]) pills+='<span class="pill ghost">'+esc(KL[kn]+(why?" ("+why+")":""))+'</span>';
-  }
-  wrap.appendChild(el("div","pillrow",pills));
+  /* roadmap step 5 (docs/FINAL_AUDIT.md S-4; question 170 (c)): the reading as drawn (drawnKnow: at the eye level a known enemy the eye
+     has no line of sight to is drawn reported only; a corps or column, its formations' reading, aggReading), with that reason; until
+     step 5 knowledgeOf, which said "In sight" where the drawing showed "reported only" */
+  wrap.appendChild(el("div","pillrow",readPills(id,st,cf,tmg,false)));
   var srcRefs=[]; wrap.appendChild(srcButton(srcRefs,true));   /* Stage 8, 8A (decision 251): the sources at the head */
 
   /* PR 3 (MA-17): the day-track next, then the index and the four parts (dossierPart), each section appended to its part */
   var pNow=dossierPart("now"), pDay=dossierPart("day"), pDress=dossierPart("dress"), pSrc=dossierPart("sources");
+  /* the roadmap of 1 January 2027's PR 6 (F-18, F-21; the owner's word; decision 251 (a) reopened): of an enemy under a reading "Now" tells what the reading knows; its objective, its next
+     move and the timing of its moves stand in "Its day", which says first whose account that is. Nothing leaves the dossier of everyone's eyes or of the reading's own side */
+  var foe=isFoe(id), hidden=readHidden(id), moves="", ownDay=foe?LABELS.reading.day.replace("%r",EYES.LABEL[commandView]).replace("%c",fmtClock(clock)):"";
+  if(foe) pDay.appendChild(el("p","own-note",esc(ownDay)));
   /* Stage 5G (section F.3): the formation's day as a small north-up map */
   var dtk=dayTrackEl(id);
-  if(dtk){ var dsec=sect(f.track?LABELS.dossier.track:LABELS.dossier.trackAgg,"",false,"derived"); dsec.appendChild(dtk); wrap.appendChild(dsec);
+  if(dtk){ var dsec=sect(f.track?LABELS.dossier.track:LABELS.dossier.trackAgg,"",false,"derived"); dsec.appendChild(dtk); if(foe&&!hidden) dsec.appendChild(el("p","own-note",esc(ownDay))); wrap.appendChild(dsec);
     if(dtk._model.leaves.length) pDay.appendChild(el("p","dt-note","The formation\u2019s plotted day: plotted positions graded A/B/C as in the data; the lines between them are this reconstruction\u2019s interpolation, not a recorded route.")); }   /* Stage 8, 8A: none under a reading that does not know it */
   wrap.appendChild(dossierIndex(id));
 
@@ -9585,13 +9639,14 @@ function dossierFormation(id){
     var h='<ol class="tl">';
     /* the final audits' Stage 6 (decision 312 (a)): under a reading that does not know it, its earlier act too says the reading's sentence (until Stage 6 it
        named where the formation had been; "now" and "next" say it since WP-05, CL-SIM-05) */
-    h+='<li class="past"><b>'+(prev&&prev.act?esc(PHASES[Math.max(0,tp-1)].clock):"—")+'</b><span>'+
-        (hidAct&&prev&&prev.act?esc(readUnknown()):prev&&prev.act?esc(prev.act)+claimTag(trackRef(id,prev.actPhase,"act"))+(prev.actPhase<tp-1?actNote(id,prev,tp-1):""):"No earlier action recorded.")+'</span></li>';
+    h+='<li class="past"><b>'+(prev&&prev.act&&!hidAct?esc(PHASES[Math.max(0,tp-1)].clock):"—")+'</b><span>'+
+        (hidAct&&prev&&prev.act?esc(readUnknown()):prev&&prev.act?actSaid(id,prev.actPhase,prev.act)+(prev.actPhase<tp-1?actNote(id,prev,tp-1):""):"No earlier action recorded.")+'</span></li>';
     h+='<li class="now"><b>'+esc(PHASES[curPhase].clock)+'</b><span>'+(hidAct?esc(readUnknown()):
-        (s&&s.act?esc(s.act)+claimTag(trackRef(id,s.actPhase,"act")):"Position unchanged.")+
+        (s&&s.act?actSaid(id,s.actPhase,s.act):"Position unchanged.")+
         (s&&s.act&&s.actPhase<curPhase?actNote(id,s,tp):''))+'</span></li>';
-    h+='<li class="next"><b>'+(nx?(nx.from!==undefined?"From "+esc(fmtClock(nx.from)):esc(PHASES[nx.i].clock)):"—")+'</b><span>'+
-        (hidAct&&nx?esc(readUnknown()):nx?esc(nx.act)+(nx.ref?claimTag(nx.ref):""):"No further change recorded in this reconstruction.")+'</span></li>';
+    if(foe) h+='<li class="next"><b>—</b><span>'+esc(readUnknown())+'</span></li>';   /* F-21: its next move, and the hour of it, as the card */
+    else h+='<li class="next"><b>'+(nx?(nx.from!==undefined?"From "+esc(fmtClock(nx.from)):esc(PHASES[nx.i].clock)):"—")+'</b><span>'+
+        (nx?esc(nx.act)+(nx.ref?claimTag(nx.ref):""):"No further change recorded in this reconstruction.")+'</span></li>';
     h+='</ol>';
     pNow.appendChild(sect("What it was doing",h,false,null,4));   /* decision 187 (iv): its statements carry their claims; the section's "reconstruction" tag gone */
   }
@@ -9600,28 +9655,30 @@ function dossierFormation(id){
   var whr=posRow(id,false);
   /* PR 3 (MA-05, decision D3): while it stands at a plotted position, that position's basis beside it; on the march between two the grade's note says interpolated */
   var lgp=f.track&&!readHidden(id)&&posNow(id)?legAt(id,clock):null; if(lgp&&(!lgp.b||lgp.u<=0)) whr+=row(LABELS.basis.row,posBasis(id,lgp.a.ph));
-  whr+=marchRow(id);
-  if(tmg){
+  var mrow=marchRow(id), mnow=foe&&f.track?marchRate(id,clock):null; if(foe&&(hidden||!(mnow&&mnow.moving))) moves+=mrow; else whr+=mrow;
+  if(tmg){ var tmh="";
     var tw=tmg.w, tt=tmg.tm;
-    whr+=row("Timing", (tw[0]<clock&&tw[1]<=clock?"Reached ":"Moves ")+esc(fmtClock(tw[0]))+" - "+esc(fmtClock(tw[1]))+
+    tmh+=row("Timing", (tw[0]<clock&&tw[1]<=clock?"Reached ":"Moves ")+esc(fmtClock(tw[0]))+" - "+esc(fmtClock(tw[1]))+
       (tmg.arrDerived?' <span class="hh">(arrival derived: '+esc(arrivalRuleText(tmg))+')</span>':'')+
       " &middot; grade "+esc(tt.gr)+" &middot; "+esc(tt.basis));
-    whr+=row("Dated by", tt.ev.map(function(q){ return "&ldquo;"+esc(q)+"&rdquo;"; }).join("; ")+'<br><span class="hh">'+esc(tt.note)+'</span>');
+    tmh+=row("Dated by", tt.ev.map(function(q){ return "&ldquo;"+esc(q)+"&rdquo;"; }).join("; ")+'<br><span class="hh">'+esc(tt.note)+'</span>');
+    if(foe) moves+=tmh; else whr+=tmh;
   }
   /* Stage 5F (section E.3 item 3): with the ordered routes on, where plan and execution part, as a derived distance */
-  if(f.track&&layerOn.routes){ var dv=routeDeviation(id);
-    if(dv.length) whr+=row("Ordered route", dv.map(function(q){ return esc(q.col.split(" - ")[0])+": at most "+q.km.toFixed(1)+" km from it"; }).join("; ")+
+  var dvh=""; if(f.track&&layerOn.routes){ var dv=routeDeviation(id);
+    if(dv.length) dvh=row("Ordered route", dv.map(function(q){ return esc(q.col.split(" - ")[0])+": at most "+q.km.toFixed(1)+" km from it"; }).join("; ")+
       ' <span class="ltag derived">'+iconSVG(TOKENS.sym.layer.derived)+'derived</span> <span class="hh">(the largest distance over the day, sampled every 10 minutes; why a column left its route is the narrative\'s)</span>'); }
+  if(foe) moves+=dvh; else whr+=dvh;
   /* Stage 5D: with the evidence skeleton on, the formation's plotted positions in words (the anchors' clocks and grades) */
   if(f.track&&layerOn.skeleton){ var pl=anchorList(id).filter(function(an){ return an.p!==null; }).map(function(an){ var sa=stateAt(id,an.ph);
       return esc(fmtClock(an.arr))+" "+esc(sa?sa.cf:"B")+(an.tm?" (timed)":""); });
-    if(pl.length) whr+=row("Plotted positions", pl.join(" &middot; ")+' <span class="hh">(the grade at each; the lines between them are interpolated)</span>'); }
+    if(pl.length&&!foe) whr+=row("Plotted positions", pl.join(" &middot; ")+' <span class="hh">(the grade at each; the lines between them are interpolated)</span>'); }
   pNow.appendChild(sect("Where",whr,true,"recon",4));
   var pk=posClaimOf(id,cf);   /* roadmap step 4 (the review of b2fc7b5): under "Position: interpolated" the grade's "documented in the sources" is not said */
-  pNow.appendChild(el("p","conf",(cl!==CLAIM_FROM_CONF[cf]?esc(CLAIM[cl].note)+" ":"")+(pk==="interp"?"":esc(CONF_TEXT[cf]||""))+(aggInterp(id,curPhase)?(pk==="interp"?"":" ")+esc(CONF_INTERP):"")+(tmg?" "+esc(TIMING_TEXT[tmg.tm.gr]||""):"")));   /* decision 128 (a): the position's grade text; CLAIM's note only where a track entry names its own claim (heightguns@8-9, where the entry's claim "recon" differs from its grade B), which is that entry's hedge */
+  if(!hidden) pNow.appendChild(el("p","conf",(cl!==CLAIM_FROM_CONF[cf]?esc(CLAIM[cl].note)+" ":"")+(pk==="interp"?"":esc(CONF_TEXT[cf]||""))+(aggInterp(id,curPhase)?(pk==="interp"?"":" ")+esc(CONF_INTERP):"")+(tmg&&!foe?" "+esc(TIMING_TEXT[tmg.tm.gr]||""):"")));   /* decision 128 (a): the position's grade text; CLAIM's note only where a track entry names its own claim (heightguns@8-9, where the entry's claim "recon" differs from its grade B), which is that entry's hedge */
 
   /* the event it is part of at this moment */
-  var mine=liveEvents(clock).filter(function(x){ return x.e.forms.indexOf(id)>=0; });
+  var mine=liveEvents(clock).filter(function(x){ return x.e.forms.indexOf(id)>=0&&!eventAhead(x.e); });   /* F-21: an enemy's event before its hour is not even said to be unknown */
   if(mine.length){
     var se=el("div","sect");
     se.innerHTML='<h4>Historical event</h4>';
@@ -9644,6 +9701,7 @@ function dossierFormation(id){
   var why='';
   if(f.track) why+=objRow(id);
   if(f.role) why+=row("Role in the battle", esc(f.role)+claimTag("FORMATIONS."+id+".role"));
+  if(moves) pDay.appendChild(sect(LABELS.dossier.movement,moves,true,"recon",4));   /* PR 6 of the roadmap of 1 January 2027: an enemy's march, timing and ordered route, from "Now" */
   if(why) pDay.appendChild(sect("Why it was there",why,true,null,4));   /* decision 187 (iv): its statements carry their claims; the section's "record" tag gone */
 
   /* OUTCOME */
@@ -9942,13 +10000,15 @@ function dossierEvent(eid){
     '<p class="dh-sub">'+esc(KIND[e.kind]||e.kind)+' &middot; '+
       (e.side==="fr"?"French":"Allied")+'</p><h2>'+esc(e.n)+'</h2>'+
     '<p class="dh-cmd">'+esc((exact?("about "+fmtClock(w[0])):(fmtClock(w[0])+" - "+fmtClock(w[1])))+(e.claim==="disputed"?" ("+LABELS.event.disputed+")":""))+'</p></div>';
+  /* PR 6 (MA-13): opened from the timeline (the map's own account) under a reading that does not know it, the map draws nothing: the reading's sentence says why. Since the
+     roadmap of 1 January 2027's PR 6 (F-21) it stands first, and what follows, the title too, under the map's own name for it */
+  if(eventHidden(e)) wrap.appendChild(el("p","hh read-note",esc(LABELS.reading.noEvent.replace("%u",readUnknown()))));
+  if(eventHidden(e)) wrap.appendChild(el("h2","own-head",esc(LABELS.reading.account)));
   wrap.appendChild(head);
   wrap.appendChild(el("div","pillrow",
     claimPill(e.claim)+
     timingPill(e.cf)+   /* the final audits' Stage 6 (decision 310): the grade with its scale's word */
     (exact?'':'<span class="pill ghost">Interval, not a timestamp</span>')));
-  /* PR 6 (MA-13): opened from the timeline (the map's own account) under a reading that does not know it, the map draws nothing: the reading's sentence says why */
-  if(eventHidden(e)) wrap.appendChild(el("p","hh read-note",esc(LABELS.reading.noEvent.replace("%u",readUnknown()))));
   var srcRefs=[]; wrap.appendChild(srcButton(srcRefs,true));   /* Stage 8, 8A (decision 251): the sources at the head */
   var s2=el("div","sect");
   s2.innerHTML='<h3>Why it matters</h3><p class="ev-why">'+esc(e.why)+claimTag("EVENTS[#"+e.id+"].why")+'</p>';
@@ -10402,9 +10462,10 @@ function openSources(o){
       "intentions, not what was marched. A formation's dossier then gives the largest distance of its executed track from its column's route, derived.")+'</li>'+
     /* the final audits' Stage 6 (decision 312 (a)): what "Whose eyes?" does not filter */
     /* PR 6 (MA-13): and what it hides of the enemy's events, and what is the map's own account */
-    '<li>'+esc("\u201cWhose eyes?\u201d (a model reading) hides the formations a headquarters does not know, their arrows and their places in the dossiers, their rows in "+
-      "\u201cWhat changed\u201d, and the map's marks and names for the enemy's events that concern only such formations. The enemy's decisions are hidden at every hour, by a "+
-      "design choice: an order given is not a thing seen; "+
+    '<li>'+esc("\u201cWhose eyes?\u201d is a model reading, not a record of what anyone knew. "+EYES.RULE)+'</li>'+
+    '<li>'+esc("\u201cWhose eyes?\u201d hides the formations a headquarters does not know, their arrows and their places in the dossiers, their rows in "+
+      "\u201cWhat changed\u201d, and the map's marks and names for the enemy's events that concern only such formations or whose hour has not come. The enemy's decisions, objectives and "+
+      "orders are withheld at every hour, and its next move until it begins, by a design choice: an order given is not a thing seen; no source read says what either headquarters knew of them; "+
       "the plans' routes, their objectives and the groups' arrows are interpretation, bound to no formation's present place, and stay drawn under every reading. "+EYES.OWN)+'</li></ul>'+
     '<h3>Basis</h3><ul class="bul">'+SOURCE_NOTE.refs.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>'+
     /* the display (decisions 19, 32, 35, 36): written by the app, so the guarded SOURCE_NOTE stays as it is */
@@ -11064,7 +11125,8 @@ function wp56Checks(){
     var bad=[], hidN=0, shownN=0, lab=0, pl=0;
     ["fr","al","none"].forEach(function(cv){ setCommandView(cv);
       for(var t=T_MIN;t<=T_MAX;t+=10){ setClock(t,{instant:true,camera:false}); updateVisibility(); mlLayout();
-        OVREAD.forEach(function(e){ var h=cv!=="none"&&readHidden(e.id), vis=e.objs.some(function(o){ return o.visible; });
+        /* the roadmap of 1 January 2027's PR 6 (F-21): nor an enemy's before its move begins */
+        OVREAD.forEach(function(e){ var h=cv!=="none"&&(readHidden(e.id)||(e.from!==null&&sideOfNation(FORMATIONS[e.id].nation)!==cv&&t<e.from)), vis=e.objs.some(function(o){ return o.visible; });
           if(h){ hidN++; if(vis) bad.push(cv+" "+fmtClock(t)+": "+e.id+"'s arrow drawn, unknown to the reading"); }
           else { shownN++; if(!vis&&!(e.d&&!e.d.r)) bad.push(cv+" "+fmtClock(t)+": "+e.id+"'s arrow not drawn"); }
           e.txt.forEach(function(x){ var it=ML.items["o:"+x.text], on=!!(it&&it.eFrame===ML.frame&&it.state==="on");

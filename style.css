@@ -94,6 +94,11 @@ body.docked #d-changes{display:block}
 /* the final audits' Stage 6, WP-09 (CL-UX-08): the caveats shown as text, not in a tooltip alone */
 .van-note{max-width:260px;margin:2px 0 0;font-size:var(--t-small);color:var(--text-body);text-align:right;line-height:1.4}
 .der-note{display:block;margin:2px 0 6px;font-size:var(--t-small);color:var(--text-body);line-height:1.45}
+/* the roadmap of 1 January 2027's PR 6: whose account a text is, while a headquarters' reading is on (under the phase's title; in the dossiers), and the heading over an opened event
+   the reading does not know */
+.own-note{margin:0 0 10px;padding-left:9px;border-left:2px solid var(--line-2);font-size:var(--t-small);color:var(--text-body);line-height:1.45}
+.own-note[hidden]{display:none}
+.own-head{margin:12px 0 10px;font-size:var(--t-small);font-weight:600;color:var(--text-muted);line-height:1.4}
 body.docked.no-dispatch .now-off{display:block}
 body.docked .drawer{left:0;right:auto;width:var(--rail);bottom:var(--tb);border-left:0;border-right:1px solid var(--line-2);
   transform:translateX(-101%)}
@@ -1016,7 +1021,7 @@ body.st-still *,body.st-still *::before,body.st-still *::after{transition:none!i
   .dgrip{display:block;position:sticky;top:0;z-index:1;width:100%;height:28px;margin:0 0 2px;padding:0;border:0;cursor:pointer;
     background:rgba(var(--scrim-rgb),1)}
   .dgrip span{display:block;width:40px;height:4px;margin:12px auto;border-radius:2px;background:var(--text-muted)}
-  .dispatch p.lede,#d-changes,.dispatch .tb-sit .why,.dispatch .der-note{display:none}   /* the derived readings' notes (CL-UX-08) as the sheet's .why: when it is opened */
+  .dispatch p.lede,body:not(.dsheet-open) #d-own,#d-changes,.dispatch .tb-sit .why,.dispatch .der-note{display:none}   /* the derived readings' notes (CL-UX-08) as the sheet's .why: when it is opened */
   /* the December 2026 audit's PR 2: closed, the readings stand straight under the title (the text between them hidden), without the rule and its room, which
      pays for the plateau reading's second line (LOSS_NOTE), in the small size so that it is one line at 360 px: the closed sheet no taller than it was */
   body:not(.dsheet-open) .dispatch .tb-sit{border-top:0;padding-top:0;margin-bottom:0}

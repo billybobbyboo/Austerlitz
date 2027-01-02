@@ -364,6 +364,8 @@ move (today 56 px at 12:45); no press target under 24 × 24 px is added. The har
 <a id="pr-6"></a>
 ## PR 6. What a headquarters can know
 
+**Built: #147** (1 January 2027; all three decisions agreed; `docs/eyes-2027-01/README.md`). What follows is the plan as it was agreed.
+
 **Visitor outcome.** Choose a headquarters' eyes, and the map, the card and "What changed" tell only what that headquarters could know at that minute. What the map itself knows is still there, and says whose account it is.
 
 **Findings.** F-18, F-20, F-21, F-27, F-32.

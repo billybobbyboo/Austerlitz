@@ -160,7 +160,8 @@ First time: `npm ci`, then `npx playwright install chromium` (skip it where a br
 - three.js stays on the CDN with its integrity hash (133 (a)); the self-test ships in the page (283 (a)).
 - The figures wear what a claim graded A or B settles, else a generic coat; an army is told apart by symbology, not by coat (96-110).
 - The gait is a visual convention, a function of the battle clock, never of wall time (244 (a)).
-- "Whose eyes?" keeps the enemy's decisions hidden at every hour, and the names on the arrows of groups shown (312 (a)).
+- "Whose eyes?" keeps the enemy's decisions hidden at every hour, its objectives and next moves off the map and the cards (the full dossier
+  gives them as the map's own account; the owner's word of 1 January 2027, 251 (a) reopened), and the names on the arrows of groups shown (312 (a)).
 
 ## Open now
 The current plan's pull requests are done: 1 to 5 and a sixth from its "Later" list (#118, #119, #120, #122, #123, #127), the data tasks on
