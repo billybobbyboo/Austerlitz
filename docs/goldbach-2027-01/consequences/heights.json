@@ -1,0 +1,43 @@
+{
+ "part": "heights",
+ "km2_by_more_than_5m": 16.3,
+ "km2_by_more_than_10m": 7.2,
+ "largest": {
+  "d": -43.8,
+  "at": [192,280]
+ },
+ "positions": 178,
+ "positions_by_more_than_5m": {
+  "nansouty@0": -21,
+  "bourcier@7": -15.4,
+  "bourcier@8": -15.4,
+  "bourcier@9": -15.4,
+  "friant@9": 11.6,
+  "walther@5": 11.1,
+  "prz@2": -10,
+  "prz@4": -10,
+  "prz@7": -10,
+  "legrand@0": -9.8,
+  "kienmayer@7": 9.6,
+  "dok@7": 9.1,
+  "dhautpoul@0": -8.9,
+  "rivaud@3": 7.9,
+  "friant@3": -7.5,
+  "kellermann@0": 7.3,
+  "bourcier@3": -6.9,
+  "legrand@8": -6.8,
+  "caffarelli@0": 6.6,
+  "legrand@1": -6.3,
+  "guard_cav@0": -6.3,
+  "kienmayer@1": 6.2
+ },
+ "places": {
+  "telnitz": [196.3,197.9],
+  "sokolnitz": [210.4,209],
+  "kobelnitz": [210.2,208.9],
+  "puntowitz": [213.8,215.8],
+  "girzikowitz": [229.1,225.5],
+  "satschan": [184.5,184.8],
+  "menitz": [201.7,186.4]
+ }
+}

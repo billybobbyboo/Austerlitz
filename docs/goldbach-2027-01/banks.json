@@ -1,0 +1,526 @@
+{
+ "villages": {
+  "Bosenitz": [
+   "west 1339 m",
+   "east 1225 m"
+  ],
+  "Girzikowitz": [
+   "west 172 m",
+   "east 225 m"
+  ],
+  "Puntowitz": [
+   "east 45 m",
+   "east 179 m"
+  ],
+  "Kobelnitz": [
+   "west 79 m",
+   "east 36 m"
+  ],
+  "Sokolnitz": [
+   "west 207 m",
+   "west 207 m"
+  ],
+  "Telnitz": [
+   "west 60 m",
+   "east 110 m"
+  ],
+  "Bellowitz": [
+   "west 2642 m",
+   "west 1306 m"
+  ],
+  "Menitz": [
+   "west 2705 m",
+   "east 289 m"
+  ],
+  "Satschan": [
+   "west 916 m",
+   "east 2017 m"
+  ],
+  "Sokolnitz castle": [
+   "west 146 m",
+   "west 146 m"
+  ]
+ },
+ "positions": [
+  {
+   "at": "sthilaire@0",
+   "p": [201,221],
+   "grade": "B",
+   "act": "In the valley by Puntowitz or Kobelnitz, in the fog; Ségur has it burst out to attack",
+   "obj": "Await the signal in the Goldbach valley",
+   "was": "west 336 m",
+   "is": "west 96 m",
+   "changes": false
+  },
+  {
+   "at": "sthilaire@2",
+   "p": [206,231],
+   "grade": "B",
+   "act": "Forms in the Goldbach valley for the attack, drawn here just across the brook. When the French crossed it is disputed: by dawn in Mikhailovsky-Danilevsky, in the French relation of about 1810 and in Ségur; only at the attack in Schönhals",
+   "was": "west 146 m",
+   "is": "east 67 m",
+   "changes": true
+  },
+  {
+   "at": "vandamme@2",
+   "p": [228,182],
+   "grade": "C",
+   "act": "Forms in the Goldbach valley before Girzikowitz, drawn here just across the brook, on the same bank as Saint-Hilaire: no account read has one of them across without the other. When they crossed is disputed: by dawn in Mikhailovsky-Danilevsky, in the French relation of about 1810 and in Ségur; only at the attack in Schönhals",
+   "was": "west 39 m",
+   "is": "east 134 m",
+   "changes": true
+  },
+  {
+   "at": "legrand@0",
+   "p": [208,312],
+   "grade": "B",
+   "act": "Along the stream; Telnitz left and reoccupied in the night",
+   "obj": "Hold the lower Goldbach from Kobelnitz to Telnitz",
+   "was": "west 122 m",
+   "is": "west 119 m",
+   "changes": false
+  },
+  {
+   "at": "legrand@1",
+   "p": [211,379],
+   "grade": "B",
+   "act": "Holds Telnitz and Sokolnitz with strong detachments (Stutterheim); at Telnitz the 3e de Ligne meets the attack (Davout)",
+   "obj": "Hold Telnitz",
+   "was": "west 46 m",
+   "is": "west 56 m",
+   "changes": false
+  },
+  {
+   "at": "legrand@7",
+   "p": [213,371],
+   "act": "Presses east to the stream at Sokolnitz as the trap closes",
+   "was": "west 15 m",
+   "is": "west 15 m",
+   "changes": false
+  },
+  {
+   "at": "legrand@8",
+   "p": [217,387],
+   "grade": "C",
+   "act": "Closes on Telnitz",
+   "was": "east 131 m",
+   "is": "east 124 m",
+   "changes": false
+  },
+  {
+   "at": "friant@9",
+   "p": [222,412],
+   "grade": "B",
+   "act": "Where it stood at nightfall is disputed: Davout's report takes his divisions through Menitz to a league beyond on the Neuhof road, beyond this map's edge; Mikhailovsky-Danilevsky has Davout at Telnitz and Sokolnitz. Drawn by Telnitz",
+   "was": "west 8 m",
+   "is": "east 444 m",
+   "changes": true
+  },
+  {
+   "at": "bourcier@7",
+   "p": [201,416],
+   "grade": "B",
+   "was": "west 452 m",
+   "is": "west 50 m",
+   "changes": false
+  },
+  {
+   "at": "bourcier@8",
+   "p": [201,416],
+   "grade": "B",
+   "act": "On Davout's right before Telnitz, covered by a brook; its first line charges there, two regiments sent to a defile on Friant's left (Davout's reports)",
+   "was": "west 452 m",
+   "is": "west 50 m",
+   "changes": false
+  },
+  {
+   "at": "bourcier@9",
+   "p": [201,416],
+   "grade": "C",
+   "act": "Its place at nightfall is this map's: Davout's report takes his divisions through Menitz to a league beyond, and Sokolov has Bourcier move on Menitz with Friant",
+   "was": "west 452 m",
+   "is": "west 50 m",
+   "changes": false
+  },
+  {
+   "at": "caffarelli@0",
+   "p": [240,115],
+   "grade": "B",
+   "act": "Forward, to the right of the road and level with the Santon, by the order of 1 December; in second line behind Suchet, astride the road, in Friant's life by his son",
+   "obj": "Hold south of the highway; do not press",
+   "was": "west 274 m",
+   "is": "east 779 m",
+   "changes": true
+  },
+  {
+   "at": "suchet@0",
+   "p": [235,103],
+   "grade": "B",
+   "act": "Formed south of the road, on its right as ordered the evening before, level with the fortified hill",
+   "obj": "Hold the highway on the Santon's flank",
+   "was": "west 510 m",
+   "is": "east 751 m",
+   "changes": true
+  },
+  {
+   "at": "santon@0",
+   "p": [222,87],
+   "grade": "A",
+   "act": "Holding the fortified hill north of the highway with eighteen guns",
+   "obj": "Anchor the army's left; the position is not to be given up",
+   "was": "west 1125 m",
+   "is": "east 657 m",
+   "changes": true
+  },
+  {
+   "at": "kellermann@0",
+   "p": [242,135],
+   "grade": "B",
+   "act": "Forward of the infantry on the open ground",
+   "obj": "Screen the front between Lannes and Soult",
+   "was": "west 90 m",
+   "is": "east 757 m",
+   "changes": true
+  },
+  {
+   "at": "nansouty@0",
+   "p": [219,138],
+   "grade": "B",
+   "was": "west 785 m",
+   "is": "east 122 m",
+   "changes": true
+  },
+  {
+   "at": "lang@2",
+   "p": [214,367],
+   "grade": "B",
+   "act": "Storms Sokolnitz; Kamensky's brigade marches at the rear of the column",
+   "obj": "Take Sokolnitz village",
+   "was": "west 7 m",
+   "is": "west 7 m",
+   "changes": false
+  },
+  {
+   "at": "lang@4",
+   "p": [214,367],
+   "grade": "C",
+   "act": "Fights on in Sokolnitz under Olsufiev while Langeron is with Kamensky's brigade on the heights, from about 10:30 to about 12:30 in his report",
+   "was": "west 7 m",
+   "is": "west 7 m",
+   "changes": false
+  },
+  {
+   "at": "prz@2",
+   "p": [215,341],
+   "grade": "B",
+   "act": "Storms the castle grounds",
+   "obj": "Take the castle",
+   "was": "west 67 m",
+   "is": "west 67 m",
+   "changes": false
+  },
+  {
+   "at": "prz@4",
+   "p": [215,341],
+   "was": "west 67 m",
+   "is": "west 67 m",
+   "changes": false
+  },
+  {
+   "at": "prz@7",
+   "p": [215,341],
+   "grade": "B",
+   "act": "Cut off by Soult from the east and Davout from the west",
+   "obj": "Break out toward Kobelnitz",
+   "was": "west 67 m",
+   "is": "west 67 m",
+   "changes": false
+  }
+ ],
+ "legs": [
+  {
+   "leg": "gqg 0->6",
+   "window": "11:20-12:00",
+   "was": [
+    [237.2,165.7]
+   ],
+   "is": [
+    [225.8,159.6]
+   ]
+  },
+  {
+   "leg": "sthilaire 0->2",
+   "window": "04:00-08:00",
+   "was": [],
+   "is": [
+    [203.4,225.9]
+   ]
+  },
+  {
+   "leg": "sthilaire 2->3",
+   "window": "08:45-09:15",
+   "was": [
+    [210.7,230.6]
+   ],
+   "is": []
+  },
+  {
+   "leg": "vandamme 0->2",
+   "window": "04:00-08:00",
+   "was": [],
+   "is": [
+    [224.9,185.1]
+   ]
+  },
+  {
+   "leg": "vandamme 2->3",
+   "window": "08:45-09:08",
+   "was": [
+    [229.1,182.6]
+   ],
+   "is": []
+  },
+  {
+   "leg": "legrand 7->8",
+   "window": "14:00-15:00",
+   "was": [
+    [212.5,380.6]
+   ],
+   "is": [
+    [212.8,381]
+   ]
+  },
+  {
+   "leg": "friant 8->9",
+   "window": "14:30-17:00",
+   "was": [
+    [212.5,380.1],
+    [221.9,411.7]
+   ],
+   "is": [
+    [212.8,381.1]
+   ]
+  },
+  {
+   "leg": "caffarelli 0->5",
+   "window": "09:30-10:30",
+   "was": [
+    [248.6,116.1]
+   ],
+   "is": []
+  },
+  {
+   "leg": "kellermann 0->5",
+   "window": "04:00-10:30",
+   "was": [
+    [244.9,134.9]
+   ],
+   "is": []
+  },
+  {
+   "leg": "nansouty 0->5",
+   "window": "04:00-10:30",
+   "was": [
+    [243.6,141.4]
+   ],
+   "is": []
+  },
+  {
+   "leg": "dhautpoul 0->5",
+   "window": "04:00-10:30",
+   "was": [
+    [241.6,151.7]
+   ],
+   "is": [
+    [221.1,148.8]
+   ]
+  },
+  {
+   "leg": "walther 0->5",
+   "window": "04:00-10:30",
+   "was": [
+    [246.4,127.6]
+   ],
+   "is": [
+    [213.1,126.1]
+   ]
+  },
+  {
+   "leg": "rivaud 0->3",
+   "window": "08:45-09:25",
+   "was": [
+    [236.6,167.1]
+   ],
+   "is": [
+    [225.5,163]
+   ]
+  },
+  {
+   "leg": "drouet 0->3",
+   "window": "08:45-09:26",
+   "was": [
+    [224.3,192.6]
+   ],
+   "is": [
+    [223.7,192.5]
+   ]
+  },
+  {
+   "leg": "guard_inf 0->6",
+   "window": "10:15-11:15",
+   "was": [
+    [225,191.1]
+   ],
+   "is": [
+    [225,167.8],
+    [225,185.3],
+    [225,188.9]
+   ]
+  },
+  {
+   "leg": "guard_cav 0->6",
+   "window": "10:30-11:15",
+   "was": [
+    [232.6,175.2]
+   ],
+   "is": [
+    [225.8,160]
+   ]
+  },
+  {
+   "leg": "c_gren 6->7",
+   "window": "13:00-14:00",
+   "was": [
+    [211.6,222.1]
+   ],
+   "is": [
+    [204.1,222.3]
+   ]
+  },
+  {
+   "leg": "kienmayer 7->8",
+   "window": "14:30-15:43",
+   "was": [
+    [225.6,412.5]
+   ],
+   "is": []
+  },
+  {
+   "leg": "dok 8->9",
+   "window": "15:00-16:10",
+   "was": [
+    [225.3,412.5]
+   ],
+   "is": []
+  },
+  {
+   "leg": "lang 1->2",
+   "window": "07:20-08:00",
+   "was": [
+    [214.3,366.8]
+   ],
+   "is": [
+    [214.3,366.8]
+   ]
+  },
+  {
+   "leg": "lang 4->7",
+   "window": "10:30-12:45",
+   "was": [
+    [214.3,366.9]
+   ],
+   "is": [
+    [214.3,366.9]
+   ]
+  },
+  {
+   "leg": "prz 1->2",
+   "window": "07:11-08:00",
+   "was": [
+    [216.4,338.8]
+   ],
+   "is": [
+    [216.4,338.8]
+   ]
+  },
+  {
+   "leg": "prz 7->8",
+   "window": "14:10-14:30",
+   "was": [
+    [215.8,338.7]
+   ],
+   "is": [
+    [215.8,338.7]
+   ]
+  }
+ ],
+ "roads": {
+  "was": {
+   "crossings": [
+    [
+     "Telnitz-Augezd track",
+     [213.9,407.4]
+    ],
+    [
+     "Kobelnitz-Sokolnitz track",
+     [207.2,289.7]
+    ],
+    [
+     "Kobelnitz-Sokolnitz track",
+     [209.6,304]
+    ],
+    [
+     "Puntowitz-Kobelnitz track",
+     [207.7,268.9]
+    ]
+   ],
+   "beside": {
+    "Sokolnitz-Telnitz track": "0.18 km",
+    "Telnitz-Augezd track": "0.14 km",
+    "Telnitz-Satschan road over the dam": "0.13 km",
+    "Kobelnitz-Sokolnitz track": "1.55 km",
+    "Puntowitz-Kobelnitz track": "0.67 km"
+   }
+  },
+  "is": {
+   "crossings": [
+    [
+     "Brunn-Olmutz highway",
+     [210.3,107.8]
+    ],
+    [
+     "Sokolnitz-Telnitz track",
+     [210.4,395.2]
+    ],
+    [
+     "Kobelnitz-Sokolnitz track",
+     [210.5,309.2]
+    ],
+    [
+     "Schlapanitz-Girzikowitz track",
+     [225.7,162.1]
+    ],
+    [
+     "Menitz track",
+     [203.5,414.5]
+    ],
+    [
+     "Menitz track",
+     [182.1,462.9]
+    ],
+    [
+     "Raigern-Telnitz road",
+     [206.5,410]
+    ]
+   ],
+   "beside": {
+    "Brunn-Olmutz highway": "0.17 km",
+    "Sokolnitz-Telnitz track": "0.51 km",
+    "Kobelnitz-Sokolnitz track": "1.2 km",
+    "Schlapanitz-Girzikowitz track": "0.14 km",
+    "Menitz track": "0.52 km",
+    "Raigern-Telnitz road": "0.24 km"
+   }
+  }
+ }
+}

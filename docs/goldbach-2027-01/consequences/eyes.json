@@ -1,0 +1,79 @@
+{
+ "part": "eyes",
+ "fr": {
+  "readings": 1185,
+  "changed": 24,
+  "moves": {
+   "unknown -> uncertain": 7,
+   "seen -> unknown": 2,
+   "unknown -> seen": 15
+  },
+  "by": {
+   "kienmayer": [
+    "05:20 unknown -> uncertain",
+    "05:30 unknown -> uncertain",
+    "05:40 unknown -> uncertain",
+    "07:00 unknown -> uncertain",
+    "07:10 unknown -> uncertain",
+    "07:20 unknown -> uncertain",
+    "07:30 unknown -> uncertain",
+    "08:50 unknown -> seen",
+    "09:00 unknown -> seen",
+    "09:10 unknown -> seen",
+    "09:20 unknown -> seen",
+    "09:30 unknown -> seen",
+    "09:40 unknown -> seen"
+   ],
+   "milo": [
+    "08:40 seen -> unknown"
+   ],
+   "dok": [
+    "09:50 unknown -> seen",
+    "10:00 unknown -> seen",
+    "10:10 unknown -> seen",
+    "10:20 unknown -> seen",
+    "10:30 unknown -> seen",
+    "10:40 unknown -> seen",
+    "10:50 unknown -> seen",
+    "11:00 unknown -> seen"
+   ],
+   "lang": [
+    "11:00 unknown -> seen"
+   ],
+   "bag": [
+    "11:30 seen -> unknown"
+   ]
+  }
+ },
+ "al": {
+  "readings": 1975,
+  "changed": 11,
+  "moves": {
+   "unknown -> seen": 9,
+   "uncertain -> unknown": 2
+  },
+  "by": {
+   "c_v": [
+    "05:20 unknown -> seen",
+    "05:30 unknown -> seen",
+    "09:30 unknown -> seen"
+   ],
+   "suchet": [
+    "05:20 unknown -> seen",
+    "05:30 unknown -> seen"
+   ],
+   "dhautpoul": [
+    "07:40 uncertain -> unknown",
+    "07:50 uncertain -> unknown",
+    "10:10 unknown -> seen"
+   ],
+   "nansouty": [
+    "07:50 unknown -> seen",
+    "08:00 unknown -> seen"
+   ],
+   "caffarelli": [
+    "08:00 unknown -> seen"
+   ]
+  }
+ }
+}

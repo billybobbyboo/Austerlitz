@@ -73,6 +73,7 @@ const CLASS={
      per point); roads and streams draped on the drawn ground; the self-test's cover truth (the model's class at a point),
      its road and stream draping, and its check of the woods' trees against the model's class */
   "world.js:buildCoverMl > exact":"model","world.js:drapeBase":"presentation",
+  "world.js:goldbachMouths > on":"presentation",   /* January 2027: where the Goldbach's ribbon meets the Menitz mere's ice as drawn */
   "app.js:coverTruth":"test","app.js:roadDrape":"test","app.js:woodPlacement":"test",
   /* Stage 3D: the landscape camera (LANDCAM) and the Overview's fit read the drawn ground: the grabbed point's plane, the
      cursor's point a zoom scales about, the target anchored on its view ray, the double-click's focus, the field's edge */

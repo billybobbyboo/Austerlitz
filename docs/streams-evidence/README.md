@@ -177,6 +177,21 @@ These are recommendations. Nothing has been done about them. The points of each 
 | **Littawa** | one schematic line | several beds, 270 m off | medium | **keep as schematic** now; LI-1 to LI-4 are ready | 29 km² of relief, the retreat, the meres: a task of its own |
 | **Kobelnitz pond** | nothing | a pond at both dates and in the accounts | high that a pond was there; low for its outline | **your decision**: add it as schematic, or name its absence in the key | the III Column's end; the frozen ground's rules |
 
+### The owner's decisions (1 January 2027)
+
+The rows above are as they were put to the owner; these are the answers, given for the first step, a pull request of its own (`docs/goldbach-2027-01/README.md`).
+
+1. The Goldbach is redrawn from the map's north edge to Menitz. The side brooks come in a second step; the Littawa stays schematic.
+2. Saint-Hilaire's position at phase 2 stays at [206,231], grade B, and his text names the dispute about when the French crossed. Vandamme's at phase 2 (grade C) is looked at again. (On 2 January 2027, asked whether to move him 0.2 km east onto Saint-Hilaire's bank: "go for whatever is most accurate". He stands at [228,182], still C.)
+3. The Kobelnitz pond is drawn as schematic, on the outline of 1825. The key says that its size in 1805 is not known.
+4. BROOKS[3] is removed in the first step, not the second: as a misplaced piece of the Ricka it would cross the new Goldbach by Kobelnitz, at about [201,252.7].
+5. The mill's arm at Telnitz (GB-Fw) is not drawn.
+6. The pond is drawn frozen, like the two meres. The checks in `terrain-test.js` that expected two meres and 12 surfaces expect three and 18, just as strictly.
+7. `tools/relief-fit.js` may be used again for this, although `docs/SUITE_RECOVERY.md` lists it as never to be run again: WP-04b brought it up to date and used it.
+8. The pieces of the Goldbach are joined into one line. The gaps between them, 7 to 39 m, are less than the brook's drawn width; each joint is recorded as joined, not read.
+
+Left for the second step, as the rows above have them: Bosenitz's brook (BO) and the Ricka (RI) to add, BROOKS[2] to remove, BROOKS[0], [1] and [4] to redraw.
+
 **How large.** Larger than 8J, which moved one reach, a castle and a wood. The Goldbach with its brooks touches `GOLDBACH_M`, `BROOKS_M`, `MARSH`, two of `TERRAIN_LINES`, the relief's fit, some road crossings, Saint-Hilaire's position, up to 24 texts and the plans of ten villages; then a new reference build and the full visual check. The relief's new fit is the largest part. The earlier audit put the two halves at 2 to 4 and 2 to 5 days. It can be cut in two: **first the Goldbach** (the banks, which matter most), then the brooks. The Littawa and the meres would be a task after that. **It is best done before PR 13**, which paints the water.
 
 **If nothing is redrawn**, one honest sentence in the key would do: "The Goldbach is drawn on the wrong side of Girzikowitz, Kobelnitz and Telnitz: the old maps have it west of all three."

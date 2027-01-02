@@ -21,8 +21,10 @@ const COVER=0.25, HOURS=[240,540,960], MAPS=["hybrid","staff"];
    last of the history audit). GitHub's measure, the same in two runs on e84e41d; 0.213 until then.
    On 29 December 2026, on the owner's word ("Yes", asked with both numbers named), the first went from 0.2546 to 0.2561 and the second was given up: the II Column's place at nightfall is no
    longer the southern edge of that ground, the map is drawn 2.4% larger, and the sideways phone's fourteenth counter no longer finds room, so that view measures 0.205 and keeps COVER again.
-   GitHub's measure (Chromium 141), the same in two runs on faadcce. Every other view keeps COVER */
-const COVER_AT={"390x844 staff 540":0.2561};
+   GitHub's measure (Chromium 141), the same in two runs on faadcce. Every other view keeps COVER.
+   On 2 January 2027, on the owner's word ("Yes", asked with both numbers named), 0.2561 to 0.2562: Vandamme forms across the redrawn Goldbach at phase 2, 0.22 km east, so at 09:00 his counter
+   stands elsewhere on his climb; the same 14 counters. GitHub's measure, the same in three runs (e8381cf1 twice, 373d2c02); 0.2557 on main */
+const COVER_AT={"390x844 staff 540":0.2562};
 const still=p=>p.evaluate(()=>{ if(window.__swr) return; window.__swr=renderer.render; renderer.render=function(s,c){ s.updateMatrixWorld(); if(c.parent===null) c.updateMatrixWorld(); }; });
 const stay=(p,n)=>p.evaluate(k=>AUSTERLITZ_DEBUG.settle(k),n||4);
 const close=async p=>{ const cx=p.context(); await p.close(); await cx.close().catch(()=>{}); };

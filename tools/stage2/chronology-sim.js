@@ -25,6 +25,7 @@ global.covAt=M.covAt; global.SATS=M.SATS; global.MENI=M.MENI; global.VILLAGES=M.
 M.buildCover(); M.buildGrid();
 Object.defineProperty(global,'covWater',{get:()=>M.covWater}); Object.defineProperty(global,'covRoad',{get:()=>M.covRoad});
 Object.defineProperty(global,'covMarsh',{get:()=>M.covMarsh});
+Object.defineProperty(global,'covPond',{get:()=>M.covPond});   /* January 2027: the Kobelnitz pond, read by wetAt */
 global.GEOREF=require(path.join(ROOT,"geo.js"));
 eval(fs.readFileSync('data.js','utf8'));
 eval(fs.readFileSync('analysis.js','utf8'));
