@@ -473,6 +473,9 @@ function localHeight(x,z){
   }
   var ps=Math.sqrt(((x-SATS[0])/28)*((x-SATS[0])/28)+((z-SATS[1])/10.5)*((z-SATS[1])/10.5));
   h -= 4.3*(1-smoothstep(0.55,1.15,ps));
+  /* January 2027: until then the Goldbach's old line ran into this mere, and its cut (3.3) was part of the bed under the ice. The mere is no part of the line's redrawing, so its
+     bed keeps that depth inside its shore, and its ice shows as far as it did (69% of the outline; 51 without this), all but its west end by Telnitz, where the church now stands */
+  if(ps<1) h -= 3.3*(1-smoothstep(0.75,1.0,ps))*smoothstep(-54,-44,x);
   h -= 5.3*(1-smoothstep(0.55,1.15,pm));
   var pk=pondIn(x,z); if(pk>0) h -= POND.cut*pk*smoothstep(POND.keep[0],POND.keep[1],dg);   /* the Kobelnitz pond's bed, kept clear of the brook beside it (POND) */
   return Math.max(h*1.2,-6.9);
@@ -2036,7 +2039,9 @@ function v8PlanAt(v,trees,extra,opt){
   var out={name:v[0], cc:cc, farms:[], church:null, skipped:{}, fronts:VC.fronts, sizes:SZ.map(function(){ return 0; })};
   function skip(w){ out.skipped[w]=(out.skipped[w]||0)+1; }
   function at(r,u){ return r[0]+u*(r[1]-r[0]); }
-  if(opt.church){ out.church=opt.church; ctx.placed.push({R:opt.church.R,kind:"church"}); }
+  /* Telnitz's church keeps its plots off its churchyard's wall too, which stands on the edge of the church's rectangle and so half its thickness outside it (January 2027: until the
+     church had to stand among the farmsteads, no plot came that near) */
+  if(opt.church){ var CR=opt.church.R, cw=v[0]==="Telnitz"?BLD8G.wall.th/2:0; out.church=opt.church; ctx.placed.push({R:cw?v8Rect(CR.x,CR.z,CR.t,CR.a+cw,CR.b+cw):CR,kind:"church"}); }
   var fronts=VC.fronts;
   for(var pass=s0; pass<SZ.length&&out.farms.length<n; pass++)
   for(var fi=0; fi<fronts.length&&out.farms.length<n; fi++){ var F=fronts[fi], a0=v8Nearest(F,cc[0],cc[1]);

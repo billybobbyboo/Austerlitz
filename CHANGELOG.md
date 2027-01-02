@@ -29,7 +29,8 @@
 - **The marches.** Saint-Hilaire and Vandamme cross in the night, not at the attack; Caffarelli, Kellermann, Nansouty, Kienmayer and Dokhturov no longer cross; the Guard infantry crosses three times within 0.7 km, because the bed winds about its route. The movement audit: 0 findings.
 - **The roads.** None moved, no bridge drawn. Seven crossings where there were four; the Kobelnitz-Sokolnitz track runs beside the brook for 1.2 km (1.55).
 - **"Whose eyes?"**: 24 of 1,185 French readings and 11 of 1,975 Allied change.
-- **The Satschan mere's ice keeps its level**, now set in `buildWater`: without the old brook's cut it would have risen by 2.9 m, and on the first build it did, which cost Telnitz its church and churchyard wall (one free place east of the brook, too near that ice). The self-test on GitHub found it. Less of the ice shows, 51 % of its outline (69): the hollow under its north shore is gone.
+- **The Satschan mere stays as it was**: its ice at 177.7 m over 69 % of its outline. The old line's cut held that ice down and hollowed its bed, so its level is now set in `buildWater` and its bed keeps the cut's depth inside the shore in `localHeight`, all but the west end by Telnitz. On the first build the ice had risen by 2.9 m, which cost Telnitz its church and churchyard wall (one free place east of the brook, too near that ice); the self-test on GitHub found it.
+- **Two rules of the drawing mended with it.** The planner keeps Telnitz's plots off the outer face of the churchyard's wall, which stands half its thickness outside the church's rectangle. In a dossier's small day map, marks whose targets cannot be parted are one mark: Vandamme's of 09:30 and 11:15 lay 8.05 px apart, and under 8 px they merge (`dayTrackModel`).
 
 ### The checks
 
@@ -48,7 +49,7 @@
 - **Historical**: everything above for 1805; the two low reaches (by the mill north of Girzikowitz, by Menitz); the pond's size (49 ha in 1825, about 20 and 6 in 1764-83); how wet any bottom was.
 - **Implementation choices**: the joints; the pond's ice, which on the landscape ends inside the outline by 46 m at the median and 138 at most; the bed by Telnitz and Menitz 3 to 6 m above the elevation data, because the Menitz mere is drawn about 7 m too high; the hills north of map y 80, never fitted.
 
-**Build**: `austerlitz-command-map.html` 3,645,817 bytes, md5 `285ea9f9856673d4144f14811dda2922`; `check:baseline` moved to it, `check:data`'s reference to `archive/goldbach-285ea9f9.html`. Pictures before and after: `docs/goldbach-2027-01/fig/`.
+**Build**: `austerlitz-command-map.html` 3,646,971 bytes, md5 `12ffd4f17f721f48c7e4800ce176883c`; `check:baseline` moved to it, `check:data`'s reference to `archive/goldbach-12ffd4f1.html`. Pictures before and after: `docs/goldbach-2027-01/fig/`.
 
 ## 2027-01 · Four more texts that gave away an order: the words of 04:00 under "Whose eyes?"
 

@@ -2543,10 +2543,13 @@ function dayTrackModel(id){
   var F=dtFrame(all), out={ids:ids,hidden:hidden,frame:F,leaves:[]};
   ids.forEach(function(k){
     var A=anchorList(k).filter(function(a){ return a.p!==null; }), L={id:k,anchors:[],legs:[],dot:null,routes:[]}, cur=legAt(k,clock);
-    A.forEach(function(a){ var st=stateAt(k,a.ph), pt=F.P(W(a.p[0],a.p[1])), last=L.anchors[L.anchors.length-1];
+    /* marks nearer than DT.MERGE are one; where a formation's own targets then cannot be parted (dtHits), the nearest the next half pixels bring together are one too (January 2027:
+       Vandamme's places of 09:30 and 11:15, 8.05 px apart) */
+    for(var mg=DT.MERGE;mg<=DT.HIT;mg+=0.5){ L.anchors=[]; A.forEach(function(a){ var st=stateAt(k,a.ph), pt=F.P(W(a.p[0],a.p[1])), last=L.anchors[L.anchors.length-1];
       var mk={an:a,cf:st?st.cf:"B",timed:!!a.tm};
-      if(last&&Math.hypot(pt[0]-last.pt[0],pt[1]-last.pt[1])<DT.MERGE){ last.members.push(mk); last.cf=worseGrade(last.cf,mk.cf); last.timed=last.timed||mk.timed; }
+      if(last&&Math.hypot(pt[0]-last.pt[0],pt[1]-last.pt[1])<mg){ last.members.push(mk); last.cf=worseGrade(last.cf,mk.cf); last.timed=last.timed||mk.timed; }
       else L.anchors.push({pt:pt,cf:mk.cf,timed:mk.timed,members:[mk]}); });
+      if(!f.track||dtHits(L.anchors.map(function(q){ return q.pt; }))) break; }
     var AA=anchorList(k);
     for(var i=1;i<AA.length;i++){ var a=AA[i-1], b=AA[i]; if(!a.p||!b.p) continue;
       L.legs.push({a:a,b:b,pts:legPath(a,b).pts.map(function(q){ return F.P(W(q[0],q[1])); }),now:!!(cur&&cur.b===b&&cur.u>0&&cur.u<1)}); }
