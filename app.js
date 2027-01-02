@@ -12014,14 +12014,15 @@ function wp10Checks(){
       n>1000&&nMesh>0&&!under&&nSl>100&&!slBad, n+" instances and meshes inside a disc ("+perF.join("; ")+"; "+nMesh+" a block's own mesh, its lowest point)"+(under?"; WRONG: "+under+" below the ice, up to "+worst.toFixed(3)+" units ("+at+")":"")+
       "; "+nSl+" figures with the ice under them all round"+(slBad?", WRONG: "+slBad+" with a slope (up to "+slWorst.toFixed(4)+")":", their slopes level")+(n>1000&&nSl>100?"":"; too few to judge"));
   });
-  /* CL-VIS-02: no tree or bush (the deciduous trees, the conifers, the scrub, by their instances' own matrices) inside a mere's drawn disc */
+  /* CL-VIS-02: no tree or bush (the deciduous trees, the conifers, the scrub, by their instances' own matrices) inside a mere's drawn disc. The floor under
+     what counts as a test was 1,000, of 1,175 trees and bushes; it is 400, of 446, since the seven woods without a source went (the owner's word of 2 January 2027) */
   guard("the meres (WP-10, CL-VIS-02)",function(){
     var D=discs(), m=new THREE.Matrix4(), v=new THREE.Vector3(), n=0, bad=[];
     treeMesh.children.concat(coniferMesh.children,[scrubMesh]).forEach(function(im){ var kinds=im.userData.kinds||[];
       for(var i=0;i<im.count;i++){ im.getMatrixAt(i,m); v.setFromMatrixPosition(m); n++;
         D.forEach(function(d){ if(inside(d,v.x,v.z,1)) bad.push((kinds[i]||"?")+" on the "+d.name+" mere"); }); } });
     ck("the meres (WP-10, CL-VIS-02): no tree or bush inside a mere's drawn disc",
-      n>1000&&!bad.length, n+" trees and bushes, "+(bad.length?"WRONG: "+bad.length+" on the ice ("+bad.slice(0,6).join(", ")+")":"none inside a disc"));
+      n>400&&!bad.length, n+" trees and bushes, "+(bad.length?"WRONG: "+bad.length+" on the ice ("+bad.slice(0,6).join(", ")+")":"none inside a disc"));
   });
   } finally {
     if(DISPLAY.factor!==K.f) setDisplayFactor(K.f);
@@ -17037,7 +17038,9 @@ var AUSTERLITZ_DEBUG=(function(){
         /* January 2027, the Goldbach redrawn ("The streams' true courses", step one): village 180 to 177 and stream 205 to 195, on the owner's word of 2 January 2027 ("Go with
            your recommendations for all 3"). Three of Kobelnitz's ten trees stood where its pond now lies, and none is drawn on ice; the bank scrub follows the new course, and that
            of the brook removed (BROOKS[3]) is gone. GitHub's count on 4443b804 (Chromium 141), the same here on that build and on this one */
-        var WOODS8E={wood:357, village:177, conifer:229, edge:205, stream:195, garden:12}, KIT8E={broad:[560,380,560,380], conifer:[62,41], scrub:360};
+        /* the roadmap of 1 January 2027's PR 11 (the owner's word of 2 January 2027): wood 357 to 46, conifer 229 to 0 and edge 205 to 16, the seven woods without a
+           source gone and the pheasantry without firs; village, stream and garden as before */
+        var WOODS8E={wood:46, village:177, conifer:0, edge:16, stream:195, garden:12}, KIT8E={broad:[560,380,560,380], conifer:[62,41], scrub:360};
         var dBad=[], kit=treeKit(), tri=function(g){ return (g.index?g.index.count:g.attributes.position.count)/3; }, K={wood:0,village:0,edge:0,stream:0,conifer:0,garden:0};
         world.trees.children.forEach(function(im){ (im.userData.kinds||[]).forEach(function(k){ K[k]++; }); if(im.material.side!==THREE.DoubleSide) dBad.push("a deciduous habit not drawn on both faces"); if(!im.castShadow) dBad.push("a deciduous habit casts no shadow"); });
         world.conifers.children.forEach(function(im){ K.conifer+=(im.userData.kinds||[]).length; });

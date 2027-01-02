@@ -164,7 +164,8 @@ var WOODS=[
    section 6.1; places.json period1825.fasangarten_1825, simplified within 0.25 units, 8 m): 0.246 km2, from the castle's north side to 49.1275 N,
    its avenue and the field in its oval loop left out as the sketch leaves them. B for 1825; for 1805 an inference (C): the garden is the castle's
    of the 18th century and no change before 1825 is read. Not today's woodland, which lies 170-490 m further north over the 1825 meadow and strip
-   fields. A wood traced from a period map (poly) is drawn to its outline and stands over a stream's wet bottom and the marsh (coverClass). Until 8J
+   fields. A wood traced from a period map (poly) is drawn to its outline and stands over a stream's wet bottom and the marsh (coverClass).
+   src and at: the map its outline is traced from; rd: the register's reading for its share of conifers (test.js holds every wood to both). Until 8J
    an ellipse 1.9 km south-south-east (c [236,385], rx 24, ry 17), on the 1825 fields of Sokolnitz and Telnitz: no support. Its trees at the build's
    density for it (190 over its drawn 1.01 km2: 46). The Austerlitz park (c [551,151], rx 30, ry 22), 1.6 km south-east of the town on fields and
    meadows in 1836-52, is no longer drawn (proposal G6): the château's garden is drawn as a garden (GARDENS) */
@@ -172,17 +173,19 @@ var WOODS=[
    [217.9,339],[218.1,340.3],[215.8,341.7],[215.8,342],[215.4,341.6],[214.3,341.9],[214.2,341.5],[215.4,339.3],[215.2,338.3],[213,338.3],[212.7,337.6],
    [212,337.9],[212,338.3],[209.5,338.9],[207.8,330.2],[207.4,321.9],[208.1,320.2],[208.2,318.2],[211.2,317.9],[211.3,321.2],[210.4,322.4],[210,324.6],
    [211.4,327],[211.7,328.9],[212.5,328.8],[212.4,327.3],[213.8,325.4],[213.8,324],[213.4,322.2],[212.3,320.6],[212.3,318],[217.3,317.5],[219.3,314.5]],
-  c:[214.6,328.5], n:46, conifer:0.12},   /* Sokolnitz pheasantry: the 1825 Fasangarten */
+  c:[214.6,328.5], n:46, conifer:0,
+  src:"mza_sokolnitz1825", at:"section III, parcels 366-378, pieces A03D-A05E", rd:"wolny1837.p463-465.pheasantry-species"}   /* Sokolnitz pheasantry: the 1825 Fasangarten. No conifer since 2 January 2027 (the owner's word: "Yes, draw the pheasantry without firs"):
+                                        Wolny (1837, pp. 463-465) has it planted with "many" horse chestnuts and names no conifer: for 1805 an inference, from a book's silence (S21.20). Until then
+                                        0.12, drawn as a third by woodsPlan's floor of 28% */
  /* the "wood above Holubitz" (c [353,55], rx 28, ry 13, 110 trees), a legacy wood, is not drawn since Stage 8's follow-up 8K (decision 260 (a)): the
     highway and the post as corrected run through it, and the Second Military Survey (1836-52) has fields there, the road between its rows of trees,
     the post's buildings north of it (docs/stage8-evidence/8h/geo/fig/ii_survey_posthouse.jpg); no source for the wood was found */
- {c:[76,396],  rx:27, ry:19, rot:0.2,  n:112, conifer:0.40},   /* Raigern woods */
- {c:[229,253], rx:13, ry:9,  rot:0.4,  n:48,  conifer:0.45},   /* copse west of the plateau */
- {c:[235,64],  rx:15, ry:9,  rot:0.0,  n:50,  conifer:0.50},   /* copse behind the Santon */
- {c:[461,151], rx:23, ry:15, rot:0.3,  n:86,  conifer:0.35},   /* east of Krzenowitz */
- {c:[198,478], rx:24, ry:12, rot:0.15, n:66,  conifer:0.25},   /* below the Menitz mere */
- {c:[611,305], rx:28, ry:21, rot:0.0,  n:104, conifer:0.45},   /* far east */
- {c:[394,423], rx:23, ry:13, rot:0.25, n:74,  conifer:0.30}    /* south-east */
+ /* since the data task of 2 January 2027 (the roadmap of 1 January 2027's PR 11; the owner's word of 1 January: "Agree, remove all seven woods") seven more legacy woods that
+    named no source are not drawn: Raigern (c [76,396]), the copse west of the plateau ([229,253]), the copse behind the Santon ([235,64]), east of Krzenowitz ([461,151]), below
+    the Menitz mere ([198,478]), the far east ([611,305]) and the south-east ([394,423]). On the First Military Survey (1764-83) none of them is a wood, nor on the cadastral
+    sketches of 1825-26 or the Second Survey (1836-52), which cover all but Raigern's; a tenth of the far-eastern one lay on the edge of a great wood. B for those dates; that none
+    stood in 1805 is an inference (docs/pr11-woods-evidence/README.md; register section S21). The woods the accounts name (by Bosenitz, at Turas, left of Sokolnitz) are not
+    drawn: their outlines are not known (S21.18) */
 ];
 
 /* ---------------- marshy bottoms ---------------- */
@@ -2393,9 +2396,10 @@ var _woodsPlan=null;
    through the woods, so that a change to any one of them moved every later wood's trees, the villages' trees and, through them, the buildings
    of villages far from it (measured: 10 villages re-planned by 8J's woods alone, 11 by 8K's). The trees' habits, turns and the scrub, drawn from
    the sequence's end in buildWoods, are not held (a presentation only; the buildings do not read them). Read from 8H's world.js
-   (tools/stage8/woods-rs-8j.js) */
+   (tools/stage8/woods-rs-8j.js). banks: the state where the streams' bank scrub starts (buildWoods), as the build before the seven woods went drew it
+   (2 January 2027; tools/post-audit/woods-compare.js): the bushes along the Goldbach and the Litava stay where they were */
 var WOODS_RS={"236,385":77, "551,151":2241407629, "353,55":2344916145, "76,396":2762469959, "229,253":567140043, "235,64":2664461513, "461,151":1510807815,
-  "198,478":665407533, "611,305":1369736033, "394,423":3987622831, villages:698511017};
+  "198,478":665407533, "611,305":1369736033, "394,423":3987622831, villages:698511017, banks:366914749};
 function woodsPlan(){
   if(_woodsPlan) return _woodsPlan;
   var seed=77; function rnd(){ seed=(seed*1664525+1013904223)%4294967296; return seed/4294967296; }
@@ -2413,7 +2417,7 @@ function woodsPlan(){
       else { x=c[0]+u*wd.rx*0.5; z=c[1]+v*wd.ry*0.5; }
       if((pw?!inPolyW(x,z,pw):u*u+v*v>1)||drawnCover(x,z)!==4){ if(++guard<wd.n*20){ i--; } continue; }
       var s=0.7+rnd()*0.65;
-      (rnd()<Math.max(0.28,wd.conifer)?conif:broad).push([x,displayHeight(x,z),z,s,"wood"]);
+      (rnd()<wd.conifer?conif:broad).push([x,displayHeight(x,z),z,s,"wood"]);
     }
   });
   seed=WOODS_RS.villages;   /* 8J: the villages' trees from their state in 8H's sequence */
@@ -2517,6 +2521,7 @@ function buildWoods(scene){
       scrub.push([x,displayHeight(x,z),z,0.5+rnd()*0.5,"edge"]); got++;
     }
   });
+  seed=WOODS_RS.banks;   /* the bank scrub from its own state, whatever woods are drawn */
   [GOLDBACH,LITAVA].forEach(function(line){
     for(var q=0;q<160;q++){
       var t=rnd(), k=Math.floor(t*(line.length-1)), p0=line[k], p1=line[Math.min(line.length-1,k+1)];

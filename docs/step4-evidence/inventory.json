@@ -13714,7 +13714,7 @@
    "file": "data.js",
    "line": 884,
    "label": null,
-   "text": "Villages are placed from the Czech municipality register; Turas, which it does not list, at the Czech address register's point for Tuřany, its name in Wolny's topography of 1836; Krug at the Czech geographic names register's point for the Kruh tract beside Holubice, where the military survey of 1836-52 names 'Kruch' (that this was the village of 1805 is an inference); Bellowitz, which no register read places, is not; summits from terrain-model data. Of the streams only the Goldbach is traced from period maps, from the map's north edge to Menitz: the cadastral sheets of 1825 and 1826, good to about 15 to 30 m for their own date; through Sokolnitz it keeps today's channel, which they match to about 10 m, at most 40. They have Girzikowitz, Puntowitz, Kobelnitz and Telnitz east of the brook, Sokolnitz and its castle west of it, and so has the military survey of 1764-83; north of the castle they write 'Goldbach' on the channel in the pheasantry's avenue, which is the one drawn, and 'Mühlbach', the mill race, on the western one. That it all ran so in 1805 is an inference: strong for the banks, weaker for each bend, weakest for the last 200 m above the mill north of Girzikowitz and for the last 300 m, by Menitz. The brook is drawn to the Menitz mere's ice and no water over it, the mere's outline being schematic. The pond west of Kobelnitz is drawn as schematic on its outline of 1825; the Allied order and the accounts of the day name a pond there, and its size in 1805 is not known. The other streams are schematic and do not yet follow those maps: the Litava, the brooks from the plateau (the maps show none where the one south of the Pratzeberg is drawn) and the Rakovec north of Krzenowitz; the brooks at Bosenitz and through Schlapanitz, which they show, are not drawn. The map keeps its historical frame, which lies about {ROT} degrees off true north. The compass rose shows true north for the current view. Raigern, Rausnitz and Kowalowitz lie beyond the frame and are shown as markers at its edge.",
+   "text": "Villages are placed from the Czech municipality register; Turas, which it does not list, at the Czech address register's point for Tuřany, its name in Wolny's topography of 1836; Krug at the Czech geographic names register's point for the Kruh tract beside Holubice, where the military survey of 1836-52 names 'Kruch' (that this was the village of 1805 is an inference); Bellowitz, which no register read places, is not; summits from terrain-model data. Of the streams only the Goldbach is traced from period maps, from the map's north edge to Menitz: the cadastral sheets of 1825 and 1826, good to about 15 to 30 m for their own date; through Sokolnitz it keeps today's channel, which they match to about 10 m, at most 40. They have Girzikowitz, Puntowitz, Kobelnitz and Telnitz east of the brook, Sokolnitz and its castle west of it, and so has the military survey of 1764-83; north of the castle they write 'Goldbach' on the channel in the pheasantry's avenue, which is the one drawn, and 'Mühlbach', the mill race, on the western one. That it all ran so in 1805 is an inference: strong for the banks, weaker for each bend, weakest for the last 200 m above the mill north of Girzikowitz and for the last 300 m, by Menitz. The brook is drawn to the Menitz mere's ice and no water over it, the mere's outline being schematic. The pond west of Kobelnitz is drawn as schematic on its outline of 1825; the Allied order and the accounts of the day name a pond there, and its size in 1805 is not known. The other streams are schematic and do not yet follow those maps: the Litava, the brooks from the plateau (the maps show none where the one south of the Pratzeberg is drawn) and the Rakovec north of Krzenowitz; the brooks at Bosenitz and through Schlapanitz, which they show, are not drawn. One wood is drawn, the pheasantry at Sokolnitz, to its outline on the cadastral sketch of 1825; its trees are drawn broadleaved, because a topography of 1837 names many horse chestnuts in it and no conifer, which for 1805 is an inference. The woods that the accounts name by Bosenitz (Schönhals), at Turas (the Allied disposition) and left of Sokolnitz (Friant's report) are not drawn: their outlines are not known. The map keeps its historical frame, which lies about {ROT} degrees off true north. The compass rose shows true north for the current view. Raigern, Rausnitz and Kowalowitz lie beyond the frame and are shown as markers at its edge.",
    "claim": "design",
    "by": [
     {
@@ -13766,6 +13766,26 @@
      "src": "firstsurvey1764",
      "at": "sheets 78 and 91",
      "rd": "firstsurvey1764.goldbach-banks"
+    },
+    {
+     "src": "wolny1837",
+     "at": "pp. 462, 464",
+     "rd": "wolny1837.p462-464.sokolnitz"
+    },
+    {
+     "src": "schoenhals1873",
+     "at": "p. 165",
+     "rd": "schoenhals1873.p165.jaeger-twarozna"
+    },
+    {
+     "src": "materialien1806",
+     "at": "pp. 102-103",
+     "rd": "materialien1806.p102-103.disposition-turas"
+    },
+    {
+     "src": "friant1857",
+     "at": "pp. 103-104",
+     "rd": "friant1857.p103-104.report-heudelet-sokolnitz"
     }
    ]
   },
