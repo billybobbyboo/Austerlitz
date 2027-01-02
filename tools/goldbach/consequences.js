@@ -6,7 +6,9 @@
    beds     every stream's rises against its flow of 1 m or more, every 0.5 world units, outside the meres' and the pond's ice; the Goldbach's largest at the
             line's own corners too (the reading docs/streams-evidence/README.md section 11 gives)
    eyes     "Whose eyes?": app.js's own knowledgeOf for every formation from both headquarters every 10 minutes, 04:00 to 17:00
-   plan     the buildings and the trees, village by village and wood by wood: which are identical
+   plan     the buildings and the trees, village by village and wood by wood: which are identical; planned with the meres' ice in place, as the page plans them
+            (the planner keeps off the ice, and no tree is drawn on it: without the ice the first run of this missed that Telnitz had lost its church), and
+            whether every church and chapel is there
    heights  km2 of the frame that change by more than 5 and 10 m, the formations' ground, the surveyed places */
 "use strict";
 const fs=require("fs"), path=require("path"), vm=require("vm"), [BASE,CAND]=process.argv.slice(2,4).map(p=>path.resolve(p)), PART=process.argv[4], OUT=process.argv[5];
@@ -21,13 +23,13 @@ if(PART==="eyes"){ const grab=(R,re)=>{ const m=fs.readFileSync(path.join(R,"app
   [[A,BASE],[B,CAND]].forEach(([G,R])=>vm.runInContext(grab(R,/\nvar EYE_OBSERVER_M=[^\n]*/)+"\n"+grab(R,/\nfunction hasLOS\([\s\S]*?\n\}\n/)+"\nvar knowCache={}, knowKey='', commandView='none', curPhase=0;\n"+grab(R,/\nfunction knowledgeOf\([\s\S]*?\n\}\n/),G));
   const know=(G,v,id,t)=>{ vm.runInContext("clock="+t+"; curPhase=phaseAt(clock); commandView='"+v+"'; knowKey='';",G); return G.knowledgeOf(id); };
   ["fr","al"].forEach(v=>{ let n=0, d=0; const mv={}, by={}; for(let t=240;t<=1020;t+=10) Object.keys(A.FORMATIONS).forEach(id=>{ const a=know(A,v,id,t), b=know(B,v,id,t); if(a==="own"&&b==="own") return; n++; if(a!==b){ d++; mv[a+" -> "+b]=(mv[a+" -> "+b]||0)+1; (by[id]=by[id]||[]).push(A.fmtClock(t)+" "+a+" -> "+b); } }); out[v]={readings:n,changed:d,moves:mv,by}; }); }
-if(PART==="plan"){ const run=G=>{ vm.runInContext("var __WP=woodsPlan(); var __B=planBuildings8g(__WP.broad.concat(__WP.conif));",G); const b={}, t={village:{},wood:{}};
+if(PART==="plan"){ const run=G=>{ vm.runInContext("groundMesh={geometry:groundGeometry()}; waterMeshes.length=0; iceRims.length=0; buildWater({add:function(){}}); var __WP=woodsPlan(); var __B=planBuildings8g(__WP.broad.concat(__WP.conif));",G); const b={}, t={village:{},wood:{}};
     G.__B.forEach(q=>{ if(q.R) (b[q.village]=b[q.village]||[]).push([q.part||"",+q.R.x.toFixed(3),+q.R.z.toFixed(3),+q.R.t.toFixed(3)].join(" ")); });
     /* the villages' trees come village by village from the plan's own order: VILLAGES with three trees a size */
-    let k=0; const V=G.__WP.broad.filter(q=>q[4]==="village"); G.VILLAGES.forEach(v=>{ if(v[3]<7) return; const n=Math.round(v[3]*1.1); t.village[v[0]]=V.slice(k,k+n).map(q=>q[0].toFixed(3)+" "+q[2].toFixed(3)); k+=n; });
+    let k=0; const V=G.__WP.broad.filter(q=>q[4]==="village"); G.VILLAGES.forEach(v=>{ if(v[3]<7) return; const n=Math.round(v[3]*1.1); t.village[v[0]]=V.slice(k,k+n).filter(q=>!G.inMereDisc(q[0],q[2])).map(q=>q[0].toFixed(3)+" "+q[2].toFixed(3)); k+=n; });
     const W=G.__WP.broad.concat(G.__WP.conif).filter(q=>q[4]==="wood"); W.forEach(q=>{ let best=null; G.WOODS.forEach((w,i)=>{ const c=G.W(w.c[0],w.c[1]), d=Math.hypot(c[0]-q[0],c[1]-q[2]); if(!best||d<best.d) best={d,n:String(w.c)}; }); (t.wood[best.n]=t.wood[best.n]||[]).push(q[0].toFixed(3)+" "+q[2].toFixed(3)); }); return {b,t}; };
   const a=run(A), b=run(B), cmp=(x,y)=>{ const o={same:[],changed:{}}; [...new Set(Object.keys(x).concat(Object.keys(y)))].forEach(k=>{ const p=(x[k]||[]).slice(), q=y[k]||[]; let n=0; q.forEach(r=>{ const i=p.indexOf(r); if(i>=0) p.splice(i,1); else n++; }); if(!n&&!p.length) o.same.push(k); else o.changed[k]={was:(x[k]||[]).length,is:q.length,kept:q.length-n}; }); return o; };
-  Object.assign(out,{buildings:cmp(a.b,b.b),village_trees:cmp(a.t.village,b.t.village),woods:cmp(a.t.wood,b.t.wood)}); }
+  Object.assign(out,{buildings:cmp(a.b,b.b),village_trees:cmp(a.t.village,b.t.village),woods:cmp(a.t.wood,b.t.wood),churches_missing:[A,B].map(G=>G.CHURCHES.concat(G.CHAPELS).filter(n=>!G.__B.places[n]||!G.__B.places[n].church))}); }
 if(PART==="heights"){ let c5=0, c10=0, big={d:0}; for(let y=0;y<=500;y+=2) for(let x=0;x<=680;x+=2){ const d=el(B,[x,y])-el(A,[x,y]); if(Math.abs(d)>5) c5++; if(Math.abs(d)>10) c10++; if(Math.abs(d)>Math.abs(big.d)) big={d:r1(d),at:[x,y]}; } out.km2_by_more_than_5m=r1(c5*4*KM*KM); out.km2_by_more_than_10m=r1(c10*4*KM*KM); out.largest=big;
   const F=[]; Object.keys(B.FORMATIONS).forEach(id=>{ const f=B.FORMATIONS[id]; if(f.track) Object.keys(f.track).forEach(k=>{ const p=f.track[k]&&f.track[k].p; if(p) F.push([id+"@"+k,r1(el(B,p)-el(A,p))]); }); }); out.positions=F.length; out.positions_by_more_than_5m=Object.fromEntries(F.filter(q=>Math.abs(q[1])>5).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])));
   out.places=Object.fromEntries(Object.entries(B.GEOREF.GT).map(([k,g])=>[k,[r1(el(A,g.map)),r1(el(B,g.map))]]).filter(q=>Math.abs(q[1][0]-q[1][1])>=0.3)); }

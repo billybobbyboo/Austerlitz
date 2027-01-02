@@ -24,12 +24,12 @@
 ### What follows, measured (`docs/goldbach-2027-01/`)
 
 - **The bed** falls from 257 m at the north edge to 196.5 at the mere and rises against its flow nowhere by more than 0.5 m (9.4 m until now read every 30 m, 5.4 at its corners). Every tolerance line of `terrain-test.js` holds. 17 km² change by more than 5 m: the valley moves with its brook, and lies nearer the elevation data (root mean square 12.2 to 8.8 m).
-- **The villages.** Girzikowitz, Puntowitz, Kobelnitz, Telnitz and Menitz laid out again, every farmstead kept, and now none of their buildings on the brook's other bank (65 were; the planner has a rule for it, `BANK8G`). One farmstead and some fences moved at Sokolnitz, where the line turns. The other fourteen villages, every village's trees and every wood are identical.
+- **The villages.** Girzikowitz, Puntowitz, Kobelnitz, Telnitz and Menitz laid out again, every farmstead kept, and now none of their buildings on the brook's other bank (65 were; the planner has a rule for it, `BANK8G`). One farmstead and some fences moved at Sokolnitz, where the line turns. The other fourteen villages and every wood are identical, and every village's trees but three of Kobelnitz's ten, which stood where the pond now lies.
 - **The formations.** One moved, Vandamme at phase 2 (above). The five named were read again; their texts, grades and bases hold. Newly read (S23.2): the French relation has Suchet, Caffarelli and Murat's cavalry formed in front of the brook, as they now stand.
 - **The marches.** Saint-Hilaire and Vandamme cross in the night, not at the attack; Caffarelli, Kellermann, Nansouty, Kienmayer and Dokhturov no longer cross; the Guard infantry crosses three times within 0.7 km, because the bed winds about its route. The movement audit: 0 findings.
 - **The roads.** None moved, no bridge drawn. Seven crossings where there were four; the Kobelnitz-Sokolnitz track runs beside the brook for 1.2 km (1.55).
 - **"Whose eyes?"**: 24 of 1,185 French readings and 11 of 1,975 Allied change.
-- **The Satschan mere's ice** stands 2.9 m higher: the old brook's cut no longer holds it down.
+- **The Satschan mere's ice keeps its level**, now set in `buildWater`: without the old brook's cut it would have risen by 2.9 m, and on the first build it did, which cost Telnitz its church and churchyard wall (one free place east of the brook, too near that ice). The self-test on GitHub found it. Less of the ice shows, 51 % of its outline (69): the hollow under its north shore is gone.
 
 ### The checks
 
@@ -37,16 +37,17 @@
 - `css-test.js` holds the key's two rows and the sources sheet's sentence to the new words. `height-sites.js` classifies one new call.
 - `css-test.js`'s pin on the ribbons' winding now also asks that a folded triangle be left out: where the brook bends sharper than it is drawn wide, a fold on the inside of the bend showed as a black speck.
 - **The negative controls** (`tools/goldbach/mutate.js`, `mutations.json`): the tree as it is passes; the old line, the relief without its new fit (7.5 m), the houses on any free ground (65 across), the pond without its ice, its ice too high, and each of the two key rows as they were: each fails with its own message.
-- **Verified here**: `npm test`'s nine suites and its guards, `check:data` (all 150 declarations identical to the new reference), `check:chronology` (0 errors, 0 findings), `check:baseline`.
+- **For the owner's word**: `css-test.js` holds the Satschan mere to its old level number, -3.85; holding the ice at the height it had on `main` needs -4.64. Not changed, so that suite fails.
+- **Verified here**: the other eight of `npm test`'s nine suites and its guards, `check:data` (all 150 declarations identical to the new reference), `check:chronology` (0 errors, 0 findings), `check:baseline`.
 - **One recorded number moved, on the owner's word of 2 January 2027**: in `redteam.js`, `KNOWN_WARN`, the acknowledged warning "cavalry mean rate 1.39 is not above infantry 1.66" now reads 1.65. Cause: Vandamme reaches phase 3 six minutes sooner, so his march to the Old Vineyards, still due at 09:30, is slower (2.33 km/h, was 3.21).
 - **To come, on GitHub's pinned browser**: `check:contrast`, `check:selftest` and the full visual check on this exact build. Recorded counts that the moved ground and scrub change are not moved without the owner's word.
 
 ### Uncertain
 
 - **Historical**: everything above for 1805; the two low reaches (by the mill north of Girzikowitz, by Menitz); the pond's size (49 ha in 1825, about 20 and 6 in 1764-83); how wet any bottom was.
-- **Implementation choices**: the joints; the pond's ice, which on the landscape ends inside the outline by 43 m at the median and 128 at most; the bed by Telnitz and Menitz 3 to 6 m above the elevation data, because the Menitz mere is drawn about 7 m too high; the hills north of map y 80, never fitted.
+- **Implementation choices**: the joints; the pond's ice, which on the landscape ends inside the outline by 46 m at the median and 138 at most; the bed by Telnitz and Menitz 3 to 6 m above the elevation data, because the Menitz mere is drawn about 7 m too high; the hills north of map y 80, never fitted.
 
-**Build**: `austerlitz-command-map.html` 3,644,506 bytes, md5 `e8381cf18d2ff1f250a93373b88bbceb`; `check:baseline` moved to it, `check:data`'s reference to `archive/goldbach-e8381cf1.html`. Pictures before and after: `docs/goldbach-2027-01/fig/`.
+**Build**: `austerlitz-command-map.html` 3,644,917 bytes, md5 `373d2c020b7182e790ddc0f30b53e8af`; `check:baseline` moved to it, `check:data`'s reference to `archive/goldbach-373d2c02.html`. Pictures before and after: `docs/goldbach-2027-01/fig/`.
 
 ## 2027-01 · What a headquarters can know: "Whose eyes?" no longer says "Not known" and then tells
 

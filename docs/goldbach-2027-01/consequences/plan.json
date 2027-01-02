@@ -39,9 +39,9 @@
     "kept": 0
    },
    "Telnitz": {
-    "was": 129,
+    "was": 114,
     "is": 85,
-    "kept": 25
+    "kept": 33
    },
    "Menitz": {
     "was": 14,
@@ -55,7 +55,6 @@
    "Bosenitz",
    "Girzikowitz",
    "Puntowitz",
-   "Kobelnitz",
    "Sokolnitz",
    "Telnitz",
    "Augezd",
@@ -70,7 +69,13 @@
    "Satschan",
    "Hostieradek"
   ],
-  "changed": {}
+  "changed": {
+   "Kobelnitz": {
+    "was": 10,
+    "is": 7,
+    "kept": 7
+   }
+  }
  },
  "woods": {
   "same": [
@@ -84,5 +89,9 @@
    "394,423"
   ],
   "changed": {}
- }
+ },
+ "churches_missing": [
+  [],
+  []
+ ]
 }

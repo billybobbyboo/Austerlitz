@@ -28,9 +28,9 @@ The gap of 39 m counts from the end of GB-E. 8J's own line ends 0.2 km above tha
 One definition, `POND` in `world.js`: the 33 points of the outline of 1825 as read, none left out. Its bed in `height()`, its class in `coverClass()` and in the ground's shader (the raster `covPond`, made from it), `wetAt()`, its ice and shore ice, what stands on them and the small map all read it.
 
 - The outline holds 48.8 ha. On the paper map and the small map it is drawn whole, with the brook over its edge.
-- On the landscape the ice shows over 34 ha of it, and 6 ha more lie under the brook as drawn. The ice is level and must lie below the lowest ground on its own edge (`terrain-test.js`), so what the eye sees ends inside the outline: by 43 m at the median, 128 m at most, at the south end. The ground's triangles are 81 m wide.
+- On the landscape the ice shows over 34 ha of it, and 6 ha more lie under the brook as drawn. The ice is level and must lie below the lowest ground on its own edge (`terrain-test.js`), so what the eye sees ends inside the outline: by 46 m at the median, 138 m at most, at the south end. The ground's triangles are 81 m wide.
 - The brook's line comes within 4 m of the outline and the brook is drawn 145 m wide. The pond's bed keeps clear of the brook, so the brook lies over the edge of the ice and is seen to run between the pond and the village.
-- Today's elevation data support the basin: the floor west of the village lies flat at 204 to 207 m, below the brook beside it (207 to 210). The ice stands at 205.8 m.
+- Today's elevation data support the basin: the floor west of the village lies flat at 204 to 207 m, below the brook beside it (207 to 210). The ice stands at 206.3 m.
 
 `tools/goldbach/pond.js` measures this.
 
@@ -53,7 +53,7 @@ More ground moves with the fit than without it, because the valley moves with it
 
 **Two places where the bed is not at the data's height, on purpose.** North of map y 80 no fit has ever reached the hills, which the model has 20 to 50 m too low; the ground there is held as it was and the bed falls through it, up to 30 m too low. By Telnitz and Menitz the bed lies 3 to 6 m above the data, because it must come down to the Menitz mere's ice as drawn.
 
-**Consequences** (`consequences/`, `tools/goldbach/consequences.js`). "Whose eyes?": 24 of 1,185 French readings and 11 of 1,975 Allied change. The Satschan mere's ice stands 2.9 m higher, because the old brook's cut no longer holds it down. From St Anthony's chapel the bed under that mere's centre is out of sight by 3.3 m (it was in sight by 0.4); the ice over it is in sight, before and now. The Littawa's bed between Augezd and the mere rises by 6.5 m where it rose by 3.5: the old brook's cut reached it there.
+**Consequences** (`consequences/`, `tools/goldbach/consequences.js`). "Whose eyes?": 24 of 1,185 French readings and 11 of 1,975 Allied change. **The Satschan mere's ice keeps its level**, 177.7 m: without the old brook's cut it would have risen by 2.9 m, so its level is now set (`world.js`, `buildWater`). Less of it shows, 51 % of its drawn outline where it was 69 (about 188 ha, was 254), because the hollow the old line cut under its north shore is gone. The pond read on the map of 1825 is 171 ha, so the map has not moved away from the reading. From St Anthony's chapel the bed under that mere's centre is out of sight by 3.3 m (it was in sight by 0.4); the ice over it is in sight, before and now. The Littawa's bed between Augezd and the mere rises by 6.5 m where it rose by 3.5: the old brook's cut reached it there.
 
 ## 4. The marsh
 
@@ -80,7 +80,8 @@ The planner laid out again the five the brook runs through or by, and moved one 
 | Menitz | 7 → 7 | 7 of 14 | 14 → 0 |
 | Sokolnitz | 13 → 13 | all but one farmstead, which stood at [218,378] where the line now turns, and the fences there | unchanged: 8J's plan has a few farmsteads across the brook |
 
-- **The other fourteen villages are identical**, building for building. **Every village's trees and every wood's trees are identical.** (`consequences/plan.json`)
+- **The other fourteen villages are identical**, building for building, and every church and chapel stands. **Every wood's trees are identical, and every village's but Kobelnitz's**: three of its ten stood where the pond now lies, and no tree is drawn on the ice. (`consequences/plan.json`)
+- **A fault found by the self-test on GitHub and mended.** The first build, `4443b804`, had raised the Satschan ice by 2.9 m. Telnitz's church has one free place east of the brook, a strip of dry ground near that mere, and the planner keeps buildings 0.25 drawn units above the ice: the church and its churchyard's wall were gone, and Satschan village was laid out again. The plan had been checked here without the ice, so the check did not see it; it now plans with the ice and lists missing churches.
 - The planner looks for free ground only, and put 17 buildings of these villages on the wrong bank. It now has a rule (`BANK8G`): no house, church or fence of the five across the brook.
 - Telnitz's church is a layout: it moves from 0.27 km north-west of the village's point to 0.32 km south-east of it, its own bank.
 
@@ -148,7 +149,7 @@ The 24 statements of `docs/streams-evidence/data/disturb.json` were read against
 - No text said that the brook ends at the Satschan mere. "The Goldbach amongst the meres in the south", on the Littawa's card, is true of both ends.
 - The claim on Saint-Hilaire's text had Stutterheim's valley "by Puntowitz"; his words are "bey Kobelnitz". Mended with it.
 - The lines "French line on the Goldbach" and "Legrand on the stream" run from village to village, as before. They were never the brook's own line.
-- **Not changed, found on the way**: the caption at St Anthony's chapel says that the model shows little of the Satschan pond. That is measured on the bed under the ice (40 % of it in sight, 48 before); of the ice itself two thirds are in sight, before and now.
+- **Not changed, found on the way**: the caption at St Anthony's chapel says that the model shows little of the Satschan pond. That is measured on the bed under the ice (40 % of it in sight, 48 before); of the ice that shows, 62 % is in sight, 66 before.
 
 ## 9. What step two still has to mend
 

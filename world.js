@@ -108,12 +108,13 @@ var GOLDBACH=M2W(GOLDBACH_M), LITAVA=M2W(LITAVA_M), BROOKS=BROOKS_M.map(M2W);
    is high, its outline low (C). poly in map units; the ONE definition of the pond: height() (its bed), coverClass() and the ground shader (covPond, made
    from it), wetAt(), the ice (buildWater), what stands on it, and the day-track's small map all read it. Its middle sees its whole shore
    (pondR). shore and bank: where inside the outline its bed begins to fall and over what width, in world units; cut: the bed's depth, as the meres' (design
-   values, under the ice, chosen so that the ice shows over as much of the outline as the ground's 81 m triangles let it: 34 ha, and 6 more lie under the
-   brook as drawn; the level ice, held below the lowest ground on its own edge, ends inside the outline by 43 m at the median and 128 m at most: tools/goldbach/pond.js).
+   values, under the ice, chosen so that the ice shows over as much of the outline as the ground's 81 m triangles let it and no edge of the brook's bank dips under the
+   ground at 10.33x (1.8; at 1.5 two did): 34 ha, and 6 more lie under the
+   brook as drawn; the level ice, held below the lowest ground on its own edge, ends inside the outline by 46 m at the median and 138 m at most: tools/goldbach/pond.js).
    Between the pond and the village runs the brook, 4 m from the outline at the nearest and drawn about 145 m wide (decision 253), so the two
    overlap: the bed keeps clear of the brook by its drawn half-width and a bank (keep: nothing within the first, all beyond the second, world units
    from the brook's line), so that the brook lies over the ice's edge and is seen to run between the pond and the village */
-var POND={n:"Kobelnitz", shore:0.5, bank:1.5, cut:3.0, keep:[1.15,2.1], poly:[
+var POND={n:"Kobelnitz", shore:0.5, bank:1.8, cut:3.0, keep:[1.15,2.1], poly:[
   [190.5,267.6],[198.2,266.8],[199.1,270.6],[199.5,273.5],[201.1,276],[200.8,277.6],[200.9,279.1],[203.6,280.6],[204.6,283.8],[206.3,287.7],[206.3,290.3],[205.4,293],[203.6,295.9],[202.1,298.5],
   [201.4,301.7],[200.9,304],[200.9,308.1],[201.2,310.6],[198.7,310.9],[196.4,309.1],[195.2,306.5],[192.7,301.9],[192.5,298.3],[191.5,296.7],[192.9,293.3],[191.9,290.3],[190.7,288.8],[188.9,286.9],
   [187.8,283.8],[188.1,281.6],[187.4,278.8],[189,276.6],[189,271.9]]};
@@ -1734,7 +1735,9 @@ function buildWater(scene){
                           the band first), so that its feathered edges show the ice under them, not the ground */
     scene.add(r); iceRims.push(r);   /* not water: the landscape's ice surface only (hidden on the paper map) */
   }
-  mere(SATS,28,10.5,-3.85);
+  /* -3.85 until January 2027, when the old line of the Goldbach, whose cut ran into this mere, held its ice down to the lowest ground of its edge. Without that
+     cut the ice would rise by 2.9 m, over ground that Telnitz's church needs; the Satschan mere is no part of that redrawing, so its level is the one it had */
+  mere(SATS,28,10.5,-4.64);
   mere(MENI,23,9,-3.95);
   /* the Kobelnitz pond (POND), frozen as the meres are: its half-widths the farthest its outline reaches from its middle each way */
   var pw=polyWorld(POND).box; mere(POND_C,Math.max(POND_C[0]-pw[0],pw[2]-POND_C[0]),Math.max(POND_C[1]-pw[1],pw[3]-POND_C[1]),null,POND);
