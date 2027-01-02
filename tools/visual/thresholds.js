@@ -1141,6 +1141,8 @@ function checkLive(live,opts){
   if(req("phonemap","a phone's map, upright and sideways: the counters' cover at three hours on both maps, their names by the rule, one event's words at a time, each mark's tap, the readings, the focus, the hover, the phone turned while it plays (MA-20)")) require("./phonemap.js").judge(live.phonemap).forEach(x=>f.push(x));
   /* the December 2026 roadmap's PR 6 (MA-13): the live block "eyes" (tools/visual/eyes.js) */
   if(req("eyes","\"Whose eyes?\" every five minutes under each reading, on a desktop's three maps and a phone's: no label, glyph, name, press, named formation, move of Follow or row of \"What changed\" tells of what it does not know (MA-13)")) require("./eyes.js").judge(live.eyes).forEach(x=>f.push(x));
+  /* the phone's tall picture (docs/window-height-2027-01/README.md): the live block "winsize" (tools/visual/winsize.js) */
+  if(req("winsize","the picture the window's size when the browser does not say that it changed, or says it with the old height; not while the page is pinched larger")) require("./winsize.js").judge(live.winsize).forEach(x=>f.push(x));
   if(req("tips","the timeline's tips by real keys, mouse and touch (Stage 8, implementation PR 8A, decision 251)")){ const T=live.tips, b=[];
     const is=(o,k)=>!!(o&&o.tip&&o.tip===o[k]), none=o=>!!(o&&o.tip===null);
     if(!is(T.focus,"focusTip")) b.push("Tab to a marker showed no tip");

@@ -130,7 +130,7 @@ First time: `npm ci`, then `npx playwright install chromium` (skip it where a br
 
 - **Before a push:** build, `npm test`, `check:data`, `check:chronology`, `check:baseline` (after a change to the page, moved first to the new
   build: "Finishing a task"). For a change to the page also the live block or view it touches, alone:
-  `node tools/post-audit/blocks.js --only <block>` (`nowtab`, `opencard`, `tabtour`, `trail`, `paperframe`, `smallwin`, `phonemap`, `eyes`), the
+  `node tools/post-audit/blocks.js --only <block>` (`nowtab`, `opencard`, `tabtour`, `trail`, `paperframe`, `smallwin`, `phonemap`, `eyes`, `winsize`), the
   older blocks' own runners (`tools/ux-step1/probe.js`, `tools/ux-step2/block.js`, `tools/ux-step3/continuity.js`,
   `tools/ux-step4/block.js`, `tools/ux-step5/block.js`), or
   `node tools/visual/harness.js austerlitz-command-map.html <outdir> --only <view>`.
@@ -169,9 +169,9 @@ the position grades (#121), the history audit (#124, #125, #126, #128, #133) and
 83 statements (#132) beside them, and its PR 0, which made this file. Decisions D1 to D4 are answered (`CHANGELOG.md`, the entry of #118), D5 too (this split). Nothing is begun after them: the owner
 says what comes next. For the owner:
 - **D6**, a licence: not chosen, none added. **D7**, embedding three.js or stripping the comments: not now, unless the owner says so.
-- **Device runs**: the 24-bit depth is run and costs nothing measurable (`docs/pr2-clean-ground/device/README.md`). Still to run: the final
-  build once a device, with the iPhone cool (Play was slow there, in the sun); any integrated GPU
-  (`docs/final-stage7-evidence/device-protocol.md`); and everything since UI/UX step 3 looked at on a real screen and phone.
+- **Device runs**: the 24-bit depth is run and costs nothing measurable (`docs/pr2-clean-ground/device/README.md`). The iPhone, cool,
+  and the desktop were run on 2 January 2027 (`docs/pr17-measure/README.md`). Still to run: a laptop without a separate graphics card
+  (`docs/pr17-measure/PROTOCOL.md`); and everything since UI/UX step 3 looked at on a real screen and phone.
 - **The screen-reader and device session**: prepared, not run (`docs/final-stage6-evidence/sr-session.md`).
 - **The readings read by a person**: every reading in the registers was made by a machine reader (a person's check of a few is recorded
   complete without results, decision 189). Pages worth photographing are in `docs/history-audit-2026-12/QUESTIONS.md`.

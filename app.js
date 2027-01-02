@@ -11044,10 +11044,23 @@ function frameState(now){
   if(ambientNow()) return (now-lastAmbient>=AMBIENT_MS)?"ambient":"waiting";
   return "idle";
 }
+/* The picture is the window's size (docs/window-height-2027-01/README.md). It is sized at the start and on the browser's "resize" (onResize), and Safari on an iPhone can leave
+   the page without that, or with the old height in it: one device report of 25 drew 874 px in a window of 714, the map too large, its foot behind the panel and no event's
+   mark where a tap looks for it. So the window is asked, every animation frame: once its size has not been the picture's for WIN_WAIT_MS, and has stood still meanwhile (bars that
+   slide, a phone that turns), the page says "resize" itself, so that all that listens hears it. Not while the page is pinched larger: the window's size may then be the part in sight */
+var WIN_WAIT_MS=250, WIN_ODD=null, _winV=null;
+function windowWatch(){
+  var w=window.innerWidth, h=window.innerHeight, v=window.visualViewport, s=renderer.getSize(_winV||(_winV=new THREE.Vector2()));
+  if((s.x===w&&s.y===h)||!(w>0&&h>0)||(v&&Math.abs(v.scale-1)>0.01)){ WIN_ODD=null; return; }
+  var now=performance.now();
+  if(!WIN_ODD||WIN_ODD.w!==w||WIN_ODD.h!==h){ WIN_ODD={w:w,h:h,t:now}; return; }
+  if(now-WIN_ODD.t>=WIN_WAIT_MS){ WIN_ODD=null; window.dispatchEvent(new Event("resize")); }
+}
 function loop(){
   if(bootFailed()) return;   /* roadmap step 3 (SW-1): nothing runs behind the start-up guard's message */
   requestAnimationFrame(loop);
   if(glLostNow()){ DEV.skipped++; return; }   /* no graphics context: nothing to draw until it is restored (WP-14, CL-ROB-02: asked of the context itself) */
+  windowWatch();
   syncFollow();   /* Stage 3D: the Follow button and the vantages' pressed state, every animation frame */
   openingWatch();   /* Stage 7C: a pan, orbit or zoom took the camera (Follow off): the opening ends where it is */
   var now=performance.now(), state=frameState(now);

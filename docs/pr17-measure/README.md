@@ -43,7 +43,7 @@ That answers what `docs/pr2-clean-ground/device/README.md` left open: Play holds
 
 **3. About a millisecond belongs to no part, and that is the method's doing, at least in part.** At normal speed (all but the first run's first two views) the parts never come out too long, and in 11 of 12 cases they are 0.3 to 1.3 ms short. The desktop, measured both ways, shows the same gap by the iPhone's method and not by its timer (below). So the ground's figures here are too low rather than too high. The desktop shows the gap only in the views with many draw calls, the iPhone in others too; that difference is not explained.
 
-**4. The two runs are not quite alike.** The second drew a picture of 402 x 874 in a window of 402 x 714, at least when it began: 22% more points than the first. Why is not known. It may be the frame that the measuring page puts round the map, or the map itself on a phone whose browser bar comes and goes; that is worth a look of its own.
+**4. The two runs are not quite alike.** The second drew a picture of 402 x 874 in a window of 402 x 714, at least when it began: 22% more points than the first. The map itself was at fault: it took its size at the start and then waited for a message from the browser that Safari did not bring, or brought with the old height. Mended since, and what is known of it: `docs/window-height-2027-01/README.md`.
 
 ### The desktop, 2 January 2027
 
@@ -158,7 +158,7 @@ The worst miss is 7.7% of a frame, in a view of four rounds; every view here has
 ## Left open
 
 - **The laptop.** It is the machine decisions 250 and 278 ask about, and nothing here speaks for it.
-- Why the iPhone's parts come out short in views with few draw calls too (3), and why its second run drew a taller picture (4).
+- Why the iPhone's parts come out short in views with few draw calls too (3).
 - The tolerance and the methods are as they were stated before the runs. A closer method for the iPhone would be a change of the tools, and is not begun.
 - Play is not measured in parts. It asks for the same drawing; what it adds is script, which the older rows time.
 - Milliseconds by the timer hold waiting as well as work (6). Compare the ground, which is four draw calls and does not wait; not the rest of the world.

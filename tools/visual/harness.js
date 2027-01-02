@@ -494,6 +494,8 @@ async function interact(page,it,vp){
     AT="phonemap"; if(!LEGACY) LIVE.phonemap=await require("./phonemap.js").runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" phonemap"+(dev?" ("+dev+")":""),dev),{log:s=>console.log(s),selftestOnly:SELFTEST_ONLY});
     /* the December 2026 roadmap's PR 6 (MA-13; tools/visual/eyes.js, which judges it too): "Whose eyes?", what the enemy does and a headquarters does not know */
     AT="eyes"; if(!LEGACY) LIVE.eyes=await require("./eyes.js").runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" eyes"+(dev?" ("+dev+")":""),dev),{log:s=>console.log(s)});
+    /* the phone's tall picture (docs/window-height-2027-01/README.md; tools/visual/winsize.js, which judges it too): the picture the window's size though the browser does not say so */
+    AT="winsize"; if(!LEGACY) LIVE.winsize=await require("./winsize.js").runBlock((vp,dev)=>openPage(browser,vp,vp.join("x")+" winsize"+(dev?" ("+dev+")":""),dev),{log:s=>console.log(s)});
     /* the December 2026 audit's MA-23 (tools/visual/tabtour.js, which judges it too): the Tab key twice round the page, by real presses */
     AT="tabtour"; if(!LEGACY) LIVE.tabtour=await require("./tabtour.js").runBlock(vp=>openPage(browser,vp,vp.join("x")+" tabtour"),{log:s=>console.log(s)});
     /* Stage 8, implementation PR 8C (decision 240 (a); docs/STAGE8_SPEC.md sections 3.5 and 15): the map layer in motion. On a page of its own at
